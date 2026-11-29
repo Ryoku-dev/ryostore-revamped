@@ -1,12 +1,12 @@
 id = "imi"
 name = "Imi"
-version = "2.1.1"
+version = "2.1.2"
 summary = "Imi's complete desktop, with an independent bar and dock"
 description = """A full-desktop Material 3 shell: island bar with edit mode, dynamic island, sidebars, on-screen display, notification banners, session screen and vertical bar. Colors from the shell matugen palette, compositor state through the host facade."""
 license = "GPL-3.0-only"
 authors = ["dodo986"]
 tags = ["top", "material3", "islands", "subshell", "island", "customizable", "vertical"]
-upstream = "https://github.com/ryoku-dev/ryostore/tree/main/barstyles/imi"
+upstream = "https://github.com/Ryoku-dev/ryostore-revamped/tree/main/subshells/imi"
 accent = "#9ecaff"
 surface = "#141318"
 preview = "preview.webp"

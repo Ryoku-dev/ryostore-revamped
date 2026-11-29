@@ -4,6 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "../common" as Paths
 
 /**
  * Small secret storage for the bar (API keys for lyrics and wallpaper services).
@@ -23,7 +24,7 @@ Singleton {
     readonly property var keyringData: adapter.data ?? {}
 
     readonly property string statePath: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state"))
-        + "/ryoku/barstyles/imi/keyring.json"
+        + "/ryoku/subshells/imi/keyring.json"
 
     function setNestedField(path, value) {
         root.setNestedFields([{ path: path, value: value }]);
@@ -57,10 +58,12 @@ Singleton {
 
     // Kept name: reloads the stored JSON from disk.
     function fetchKeyringData() {
+        if (!Paths.Directories.ready) return;
         store.reload();
     }
 
     function _ingest() {
+        if (!Paths.Directories.ready) return;
         root.loaded = true;
         // Normalizing through parse+stringify replaces an unreadable file with {}.
         let parsed;
@@ -81,12 +84,12 @@ Singleton {
 
     FileView {
         id: store
-        path: root.statePath
+        path: Paths.Directories.ready ? root.statePath : ""
         atomicWrites: true
         watchChanges: true
         printErrors: false
         onFileChanged: store.reload()
-        onAdapterUpdated: store.writeAdapter()
+        onAdapterUpdated: if (Paths.Directories.ready && root.loaded) store.writeAdapter()
         onLoaded: root._ingest()
         onLoadFailed: root._ingest()
 

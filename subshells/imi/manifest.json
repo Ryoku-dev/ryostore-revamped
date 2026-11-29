@@ -22,24 +22,24 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "32f2570ab074066c189f3270c5ad6eba253c98ad211fa8bc083c4e379b0d35fc",
-      "size": 7105,
+      "sha256": "a0eba9e22fb6cd2335515f2536a705e77d46df3a3601bbafa02981ff661c2054",
+      "size": 7343,
       "source": "README.md"
     },
     {
       "destination": "bin/migrate-settings",
       "install": true,
       "mode": "0644",
-      "sha256": "c9c371c2b27e02a88b3c85f132eb9c15cc4349a548c06cf62eedcb93897d4efc",
-      "size": 1600,
+      "sha256": "340f5cc655405565809d8ba9d2553d9d0d3ae0d56620f41920e832df1d9cc6b7",
+      "size": 1760,
       "source": "bin/migrate-settings"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "6f092423ec9e25ea1cc206e51d8be02d87d0f077426453447057b4a640d03064",
-      "size": 1784,
+      "sha256": "3b5845767f199e01a31771a5e1d7e033f3515b5541ee77dce3fc140e7f855176",
+      "size": 1793,
       "source": "item.toml"
     },
     {
@@ -15918,8 +15918,8 @@
       "destination": "qml/shared/services/KeyringStorage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9891fab3cb5ae4605d583dab47ffa47cbbf9ed666d5660946006e4529b5bbce5",
-      "size": 2900,
+      "sha256": "7eb3d533bae1686727169f97bde601235ce97569ad5ddd0514a5890a555e4006",
+      "size": 3095,
       "source": "qml/shared/services/KeyringStorage.qml"
     },
     {
@@ -17430,8 +17430,8 @@
       "destination": "tests/test_settings_migration.py",
       "install": true,
       "mode": "0644",
-      "sha256": "0e1b9d61ef5fa3d9f51875e08206720970cba1920a1d78138de3011a58723f18",
-      "size": 2503,
+      "sha256": "239fd924e376150001169dffed02807d7c908fc27c647c700f8d8e0767ecddc2",
+      "size": 3160,
       "source": "tests/test_settings_migration.py"
     },
     {
@@ -17494,5 +17494,5 @@
       "polkit"
     ]
   },
-  "version": "2.1.1"
+  "version": "2.1.2"
 }

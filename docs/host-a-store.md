@@ -18,7 +18,7 @@ Users add a store in **Ryostore › Sources › Add a source**, or with `ryostor
 │       ├── content/Widget.qml
 │       ├── assets/preview-widget.png
 │       └── README.md
-└── barstyles/
+└── subshells/
     ├── registry.json
     └── <id>/ ...
 ```
@@ -53,18 +53,17 @@ Any other field fails the check. Ryostore turns the name into the store's id (`E
 
 | Category | What it is | How to build it |
 |---|---|---|
-| `subshells` | complete shell looks | `tools/build.py` in a fork of this repository |
-| `barstyles` | bar designs | `tools/build.py` in a fork of this repository |
+| `subshells` | subshells and their independent components | `tools/build.py` in a fork of this repository |
 | `docks`, `launchers`, `osds`, `notifications`, `sidebars` | shell QML folders | the script below, or `tools/pack-product.py` in a fork of [ryoku-dev/ryostore](https://github.com/ryoku-dev/ryostore) |
 | `plugins` | desktop tiles, frame popouts and bar marks | the script below, or `tools/pack-product.py` |
 
 Each of these categories installs only through the hashed manifest: Ryostore downloads each listed file, checks its size and sha256, and installs it as a whole or not at all. Each one also runs from Ryostore's own index, so a second store's copy can live in its own folder.
 
-Other retained categories, including official account profiles, colour schemes,
+Other retained categories, including colour schemes,
 lockscreens, Fastfetch, Vesktop themes and emblems, are reserved for the official
 stores. A user store that lists one is refused.
 
-Rices, bundles, app/tool installers, Nautilus scripts, Ryotunes skins and
+Account profiles, rices, bundles, app/tool installers, Nautilus scripts, Ryotunes skins and
 decor/launcher artwork are retired offerings. They cannot be installed from an
 official or added store. Existing receipts remain removable.
 
@@ -116,7 +115,7 @@ The manifest lists every file of the item:
 - At most 4096 files, 256 MiB per file and 512 MiB per item. No symlinks, no `.ryostore-` names.
 - `id`, `category` and `version` must match the registry entry. A changed file needs a new manifest, a new `manifestSha256`, and a new `version` so installed copies update.
 
-### Subshells and bar styles: tools/build.py
+### Subshells: tools/build.py
 
 Fork this repository and delete the items you do not ship, together with their `measurements/<id>.json` and their entries in `tools/behaviour-allowlist.json`, because the build refuses a measurement or an allowlist entry for an item that is gone. Then add your own folders as [items.md](items.md) and [shells.md](shells.md) describe, and run:
 
@@ -132,13 +131,12 @@ current measurements. A missing record is allowed for a paused candidate;
 an existing record for an older version is still reported as stale. Keep the
 historical record and measure the new version before releasing it.
 
-Add `ryostore.json` at the root with `"categories": ["subshells", "barstyles"]`
-(or one of them). The build also writes an empty `profiles/registry.json`.
-Leave `profiles` out of the index, because a user store cannot serve it.
+Add `ryostore.json` at the root with `"categories": ["subshells"]`.
+The build writes only `subshells/registry.json`.
 
 ### Plugins and the other QML categories: the script
 
-Save this as `tools/hash-store.py` in your store. It writes each item's manifest from the files in its folder, then each entry's `manifestSha256`, for every category in `ryostore.json` except `subshells` and `barstyles`, which `tools/build.py` writes. Run it after every change: `python3 tools/hash-store.py`.
+Save this as `tools/hash-store.py` in your store. It writes each item's manifest from the files in its folder, then each entry's `manifestSha256`, for every category in `ryostore.json` except `subshells`, which `tools/build.py` writes. Run it after every change: `python3 tools/hash-store.py`.
 
 ```python
 #!/usr/bin/env python3
@@ -178,7 +176,7 @@ def manifest(category, entry):
 
 index = json.loads((root / "ryostore.json").read_text())
 for category in index["categories"]:
-    if category in ("subshells", "barstyles"):
+    if category == "subshells":
         continue
     registry_path = root / category / "registry.json"
     registry = json.loads(registry_path.read_text())

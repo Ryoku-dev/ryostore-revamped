@@ -42,7 +42,7 @@ def binding_inventory(path: str, data: bytes) -> list[dict]:
         qml_binding = re.search(r"\b(?:GlobalShortcut|CustomShortcut|Shortcut)\s*\{", stripped) or (has_shortcuts and re.search(r"\bsequences?\s*:", stripped))
         sway = re.match(r"bind(?:sym|code)\s+((?:--\S+\s+)*)(\S+)", stripped)
         mango = re.match(r"bind\w*\s*=\s*([^,]*),\s*([^,]*),", stripped)
-        is_binding = bool(sway or mango) or any(term in stripped for term in ("hl.bind(", "o.bind(")) or bool(qml_binding) or bool(re.match(r"[\w+.,:-]+(?:\s+[^{}]*)?\s*\{", stripped) and ("+" in stripped.split("{")[0] or stripped.startswith(("Print", "XF86"))))
+        is_binding = bool(sway or mango) or any(term in stripped for term in ("hl.bind(", "o.bind(")) or bool(qml_binding) or bool(re.match(r"[\w+.,:-]+(?:\s+[^{}]*)?\s*\{", stripped) and ("+" in stripped.split()[0] or stripped.startswith(("Print", "XF86"))))
         if not is_binding:
             continue
         chord = ""
@@ -63,7 +63,7 @@ def binding_inventory(path: str, data: bytes) -> list[dict]:
                 chord = normalize_chord(value)
         elif any(call in stripped for call in ("hl.bind(", "o.bind(")) and lua:
             chord = normalize_chord(("SUPER" if "mainMod" in stripped else "") + lua[1])
-        elif "{" in stripped and "+" in stripped.split("{")[0]:
+        elif "{" in stripped and "+" in stripped.split()[0]:
             chord = normalize_chord(stripped.split()[0])
         chords = sequence_chords.get(number, [])
         if chords:

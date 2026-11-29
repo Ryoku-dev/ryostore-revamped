@@ -34,18 +34,27 @@ def contribution_problems(root: Path, base: str) -> list[str]:
     if changed.returncode:
         return ["Cannot inspect contribution base: " + base]
     paths = changed.stdout.splitlines()
-    items = {"/".join(path.split("/")[:2]) for path in paths if path.startswith(("subshells/", "barstyles/")) and len(path.split("/")) > 2}
+    items = {"/".join(path.split("/")[:2]) for path in paths if path.startswith(("subshells/",)) and len(path.split("/")) > 2}
     problems = []
     for relative in sorted(items):
         item = root / relative
         if not (item / "item.toml").exists():
             continue
-        new = git("cat-file", "-e", f"{base}:{relative}/item.toml").returncode != 0
+        previous = relative
+        new = git("cat-file", "-e", f"{base}:{previous}/item.toml").returncode != 0
+        if new:
+            legacy = "barstyles/" + item.name
+            if git("cat-file", "-e", f"{base}:{legacy}/item.toml").returncode == 0:
+                previous, new = legacy, False
         ledger = item / "data/keybindings.json"
         local_bindings = []
         for path in paths:
             if path.startswith(relative + "/qml/") and path.endswith(".qml") and (root / path).is_file():
                 content = (root / path).read_bytes()
+                if previous != relative:
+                    old = subprocess.run(["git", "-C", str(root), "show", f"{base}:{previous}/{Path(path).relative_to(relative).as_posix()}"], capture_output=True)
+                    if old.returncode == 0 and old.stdout == content:
+                        continue
                 if binding_inventory(str((root / path).relative_to(item)), content):
                     local_bindings.append((str((root / path).relative_to(item)), content))
         if not ledger.exists():

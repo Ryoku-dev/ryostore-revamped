@@ -180,7 +180,7 @@ def orphans(repo_root: Path, item_ids: set[str]) -> list[str]:
     if not directory.is_dir():
         return []
     return [
-        f"{DIRECTORY}/{path.name}: no subshell or bar style {path.stem!r} in this catalogue"
+        f"{DIRECTORY}/{path.name}: no subshell {path.stem!r} in this catalogue"
         for path in sorted(directory.iterdir())
         if path.suffix == ".json" and path.stem not in item_ids
     ] + [

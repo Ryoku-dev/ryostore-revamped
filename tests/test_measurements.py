@@ -109,15 +109,15 @@ class RecordTests(unittest.TestCase):
                 measurements.load(self.root, "shape")
 
     def test_problems_for_missing_stale_newer_and_leftovers(self) -> None:
-        self.assertEqual(measurements.problems("barstyles/x", "1.0.0", None, required=False), [])
-        self.assertRegex(measurements.problems("barstyles/x", "1.0.0", None, required=True)[0], "missing measurement for barstyles/x")
+        self.assertEqual(measurements.problems("subshells/x", "1.0.0", None, required=False), [])
+        self.assertRegex(measurements.problems("subshells/x", "1.0.0", None, required=True)[0], "missing measurement for subshells/x")
         record = json.loads(write_measurement(self.root, "x", "1.0.0").read_text())
-        self.assertEqual(measurements.problems("barstyles/x", "1.0.0", record, required=True), [])
-        self.assertRegex(measurements.problems("barstyles/x", "1.0.1", record, required=True)[0], "older than its version 1.0.1")
-        self.assertRegex(measurements.problems("barstyles/x", "0.9.0", record, required=True)[0], "newer than its version 0.9.0")
-        self.assertRegex(measurements.problems("barstyles/x", "1.0.0-rc.1", record, required=True)[0], "newer than")
+        self.assertEqual(measurements.problems("subshells/x", "1.0.0", record, required=True), [])
+        self.assertRegex(measurements.problems("subshells/x", "1.0.1", record, required=True)[0], "older than its version 1.0.1")
+        self.assertRegex(measurements.problems("subshells/x", "0.9.0", record, required=True)[0], "newer than its version 0.9.0")
+        self.assertRegex(measurements.problems("subshells/x", "1.0.0-rc.1", record, required=True)[0], "newer than")
         leaked = json.loads(write_measurement(self.root, "x", "1.0.0", leftovers=["bluetoothctl show"]).read_text())
-        self.assertRegex(measurements.problems("barstyles/x", "1.0.0", leaked, required=True)[0], "left processes running.*bluetoothctl show")
+        self.assertRegex(measurements.problems("subshells/x", "1.0.0", leaked, required=True)[0], "left processes running.*bluetoothctl show")
 
 
 class MeasureSampleTests(unittest.TestCase):
@@ -189,21 +189,21 @@ class RegistryTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         shutil.copytree(REPO_ROOT / "schema", self.root / "schema")
-        for category in ("subshells", "profiles"):
+        for category in ("subshells",):
             (self.root / category).mkdir()
-        self.item = self.root / "barstyles/thin-bar"
-        shutil.copytree(REPO_ROOT / "templates/barstyle", self.item)
+        self.item = self.root / "subshells/thin-bar"
+        shutil.copytree(REPO_ROOT / "templates/subshell", self.item)
         toml = self.item / "item.toml"
-        toml.write_text(toml.read_text().replace('listed = false\n', '').replace('standaloneBar = true\n', '').replace('id = "example-barstyle"', 'id = "thin-bar"'))
+        toml.write_text(toml.read_text().replace('listed = false\n', '').replace('standaloneBar = true\n', '').replace('id = "example-subshell"', 'id = "thin-bar"'))
 
     def tearDown(self) -> None:
         self.temp.cleanup()
 
     def row(self) -> dict:
         notes: list[str] = []
-        registry = generate_category(self.root, "barstyles", notes)[self.root / "barstyles/registry.json"]
+        registry = generate_category(self.root, "subshells", notes)[self.root / "subshells/registry.json"]
         self.notes = notes
-        return json.loads(registry)["barstyles"][0]
+        return json.loads(registry)["subshells"][0]
 
     def test_current_measurement_becomes_registry_metadata(self) -> None:
         write_measurement(self.root, "thin-bar", "0.1.0", pssMB=12, cpuPct=0.05)
@@ -218,7 +218,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_missing_or_stale_measurement_fails_check_only(self) -> None:
         self.assertNotIn("metadata", self.row())
-        self.assertRegex(self.notes[0], "missing measurement for barstyles/thin-bar")
+        self.assertRegex(self.notes[0], "missing measurement for subshells/thin-bar")
         notes: list[str] = []
         build(self.root, [], check=False, notes=notes)
         self.assertEqual(len(notes), 1)
@@ -243,7 +243,7 @@ class RegistryTests(unittest.TestCase):
     def test_orphan_and_leaking_records_fail(self) -> None:
         write_measurement(self.root, "thin-bar", "0.1.0")
         write_measurement(self.root, "gone-bar", "1.0.0")
-        with self.assertRaisesRegex(CatalogueError, "measurements/gone-bar.json: no subshell or bar style 'gone-bar'"):
+        with self.assertRaisesRegex(CatalogueError, "measurements/gone-bar.json: no subshell 'gone-bar'"):
             build(self.root, [], check=False)
         (self.root / "measurements/gone-bar.json").unlink()
         write_measurement(self.root, "thin-bar", "0.1.0", leftovers=["bluetoothctl show"])

@@ -123,13 +123,13 @@ class GateTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         shutil.copytree(REPO_ROOT / "schema", self.root / "schema")
-        for category in ("subshells", "profiles"):
+        for category in ("subshells",):
             (self.root / category).mkdir()
-        self.item = self.root / "barstyles/hypr-bar"
-        shutil.copytree(REPO_ROOT / "templates/barstyle", self.item)
+        self.item = self.root / "subshells/hypr-bar"
+        shutil.copytree(REPO_ROOT / "templates/subshell", self.item)
         self.toml = self.item / "item.toml"
-        self.toml.write_text(self.toml.read_text().replace('listed = false\n', '').replace('id = "example-barstyle"', 'id = "hypr-bar"'))
-        self.scene = self.item / "qml/Scene.qml"
+        self.toml.write_text(self.toml.read_text().replace('listed = false\n', '').replace('id = "example-subshell"', 'id = "hypr-bar"'))
+        self.scene = self.item / "qml/bar/Main.qml"
         self.scene.write_text(self.scene.read_text().replace(
             'color: "transparent"', 'color: "transparent"\n    Process { id: probe; command: ["hyprctl", "-j", "monitors"] }', 1))
         write_measurement(self.root, "hypr-bar", "0.1.0")
@@ -143,46 +143,46 @@ class GateTests(unittest.TestCase):
         path.write_text(json.dumps({"schema": 1, "entries": list(entries)}), encoding="utf-8")
 
     def entry(self, **fields: str) -> dict:
-        return {"item": "barstyles/hypr-bar", "check": "compositor", "file": "qml/Scene.qml", "key": "hyprland", "reason": "Gated on the provider."} | fields
+        return {"item": "subshells/hypr-bar", "check": "compositor", "file": "qml/bar/Main.qml", "key": "hyprland", "reason": "Gated on the provider."} | fields
 
     def test_undeclared_compositor_call_fails_with_the_fix(self) -> None:
-        with self.assertRaisesRegex(CatalogueError, r"barstyles/hypr-bar/qml/Scene.qml:\d+: calls hyprland directly \(hyprctl\); declare requires.windowManager = \"hyprland\""):
-            generate_category(self.root, "barstyles")
+        with self.assertRaisesRegex(CatalogueError, r"subshells/hypr-bar/qml/bar/Main.qml:\d+: calls hyprland directly \(hyprctl\); declare requires.windowManager = \"hyprland\""):
+            generate_category(self.root, "subshells")
 
     def test_declared_window_manager_passes_and_reaches_the_registry(self) -> None:
         self.toml.write_text(self.toml.read_text().replace("\n[shell]", '\n[requires]\nwindowManager = "hyprland"\n\n[shell]', 1))
-        row = json.loads(generate_category(self.root, "barstyles")[self.root / "barstyles/registry.json"])["barstyles"][0]
+        row = json.loads(generate_category(self.root, "subshells")[self.root / "subshells/registry.json"])["subshells"][0]
         self.assertEqual(row["windowManager"], "hyprland")
 
     def test_declaring_another_window_manager_still_fails(self) -> None:
         self.toml.write_text(self.toml.read_text().replace("\n[shell]", '\n[requires]\nwindowManager = "niri"\n\n[shell]', 1))
         with self.assertRaisesRegex(CatalogueError, "calls hyprland directly"):
-            generate_category(self.root, "barstyles")
+            generate_category(self.root, "subshells")
 
     def test_allowlist_entry_passes_and_stale_entries_fail(self) -> None:
         self.allow(self.entry())
         build(self.root, [], check=False)
         self.assertEqual(build(self.root, [], check=True), [])
         self.allow(self.entry(), self.entry(check="timer", key="Timer@1", reason="Clock."))
-        with self.assertRaisesRegex(CatalogueError, "entry barstyles/hypr-bar timer qml/Scene.qml Timer@1 matches nothing; remove it"):
-            generate_category(self.root, "barstyles")
-        self.allow(self.entry(), self.entry(item="barstyles/gone"))
-        with self.assertRaisesRegex(CatalogueError, "names 'barstyles/gone', which is not a subshell or bar style"):
+        with self.assertRaisesRegex(CatalogueError, "entry subshells/hypr-bar timer qml/bar/Main.qml Timer@1 matches nothing; remove it"):
+            generate_category(self.root, "subshells")
+        self.allow(self.entry(), self.entry(item="subshells/gone"))
+        with self.assertRaisesRegex(CatalogueError, "names 'subshells/gone', which is not a subshell"):
             build(self.root, [], check=False)
 
     def test_allowlist_entries_need_a_reason(self) -> None:
         self.allow(self.entry(reason=" "))
         with self.assertRaisesRegex(CatalogueError, r"entries\[0\]: every field is a non-empty string"):
-            generate_category(self.root, "barstyles")
+            generate_category(self.root, "subshells")
 
     def test_ungated_timer_fails_until_gated(self) -> None:
         self.allow(self.entry())
         self.scene.write_text(self.scene.read_text().replace(
             'color: "transparent"', 'color: "transparent"\n    Timer { interval: 100; repeat: true; running: true }', 1))
         with self.assertRaisesRegex(CatalogueError, r"repeating Timer with running: true; gate it on visibility or activity"):
-            generate_category(self.root, "barstyles")
+            generate_category(self.root, "subshells")
         self.scene.write_text(self.scene.read_text().replace("running: true }", "running: parent.visible }", 1))
-        generate_category(self.root, "barstyles")
+        generate_category(self.root, "subshells")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
   "schema": 1,
   "entries": [
     {
-      "item": "barstyles/chroma",
+      "item": "subshells/chroma",
       "check": "timer",
       "file": "qml/components/ClockModule.qml",
       "key": "Timer@1",
@@ -65,14 +65,14 @@
       "reason": "500 ms playback-position read from the in-process mpv player; runs only while a YouTube Music track is loaded."
     },
     {
-      "item": "barstyles/karuma",
+      "item": "subshells/karuma",
       "check": "timer",
       "file": "qml/KarumaHub.qml",
       "key": "Timer@1",
       "reason": "1 s clock in the hub's Clock section; the hub exists only while it is open (Loader active: root.hubOpen)."
     },
     {
-      "item": "barstyles/lumania",
+      "item": "subshells/lumania",
       "check": "timer",
       "file": "qml/island/Island.qml",
       "key": "Timer@1",
@@ -156,14 +156,14 @@
       "reason": "Weather refresh every refreshMinutes (default 15 min)."
     },
     {
-      "item": "barstyles/qsbar",
+      "item": "subshells/qsbar",
       "check": "timer",
       "file": "qml/Theme.qml",
       "key": "Timer@1",
       "reason": "AI usage labels refresh: 5 s while the usage module is visible, 30 s otherwise, scaled by Ryoku.Perf.pollFactor."
     },
     {
-      "item": "barstyles/qsbar",
+      "item": "subshells/qsbar",
       "check": "timer",
       "file": "qml/Theme.qml",
       "key": "Timer@2",

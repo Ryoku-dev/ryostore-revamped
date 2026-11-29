@@ -24,7 +24,7 @@ def make_port(parent):
     spec.loader.exec_module(scaffold)
     root, upstream = parent / "port", parent / "source"
     root.mkdir(); upstream.mkdir()
-    (root / "barstyles").mkdir(); (root / "profiles").mkdir()
+    (root / "subshells").mkdir()
     shutil.copytree(REPO / "templates", root / "templates")
     shutil.copytree(REPO / "schema", root / "schema")
     item = scaffold.scaffold(root, "subshell", "new-shell")
@@ -97,8 +97,7 @@ class PipelineTest(unittest.TestCase):
             parent = Path(folder)
             root, upstream = parent / "port", parent / "source"
             root.mkdir(); upstream.mkdir()
-            (root / "barstyles").mkdir()
-            (root / "profiles").mkdir()
+            (root / "subshells").mkdir()
             shutil.copytree(REPO / "templates", root / "templates")
             shutil.copytree(REPO / "schema", root / "schema")
             item = scaffold.scaffold(root, "subshell", "new-shell")

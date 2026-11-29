@@ -122,3 +122,7 @@ reuse shared helpers, and keep its settings beside it. See [tests/README.md](tes
 for reproducible checks and [screenshots/README.md](screenshots/README.md) for capture provenance.
 
 GPL-3.0-only; see PROVENANCE.txt and the included asset licences.
+
+The optional keyring JSON now uses `$XDG_STATE_HOME/ryoku/subshells/imi/keyring.json`.
+The migration copies an older category-state file atomically with private permissions
+only when the canonical file is absent, retaining the original.

@@ -1,8 +1,12 @@
 from pathlib import Path
 import sys
+import subprocess
+import tempfile
+import shutil
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from ryostore_tools.keybinding_review import contribution_problems
 from ryostore_tools.keybindings import RESERVED, normalize_chord, ledger_problems, binding_inventory, reviewed_source
 
 
@@ -64,6 +68,15 @@ class KeybindingTests(unittest.TestCase):
         rows = binding_inventory("mango/keybinds.conf", content)
         self.assertEqual([r["chord"] for r in rows], ["SUPER+W", "SUPER+CTRL+UP", "PRINT"])
 
+    def test_qml_loop_increment_is_not_a_global_keybinding(self):
+        content = b'function update(entries) {\n for (let j = 0; j < entries.length; ++j) {\n }\n}\n'
+        self.assertEqual(binding_inventory("Storage.qml", content), [])
+
+    def test_kdl_chord_with_attributes_is_still_inventoried(self):
+        rows = binding_inventory("binds.kdl", b'Mod+Shift+Print hotkey-overlay-title=null { screenshot; }\n')
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["chord"], "SUPER+SHIFT+PRINT")
+
     def test_empty_inventory_cannot_approve_sway_or_mango_binding_sources(self):
         import hashlib
         defaults = [dict(id=v["id"], chord=k, command=v["command"], status="platform", reason="Ryoku action") for k, v in RESERVED.items()]
@@ -71,6 +84,34 @@ class KeybindingTests(unittest.TestCase):
             with self.subTest(path=path):
                 ledger = {"schema": 1, "sources": [{"path": path, "sha256": hashlib.sha256(data).hexdigest(), "inventory": []}], "bindings": defaults}
                 self.assertFalse(reviewed_source(ledger, path, data))
+
+
+class CategoryMoveShortcutTests(unittest.TestCase):
+    def test_unchanged_shortcuts_keep_their_review_identity_when_moved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def git(*args):
+                return subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, text=True).stdout.strip()
+            git("init")
+            git("config", "user.name", "Test")
+            git("config", "user.email", "test@example.com")
+            old = root / "barstyles/sample"
+            (old / "qml").mkdir(parents=True)
+            (old / "item.toml").write_text('id = "sample"\n')
+            (old / "qml/Main.qml").write_text('Shortcut { sequence: "Ctrl+U" }\n')
+            git("add", ".")
+            git("commit", "-m", "Original")
+            base = git("rev-parse", "HEAD")
+            (root / "subshells").mkdir()
+            shutil.move(old, root / "subshells/sample")
+            git("add", "-A")
+            git("commit", "-m", "Move")
+            self.assertEqual(contribution_problems(root, base), [])
+            path = root / "subshells/sample/qml/Main.qml"
+            path.write_text('Shortcut { sequence: "Ctrl+Y" }\n')
+            git("add", "-A")
+            git("commit", "-m", "Change shortcut")
+            self.assertIn("add data/keybindings.json", "\n".join(contribution_problems(root, base)))
 
 
 if __name__ == "__main__":

@@ -26,6 +26,7 @@ def prepare_settings(source, target):
 def preserve_state(source, target):
     if target.exists() or not source.is_file():
         return
+    target.parent.mkdir(parents=True, exist_ok=True)
     descriptor, name = tempfile.mkstemp(prefix=".imi-state-", dir=target.parent)
     staging = Path(name)
     try:
@@ -45,6 +46,7 @@ def main():
     target = config / "ryoku/subshells/imi"
     prepare_settings(config / "ryoku/barstyle-imi", target)
     preserve_state(state / "quickshell/states.json", target / "states.json")
+    preserve_state(state / "ryoku/barstyles/imi/keyring.json", state / "ryoku/subshells/imi/keyring.json")
 
 
 if __name__ == "__main__":

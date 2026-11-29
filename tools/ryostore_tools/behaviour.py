@@ -511,6 +511,6 @@ def behaviour_problems(label: str, window_manager: str, findings: list[Finding],
 
 def unknown_allowlist_items(allowlist: list[dict[str, Any]], labels: set[str]) -> list[str]:
     return [
-        f"{ALLOWLIST.as_posix()}: entry names {entry['item']!r}, which is not a subshell or bar style in this catalogue"
+        f"{ALLOWLIST.as_posix()}: entry names {entry['item']!r}, which is not a subshell in this catalogue"
         for entry in allowlist if entry["item"] not in labels
     ]

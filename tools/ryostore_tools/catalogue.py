@@ -12,17 +12,15 @@ from typing import Any
 from .behaviour import BehaviourError, behaviour_problems, compositor_findings, load_allowlist, scanned_files, timer_process_findings, unknown_allowlist_items
 from .images import preview_problem
 from .imports import reserved
-from .jsonschema import SchemaError, validate as validate_schema
 from .layout import layout_problems
 from . import measurements
 from .measurements import MeasurementError
-from .profiles import profile_problems
 from .security import SecurityError, payload_files, safe_relative, screen_item
 from .keybindings import item_keybinding_problems
 
 
-CATEGORIES = ("subshells", "barstyles", "profiles")
-SHELL_CATEGORIES = {"subshells", "barstyles"}
+CATEGORIES = ("subshells",)
+SHELL_CATEGORIES = {"subshells"}
 ID_PATTERN = re.compile(r"^[a-z][a-z0-9-]{1,30}$")
 WIDGET_ID_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_-]*$")
 SEMVER_PATTERN = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$")
@@ -226,7 +224,7 @@ class _Item:
 
     def shell(self, metadata: dict[str, Any]) -> dict[str, Any]:
         shell = self.table(metadata, "shell")
-        self.known_keys(shell, {"entry", "barEntry", "barScreenshots", "subshellOwns", "frameHost", "owns", "ownsSetting", "env", "modules", "settings", "standaloneBar", "preset"}, "shell")
+        self.known_keys(shell, {"entry", "barEntry", "barScreenshots", "subshellOwns", "frameHost", "owns", "ownsSetting", "env", "modules", "settings", "standaloneBar", "componentsOnly", "preset"}, "shell")
         bar_screenshots = self.strings(shell, "barScreenshots", optional=True, label="shell")
         for screenshot in bar_screenshots:
             self.path("shell.barScreenshots", screenshot, under="screenshots")
@@ -241,14 +239,19 @@ class _Item:
         standalone_bar = shell.get("standaloneBar", False)
         if not isinstance(standalone_bar, bool):
             raise _error(self.toml, "shell.standaloneBar", "expected a boolean")
+        components_only = shell.get("componentsOnly", False)
+        if not isinstance(components_only, bool):
+            raise _error(self.toml, "shell.componentsOnly", "expected a boolean")
+        if components_only and (not standalone_bar or bar_entry or subshell_owns):
+            raise _error(self.toml, "shell.componentsOnly", "requires an independent bar and no full-desktop entry or ownership")
         preset = self.table(shell, "preset", optional=True)
         self.known_keys(preset, {"launcher", "dock"}, "shell.preset")
         provided = self.contributions(metadata)
         for kind, value in preset.items():
             if not isinstance(value, str) or value not in {row["id"] for row in provided[kind]}:
                 raise _error(self.toml, f"shell.preset.{kind}", "selection is not provided by this item")
-        if preset and self.category != "subshells":
-            raise _error(self.toml, "shell.preset", "only subshells declare a complete preset")
+        if preset and components_only:
+            raise _error(self.toml, "shell.preset", "component-only packages do not declare a full preset")
         entry = self.string(shell, "entry", label="shell")
         self.path("shell.entry", entry, under="qml")
         if bar_entry == entry:
@@ -302,6 +305,8 @@ class _Item:
         requires_subshell = settings.get("requiresSubshell", False)
         if not isinstance(requires_subshell, bool):
             raise _error(self.toml, "shell.settings.requiresSubshell", "expected a boolean")
+        if requires_subshell and components_only:
+            raise _error(self.toml, "shell.settings.requiresSubshell", "component-only packages have no full-desktop mode")
         if requires_subshell:
             normalized_settings["requiresSubshell"] = True
         if bool(normalized_settings["ipc"]) != bool(normalized_settings["call"]):
@@ -322,6 +327,8 @@ class _Item:
         }
         if standalone_bar:
             result["standaloneBar"] = True
+        if components_only:
+            result["componentsOnly"] = True
         if bar_entry:
             result["barEntry"] = bar_entry
         if bar_screenshots:
@@ -332,31 +339,8 @@ class _Item:
             result["preset"] = dict(preset)
         return result
 
-    def profile(self, metadata: dict[str, Any]) -> list[str]:
-        self.path("profile", "profile.json")
-        label = f"{self.label}/profile.json"
-        try:
-            profile = json.loads((self.directory / "profile.json").read_text(encoding="utf-8"))
-            schema = json.loads((self.repo_root / "schema" / "profile.schema.json").read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
-            raise CatalogueError(f"{label}: cannot read the profile or schema/profile.schema.json: {error}") from error
-        try:
-            validate_schema(profile, schema, label=label)
-        except SchemaError as error:
-            raise CatalogueError(str(error)) from error
-        return profile_problems(self.repo_root, self.directory, label, metadata, profile)
-
-    def raw_profile(self) -> object:
-        try:
-            return json.loads((self.directory / "profile.json").read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-            return None
-
     def build(self) -> BuiltItem:
-        problems = layout_problems(
-            self.category, self.directory, self.label,
-            self.raw_profile() if self.category == "profiles" else None,
-        )
+        problems = layout_problems(self.category, self.directory, self.label)
         if self.category in SHELL_CATEGORIES:
             problems.extend(f"{self.label}/data/keybindings.json: {p}" for p in item_keybinding_problems(self.directory))
             if (self.directory / "data/upstream/integration.json").exists():
@@ -436,19 +420,8 @@ class _Item:
         window_manager = self.string(requires, "windowManager", optional=True, label="requires")
         reason = self.string(requires, "reason", optional=True, label="requires")
 
-        shell_block: dict[str, Any] | None = None
+        shell_block = self.shell(metadata)
         problems: list[str] = []
-        if self.category in SHELL_CATEGORIES:
-            shell_block = self.shell(metadata)
-        else:
-            for key in ("shell", "provides", "lifecycle", "runtime"):
-                if key in metadata:
-                    raise _error(self.toml, key, "profiles cannot declare shell fields")
-            if qml_modules:
-                raise _error(self.toml, "requires.qmlModules", "profiles carry no QML")
-            if official is not True:
-                raise _error(self.toml, "official", "profiles must set official = true")
-            problems = self.profile(metadata)
 
         files = payload_files(self.directory, self.label)
         gate = (shell_block["modules"], qml_modules) if shell_block else None
@@ -529,10 +502,14 @@ class _Item:
                 entry["metadata"] = measurements.registry_metadata(measured)
             if shell_block.get("standaloneBar"):
                 entry.setdefault("metadata", {})["standaloneBar"] = True
+            if shell_block.get("componentsOnly"):
+                entry.setdefault("metadata", {})["componentsOnly"] = True
         return BuiltItem(self.category, item_id, self.directory, listed, manifest_raw, entry, tuple(notes)), problems
 
 
 def load_item(repo_root: Path, category: str, item_dir: Path) -> BuiltItem:
+    if category not in CATEGORIES:
+        raise CatalogueError(f"unsupported category {category!r}; shell content belongs in subshells/")
     return _Item(repo_root, category, item_dir).build()
 
 
@@ -584,6 +561,9 @@ def selected_categories(repo_root: Path, selectors: list[str]) -> list[str]:
 def build(repo_root: Path, selectors: list[str], *, check: bool, notes: list[str] | None = None) -> list[Path]:
     """Validate and write generated files. Missing or stale measurements fail `check`; otherwise they
     are appended to `notes` and the registry row goes without resource metadata."""
+    for retired in ("barstyles", "profiles"):
+        if (repo_root / retired).exists():
+            raise CatalogueError(f"{retired}/ is retired; keep shell content in subshells/")
     outputs: dict[Path, bytes] = {}
     errors: list[str] = []
     measurement_notes: list[str] = []
@@ -612,5 +592,6 @@ def build(repo_root: Path, selectors: list[str], *, check: bool, notes: list[str
     if notes is not None:
         notes.extend(measurement_notes)
     for path in stale:
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(outputs[path])
     return stale

@@ -5,7 +5,7 @@ Python 3.11 or newer runs the catalogue tools. Native checks also need the curre
 Ryoku v2 Hyperion checkout and its packaged QML dependencies.
 
 1. Create a local branch and scaffold an item:
-   `python3 tools/new.py subshell my-desktop` (or `barstyle my-bar`, `profile my-profile`).
+   `python3 tools/new.py subshell my-desktop` (add `--bar-only` for a bar without a complete preset).
    New shell templates start unlisted. Replace the sample preview and author details.
 2. Follow [the modular subshell guide](docs/modular-subshells.md) to build a new
    design, or [the porting walkthrough](docs/porting.md) to bring existing code.
@@ -19,8 +19,8 @@ Ryoku v2 Hyperion checkout and its packaged QML dependencies.
    Preserve Ryoku's wallpaper, clipboard, control-menu and Hub actions.
 4. Capture real, readable previews using [the showcase guide](docs/showcases.md).
    Every supplied component needs its own images; a wallpaper alone is not a preview.
-5. Bump `version`, run `python3 tools/build.py <category>/<id>`, then
-   `python3 tools/test.py <category>/<id>`. Run tooling tests with
+5. Bump `version`, run `python3 tools/build.py subshells/<id>`, then
+   `python3 tools/test.py subshells/<id>`. Run tooling tests with
    `python3 -m unittest discover -s tests -p 'test_*.py'`.
    Generated manifests and registries belong in the change; never hand-edit them.
 6. Include native load/show/hide/unload and mixed-selection evidence, source and
@@ -33,7 +33,7 @@ Ryoku v2 Hyperion checkout and its packaged QML dependencies.
 
 Ryoku ships Kairos and Orpheus. Their implementations stay in Ryoku. Optional
 subshells live here. Nacre, Obi, Sumi, legacy rices, Ryotunes skins, decor/launcher
-art and software/tool installation bundles are retired offerings. Fastfetch
+art, account profiles and software/tool installation bundles are retired offerings. Fastfetch
 presets and emblems remain in the legacy catalogue under Decor; developer tools
 in this repository are maintained tooling, not products to install.
 

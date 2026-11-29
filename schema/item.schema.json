@@ -285,6 +285,11 @@
             "type": "string",
             "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
           }
+        },
+        "componentsOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "The item supplies independent components only, without a full desktop preset."
         }
       }
     },

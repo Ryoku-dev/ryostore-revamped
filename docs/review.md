@@ -16,8 +16,7 @@
 - `preview.webp` is a 1920x1080 WebP; every referenced file exists inside the item; desktop-widget rosters are arrays of valid records;
 - the import gate ([shells.md](shells.md#imports)): module imports are platform, own or declared modules, `qs` is never used, relative imports and `.js` includes stay inside the item, and an unqualified `shell.services` import does not collide with a local type;
 - the security screen: no symlinks or special files, no compiled executables, no private keys or tokens, no privilege escalation in shell scripts, file count and size limits;
-- profiles: `profile.json` matches `schema/profile.schema.json` and `item.toml`, needs `pacman`, `expand`, `seedOnce` and the rice exist in `home/`, no duplicate components, capabilities or environment keys, no forbidden environment keys, and `storeItems` name listed items in this catalogue;
-- the behaviour checks below, for subshells and bar styles;
+- the behaviour checks below, for subshells;
 - `measurements/<id>.json`: a valid record whose tier matches its delta, measured for the item's current version, with no leftover processes; required for every listed item whose downloads are not paused, and no record without an item.
 
 Every message names the file and the field or line.

@@ -473,7 +473,7 @@ def installed_items(index: dict[str, Any]) -> list[dict[str, Any]]:
 def listed_items(root: Path) -> list[tuple[str, str, str]]:
     """(category, id, version) of every listed shell item whose downloads are not paused."""
     rows: list[tuple[str, str, str]] = []
-    for category in ("subshells", "barstyles"):
+    for category in ("subshells",):
         registry = json.loads(_read(root / category / "registry.json") or "{}")
         rows.extend((category, row["id"], row["version"]) for row in registry.get(category, []) if not row.get("downloadPaused"))
     return rows

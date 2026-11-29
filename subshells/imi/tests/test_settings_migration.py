@@ -45,6 +45,19 @@ class SettingsMigration(unittest.TestCase):
         self.assertEqual((self.new/"states.json").read_text(),'{"private":true}')
         self.assertEqual(source.read_text(),original)
 
+    def test_keyring_state_is_copied_without_overwriting_or_removing_secrets(self):
+        source=self.state/"ryoku/barstyles/imi/keyring.json"
+        target=self.state/"ryoku/subshells/imi/keyring.json"
+        source.parent.mkdir(parents=True)
+        source.write_bytes(b'{"data":{"lyrics":"private"}}')
+        self.migrate()
+        self.assertEqual(target.read_bytes(),source.read_bytes())
+        self.assertEqual(target.stat().st_mode & 0o777,0o600)
+        target.write_bytes(b'{"data":{"lyrics":"new"}}')
+        self.migrate()
+        self.assertEqual(target.read_bytes(),b'{"data":{"lyrics":"new"}}')
+        self.assertTrue(source.exists())
+
     def test_fresh_install_creates_only_the_canonical_directory(self):
         self.migrate()
         self.assertTrue(self.new.is_dir())

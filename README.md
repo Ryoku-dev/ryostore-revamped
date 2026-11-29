@@ -1,6 +1,6 @@
 # Ryostore
 
-The catalogue Ryoku 2.0 installs subshells, bar styles and official account profiles from. Every item is one folder with its source, metadata, licence, preview, tests and a generated manifest. Ryoku itself ships only the Orpheus and Kairos subshells; everything else lives here.
+The subshell catalogue for Ryoku v2 Hyperion. Every item is one folder with its source, metadata, licence, preview, tests and a generated manifest. Ryoku itself ships only the Orpheus and Kairos subshells; everything else lives here.
 
 New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/items.md). For independent parts and the modular component contract, see [docs/modular-subshells.md](docs/modular-subshells.md). To run a store of your own that Ryoku users can add next to this one, read [docs/host-a-store.md](docs/host-a-store.md).
 
@@ -8,12 +8,10 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/ite
 
 | Path | What it is |
 |---|---|
-| `subshells/<id>/` | one folder per subshell: a complete shell look (bar, panels, settings) |
-| `barstyles/<id>/` | one folder per bar style: a bar design |
-| `profiles/<id>/` | one folder per official account profile |
-| `<category>/registry.json` | generated list of the category's listed items |
-| `templates/subshell/`, `templates/barstyle/`, `templates/profile/` | starters `tools/new.py` copies |
-| `schema/item.schema.json`, `schema/profile.schema.json` | schemas for `item.toml` and `profile.json` |
+| `subshells/<id>/` | one folder per item, with its real bar, dock, launcher, widgets and extras |
+| `subshells/registry.json` | the single generated catalogue |
+| `templates/subshell/` | the one starter; `--bar-only` keeps only its independent bar |
+| `schema/item.schema.json` | schema for item metadata |
 | `tools/build.py` | validates items, writes manifests and registries; `--check` fails when stale or when a measurement is missing |
 | `tools/new.py` | scaffolds an item from a template |
 | `tools/test.py` | runs every item's own tests |
@@ -22,19 +20,45 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/ite
 | `tools/measure.py` | measures each installed item against Orpheus inside a Ryoku desktop and writes `measurements/<id>.json` |
 | `tools/behaviour-allowlist.json` | reviewed exceptions to the compositor, Timer and Process checks ([review.md](docs/review.md#behaviour-checks)) |
 | `tools/platform.json` | the QML modules and `shell.services` names Ryoku provides to items |
-| `measurements/` | one resource record per subshell and bar style; its tier and delta go into the registry ([items.md](docs/items.md#resource-measurements)) |
+| `measurements/` | one resource record per subshell; its tier and delta go into the registry ([items.md](docs/items.md#resource-measurements)) |
 | `tests/` | tests for the tooling |
-| `docs/` | [items.md](docs/items.md) (`item.toml` and folder layout), [shells.md](docs/shells.md) (writing subshells and bar styles), [profiles.md](docs/profiles.md), [paths.md](docs/paths.md), [review.md](docs/review.md), [host-a-store.md](docs/host-a-store.md) (hosting a store users can add) |
+| `docs/` | [items.md](docs/items.md) (`item.toml` and folder layout), [shells.md](docs/shells.md) (component contracts), [paths.md](docs/paths.md), [review.md](docs/review.md), [host-a-store.md](docs/host-a-store.md) (hosting a store users can add) |
 | `.github/workflows/check.yml` | the one CI check; item-owned workflows are named `<id>-*.yml` |
+
+## One item, independent parts
+
+```text
+subshells/<id>/
+├── item.toml
+├── README.md
+├── LICENSE
+├── preview.webp
+├── screenshots/
+├── qml/
+│   ├── bar/
+│   ├── dock/          # only when implemented
+│   ├── launcher/      # only when implemented
+│   ├── extras/        # full-desktop features, when present
+│   └── shared/
+├── data/              # assets and shortcut ledger
+├── bin/               # owned scripts, when needed
+└── tests/
+```
+
+Full presets and packages supplying only independent components share this tree.
+`[shell] componentsOnly = true` marks an item without a full desktop preset;
+`standaloneBar = true` makes its bar available in Appearance. Users choose full
+presets in Desktop > Subshells and mix individual parts in Appearance. No second
+category, duplicate source tree or duplicate starter is needed.
 
 ## Paths
 
 | What | Where |
 |---|---|
 | Shipped subshell (Ryoku package) | `/usr/share/ryoku/config/quickshell/shell/subshells/<id>/`, materialized to `~/.config/quickshell/shell/subshells/<id>/` |
-| Installed store item (packed) | `$XDG_DATA_HOME/ryoku/<category>/<id>/bundle.tar.gz` |
-| Receipt | `$XDG_STATE_HOME/ryoku/store/<category>/<id>.json` |
-| Unpacked while in use | `$XDG_STATE_HOME/ryoku/store/unpacked/<category>/<id>/<digest>/` (mirrors the repo item folder) |
+| Installed store item (packed) | `$XDG_DATA_HOME/ryoku/subshells/<id>/bundle.tar.gz` |
+| Receipt | `$XDG_STATE_HOME/ryoku/store/subshells/<id>.json` |
+| Unpacked while in use | `$XDG_STATE_HOME/ryoku/store/unpacked/subshells/<id>/<digest>/` (mirrors the repo item folder) |
 | QML module links while in use | `$XDG_STATE_HOME/ryoku/store/qml/<module>` -> `<unpacked>/qml/<module>` |
 | Shells index the shell, Hub and daemon read | `$XDG_STATE_HOME/ryoku/store/shells.json` |
 | Selections | `~/.config/ryoku/shell.json` `barStyle`, `dock.design`; `~/.config/ryoku/launcher.json` `variant`; `~/.config/ryoku/widgets.json` desktop widget keys |
@@ -43,12 +67,12 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/ite
 
 ## From repo folder to Loader
 
-Take `barstyles/qsbar/` with `[shell] entry = "qml/Scene.qml"`:
+Take `subshells/qsbar/` with `[shell] entry = "qml/bar/Main.qml"`:
 
-1. **Repo folder.** `barstyles/qsbar/` holds `item.toml`, `qml/`, `bin/`, `data/` and the rest. `tools/build.py` lists every file in `barstyles/qsbar/manifest.json` and adds a row to `barstyles/registry.json`.
-2. **Packed bundle.** `ryostore install barstyles qsbar` downloads the files the manifest lists, checks each hash, stores them as `~/.local/share/ryoku/barstyles/qsbar/bundle.tar.gz` and writes the receipt `~/.local/state/ryoku/store/barstyles/qsbar.json`. Nothing is unpacked or loaded yet.
-3. **Unpacked folder.** Once `shell.json` says `"barStyle": "qsbar"` (or a selection names one of the item's contributions), `ryostore internal shells-sync` verifies the bundle and unpacks it to `~/.local/state/ryoku/store/unpacked/barstyles/qsbar/<digest>/`, the same tree as the repo folder. Each `[shell] modules` root gets a link in `~/.local/state/ryoku/store/qml/`.
-4. **shells.json.** The same sync writes `~/.local/state/ryoku/store/shells.json`: every installed and shipped item, with `entry` set to `<unpacked>/qml/Scene.qml`, `inUse`, `prepared`, its contributions, and the active item's `activeOwns`.
+1. **Repo folder.** `subshells/qsbar/` holds `item.toml`, `qml/`, `bin/`, `data/` and the rest. `tools/build.py` lists every file in `subshells/qsbar/manifest.json` and adds a row to `subshells/registry.json`.
+2. **Packed bundle.** `ryostore install subshells qsbar` downloads the files the manifest lists, checks each hash, stores them as `~/.local/share/ryoku/subshells/qsbar/bundle.tar.gz` and writes the receipt `~/.local/state/ryoku/store/subshells/qsbar.json`. Nothing is unpacked or loaded yet.
+3. **Unpacked folder.** Once `shell.json` says `"barStyle": "qsbar"` (or a selection names one of the item's contributions), `ryostore internal shells-sync` verifies the bundle and unpacks it to `~/.local/state/ryoku/store/unpacked/subshells/qsbar/<digest>/`, the same tree as the repo folder. Each `[shell] modules` root gets a link in `~/.local/state/ryoku/store/qml/`.
+4. **shells.json.** The same sync writes `~/.local/state/ryoku/store/shells.json`: every installed and shipped item, with `entry` set to `<unpacked>/qml/bar/Main.qml`, `inUse`, `prepared`, its contributions, and the active item's `activeOwns`.
 5. **Loader.** The shell's `Shells` singleton reads `shells.json`; the bar Loader's source is the active item's `entry`. Contributions load the same way through `Shells.contributions(kind)`. Switching away restarts the shell under the reload cover and prunes the unpacked folder and links.
 
 Shipped Orpheus and Kairos skip steps 1 to 3: their `shells.json` paths are relative to the shell config root.

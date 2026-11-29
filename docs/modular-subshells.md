@@ -1,6 +1,7 @@
 # Build a modular subshell
 
-A subshell is a complete desktop preset assembled from independent parts. Users
+A subshell package contains its independently usable parts and, when supplied,
+a complete desktop preset. Users
 install one package, then can use its bar with somebody else's launcher or dock.
 The package owns its source; Ryoku owns generic hosts, desktop services and the
 user's selections. Kairos and Orpheus remain shipped in Ryoku. Caelestia remains
@@ -46,7 +47,10 @@ actual map in the README; do not preserve empty component folders.
 
 ## Decide whether to split
 
-A bar remains a barstyle when it only draws a bar and its own panels. An actual
+Every item lives under `subshells/<id>/`, including designs that only draw a bar
+and attached panels. Those set `[shell] componentsOnly = true` and
+`standaloneBar = true`; they omit a full preset. Scaffold one with
+`python3 tools/new.py subshell my-bar --bar-only`. An actual
 searchable app launcher can be a launcher contribution. An application strip
 that works without the bar can be a dock contribution. A panel's row of shortcut
 icons alone is not a separate dock. Shima has a bar, dock, launcher and desktop
@@ -180,7 +184,7 @@ namespaces such as Shima's `inir` remain compatibility keys until a deliberate
 shared migration replaces them. Folder cleanup must not discard user settings.
 
 Category moves preserve item IDs. The Store verifies the old packed receipt
-before migrating barstyle installations to subshells, then removes the old
+before migrating installations from the retired category into subshells, then removes the old
 receipt only after the new installation is complete. Never delete or silently
 replace a locally modified payload. Keep selection, application and installation
 as separate transactions.

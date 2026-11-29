@@ -2,11 +2,11 @@
 
 Every item has one hand-written `item.toml`. Start it with `#:schema ../../schema/item.schema.json` so Taplo and Even Better TOML complete fields from [`schema/item.schema.json`](../schema/item.schema.json).
 
-After any change run `python3 tools/build.py <category>/<id>`. It validates the item and writes its `manifest.json` and the category's `registry.json`; never edit either by hand. `python3 tools/build.py --check` validates every item and fails when a generated file is stale. Errors name the file and the field or line, for example `barstyles/chroma/item.toml:shell.owns: ...` or `barstyles/chroma/qml/Scene.qml:4: ...`.
+After any change run `python3 tools/build.py subshells/<id>`. It validates the item and writes its `manifest.json` and the category's `registry.json`; never edit either by hand. `python3 tools/build.py --check` validates every item and fails when a generated file is stale. Errors name the file and the field or line, for example `subshells/chroma/item.toml:shell.owns: ...` or `subshells/chroma/qml/Scene.qml:4: ...`.
 
 ## Folder layout
 
-The top level of a subshell or bar style may contain only:
+The top level of a subshell may contain only:
 
 | Entry | Holds |
 |---|---|
@@ -20,8 +20,6 @@ The top level of a subshell or bar style may contain only:
 | `data/` | every other payload the item's scripts or QML read: configs, themes, patches, fonts |
 | `tests/` | item tests |
 | `manifest.json` | generated |
-
-A profile may contain `item.toml`, `profile.json`, `README.md`, `LICENSE`, `NOTICE`, `PROVENANCE.txt`, `preview.webp`, `screenshots/`, `home/`, the generated `manifest.json`, and `assets/` only when a string in `profile.json` starts with `assets/`.
 
 Anything else fails the build. So do symlinks, special files, compiled executables, private keys and tokens, `sudo`/`doas`/`su`/`pkexec` in shell scripts, more than 4096 files, a file over 256 MiB, or an item over 512 MiB.
 
@@ -41,7 +39,7 @@ Anything else fails the build. So do symlinks, special files, compiled executabl
 | `accent`, `surface` | no | `#rrggbb` Store colours; default `#7aa2f7` and `#101010` |
 | `preview` | no | default `preview.webp`; must be a 1920x1080 WebP |
 | `screenshots` | no | paths under `screenshots/` |
-| `official` | profiles | profiles must set `true`; shell items may set it for Ryoku-maintained items |
+| `official` | no | Ryoku-maintained item |
 | `listed` | no | default `true`. `false` keeps the item in the repo while it waits for review: it is validated and gets a manifest, but is left out of `registry.json`, so the Store cannot list or install it. |
 | `downloadPaused` | no | default `false`. `true` pauses downloads: the item stays visible in the Store but cannot be installed, and existing installs stay removable. |
 | `downloadPauseReason` | with `downloadPaused` | non-empty text the Store shows while paused |
@@ -57,13 +55,14 @@ Anything else fails the build. So do symlinks, special files, compiled executabl
 
 ## Shell fields
 
-Subshells and bar styles require `[shell]`:
+All items require `[shell]`:
 
 | Field | Meaning |
 |---|---|
 | `entry` | the Scene, under `qml/` (normally `qml/Scene.qml`) |
 | `barEntry` | optional separate bar entry under `qml/`; then `entry` contains only full-subshell extras |
 | `subshellOwns` | optional owned surfaces belonging to full-subshell extras; requires `barEntry` |
+| `componentsOnly` | `true` when the package supplies independent components without a full desktop preset; requires `standaloneBar`, excludes `barEntry`, `subshellOwns`, `preset` and subshell-only settings |
 | `standaloneBar` | opt into Appearance > Bar after the bar works independently |
 | `preset` | optional table selecting this item's declared `dock` and `launcher` contribution ids when the full subshell is applied |
 | `frameHost` | `each`: one Scene per monitor; `primary`: one Scene on the primary output |
@@ -120,7 +119,7 @@ entry = "qml/launcher/Main.qml"
 preview = "qml/launcher/Preview.qml"
 ```
 
-## Bar style example
+## Independent bar example
 
 ```toml
 #:schema ../../schema/item.schema.json
@@ -138,7 +137,9 @@ upstream = "https://example.org/thin-line"
 qmlModules = ["org.kde.syntaxhighlighting"]
 
 [shell]
-entry = "qml/Scene.qml"
+entry = "qml/bar/Main.qml"
+componentsOnly = true
+standaloneBar = true
 frameHost = "each"
 owns = []
 modules = []
@@ -147,36 +148,15 @@ modules = []
 palette = "bin/palette"
 ```
 
-## Profile example
-
-```toml
-#:schema ../../schema/item.schema.json
-id = "student"
-name = "Student"
-version = "1.0.0"
-summary = "A focused study account"
-description = "A separate account with a declared study tool set."
-license = "GPL-3.0-or-later"
-authors = ["Ryoku Team"]
-tags = ["study"]
-official = true
-
-[requires]
-packageManagers = ["pacman"]
-reason = "Profiles need Arch or CachyOS."
-```
-
-Profiles cannot declare `[shell]`, `[provides]`, `[lifecycle]`, `[runtime]` or `qmlModules`. See [profiles.md](profiles.md) for `profile.json`.
-
 ## Generated output
 
-`manifest.json` lists every file in the item except itself, with the same item-relative `source` and `destination`, `sha256`, `mode` (`0755` when executable, else `0644`), `size` and `install: true`, under destination `ryoku/<category>/<id>`. Shell manifests add a `shell` object with the `[shell]`, `[provides]`, `[lifecycle]` and `[runtime]` tables, every roster embedded as `rosterRecords`.
+`manifest.json` lists every file in the item except itself, with the same item-relative `source` and `destination`, `sha256`, `mode` (`0755` when executable, else `0644`), `size` and `install: true`, under destination `ryoku/subshells/<id>`. Shell manifests add a `shell` object with the `[shell]`, `[provides]`, `[lifecycle]` and `[runtime]` tables, every roster embedded as `rosterRecords`.
 
-`<category>/registry.json` is `{"schema": 1, "<category>": [...]}` with one row per listed item, sorted by id. A row carries the Store fields above, `path` (`<category>/<id>`), `manifestSha256`, `requiresQmlModules` when set, and for shell items `provides`, the ids of its contributions by kind, and `metadata` with `resourceTier` and `resourceDelta` copied from the item's current measurement (below). JSON is written with sorted keys, two-space indent and a final newline.
+`subshells/registry.json` is `{"schema": 1, "subshells": [...]}` with one row per listed item, sorted by id. A row carries the Store fields above, `path` (`subshells/<id>`), `manifestSha256`, `requiresQmlModules` when set, and for shell items `provides`, the ids of its contributions by kind, and `metadata` with `resourceTier` and `resourceDelta` copied from the item's current measurement (below). JSON is written with sorted keys, two-space indent and a final newline.
 
 ## Resource measurements
 
-Every listed subshell and bar style whose downloads are not paused has a committed record `measurements/<id>.json`, measured for its current `version`. `tools/build.py --check` fails when a record is missing, was measured for an older version, names an item that does not exist, or lists processes the item left running; a plain build prints the same as warnings and leaves `metadata` out of the row until the record is current. Unlisted items need none.
+Every listed subshell whose downloads are not paused has a committed record `measurements/<id>.json`, measured for its current `version`. `tools/build.py --check` fails when a record is missing, was measured for an older version, names an item that does not exist, or lists processes the item left running; a plain build prints the same as warnings and leaves `metadata` out of the row until the record is current. Unlisted items need none.
 
 Records come from `tools/measure.py`, run inside a Ryoku desktop (a lab container, never a desktop someone is using) as the desktop user; [review.md](review.md#measuring-items) has the command. It selects Orpheus, then each installed item, with `ryoku-shell barstyle <id>`, waits until `shells.json` reports it active and in use, settles (90 s), and samples the `qs -c shell` process and its helper processes for a window (60 s): PSS from `smaps_rollup`, GPU memory (VRAM + GTT) from the DRM fdinfo, CPU from utime + stime, wakeups from context switches, and launches, the processes that appear under the shell or the daemon. Ten seconds after switching to the next item it lists every process the previous one started that is still running.
 

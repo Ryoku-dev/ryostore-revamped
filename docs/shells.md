@@ -142,7 +142,7 @@ What breaks the rule: work started from outside the item's Scene or contribution
 
 ## Tests
 
-Put item tests in `tests/`: `*.test.mjs` (run with `node --test`), `test_*.py` or `*.sh`. `python3 tools/test.py <category>/<id>` runs them.
+Put item tests in `tests/`: `*.test.mjs` (run with `node --test`), `test_*.py` or `*.sh`. `python3 tools/test.py subshells/<id>` runs them.
 
 ## Hyperion appearance and porting
 

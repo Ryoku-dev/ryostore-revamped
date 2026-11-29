@@ -40,20 +40,17 @@ class CommandTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp.cleanup()
 
-    def test_scaffold_fills_item_and_profile_identity(self) -> None:
-        destination = new_tool.scaffold(self.root, "profile", "new-profile")
+    def test_scaffold_fills_subshell_identity(self) -> None:
+        destination = new_tool.scaffold(self.root, "subshell", "new-shell")
         item = (destination / "item.toml").read_text(encoding="utf-8")
-        profile = (destination / "profile.json").read_text(encoding="utf-8")
-        self.assertIn('id = "new-profile"', item)
-        self.assertIn('name = "New Profile"', item)
-        self.assertIn('"id": "new-profile"', profile)
-        self.assertIn('"name": "New Profile"', profile)
+        self.assertIn('id = "new-shell"', item)
+        self.assertIn('name = "New Shell"', item)
 
     def test_scaffolded_items_pass_build(self) -> None:
-        for category in ("subshell", "barstyle", "profile"):
+        for category in ("subshell",):
             new_tool.scaffold(self.root, category, f"fresh-{category}")
         build(self.root, [], check=False)
-        for item_id in ("fresh-subshell", "fresh-barstyle"):
+        for item_id in ("fresh-subshell",):
             write_measurement(self.root, item_id, "0.1.0")
         build(self.root, [], check=False)
         self.assertEqual(build(self.root, [], check=True), [])
@@ -73,9 +70,9 @@ class CommandTests(unittest.TestCase):
                 self.assertNotIn('color: "#', source)
 
     def test_scaffold_refuses_existing_item(self) -> None:
-        new_tool.scaffold(self.root, "barstyles", "twice")
+        new_tool.scaffold(self.root, "subshells", "twice")
         with self.assertRaisesRegex(ValueError, "already exists"):
-            new_tool.scaffold(self.root, "barstyles", "twice")
+            new_tool.scaffold(self.root, "subshells", "twice")
 
     def test_long_subshell_names_produce_valid_distinct_components(self) -> None:
         import tomllib
@@ -95,7 +92,7 @@ class CommandTests(unittest.TestCase):
                 self.assertEqual(metadata["shell"]["preset"][kind], component_id)
 
     def test_runner_selects_supported_test_commands(self) -> None:
-        item = self.root / "barstyles/sample/tests"
+        item = self.root / "subshells/sample/tests"
         item.mkdir(parents=True)
         (item.parent / "item.toml").write_text('id = "sample"\n', encoding="utf-8")
         (item / "logic.test.mjs").write_text("", encoding="utf-8")
@@ -106,12 +103,12 @@ class CommandTests(unittest.TestCase):
 
     @mock.patch.object(test_tool.subprocess, "run")
     def test_runner_reports_item_failure(self, run: mock.Mock) -> None:
-        item = self.root / "barstyles/sample/tests"
+        item = self.root / "subshells/sample/tests"
         item.mkdir(parents=True)
         (item.parent / "item.toml").write_text('id = "sample"\n', encoding="utf-8")
         (item / "smoke.sh").write_text("", encoding="utf-8")
         run.return_value.returncode = 2
-        self.assertEqual(test_tool.run(self.root, ["barstyles/sample"]), 1)
+        self.assertEqual(test_tool.run(self.root, ["subshells/sample"]), 1)
 
 
 if __name__ == "__main__":

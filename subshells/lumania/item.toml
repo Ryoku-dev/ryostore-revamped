@@ -1,0 +1,33 @@
+id = "lumania"
+name = "Lumania"
+version = "1.1.1"
+summary = "Notches on a screen frame"
+description = "A thin desktop frame with dedicated notches for media, workspaces, tray, controls, wallpaper, search, and session actions."
+license = "MIT"
+authors = ["rover", "dodo986"]
+tags = ["frame", "notches", "workspaces", "media", "wallpaper"]
+upstream = "https://github.com/rover-001/lumania-shell"
+preview = "preview.webp"
+official = false
+
+downloadPaused = true
+downloadPauseReason = "lumania v2 migration awaits fresh resource measurements and owner testing."
+
+screenshots = ["screenshots/frame.webp", "screenshots/controls.webp", "screenshots/settings.webp", "screenshots/workspaces.webp"]
+
+[shell]
+componentsOnly = true
+standaloneBar = true
+barScreenshots = ["screenshots/frame.webp", "screenshots/controls.webp", "screenshots/settings.webp", "screenshots/workspaces.webp"]
+entry = "qml/bar/Main.qml"
+frameHost = "each"
+owns = []
+modules = []
+
+[shell.settings]
+ipc = "lumania"
+call = "settings"
+args = []
+
+[requires]
+qmlModules = ["Lithic"]

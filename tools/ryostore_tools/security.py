@@ -78,7 +78,7 @@ def payload_files(item_dir: Path, label: str) -> list[tuple[str, Path]]:
 
 
 def screen_item(item_dir: Path, label: str, files: list[tuple[str, Path]], modules: tuple[list[str], list[str]] | None) -> None:
-    """`modules` is (shell modules, requires.qmlModules) for shell items; profiles pass None and skip the import gate."""
+    """`modules` is (shell modules, requires.qmlModules) for shell items."""
     gate = ImportGate(item_dir, *modules) if modules is not None else None
     problems: list[str] = []
     for relative, path in files:

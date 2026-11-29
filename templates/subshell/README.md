@@ -1,7 +1,10 @@
 # Example Subshell
 
-A minimal independent bar, app-strip dock and searchable launcher. The full
-preset selects all three; it has no full-only extras. Start unlisted and replace
+The full starter supplies an independent bar, app-strip dock and searchable
+launcher; its preset selects all three. With `--bar-only`, only the bar and
+its shared dependencies remain, `componentsOnly = true`, and no full preset
+is declared. Keep folders only for parts this item actually implements.
+Start unlisted and replace
 the starter preview with a real native capture before submission.
 
 ```text
