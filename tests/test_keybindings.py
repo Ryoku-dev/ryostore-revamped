@@ -1,0 +1,77 @@
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from ryostore_tools.keybindings import RESERVED, normalize_chord, ledger_problems, binding_inventory, reviewed_source
+
+
+class KeybindingTests(unittest.TestCase):
+    def test_aliases_normalize_to_the_same_chord(self):
+        for chord in ["Mod+W", "Meta+w", "SUPER + W", "Super+W"]:
+            self.assertEqual(normalize_chord(chord), "SUPER+W")
+        self.assertEqual(normalize_chord("Super+,"), "SUPER+COMMA")
+        self.assertEqual(normalize_chord("Meta+Esc"), "SUPER+ESCAPE")
+
+    def test_reserved_routes_cannot_be_replaced_by_upstream(self):
+        ledger = {"schema": 1, "sources": [], "bindings": [{"id": "bad", "chord": "Meta+V", "command": ["cliphist", "list"], "status": "ported", "reason": "Custom clipboard"}]}
+        self.assertIn("reserved", " ".join(ledger_problems(ledger)).lower())
+
+    def test_every_reserved_binding_is_documented_and_platform_owned(self):
+        ledger = {"schema": 1, "sources": [], "bindings": [dict(id=row["id"], chord=chord, command=row["command"], status="platform", reason="Ryoku owns this action") for chord, row in RESERVED.items()]}
+        self.assertEqual(ledger_problems(ledger), [])
+
+    def test_unported_shortcuts_are_explicit_acceptance_blockers(self):
+        ledger = {"schema": 1, "sources": [], "bindings": [{"id": "screen", "chord": "Super+S", "command": [], "status": "unported", "reason": "No public action yet"}]}
+        self.assertIn("upstream binding remains unported", " ".join(ledger_problems(ledger, acceptance=True)))
+
+    def test_inventory_retains_dynamic_definitions_instead_of_guessing(self):
+        text = 'hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("wallpaper"))\n'
+        rows = binding_inventory("keybinds.lua", text.encode())
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["chord"], "SUPER+W")
+        self.assertIn("wallpaper", rows[0]["definition"])
+
+    def test_repeated_dynamic_definitions_have_distinct_stable_ids(self):
+        rows = binding_inventory("Host.qml", b"GlobalShortcut {\nGlobalShortcut {\n")
+        self.assertEqual(len({r["id"] for r in rows}), 2)
+
+    def test_new_source_cannot_be_approved_by_forging_only_its_digest(self):
+        import hashlib
+        data = b'hl.bind("SUPER + U", "action")\n'
+        bindings = [dict(id=v["id"], chord=k, command=v["command"], status="platform", reason="Ryoku action") for k, v in RESERVED.items()]
+        ledger = {"schema": 1, "sources": [{"path": "binds.lua", "sha256": hashlib.sha256(data).hexdigest(), "inventory": []}], "bindings": bindings}
+        self.assertFalse(reviewed_source(ledger, "binds.lua", data))
+
+    def test_multiline_qml_sequence_array_keeps_every_reserved_chord(self):
+        content = b'Shortcut {\n sequences: [\n "Ctrl+U",\n "Meta+W",\n "Mod4+V"\n ]\n}\n'
+        rows = binding_inventory("Main.qml", content)
+        chords = [key for row in rows for key in row.get("chords", [row["chord"]])]
+        self.assertIn("SUPER+W", chords)
+        self.assertIn("SUPER+V", chords)
+
+    def test_sway_bindings_keep_flags_variables_and_dynamic_definitions(self):
+        content = b'set $mod Mod4\nbindsym --release $mod+W exec wallpaper\nbindsym $unknown+V exec clipboard\nbindcode --locked 42 exec action\n'
+        rows = binding_inventory("sway/keybinds", content)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(rows[0]["chord"], "SUPER+W")
+        self.assertEqual(rows[1]["chord"], "")
+        self.assertIn("$unknown+V", rows[1]["definition"])
+        self.assertIn("42", rows[2]["definition"])
+
+    def test_mango_bind_variants_include_reserved_and_unmodified_keys(self):
+        content = b'bind=SUPER,W,spawn,wallpaper\nbindc=SUPER+CTRL,Up,viewtoleft\nbind=NONE,Print,spawn,screenshot\n'
+        rows = binding_inventory("mango/keybinds.conf", content)
+        self.assertEqual([r["chord"] for r in rows], ["SUPER+W", "SUPER+CTRL+UP", "PRINT"])
+
+    def test_empty_inventory_cannot_approve_sway_or_mango_binding_sources(self):
+        import hashlib
+        defaults = [dict(id=v["id"], chord=k, command=v["command"], status="platform", reason="Ryoku action") for k, v in RESERVED.items()]
+        for path, data in [("sway/keybinds", b'bindsym $mod+W exec upstream\n'), ("mango/keybinds.conf", b'bind=SUPER,W,spawn,upstream\n')]:
+            with self.subTest(path=path):
+                ledger = {"schema": 1, "sources": [{"path": path, "sha256": hashlib.sha256(data).hexdigest(), "inventory": []}], "bindings": defaults}
+                self.assertFalse(reviewed_source(ledger, path, data))
+
+
+if __name__ == "__main__":
+    unittest.main()

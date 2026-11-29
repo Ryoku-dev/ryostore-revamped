@@ -22,15 +22,39 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "dccd6cd800210d41b80711f61d606a606fc04fb2bc9f3ecbf1e64685f9b77ad8",
-      "size": 1768,
+      "sha256": "1223344471840a0f8b8b1d05332489d45820bfa0c26a2d1687fe320cfd2113c4",
+      "size": 2360,
       "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "61a39d380d4b3d78eed4bfeb24fd50ee7ecff9f9c6cb541e4b1a5e0a9065f72a",
+      "size": 13737,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "62591359916f5d8355ce99875b61c7012608aaaed60e98e1ab509db051129029",
+      "size": 29116,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/upstream/integration.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "091294a679a1902d81e94c3127d200d0aed62da519f56897c68711ea3a438c5a",
+      "size": 25102,
+      "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "e34b5c6dbf35d833b72298c59321d5d20cf1e5f19711b6ed3e7ac7ecfcb01ff5",
+      "sha256": "d5d2bfe061a0e938ee9a89734ae98989b5e16e2fd2777b78f7636410c23ec6da",
       "size": 811,
       "source": "item.toml"
     },
@@ -3197,5 +3221,5 @@
       "ipc": ""
     }
   },
-  "version": "2.0.0"
+  "version": "2.0.1"
 }

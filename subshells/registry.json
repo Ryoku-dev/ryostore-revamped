@@ -9,7 +9,7 @@
       "downloadPaused": true,
       "id": "caelestia",
       "manifest": "manifest.json",
-      "manifestSha256": "e22dce4dbc1f2289daeee836584950a02c63b291471ff6645d52dc2304272f08",
+      "manifestSha256": "20504e5ad94a1884b55a1ba4ff83fc9d36bbccf3b2fed46559f3de64eaeb8c18",
       "name": "Caelestia",
       "path": "subshells/caelestia",
       "preview": "preview.webp",
@@ -31,7 +31,7 @@
         "customizable"
       ],
       "upstream": "https://github.com/caelestia-dots/shell",
-      "version": "2.0.0"
+      "version": "2.0.1"
     },
     {
       "accent": "#9db4fd",
@@ -127,7 +127,7 @@
       "downloadPaused": true,
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "0f8fdcae4039198fb67c13b7d74272d5d7ef5b696cc0bbb9522361a255f8415e",
+      "manifestSha256": "a09b52e98293c465de2b083817f043265062692481aa22c5dfcfddbf007f1386",
       "metadata": {
         "standaloneBar": true
       },
@@ -172,7 +172,7 @@
         "visualizer"
       ],
       "upstream": "https://github.com/snowarch/iNiR",
-      "version": "2.34.0"
+      "version": "2.34.1"
     },
     {
       "accent": "#c75a2b",
@@ -182,7 +182,7 @@
       "downloadPaused": true,
       "id": "nomarchy",
       "manifest": "manifest.json",
-      "manifestSha256": "553ae5917d15261cc22767f5a7e43edb4bb5df89350bb9f8b55b22439ef92458",
+      "manifestSha256": "614b80652a0257458c02c38db59a4daebff8a8513e51ea47a7df48d9b08f112b",
       "metadata": {
         "standaloneBar": true
       },
@@ -211,7 +211,7 @@
         "notifications"
       ],
       "upstream": "https://github.com/basecamp/omarchy",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "accent": "#cba6f7",
@@ -221,7 +221,7 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "f5becad1dd54cbe525d94b6cca4ddebfd9449d128e42ec24c6f95b0b90f636af",
+      "manifestSha256": "47a476850acfe2f28740877d98a489d52dbc2d04e72360fafc409bef62f0306f",
       "metadata": {
         "standaloneBar": true
       },
@@ -255,7 +255,7 @@
         "desktop-widgets"
       ],
       "upstream": "https://github.com/ilyamiro/serpantinum",
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "accent": "#a2c9fd",

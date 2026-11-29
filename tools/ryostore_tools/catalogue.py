@@ -18,6 +18,7 @@ from . import measurements
 from .measurements import MeasurementError
 from .profiles import profile_problems
 from .security import SecurityError, payload_files, safe_relative, screen_item
+from .keybindings import item_keybinding_problems
 
 
 CATEGORIES = ("subshells", "barstyles", "profiles")
@@ -356,6 +357,14 @@ class _Item:
             self.category, self.directory, self.label,
             self.raw_profile() if self.category == "profiles" else None,
         )
+        if self.category in SHELL_CATEGORIES:
+            problems.extend(f"{self.label}/data/keybindings.json: {p}" for p in item_keybinding_problems(self.directory))
+            if (self.directory / "data/upstream/integration.json").exists():
+                from .upstream.model import Integration, UpstreamError
+                try:
+                    Integration.load(self.directory)
+                except UpstreamError as error:
+                    problems.append(f"{self.label}/data/upstream/integration.json: {error}")
         try:
             built, more = self._build()
         except (CatalogueError, SecurityError, BehaviourError, MeasurementError) as error:

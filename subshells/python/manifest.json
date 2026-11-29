@@ -22,15 +22,39 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "bd4471ec4ab15fe936f0cdfcb9c60c2abda6bcd7143d8b540139a5968fe94569",
-      "size": 8340,
+      "sha256": "52cc04521b519c83dcd0c89872340ded179df137c59f36cf66819b880cfe5f7f",
+      "size": 8785,
       "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7211aea2897a2642647032664d2605cfa9f2920ff099e155d4b25eaf01a61835",
+      "size": 178918,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "70443ac7a2cda4056be58b149cc30226dbcca05ab03dafc511111b8b2c7d54d6",
+      "size": 371845,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/upstream/integration.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c997472379a9ce3add37990da8e39deaeef6cf46b383af6f82f4b9d4e74f9c43",
+      "size": 79153,
+      "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "7acddf301c5d9a36b9c8445fd5ec453a74d148388ef7a26869b8b9d6a68b5503",
+      "sha256": "0b61ea242f85e5d909e5ccb4d326e38f6b3e126bc70b1c21d0a27ab946591cfd",
       "size": 2079,
       "source": "item.toml"
     },
@@ -3883,5 +3907,5 @@
       "polkit"
     ]
   },
-  "version": "1.1.1"
+  "version": "1.1.2"
 }
