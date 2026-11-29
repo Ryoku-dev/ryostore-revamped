@@ -5,6 +5,7 @@ import "../../shared/common/widgets"
 import "../../shared/common/functions"
 import "../../shared/clock"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../shared/services/modes/ModeSchema.js" as ModeSchema
@@ -18,7 +19,7 @@ import "../../shared/services/modes/ModeSchema.js" as ModeSchema
  * tell apart at a glance: a drag handle when the order can change, a shaped icon, the
  * label with its state pills, and the inline editor or the fold button on the right.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var action
@@ -118,7 +119,7 @@ Rectangle {
     }
 
     // A pill beside the label: state the row is in (unavailable, delayed, looping).
-    component StatePill: Rectangle {
+    component StatePill: HyperionShape.StyleRect {
         id: pill
         property string symbol: ""
         property string label: ""
@@ -155,7 +156,7 @@ Rectangle {
     radius: ClockStyle.radiusSmall
     color: root.ghost ? ClockStyle.colSurfaceHigh
         : (headerArea.containsMouse && !root.expanded) ? ClockStyle.colIdleCardHover : ClockStyle.colPane
-    clip: true
+    clipContent: true
     opacity: root.hidden ? 0 : 1
 
     Behavior on implicitHeight {

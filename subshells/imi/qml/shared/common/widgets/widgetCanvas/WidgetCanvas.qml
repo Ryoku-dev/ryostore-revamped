@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../.."
 import "../.."
 import "../../functions"
@@ -801,7 +802,7 @@ MouseArea {
     // The rubber band. Same family as the region selector's target frame, but
     // an in-place interaction on the canvas, not a modal overlay. mouseX/Y
     // track the pointer for the whole press.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: marqueeRect
         visible: root.marqueeActive
         z: 10

@@ -3,6 +3,7 @@ import ".."
 import "../widgets"
 import "../../menus"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -185,7 +186,7 @@ PopupWindow {
             opacity: popupBackground.opacity
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: popupBackground
             readonly property real padding: root.cardPadding
             anchors.fill: parent
@@ -194,7 +195,7 @@ PopupWindow {
             radius: Appearance.rounding.windowRounding
             border.width: root.dense ? 0 : 1
             border.color: Appearance.colors.colLayer0Border
-            clip: true
+            clipContent: true
 
             // Compact grows out of the bar edge on the shared menu motion;
             // comfortable only fades, as it always has.
@@ -463,7 +464,7 @@ PopupWindow {
                 target: cascadeCard
                 opacity: cascadeCard.opacity
             }
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: cascadeCard
                 x: root.padding
                 y: root.padding

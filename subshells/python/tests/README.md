@@ -1,8 +1,8 @@
 # Verify Python's independent components
 
-These tests are for the Python 1.1.0 review candidate. The old 1.0.5 resource
+These tests are for the Python 1.1.1 review candidate. The old 1.0.5 resource
 measurement remains unchanged. Downloads stay paused until fresh measurement
-and owner testing; automated results do not authorize another subshell.
+and owner testing; automated results do not grant owner acceptance.
 
 ## Package contracts and generated files
 
@@ -90,3 +90,21 @@ DMA-BUF handler requests `get_default_feedback` only with protocol v4 or newer.
 Use `--quickshell /path/to/test/build`; no installed package needs changing.
 Normal runtime acceptance uses the ordinary installed executable on nested
 Wayland. Capture provenance belongs in `screenshots/README.md`.
+
+## Live Hyperion appearance
+
+```sh
+TMPDIR=/home/nero/.cache/ryoku-hyperion-catalogue/retained \
+  python3 subshells/python/tests/appearance_check.py --ryoku-root /path/to/hyperion
+```
+
+A fresh private desktop changes real shell, mode and wallpaper-palette files
+through 96 combinations: four styles, two colour sources, standard/high contrast,
+three tint levels and light/dark mode. It checks live item roles and canonical
+surfaces, then destroys all entries and checks model, layer and shared-demand
+cleanup. It accepts `--item-root` for a verified packed payload. No style
+environment override substitutes for these file changes.
+
+See [validation.md](validation.md) for this audit and
+[../screenshots/capture.json](../screenshots/capture.json) for exact scene paths,
+capture timestamps, hashes, platform sources and output files.

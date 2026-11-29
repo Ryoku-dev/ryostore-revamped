@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -95,7 +96,7 @@ PanelWindow {
                 clip: true
                 Behavior on width { NumberAnimation { duration: 300 } }
 
-                Rectangle {
+                Style.StyleRect {
                     width: meterTrack.width
                     height: meterTrack.height
                     radius: meterTrack.radius
@@ -128,7 +129,7 @@ PanelWindow {
         onClicked: root.thermalVisible = false
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 320
         height: col.implicitHeight + 24
@@ -236,7 +237,7 @@ PanelWindow {
                         { id: "memory", label: "RAM" }
                     ]
 
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         required property var modelData
                         readonly property bool selected: root.barTemperatureSource === modelData.id
                         readonly property bool available: root.barTemperatureSourceAvailable(modelData.id)

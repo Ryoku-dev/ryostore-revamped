@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../.."
 import "../../functions"
 import "../../widgets"
@@ -266,7 +267,7 @@ Item {
         anchors.fill: parent
         active: root.editMode
         sourceComponent: Item {
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: editBorder
                 anchors.fill: parent
                 radius: root.cornerRadius
@@ -325,7 +326,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: addBadge
                 width: 20
                 height: 20

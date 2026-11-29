@@ -1,15 +1,43 @@
-# Gokko screenshot groups
+# Gokko 0.4.1 native images
 
-These are real output captures from the current 0.4.0 candidate. The full
-subshell loads its extras, bar, dock and launcher entries. Each standalone group
-loads only its own entry. `grim` captures the output or a direct region; there
-is no compositing or retouching. See ../tests/README.md for reproduction.
+All 12 images show current native UI with Lithic, Ryoku colours, standard
+contrast, tint off and dark mode. Other appearances are verified by the live
+96-state matrix. Captures use actual output/direct grim regions; there is no
+compositing or retouching. Imi's WebP files and each preview.webp are lossless
+format encodings of the native PNG output.
 
-- Subshell: [desktop](subshell/desktop.png), [Control Center](subshell/control-center.png), [widget editing](subshell/widgets.png).
-- Dock: [default](dock/desktop.png), [magnification](dock/hover.png), [compact](dock/compact.png).
-- App launcher: [application search](launcher/home.png), [app categories](launcher/apps.png), [emoji](launcher/emoji.png).
-- Bar: [menu bar](bar/desktop.png), [Control Center](bar/control-center.png), [calendar](bar/calendar.png).
+Gokko retains its original neutral SVG background. Launcher capture waits for real icon resolution and switches panels without a hide/reopen race.
 
-The neutral backdrop is original artwork at ../tests/capture-wallpaper.svg.
-Papirus-Dark supplies the installed application icons. These pictures verify
-rendering, not hardware control, resource use or owner acceptance.
+[capture.json](capture.json) records every final image path, original capture time,
+native scene/output hashes, QML/JS source identity and the five shared platform
+source hashes. Papirus-Dark supplies installed application icons. Private
+hardware/system buses and audio are disconnected; off/unknown readings are
+actual fixture states. These are rendering evidence, not resource measurements
+or owner acceptance.
+
+## Subshell
+
+- [desktop](subshell/desktop.png)
+- [control center](subshell/control-center.png)
+- [widgets](subshell/widgets.png)
+
+## Bar
+
+- [desktop](bar/desktop.png)
+- [control center](bar/control-center.png)
+- [calendar](bar/calendar.png)
+
+## Dock
+
+- [desktop](dock/desktop.png)
+- [hover](dock/hover.png)
+- [compact](dock/compact.png)
+
+## Launcher
+
+- [home](launcher/home.png)
+- [apps](launcher/apps.png)
+- [emoji](launcher/emoji.png)
+
+The neutral backdrop is original artwork at
+[capture-wallpaper.svg](../tests/capture-wallpaper.svg).

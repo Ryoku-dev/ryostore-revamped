@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/common"
@@ -177,7 +179,7 @@ Item {
         Repeater {
             id: agentRows
             model: root.activeAgents
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 required property var modelData
                 required property int index
                 readonly property Item agentIcon: rowIcon
@@ -239,10 +241,10 @@ Item {
                                 elide: Text.ElideRight
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 height: 14
                                 width: sourceText.implicitWidth + 8
-                                radius: 7
+                                radius: HyperionTheme.Theme.designRadius(7, HyperionTheme.Theme.cuts.small)
                                 color: modelData.source === "internal" ? Appearance.colors.colPrimaryContainer : Appearance.colors.colSecondaryContainer
 
                                 StyledText {
@@ -336,11 +338,11 @@ Item {
 
                                 Repeater {
                                     model: 3
-                                    delegate: Rectangle {
+                                    delegate: HyperionShape.StyleRect {
                                         required property int index
                                         width: 3
                                         height: 3 + (index % 2) * 3
-                                        radius: 1.5
+                                        radius: HyperionTheme.Theme.designRadius(1.5, HyperionTheme.Theme.cuts.token)
                                         color: root.needsAction ? Appearance.colors.colPrimary
                                             : Appearance.colors.colOnSurfaceVariant
                                         anchors.verticalCenter: parent.verticalCenter

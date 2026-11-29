@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -113,10 +114,10 @@ Column {
             Row {
                 spacing: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     width: 210
                     height: 26
-                    radius: 6
+                    radius: Ryoku.Theme.designRadius(6, Ryoku.Theme.cuts.small)
                     color: pal.ctrl
                     border.width: 1
                     border.color: pal.cardBorder
@@ -683,10 +684,10 @@ Column {
             Row {
                 spacing: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     width: 200
                     height: 24
-                    radius: 6
+                    radius: Ryoku.Theme.designRadius(6, Ryoku.Theme.cuts.small)
                     color: pal.ctrl
                     border.width: 1
                     border.color: pal.cardBorder

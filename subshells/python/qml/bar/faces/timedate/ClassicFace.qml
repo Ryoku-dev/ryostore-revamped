@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../reusables"
 import "../../../"
@@ -140,11 +142,11 @@ Item {
                 height: widget ? widget.s(10) : 10
                 anchors.horizontalCenter: parent.horizontalCenter
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.centerIn: parent
                     width: parent.width
                     height: 2
-                    radius: 1
+                    radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                     color: ThemeBackend.surface1
                 }
             }

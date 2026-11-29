@@ -21,7 +21,6 @@ NotifCard 1.0 NotifCard.qml
 NotificationCenter 1.0 NotificationCenter.qml
 singleton Notifs 1.0 Notifs.qml
 Ring 1.0 Ring.qml
-Scene 1.0 Scene.qml
 Segmented 1.0 Segmented.qml
 ShellShortcut 1.0 ShellShortcut.qml
 SettingsWindow 1.0 SettingsWindow.qml
@@ -33,4 +32,4 @@ Visualizer 1.0 Visualizer.qml
 Widget 1.0 Widget.qml
 WifiPage 1.0 WifiPage.qml
 TrayStrip 1.0 TrayStrip.qml
-LauncherPage 1.0 LauncherPage.qml
+singleton Runtime 1.0 Runtime.qml

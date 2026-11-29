@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls as QQC
 import Quickshell
@@ -68,7 +70,7 @@ FloatingWindow {
 
     title: "Karuma"
     visible: true
-    color: Tokens.paper
+    color: PlatformStyle.Theme.surface
 
     // A fixed size makes tiling compositors float the window, so it opens as a
     // sheet in the middle of the screen like Ryoku Settings does.
@@ -111,7 +113,7 @@ FloatingWindow {
             id: rail
             anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
             width: Tokens.railW
-            Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Tokens.line }
+            Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: PlatformStyle.Theme.outlineVariant }
 
             Column {
                 id: railHead
@@ -120,26 +122,26 @@ FloatingWindow {
                 spacing: Tokens.s4
 
                 // The masthead plate: framed, with the bar's own seal.
-                Rectangle {
+                Style.StyleRect {
                     width: parent.width
                     height: 64
                     color: "transparent"
                     radius: Tokens.radius
                     border.width: Tokens.border
-                    border.color: Tokens.line
+                    border.color: PlatformStyle.Theme.outlineVariant
                     Row {
                         anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: Tokens.s4 }
                         spacing: Tokens.s3
-                        Text { text: "業"; color: Tokens.ink; font.family: Tokens.jp; font.pixelSize: 22; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: "業"; color: PlatformStyle.Theme.onSurface; font.family: Tokens.jp; font.pixelSize: 22; anchors.verticalCenter: parent.verticalCenter }
                         Column {
                             spacing: 1
                             anchors.verticalCenter: parent.verticalCenter
                             Text {
-                                text: I18n.tr("KARUMA"); color: Tokens.ink; font.family: Tokens.ui
+                                text: I18n.tr("KARUMA"); color: PlatformStyle.Theme.onSurface; font.family: Tokens.ui
                                 font.pixelSize: 14; font.weight: Font.Medium; font.letterSpacing: 2.4
                             }
                             Text {
-                                text: I18n.tr("BAR SETTINGS"); color: Tokens.inkMuted
+                                text: I18n.tr("BAR SETTINGS"); color: PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.mono; font.pixelSize: 10; font.letterSpacing: 1.4
                             }
                         }
@@ -161,11 +163,11 @@ FloatingWindow {
                         width: parent.width
                         height: 36
 
-                        Rectangle {
+                        Style.StyleRect {
                             anchors.fill: parent
                             anchors.topMargin: 1; anchors.bottomMargin: 1
                             radius: Tokens.radius
-                            color: navItem.sel ? Tokens.bone : (nh.hovered ? Tokens.tint10 : "transparent")
+                            color: navItem.sel ? PlatformStyle.Theme.inverseSurface : (nh.hovered ? PlatformStyle.Theme.threadBg : "transparent")
                             Behavior on color { enabled: win.animate; ColorAnimation { duration: Tokens.snap } }
                         }
                         // selection is typography: the live section takes the // lead
@@ -177,13 +179,13 @@ FloatingWindow {
                                 id: navLead
                                 visible: navItem.sel
                                 text: "//"
-                                color: Tokens.inkOnBoneDim
+                                color: PlatformStyle.Theme.inverseOnSurface
                                 font.family: Tokens.mono; font.pixelSize: 11
                                 anchors.verticalCenter: parent.verticalCenter
                             }
                             Text {
                                 text: I18n.tr(navItem.modelData.name)
-                                color: navItem.sel ? Tokens.inkOnBone : Tokens.inkDim
+                                color: navItem.sel ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.ui; font.pixelSize: 14
                                 anchors.verticalCenter: parent.verticalCenter
                                 Behavior on color { enabled: win.animate; ColorAnimation { duration: Tokens.snap } }
@@ -192,7 +194,7 @@ FloatingWindow {
                         Text {
                             anchors { right: parent.right; rightMargin: Tokens.s3; verticalCenter: parent.verticalCenter }
                             text: navItem.modelData.kana
-                            color: navItem.sel ? Tokens.inkOnBoneDim : Tokens.inkFaint
+                            color: navItem.sel ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.jp; font.pixelSize: 12
                             Behavior on color { enabled: win.animate; ColorAnimation { duration: Tokens.snap } }
                         }
@@ -211,7 +213,7 @@ FloatingWindow {
 
                 Rectangle {
                     anchors { left: parent.left; right: parent.right; top: parent.top }
-                    height: 1; color: Tokens.lineSoft
+                    height: 1; color: PlatformStyle.Theme.outlineVariant
                 }
 
                 Column {
@@ -221,7 +223,7 @@ FloatingWindow {
 
                     Text {
                         text: "CREDITS / 制作"
-                        color: Tokens.inkFaint
+                        color: PlatformStyle.Theme.onSurfaceVariant
                         font.family: Tokens.mono
                         font.pixelSize: Tokens.fTiny
                         font.letterSpacing: Tokens.trackLabel
@@ -248,7 +250,7 @@ FloatingWindow {
 
                         Text {
                             text: "·"
-                            color: Tokens.inkFaint
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.ui
                             font.pixelSize: Tokens.fSmall
                         }
@@ -293,11 +295,11 @@ FloatingWindow {
                         id: eyebrow
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Tokens.s2
-                        Rectangle { width: 16; height: Tokens.border; color: Tokens.ink; anchors.verticalCenter: parent.verticalCenter }
-                        Text { text: "業"; color: Tokens.ink; font.family: Tokens.jp; font.pixelSize: Tokens.fMicro; anchors.verticalCenter: parent.verticalCenter }
+                        Rectangle { width: 16; height: Tokens.border; color: PlatformStyle.Theme.onSurface; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: "業"; color: PlatformStyle.Theme.onSurface; font.family: Tokens.jp; font.pixelSize: Tokens.fMicro; anchors.verticalCenter: parent.verticalCenter }
                         Text {
                             text: I18n.tr("BAR")
-                            color: Tokens.inkMuted
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.ui
                             font.pixelSize: Tokens.fTiny
                             font.weight: Font.Medium
@@ -312,14 +314,14 @@ FloatingWindow {
                         anchors.leftMargin: Tokens.s3
                         anchors.rightMargin: Tokens.s3
                         height: Tokens.border
-                        color: Tokens.lineSoft
+                        color: PlatformStyle.Theme.outlineVariant
                     }
                     Text {
                         id: register
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         text: I18n.tr(win.current.eyebrow)
-                        color: Tokens.inkFaint
+                        color: PlatformStyle.Theme.onSurfaceVariant
                         font.family: Tokens.mono
                         font.pixelSize: Tokens.fTiny
                         font.letterSpacing: Tokens.trackLabel
@@ -327,14 +329,14 @@ FloatingWindow {
                 }
                 Text {
                     text: I18n.tr(win.current.name)
-                    color: Tokens.ink
+                    color: PlatformStyle.Theme.onSurface
                     font.family: Tokens.display
                     font.pixelSize: Tokens.fTitle
                 }
                 Text {
                     width: Math.min(parent.width, 720)
                     text: I18n.tr(win.current.lede)
-                    color: Tokens.inkMuted
+                    color: PlatformStyle.Theme.onSurfaceVariant
                     font.family: Tokens.ui
                     font.pixelSize: Tokens.fBody
                     wrapMode: Text.WordWrap
@@ -437,7 +439,7 @@ FloatingWindow {
 
         Text {
             text: I18n.tr(ps.setting && ps.setting.label ? String(ps.setting.label) : ps.skey)
-            color: Tokens.inkMuted
+            color: PlatformStyle.Theme.onSurfaceVariant
             font.family: Tokens.mono
             font.pixelSize: Tokens.fTiny
             font.letterSpacing: Tokens.trackLabel
@@ -490,7 +492,7 @@ FloatingWindow {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: String(stepper.value)
-                    color: Tokens.ink
+                    color: PlatformStyle.Theme.onSurface
                     font.family: Tokens.ui
                     font.pixelSize: Tokens.fBody
                 }
@@ -733,15 +735,15 @@ FloatingWindow {
                         spacing: Tokens.s2
                         Repeater {
                             model: Schema.PRESETS
-                            delegate: Rectangle {
+                            delegate: Style.StyleRect {
                                 id: preset
                                 required property var modelData
                                 width: Math.floor((presetFlow.width - presetFlow.spacing * 3) / 4)
                                 height: 66
                                 radius: Tokens.radius
-                                color: presetHover.hovered ? Tokens.tint10 : "transparent"
+                                color: presetHover.hovered ? PlatformStyle.Theme.threadBg : "transparent"
                                 border.width: Tokens.border
-                                border.color: presetHover.hovered ? Tokens.sun : Tokens.line
+                                border.color: presetHover.hovered ? PlatformStyle.Theme.primary : PlatformStyle.Theme.outlineVariant
                                 Column {
                                     anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter }
                                     anchors.leftMargin: Tokens.s3; anchors.rightMargin: Tokens.s3
@@ -749,7 +751,7 @@ FloatingWindow {
                                     Text {
                                         width: parent.width
                                         text: I18n.tr(preset.modelData.label)
-                                        color: Tokens.ink
+                                        color: PlatformStyle.Theme.onSurface
                                         font.family: Tokens.ui; font.pixelSize: Tokens.fSmall; font.weight: Font.DemiBold
                                         horizontalAlignment: Text.AlignHCenter
                                         elide: Text.ElideRight
@@ -757,7 +759,7 @@ FloatingWindow {
                                     Text {
                                         width: parent.width
                                         text: I18n.tr(preset.modelData.desc)
-                                        color: Tokens.inkFaint
+                                        color: PlatformStyle.Theme.onSurfaceVariant
                                         font.family: Tokens.ui; font.pixelSize: Tokens.fTiny
                                         horizontalAlignment: Text.AlignHCenter
                                         elide: Text.ElideRight
@@ -793,16 +795,16 @@ FloatingWindow {
 
                         Repeater {
                             model: Schema.WORKSPACE_STYLES
-                            Rectangle {
+                            Style.StyleRect {
                                 id: styleCard
                                 required property var modelData
                                 readonly property bool sel: win.conf.workspaceStyle === modelData.id
                                 width: wsStyles.cellW
                                 height: 92
                                 radius: Tokens.radius
-                                color: styleCard.sel ? Tokens.bone : (sh.hovered ? Tokens.tint10 : "transparent")
+                                color: styleCard.sel ? PlatformStyle.Theme.inverseSurface : (sh.hovered ? PlatformStyle.Theme.threadBg : "transparent")
                                 border.width: Tokens.border
-                                border.color: styleCard.sel ? Tokens.bone : Tokens.line
+                                border.color: styleCard.sel ? PlatformStyle.Theme.inverseSurface : PlatformStyle.Theme.outlineVariant
                                 Behavior on color { enabled: win.animate; ColorAnimation { duration: Tokens.snap } }
 
                                 // Three sample marks, the middle one live, drawn like the strip draws them.
@@ -817,8 +819,8 @@ FloatingWindow {
                                             required property int index
                                             readonly property bool live: index === 1
                                             readonly property string id: styleCard.modelData.id
-                                            readonly property color fg: styleCard.sel ? Tokens.inkOnBone : Tokens.ink
-                                            readonly property color faint: styleCard.sel ? Tokens.inkOnBoneDim : Tokens.inkFaint
+                                            readonly property color fg: styleCard.sel ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurface
+                                            readonly property color faint: styleCard.sel ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.outline
                                             width: id === "dashes" ? (live ? 20 : 12) : (id === "dots" ? 10 : 18)
                                             height: 22
                                             Text {
@@ -856,7 +858,7 @@ FloatingWindow {
                                         width: parent.width
                                         horizontalAlignment: Text.AlignHCenter
                                         text: I18n.tr(styleCard.modelData.label)
-                                        color: styleCard.sel ? Tokens.inkOnBone : Tokens.ink
+                                        color: styleCard.sel ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurface
                                         font.family: Tokens.ui; font.pixelSize: 13; font.weight: Font.Medium
                                         elide: Text.ElideRight
                                     }
@@ -864,7 +866,7 @@ FloatingWindow {
                                         width: parent.width
                                         horizontalAlignment: Text.AlignHCenter
                                         text: styleCard.sel ? I18n.tr("IN USE") : (styleCard.modelData.id === "kanji" ? I18n.tr("DEFAULT") : " ")
-                                        color: styleCard.sel ? Tokens.inkOnBoneDim : Tokens.inkFaint
+                                        color: styleCard.sel ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurfaceVariant
                                         font.family: Tokens.mono; font.pixelSize: Tokens.fTiny
                                         font.letterSpacing: Tokens.trackLabel
                                     }
@@ -976,7 +978,7 @@ FloatingWindow {
                     enabled: win.conf.showDate
                     opacity: win.conf.showDate ? 1 : 0.5
 
-                    Rectangle { anchors.top: parent.top; width: parent.width; height: 1; color: Tokens.lineSoft }
+                    Rectangle { anchors.top: parent.top; width: parent.width; height: 1; color: PlatformStyle.Theme.outlineVariant }
 
                     Column {
                         id: dateCol
@@ -985,7 +987,7 @@ FloatingWindow {
 
                         Text {
                             text: I18n.tr("FORMAT")
-                            color: Tokens.inkMuted
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.mono; font.pixelSize: Tokens.fTiny; font.letterSpacing: Tokens.trackLabel
                         }
 
@@ -996,16 +998,16 @@ FloatingWindow {
 
                             Repeater {
                                 model: Schema.DATE_PRESETS
-                                delegate: Rectangle {
+                                delegate: Style.StyleRect {
                                     id: chip
                                     required property string modelData
                                     readonly property bool sel: win.conf.dateFormat === modelData
                                     width: Math.floor((chips.width - 2 * chips.spacing) / 3)
                                     height: 48
                                     radius: Tokens.radius
-                                    color: chip.sel ? Tokens.bone : (chipHover.hovered ? Tokens.tint10 : "transparent")
+                                    color: chip.sel ? PlatformStyle.Theme.inverseSurface : (chipHover.hovered ? PlatformStyle.Theme.threadBg : "transparent")
                                     border.width: Tokens.border
-                                    border.color: chip.sel ? Tokens.bone : Tokens.line
+                                    border.color: chip.sel ? PlatformStyle.Theme.inverseSurface : PlatformStyle.Theme.outlineVariant
                                     Behavior on color { enabled: win.animate; ColorAnimation { duration: Tokens.snap } }
 
                                     Column {
@@ -1017,7 +1019,7 @@ FloatingWindow {
                                             horizontalAlignment: Text.AlignHCenter
                                             elide: Text.ElideRight
                                             text: win.datePreview(chip.modelData)
-                                            color: chip.sel ? Tokens.inkOnBone : Tokens.ink
+                                            color: chip.sel ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurface
                                             font.family: Tokens.mono; font.pixelSize: Tokens.fSmall
                                         }
                                         Text {
@@ -1025,7 +1027,7 @@ FloatingWindow {
                                             horizontalAlignment: Text.AlignHCenter
                                             elide: Text.ElideRight
                                             text: chip.modelData
-                                            color: chip.sel ? Tokens.inkOnBoneDim : Tokens.inkFaint
+                                            color: chip.sel ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurfaceVariant
                                             font.family: Tokens.mono; font.pixelSize: Tokens.fTiny
                                         }
                                     }
@@ -1037,30 +1039,30 @@ FloatingWindow {
 
                         Text {
                             text: I18n.tr("CUSTOM PATTERN")
-                            color: Tokens.inkMuted
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.mono; font.pixelSize: Tokens.fTiny; font.letterSpacing: Tokens.trackLabel
                         }
 
-                        Rectangle {
+                        Style.StyleRect {
                             id: field
                             width: parent.width
                             height: Tokens.ctlH + 6
                             radius: Tokens.radius
-                            color: Tokens.paperLift
+                            color: PlatformStyle.Theme.surfaceContainerLow
                             border.width: Tokens.border
-                            border.color: input.activeFocus ? Tokens.ink : Tokens.line
+                            border.color: input.activeFocus ? PlatformStyle.Theme.onSurface : PlatformStyle.Theme.outlineVariant
 
                             TextInput {
                                 id: input
                                 anchors { left: parent.left; right: shown.left; verticalCenter: parent.verticalCenter }
                                 anchors.leftMargin: Tokens.s3; anchors.rightMargin: Tokens.s3
-                                color: Tokens.ink
+                                color: PlatformStyle.Theme.onSurface
                                 font.family: Tokens.mono; font.pixelSize: Tokens.fBody
                                 selectByMouse: true
                                 clip: true
                                 maximumLength: 32
-                                selectionColor: Tokens.bone
-                                selectedTextColor: Tokens.inkOnBone
+                                selectionColor: PlatformStyle.Theme.inverseSurface
+                                selectedTextColor: PlatformStyle.Theme.inverseOnSurface
                                 Component.onCompleted: text = win.conf.dateFormat
                                 onTextEdited: win.cfg.set("dateFormat", text)
                             }
@@ -1069,14 +1071,14 @@ FloatingWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: input.text.length === 0
                                 text: Schema.DEFAULT_DATE
-                                color: Tokens.inkFaint
+                                color: PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.mono; font.pixelSize: Tokens.fBody
                             }
                             Text {
                                 id: shown
                                 anchors { right: parent.right; rightMargin: Tokens.s3; verticalCenter: parent.verticalCenter }
                                 text: win.datePreview(win.conf.dateFormat)
-                                color: Tokens.inkDim
+                                color: PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.mono; font.pixelSize: Tokens.fSmall
                             }
                             // While you are typing the field is yours; any other change (a preset, a reset) lands in it.
@@ -1089,7 +1091,7 @@ FloatingWindow {
                         Text {
                             width: parent.width
                             text: I18n.tr("A Qt date pattern: d dd ddd dddd for the day, M MM MMM MMMM for the month, yy yyyy for the year. Put | between two parts to stack them on two lines, and wrap any literal letters in 'single quotes'. The strip prints the date in capitals. Clear the field to return to the default.")
-                            color: Tokens.inkFaint
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.ui
                             font.pixelSize: Tokens.fSmall
                             wrapMode: Text.WordWrap
@@ -1200,7 +1202,7 @@ FloatingWindow {
                 visible: win.conf.indicator === "music"
                 width: parent.width
                 text: win.musicStatus()
-                color: Tokens.inkMuted
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.ui
                 font.pixelSize: Tokens.fSmall
                 wrapMode: Text.WordWrap
@@ -1252,7 +1254,7 @@ FloatingWindow {
             Text {
                 width: parent.width
                 text: I18n.tr("A control the machine has no hardware for (brightness on a desktop, Bluetooth with no adapter) is left out of the menu automatically. The 設 button is a module: hide or move it under Modules.")
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.ui
                 font.pixelSize: Tokens.fSmall
                 wrapMode: Text.WordWrap
@@ -1471,7 +1473,7 @@ FloatingWindow {
                     Text {
                         anchors.centerIn: parent
                         text: I18n.tr("No saved profiles yet.")
-                        color: Tokens.inkFaint
+                        color: PlatformStyle.Theme.onSurfaceVariant
                         font.family: Tokens.ui
                         font.pixelSize: Tokens.fSmall
                     }
@@ -1485,12 +1487,12 @@ FloatingWindow {
                         required property int index
                         width: parent ? parent.width : 0
                         height: 54
-                        Rectangle { anchors.top: parent.top; width: parent.width; height: index > 0 ? 1 : 0; color: Tokens.lineSoft }
+                        Rectangle { anchors.top: parent.top; width: parent.width; height: index > 0 ? 1 : 0; color: PlatformStyle.Theme.outlineVariant }
                         Text {
                             anchors.left: parent.left; anchors.leftMargin: Tokens.s4
                             anchors.verticalCenter: parent.verticalCenter
                             text: profileRow.modelData
-                            color: Tokens.ink
+                            color: PlatformStyle.Theme.onSurface
                             font.family: Tokens.ui
                             font.pixelSize: Tokens.fBody
                             font.weight: Font.Medium
@@ -1747,7 +1749,7 @@ FloatingWindow {
                             readonly property string treatment: Schema.styleFor(win.conf, ref)
                             readonly property var options: Schema.moduleOptions(win.conf, ref)
 
-                            Rectangle { anchors.top: parent.top; width: parent.width; height: index > 0 ? 1 : 0; color: Tokens.lineSoft }
+                            Rectangle { anchors.top: parent.top; width: parent.width; height: index > 0 ? 1 : 0; color: PlatformStyle.Theme.outlineVariant }
 
                             Text {
                                 id: kana
@@ -1756,7 +1758,7 @@ FloatingWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 anchors.verticalCenterOffset: -28
                                 text: win.refKana(slot.ref)
-                                color: slot.ref.indexOf("ryoku:") === 0 ? Tokens.sun : Tokens.ink
+                                color: slot.ref.indexOf("ryoku:") === 0 ? PlatformStyle.Theme.primary : PlatformStyle.Theme.onSurface
                                 font.family: Tokens.jp
                                 font.pixelSize: 18
                             }
@@ -1771,7 +1773,7 @@ FloatingWindow {
                                 Text {
                                     width: parent.width
                                     text: win.refLabel(slot.ref)
-                                    color: Tokens.ink
+                                    color: PlatformStyle.Theme.onSurface
                                     font.family: Tokens.ui
                                     font.pixelSize: Tokens.fBody
                                     font.weight: Font.DemiBold
@@ -1780,7 +1782,7 @@ FloatingWindow {
                                 Text {
                                     width: parent.width
                                     text: win.refDesc(slot.ref) + " · " + slot.treatment.toUpperCase()
-                                    color: Tokens.inkMuted
+                                    color: PlatformStyle.Theme.onSurfaceVariant
                                     font.family: Tokens.ui
                                     font.pixelSize: Tokens.fSmall
                                     elide: Text.ElideRight
@@ -1804,7 +1806,7 @@ FloatingWindow {
                                         { icon: "palette", kind: "style" },
                                         { icon: slot.shown ? "visibility" : "visibility_off", kind: "visible" }
                                     ]
-                                    delegate: Rectangle {
+                                    delegate: Style.StyleRect {
                                         id: ctl
                                         required property var modelData
                                         readonly property bool can: modelData.kind === "lanePrev" ? mp.previousLane(laneCard.lane).length > 0
@@ -1813,11 +1815,11 @@ FloatingWindow {
                                             : modelData.kind === "down" ? slot.index < laneRows.count - 1 : true
                                         width: Tokens.ctlH; height: width
                                         radius: Tokens.radius
-                                        color: ctlHover.hovered && can ? Tokens.tint10 : "transparent"
+                                        color: ctlHover.hovered && can ? PlatformStyle.Theme.threadBg : "transparent"
                                         Text {
                                             anchors.centerIn: parent
                                             text: ctl.modelData.icon
-                                            color: ctl.can ? Tokens.inkDim : Tokens.inkFaint
+                                            color: ctl.can ? PlatformStyle.Theme.onSurfaceVariant : PlatformStyle.Theme.onSurfaceVariant
                                             opacity: ctl.can ? 1 : 0.35
                                             font.family: "Material Symbols Rounded"
                                             font.pixelSize: Tokens.fBody
@@ -1846,7 +1848,7 @@ FloatingWindow {
 
                             Rectangle {
                                 anchors.left: parent.left; anchors.right: parent.right
-                                y: 62; height: 1; color: Tokens.lineSoft
+                                y: 62; height: 1; color: PlatformStyle.Theme.outlineVariant
                                 opacity: 0.65
                             }
 
@@ -1860,19 +1862,19 @@ FloatingWindow {
                                 Column {
                                     width: Math.max(150, Math.floor((moduleFine.width - moduleFine.spacing * 2) * 0.38))
                                     spacing: 2
-                                    Text { text: I18n.tr("SCALE") + "  " + Math.round(slot.options.scale * 100) + "%"; color: Tokens.inkFaint; font.family: Tokens.mono; font.pixelSize: Tokens.fTiny; font.letterSpacing: Tokens.trackLabel }
+                                    Text { text: I18n.tr("SCALE") + "  " + Math.round(slot.options.scale * 100) + "%"; color: PlatformStyle.Theme.onSurfaceVariant; font.family: Tokens.mono; font.pixelSize: Tokens.fTiny; font.letterSpacing: Tokens.trackLabel }
                                     Slid { width: parent.width; height: Tokens.ctlH; from: 0.6; to: 1.6; value: slot.options.scale; onModified: value => win.cfg.setModuleOption(slot.ref, "scale", Math.round(value * 100) / 100) }
                                 }
                                 Column {
                                     width: 118
                                     spacing: 2
-                                    Text { text: I18n.tr("PADDING") + "  " + slot.options.padding; color: Tokens.inkFaint; font.family: Tokens.mono; font.pixelSize: Tokens.fTiny; font.letterSpacing: Tokens.trackLabel }
+                                    Text { text: I18n.tr("PADDING") + "  " + slot.options.padding; color: PlatformStyle.Theme.onSurfaceVariant; font.family: Tokens.mono; font.pixelSize: Tokens.fTiny; font.letterSpacing: Tokens.trackLabel }
                                     Step { from: 0; to: 20; value: slot.options.padding; onModified: value => win.cfg.setModuleOption(slot.ref, "padding", value) }
                                 }
                                 Column {
                                     width: Math.max(150, moduleFine.width - x)
                                     spacing: 2
-                                    Text { text: I18n.tr("OPACITY") + "  " + Math.round(slot.options.opacity * 100) + "%"; color: Tokens.inkFaint; font.family: Tokens.mono; font.pixelSize: Tokens.fTiny; font.letterSpacing: Tokens.trackLabel }
+                                    Text { text: I18n.tr("OPACITY") + "  " + Math.round(slot.options.opacity * 100) + "%"; color: PlatformStyle.Theme.onSurfaceVariant; font.family: Tokens.mono; font.pixelSize: Tokens.fTiny; font.letterSpacing: Tokens.trackLabel }
                                     Slid { width: parent.width; height: Tokens.ctlH; from: 0.2; to: 1; value: slot.options.opacity; onModified: value => win.cfg.setModuleOption(slot.ref, "opacity", Math.round(value * 100) / 100) }
                                 }
                             }
@@ -1884,7 +1886,7 @@ FloatingWindow {
             Text {
                 width: parent.width
                 text: I18n.tr("Every lane is real data now. The clock is no longer a pivot: move it, plugins, media, or anything else between LEFT / CENTRE / RIGHT. The palette button cycles each module through plain, paper, outline, accent and ghost treatments. The seal remains Karuma's fixed brand anchor.")
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.ui
                 font.pixelSize: Tokens.fSmall
                 wrapMode: Text.WordWrap
@@ -1973,7 +1975,7 @@ FloatingWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible: !win.pluginHost || win.pluginHost.barCapable.length === 0
                     text: I18n.tr("No installed plugin currently declares the topbarGlyph host.")
-                    color: Tokens.inkFaint
+                    color: PlatformStyle.Theme.onSurfaceVariant
                     font.family: Tokens.ui
                     font.pixelSize: Tokens.fSmall
                     wrapMode: Text.WordWrap
@@ -1998,7 +2000,7 @@ FloatingWindow {
             Text {
                 width: parent.width
                 text: I18n.tr("Ryoku plugins are native here: their service, glyph, settings and optional panel use Ryoku.PluginKit. Omarchy support will be a real compatibility host, not a pretend Loader that happens to work for one widget and explodes on the next.")
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.ui
                 font.pixelSize: Tokens.fSmall
                 wrapMode: Text.WordWrap

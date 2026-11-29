@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
@@ -161,7 +162,7 @@ Item {
         Item { Layout.fillWidth: true }
 
         // ─── Battery pill ───
-        Rectangle {
+        HyperionShape.StyleRect {
             id: batteryPill
             Layout.preferredHeight: 38
             Layout.preferredWidth: batRow.implicitWidth + 28

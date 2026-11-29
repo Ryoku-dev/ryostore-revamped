@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -68,7 +69,7 @@ WorkspacesPane {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: band
         Layout.fillWidth: true
         implicitHeight: root.bandHeight
@@ -143,7 +144,7 @@ WorkspacesPane {
         }
 
         // The workspace an insert opens: empty, so outlined, and already holding its number.
-        Rectangle {
+        HyperionShape.StyleRect {
             id: newCell
             readonly property bool shown: root.demo === "inserted"
 

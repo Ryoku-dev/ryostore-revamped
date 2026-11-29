@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls
 
@@ -28,7 +29,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: errBox
         visible: Hub.wifiError !== ""
         anchors.top: header.bottom
@@ -64,7 +65,7 @@ Item {
                     visible: Hub.wiredUp
                     icon: "lan"
                     iconBg: Theme.ccTint(Theme.blue)
-                    iconColor: Theme.lum(iconBg) > 0.62 ? "#000000" : "#ffffff"
+                    iconColor: Theme.lum(iconBg) > 0.62 ? Theme.accentText : Theme.fg
                     label: "Ethernet"
                     sub: "Connected"
                     checked: true
@@ -98,7 +99,7 @@ Item {
                         showSep: index > 0 || Hub.wiredUp
                         icon: Hub.signalIcon(modelData.signal)
                         iconBg: modelData.active ? Theme.ccTint(Theme.blue) : Theme.fill2
-                        iconColor: modelData.active ? (Theme.lum(iconBg) > 0.62 ? "#000000" : "#ffffff") : Theme.fg
+                        iconColor: modelData.active ? (Theme.lum(iconBg) > 0.62 ? Theme.accentText : Theme.fg) : Theme.fg
                         label: modelData.ssid
                         sub: Hub.wifiBusy === modelData.ssid ? "Joining…" : modelData.active ? "Connected" : modelData.known ? "Saved" : ""
                         checked: modelData.active
@@ -131,7 +132,7 @@ Item {
                                 font.family: Theme.font
                                 font.pixelSize: 13
                                 selectionColor: Theme.accent
-                                background: Rectangle { radius: 10; color: Theme.fill2; border.width: pw.activeFocus ? 1 : 0; border.color: Theme.accent }
+                                background: Style.StyleRect { radius: 10; color: Theme.fill2; border.width: pw.activeFocus ? 1 : 0; border.color: Theme.accent }
                                 onAccepted: joinBtn.go()
                                 rightPadding: 34
                                 IconButton {
@@ -145,7 +146,7 @@ Item {
                                     onClicked: checked = !checked
                                 }
                             }
-                            Rectangle {
+                            Style.StyleRect {
                                 id: joinBtn
                                 width: 64; height: 34; radius: 17
                                 anchors.verticalCenter: parent.verticalCenter

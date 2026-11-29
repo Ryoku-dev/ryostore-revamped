@@ -7,6 +7,7 @@ import "../../island/core"
 import "../../../shared/common/widgets"
 import "../../shared"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -126,7 +127,7 @@ MouseArea {
         implicitWidth: pillHoriz.implicitWidth
         implicitHeight: 32
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: pillHoriz
             anchors.centerIn: parent
             height: 32
@@ -172,7 +173,7 @@ MouseArea {
         anchors.centerIn: parent
         spacing: 4
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignHCenter
             width: 32
             implicitHeight: contentVert.implicitHeight + 12
@@ -360,7 +361,7 @@ MouseArea {
             // Where the text is about to land. Dictation aims at another window
             // by definition, and the wrong one being focused is the mistake
             // worth catching before pressing stop rather than after.
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: targetCard
                 Layout.fillWidth: true
                 implicitHeight: targetRow.implicitHeight + 18

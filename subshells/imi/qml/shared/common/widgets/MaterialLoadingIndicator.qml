@@ -1,10 +1,11 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
 import ".."
 import "../functions"
 import "."
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property bool loading: true

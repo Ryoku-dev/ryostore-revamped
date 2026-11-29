@@ -1,10 +1,11 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../"
 import "../"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     Layout.fillWidth: true
 
@@ -437,7 +438,7 @@ Rectangle {
         return base;
     }
     color: rowGlass.active ? (root.highlightFlash > 0.001 ? Qt.alpha(ThemeBackend.mauve, root.highlightFlash * 0.12) : "transparent") : stateColor
-    clip: true
+    clipContent: true
 
     implicitHeight: contentCol.implicitHeight + root.verticalPadding * 2
 

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 
 /**
@@ -57,7 +58,7 @@ Item {
     /** Space between the body and the settled bubble. */
     required property real gap
 
-    property color surfaceColor: "black"
+    property color surfaceColor: AuditTheme.Theme.surface
     property bool shadowEnabled: false
     /**
      * The main shape is not exactly what the island draws there (the sculpted shell's

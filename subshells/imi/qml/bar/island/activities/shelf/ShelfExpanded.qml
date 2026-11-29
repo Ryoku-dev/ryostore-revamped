@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../.."
@@ -71,7 +72,7 @@ Item {
         spacing: 10
 
         // ── Header Plate (Dock Popup Style) ──────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: 52
             radius: Appearance.rounding.normal
@@ -83,7 +84,7 @@ Item {
                 anchors.rightMargin: 12
                 spacing: 10
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignVCenter
                     implicitWidth: 36
                     implicitHeight: 36

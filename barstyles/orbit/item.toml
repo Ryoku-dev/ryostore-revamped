@@ -1,6 +1,6 @@
 id = "orbit"
 name = "Orbit"
-version = "1.0.1"
+version = "1.1.0"
 summary = "Animated trajectory bar"
 description = "A motion-led top bar built around a live trajectory, adaptive media core, workspace satellites, native tray, and docked system popouts."
 license = "GPL-3.0-only"
@@ -12,8 +12,15 @@ surface = "#11131b"
 preview = "preview.webp"
 official = false
 
+downloadPaused = true
+downloadPauseReason = "orbit v2 migration awaits fresh resource measurements and owner testing."
+
+screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/network.webp", "screenshots/audio.webp"]
+
 [shell]
-entry = "qml/Scene.qml"
+standaloneBar = true
+barScreenshots = ["screenshots/bar.webp", "screenshots/network.webp", "screenshots/audio.webp"]
+entry = "qml/bar/Main.qml"
 frameHost = "each"
 owns = []
 modules = []

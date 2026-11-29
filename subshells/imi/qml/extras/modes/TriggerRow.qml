@@ -5,6 +5,7 @@ import "../../shared/common/widgets"
 import "../../shared/common/functions"
 import "../../shared/clock"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../shared/services/modes/ModeSchema.js" as ModeSchema
@@ -18,7 +19,7 @@ import "../../shared/services/modes/ModeSchema.js" as ModeSchema
  * kind as a caption over the summary, a live verdict chip, and the fold and remove
  * buttons on the right.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var trigger
@@ -54,7 +55,7 @@ Rectangle {
     radius: ClockStyle.radiusSmall
     color: root.expanded ? ClockStyle.colPane
         : headerArea.containsMouse ? ClockStyle.colIdleCardHover : ClockStyle.colPane
-    clip: true
+    clipContent: true
 
     Behavior on implicitHeight {
         enabled: !ClockStyle.reducedMotion
@@ -143,7 +144,7 @@ Rectangle {
 
             // Live verdict, so a mode that "should have started" is diagnosable from its
             // own row.
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: verdict
                 visible: root.watcher !== null
                 implicitWidth: verdictRow.implicitWidth + ClockStyle.gap + 4

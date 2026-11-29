@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -126,7 +127,7 @@ RippleButton {
     toggled: (isToday == 1)
     buttonRadius: Appearance.rounding.small
     
-    Rectangle {
+    HyperionShape.StyleRect {
         id: taskDot
         width: button.compactCell ? 4 : 8
         height: width

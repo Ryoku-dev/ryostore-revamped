@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,8 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
-import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
@@ -52,10 +51,10 @@ Scope {
     property bool notificationsEnabled: true // banners + Notification Center (off = no D-Bus daemon at all, so mako/dunst can take over)
     property bool clockAppEnabled: true      // the Clock app (alarms and timers still ring while it is on)
     readonly property bool barLayerNeeded: barEnabled || ccEnabled || notificationsEnabled
-    property bool darkMode: true             // the resolved look (true = dark); follows appearanceMode
+    readonly property bool darkMode: AuditTheme.Theme.dark
     property string appearanceMode: "dark"   // light | dark | auto (auto = light by day, dark by night)
-    readonly property bool panelDarkMode: darkMode   // Spotlight and the top bar menus follow the one Light / Dark / Auto setting
-    property color accent: "#0A84FF"
+    readonly property bool panelDarkMode: AuditTheme.Theme.dark
+    readonly property color accent: AuditTheme.Theme.primary
     // The UI font is Open Runde (bundled in assets/fonts, loaded by shell.qml). Settings that still say Inter move over to it.
     property string fontFamily: "Open Runde"
     readonly property string boldFontFamily: hub && hub.boldFontFamily ? hub.boldFontFamily : "Open Runde Semibold"
@@ -128,68 +127,6 @@ Scope {
             + ", touchpad = { natural_scroll = " + b(tpNatural) + ", tap_to_click = " + b(tpTap) + ", disable_while_typing = " + b(tpDwt)
             + ", scroll_factor = " + tpScroll.toFixed(2) + " } } })"]);
     }
-    // measure brightness behind a screen rect (logical coords): one tiny grim grab, mean luminance
-    function measureTone(sx, sy, sw, sh) {
-        if (!autoContrast || toneProc.running) return;
-        // perceived brightness of the sRGB means (a "gray" conversion in ImageMagick is linear-light and reads mid-tones far too dark)
-        toneProc.command = ["sh", "-c", "grim -s 0.08 -g \"$1,$2 $3x$4\" - 2>/dev/null | magick - -format '%[fx:0.299*mean.r+0.587*mean.g+0.114*mean.b]' info: 2>/dev/null",
-                            "sh", String(Math.round(sx)), String(Math.round(sy)), String(Math.max(8, Math.round(sw))), String(Math.max(8, Math.round(sh)))];
-        toneProc.running = true;
-    }
-    Process {
-        id: toneProc
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var v = parseFloat(text);
-                if (isNaN(v)) return;
-                // Only change anything when the normal text would NOT be readable. v is perceived (gamma) brightness of
-                // what's behind; turn it into relative luminance, put the panel's own tint over it, and test the WCAG
-                // contrast of the normal text colour. Below 3:1 → flip to the other style; otherwise keep the user's.
-                var L = Math.pow(Math.max(0, Math.min(1, v)), 2.2);
-                var tint = Math.min(0.6, root.glassOpacity * 0.55 + 0.05);
-                if (root.darkMode) {
-                    var effD = L * (1 - tint) + 0.004 * tint;                 // dark glass tint
-                    root.bgTone = (1.05 / (effD + 0.05)) < 3 ? 1 : 0;        // white text unreadable → dark text
-                } else {
-                    var effL = L * (1 - tint) + 1.0 * tint;                   // light glass tint
-                    root.bgTone = ((effL + 0.05) / 0.062) < 3 ? -1 : 0;       // dark text unreadable → white text
-                }
-            }
-        }
-    }
-    // ── bar text colour: measure what is behind the bar strip (wallpaper + windows + the bar's own glass) ──
-    // Hysteresis around mid grey (the point where white and dark text read equally well), so the text never flickers.
-    function measureBar() {
-        if (!autoContrast || !barEnabled || barToneProc.running) return;
-        var sc = Quickshell.screens && Quickshell.screens.length ? Quickshell.screens[0] : null;
-        if (!sc) return;
-        barToneProc.command = ["sh", "-c", "grim -s 0.25 -g \"$1,$2 $3x$4\" - 2>/dev/null | magick - -format '%[fx:0.299*mean.r+0.587*mean.g+0.114*mean.b]' info: 2>/dev/null",
-                               "sh", String(Math.round(sc.x)), String(Math.round(sc.y)), String(Math.max(8, Math.round(sc.width))), String(Math.max(8, Math.round(barHeight)))];
-        barToneProc.running = true;
-    }
-    Timer { id: barToneT; interval: 350; onTriggered: root.measureBar() }          // debounce: after a resize / wallpaper / window change settles
-    Timer { interval: 2500; repeat: true; running: root.barActive && (root.autoContrast && root.barEnabled && !root.gaming); onTriggered: root.measureBar() }
-    Connections {
-        target: root
-        function onBarHeightChanged() { barToneT.restart(); }
-        function onDarkModeChanged() { barToneT.restart(); }
-        function onBarEnabledChanged() { if (root.barEnabled) barToneT.restart(); }
-        function onWallpaperAccentChanged() { barToneT.restart(); }
-        function onGlassClientsChanged() { barToneT.restart(); }
-        function onAutoContrastChanged() { if (root.autoContrast) barToneT.restart(); else { root.barTone = 0; root.bgTone = 0; } }
-    }
-    Process {
-        id: barToneProc
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var v = parseFloat(text);
-                if (isNaN(v)) return;
-                if (v > 0.56) root.barTone = 1;
-                else if (v < 0.44) root.barTone = -1;
-                else if (root.barTone === 0) root.barTone = root.darkMode ? -1 : 1;
-            }
-        }
-    }
     property bool lockArtBackground: true     // lock screen: blurred album art as the background while the cover is enlarged
     // lock screen clock (Settings → Lock Screen → Clock); MacLock reads these when it starts
     property string lockClockStyle: "glass"   // preset last picked: glass | classic | serif | liquid | thin | custom
@@ -254,7 +191,7 @@ Scope {
     property bool screenshotSave: true        // save the PNG to screenshotDir
     property bool screenshotClipboard: true   // also copy it to the clipboard
     property bool screenshotNotify: true      // "Screenshot saved" notification
-    readonly property int nightTemp: Shell.Nightlight.temperature
+    readonly property int nightTemp: AuditTheme.Nightlight.temperature
     // Control Center: ids of the enabled controls, in order (edit with Control Center → Edit Controls)
     property var ccControls: ["wifi", "nowplaying", "bluetooth", "airplane", "focus", "record", "nightshift", "keepawake", "display", "sound"]
     property bool ccMigRec: false              // one-time: add the Screen Recording tile to an existing Control Center layout
@@ -267,12 +204,12 @@ Scope {
     property string kbMain: ""                // name of the main keyboard (Hyprland)
     property string recordFile: ""
 
-    readonly property var settingKeys: ["barEnabled", "darkMode", "appearanceMode", "accent", "fontFamily", "barHeight", "glassOpacity",
+    readonly property var settingKeys: ["barEnabled", "appearanceMode", "fontFamily", "barHeight", "glassOpacity",
         "barStyle", "barGlass", "glassRim", "glassGrain", "glassLiquid", "glassBlur", "barBgOpacity", "glassRealtime", "liveWallGlass", "glassDebug", "wallpaperPath", "use24h", "language", "showDate",
         "showSeconds", "showBatteryPercent", "showTray", "showSearch",
         "spotlightEnabled", "ccEnabled", "notificationsEnabled", "clockAppEnabled", "ccStyle", "barLogoMode", "barCustomLogoPath", "barWidgets", "weekStartsMonday", "terminal", "launcher",
         "filesCmd", "clipboardCmd", "clipHistory", "clipAutoPaste", "screenshotDir", "screenshotSave", "screenshotClipboard", "screenshotNotify", "ccControls", "ccMigRec", "wallpaperDir", "wallpaperFavs", "wallpaperCmd", "wallpaperVideo", "wpRestorePath", "uiSounds", "gamingMode", "gamingAuto", "ccMigGame", "lockArtBackground",
-        "lockClockStyle", "switcherStyle", "lockClockFont", "lockClockWeight", "lockClockMaterial", "lockClockIntensity", "lockClockTint", "lockClockDate", "autoContrast", "wallpaperAppearance", "wpPairLight", "wpPairDark",
+        "lockClockStyle", "switcherStyle", "lockClockFont", "lockClockWeight", "lockClockMaterial", "lockClockIntensity", "lockClockTint", "lockClockDate", "wallpaperAppearance", "wpPairLight", "wpPairDark",
         "notifDnd", "dnd", "keepAwake",
         "kbRepeatRate", "kbRepeatDelay", "mouseSens", "mouseNatural", "tpNatural", "tpTap", "tpDwt", "tpScroll"]
     // Optional bar widgets; tray and Spotlight use their existing showTray/showSearch settings.
@@ -295,11 +232,6 @@ Scope {
         if (enabled) next.push(id);
         barWidgets = next;
     }
-    readonly property var accentChoices: [
-        { name: "Blue", c: "#0a84ff" }, { name: "Purple", c: "#bf5af2" }, { name: "Pink", c: "#ff375f" },
-        { name: "Red", c: "#ff453a" }, { name: "Orange", c: "#ff9f0a" }, { name: "Yellow", c: "#ffd60a" },
-        { name: "Green", c: "#30d158" }, { name: "Graphite", c: "#8e8e93" }
-    ]
 
     // ═════════════ CONTROL CENTER LAYOUT ═════════════
     // The Control Center is a 4-column grid. Every control has a size in grid cells; the enabled ones are packed
@@ -401,157 +333,98 @@ Scope {
     // Log out of Hyprland. 0.55+ (Lua) takes a Lua expression; UWSM sessions are stopped through uwsm so the session ends cleanly.
     // Lock Screen: starts MacLock via IPC helper; does nothing if already locked
     // The Ryoku daemon owns session termination and the fail-closed lock path.
-    function lockScreen() { Shell.SessionActions.run("lock") }
-    function sleepMachine() { Shell.SessionActions.run("suspend") }
-    function logOut() { Shell.SessionActions.run("logout") }
+    function lockScreen() { AuditTheme.SessionActions.run("lock") }
+    function sleepMachine() { AuditTheme.SessionActions.run("suspend") }
+    function logOut() { AuditTheme.SessionActions.run("logout") }
 
     // ═════════════ PALETTE ═════════════
-    // Auto contrast: what's behind an opening panel is measured (bgTone: 1 bright, -1 dark, 0 unknown) and the panel
-    // switches to dark text / light glass on bright backgrounds and the reverse on dark ones; colours cross-fade.
-    property bool autoContrast: true
-    property int bgTone: 0
-    // System look (Settings → Appearance: Light / Dark / Auto): every panel follows it, like a normal OS, the Control Center
-    // included (ccDark / ccPal are now just aliases of it, no longer measured from what is behind the panel).
-    readonly property bool effDark: darkMode
-    property real dk: effDark ? 1 : 0
-    Behavior on dk { NumberAnimation { duration: 360; easing.type: Easing.OutCubic } }
-    function mixc(l, d) { return Qt.rgba(l.r + (d.r - l.r) * dk, l.g + (d.g - l.g) * dk, l.b + (d.b - l.b) * dk, l.a + (d.a - l.a) * dk); }
-    // ── Dynamic text colour (top bar, menus / popovers, Spotlight) ──
-    // The bar is clear glass over the wallpaper and the windows, so its text follows what is measured BEHIND it (barTone) and flips
-    // light/dark by itself. Menus and Spotlight keep their glass tint but flip their text when the measured backdrop would make the
-    // normal colour unreadable (bgTone). Colours cross-fade (ptk / btk: 1 = white text, 0 = dark text).
-    property int barTone: 0                   // measured behind the bar strip: 1 bright, -1 dark, 0 not measured yet
-    readonly property bool barTextDark: barTone === 1 ? true : (barTone === -1 ? false : !darkMode)
-    property real btk: barTextDark ? 0 : 1
-    Behavior on btk { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } }
-    function mixb(l, d) { return Qt.rgba(l.r + (d.r - l.r) * btk, l.g + (d.g - l.g) * btk, l.b + (d.b - l.b) * btk, l.a + (d.a - l.a) * btk); }
-    readonly property bool panelTextDark: darkMode ? (bgTone === 1) : (bgTone !== -1)
-    property real ptk: panelTextDark ? 0 : 1
-    Behavior on ptk { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } }
-    function mixp(l, d) { return Qt.rgba(l.r + (d.r - l.r) * ptk, l.g + (d.g - l.g) * ptk, l.b + (d.b - l.b) * ptk, l.a + (d.a - l.a) * ptk); }
-    // Control Center keeps one fixed look (dark): switching the system between Light and Dark does not change its colours
-    readonly property bool ccDark: true
-    property real ccDk: ccDark ? 1 : 0
-    Behavior on ccDk { NumberAnimation { duration: 360; easing.type: Easing.OutCubic } }
-    function ccMix(l, d) { return Qt.rgba(l.r + (d.r - l.r) * ccDk, l.g + (d.g - l.g) * ccDk, l.b + (d.b - l.b) * ccDk, l.a + (d.a - l.a) * ccDk); }
+    readonly property bool barTextDark: !AuditTheme.Theme.dark
+    readonly property bool ccDark: AuditTheme.Theme.dark
+    readonly property bool effDark: AuditTheme.Theme.dark
 
-    // Appearance: light / dark / auto. darkMode is the resolved look; the Dock window is kept in step.
-    function autoIsDark() { var h = new Date().getHours(); return h < 7 || h >= 19; }
     function setAppearance(mode) {
-        if (["light", "dark", "auto"].indexOf(mode) < 0) return;
-        appearanceMode = mode;
-        darkMode = mode === "auto" ? autoIsDark() : mode === "dark";
-        try { if (hub && hub.dock) { hub.dock.appearanceMode = mode; hub.dock.darkMode = darkMode; } } catch (e) {}
-        try { if (hub && hub.about) { hub.about.darkMode = darkMode; } } catch (e2) {}
-        Quickshell.execDetached(["gsettings", "set", "org.gnome.desktop.interface", "color-scheme", darkMode ? "prefer-dark" : "prefer-light"]);
-    }
-    Timer {
-        interval: 60000; repeat: true; triggeredOnStart: true
-        running: root.barActive && (root.appearanceMode === "auto")
-        onTriggered: { var d = root.autoIsDark(); if (d !== root.darkMode) root.setAppearance("auto"); }
-    }
-    Process {
-        id: gsettingsSchemeProc
-        command: ["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var s = text.trim();
-                if (s.indexOf("prefer-light") >= 0 && root.darkMode && root.appearanceMode !== "dark") {
-                    root.darkMode = false;
-                    try { if (hub && hub.dock) hub.dock.darkMode = false; } catch(e){}
-                    try { if (hub && hub.about) hub.about.darkMode = false; } catch(e2){}
-                } else if (s.indexOf("prefer-dark") >= 0 && !root.darkMode && root.appearanceMode !== "light") {
-                    root.darkMode = true;
-                    try { if (hub && hub.dock) hub.dock.darkMode = true; } catch(e){}
-                    try { if (hub && hub.about) hub.about.darkMode = true; } catch(e2){}
-                }
-            }
-        }
-    }
-    Timer {
-        interval: 3000; repeat: true; running: root.barActive; triggeredOnStart: true
-        onTriggered: if (!gsettingsSchemeProc.running) gsettingsSchemeProc.running = true
+        Quickshell.execDetached(["ryoku-shell", "hub", "open", "style"]);
     }
     QtObject {
         id: bpal
         readonly property bool dark: !root.barTextDark
         readonly property string fam: root.fontFamily
-        readonly property color accent: root.accent
-        readonly property color fg: root.mixb(Qt.color("#1D1D1F"), Qt.color("#FFFFFF"))
-        readonly property color fg2: root.mixb(Qt.rgba(0, 0, 0, 0.55), Qt.rgba(1, 1, 1, 0.62))
-        readonly property color fg3: root.mixb(Qt.rgba(0, 0, 0, 0.32), Qt.rgba(1, 1, 1, 0.34))
-        readonly property color tile: dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.42)
-        readonly property color tileBorder: dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.70)
-        readonly property color btnOff: dark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(0, 0, 0, 0.10)
-        readonly property color btnHover: dark ? Qt.rgba(1, 1, 1, 0.30) : Qt.rgba(0, 0, 0, 0.16)
-        readonly property color hover: root.mixb(Qt.rgba(0, 0, 0, 0.09), Qt.rgba(1, 1, 1, 0.14))
-        readonly property color sep: dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.12)
-        readonly property color track: dark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(0, 0, 0, 0.12)
-        readonly property color content: dark ? "#1E1E1E" : "#F5F5F7"
-        readonly property color card: dark ? "#2B2B2D" : "#FFFFFF"
-        readonly property color cardBorder: dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(0, 0, 0, 0.08)
-        readonly property color switchOff: dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.16)
+        readonly property color accent: AuditTheme.Theme.primary
+        readonly property color fg: AuditTheme.Theme.onSurface
+        readonly property color fg2: AuditTheme.Theme.onSurfaceVariant
+        readonly property color fg3: AuditTheme.Theme.onSurfaceVariant
+        readonly property color tile: AuditTheme.Theme.surfaceContainer
+        readonly property color tileBorder: AuditTheme.Theme.outlineVariant
+        readonly property color btnOff: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color btnHover: AuditTheme.Theme.secondaryContainer
+        readonly property color hover: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color sep: AuditTheme.Theme.outlineVariant
+        readonly property color track: AuditTheme.Theme.surfaceContainerHighest
+        readonly property color content: AuditTheme.Theme.surface
+        readonly property color card: AuditTheme.Theme.surfaceContainer
+        readonly property color cardBorder: AuditTheme.Theme.outlineVariant
+        readonly property color switchOff: AuditTheme.Theme.surfaceContainerHighest
     }
     QtObject {
         id: panelPal
         readonly property bool dark: root.panelDarkMode
         readonly property string fam: root.fontFamily
-        readonly property color accent: root.accent
-        readonly property color fg: root.mixp(Qt.color("#1D1D1F"), Qt.color("#FFFFFF"))
-        readonly property color fg2: root.mixp(Qt.rgba(0, 0, 0, 0.55), Qt.rgba(1, 1, 1, 0.62))
-        readonly property color fg3: root.mixp(Qt.rgba(0, 0, 0, 0.32), Qt.rgba(1, 1, 1, 0.34))
-        readonly property color tile: dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(1, 1, 1, 0.42)
-        readonly property color tileBorder: dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(1, 1, 1, 0.70)
-        readonly property color btnOff: dark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(0, 0, 0, 0.10)
-        readonly property color btnHover: dark ? Qt.rgba(1, 1, 1, 0.30) : Qt.rgba(0, 0, 0, 0.16)
-        readonly property color hover: root.mixp(Qt.rgba(0, 0, 0, 0.09), Qt.rgba(1, 1, 1, 0.14))
-        readonly property color sep: root.mixp(Qt.rgba(0, 0, 0, 0.12), Qt.rgba(1, 1, 1, 0.14))
-        readonly property color track: dark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(0, 0, 0, 0.12)
-        readonly property color content: dark ? "#1E1E1E" : "#F5F5F7"
-        readonly property color card: dark ? "#2B2B2D" : "#FFFFFF"
-        readonly property color cardBorder: dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(0, 0, 0, 0.08)
-        readonly property color switchOff: dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.16)
+        readonly property color accent: AuditTheme.Theme.primary
+        readonly property color fg: AuditTheme.Theme.onSurface
+        readonly property color fg2: AuditTheme.Theme.onSurfaceVariant
+        readonly property color fg3: AuditTheme.Theme.onSurfaceVariant
+        readonly property color tile: AuditTheme.Theme.surfaceContainer
+        readonly property color tileBorder: AuditTheme.Theme.outlineVariant
+        readonly property color btnOff: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color btnHover: AuditTheme.Theme.secondaryContainer
+        readonly property color hover: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color sep: AuditTheme.Theme.outlineVariant
+        readonly property color track: AuditTheme.Theme.surfaceContainerHighest
+        readonly property color content: AuditTheme.Theme.surface
+        readonly property color card: AuditTheme.Theme.surfaceContainer
+        readonly property color cardBorder: AuditTheme.Theme.outlineVariant
+        readonly property color switchOff: AuditTheme.Theme.surfaceContainerHighest
     }
     QtObject {
         id: pal
         readonly property bool dark: root.effDark
         readonly property string fam: root.fontFamily
-        readonly property color accent: root.accent
-        readonly property color fg: root.mixp(Qt.color("#1D1D1F"), Qt.color("#FFFFFF"))
-        readonly property color fg2: root.mixp(Qt.rgba(0, 0, 0, 0.55), Qt.rgba(1, 1, 1, 0.62))
-        readonly property color fg3: root.mixp(Qt.rgba(0, 0, 0, 0.32), Qt.rgba(1, 1, 1, 0.34))
-        readonly property color tile: root.mixc(Qt.rgba(1, 1, 1, 0.42), Qt.rgba(1, 1, 1, 0.10))
-        readonly property color tileBorder: root.mixc(Qt.rgba(1, 1, 1, 0.70), Qt.rgba(1, 1, 1, 0.16))
-        readonly property color btnOff: root.mixc(Qt.rgba(0, 0, 0, 0.10), Qt.rgba(1, 1, 1, 0.20))
-        readonly property color btnHover: root.mixc(Qt.rgba(0, 0, 0, 0.16), Qt.rgba(1, 1, 1, 0.30))
-        readonly property color hover: root.mixp(Qt.rgba(0, 0, 0, 0.09), Qt.rgba(1, 1, 1, 0.14))
-        readonly property color sep: root.mixp(Qt.rgba(0, 0, 0, 0.12), Qt.rgba(1, 1, 1, 0.14))
-        readonly property color track: root.mixp(Qt.rgba(0, 0, 0, 0.12), Qt.rgba(1, 1, 1, 0.20))
-        readonly property color content: dark ? "#1E1E1E" : "#F5F5F7"
-        readonly property color card: dark ? "#2B2B2D" : "#FFFFFF"
-        readonly property color cardBorder: root.mixc(Qt.rgba(0, 0, 0, 0.08), Qt.rgba(1, 1, 1, 0.07))
-        readonly property color switchOff: root.mixc(Qt.rgba(0, 0, 0, 0.16), Qt.rgba(1, 1, 1, 0.22))
+        readonly property color accent: AuditTheme.Theme.primary
+        readonly property color fg: AuditTheme.Theme.onSurface
+        readonly property color fg2: AuditTheme.Theme.onSurfaceVariant
+        readonly property color fg3: AuditTheme.Theme.onSurfaceVariant
+        readonly property color tile: AuditTheme.Theme.surfaceContainer
+        readonly property color tileBorder: AuditTheme.Theme.outlineVariant
+        readonly property color btnOff: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color btnHover: AuditTheme.Theme.secondaryContainer
+        readonly property color hover: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color sep: AuditTheme.Theme.outlineVariant
+        readonly property color track: AuditTheme.Theme.surfaceContainerHighest
+        readonly property color content: AuditTheme.Theme.surface
+        readonly property color card: AuditTheme.Theme.surfaceContainer
+        readonly property color cardBorder: AuditTheme.Theme.outlineVariant
+        readonly property color switchOff: AuditTheme.Theme.surfaceContainerHighest
     }
     QtObject {
         id: ccPal
         readonly property bool dark: root.ccDark
         // the Control Center follows the selected UI font like everything else (Open Runde by default)
         readonly property string fam: root.fontFamily
-        readonly property color accent: root.accent
-        readonly property color fg: root.ccMix(Qt.color("#1D1D1F"), Qt.color("#FFFFFF"))
-        readonly property color fg2: root.ccMix(Qt.rgba(0, 0, 0, 0.55), Qt.rgba(1, 1, 1, 0.62))
-        readonly property color fg3: root.ccMix(Qt.rgba(0, 0, 0, 0.32), Qt.rgba(1, 1, 1, 0.34))
-        readonly property color tile: root.ccMix(Qt.rgba(1, 1, 1, 0.42), Qt.rgba(1, 1, 1, 0.10))
-        readonly property color tileBorder: root.ccMix(Qt.rgba(1, 1, 1, 0.70), Qt.rgba(1, 1, 1, 0.16))
-        readonly property color btnOff: root.ccMix(Qt.rgba(0, 0, 0, 0.10), Qt.rgba(1, 1, 1, 0.20))
-        readonly property color btnHover: root.ccMix(Qt.rgba(0, 0, 0, 0.16), Qt.rgba(1, 1, 1, 0.30))
-        readonly property color hover: root.ccMix(Qt.rgba(0, 0, 0, 0.09), Qt.rgba(1, 1, 1, 0.14))
-        readonly property color sep: root.ccMix(Qt.rgba(0, 0, 0, 0.12), Qt.rgba(1, 1, 1, 0.14))
-        readonly property color track: root.ccMix(Qt.rgba(0, 0, 0, 0.12), Qt.rgba(1, 1, 1, 0.20))
-        readonly property color content: dark ? "#1E1E1E" : "#F5F5F7"
-        readonly property color card: dark ? "#2B2B2D" : "#FFFFFF"
-        readonly property color cardBorder: root.ccMix(Qt.rgba(0, 0, 0, 0.08), Qt.rgba(1, 1, 1, 0.07))
-        readonly property color switchOff: root.ccMix(Qt.rgba(0, 0, 0, 0.16), Qt.rgba(1, 1, 1, 0.22))
+        readonly property color accent: AuditTheme.Theme.primary
+        readonly property color fg: AuditTheme.Theme.onSurface
+        readonly property color fg2: AuditTheme.Theme.onSurfaceVariant
+        readonly property color fg3: AuditTheme.Theme.onSurfaceVariant
+        readonly property color tile: AuditTheme.Theme.surfaceContainer
+        readonly property color tileBorder: AuditTheme.Theme.outlineVariant
+        readonly property color btnOff: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color btnHover: AuditTheme.Theme.secondaryContainer
+        readonly property color hover: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color sep: AuditTheme.Theme.outlineVariant
+        readonly property color track: AuditTheme.Theme.surfaceContainerHighest
+        readonly property color content: AuditTheme.Theme.surface
+        readonly property color card: AuditTheme.Theme.surfaceContainer
+        readonly property color cardBorder: AuditTheme.Theme.outlineVariant
+        readonly property color switchOff: AuditTheme.Theme.surfaceContainerHighest
     }
 
     // ═════════════ REUSABLE COMPONENTS ═════════════
@@ -1314,14 +1187,14 @@ Scope {
     readonly property var privacyDots: {
         var a = [];
         if (privacy.mic.length > 0) a.push("#FF9F0A");
-        if (privacy.cam.length > 0) a.push("#30D158");
+        if (privacy.cam.length > 0) a.push(AuditTheme.Theme.primary);
         if (privacy.share.length > 0 || recording) a.push("#BF5AF2");
         return a;
     }
     readonly property var privacyRows: {
         var a = [];
         if (privacy.mic.length > 0) a.push({ k: "mic", glyph: "mic", c: "#FF9F0A", title: I18n.tr("Microphone"), sub: privacy.mic.join(", ") });
-        if (privacy.cam.length > 0) a.push({ k: "cam", glyph: "camera", c: "#30D158", title: "Camera", sub: privacy.cam.join(", ") });
+        if (privacy.cam.length > 0) a.push({ k: "cam", glyph: "camera", c: AuditTheme.Theme.primary, title: "Camera", sub: privacy.cam.join(", ") });
         if (privacy.share.length > 0) a.push({ k: "share", glyph: "monitor", c: "#BF5AF2", title: I18n.tr("Screen Sharing"), sub: privacy.share.join(", ") });
         if (recording) a.push({ k: "rec", glyph: "monitor", c: "#BF5AF2", title: I18n.tr("Screen Recording"), sub: I18n.tr("Recording ") + recTime() });
         return a;
@@ -1396,25 +1269,25 @@ Scope {
         if (dnd) sh("dunstctl set-paused true 2>/dev/null || makoctl mode -a do-not-disturb 2>/dev/null || swaync-client -dn 2>/dev/null");
         else sh("dunstctl set-paused false 2>/dev/null || makoctl mode -r do-not-disturb 2>/dev/null || swaync-client -df 2>/dev/null");
     }
-    readonly property bool nightOn: Shell.Nightlight.on
-    readonly property int appliedNightTemp: Shell.Nightlight.temperature
-    function setNightLight(enabled) { Shell.Nightlight.setEnabled(enabled === true, Shell.Nightlight.temperature); }
+    readonly property bool nightOn: AuditTheme.Nightlight.on
+    readonly property int appliedNightTemp: AuditTheme.Nightlight.temperature
+    function setNightLight(enabled) { AuditTheme.Nightlight.setEnabled(enabled === true, AuditTheme.Nightlight.temperature); }
     function setNightTemp(temp) {
         const kelvin = Math.max(2500, Math.min(6000, Math.round(temp)));
-        Shell.Nightlight.setTemperature(kelvin);
+        AuditTheme.Nightlight.setTemperature(kelvin);
     }
     // Use Ryoku's durable caffeine and compositor idle-inhibit services.
     // Do not spawn a second init-specific inhibitor from the Store item.
-    property bool keepAwake: Shell.Flags.keepAwake
+    property bool keepAwake: AuditTheme.Flags.keepAwake
     onKeepAwakeChanged: {
-        if (Shell.Flags.keepAwake !== keepAwake)
-            Shell.Flags.keepAwake = keepAwake;
+        if (AuditTheme.Flags.keepAwake !== keepAwake)
+            AuditTheme.Flags.keepAwake = keepAwake;
     }
     Connections {
-        target: Shell.Flags
+        target: AuditTheme.Flags
         function onKeepAwakeChanged() {
-            if (root.keepAwake !== Shell.Flags.keepAwake)
-                root.keepAwake = Shell.Flags.keepAwake;
+            if (root.keepAwake !== AuditTheme.Flags.keepAwake)
+                root.keepAwake = AuditTheme.Flags.keepAwake;
         }
     }
 
@@ -1517,7 +1390,7 @@ Scope {
     }
     // The menu-bar magnifier always opens Ryoku's currently selected app launcher.
     // The standalone Gokko Spotlight launcher opens its own UI through launcherOpenRequested.
-    function search() { Quickshell.execDetached(["ryoku-shell", "launcher"]); }
+    function search() { AuditTheme.ShellState.requestSurface("launcher", macWm.focusedMonitor ? macWm.focusedMonitor.name : ""); }
     function spotOpen(mode) { search(); }
     // qs -c MacShell ipc call controlcenter toggle | open | close   (works with the menu bar switched off too)
     signal ccRequest(bool open)
@@ -1562,8 +1435,8 @@ Scope {
             m.push(ico(mi("System Settings\u2026", "", function () { root.openSettings(); }), "gear"));
             m.push(msep());
             m.push(ico(mi("Sleep", "", function () { root.sleepMachine(); }), "moon"));
-            m.push(ico(mc("Restart\u2026", function () { Shell.SessionActions.run("reboot"); }), "m_restart"));
-            m.push(ico(mc("Shut Down\u2026", function () { Shell.SessionActions.run("shutdown"); }), "m_power"));
+            m.push(ico(mc("Restart\u2026", function () { AuditTheme.SessionActions.run("reboot"); }), "m_restart"));
+            m.push(ico(mc("Shut Down\u2026", function () { AuditTheme.SessionActions.run("shutdown"); }), "m_power"));
             m.push(msep());
             m.push(ico(mi("Lock Screen", "", function () { root.lockScreen(); }), "m_lock"));
             m.push(ico(mc("Log Out\u2026", function () { root.logOut(); }), "m_logout"));
@@ -1965,7 +1838,7 @@ Scope {
     }
     function resetSettings() {
         barEnabled = true;
-        darkMode = true; appearanceMode = "dark"; accent = "#0a84ff"; fontFamily = "Open Runde"; glassOpacity = 0.42; glassBlur = 5; barBgOpacity = 0.10; glassRealtime = false; liveWallGlass = false;
+         appearanceMode = "dark";  fontFamily = "Open Runde"; glassOpacity = 0.42; glassBlur = 5; barBgOpacity = 0.10; glassRealtime = false; liveWallGlass = false;
         barStyle = "liquid"; use24h = true; showDate = true; showSeconds = false; showBatteryPercent = true;
         showTray = true; showSearch = true;
         spotlightEnabled = true; ccEnabled = true; notificationsEnabled = true; clockAppEnabled = true; ccStyle = "tiles";
@@ -2025,18 +1898,11 @@ Scope {
         if (p.charAt(0) !== "/") return "";
         return "file://" + encodeURI(p).replace(/#/g, "%23").replace(/\?/g, "%3F");
     }
-    property color wallpaperAccent: "#8A9AB5"      // most common colour of the current wallpaper
+    property color wallpaperAccent: AuditTheme.Theme.outlineVariant      // most common colour of the current wallpaper
     property string wallpaperAccentFor: ""         // image the accent above was sampled from
     // the menu border: same hue as the wallpaper's dominant colour, lifted (dark panels) or deepened (light panels)
     // so it stays readable on the glass whatever the wallpaper is
-    readonly property color menuBorderColor: {
-        var c = wallpaperAccent;
-        var h = c.hslHue < 0 ? 0 : c.hslHue, sat = c.hslSaturation, l = c.hslLightness;
-        var s2 = sat < 0.06 ? sat : Math.max(0.28, Math.min(0.75, sat));     // greys stay grey
-        var l2 = panelDarkMode ? Math.max(0.66, Math.min(0.86, l * 0.5 + 0.50))
-                               : Math.max(0.30, Math.min(0.52, l * 0.5 + 0.05));
-        return Qt.hsla(h, s2, l2, 1);
-    }
+    readonly property color menuBorderColor: AuditTheme.Theme.outlineVariant
     property string awwwWallpaperPath: ""
     readonly property string dominantWallpaperPath: {
         // Only non-Niri legacy sessions use awww as their wallpaper source.
@@ -2165,19 +2031,19 @@ Scope {
 
     function syncRyokuNotifications() {
         if (!barActive) return;
-        const notifications = Shell.Notifs.tracked || [];
+        const notifications = AuditTheme.Notifs.tracked || [];
         for (const n of notifications) {
             const key = String(n.id);
             if (root.bridgedNotificationIds[key])
                 continue;
             root.bridgedNotificationIds[key] = true;
-            if (Number(Shell.Notifs.arrivalMs[n.id] || 0) >= root.bridgeStartedAt)
+            if (Number(AuditTheme.Notifs.arrivalMs[n.id] || 0) >= root.bridgeStartedAt)
                 root.notifReceive(n);
         }
     }
 
     Connections {
-        target: Shell.Notifs
+        target: AuditTheme.Notifs
         Component.onCompleted: Qt.callLater(root.syncRyokuNotifications)
         function onTrackedChanged() { root.syncRyokuNotifications(); }
     }
@@ -2475,7 +2341,7 @@ Scope {
     ].join("\n")
     property string wpAppliedPair: ""
     function wpApplyAppearance() {
-        // Ryogami owns automatic wallpaper transitions on hosted Ryoku.
+        // Ryogami owns automatic wallpaper transitions on hosted AuditTheme.
         if (hub) return;
         if (!wpHasPair) return;
         var mode = wallpaperAppearance === "auto" ? (darkMode ? "dark" : "light") : wallpaperAppearance;

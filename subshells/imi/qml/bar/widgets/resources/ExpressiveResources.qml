@@ -3,6 +3,7 @@ import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -372,7 +373,7 @@ Item {
         }
 
         // Percentage label — small pill below the shape
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: Config.options.bar.resources.showPercentageText
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
@@ -446,7 +447,7 @@ Item {
         }
 
         // Horizontal capsule
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: !dc.vertical
             anchors.fill: parent
             radius: Appearance.rounding.full
@@ -485,7 +486,7 @@ Item {
         }
 
         // Vertical capsule
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: dc.vertical
             anchors.fill: parent
             radius: Appearance.rounding.full

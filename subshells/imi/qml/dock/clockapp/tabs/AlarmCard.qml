@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -13,7 +14,7 @@ import "../.."
  * clock outlines an alarm that is off. Hovering reveals duplicate and delete the way the
  * dashboard's to-do rows do: one animated extent that elides the label as it grows.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var alarm

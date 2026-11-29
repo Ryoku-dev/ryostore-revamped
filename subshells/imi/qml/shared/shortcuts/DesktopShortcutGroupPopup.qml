@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
@@ -114,7 +115,7 @@ FocusScope {
     // slides down out of it, one above slides up out of it, so the movement
     // reads as travel from the thing it belongs to, not as a generic fade.
     readonly property bool opensDownward: card.y > tileRect.y + tileRect.height / 2
-    Rectangle {
+    HyperionShape.StyleRect {
         id: card
         readonly property real gap: 8
         x: {

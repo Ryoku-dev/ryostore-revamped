@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../shared/common"
@@ -145,7 +146,7 @@ Item {
                 implicitHeight: placement.topRowHeight + barConfigRoot.gap + modeToggle.implicitHeight
 
                 // Position: Edit Mode's chips, on a slab like the panel they come from.
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: positionCard
                     width: placement.positionWidth
                     height: placement.wide ? Math.max(positionChips.implicitHeight + 28, dials.height) : positionChips.implicitHeight + 28

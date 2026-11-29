@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../.."
 import stage.services
@@ -28,7 +30,7 @@ ColumnLayout {
 
     spacing: 6
 
-    component EventRow: Rectangle {
+    component EventRow: HyperionShape.StyleRect {
         id: row
         property var item
         property bool first: false
@@ -46,12 +48,12 @@ ColumnLayout {
             anchors.leftMargin: 12
             anchors.rightMargin: 12
             spacing: 10
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillHeight: true
                 Layout.topMargin: 10
                 Layout.bottomMargin: 10
                 implicitWidth: 4
-                radius: 2
+                radius: HyperionTheme.Theme.designRadius(2, HyperionTheme.Theme.cuts.token)
                 color: row.item.event.color ?? ClockStyle.colPrimary
             }
             ColumnLayout {
@@ -110,11 +112,11 @@ ColumnLayout {
         spacing: 6
         Repeater {
             model: panel.allDay
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 required property var modelData
                 width: Math.min(panel.width, chipText.implicitWidth + 24)
                 height: 30
-                radius: 15
+                radius: HyperionTheme.Theme.designRadius(15, HyperionTheme.Theme.cuts.mid)
                 color: ClockStyle.colTertiaryContainer
                 StyledText {
                     id: chipText
@@ -140,7 +142,7 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         visible: panel.today.length === 0
         implicitHeight: 64

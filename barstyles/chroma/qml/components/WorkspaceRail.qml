@@ -1,10 +1,11 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import Ryoku.Ui.Singletons
 import shell.services
 
-Rectangle {
+Style.StyleRect {
     id: root
 
     required property var colors
@@ -95,7 +96,7 @@ Rectangle {
                     : Theme.iconLg
                 height: parent.height
 
-                Rectangle {
+                Style.StyleRect {
                     id: button
 
                     anchors.fill: parent
@@ -127,7 +128,7 @@ Rectangle {
                         font.weight: Font.Black
                     }
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors {
                             horizontalCenter: parent.horizontalCenter
                             bottom: parent.bottom

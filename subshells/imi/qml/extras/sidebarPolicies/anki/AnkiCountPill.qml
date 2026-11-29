@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/functions"
@@ -9,7 +10,7 @@ import "../../../shared/clock"
  * One of the three queue counts. The queue the shown card came from fills with its
  * colour and its digits gain weight; the others rest on the pane.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string label: ""

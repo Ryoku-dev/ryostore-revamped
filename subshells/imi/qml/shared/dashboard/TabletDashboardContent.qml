@@ -1,5 +1,6 @@
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 
@@ -297,13 +298,13 @@ Item {
                     Layout.preferredWidth: 1
                     spacing: root.outerMargin
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: notificationsCard
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         radius: Appearance.rounding.normal
                         color: Appearance.colors.colLayer1
-                        clip: true
+                        clipContent: true
 
                         readonly property real reveal: root.sectionReveal(0.14)
                         opacity: reveal

@@ -2517,7 +2517,7 @@ Scope {
                 // The full S while resting; a growing face stands its sides up.
                 slant: Math.max(0, Math.min(1, 2 - container.height / root.restingHeight)) * root.sculptAmount
 
-                color: Config.options.bar.amoledBackground ? "#000000"
+                color: Config.options.bar.amoledBackground ? Appearance.colors.colLayer0
                     : Config.options.bar.expressiveColors
                     ? barThemes.getTheme(Config.options.bar.expressiveColorTheme).barBackground
                     : Appearance.colors.colLayer0

@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,7 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
 import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
@@ -30,20 +30,20 @@ Item {
     // small icon-only tiles (the "circle buttons"): when on, the whole tile turns white. Wide tiles keep their glass
     // (only the round icon inside them turns white), so their text colours stay as they are.
     readonly property bool whole: on && width <= 110
-    readonly property color fg: whole ? Qt.rgba(0.07, 0.07, 0.09, 1) : t.fg
-    readonly property color fg2: whole ? Qt.rgba(0.07, 0.07, 0.09, 0.55) : t.fg2
+    readonly property color fg: AuditTheme.Theme.onSurface
+    readonly property color fg2: AuditTheme.Theme.onSurfaceVariant
     signal clicked()
     scale: (clickable && tma.pressed) ? 0.97 : 1
     Behavior on scale { NumberAnimation { duration: 200; easing.type: Easing.OutBack; easing.overshoot: 2.4 } }
     GGlass { controller: tile.controller; anchors.fill: parent; gx: tile.gx; cornerR: tile.radius; thickness: 22; shadowAmt: 0; flatInner: 1 }
-    Rectangle {     // enabled (small tiles only): the whole tile background is solid white
+    BarKit.StyleRect {     // enabled (small tiles only): the whole tile background is solid white
         anchors.fill: parent
         radius: tile.radius
-        color: "white"
+        color: AuditTheme.Theme.onPrimary
         opacity: tile.whole ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } }
     }
-    Rectangle {
+    BarKit.StyleRect {
         anchors.fill: parent
         radius: tile.radius
         color: (tile.clickable && tma.containsMouse) ? (tile.t.dark ? Qt.rgba(1, 1, 1, 0.025) : Qt.rgba(1, 1, 1, 0.07)) : Qt.rgba(1, 1, 1, 0)

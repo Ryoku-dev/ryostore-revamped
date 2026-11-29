@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 
@@ -97,7 +98,7 @@ Item {
                 implicitWidth: bottomFace.implicitWidth + 24
                 implicitHeight: root.thickness
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: root.radius
                     color: readout.hovered ? root.tones.colBackgroundVariantHover : root.tones.colBackgroundVariant
@@ -120,7 +121,7 @@ Item {
                     height: parent.height
                     clip: true
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: readout.width
                         height: readout.height
                         radius: root.radius

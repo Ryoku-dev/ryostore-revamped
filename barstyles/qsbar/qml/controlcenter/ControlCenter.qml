@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -153,7 +155,7 @@ PanelWindow {
         onPressed: cc.close()
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: plate
         width: cc.plateW
         height: cc.plateH
@@ -170,9 +172,9 @@ PanelWindow {
             }
         }
         radius: tk.corner
-        color: Tokens.paper
+        color: PlatformStyle.Theme.surface
         border.width: 1
-        border.color: Tokens.line
+        border.color: PlatformStyle.Theme.outlineVariant
         clip: true
 
         // it floats over the desktop, so it is the one surface here allowed a
@@ -263,8 +265,8 @@ PanelWindow {
             Behavior on opacity { NumberAnimation { duration: tk.fade } }
             gradient: Gradient {
                 GradientStop { position: 0.0; color: "transparent" }
-                GradientStop { position: 0.6; color: Qt.rgba(Tokens.paper.r, Tokens.paper.g, Tokens.paper.b, 0.8) }
-                GradientStop { position: 1.0; color: Tokens.paper }
+                GradientStop { position: 0.6; color: Qt.rgba(PlatformStyle.Theme.surface.r, PlatformStyle.Theme.surface.g, PlatformStyle.Theme.surface.b, 0.8) }
+                GradientStop { position: 1.0; color: PlatformStyle.Theme.surface }
             }
         }
 
@@ -281,7 +283,7 @@ PanelWindow {
 
             Rectangle {
                 anchors.fill: parent
-                color: Tokens.paper
+                color: PlatformStyle.Theme.surface
                 opacity: 0.96
             }
             CcSearch {
@@ -307,7 +309,7 @@ PanelWindow {
             anchors.fill: parent
             anchors.margins: tk.corner
             z: 10
-            Ticks { color: Tokens.line; arm: 10 }
+            Ticks { color: PlatformStyle.Theme.outlineVariant; arm: 10 }
         }
 
     }

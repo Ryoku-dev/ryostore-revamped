@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import "../../.."
 import "../../../shared/services"
@@ -85,7 +86,7 @@ RippleButton {
         colorize: true
         color: leftSidebarButton.toggled ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer0
 
-        Rectangle {
+        HyperionShape.StyleRect {
             opacity: leftSidebarButton.showPing ? 1 : 0
             visible: opacity > 0
             anchors {
@@ -114,7 +115,7 @@ RippleButton {
         fill: 1
         color: leftSidebarButton.toggled ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer0
 
-        Rectangle {
+        HyperionShape.StyleRect {
             opacity: leftSidebarButton.showPing ? 1 : 0
             visible: opacity > 0
             anchors {

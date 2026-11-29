@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../shared/common"
@@ -59,7 +60,7 @@ ContentPage {
             elide: Text.ElideRight
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.preferredHeight: 30
             Layout.preferredWidth: statusRow.implicitWidth + 22
             radius: Appearance.rounding.full
@@ -92,7 +93,7 @@ ContentPage {
     }
 
     // ─── The pad ────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pad
         Layout.fillWidth: true
         Layout.preferredHeight: 180

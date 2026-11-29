@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import Ryoku.Ui.Singletons as RyokuUi
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -362,7 +363,7 @@ Rectangle {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardShadow
         anchors.fill: parent
         anchors.topMargin: s(1.5) + Math.max(0, typeRoot.dragY * 0.4)
@@ -415,11 +416,11 @@ Rectangle {
         return "";
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: visualItem
         anchors.fill: parent
         radius: ThemeBackend.borderRadius
-        clip: true
+        clipContent: true
         implicitHeight: cardContent.implicitHeight + s(20)
 
         property color baseColor: typeRoot.readState === false ? Qt.lighter(ThemeBackend.surface1, 1.05) : ThemeBackend.surface1
@@ -485,13 +486,13 @@ Rectangle {
                 return Qt.hsva(h, sVal, vVal, 1.0);
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: visualItem.radius
                 color: Qt.rgba(urgencyGlow.deepRed.r, urgencyGlow.deepRed.g, urgencyGlow.deepRed.b, 0.025)
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.top: parent.top
                 anchors.left: parent.left
                 anchors.right: parent.right
@@ -504,7 +505,7 @@ Rectangle {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.bottom: parent.bottom
                 anchors.left: parent.left
                 anchors.right: parent.right
@@ -517,7 +518,7 @@ Rectangle {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
                 anchors.left: parent.left
@@ -531,7 +532,7 @@ Rectangle {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
                 anchors.right: parent.right
@@ -574,7 +575,7 @@ Rectangle {
                     readonly property real boxRadius: s(10)
                     readonly property real boxPadding: s(5)
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         anchors.topMargin: s(1.5)
                         anchors.bottomMargin: -s(1.5)
@@ -583,7 +584,7 @@ Rectangle {
                         visible: !ThemeBackend.glassActive
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         radius: parent.boxRadius
                         color: iconBoxGlass.active ? "transparent" : ThemeBackend.faded(typeRoot.urgency === 2 ? Qt.tint(ThemeBackend.surface2, Qt.rgba(urgencyGlow.deepRed.r, urgencyGlow.deepRed.g, urgencyGlow.deepRed.b, 0.12)) : ThemeBackend.surface2)
@@ -601,13 +602,13 @@ Rectangle {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: iconContainer
                         anchors.fill: parent
                         anchors.margins: parent.boxPadding
                         radius: Math.max(0, parent.boxRadius - parent.boxPadding)
                         color: "transparent"
-                        clip: true
+                        clipContent: true
                     }
                 }
 

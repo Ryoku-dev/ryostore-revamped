@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import Quickshell
 import "../../../.."
@@ -311,7 +313,7 @@ Item {
                 ? (MprisController.activePlayer?.trackArtUrl ?? "") : ""
 
             // Behind the cover, and all there is for a player that publishes none.
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: width / 2
                 color: Appearance.colors.colLayer2
@@ -380,7 +382,7 @@ Item {
 
             Repeater {
                 model: visualizer.barCount
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     required property int index
                     // Spread across the low and middle bands, where music moves most.
                     readonly property int source: Math.round(3 + index * 5)
@@ -702,13 +704,13 @@ Item {
         sideId: "phoneCall"
         contentWidth: callGlance.implicitWidth
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: callGlance
             anchors.verticalCenter: parent.verticalCenter
             implicitWidth: callRow.implicitWidth + 16
             implicitHeight: Math.round(face.glanceSize * 0.82)
             radius: height / 2
-            color: "#34C759"
+            color: AuditTheme.Theme.primary
 
             property double now: Date.now()
             Timer {
@@ -730,13 +732,13 @@ Item {
                     text: "call"
                     fill: 1
                     iconSize: Math.round(face.glanceSize * 0.5)
-                    color: "#000000"
+                    color: AuditTheme.Theme.onPrimary
                 }
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: Math.floor(callGlance.seconds / 60) + ":" + String(callGlance.seconds % 60).padStart(2, "0")
-                    color: "#000000"
+                    color: AuditTheme.Theme.onPrimary
                     font.family: face.clockFamily
                     font.pixelSize: face.clockSize - 2
                     font.weight: Font.Bold

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -129,7 +130,7 @@ Item {
                 ? badgeRoot.badgeSize + labelPlate.implicitHeight - badgeRoot.overlap
                 : root.thickness
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: labelPlate
                 implicitWidth: root.vertical
                     ? root.thickness
@@ -236,7 +237,7 @@ Item {
                 opacity: 0.36
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.alignment: Qt.AlignCenter
                 implicitWidth: root.vertical
                     ? root.thickness

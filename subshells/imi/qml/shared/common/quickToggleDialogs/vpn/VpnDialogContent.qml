@@ -4,6 +4,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Qt5Compat.GraphicalEffects
@@ -140,7 +141,7 @@ StyledFlickable {
                 spacing: 8
 
                 // Main info card
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: Appearance.rounding.full
@@ -205,7 +206,7 @@ StyledFlickable {
         }
 
         // Error Notice
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: errText.implicitHeight + 20
             visible: VpnService.errorMessage.length > 0
@@ -274,7 +275,7 @@ StyledFlickable {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             visible: VpnService.available
             implicitHeight: safetyColumn.implicitHeight + 20
@@ -395,7 +396,7 @@ StyledFlickable {
                         spacing: 8
 
                         // Item Main Card Info
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             radius: Appearance.rounding.full

@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import ".."
@@ -7,7 +8,7 @@ import "../shared/services"
 import "../shared/common"
 import "../shared/common/widgets"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: userHeaderBtn
     implicitHeight: 56
     radius: Appearance.rounding.full

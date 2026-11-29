@@ -2,6 +2,7 @@ import "../../../shared/common"
 import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 /**
@@ -28,7 +29,7 @@ Item {
     implicitWidth: root.vertical ? root.thickness : grid.implicitWidth + root.edgeInset + root.net.tight(12, 8)
     implicitHeight: root.vertical ? grid.implicitHeight + root.net.tight(14, 8) : root.thickness
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.pillRadius
         color: root.hovered ? root.palette.colBackgroundHover : root.palette.colBackground

@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -103,14 +105,14 @@ UtilityConfigPage {
                                     color: mountRow.chosen ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colSubtext
                                 }
                             }
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 Layout.fillWidth: true
                                 implicitHeight: 6
-                                radius: 3
+                                radius: HyperionTheme.Theme.designRadius(3, HyperionTheme.Theme.cuts.token)
                                 color: ColorUtils.applyAlpha(Appearance.colors.colOnLayer2, 0.12)
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     height: parent.height
-                                    radius: 3
+                                    radius: HyperionTheme.Theme.designRadius(3, HyperionTheme.Theme.cuts.token)
                                     width: Math.max(height, parent.width * mountRow.fraction)
                                     color: mountRow.fraction >= 0.9 ? Appearance.colors.colError : Appearance.colors.colPrimary
                                 }

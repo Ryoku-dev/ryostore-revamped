@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -93,7 +94,7 @@ Item {
     }
 
     // "+N" chip while collapsed; hovering the strip reveals the rest
-    Rectangle {
+    Style.StyleRect {
         id: moreChip
         visible: root.overflow && !root.open
         anchors.left: list.right

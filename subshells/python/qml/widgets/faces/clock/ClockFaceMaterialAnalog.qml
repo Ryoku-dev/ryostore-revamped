@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../"
 
 Item {
@@ -203,7 +204,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: Math.min(root.width, root.height) * 0.076
                 height: Math.min(root.width, root.height) * 0.24
                 radius: width / 2
@@ -229,7 +230,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: Math.min(root.width, root.height) * 0.082
                 height: Math.min(root.width, root.height) * 0.36
                 radius: width / 2

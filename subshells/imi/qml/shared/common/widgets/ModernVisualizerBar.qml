@@ -1,4 +1,5 @@
 import QtQuick
+import shell.services as AuditTheme
 import ".."
 import "../functions"
 
@@ -12,7 +13,7 @@ Item { // Lightweight visualizer bar: direct height application
     property real minHeight: 8
     property color color: Appearance.colors.colPrimary
     property color fgColor: Appearance.colors.colTertiary
-    property color glowColor: "#FFFFFF"
+    property color glowColor: AuditTheme.Theme.onSurface
     property bool playing: true
 
     implicitWidth: barWidth

@@ -10,11 +10,16 @@
 // sits behind it (it follows the widget while it is dragged).
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
 
-Item {
+HyperionShape.StyleRect {
+    radius: AuditTheme.Theme.designRadius(w.radiusPx, AuditTheme.Theme.cuts.large)
+    clipContent: true
+    color: AuditTheme.Theme.surfaceContainerLow
     id: w
 
     // ── look ──
@@ -51,7 +56,7 @@ Item {
     property real glassBlur: 5          // Blur
     property real glassLiquid: 1.0      // Liquid strength
     property real glassRim: 0.45
-    property color borderTint: "#8A9AB5"      // Control Center border colour
+    property color borderTint: AuditTheme.Theme.outlineVariant
     property real glassGrain: 0.03
     property bool darkGlass: true
     property bool preview: false        // inside the Settings gallery: no wallpaper, simplified glass
@@ -75,46 +80,15 @@ Item {
     function showIcon(k) { return k === "sun" || k === "moon"; }
 
     // ── light / dark (same rules as the Clock and Calendar widgets) ──
-    readonly property bool dark: darkGlass
-    readonly property color fg: dark ? Qt.rgba(1, 1, 1, 0.96) : Qt.rgba(0, 0, 0, 0.86)
-    readonly property color fgSub: dark ? Qt.rgba(1, 1, 1, 0.62) : Qt.rgba(0, 0, 0, 0.52)
-    readonly property color fgHour: dark ? Qt.rgba(1, 1, 1, 0.85) : Qt.rgba(0, 0, 0, 0.70)
-    readonly property color line: dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(0, 0, 0, 0.12)
-    readonly property color barTrack: dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.14)
-    readonly property color barFill: dark ? Qt.rgba(1, 1, 1, 0.85) : Qt.rgba(0, 0, 0, 0.62)
+    readonly property bool dark: AuditTheme.Theme.dark
+    readonly property color fg: AuditTheme.Theme.onSurface
+    readonly property color fgSub: AuditTheme.Theme.onSurfaceVariant
+    readonly property color fgHour: AuditTheme.Theme.onSurfaceVariant
+    readonly property color line: AuditTheme.Theme.outlineVariant
+    readonly property color barTrack: AuditTheme.Theme.surfaceContainerHighest
+    readonly property color barFill: AuditTheme.Theme.primary
     // glass tint: the same as Clock / Calendar, so dark (light mode) / white (dark mode) text stays readable on any wallpaper
     readonly property real tint: Math.min(0.92, dark ? 0.25 + glassOpacity * 0.8 : 0.45 + glassOpacity * 0.9)
-
-    // ───────────────────────── background ─────────────────────────
-    // Normal: solid card
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "normal"
-        radius: w.radiusPx
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: w.dark ? "#3A3A3D" : "#FFFFFF" }
-            GradientStop { position: 1.0; color: w.dark ? "#2A2A2D" : "#EFEFF3" }
-        }
-    }
-
-    // Liquid fallback / gallery preview: frosted card (while the shader builds, if it fails, and in Settings)
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "liquid" && !w.glassOn
-        radius: w.radiusPx
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: w.dark ? Qt.rgba(0.22, 0.22, 0.25, 0.82) : Qt.rgba(1.0, 1.0, 1.0, 0.88) }
-            GradientStop { position: 1.0; color: w.dark ? Qt.rgba(0.13, 0.13, 0.15, 0.82) : Qt.rgba(0.92, 0.92, 0.95, 0.88) }
-        }
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, w.dark ? 0.10 : 0.35) }
-                GradientStop { position: 0.6; color: Qt.rgba(1, 1, 1, 0.0) }
-            }
-        }
-    }
 
     // Liquid Glass: wallpaper crop → blur → refraction shader (the same maths as the Dock)
     Loader {
@@ -419,7 +393,7 @@ Item {
                     radius: height / 2
                     anchors.verticalCenter: parent.verticalCenter
                     color: w.barTrack
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         x: track.width * (dr.modelData.lo - dailyCol.minT) / dr.span
                         width: Math.max(track.height, track.width * (dr.modelData.hi - dr.modelData.lo) / dr.span)
                         height: parent.height

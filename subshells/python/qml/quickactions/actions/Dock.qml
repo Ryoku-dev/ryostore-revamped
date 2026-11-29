@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../"
@@ -52,7 +53,7 @@ Item {
         rotation: root.counterRotation
         clip: false
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: ThemeBackend.borderRadius
             color: dockGlass.active ? "transparent" : root.alpha(root.cSurface0, 0.85)
@@ -81,7 +82,7 @@ Item {
                     width: root.iconSize
                     height: root.iconSize
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         radius: ThemeBackend.borderRadius
                         color: (itemGlass.active || !itemMouseArea.containsMouse) ? "transparent" : root.alpha(root.cSurface1, 0.4)

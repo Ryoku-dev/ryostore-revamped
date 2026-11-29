@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Effects
 
@@ -11,7 +12,7 @@ Item {
     implicitWidth: 51
     implicitHeight: 31
 
-    Rectangle {
+    Style.StyleRect {
         anchors.fill: parent
         radius: height / 2
         color: root.checked ? root.activeColor : Theme.fill3
@@ -24,14 +25,14 @@ Item {
         offset.y: 2
         color: Qt.rgba(0, 0, 0, 0.25)
     }
-    Rectangle {
+    Style.StyleRect {
         id: knob
         y: 2
         height: 27
         width: ma.pressed ? 33 : 27
         radius: 13.5
         x: root.checked ? root.width - width - 2 : 2
-        color: "#ffffff"
+        color: Theme.fg
         Behavior on x { SpringAnimation { spring: 5; damping: 0.42 } }
         Behavior on width { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
     }

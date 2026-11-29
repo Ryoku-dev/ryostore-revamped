@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import Quickshell
 import "../modules"
 import shell.services as Ryoku
@@ -52,7 +53,7 @@ PanelWindow {
     // click-outside-to-close: full-overlay dismiss area behind the card
     MouseArea { anchors.fill: parent; onClicked: root.trayVisible = false }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: popupW
         height: col.implicitHeight + 24
@@ -196,7 +197,7 @@ PanelWindow {
                                     })
                                 }
 
-                                Rectangle {
+                                Style.StyleRect {
                                     id: appButton
                                     anchors.left: parent.left
                                     anchors.verticalCenter: parent.verticalCenter
@@ -263,7 +264,7 @@ PanelWindow {
                                     }
                                 }
 
-                                Rectangle {
+                                Style.StyleRect {
                                     id: pinButton
                                     anchors.left: appButton.right
                                     anchors.leftMargin: 8
@@ -293,7 +294,7 @@ PanelWindow {
                                     }
                                 }
 
-                                Rectangle {
+                                Style.StyleRect {
                                     id: menuButton
                                     anchors.left: pinButton.right
                                     anchors.leftMargin: 8

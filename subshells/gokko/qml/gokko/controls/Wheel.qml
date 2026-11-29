@@ -1,6 +1,7 @@
 // Picker wheel for the Clock app (macOS / iOS time picker): snaps to rows; rows fade and shrink away from the middle.
 import gokko
 import QtQuick
+import shell.services as SharedTheme
 import gokko as MacParts
 
 ListView {
@@ -9,7 +10,7 @@ ListView {
     property var labels: []            // shown text per row
     property int fontPx: 24
     property int align: Text.AlignHCenter
-    property color ink: "white"
+    property color ink: SharedTheme.Theme.onSurface
     property string fam: "Open Runde"
     readonly property int value: currentIndex
     readonly property real rowH: 36

@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
@@ -31,12 +33,12 @@ Item {
 
     // look
     property bool dark: true
-    property color textColor: dark ? "#F5F5F7" : "#1D1D1F"
-    property color trackColor: dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06)
-    property color trackBorder: dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(0, 0, 0, 0.07)
-    property color dividerColor: dark ? Qt.rgba(1, 1, 1, 0.20) : Qt.rgba(0, 0, 0, 0.14)
-    property color pillColor: dark ? "#636366" : "#FFFFFF"
-    property color baseColor: dark ? "#2B2B2D" : "#FFFFFF"       // what lies under the control (the lens refracts it)
+    property color textColor: AuditTheme.Theme.onSurface
+    property color trackColor: AuditTheme.Theme.surfaceContainerHighest
+    property color trackBorder: AuditTheme.Theme.outlineVariant
+    property color dividerColor: AuditTheme.Theme.outlineVariant
+    property color pillColor: AuditTheme.Theme.secondaryContainer
+    property color baseColor: AuditTheme.Theme.surfaceContainer
     // glass
     property bool glass: false                // false: the marker stays a plain capsule
     property url shaderUrl: ""
@@ -44,7 +46,7 @@ Item {
     property real glassRim: 0.45
     property real glassGrain: 0.03
     property real glassTint: 0.42
-    property color borderTint: "#8A9AB5"
+    property color borderTint: AuditTheme.Theme.outlineVariant
     property real lensStrength: 0.2           // how strongly the glass bends what is behind it (the switch knob uses 0.85)
 
     height: 28
@@ -117,7 +119,7 @@ Item {
     Component.onCompleted: Qt.callLater(function () { geoTick++; snap(); ready = true; })
 
     // ── track ──
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: height / 2
         color: g.trackColor
@@ -149,11 +151,11 @@ Item {
         height: g.kh0 + g.gh * g.pressT
         readonly property real rad: height / 2
         readonly property real plainOp: g.glass ? Math.max(0, Math.min(1, 1 - g.pressT * 1.4)) : 1
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: pill.rad
             color: g.pillColor
-            border.width: 1; border.color: g.dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.10)
+            border.width: 1; border.color: AuditTheme.Theme.outlineVariant
             opacity: pill.plainOp
         }
     }
@@ -195,7 +197,7 @@ Item {
         x: -g.m; y: -g.m
         width: g.width + 2 * g.m; height: g.height + 2 * g.m
         Rectangle { anchors.fill: parent; color: g.baseColor }
-        Rectangle { x: g.m; y: g.m; width: g.width; height: g.height; radius: height / 2; color: g.trackColor }
+        HyperionShape.StyleRect { x: g.m; y: g.m; width: g.width; height: g.height; radius: height / 2; color: g.trackColor }
         Repeater {
             model: g.model
             delegate: Text {
@@ -253,7 +255,7 @@ Item {
                 // same border as the Control Center buttons, sliders and switches
                 MacParts.CornerBorder { z: 2; anchors.fill: parent; cornerR: lens.height / 2; dark: g.dark; tint: g.borderTint; amount: 1; lineW: 0.9 }
                 // soft specular sheen along the top
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: lens.height / 2
                     gradient: Gradient {

@@ -2,6 +2,8 @@
 // the current item lined up on it, a check mark, accent hover, and a fade/scale animation
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Effects
 import "../lib/Fonts.js" as Fonts
@@ -14,8 +16,8 @@ Item {
     property int current: 0
     signal picked(int index)
     width: 220; height: 26
-    Rectangle {
-        anchors.fill: parent; radius: 6
+    HyperionShape.StyleRect {
+        anchors.fill: parent; radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
         color: puMa.containsMouse || menu.visible ? pu.t.hover : "transparent"
         Behavior on color { ColorAnimation { duration: 160 } }
     }
@@ -29,7 +31,7 @@ Item {
         id: chev
         anchors.right: parent.right; anchors.rightMargin: 7; anchors.verticalCenter: parent.verticalCenter
         width: 8; height: 12
-        property color ink: pu.t.text2
+        property color ink: AuditTheme.Theme.onSurface
         onInkChanged: requestPaint()
         onPaint: {
             var c = getContext("2d"); c.reset();
@@ -69,10 +71,10 @@ Item {
         }
         background: Item {
             RectangularShadow { anchors.fill: parent; radius: 10; blur: 22; offset.y: 6; color: Qt.rgba(0, 0, 0, 0.35) }
-            Rectangle {
-                anchors.fill: parent; radius: 10
-                color: pu.t.dark ? Qt.rgba(0.16, 0.16, 0.18, 0.985) : Qt.rgba(0.98, 0.98, 0.99, 0.99)
-                border.width: 1; border.color: pu.t.dark ? Qt.rgba(1, 1, 1, 0.13) : Qt.rgba(0, 0, 0, 0.10)
+            HyperionShape.StyleRect {
+                anchors.fill: parent; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
+                color: AuditTheme.Theme.surfaceContainer
+                border.width: 1; border.color: AuditTheme.Theme.outlineVariant
             }
         }
         contentItem: Flickable {
@@ -84,23 +86,23 @@ Item {
             id: menuCol
             Repeater {
                 model: pu.model
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: row
                     required property var modelData
                     required property int index
-                    width: menu.width - 12; height: menu.rowH; radius: 6
+                    width: menu.width - 12; height: menu.rowH; radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                     color: rowMa.containsMouse ? pu.t.accent : "transparent"
                     Behavior on color { ColorAnimation { duration: 90 } }
                     Text {
                         x: 8; anchors.verticalCenter: parent.verticalCenter
                         text: "\u2713"; visible: row.index === pu.current
-                        color: rowMa.containsMouse ? "white" : pu.t.text; font.family: Fonts.forWeight((true ? Font.Bold : Font.Normal), pu.t.fam); font.pixelSize: 12; font.bold: true
+                        color: rowMa.containsMouse ? AuditTheme.Theme.onPrimary : pu.t.text; font.family: Fonts.forWeight((true ? Font.Bold : Font.Normal), pu.t.fam); font.pixelSize: 12; font.bold: true
                     }
                     Text {
                         x: 26; anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - 34; elide: Text.ElideRight
                         text: row.modelData
-                        color: rowMa.containsMouse ? "white" : pu.t.text; font.family: pu.t.fam; font.pixelSize: 13
+                        color: rowMa.containsMouse ? AuditTheme.Theme.onPrimary : pu.t.text; font.family: pu.t.fam; font.pixelSize: 13
                     }
                     MouseArea {
                         id: rowMa; anchors.fill: parent; hoverEnabled: true

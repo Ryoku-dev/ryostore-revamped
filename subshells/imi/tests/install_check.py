@@ -6,6 +6,13 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import sys
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from ryostore_tools.catalogue import build
+from ryostore_tools.behaviour import load_allowlist, scanned_files, compositor_findings, timer_process_findings
+from ryostore_tools.security import payload_files
 
 
 def main():
@@ -20,10 +27,19 @@ def main():
     catalogue = base / "catalogue"
     (catalogue / "subshells").mkdir(parents=True)
     shutil.copytree(item, catalogue / "subshells/imi")
-    registry = json.loads((store / "subshells/registry.json").read_text())
-    registry["subshells"] = [row for row in registry["subshells"] if row["id"] == "imi"]
+    label = "subshells/imi"
+    private_item = catalogue / label
+    sources = scanned_files(private_item, payload_files(private_item, label))
+    findings = compositor_findings(sources) + timer_process_findings(sources)
+    identities = {(finding.check, finding.file, finding.key) for finding in findings}
+    original = [entry for entry in load_allowlist(store) if entry["item"] == label]
+    retained = [entry for entry in original if (entry["check"], entry["file"], entry["key"]) in identities]
+    (base / "obsolete-allowlist.json").write_text(json.dumps([entry for entry in original if entry not in retained], indent=2) + "\n")
+    (catalogue / "tools").mkdir()
+    (catalogue / "tools/behaviour-allowlist.json").write_text(json.dumps({"schema":1,"entries":retained}))
+    build(catalogue, [label], check=False)
     registry_path = catalogue / "subshells/registry.json"
-    registry_path.write_text(json.dumps(registry))
+    registry = json.loads(registry_path.read_text())
     home = base / "home"
     home.mkdir()
     runtime = base / "run"

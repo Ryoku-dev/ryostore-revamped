@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -297,7 +298,7 @@ ContentPage {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 implicitHeight: 44
                 radius: Appearance.rounding.small

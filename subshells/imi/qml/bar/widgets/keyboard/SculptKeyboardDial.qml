@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -60,12 +62,12 @@ Item {
         Repeater {
             model: root.codes.length > 1 ? root.count : 0
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 required property int index
                 readonly property real angle: (-90 + index * 360 / root.count) * Math.PI / 180
                 width: 3
                 height: 3
-                radius: 1.5
+                radius: HyperionTheme.Theme.designRadius(1.5, HyperionTheme.Theme.cuts.token)
                 x: dial.width / 2 + root.rimRadius * Math.cos(angle) - width / 2
                 y: dial.height / 2 + root.rimRadius * Math.sin(angle) - height / 2
                 color: root.tones.colOnBackgroundVariant
@@ -73,12 +75,12 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.codes.length > 1
             readonly property real angle: root.markerAngle * Math.PI / 180
             width: 7
             height: 7
-            radius: 3.5
+            radius: HyperionTheme.Theme.designRadius(3.5, HyperionTheme.Theme.cuts.small)
             x: dial.width / 2 + root.rimRadius * Math.cos(angle) - width / 2
             y: dial.height / 2 + root.rimRadius * Math.sin(angle) - height / 2
             color: root.tones.colBackground

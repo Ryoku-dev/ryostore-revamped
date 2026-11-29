@@ -1,3 +1,4 @@
+import Ryoku.Ui.Singletons
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -64,7 +65,7 @@ Item {
   function setWallpaper(path) {
     if (!path) return
     root.currentPath = path
-    Quickshell.execDetached(["ryogami", "wallpaper", "set", path])
+    Spawn.run(["ryogami", "wallpaper", "set", path])
   }
 
   FileView {

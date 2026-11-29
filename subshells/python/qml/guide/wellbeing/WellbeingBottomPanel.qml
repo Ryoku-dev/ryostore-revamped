@@ -1,5 +1,6 @@
 import shell.services as Ryoku
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../../"
@@ -44,7 +45,7 @@ Item {
         Repeater {
             model: bottomPanel.tab.appListModel
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: appDelegateCard
                 width: appList.width
                 height: rootObj.s(52)
@@ -85,7 +86,7 @@ Item {
                     anchors.rightMargin: rootObj.s(12)
                     spacing: rootObj.s(10)
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: iconWrapper
                         implicitWidth: rootObj.s(32)
                         implicitHeight: rootObj.s(32)
@@ -102,7 +103,7 @@ Item {
                             tintColor: ThemeBackend.surface0
                             tintAmount: 0.25
                         }
-                        clip: true
+                        clipContent: true
 
                         Image {
                             anchors.fill: parent
@@ -154,7 +155,7 @@ Item {
                                 Layout.fillWidth: true
                                 Layout.alignment: Qt.AlignVCenter
                                 height: rootObj.s(10)
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     anchors.fill: parent
                                     radius: rootObj.s(5)
                                     color: pbTrack1.active ? "transparent" : ThemeBackend.surface1
@@ -175,7 +176,7 @@ Item {
                                         NumberAnimation { duration: 600; easing.type: Easing.OutQuint }
                                     }
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         anchors.fill: parent
                                         radius: rootObj.s(5)
                                         color: ThemeBackend.mauve
@@ -212,7 +213,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: appChartCard
         anchors.fill: parent
         radius: ThemeBackend.borderRadius
@@ -272,7 +273,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.bottom: parent.bottom
                             width: parent.width
                             height: Math.max(rootObj.s(4), parent.height * fill)

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -276,7 +277,7 @@ Item {
 
                     Repeater {
                         model: (Weather.hourly ?? []).slice(0, 5)
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             required property var modelData
                             Layout.fillWidth: true
                             implicitHeight: 76
@@ -348,7 +349,7 @@ Item {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     visible: Weather.available
                     implicitHeight: metricsRow.implicitHeight + 16
@@ -443,7 +444,7 @@ Item {
             root.dockContent.registerContextMenuClose()
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgRect
         anchors.fill: parent
         anchors.leftMargin: root.dotMargin
@@ -451,12 +452,12 @@ Item {
         anchors.topMargin: root.dotMarginV
         anchors.bottomMargin: root.dotMarginV
         radius: (Config.options?.dock?.widgetRadius ?? -1) >= 0 ? Config.options.dock.widgetRadius : (Appearance.rounding.windowRounding + 12)
-        clip: true
+        clipContent: true
 
         // Ensure children like the weather icon are properly clipped by the radius
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: bgRect.width
                 height: bgRect.height
                 radius: bgRect.radius

@@ -6,6 +6,7 @@ import "../../../shared/common/widgets"
 import "../../../shared/common/widgets/bluetooth"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 StyledPopup {
@@ -139,7 +140,7 @@ StyledPopup {
             Repeater {
                 id: rep
                 model: BluetoothStatus.connectedDevices
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: deviceCard
                     width: parent.width
                     implicitHeight: layoutRow.implicitHeight + 28

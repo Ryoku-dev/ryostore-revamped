@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Effects
 import Quickshell.Widgets
 import "../.."
@@ -233,7 +235,7 @@ Item {
                 animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(track)
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 readonly property real thumbWidth: Math.max(track.height * 2, track.width * indicator.fraction)
                 width: thumbWidth
                 height: parent.height
@@ -266,7 +268,7 @@ Item {
     }
 
     // ── Pieces ───────────────────────────────────────────────────────────────
-    component EdgeArrow: Rectangle {
+    component EdgeArrow: HyperionShape.StyleRect {
         id: arrow
         property string symbol: ""
         property bool shown: false
@@ -315,7 +317,7 @@ Item {
         }
     }
 
-    component PresetCard: Rectangle {
+    component PresetCard: HyperionShape.StyleRect {
         id: card
 
         property var preset: ({})
@@ -469,7 +471,7 @@ Item {
         }
     }
 
-    component Badge: Rectangle {
+    component Badge: HyperionShape.StyleRect {
         id: badge
         property bool shown: false
         property string symbol: ""
@@ -480,7 +482,7 @@ Item {
         visible: badge.shown
         width: 24
         height: 24
-        radius: 12
+        radius: HyperionTheme.Theme.designRadius(12, HyperionTheme.Theme.cuts.small)
         color: badge.tint
 
         MaterialSymbol {

@@ -4,6 +4,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -536,7 +537,7 @@ WindowDialog {
             implicitHeight: 36
             implicitWidth: detailsText.implicitWidth + 48
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 color: "transparent"
                 border.width: 1

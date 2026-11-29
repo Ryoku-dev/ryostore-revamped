@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -7,7 +9,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
-import shell.services as Ryoku
 import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
@@ -333,35 +334,35 @@ Window {
 
         readonly property bool dark: root.darkMode
         readonly property string fam: root.fontFamily
-        readonly property color accent: root.accent
+        readonly property color accent: AuditTheme.Theme.primary
         readonly property bool glass: root.liquidActive
-        readonly property color content: glass ? (dark ? Qt.rgba(0.09, 0.09, 0.1, 0.58) : Qt.rgba(0.97, 0.97, 0.98, 0.62)) : (dark ? "#1E1E1E" : "#F5F5F7")
-        readonly property color sidebar: dark ? "#292929" : "#E9E9EC"
+        readonly property color content: AuditTheme.Theme.surface
+        readonly property color sidebar: AuditTheme.Theme.surfaceContainerLow
         // the pages are opaque (only the sidebar is translucent), so the cards are solid too
-        readonly property color contentSolid: dark ? "#1E1E1E" : "#F5F5F7"
-        readonly property color sidebarGlass: dark ? Qt.rgba(0.17, 0.17, 0.18, 0.55) : Qt.rgba(0.94, 0.94, 0.96, 0.6)
-        readonly property color card: dark ? "#2B2B2D" : "#FFFFFF"
-        readonly property color cardBorder: dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.12)
-        readonly property color windowBorder: dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(0, 0, 0, 0.22)
+        readonly property color contentSolid: AuditTheme.Theme.surface
+        readonly property color sidebarGlass: AuditTheme.Theme.surfaceContainerLow
+        readonly property color card: AuditTheme.Theme.surfaceContainer
+        readonly property color cardBorder: AuditTheme.Theme.outlineVariant
+        readonly property color windowBorder: AuditTheme.Theme.outlineVariant
         // two-tone macOS window edge: a thin dark line outside, a soft highlight just inside it
-        readonly property color edgeOuter: dark ? Qt.rgba(0, 0, 0, 0.55) : Qt.rgba(0, 0, 0, 0.4)
-        readonly property color edgeInner: dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.65)
-        readonly property color sep: dark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(0, 0, 0, 0.12)
-        readonly property color text: dark ? "#F5F5F7" : "#1D1D1F"
-        readonly property color text2: dark ? Qt.rgba(1, 1, 1, 0.56) : Qt.rgba(0, 0, 0, 0.52)
-        readonly property color text3: dark ? Qt.rgba(1, 1, 1, 0.32) : Qt.rgba(0, 0, 0, 0.3)
-        readonly property color track: dark ? Qt.rgba(1, 1, 1, 0.2) : Qt.rgba(0, 0, 0, 0.13)
-        readonly property color switchOff: dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.14)
-        readonly property color ctrl: dark ? Qt.rgba(1, 1, 1, 0.1) : Qt.rgba(0, 0, 0, 0.06)
-        readonly property color ctrlSel: dark ? "#636366" : "#FFFFFF"
-        readonly property color button: dark ? Qt.rgba(1, 1, 1, 0.13) : "#FFFFFF"
-        readonly property color buttonPressed: dark ? Qt.rgba(1, 1, 1, 0.24) : "#E4E4E7"
-        readonly property color buttonBorder: dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.2)
-        readonly property color field: dark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(0, 0, 0, 0.06)
-        readonly property color hover: dark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(0, 0, 0, 0.05)
-        readonly property color selInactive: dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.12)
-        readonly property color lightOff: dark ? Qt.rgba(1, 1, 1, 0.2) : Qt.rgba(0, 0, 0, 0.15)
-        readonly property color danger: "#FF453A"
+        readonly property color edgeOuter: AuditTheme.Theme.outlineVariant
+        readonly property color edgeInner: AuditTheme.Theme.outlineVariant
+        readonly property color sep: AuditTheme.Theme.outlineVariant
+        readonly property color text: AuditTheme.Theme.onSurface
+        readonly property color text2: AuditTheme.Theme.onSurfaceVariant
+        readonly property color text3: AuditTheme.Theme.onSurfaceVariant
+        readonly property color track: AuditTheme.Theme.surfaceContainerHighest
+        readonly property color switchOff: AuditTheme.Theme.surfaceContainerHighest
+        readonly property color ctrl: AuditTheme.Theme.surfaceContainer
+        readonly property color ctrlSel: AuditTheme.Theme.secondaryContainer
+        readonly property color button: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color buttonPressed: AuditTheme.Theme.secondaryContainer
+        readonly property color buttonBorder: AuditTheme.Theme.outlineVariant
+        readonly property color field: AuditTheme.Theme.surfaceContainer
+        readonly property color hover: AuditTheme.Theme.surfaceContainerHigh
+        readonly property color selInactive: AuditTheme.Theme.secondaryContainer
+        readonly property color lightOff: AuditTheme.Theme.surfaceContainerHighest
+        readonly property color danger: AuditTheme.Theme.error
 
         function lightBorder(active, c) {
             return active ? Qt.darker(c, dark ? 1.12 : 1.22) : "transparent";
@@ -380,11 +381,11 @@ Window {
     }
 
     // ── frame ──
-    Rectangle {
+    HyperionShape.StyleRect {
         id: frame
 
         anchors.fill: parent
-        radius: 12
+        radius: AuditTheme.Theme.designRadius(12, AuditTheme.Theme.cuts.small)
         // Niri paints its focus/border rectangle behind transparent windows.
         // The old transparent frame let that rectangle recolour the sidebar
         // whenever Settings gained or lost focus. Paint an opaque frame on
@@ -396,7 +397,7 @@ Window {
         border.color: pal.edgeOuter
 
         // inner highlight (on top of everything, never takes the mouse)
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             anchors.margins: 1
             radius: frame.radius - 1
@@ -407,12 +408,12 @@ Window {
         }
 
         // opaque page area: from the sidebar's right edge to the window edge (rounded on the right only)
-        Rectangle {
+        HyperionShape.StyleRect {
             x: sidebar.x + sidebar.width
             y: 1
             width: parent.width - x - 1
             height: parent.height - 2
-            radius: 11
+            radius: AuditTheme.Theme.designRadius(11, AuditTheme.Theme.cuts.small)
             color: pal.contentSolid
 
             Rectangle {
@@ -523,7 +524,7 @@ Window {
         }
 
         // ───────── sidebar ─────────
-        Rectangle {
+        HyperionShape.StyleRect {
             id: sidebar
 
             // the sidebar is the normal flat one, attached to the window edge (set floating to true for the inset glass card)
@@ -549,7 +550,7 @@ Window {
                 layer.enabled: true
                 opacity: pal.sidebarGlass.a
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: sidebar.radius
                     color: Qt.rgba(pal.sidebarGlass.r, pal.sidebarGlass.g, pal.sidebarGlass.b, 1)
@@ -597,7 +598,7 @@ Window {
 
                         Rectangle {
                             anchors.fill: parent
-                            color: "#141418"
+                            color: AuditTheme.Theme.surfaceContainer
                         }
 
                         Image {
@@ -721,12 +722,12 @@ Window {
                             "on": true
                         }]
 
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             required property var modelData
 
                             width: 14
                             height: 14
-                            radius: 7
+                            radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
                             color: (modelData.on && (gokkoSettingsHost.active || lightsMa.containsMouse)) ? modelData.c : pal.lightOff
                             border.width: 1
                             border.color: pal.lightBorder(modelData.on && (gokkoSettingsHost.active || lightsMa.containsMouse), modelData.c)
@@ -807,21 +808,21 @@ Window {
             }
 
             // search field
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: search
 
                 x: 12
                 y: 50
                 width: parent.width - 24
                 height: 28
-                radius: 7
+                radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
                 color: pal.field
 
                 // focus ring
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     anchors.margins: -2
-                    radius: 9
+                    radius: AuditTheme.Theme.designRadius(9, AuditTheme.Theme.cuts.small)
                     color: "transparent"
                     border.width: 3
                     border.color: Qt.rgba(pal.accent.r, pal.accent.g, pal.accent.b, 0.5)
@@ -835,21 +836,21 @@ Window {
                     width: 14
                     height: 14
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: 9
                         height: 9
-                        radius: 4.5
+                        radius: AuditTheme.Theme.designRadius(4.5, AuditTheme.Theme.cuts.small)
                         color: "transparent"
                         border.width: 2
                         border.color: pal.text3
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         x: 8
                         y: 9
                         width: 5
                         height: 1.6
-                        radius: 0.8
+                        radius: AuditTheme.Theme.designRadius(0.8, AuditTheme.Theme.cuts.token)
                         color: pal.text3
                         rotation: 45
                         transformOrigin: Item.Left
@@ -883,14 +884,14 @@ Window {
                 }
                 // clear button
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: searchInput.text !== ""
                     anchors.right: parent.right
                     anchors.rightMargin: 7
                     anchors.verticalCenter: parent.verticalCenter
                     width: 14
                     height: 14
-                    radius: 7
+                    radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
                     color: pal.text3
 
                     Text {
@@ -913,7 +914,7 @@ Window {
             }
 
             // account card (macOS: your name + picture at the top of the sidebar) → Users & Groups
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: acct
 
                 readonly property int idx: {
@@ -927,7 +928,7 @@ Window {
                 y: 90
                 width: parent.width - 20
                 height: 52
-                radius: 10
+                radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
                 visible: gokkoSettingsHost.query === ""
                 color: gokkoSettingsHost.cur === idx ? (gokkoSettingsHost.active ? pal.accent : pal.selInactive) : (acctMa.containsMouse ? pal.hover : "transparent")
 
@@ -946,7 +947,7 @@ Window {
                         visible: false
                         layer.enabled: true
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: width / 2
                             color: "black"
@@ -954,7 +955,7 @@ Window {
 
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         radius: width / 2
                         color: pal.ctrl
@@ -985,7 +986,7 @@ Window {
 
                     Text {
                         text: root.userName
-                        color: gokkoSettingsHost.cur === acct.idx && gokkoSettingsHost.active ? "white" : pal.text
+                        color: gokkoSettingsHost.cur === acct.idx && gokkoSettingsHost.active ? AuditTheme.Theme.onPrimary : pal.text
                         font.family: root.fontForWeight(Font.DemiBold, pal.fam)
                         font.pixelSize: 13
                         font.weight: Font.DemiBold
@@ -993,7 +994,7 @@ Window {
 
                     Text {
                         text: I18n.tr("Local Account")
-                        color: gokkoSettingsHost.cur === acct.idx && gokkoSettingsHost.active ? Qt.rgba(1, 1, 1, 0.8) : pal.text2
+                        color: gokkoSettingsHost.cur === acct.idx && gokkoSettingsHost.active ? AuditTheme.Theme.onPrimary : pal.text2
                         font.family: root.fontForWeight(Font.Normal, pal.fam)
                         font.pixelSize: 11
                     }
@@ -1085,7 +1086,7 @@ Window {
                             width: parent.width
                             height: 34 + (gap ? 12 : 0)
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 id: navRow
 
                                 readonly property int modelData: navItem.modelData
@@ -1095,7 +1096,7 @@ Window {
                                 y: navItem.gap ? 12 : 0
                                 width: parent.width
                                 height: 34
-                                radius: 8
+                                radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
                                 color: sel ? (gokkoSettingsHost.active ? pal.accent : pal.selInactive) : (navMa.containsMouse ? pal.hover : "transparent")
 
                                 SGlyph {
@@ -1113,7 +1114,7 @@ Window {
                                     x: 42
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: I18n.tr(navRow.p.name)
-                                    color: (navRow.sel && gokkoSettingsHost.active) ? "white" : pal.text
+                                    color: (navRow.sel && gokkoSettingsHost.active) ? AuditTheme.Theme.onPrimary : pal.text
                                     font.family: root.fontForWeight(Font.Normal, pal.fam)
                                     font.pixelSize: 14
                                 }
@@ -1175,7 +1176,7 @@ Window {
                 glass: root.settingsGlass
                 shaderUrl: root.glassShaderUrl
                 dark: pal.dark
-                baseColor: pal.dark ? "#3C3C40" : "#FBFBFD"
+                baseColor: AuditTheme.Theme.surfaceContainerHigh
                 thickness: 14 // same glass as the Control Center buttons
                 strengthMul: 0.6
                 liquid: root.glassLiquid
@@ -1192,7 +1193,7 @@ Window {
                     anchors.fill: parent
                     cornerR: 18
                     dark: pal.dark
-                    tint: root.bar ? root.bar.menuBorderColor : "#8A9AB5"
+                    tint: root.bar ? root.bar.menuBorderColor : AuditTheme.Theme.outlineVariant
                     amount: 1
                     lineW: 0.8
                 }
@@ -1223,9 +1224,9 @@ Window {
                         height: 28
 
                         // hover: the same faint light as the Control Center pills
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
-                            radius: 13
+                            radius: AuditTheme.Theme.designRadius(13, AuditTheme.Theme.cuts.mid)
                             color: (navBtn.ok && navMa.containsMouse) ? (pal.dark ? Qt.rgba(1, 1, 1, 0.07) : Qt.rgba(1, 1, 1, 0.5)) : "transparent"
 
                             Behavior on color {
@@ -1403,13 +1404,13 @@ Window {
         }
         // thin overlay scrollbar
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: flick.contentHeight > flick.height + 1
             x: frame.width - 8
             y: 52 + flick.visibleArea.yPosition * (flick.height - 52)
             width: 4
             height: Math.max(28, flick.visibleArea.heightRatio * (flick.height - 52))
-            radius: 2
+            radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
             color: pal.text3
             opacity: flick.moving ? 1 : 0
 

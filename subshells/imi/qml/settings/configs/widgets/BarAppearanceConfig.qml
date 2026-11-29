@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Quickshell
 import "../../../shared/common"
@@ -153,10 +155,10 @@ Item {
             height: 22
             spacing: 8
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 implicitWidth: 7
                 implicitHeight: 7
-                radius: 3.5
+                radius: HyperionTheme.Theme.designRadius(3.5, HyperionTheme.Theme.cuts.small)
                 color: Appearance.colors.colPrimary
             }
             StyledText {
@@ -345,16 +347,6 @@ Item {
                 }
                 ConfigSwitch {
                     groupHorizontal: effectsPair.horizontal
-                    buttonIcon: "contrast"
-                    text: Translation.tr("AMOLED background")
-                    checked: root.bar.amoledBackground
-                    onCheckedChanged: Config.options.bar.amoledBackground = checked
-                    StyledToolTip {
-                        text: Translation.tr("Pure black, always opaque background for the bar and the dynamic island. Only recolors backgrounds that are visible")
-                    }
-                }
-                ConfigSwitch {
-                    groupHorizontal: effectsPair.horizontal
                     buttonIcon: "filter_drama"
                     text: Translation.tr("Bar drop-shadow")
                     enabled: !ShellModePolicy.barDropShadowBlocked
@@ -396,24 +388,12 @@ Item {
                 targetSectionTitle: Translation.tr("Transparency & Blur")
             }
 
-            ContentSubsectionLabel {
+            RippleButton {
                 Layout.topMargin: 10
-                visible: root.bar.expressiveColors
-                text: Translation.tr("Expressive color theme")
+                buttonText: Translation.tr("Desktop appearance")
+                onClicked: Quickshell.execDetached(["ryoku-shell", "hub", "open", "style"])
             }
-            BarThemeSwatches {
-                Layout.fillWidth: true
-                Layout.topMargin: 4
-                visible: root.bar.expressiveColors
-                options: [
-                    { "value": "content", "label": Translation.tr("Content") },
-                    { "value": "primary", "label": Translation.tr("Vibrant") },
-                    { "value": "secondary", "label": Translation.tr("Secondary") },
-                    { "value": "surface", "label": Translation.tr("Surface") }
-                ]
-                currentValue: root.bar.expressiveColorTheme
-                onSelected: value => Config.options.bar.expressiveColorTheme = value
-            }
+
         }
 
         // ── Screen corners ────────────────────────────────────────────────

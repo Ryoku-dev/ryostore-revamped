@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import "../modules/WorkspaceIsolation.js" as WorkspaceIsolation
@@ -32,7 +33,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.workspaceVisible = false }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         property int navIndex: -1
         readonly property var filteredWorkspaces: {
@@ -118,7 +119,7 @@ PanelWindow {
                 Repeater {
                     model: card.filteredWorkspaces
 
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         required property var modelData
                         readonly property bool isActive: !!card.activeWs && card.activeWs.id === modelData.id
                         readonly property bool navOn: card.navIndex >= 0 && card.navIndex < card.wsIds.length && card.wsIds[card.navIndex] === modelData.id

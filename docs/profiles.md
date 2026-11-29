@@ -1,6 +1,6 @@
 # Profiles
 
-This catalogue accepts official Ryoku profiles only: every profile sets `official = true` and is maintained alongside the Ryoku release that consumes it. Community tool collections belong in the regular Ryostore.
+This catalogue accepts official Ryoku account profiles only: every profile sets `official = true` and is maintained alongside the Ryoku release that consumes it. General app and tool installation offerings are retired from Ryostore.
 
 A profile creates a separate standard account and declares what Ryoku's reviewed host engine should install and configure. It cannot carry a root script: the profile says what it needs, and the host engine plans and performs the privileged changes, so the plan is accurate, the receipt is complete and removal shows exactly what it will change.
 

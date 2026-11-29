@@ -3,6 +3,8 @@ import "."
 import "../functions"
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 
 /**
  * Material 3 Expressive date picker: compact month grid for picking a single date.
@@ -165,7 +167,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: card
         anchors.centerIn: parent
         width: cardColumn.implicitWidth + 32
@@ -333,14 +335,14 @@ Item {
 
                         // A day that already has something on it, marked without
                         // stealing room from the number.
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.bottom: parent.bottom
                             anchors.bottomMargin: 4
                             visible: dayCell.hasEvents && !dayCell.isSelected
                             width: 4
                             height: 4
-                            radius: 2
+                            radius: HyperionTheme.Theme.designRadius(2, HyperionTheme.Theme.cuts.token)
                             color: Appearance.colors.colPrimary
                             opacity: dayCell.modelData.inMonth ? 1 : 0.45
                         }

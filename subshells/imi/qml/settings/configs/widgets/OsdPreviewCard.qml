@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/common"
@@ -8,7 +9,7 @@ import "../../../bar/feedback/osd/tuner"
 import "../../../shared/services"
 import Quickshell
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     readonly property string currentStyle: Config.options.osd.style ?? "default"
@@ -44,7 +45,7 @@ Rectangle {
     implicitHeight: mainLayout.implicitHeight + 28
     radius: Appearance.rounding.normal
     color: Appearance.colors.colLayer2
-    clip: true
+    clipContent: true
 
     ColumnLayout {
         id: mainLayout
@@ -125,7 +126,7 @@ Rectangle {
                 Layout.preferredHeight: 230
                 Layout.alignment: Qt.AlignVCenter
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: previewPill
                     anchors.centerIn: parent
                     width: 56
@@ -335,7 +336,7 @@ Rectangle {
             visible: active
 
             sourceComponent: Item {
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.centerIn: parent
                     width: tunerFace.osdWidth
                     height: tunerFace.osdHeight

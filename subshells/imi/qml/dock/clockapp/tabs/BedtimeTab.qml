@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -67,7 +69,7 @@ Item {
 
     Component.onCompleted: BedtimeService.loadUsage(root.nightCount)
 
-    component Stat: Rectangle {
+    component Stat: HyperionShape.StyleRect {
         id: stat
         property string symbol: ""
         property string value: ""
@@ -121,7 +123,7 @@ Item {
     }
 
     // ── Tonight ─────────────────────────────────────────────────────────
-    component Tonight: Rectangle {
+    component Tonight: HyperionShape.StyleRect {
         id: tonight
         radius: ClockStyle.radiusLarge
         color: ClockStyle.colPane
@@ -138,7 +140,7 @@ Item {
             spacing: 10
 
             // The target, as big as the alarms' digits: the one number this tab is about.
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: targetTile
                 Layout.fillWidth: true
                 implicitHeight: 150
@@ -306,7 +308,7 @@ Item {
     }
 
     // ── Nights ──────────────────────────────────────────────────────────
-    component Nights: Rectangle {
+    component Nights: HyperionShape.StyleRect {
         id: nightsPane
         radius: ClockStyle.radiusLarge
         color: ClockStyle.colPane
@@ -384,12 +386,12 @@ Item {
                 }
 
                 // Target line
-                Rectangle {
+                HyperionShape.StyleRect {
                     x: 0
                     y: chart.zeroY - 1
                     width: chart.width
                     height: 2
-                    radius: 1
+                    radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                     color: ClockStyle.colPrimary
                     opacity: 0.6
                 }
@@ -421,7 +423,7 @@ Item {
                             onHoveredChanged: chart.anyHovered = hovered
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             visible: nightColumn.known
                             readonly property real barTop: Math.min(chart.zeroY, nightColumn.barY)
                             readonly property real barBottom: Math.max(chart.zeroY, nightColumn.barY)
@@ -448,13 +450,13 @@ Item {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             visible: !nightColumn.known
                             anchors.horizontalCenter: parent.horizontalCenter
                             y: chart.zeroY - 4
                             width: 8
                             height: 8
-                            radius: 4
+                            radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                             color: ClockStyle.colOutline
                             opacity: 0.6
                         }

@@ -5,6 +5,7 @@ import "../../shared/common/widgets"
 import "../../bar" as Bar
 import "../../bar/shared"
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell.Io
 import Quickshell
 import Quickshell.Wayland
@@ -451,7 +452,7 @@ Scope { // Scope
                 transform: Translate { x: panelWindow.slideOffset }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: sidebarLeftBackground
                 transform: Translate { x: panelWindow.slideOffset }
                 focus: GlobalStates.sidebarLeftOpen
@@ -654,7 +655,7 @@ Scope { // Scope
                     GlobalStates.sidebarLeftOpen = false;
             }
             
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: detachedSidebarBackground
                 anchors.fill: parent
                 focus: true

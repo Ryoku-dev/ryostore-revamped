@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import Ryoku.Ui.Singletons
 
 Item {
@@ -7,7 +8,7 @@ Item {
     implicitWidth: 720
     implicitHeight: 250
 
-    Rectangle {
+    HyperionShape.StyleRect {
         width: parent.width - 96
         height: 56
         anchors.centerIn: parent

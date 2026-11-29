@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -31,13 +32,13 @@ Item {
         anchors.right: parent.right
         spacing: root.s(8)
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.preferredHeight: root.s(82)
             opacity: root.audioIntroBalance
             transform: Translate { y: root.s(14) * (1 - root.audioIntroBalance) }
             radius: ThemeBackend.borderRadius
-            color: balanceCardGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0 || "#313244", ThemeBackend.elementOpacity)
+            color: balanceCardGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
 
             GlassFill {
                 id: balanceCardGlass
@@ -61,14 +62,14 @@ Item {
 
                 Repeater {
                     model: 9
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         required property int index
                         x: index * (balanceControl.width - width) / 8
                         anchors.verticalCenter: parent.verticalCenter
                         width: root.s(index === 4 ? 3 : 2)
                         height: root.s(index === 4 ? 33 : (index % 2 === 0 ? 25 : 18))
                         radius: width / 2
-                        color: ThemeBackend.subtext1 || "#bac2de"
+                        color: ThemeBackend.subtext1
                         opacity: index === 4 ? 0.7 : 0.32
                     }
                 }
@@ -97,14 +98,14 @@ Item {
 
                     onPressedChanged: if (!pressed) root.setBalance(value)
 
-                    background: Rectangle {
+                    background: HyperionShape.StyleRect {
                         x: balanceSlider.leftPadding
                         y: balanceSlider.topPadding + balanceSlider.availableHeight / 2 - height / 2
                         width: balanceSlider.availableWidth
                         height: balanceSlider.trackHeight
                         radius: height / 2
-                        color: balanceTrackGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface2 || "#585b70", ThemeBackend.elementOpacity)
-                        clip: true
+                        color: balanceTrackGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface2, ThemeBackend.elementOpacity)
+                        clipContent: true
 
                         GlassFill {
                             id: balanceTrackGlass
@@ -137,7 +138,7 @@ Item {
                                 Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 id: balanceFillRect
                                 visible: !balanceFillGlass.active
                                 x: balanceSlider.value < 0 ? 0 : -height / 2
@@ -147,9 +148,9 @@ Item {
 
                                 gradient: Gradient {
                                     orientation: Gradient.Horizontal
-                                    GradientStop { position: 0.0; color: balanceSlider.value < 0 ? Qt.lighter(ThemeBackend.mauve || "#cba6f7", 1.10) : (ThemeBackend.mauve || "#cba6f7") }
-                                    GradientStop { position: 0.5; color: Qt.lighter(ThemeBackend.mauve || "#cba6f7", 1.05) }
-                                    GradientStop { position: 1.0; color: balanceSlider.value < 0 ? (ThemeBackend.mauve || "#cba6f7") : Qt.lighter(ThemeBackend.mauve || "#cba6f7", 1.10) }
+                                    GradientStop { position: 0.0; color: balanceSlider.value < 0 ? Qt.lighter(ThemeBackend.mauve, 1.10) : (ThemeBackend.mauve) }
+                                    GradientStop { position: 0.5; color: Qt.lighter(ThemeBackend.mauve, 1.05) }
+                                    GradientStop { position: 1.0; color: balanceSlider.value < 0 ? (ThemeBackend.mauve) : Qt.lighter(ThemeBackend.mauve, 1.10) }
                                 }
                             }
                         }
@@ -163,8 +164,8 @@ Item {
                         height: balanceSlider.handleSize
                         radius: height / 2
                         color: balanceHandleGlass.active ? "transparent" : (balanceSlider.pressed
-                            ? Qt.lighter(ThemeBackend.mauve || "#cba6f7", 1.30)
-                            : (balanceSlider.hovered ? Qt.lighter(ThemeBackend.mauve || "#cba6f7", 1.15) : (ThemeBackend.mauve || "#cba6f7")))
+                            ? Qt.lighter(ThemeBackend.mauve, 1.30)
+                            : (balanceSlider.hovered ? Qt.lighter(ThemeBackend.mauve, 1.15) : (ThemeBackend.mauve)))
 
                         GlassFill {
                             id: balanceHandleGlass
@@ -195,7 +196,7 @@ Item {
 
                 Text {
                     text: "L  " + Math.round((balanceSlider.value > 0 ? 1 - balanceSlider.value : 1) * 100) + "%"
-                    color: ThemeBackend.subtext0 || "#a6adc8"
+                    color: ThemeBackend.subtext0
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: root.s(11.5)
                     font.bold: true
@@ -217,7 +218,7 @@ Item {
                                 : (balanceSlider.value < 0
                                     ? (typeof I18n !== "undefined" ? I18n.t("music.audio.left_favored", "Left favored") : "Left favored")
                                     : (typeof I18n !== "undefined" ? I18n.t("music.audio.right_favored", "Right favored") : "Right favored"))))
-                    color: ThemeBackend.mauve || "#cba6f7"
+                    color: ThemeBackend.mauve
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: root.s(11.5)
                     font.bold: true
@@ -227,7 +228,7 @@ Item {
 
                 Text {
                     text: Math.round((balanceSlider.value < 0 ? 1 + balanceSlider.value : 1) * 100) + "%  R"
-                    color: ThemeBackend.subtext0 || "#a6adc8"
+                    color: ThemeBackend.subtext0
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: root.s(11.5)
                     font.bold: true
@@ -252,7 +253,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredWidth: 1
                     rootObj: root
-                    baseColor: Qt.alpha(ThemeBackend.surface0 || "#313244", ThemeBackend.elementOpacity)
+                    baseColor: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
                     title: modelData.label
                     titlePixelSize: 12
                     titleBold: true
@@ -266,10 +267,10 @@ Item {
                         Layout.preferredHeight: root.s(24)
                         horizontalPadding: 0
                         checked: root.eqData[modelData.key] === true
-                        accentColor: ThemeBackend.mauve || "#cba6f7"
-                        baseColor: Qt.alpha(ThemeBackend.surface2 || "#585b70", ThemeBackend.elementOpacity)
-                        handleColor: ThemeBackend.base || "#1e1e2e"
-                        handleOffColor: ThemeBackend.text || "#cdd6f4"
+                        accentColor: ThemeBackend.mauve
+                        baseColor: Qt.alpha(ThemeBackend.surface2, ThemeBackend.elementOpacity)
+                        handleColor: ThemeBackend.base
+                        handleOffColor: ThemeBackend.text
                         onToggled: checked => root.setAudioFlag(modelData.key, checked)
 
                         Connections {
@@ -288,7 +289,7 @@ Item {
             rootObj: root
             opacity: root.audioIntroDynamics
             transform: Translate { y: root.s(14) * (1 - root.audioIntroDynamics) }
-            baseColor: Qt.alpha(ThemeBackend.surface0 || "#313244", ThemeBackend.elementOpacity)
+            baseColor: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
             title: typeof I18n !== "undefined" ? I18n.t("music.audio.dynamic_range", "Dynamic range") : "Dynamic range"
             titlePixelSize: 12
             titleBold: true
@@ -307,10 +308,10 @@ Item {
                 ]
                 currentIndex: String(root.eqData.dynamics || "off") === "night" ? 2
                     : (String(root.eqData.dynamics || "off") === "balanced" ? 1 : 0)
-                accentColor: ThemeBackend.mauve || "#cba6f7"
-                baseColor: Qt.alpha(ThemeBackend.surface2 || "#585b70", ThemeBackend.elementOpacity)
-                textColor: ThemeBackend.subtext0 || "#a6adc8"
-                activeTextColor: ThemeBackend.base || "#1e1e2e"
+                accentColor: ThemeBackend.mauve
+                baseColor: Qt.alpha(ThemeBackend.surface2, ThemeBackend.elementOpacity)
+                textColor: ThemeBackend.subtext0
+                activeTextColor: ThemeBackend.base
                 cornerRadius: ThemeBackend.borderRadius
                 fontPixelSize: root.s(10.5)
                 minFontPixelSize: root.s(7)

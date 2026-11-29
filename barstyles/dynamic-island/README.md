@@ -3,7 +3,7 @@
 The [quickshell-DynamicIsland](https://github.com/Alan-Betty/quickshell-DynamicIsland)
 shell by Alan-Betty, ported to Ryoku. A liquid-glass dynamic island at the top
 of the screen that grows when something happens: a song starts, a timer runs,
-a notification arrives, you open the launcher.
+a notification arrives, or you open a panel.
 
 It keeps its three upstream jobs:
 
@@ -14,7 +14,7 @@ It keeps its three upstream jobs:
 - **Notifications.** Banners in three styles (banner, island, corner), a
   Notification Center with grouped stacks, inline reply when the app
   supports it, and Do Not Disturb.
-- **App launcher.** The island morphs into a Spotlight-style search field:
+- **App launcher.** An independently selectable Spotlight-style search surface:
   apps, `> shell commands` and quick maths.
 
 ## Ryoku integration
@@ -34,9 +34,7 @@ itself:
   from the island's slider).
 - **Session actions** — lock/suspend/logout/reboot/shutdown go through the
   shell's SessionActions service.
-- **Colours** — the accent follows Ryoku's active palette first, then
-  Matugen, Pywal/Wallust, the wallpaper, the GTK accent, album art or a
-  custom colour. Light/dark follows GTK and the shell surface.
+- **Colours and style** — the canonical Ryoku desktop choice supplies all roles, light or dark, contrast, tint and corner style. The old private colour-source and appearance values remain readable in the settings file for compatibility; the desktop choice governs rendering.
 - **Workspaces and windows** — compositor state comes from the neutral `Wm`
   facade (workspace dots, fullscreen hiding, focused screen), never from a
   compositor CLI.
@@ -44,8 +42,8 @@ itself:
 ## Open surfaces
 
 Ryoku's own launcher and Settings keep their keys under every bar style, so
-the island's launcher, notification center and settings window have their own
-calls:
+the notification center and settings window have their own calls. The `launcher` call opens the platform-selected launcher:
+
 
 ```sh
 ryoku-shell ipc call island toggle|center|launcher|settings|playPause|...
@@ -96,3 +94,71 @@ ipapi.co (GeoClue first, if installed). Pick Manual to choose a city and
 skip the position lookup. Notification icons are only read from local files.
 
 See `PROVENANCE.txt` for what was carried and what was rewritten.
+
+## Hyperion v2 components
+
+`qml/bar/Main.qml` owns the per-screen island, banners and settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/launcher/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
+
+Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
+selected launcher through `ShellState`; this item never creates a sibling dock
+or launcher as a side effect. There is no full-desktop preset or extra Scene.
+
+The package also supplies the independent `dynamic-island` launcher, selected under
+Appearance > App launcher. It implements `shown`, `show(mon)`, `hide()`,
+`toggle(mon)` and `stateDump()` without loading the bar. Application launching
+uses the platform `AppLaunch`/`Spawn` path, retaining terminal-entry behavior
+and cleaning Quickshell's recovery environment.
+
+Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
+`shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
+Fluent live. Geometric progress tracks, masks and spectrum data keep their
+native shapes. Shared services own weather, telemetry and audio analysis where
+used; optional hardware controls remain subject to device/service availability.
+
+## Native checks and media
+
+`tests/native.qml` exercises the real entry and `tests/native.json` names its
+showcase states and direct capture regions. The common eight-bar harness is
+`barstyles/qsbar/tests/native_check.py`, reusing `tools/ryostore_tools/desktop.py`.
+From the Store root:
+
+```sh
+export TMPDIR=/home/nero/.cache/ryoku-hyperion-catalogue/bars
+python3 barstyles/qsbar/tests/native_check.py --ryoku-root /path/to/ryoku \
+  --item-root barstyles/dynamic-island --wallpaper /path/to/wallpaper.png \
+  --palette /path/to/matugen-dry-run.json --capture
+```
+
+Generate the palette with `matugen --dry-run -j hex --source-color-index 0 image
+/path/to/wallpaper.png`. The harness uses a private niri/Xvfb desktop, private
+HOME/XDG directories and buses; it never changes the running desktop. It changes
+all four styles through actual preference files, verifies no implicit launcher,
+switches the bar out and back, checks unrelated surfaces survive, then asserts
+that final unload leaves no item surfaces or resource claims.
+
+Add `--launcher-only` to test and capture the contribution in a process that has never loaded the bar. It verifies native keyboard search, results, focus and unload.
+
+`preview.webp` is a real full-output capture. `screenshots/` contains direct
+native crops and capture JSON with the wallpaper hash, palette command, state,
+layer snapshots and artifact/log paths. No compositing or retouching is used;
+WebP encoding is lossless. The private bus intentionally has no system services:
+network/Bluetooth/audio can be unavailable, and those pictures do not certify
+hardware integration. Downloads remain paused for fresh resource measurements
+and owner testing. Existing measurements have not been relabelled.
+
+The packed-install check uses the real Store backend with a generated catalogue
+only in scratch. It verifies paused downloads are rejected, inactive source stays
+packed, selected components preserve other choices, payload hashes match, and
+removal preserves unrelated settings:
+
+```sh
+python3 barstyles/qsbar/tests/install_check.py --ryostore /path/to/ryostore \
+  --ryoku-root /path/to/ryoku --item-root barstyles/dynamic-island
+```
+
+The dated result and limitations are recorded in
+`barstyles/qsbar/tests/VALIDATION.md` in the Store checkout.
+
+## Preserved credits
+
+Alan-Betty / Alan Betty, quickshell-DynamicIsland (MIT), with the original submission by eduardoaugustolb. See LICENSE and PROVENANCE.txt.

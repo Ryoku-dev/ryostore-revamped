@@ -1,6 +1,7 @@
 import ".."
 import "."
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -151,7 +152,7 @@ Rectangle {
         }
 
         // Snippet container with copy button
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: snippetRow.implicitHeight + 12
             radius: Appearance.rounding.small

@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -321,7 +323,7 @@ Item {
         id: charModel
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: mainBtn
         anchors.fill: parent
         radius: root.cornerRadius
@@ -388,7 +390,7 @@ Item {
                         Behavior on opacity { NumberAnimation { duration: 150 } }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: selectionHighlight
                         readonly property int selMin: Math.min(innerInput.selectionStart, innerInput.selectionEnd)
                         readonly property int selMax: Math.max(innerInput.selectionStart, innerInput.selectionEnd)
@@ -396,7 +398,7 @@ Item {
 
                         anchors.verticalCenter: parent.verticalCenter
                         height: Math.min(parent.height - 4, root.fontPixelSize * 1.7)
-                        radius: 4
+                        radius: AuditTheme.Theme.designRadius(4, AuditTheme.Theme.cuts.small)
                         color: root.accentColor
                         opacity: hasSelection ? 0.28 : 0.0
 
@@ -599,7 +601,7 @@ Item {
                         Behavior on color { ColorAnimation { duration: 150 } }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         x: 0
                         y: -chevronWrapper.armThickness / 2
                         width: chevronWrapper.armLength
@@ -612,7 +614,7 @@ Item {
                         Behavior on color { ColorAnimation { duration: 150 } }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         x: 0
                         y: -chevronWrapper.armThickness / 2
                         width: chevronWrapper.armLength
@@ -628,11 +630,11 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: flashRect
             anchors.fill: parent
             radius: parent.radius
-            color: "#ffffff"
+            color: AuditTheme.Theme.onSurface
             visible: !glass.active
             opacity: root.flashOpacity
             PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
@@ -696,7 +698,7 @@ Item {
         transformOrigin: Item.Top
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
 
-        background: Rectangle {
+        background: HyperionShape.StyleRect {
             id: popupBg
             radius: Math.min(root.cornerRadius, 16)
             color: popupGlass.active ? "transparent" : root.dropdownColor
@@ -835,8 +837,8 @@ Item {
                 opacity: (listView.hasOverflow && (listHover.hovered || vScrollBar.hovered || vScrollBar.pressed)) ? 1.0 : 0.0
                 Behavior on opacity { NumberAnimation { duration: 150 } }
 
-                contentItem: Rectangle {
-                    radius: 2
+                contentItem: HyperionShape.StyleRect {
+                    radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
                     color: ThemeBackend.liquidGlass ? Qt.alpha(root.textColor, (vScrollBar.pressed || vScrollBar.hovered) ? 0.6 : 0.3) : ((vScrollBar.pressed || vScrollBar.hovered) ? root.accentColor : root.borderColor)
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }
@@ -846,7 +848,7 @@ Item {
                 }
             }
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: delegateRect
                 width: listView.width
                 height: 32
@@ -932,11 +934,11 @@ Item {
                     Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: itemFlashAnimRect
                     anchors.fill: parent
                     radius: parent.radius
-                    color: "#ffffff"
+                    color: AuditTheme.Theme.onSurface
                     visible: !delegateGlass.active
                     opacity: delegateRect.flashOpacity
                     PropertyAnimation on opacity { id: itemFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
@@ -992,7 +994,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.margins: -2
         radius: (typeof root.cornerRadius === "number" ? root.cornerRadius : 10) + 2

@@ -3,6 +3,7 @@ import "../../../../shared/services"
 import "../../../../shared/common"
 import "../../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -260,7 +261,7 @@ Scope {
                             StyledRectangularShadow {
                                 target: protectionMessageBackground
                             }
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 id: protectionMessageBackground
                                 anchors.centerIn: parent
                                 color: Appearance.m3colors.m3error

@@ -3,6 +3,7 @@ import "../../.."
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 
@@ -123,7 +124,7 @@ Item {
         }
 
         // Middle Part: Custom slider with dynamic sliding lines & opacity mask
-        Rectangle {
+        HyperionShape.StyleRect {
             id: sliderContainer
             Layout.fillWidth: true
             Layout.fillHeight: false
@@ -171,7 +172,7 @@ Item {
 
                         Repeater {
                             model: root.lineCount
-                            delegate: Rectangle {
+                            delegate: HyperionShape.StyleRect {
                                 width: root.lineWidth
                                 height: parent.height
                                 radius: root.lineCornerRadius
@@ -200,7 +201,7 @@ Item {
             }
 
             // Progress Bar Fill
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: progressFill
                 visible: root.useProgressBar
                 anchors.left: parent.left

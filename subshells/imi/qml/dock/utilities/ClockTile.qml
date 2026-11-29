@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../.."
 import stage.services
@@ -90,7 +91,7 @@ UtilityTile {
             height: hoursText.height
             Repeater {
                 model: 2
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     required property int index
                     width: colon.dot
                     height: colon.dot

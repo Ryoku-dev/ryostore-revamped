@@ -5,6 +5,7 @@ import "../../shared/common/widgets"
 import "../../shared/common/functions"
 import "anime"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -207,7 +208,7 @@ Item {
 
             layer.enabled: true
             layer.effect: OpacityMask {
-                maskSource: Rectangle {
+                maskSource: HyperionShape.StyleRect {
                     width: swipeView.width
                     height: swipeView.height
                     radius: Appearance.rounding.small
@@ -371,7 +372,7 @@ Item {
             }
         }
 
-        Rectangle { // Tag input area
+        HyperionShape.StyleRect { // Tag input area
             id: tagInputContainer
             property real columnSpacing: 5
             Layout.fillWidth: true
@@ -380,7 +381,7 @@ Item {
             implicitWidth: tagInputField.implicitWidth
             implicitHeight: Math.max(inputFieldRowLayout.implicitHeight + inputFieldRowLayout.anchors.topMargin 
                 + commandButtonsRow.implicitHeight + commandButtonsRow.anchors.bottomMargin + columnSpacing, 45)
-            clip: true
+            clipContent: true
 
             transform: Translate {
                 id: tagInputContainerTrans

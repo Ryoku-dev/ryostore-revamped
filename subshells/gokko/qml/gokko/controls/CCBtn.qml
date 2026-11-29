@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,7 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
 import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
@@ -43,11 +43,11 @@ Item {
     GGlass { controller: b.controller; visible: !b.plain && b.glass; anchors.fill: parent; gx: b.gx; cornerR: b.d / 2; thickness: 14; strengthMul: 0.6; shadowAmt: 0; flatInner: 1 }
     MacParts.CornerBorder { visible: !b.plain && b.glass && !b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: b.gx.dark; tint: b.gx.borderTint; amount: b.gx.borderAmount; lineW: 0.8 }
     MacParts.MenuBorder { visible: !b.plain && b.glass && b.matchMenuBorder; z: 2; anchors.fill: parent; cornerR: b.d / 2; dark: root.panelDarkMode; tint: root.menuBorderColor; amount: 0.5 }
-    Rectangle {
+    BarKit.StyleRect {
         anchors.fill: parent
         radius: b.width / 2
         // enabled: solid white fill (the icon carries the accent colour); off: grey circle only on wide tiles
-        color: b.on ? "white"
+        color: b.on ? AuditTheme.Theme.onPrimary
                     : (b.plain ? (b.inWide ? (b.t.dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(0, 0, 0, 0.14))      // wide tile: grey circle while off
                                            : Qt.rgba(1, 1, 1, 0))                                                 // small tile: none
                                : (!b.glass ? (b.t.dark ? Qt.rgba(1, 1, 1, bma.containsMouse ? 0.22 : 0.16) : Qt.rgba(0, 0, 0, bma.containsMouse ? 0.18 : 0.14))   // flat, no glass

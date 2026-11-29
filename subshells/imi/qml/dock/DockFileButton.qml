@@ -1,6 +1,7 @@
 import shell.services as ShellIcons
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
@@ -311,7 +312,7 @@ DockButton {
 
                 layer.enabled: true
                 layer.effect: OpacityMask {
-                    maskSource: Rectangle {
+                    maskSource: HyperionShape.StyleRect {
                         width: thumbnailImage.width
                         height: thumbnailImage.height
                         radius: Appearance.rounding.small

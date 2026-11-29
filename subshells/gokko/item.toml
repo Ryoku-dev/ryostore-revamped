@@ -1,6 +1,6 @@
 id = "gokko"
 name = "Gokko"
-version = "0.4.0"
+version = "0.4.1"
 summary = "macOS-inspired Liquid Glass subshell"
 description = """macOS-inspired Ryoku subshell with Control Center, Dock and desktop widgets."""
 license = "MIT"
@@ -12,7 +12,7 @@ surface = "#19171f"
 preview = "preview.webp"
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/control-center.png", "screenshots/subshell/widgets.png"]
 downloadPaused = true
-downloadPauseReason = "Gokko component migration is awaiting runtime measurements and owner testing."
+downloadPauseReason = "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance."
 
 [shell]
 entry = "qml/Scene.qml"

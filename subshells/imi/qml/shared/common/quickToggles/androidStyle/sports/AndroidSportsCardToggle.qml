@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../../.."
 import "../../../../services"
@@ -111,7 +113,7 @@ AndroidWidgetTileBase {
             Layout.fillWidth: true
             spacing: 6
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.preferredHeight: 22
                 Layout.preferredWidth: leagueText.implicitWidth + 14
                 radius: Appearance.rounding.full
@@ -129,7 +131,7 @@ AndroidWidgetTileBase {
 
             Item { Layout.fillWidth: true }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.preferredHeight: 22
                 Layout.preferredWidth: cardStatusText.implicitWidth + (root.isLive ? 18 : 12)
                 radius: Appearance.rounding.full
@@ -143,11 +145,11 @@ AndroidWidgetTileBase {
                     // never stops: the surface is a full-screen layer, so a 60 Hz
                     // opacity loop repainted all of it for as long as a game was
                     // live, closed island included.
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: root.isLive
                         width: 5
                         height: 5
-                        radius: 2.5
+                        radius: HyperionTheme.Theme.designRadius(2.5, HyperionTheme.Theme.cuts.token)
                         color: Appearance.colors.colOnPrimary
                     }
 
@@ -211,11 +213,11 @@ AndroidWidgetTileBase {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: root.game?.state === "pre"
                         width: 36
                         height: 36
-                        radius: 18
+                        radius: HyperionTheme.Theme.designRadius(18, HyperionTheme.Theme.cuts.mid)
                         color: Appearance.colors.colSurfaceContainerHighest
                         anchors.horizontalCenter: parent.horizontalCenter
 

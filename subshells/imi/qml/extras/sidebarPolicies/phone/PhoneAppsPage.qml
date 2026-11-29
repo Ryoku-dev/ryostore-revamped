@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
@@ -9,7 +11,7 @@ import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
 import "../../../shared/services"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     color: Appearance.colors.colLayer2
     radius: Appearance.rounding.normal
@@ -211,7 +213,7 @@ Rectangle {
         }
 
         // ─── Search Field ─────────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.preferredHeight: 42
             radius: Appearance.rounding.full
@@ -324,7 +326,7 @@ Rectangle {
                     id: runningRepeater
                     model: (PhoneScrcpyService.sessions || []).filter(s => s.type === "app")
 
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property var modelData
                         Layout.fillWidth: true
                         Layout.preferredHeight: 46
@@ -337,11 +339,11 @@ Rectangle {
                             anchors.rightMargin: 10
                             spacing: 8
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 Layout.preferredWidth: 10
                                 Layout.preferredHeight: 10
-                                radius: 5
-                                color: Appearance.colors.colSuccess ?? "#4CAF50"
+                                radius: HyperionTheme.Theme.designRadius(5, HyperionTheme.Theme.cuts.small)
+                                color: Appearance.colors.colSuccess
                             }
 
                             StyledText {
@@ -502,7 +504,7 @@ Rectangle {
                 spacing: 6
                 animateAppearance: false // Model is search-filtered: no pop-in on every keystroke
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: appItem
                     required property var modelData
                     required property int index

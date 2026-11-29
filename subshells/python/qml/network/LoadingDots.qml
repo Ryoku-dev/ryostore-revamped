@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../"
 
 Row {
@@ -6,7 +7,7 @@ Row {
     property color dotCol: ThemeBackend.text
     Repeater {
         model: 3
-        Rectangle {
+        HyperionShape.StyleRect {
             width: Scaler.s(5); height: Scaler.s(5); radius: Scaler.s(2.5); color: dotCol
             SequentialAnimation on y {
                 loops: Animation.Infinite

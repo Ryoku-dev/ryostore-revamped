@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -70,7 +71,7 @@ Popup {
         onActivated: locationInfoRoot.close()
     }
 
-    background: Rectangle {
+    background: HyperionShape.StyleRect {
         radius: locationInfoRoot.cr
         color: gf1.active ? "transparent" : ThemeBackend.base
 
@@ -104,7 +105,7 @@ Popup {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.fillHeight: true
             color: gf2.active ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.55)

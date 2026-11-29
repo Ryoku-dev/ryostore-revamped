@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -11,7 +12,7 @@ import "../../../shared/common/widgets"
  * (one segment per two pixels of the range, lit up to the value). The wheel over the card
  * steps it too. Digits thicken while the value is being changed.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     readonly property real padding: 18
@@ -169,7 +170,7 @@ Rectangle {
 
             Repeater {
                 model: gauge.count
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     required property int index
                     readonly property bool lit: root.from + index * root.gaugeStep <= root.value
                     width: gauge.segment

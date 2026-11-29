@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -17,18 +18,11 @@ Item {
     readonly property bool hasMedia: Media.present && player !== null
     readonly property color accent: hasMedia ? colors.accent(6) : colors.accent(4)
 
-    // CAVA must analyse the playback device only. `auto` can fall back to an
-    // input node on some PipeWire graphs, so target the active sink monitor by
-    // its actual node name and never fall back to a microphone.
-    readonly property string playbackMonitor: Audio.sink && Audio.sink.name
-        ? String(Audio.sink.name) + ".monitor"
-        : ""
-    readonly property bool analyserWanted: root.hasMedia
-        && Media.playing
-        && root.playbackMonitor.length > 0
-        && !Perf.pillFrozen
-
-    property var spectrumLevels: flatSpectrum()
+    readonly property var spectrumLevels: AudioBars.levels
+    readonly property bool analyserWanted: root.hasMedia && Media.playing && !Perf.pillFrozen
+    onAnalyserWantedChanged: AudioBars.setActive(root, root.analyserWanted)
+    Component.onCompleted: AudioBars.setActive(root, root.analyserWanted)
+    Component.onDestruction: AudioBars.setActive(root, false)
 
     readonly property string activeWindowTitle: {
         const title = Wm.focusedWindow ? String(Wm.focusedWindow.title || "") : ""
@@ -50,80 +44,7 @@ Item {
         ? Math.max(0, Math.min(1, Number(player.position) / Number(player.length)))
         : 0
 
-    function flatSpectrum() {
-        const out = []
-        for (let i = 0; i < 40; ++i)
-            out.push(0)
-        return out
-    }
-
-    function readSpectrum(line) {
-        const text = String(line || "").trim()
-        if (!text)
-            return
-        const parts = text.split(/[;\s]+/)
-        if (parts.length < 40)
-            return
-        const out = []
-        for (let i = 0; i < 40; ++i) {
-            const value = parseInt(parts[i])
-            out.push(isNaN(value) ? 0 : Math.max(0, Math.min(1, value / 100)))
-        }
-        root.spectrumLevels = out
-    }
-
-    Process {
-        id: cavaProc
-        property bool backoff: false
-
-        // Pass the sink monitor as argv rather than interpolating it into the
-        // shell program. An unresolved sink means no analyser, never `auto`.
-        command: [
-            "sh", "-c",
-            "command -v cava >/dev/null 2>&1 || exit 0; src=\"$1\"; [ -n \"$src\" ] || exit 0; cfg=\"${XDG_RUNTIME_DIR:-/tmp}/ryoku-cava-chroma.conf\"; printf '%s\\n' '[general]' 'framerate = 30' 'bars = 40' '' '[input]' 'method = pipewire' \"source = $src\" 'active = 1' 'virtual = 1' '' '[output]' 'method = raw' 'raw_target = /dev/stdout' 'data_format = ascii' 'ascii_max_range = 100' 'channels = mono' 'mono_option = average' '' '[smoothing]' 'noise_reduction = 45' > \"$cfg\"; exec cava -p \"$cfg\"",
-            "sh", root.playbackMonitor
-        ]
-        running: root.analyserWanted && !cavaProc.backoff
-
-        stdout: SplitParser {
-            splitMarker: "\n"
-            onRead: line => root.readSpectrum(line)
-        }
-
-        onExited: if (root.analyserWanted) {
-            cavaProc.backoff = true
-            cavaRestart.restart()
-        }
-    }
-
-    Timer {
-        id: cavaRestart
-        interval: 1200
-        onTriggered: cavaProc.backoff = false
-    }
-
-    onPlaybackMonitorChanged: {
-        root.spectrumLevels = root.flatSpectrum()
-        if (root.analyserWanted) {
-            cavaProc.backoff = true
-            cavaRestart.restart()
-        }
-    }
-
-    onAnalyserWantedChanged: if (!root.analyserWanted)
-        root.spectrumLevels = root.flatSpectrum()
-
-    Timer {
-        interval: 1000
-        running: root.hasMedia && Media.playing
-        repeat: true
-        onTriggered: {
-            if (root.player && root.player.positionSupported)
-                root.player.positionChanged()
-        }
-    }
-
-    Rectangle {
+    Style.StyleRect {
         id: canvas
         anchors.fill: parent
         radius: Theme.radiusWidget
@@ -151,7 +72,7 @@ Item {
             radius: Theme.borderWidth / 2
             color: root.colors.surfaceHover
 
-            Rectangle {
+            Style.StyleRect {
                 anchors {
                     left: parent.left
                     top: parent.top
@@ -177,7 +98,7 @@ Item {
             }
             spacing: Theme.paddingMd
 
-            Rectangle {
+            Style.StyleRect {
                 Layout.preferredWidth: Theme.iconLg
                 Layout.preferredHeight: Theme.iconLg
                 Layout.alignment: Qt.AlignVCenter

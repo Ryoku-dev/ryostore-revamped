@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../shared/common"
@@ -92,7 +93,7 @@ Item {
         visible: !root.hosted
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: contentBackground
         anchors {
             fill: parent
@@ -233,7 +234,7 @@ Item {
             }
 
             // === FILE NAME & INFO CARD ===
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 64
                 implicitHeight: 64
@@ -283,7 +284,7 @@ Item {
                 spacing: 8
 
                 // Reject button (ErrorContainer color)
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: rejectBtnRect
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 40
@@ -323,7 +324,7 @@ Item {
                 }
 
                 // Accept button (PrimaryContainer color)
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: acceptBtnRect
                     Layout.fillWidth: true
                     Layout.preferredHeight: 40

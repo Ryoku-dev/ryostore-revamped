@@ -1,5 +1,6 @@
 import shell.services as Ryoku
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../../"
@@ -29,10 +30,10 @@ Item {
             active: weekAppList.moving || weekAppList.movingVertically
             width: rootObj.s(4)
             policy: ScrollBar.AsNeeded
-            contentItem: Rectangle { implicitWidth: rootObj.s(4); radius: rootObj.s(2); color: ThemeBackend.surface2 }
+            contentItem: HyperionShape.StyleRect { implicitWidth: rootObj.s(4); radius: rootObj.s(2); color: ThemeBackend.surface2 }
         }
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: weekAppDelegateCard
             width: ListView.view.width
             height: rootObj.s(52)
@@ -74,7 +75,7 @@ Item {
                 anchors.rightMargin: rootObj.s(12)
                 spacing: rootObj.s(10)
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     implicitWidth: rootObj.s(32)
                     implicitHeight: rootObj.s(32)
                     Layout.preferredWidth: rootObj.s(32)
@@ -90,7 +91,7 @@ Item {
                         tintColor: ThemeBackend.surface0
                         tintAmount: 0.25
                     }
-                    clip: true
+                    clipContent: true
 
                     Image {
                         anchors.fill: parent
@@ -142,7 +143,7 @@ Item {
                             Layout.fillWidth: true
                             Layout.alignment: Qt.AlignVCenter
                             height: rootObj.s(10)
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.fill: parent
                                 radius: rootObj.s(5)
                                 color: pbTrack2.active ? "transparent" : ThemeBackend.surface1
@@ -163,7 +164,7 @@ Item {
                                     NumberAnimation { duration: 600; easing.type: Easing.OutQuint }
                                 }
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     anchors.fill: parent
                                     radius: rootObj.s(5)
                                     color: ThemeBackend.mauve

@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 
 // Seal badge, title and eyebrow, with an optional close button.
@@ -19,7 +20,7 @@ Item {
     implicitHeight: px(38)
     height: implicitHeight
 
-    Rectangle {
+    Style.StyleRect {
         id: badge
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
@@ -54,7 +55,7 @@ Item {
         Eyebrow { width: parent.width; pal: root.pal; k: root.k; text: root.eyebrow }
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: closeBtn
         visible: root.closable
         anchors.right: parent.right

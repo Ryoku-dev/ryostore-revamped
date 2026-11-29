@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -16,7 +17,7 @@ import "../../../shared/clock"
  * wide, heavy headword, condensed tertiary numerals, examples in italics — like the
  * page of a printed dictionary. A synonym looks itself up.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string headword: ""

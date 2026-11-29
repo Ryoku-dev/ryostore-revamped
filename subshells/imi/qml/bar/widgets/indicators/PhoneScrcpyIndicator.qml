@@ -5,6 +5,7 @@ import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -100,7 +101,7 @@ MouseArea {
         }
 
         // Shape 2: Timer/Status Shape
-        Rectangle {
+        HyperionShape.StyleRect {
             id: timerShapeHoriz
             height: 32
             implicitWidth: timerLayoutHoriz.implicitWidth + 16
@@ -159,7 +160,7 @@ MouseArea {
         }
 
         // Shape 2: Timer/Status Shape (vertical pill)
-        Rectangle {
+        HyperionShape.StyleRect {
             id: timerShapeVert
             width: 32
             implicitHeight: timerLayoutVert.implicitHeight + 12

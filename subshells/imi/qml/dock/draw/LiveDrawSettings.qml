@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -20,7 +21,7 @@ import ".."
  * then filled rows — each with its own Material shape, a caption and its control — and
  * the keyboard shortcuts as keycaps at the end, since the tray only hints at them.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     /// Whether a measuring pen has touched the sheet yet. Pressure is moot without one.
@@ -46,7 +47,7 @@ Rectangle {
     }
 
     // A row: shape, caption over a line, and the control on the right.
-    component SettingRow: Rectangle {
+    component SettingRow: HyperionShape.StyleRect {
         id: row
         property string symbol: ""
         property var shape: MaterialShape.Shape.Cookie7Sided
@@ -114,7 +115,7 @@ Rectangle {
     }
 
     // A choice row: caption, then the options as a row of pills; the chosen one primary.
-    component ChoiceRow: Rectangle {
+    component ChoiceRow: HyperionShape.StyleRect {
         id: crow
         property string symbol: ""
         property var shape: MaterialShape.Shape.Cookie7Sided
@@ -192,7 +193,7 @@ Rectangle {
     }
 
     // A slider row: caption and the value in condensed digits above a full-width slider.
-    component SliderRow: Rectangle {
+    component SliderRow: HyperionShape.StyleRect {
         id: srow
         property string symbol: ""
         property var shape: MaterialShape.Shape.Cookie7Sided

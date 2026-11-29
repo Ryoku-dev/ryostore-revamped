@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../services"
 import "../common"
@@ -126,7 +127,7 @@ Item {
             Layout.topMargin: ClockStyle.gapTiny
             spacing: ClockStyle.gapSmall
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: pill
                 Layout.fillWidth: true
                 Layout.preferredHeight: 52
@@ -138,7 +139,7 @@ Item {
                 color: root.settled ? ClockStyle.colPrimaryContainer
                     : root.failed ? ClockStyle.colErrorContainer
                     : promptInput.activeFocus ? ClockStyle.colFieldHover : ClockStyle.colField
-                clip: true
+                clipContent: true
 
                 Behavior on color {
                     animation: ClockStyle.motionFast.colorAnimation.createObject(this)

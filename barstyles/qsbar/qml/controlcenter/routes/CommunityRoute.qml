@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -112,13 +114,13 @@ Item {
             Entrance {
                 width: page.colW
                 index: 0
-                Rectangle {
+                Style.StyleRect {
                     width: page.colW
                     height: warnRow.implicitHeight + (page.tk ? page.tk.gap * 2 : 24)
                     radius: Tokens.radius
                     color: "transparent"
                     border.width: Tokens.border
-                    border.color: Tokens.lineStrong
+                    border.color: PlatformStyle.Theme.outline
                     Row {
                         id: warnRow
                         anchors.left: parent.left
@@ -130,7 +132,7 @@ Item {
                         IconText {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "warning"
-                            color: Tokens.inkDim
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.pixelSize: Tokens.fRow
                         }
                         UiText {
@@ -138,7 +140,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width - Tokens.fRow - parent.spacing
                             text: I18n.tr("Community plugin. Ryoku does not review or maintain it: it runs inside your shell with your permissions, so inspect its code before you trust it.")
-                            color: Tokens.inkDim
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.ui
                             font.pixelSize: Tokens.fSmall
                             wrapMode: Text.WordWrap
@@ -175,13 +177,13 @@ Item {
                 width: page.colW
                 index: 1
                 visible: page.communityEntries.length === 0
-                Rectangle {
+                Style.StyleRect {
                     width: page.colW
                     height: emptyCol.implicitHeight + (page.tk ? page.tk.pad * 2 : 48)
                     radius: Tokens.radius
                     color: "transparent"
                     border.width: Tokens.border
-                    border.color: Tokens.line
+                    border.color: PlatformStyle.Theme.outlineVariant
                     Column {
                         id: emptyCol
                         anchors.centerIn: parent
@@ -189,7 +191,7 @@ Item {
                         spacing: 2
                         UiText {
                             text: I18n.tr("No community widgets yet")
-                            color: Tokens.ink
+                            color: PlatformStyle.Theme.onSurface
                             font.family: Tokens.ui
                             font.pixelSize: Tokens.fRow
                             font.weight: Font.Medium
@@ -197,7 +199,7 @@ Item {
                         UiText {
                             width: parent.width
                             text: I18n.tr("A bar plugin from a git repo or Ryostore lands here.")
-                            color: Tokens.inkMuted
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.ui
                             font.pixelSize: Tokens.fSmall
                             wrapMode: Text.WordWrap
@@ -211,13 +213,13 @@ Item {
                 width: page.colW
                 index: 2
                 visible: page.jobLabel !== ""
-                Rectangle {
+                Style.StyleRect {
                     width: page.colW
                     height: consoleCol.implicitHeight + (page.tk ? page.tk.gap * 2 : 24)
                     radius: Tokens.radius
-                    color: Tokens.paperLift
+                    color: PlatformStyle.Theme.surfaceContainerLow
                     border.width: Tokens.border
-                    border.color: page.jobFailed ? Tokens.lineStrong : Tokens.line
+                    border.color: page.jobFailed ? PlatformStyle.Theme.outline : PlatformStyle.Theme.outlineVariant
                     Column {
                         id: consoleCol
                         anchors.left: parent.left
@@ -231,7 +233,7 @@ Item {
                             UiText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: job.running ? I18n.tr("WORKING") : (page.jobFailed ? I18n.tr("FAILED") : I18n.tr("DONE"))
-                                color: Tokens.inkFaint
+                                color: PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.mono
                                 font.pixelSize: Tokens.fMicro
                                 font.letterSpacing: Tokens.trackMark
@@ -240,7 +242,7 @@ Item {
                             UiText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: page.jobLabel
-                                color: Tokens.inkDim
+                                color: PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.ui
                                 font.pixelSize: Tokens.fSmall
                                 elide: Text.ElideRight
@@ -250,7 +252,7 @@ Item {
                             visible: page.jobText !== ""
                             width: parent.width
                             text: page.jobText
-                            color: page.jobFailed ? Tokens.ink : Tokens.inkMuted
+                            color: page.jobFailed ? PlatformStyle.Theme.onSurface : PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.mono
                             font.pixelSize: Tokens.fTiny
                             wrapMode: Text.WrapAnywhere

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -315,7 +316,7 @@ ContentPage {
             Repeater {
                 model: DashboardIconCues.catalog.length
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: cueRow
 
                     required property int index
@@ -337,7 +338,7 @@ ContentPage {
 
                         // Live preview. The icons listen to the cue bus
                         // themselves, so nothing here has to wire them up.
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             Layout.preferredWidth: 46
                             Layout.preferredHeight: 46
                             Layout.alignment: Qt.AlignVCenter

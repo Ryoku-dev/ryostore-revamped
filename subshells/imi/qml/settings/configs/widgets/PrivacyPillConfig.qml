@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -155,7 +156,7 @@ ContentPage {
         icon: "monitoring"
         title: Translation.tr("Right now")
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: 52
             radius: Appearance.rounding.small
@@ -167,7 +168,7 @@ ContentPage {
                 anchors.rightMargin: 16
                 spacing: 10
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.preferredWidth: 12
                     Layout.preferredHeight: 12
                     radius: Appearance.rounding.full

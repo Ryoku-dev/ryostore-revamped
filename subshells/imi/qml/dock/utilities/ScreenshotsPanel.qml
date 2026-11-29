@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/widgets"
 import stage.services
@@ -23,7 +24,7 @@ ColumnLayout {
         imagesOnly: true
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         visible: panel.files.length === 0
         implicitHeight: 72

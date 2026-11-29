@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import "../kit"
 import "../../modules"
@@ -32,7 +34,7 @@ Item {
     // corner tag, so the chosen mark stays legible instead of being swallowed by
     // an inverted plate. Emphasis is inversion elsewhere; here the mark IS data,
     // so the card keeps paper and only the frame carries the state.
-    component MarkTag: Rectangle {
+    component MarkTag: Style.StyleRect {
         property bool on: false
         visible: on
         anchors.right: parent.right
@@ -40,7 +42,7 @@ Item {
         width: page.tk ? page.tk.gap : 12
         height: width
         radius: page.tk ? Tokens.radius / 2 : 2
-        color: page.tk ? Tokens.bone : "#cdc4ba"
+        color: page.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba"
     }
 
 
@@ -91,7 +93,7 @@ Item {
                                 { mode: "icon", label: I18n.tr("Glyph"),    glyph: UiPreferences.brandMark("\u529b") }
                             ]
 
-                            delegate: Rectangle {
+                            delegate: Style.StyleRect {
                                 id: markCard
                                 required property var modelData
                                 readonly property bool selected: page.mode === modelData.mode
@@ -100,18 +102,18 @@ Item {
                             width: (parent.width - (page.tk ? page.tk.colGap : 16)) / 2
                                 height: page.tk ? page.tk.rowH * 3 : 120
                                 radius: page.tk ? Tokens.radius : 6
-                                color: markCardMa.containsMouse ? (page.tk ? Tokens.tint5 : "#111111") : "transparent"
+                                color: markCardMa.containsMouse ? (page.tk ? PlatformStyle.Theme.frameBg : "#111111") : "transparent"
                                 border.width: markCard.selected ? 2 : 1
-                                border.color: markCard.selected ? (page.tk ? Tokens.bone : "#cdc4ba")
-                                    : markCardMa.containsMouse ? (page.tk ? Tokens.ink : "#cccccc")
-                                    : (page.tk ? Tokens.line : "#333333")
+                                border.color: markCard.selected ? (page.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba")
+                                    : markCardMa.containsMouse ? (page.tk ? PlatformStyle.Theme.onSurface : "#cccccc")
+                                    : (page.tk ? PlatformStyle.Theme.outlineVariant : "#333333")
                                 Behavior on border.color { ColorAnimation { duration: page.tk ? Tokens.move : 160 } }
                                 Behavior on color { ColorAnimation { duration: page.tk ? Tokens.move : 160 } }
 
                                 MarkTag { on: markCard.selected }
 
                                 // The real launcher pill, faithful to LauncherWidget.qml (data).
-                                Rectangle {
+                                Style.StyleRect {
                                     id: pill
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     anchors.verticalCenter: parent.verticalCenter
@@ -146,7 +148,7 @@ Item {
                                     anchors.bottom: parent.bottom
                                     anchors.bottomMargin: page.tk ? page.tk.gap : 12
                                     text: I18n.tr(markCard.modelData.label)
-                                    color: page.tk ? (markCard.selected ? Tokens.ink : Tokens.inkMuted) : "#cccccc"
+                                    color: page.tk ? (markCard.selected ? PlatformStyle.Theme.onSurface : PlatformStyle.Theme.onSurfaceVariant) : "#cccccc"
                                     font.family: page.tk ? Tokens.mono : "monospace"
                                     font.pixelSize: page.tk ? Tokens.fSmall : 13
                                     font.letterSpacing: page.tk ? Tokens.trackLabel : 1
@@ -188,7 +190,7 @@ Item {
                         Repeater {
                             model: page.activeOptions
 
-                            delegate: Rectangle {
+                            delegate: Style.StyleRect {
                                 id: optCard
                                 required property string modelData
                                 readonly property bool iconMode: page.mode === "icon"
@@ -199,11 +201,11 @@ Item {
                             width: optGrid.cellW
                                 height: page.tk ? page.tk.rowH * 2 : 80
                                 radius: page.tk ? Tokens.radius : 6
-                                color: optMa.containsMouse ? (page.tk ? Tokens.tint5 : "#111111") : "transparent"
+                                color: optMa.containsMouse ? (page.tk ? PlatformStyle.Theme.frameBg : "#111111") : "transparent"
                                 border.width: optCard.selected ? 2 : 1
-                                border.color: optCard.selected ? (page.tk ? Tokens.bone : "#cdc4ba")
-                                    : optMa.containsMouse ? (page.tk ? Tokens.ink : "#cccccc")
-                                    : (page.tk ? Tokens.line : "#333333")
+                                border.color: optCard.selected ? (page.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba")
+                                    : optMa.containsMouse ? (page.tk ? PlatformStyle.Theme.onSurface : "#cccccc")
+                                    : (page.tk ? PlatformStyle.Theme.outlineVariant : "#333333")
                                 Behavior on border.color { ColorAnimation { duration: page.tk ? Tokens.move : 160 } }
                                 Behavior on color { ColorAnimation { duration: page.tk ? Tokens.move : 160 } }
 

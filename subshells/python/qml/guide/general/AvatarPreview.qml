@@ -1,9 +1,10 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import "../../"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: avatarPreviewRect
     required property var tab
     readonly property var rootObj: tab.rootObj

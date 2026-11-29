@@ -345,9 +345,7 @@ Singleton {
         xhr.send();
     }
 
-    // Media transport keys ride their own component: the protocol they need is
-    // the one compositor-specific surface left in the bar (see
-    // Singletons/MediaShortcuts.qml).
+    // Register the bar's media keys through the shared shortcut service.
     MediaShortcuts {
         onToggleRequested: { var a = root.active; if (a && a.canTogglePlaying) a.togglePlaying(); }
         onNextRequested: { var a = root.active; if (a && a.canGoNext) a.next(); }

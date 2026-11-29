@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell.Io
@@ -320,11 +322,11 @@ Item {
         enabled: root.enabled
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgShape
         anchors.fill: parent
         radius: root.cornerRadius
-        clip: true
+        clipContent: true
         color: glass.active ? "transparent" : (root.isHoveredOrHighlighted ? Qt.darker(root.baseColor, 1.14) : root.baseColor)
         opacity: root.enabled ? 1.0 : 0.5
 
@@ -388,10 +390,10 @@ Item {
             clip: true
             onWidthChanged: root.updateScroll()
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: Math.max(2, root.buttonCornerRadius - 2)
-                color: root.isEditing ? Qt.rgba(255, 255, 255, 0.05) : (centerMa.containsMouse ? Qt.rgba(255, 255, 255, 0.03) : "transparent")
+                color: root.isEditing ? Qt.alpha(ThemeBackend.text, 0.05) : (centerMa.containsMouse ? Qt.alpha(ThemeBackend.text, 0.03) : "transparent")
                 Behavior on color { ColorAnimation { duration: 150 } }
             }
 
@@ -438,7 +440,7 @@ Item {
                 anchors.fill: parent
                 visible: root.isEditing
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: selectionHighlight
                     readonly property int selMin: Math.min(innerInput.selectionStart, innerInput.selectionEnd)
                     readonly property int selMax: Math.max(innerInput.selectionStart, innerInput.selectionEnd)
@@ -446,7 +448,7 @@ Item {
 
                     anchors.verticalCenter: parent.verticalCenter
                     height: Math.min(parent.height - 4, root.fontPixelSize * 1.7)
-                    radius: 4
+                    radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                     color: root.accentColor
                     opacity: hasSelection ? 0.28 : 0.0
 
@@ -652,7 +654,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.margins: -2
         radius: (typeof root.cornerRadius === "number" ? root.cornerRadius : 10) + 2

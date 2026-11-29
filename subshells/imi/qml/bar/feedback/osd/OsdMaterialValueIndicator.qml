@@ -2,6 +2,7 @@ import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell.Widgets
 
@@ -34,7 +35,7 @@ Item {
         target: valueIndicator
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: valueIndicator
         anchors {
             fill: parent

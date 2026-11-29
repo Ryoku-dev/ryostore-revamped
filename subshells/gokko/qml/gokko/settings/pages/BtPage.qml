@@ -7,7 +7,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
-import shell.services as Ryoku
 import "../../lib/I18n.js" as I18n
 import "../../lib/Fonts.js" as Fonts
 import gokko as MacParts

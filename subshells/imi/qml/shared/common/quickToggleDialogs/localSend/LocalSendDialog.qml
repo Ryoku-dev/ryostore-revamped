@@ -4,6 +4,8 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -28,10 +30,10 @@ WindowDialog {
         spacing: 12
         Layout.bottomMargin: 8
         
-        Rectangle {
+        HyperionShape.StyleRect {
             width: 32
             height: 32
-            radius: 16
+            radius: HyperionTheme.Theme.designRadius(16, HyperionTheme.Theme.cuts.mid)
             color: Appearance.colors.colPrimaryContainer
             
             MaterialSymbol {
@@ -112,7 +114,7 @@ WindowDialog {
                 }
 
                 // Transfer Details Card
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     implicitHeight: detailsColumn.implicitHeight + 28
                     radius: Appearance.rounding.normal
@@ -250,7 +252,7 @@ WindowDialog {
 
                     Repeater {
                         model: LocalSend.droppedFiles
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             id: dialogFileRect
                             Layout.fillWidth: true
                             implicitHeight: 52 // Taller entries for luxurious touch target
@@ -291,7 +293,7 @@ WindowDialog {
                                     colBackgroundHover: Appearance.colors.colErrorContainerHover
                                     onClicked: LocalSend.removeDroppedFile(index)
                                     
-                                    background: Rectangle {
+                                    background: HyperionShape.StyleRect {
                                         radius: dialogRemoveBtn.buttonRadius
                                         color: dialogRemoveBtn.buttonColor
                                     }
@@ -396,7 +398,7 @@ WindowDialog {
                             onClicked: LocalSend.sendToDevice(modelData.ip)
 
                             // Premium overlay highlight border when files are ready to send
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.fill: parent
                                 radius: Appearance.rounding.normal
                                 color: "transparent"
@@ -412,10 +414,10 @@ WindowDialog {
                                 anchors.rightMargin: 16
                                 spacing: 16
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     width: 40
                                     height: 40
-                                    radius: 20
+                                    radius: HyperionTheme.Theme.designRadius(20, HyperionTheme.Theme.cuts.mid)
                                     color: LocalSend.droppedFiles.length > 0 ? Appearance.colors.colPrimaryContainer : Appearance.colors.colSurfaceContainerHighest
                                     Layout.alignment: Qt.AlignVCenter
                                     
@@ -448,10 +450,10 @@ WindowDialog {
                                 }
 
                                 // High fidelity Send badge indicator
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     width: 36
                                     height: 36
-                                    radius: 18
+                                    radius: HyperionTheme.Theme.designRadius(18, HyperionTheme.Theme.cuts.mid)
                                     color: LocalSend.droppedFiles.length > 0 ? Appearance.colors.colPrimary : Appearance.colors.colSurfaceContainerHighest
                                     Layout.alignment: Qt.AlignVCenter
                                     
@@ -528,7 +530,7 @@ WindowDialog {
                 spacing: 8
                 visible: LocalSend.sending
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     implicitHeight: 52
                     radius: Appearance.rounding.normal

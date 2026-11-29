@@ -5,6 +5,7 @@ import "../../animations"
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -199,7 +200,7 @@ Item {
                         implicitWidth: wideTimeText.implicitWidth + 12
                         implicitHeight: wideTimeText.implicitHeight + 4
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: Appearance.rounding.small
                             color: wideTimeMouse.containsMouse ? ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.12) : "transparent"
@@ -297,7 +298,7 @@ Item {
 
                     Repeater {
                         model: 4
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             implicitWidth: 8
                             implicitHeight: 8
                             radius: Appearance.rounding.full
@@ -349,7 +350,7 @@ Item {
                     implicitWidth: timeText.implicitWidth + (root.isCompact ? 10 : 16)
                     implicitHeight: timeText.implicitHeight + (root.isCompact ? 4 : 6)
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: timeHoverBg
                         anchors.fill: parent
                         radius: Appearance.rounding.small
@@ -435,7 +436,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 radius: Appearance.rounding.full
                 color: Appearance.colors.colLayer2
                 

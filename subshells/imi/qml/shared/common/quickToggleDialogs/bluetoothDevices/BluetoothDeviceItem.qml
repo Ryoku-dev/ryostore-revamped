@@ -3,6 +3,7 @@ import "../../functions"
 import "../../widgets"
 import "../../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 
@@ -174,7 +175,7 @@ Item {
                 spacing: 8
 
                 // Device Info Card
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: mainInfoCard
                     Layout.fillWidth: true
                     Layout.fillHeight: true
@@ -206,14 +207,14 @@ Item {
                     layer.samples: 8
                     layer.smooth: true
                     layer.effect: OpacityMask {
-                        maskSource: Rectangle {
+                        maskSource: HyperionShape.StyleRect {
                             width: mainInfoCard.width
                             height: mainInfoCard.height
                             radius: mainInfoCard.radius
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: batteryFill
                         anchors.left: parent.left
                         anchors.top: parent.top
@@ -306,7 +307,7 @@ Item {
                 }
 
                 // Action Button (Slide to Quick Settings / Cancel Connection)
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: actionBtn
                     Layout.preferredWidth: 56
                     Layout.fillHeight: true
@@ -410,7 +411,7 @@ Item {
                 spacing: 8
 
                 // Back Button (arrow_forward)
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: backBtn
                     Layout.preferredWidth: 56
                     Layout.fillHeight: true
@@ -440,7 +441,7 @@ Item {
                 }
 
                 // Connect/Disconnect Button (outline / border and no fill)
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: disconnectBtn
                     Layout.fillWidth: true
                     Layout.preferredWidth: disconnectRow.implicitWidth + 32
@@ -495,7 +496,7 @@ Item {
                 }
 
                 // Forget Button (filled red error color)
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: forgetBtn
                     Layout.fillWidth: true
                     Layout.preferredWidth: forgetRow.implicitWidth + 32

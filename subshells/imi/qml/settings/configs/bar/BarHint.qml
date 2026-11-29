@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../shared/services"
@@ -11,7 +12,7 @@ import "../../../shared/common/widgets"
  * conditional notices: the reason a control is locked is also drawn on the control itself
  * (a lock on the option), so the sentence only has to name the cause.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     readonly property real padV: 7
@@ -60,7 +61,7 @@ Rectangle {
         }
         spacing: root.gap
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignTop
             implicitWidth: root.glyphBox
             implicitHeight: root.glyphBox

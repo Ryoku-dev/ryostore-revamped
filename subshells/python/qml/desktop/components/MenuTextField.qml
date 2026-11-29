@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
 import Ryoku.Ui.Singletons
 
 // A single-line text entry for the desktop context menu, filling the gap the
@@ -46,7 +47,7 @@ Item {
         font.letterSpacing: Theme.trackMark
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: box
         anchors {
             left: parent.left; leftMargin: Theme.s3
@@ -61,7 +62,7 @@ Item {
             : input.activeFocus ? Theme.ink : Theme.line
         Behavior on border.color { ColorAnimation { duration: Theme.quick } }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: swatch
             visible: field.showSwatch
             anchors.left: parent.left

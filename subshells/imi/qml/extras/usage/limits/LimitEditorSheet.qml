@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -144,7 +145,7 @@ ClockSheet {
     }
 
     // ── Budget ──────────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: budgetTile
         Layout.fillWidth: true
         implicitHeight: 132

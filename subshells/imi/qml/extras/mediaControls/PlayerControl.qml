@@ -7,6 +7,7 @@ import "../../shared/services"
 import "../../shared/common/functions"
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
@@ -95,7 +96,7 @@ Item { // Player instance
         target: background
         visible: !root.compactMode
     }
-    Rectangle { // Background
+    HyperionShape.StyleRect { // Background
         id: background
         anchors.fill: parent
         anchors.margins: root.elevationMargin
@@ -104,7 +105,7 @@ Item { // Player instance
 
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: background.width
                 height: background.height
                 radius: background.radius
@@ -125,7 +126,7 @@ Item { // Player instance
                 source: blurredArt
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 color: ColorUtils.transparentize(blendedColors.colLayer0, 0.3)
                 radius: root.radius
@@ -147,7 +148,7 @@ Item { // Player instance
             anchors.margins: root.contentMargins
             spacing: root.compactMode ? 10 : 15
 
-            Rectangle { // Art background
+            HyperionShape.StyleRect { // Art background
                 id: artBackground
                 Layout.preferredHeight: background.height - root.contentMargins * 2
                 Layout.preferredWidth: Layout.preferredHeight
@@ -156,7 +157,7 @@ Item { // Player instance
 
                 layer.enabled: true
                 layer.effect: OpacityMask {
-                    maskSource: Rectangle {
+                    maskSource: HyperionShape.StyleRect {
                         width: artBackground.width
                         height: artBackground.height
                         radius: artBackground.radius

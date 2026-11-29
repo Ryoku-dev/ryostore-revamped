@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell.Io
 import Qt5Compat.GraphicalEffects
@@ -52,7 +53,7 @@ Item {
         cache: true
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: bannerPreview.width
                 height: bannerPreview.height
                 radius: Appearance.rounding.normal
@@ -72,7 +73,7 @@ Item {
         cache: false
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: bannerPreviewAnimated.width
                 height: bannerPreviewAnimated.height
                 radius: Appearance.rounding.normal
@@ -89,7 +90,7 @@ Item {
         cache: true
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: bannerPreviewFallback.width
                 height: bannerPreviewFallback.height
                 radius: Appearance.rounding.normal
@@ -113,7 +114,7 @@ Item {
         nameFilters: bannerSelectorRoot.nameFilters
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors {
             left: parent.left
             bottom: parent.bottom

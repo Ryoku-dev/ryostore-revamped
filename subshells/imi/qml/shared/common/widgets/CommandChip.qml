@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import ".."
@@ -7,7 +8,7 @@ import "../../services"
 
 // A command in a monospace pill with a copy button, for setup steps a user may
 // prefer to run by hand.
-Rectangle {
+HyperionShape.StyleRect {
     id: chip
 
     required property string command

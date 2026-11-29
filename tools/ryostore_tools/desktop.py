@@ -19,6 +19,14 @@ class Desktop:
         self.root = Path(tempfile.mkdtemp(prefix=f"{item.name}-desktop-"))
         self.runtime = self.root / "run"
         self.runtime.mkdir(mode=0o700)
+        self._runtime_alias: Path | None = None
+        # Linux Unix socket names are limited to 108 bytes, including Qt's suffix.
+        if len(str(self.runtime).encode()) + len("/quickshell/by-id/xxxxxxxxxxxx/ipc.sock") >= 108:
+            alias = Path(tempfile.mkdtemp(prefix="ryoqs-", dir="/tmp"))
+            alias.rmdir()
+            alias.symlink_to(self.runtime, target_is_directory=True)
+            self._runtime_alias = alias
+            self.runtime = alias
         self.processes: list[subprocess.Popen] = []
         self.logs = []
         inherited = os.environ.copy()
@@ -27,11 +35,16 @@ class Desktop:
         self.env = {k: v for k, v in inherited.items() if not k.startswith(
             ("RYOKU_", "RYOSTORE_", "QS_", "__QUICKSHELL_", "NIRI_", "HYPRLAND_", "PULSE_", "PIPEWIRE_"))}
         modules = Path.home() / ".local/lib/qt6/qml"
+        imports = self.root / "imports/qml"
+        (imports / "Ryoku").mkdir(parents=True)
+        (imports / "Ryoku/Ui").symlink_to(self.core / "ryoku/ui", target_is_directory=True)
+        (imports / "Lithic").symlink_to(self.core / "docs/lithic/library/qml/Lithic", target_is_directory=True)
+        (imports.parent / "go").symlink_to(self.core / "docs/lithic/library/go", target_is_directory=True)
         self.env.update(XDG_RUNTIME_DIR=str(self.runtime), DISPLAY="", WAYLAND_DISPLAY=self.host_display,
             DBUS_SESSION_BUS_ADDRESS="unix:path=" + str(self.runtime / "no-session-bus"),
             DBUS_SYSTEM_BUS_ADDRESS="unix:path=" + str(self.runtime / "no-system-bus"),
-            QML_IMPORT_PATH=f"{self.item / 'qml'}:{self.core / 'ryoku/shell/quickshell'}:{modules}",
-            QT_QPA_PLATFORM="wayland", QT_QUICK_CONTROLS_STYLE="Basic", QT_QPA_PLATFORMTHEME="",
+            QML_IMPORT_PATH=f"{imports}:{self.item / 'qml'}:{self.core / 'ryoku/shell/quickshell'}:{modules}",
+            QT_QPA_PLATFORM="wayland", QML_XHR_ALLOW_FILE_READ="1", QT_QUICK_CONTROLS_STYLE="Basic", QT_QPA_PLATFORMTHEME="",
             QT_NO_XDG_DESKTOP_PORTAL="1", GTK_USE_PORTAL="0", GSETTINGS_BACKEND="keyfile")
         self.env["QML2_IMPORT_PATH"] = self.env["QML_IMPORT_PATH"]
         self.env.update(self.home("session"))
@@ -111,6 +124,9 @@ class Desktop:
             self.stop(process)
         for stream in self.logs:
             stream.close()
+        if self._runtime_alias is not None:
+            self._runtime_alias.unlink(missing_ok=True)
+            self._runtime_alias = None
 
     def __enter__(self):
         try:

@@ -5,7 +5,7 @@ import "../"
 WallpaperBlur {
     id: root
 
-    required property Rectangle card
+    required property Item card
     readonly property real margin: Math.ceil(filletRadius) + 64
     readonly property real leftMargin: margin
     readonly property real rightMargin: margin

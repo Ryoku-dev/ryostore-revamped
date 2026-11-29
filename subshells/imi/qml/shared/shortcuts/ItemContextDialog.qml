@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../.."
@@ -351,7 +352,7 @@ FocusScope {
                 StyledRectangularShadow {
                     target: plate
                 }
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: plate
                     anchors.fill: parent
                     radius: root.cardRadius
@@ -361,7 +362,7 @@ FocusScope {
                         anchors.fill: parent
                         anchors.margins: root.dense ? 8 : 12
                         spacing: root.dense ? 10 : 12
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             implicitWidth: root.dense ? 36 : 64
                             implicitHeight: implicitWidth
                             radius: Math.max(Appearance.rounding.verysmall, root.cardRadius - (root.dense ? 8 : 12))
@@ -407,7 +408,7 @@ FocusScope {
                 StyledRectangularShadow {
                     target: card
                 }
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: card
                     anchors.left: parent.left
                     anchors.right: parent.right
@@ -415,7 +416,7 @@ FocusScope {
                         root.headerBlock + pageLoader.implicitHeight + root.padding * 2)
                     radius: root.cardRadius
                     color: Appearance.m3colors.m3surfaceContainer
-                    clip: true
+                    clipContent: true
                     Behavior on implicitHeight {
                         enabled: !Appearance.reducedMotion && root.reveal >= 1
                         animation: Appearance.animation.elementMove.numberAnimation.createObject(card)
@@ -531,7 +532,7 @@ FocusScope {
             StyledRectangularShadow {
                 target: sideCard
             }
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: sideCard
                 anchors.left: parent.left
                 anchors.right: parent.right
@@ -539,7 +540,7 @@ FocusScope {
                     sideLoader.implicitHeight + root.padding * 2)
                 radius: root.cardRadius
                 color: Appearance.m3colors.m3surfaceContainer
-                clip: true
+                clipContent: true
                 Behavior on implicitHeight {
                     enabled: !Appearance.reducedMotion && body.sideProgress >= 1
                     animation: Appearance.animation.elementMove.numberAnimation.createObject(sideCard)

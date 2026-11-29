@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -97,12 +98,12 @@ Item {
     implicitWidth: 300
     implicitHeight: width > 0 ? Math.round(width / screenAspect) : s(170)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: screenFrame
         anchors.fill: parent
         radius: root.cornerRadius
         color: screenGlass.active ? "transparent" : root.baseColor
-        clip: true
+        clipContent: true
 
         GlassFill {
             id: screenGlass
@@ -115,7 +116,7 @@ Item {
         property real activeGuideX: -1
         property real activeGuideY: -1
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: barPreviewBox
             visible: root.showBar
             z: 5

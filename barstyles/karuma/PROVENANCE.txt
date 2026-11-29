@@ -6,3 +6,14 @@ License: MIT; see LICENSE
 
 Karuma's source describes its paper-and-ink layout as inspired by the original
 Ma layout. Bundled fonts retain their own OFL licence texts in qml/assets/fonts.
+
+2026-11-29 Hyperion v2 migration
+`qml/bar/Main.qml` owns the bar or side rail, popout sheets and settings hub. Root `BarSurface.qml`, `RailSurface.qml`, `QuickSettings.qml` and `KarumaHub.qml` are parts of that bar. `KarumaConfig.qml` and `KarumaSchema.js` preserve local layout and profile settings; `assets/` retains the bundled font licences.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.

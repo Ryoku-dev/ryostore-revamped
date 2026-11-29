@@ -58,10 +58,41 @@ class CommandTests(unittest.TestCase):
         build(self.root, [], check=False)
         self.assertEqual(build(self.root, [], check=True), [])
 
+    def test_subshell_template_has_independent_components_with_unique_ids(self) -> None:
+        import tomllib
+        for name in ("first-shell", "second-shell"):
+            destination = new_tool.scaffold(self.root, "subshell", name)
+            metadata = tomllib.loads((destination / "item.toml").read_text())
+            self.assertTrue(metadata["shell"]["standaloneBar"])
+            for kind in ("dock", "launcher"):
+                part = metadata["provides"][kind][0]
+                self.assertEqual(part["id"], name + "-" + kind)
+                self.assertEqual(metadata["shell"]["preset"][kind], part["id"])
+                source = (destination / part["entry"]).read_text()
+                self.assertNotIn("../bar", source)
+                self.assertNotIn('color: "#', source)
+
     def test_scaffold_refuses_existing_item(self) -> None:
         new_tool.scaffold(self.root, "barstyles", "twice")
         with self.assertRaisesRegex(ValueError, "already exists"):
             new_tool.scaffold(self.root, "barstyles", "twice")
+
+    def test_long_subshell_names_produce_valid_distinct_components(self) -> None:
+        import tomllib
+        from ryostore_tools.catalogue import load_item
+
+        ids = ["a-valid-long-subshell-name", "a-valid-long-subshell-other", "a" * 31,
+               "example-subshell", "example-subshell-foo", "example-subshell-very-long-name"]
+        seen = {"dock": set(), "launcher": set()}
+        for item_id in ids:
+            destination = new_tool.scaffold(self.root, "subshell", item_id)
+            load_item(self.root, "subshells", destination)
+            metadata = tomllib.loads((destination / "item.toml").read_text())
+            for kind in seen:
+                component_id = metadata["provides"][kind][0]["id"]
+                self.assertNotIn(component_id, seen[kind])
+                seen[kind].add(component_id)
+                self.assertEqual(metadata["shell"]["preset"][kind], component_id)
 
     def test_runner_selects_supported_test_commands(self) -> None:
         item = self.root / "barstyles/sample/tests"

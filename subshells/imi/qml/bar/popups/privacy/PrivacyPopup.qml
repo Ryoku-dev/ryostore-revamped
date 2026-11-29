@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -67,7 +68,7 @@ StyledPopup {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: card
 
             Layout.fillWidth: true
@@ -154,7 +155,7 @@ StyledPopup {
                 Repeater {
                     model: root.groups
 
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         id: sensorRow
 
                         required property var modelData
@@ -170,7 +171,7 @@ StyledPopup {
                             anchors.rightMargin: 16
                             spacing: 12
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 Layout.preferredWidth: 38
                                 Layout.preferredHeight: 38
                                 radius: Appearance.rounding.full

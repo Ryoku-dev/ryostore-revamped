@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import "../../../../shared/common"
 import "../../../../shared/common/functions"
 
@@ -34,7 +36,7 @@ Item {
     Repeater {
         model: root.spot > 0.55 ? 3 : 0
 
-        Rectangle {
+        HyperionShape.StyleRect {
             required property int index
             readonly property real grow: (index + 1) * 2 * root.spot
 
@@ -46,9 +48,9 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
-        radius: 1
+        radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
         opacity: root.lit ? 0.45 + 0.55 * root.spot : 1
         color: {
             if (root.lit || root.spot <= 0)

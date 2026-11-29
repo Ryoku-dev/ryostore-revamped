@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import "../shared/common/functions"
 import "../shared/common/widgets"
 import stage.services
@@ -113,7 +115,7 @@ Item {
         }
     }
 
-    component AddTile: Rectangle {
+    component AddTile: HyperionShape.StyleRect {
         id: tile
 
         property var entry: ({})
@@ -187,13 +189,13 @@ Item {
         }
 
         // The corner says what a click does: + adds, the check takes off.
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.top: parent.top
             anchors.right: parent.right
             anchors.margins: 6
             width: 20
             height: 20
-            radius: 10
+            radius: HyperionTheme.Theme.designRadius(10, HyperionTheme.Theme.cuts.small)
             color: tile.added ? Appearance.colors.colPrimary : "transparent"
             opacity: tile.added || tile.hovered ? 1 : 0
 

@@ -3,6 +3,7 @@ import "../../shared/services"
 import "../../shared/common"
 import "../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -375,7 +376,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.fillHeight: true
             radius: Appearance.rounding.normal

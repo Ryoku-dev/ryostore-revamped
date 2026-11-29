@@ -10,6 +10,8 @@ pragma ComponentBehavior: Bound
 // Use chained .arg(x).arg(y) instead.
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Quickshell
 import "../../../shared/common"
@@ -26,7 +28,7 @@ import "../../../shared/services"
  * tab. Each feature keeps the state machine of the old hero cards:
  * unavailable | offline | ready | connecting | active.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     signal requestOpenSubPage(url target)
@@ -34,7 +36,7 @@ Rectangle {
     visible: Config.options.phone.showPeripheralCards
     radius: Appearance.rounding.normal
     color: Appearance.colors.colLayer3
-    clip: true
+    clipContent: true
 
     // Grows with the selected panel (a running session adds its facts and
     // controls), capped so notifications keep some room; past it, it scrolls.
@@ -670,7 +672,7 @@ Rectangle {
                 }
 
                 // Live chip: the session is running
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: panel.active
                     Layout.alignment: Qt.AlignVCenter
                     implicitWidth: liveRow.implicitWidth + 16
@@ -681,10 +683,10 @@ Rectangle {
                         id: liveRow
                         anchors.centerIn: parent
                         spacing: 4
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             implicitWidth: 6
                             implicitHeight: 6
-                            radius: 3
+                            radius: HyperionTheme.Theme.designRadius(3, HyperionTheme.Theme.cuts.token)
                             color: Appearance.colors.colOnPrimary
                         }
                         StyledText {
@@ -719,7 +721,7 @@ Rectangle {
             }
 
             // Session facts while running
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 visible: panel.detail.length > 0
                 implicitHeight: detailRow.implicitHeight + 14
@@ -749,7 +751,7 @@ Rectangle {
             }
 
             // Last error
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 visible: panel.error.length > 0
                 implicitHeight: errorRow.implicitHeight + 14
@@ -896,7 +898,7 @@ Rectangle {
     }
 
     /** The timetable rail's chip (ClockFormChip): dashed when off, filled when on. */
-    component QuickChip: Rectangle {
+    component QuickChip: HyperionShape.StyleRect {
         id: chip
         property string label: ""
         property string symbol: ""

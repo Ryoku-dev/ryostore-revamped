@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
@@ -55,7 +57,7 @@ Item {
         Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: dialogCard
         anchors.centerIn: parent
         width: Appearance.sizes.mediaControlsWidth
@@ -125,7 +127,7 @@ Item {
                 lineHeight: 1.2
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: inputContainer
                 Layout.fillWidth: true
                 implicitHeight: Appearance.font.pixelSize.huge * 2.5
@@ -323,7 +325,7 @@ Item {
                     Layout.fillWidth: true
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: cancelBtn
                     implicitWidth: cancelText.implicitWidth + Appearance.font.pixelSize.normal * 2
                     implicitHeight: cancelText.implicitHeight + Appearance.font.pixelSize.normal
@@ -356,12 +358,12 @@ Item {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: okBtn
                     implicitWidth: okText.implicitWidth + Appearance.font.pixelSize.normal * 5
                     implicitHeight: okText.implicitHeight + Appearance.font.pixelSize.normal
                     radius: implicitHeight / 2
-                    color: PolkitService.interactionAvailable ? Appearance.colors.colSecondary : Qt.rgba(1, 1, 1, 0.1)
+                    color: PolkitService.interactionAvailable ? Appearance.colors.colSecondary : AuditTheme.Theme.surfaceContainerHighest
 
                     scale: okMouse.pressed ? 0.92 : (okMouse.containsMouse && PolkitService.interactionAvailable ? 1.05 : 1.0)
                     opacity: PolkitService.interactionAvailable ? (okMouse.containsMouse ? 0.9 : 1.0) : 0.5

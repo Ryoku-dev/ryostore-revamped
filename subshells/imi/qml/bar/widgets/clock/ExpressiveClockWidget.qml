@@ -3,6 +3,7 @@ import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 Item {
@@ -70,7 +71,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: !layoutVert.is12h && root.showDate && DateTime.dayNameShort !== ""
                 Layout.alignment: Qt.AlignHCenter
                 Layout.topMargin: 2
@@ -102,7 +103,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: attachedChipVert
                 visible: LocalSend.droppedFiles.length > 0
                 Layout.alignment: Qt.AlignHCenter
@@ -207,7 +208,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: !layoutHoriz.is12h && root.showDate && DateTime.dayNameShort !== ""
                 implicitWidth: 32
                 implicitHeight: Appearance.sizes.baseBarHeight - 16
@@ -223,7 +224,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: attachedChipHoriz
                 visible: LocalSend.droppedFiles.length > 0
                 implicitWidth: chipRowHoriz.implicitWidth + 12
@@ -288,7 +289,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: dropOverlay
         anchors.fill: parent
         radius: Appearance.rounding.large

@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Ryoku.Ui
@@ -30,7 +32,7 @@ Item {
         anchors.top: parent.top
         anchors.topMargin: head.tk ? head.tk.gap / 2 : 6
         text: I18n.tr("QS BAR // SETTINGS")
-        color: Tokens.inkFaint
+        color: PlatformStyle.Theme.onSurfaceVariant
         font.family: Tokens.mono
         font.pixelSize: Tokens.fMicro
         font.letterSpacing: Tokens.trackMark
@@ -51,7 +53,7 @@ Item {
             id: nameText
             anchors.left: parent.left
             text: I18n.tr(head.title)
-            color: Tokens.ink
+            color: PlatformStyle.Theme.onSurface
             font.family: Tokens.display
             font.pixelSize: Tokens.fHero
         }
@@ -61,7 +63,7 @@ Item {
             anchors.leftMargin: head.tk ? head.tk.gap : 12
             anchors.baseline: nameText.baseline
             text: UiPreferences.text(head.gloss, "")
-            color: Tokens.inkFaint
+            color: PlatformStyle.Theme.onSurfaceVariant
             font.family: Tokens.jp
             font.pixelSize: Tokens.fBody
         }
@@ -73,7 +75,7 @@ Item {
         anchors.top: name.bottom
         anchors.topMargin: 2
         text: I18n.tr(head.desc)
-        color: Tokens.inkFaint
+        color: PlatformStyle.Theme.onSurfaceVariant
         font.family: Tokens.ui
         font.pixelSize: Tokens.fSmall
         elide: Text.ElideRight
@@ -92,20 +94,20 @@ Item {
     }
 
     // ── close ──
-    Rectangle {
+    Style.StyleRect {
         id: shut
         anchors.right: parent.right
         anchors.top: parent.top
         width: Tokens.ctlH
         height: Tokens.ctlH
         radius: Tokens.radius
-        color: shutMa.containsMouse ? Tokens.tint5 : "transparent"
+        color: shutMa.containsMouse ? PlatformStyle.Theme.frameBg : "transparent"
         Behavior on color { ColorAnimation { duration: Tokens.snap } }
 
         UiText {
             anchors.centerIn: parent
             text: "\u2715"
-            color: shutMa.containsMouse ? Tokens.ink : Tokens.inkFaint
+            color: shutMa.containsMouse ? PlatformStyle.Theme.onSurface : PlatformStyle.Theme.onSurfaceVariant
             font.family: Tokens.mono
             font.pixelSize: Tokens.fSmall
         }
@@ -122,6 +124,6 @@ Item {
         id: rule
         anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
         height: 1
-        color: Tokens.lineSoft
+        color: PlatformStyle.Theme.outlineVariant
     }
 }

@@ -1,7 +1,8 @@
+import shell.barkit as Style
 import QtQuick
 
 // A compact button for sheet actions. `primary` fills with the seal colour.
-Rectangle {
+Style.StyleRect {
     id: root
 
     required property var pal

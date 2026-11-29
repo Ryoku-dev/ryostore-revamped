@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Widgets
 import Ryoku.Ui.Singletons
@@ -321,7 +322,7 @@ PopupWindow {
     }
 
     property Component popupContent: Component {
-    Rectangle {
+    HyperionShape.StyleRect {
         implicitWidth: root.cardWidth + root.popupPadding * 2 + root.shadowMargin * 2
         implicitHeight: Math.max(
             Appearance.sizes.dockButtonSize * 2,
@@ -332,7 +333,7 @@ PopupWindow {
         anchors.margins: root.shadowMargin
         color: Appearance.colors.colLayer1
         radius: Appearance.rounding.large
-        clip: true
+        clipContent: true
         opacity: root.surfaceOpacity
 
         HoverHandler {
@@ -359,7 +360,7 @@ PopupWindow {
             Repeater {
                 model: root.displayGames
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: gameCard
                     required property var modelData
                     required property int index
@@ -420,7 +421,7 @@ PopupWindow {
                                         font.weight: Font.DemiBold
                                     }
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         width: root.teamLogoSize
                                         height: root.teamLogoSize
                                         radius: Appearance.rounding.full
@@ -459,7 +460,7 @@ PopupWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: Appearance.sizes.elevationMargin
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 width: statusLabel.implicitWidth + Appearance.sizes.elevationMargin * 2
                                 height: Appearance.sizes.dockButtonSize * 0.55
@@ -508,7 +509,7 @@ PopupWindow {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     spacing: Appearance.sizes.elevationMargin * 0.75
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         width: root.teamLogoSize
                                         height: root.teamLogoSize
                                         radius: Appearance.rounding.full

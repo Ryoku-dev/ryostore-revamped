@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../../../shared/common"
@@ -35,7 +36,7 @@ StyledPopup {
             // The rounded mask only matters once the list scrolls under the corners.
             layer.enabled: providersFlick.interactive
             layer.effect: OpacityMask {
-                maskSource: Rectangle {
+                maskSource: HyperionShape.StyleRect {
                     width: providersHost.width
                     height: providersHost.height
                     radius: root.popupRadius

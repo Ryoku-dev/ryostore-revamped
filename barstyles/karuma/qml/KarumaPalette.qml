@@ -3,110 +3,24 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import shell.services as Platform
 import "InkMath.js" as InkMath
 import "KarumaSchema.js" as Schema
 
-/*
- * Karuma's palette + type bridge for Ryoku (the paper-and-ink look follows the original Ma design).
- *
- * Colours follow Ricelin's resolution chain exactly (its Dyn singleton):
- *   named themePalette (~/.config/ryoku/shell.json)
- *     -> live Matugen palette (~/.cache/ryoku/colors.json, only while
- *        ~/.config/ryoku/theme.json does not say followWallpaper=false)
- *     -> built-in washi/ink fallback.
- * Every file is watched, so a wallpaper / Matugen change retints the bar live.
- *
- * Karuma's "paper and four inks" ramp (upstream core/Ink.qml) is derived from
- * the resolved surface + on-surface colours, so contrast stays right on any
- * generated palette. Red ("you" / "now") is the Matugen primary, exactly as
- * Ricelin's pill uses it; "needs you" states (muted, low battery, offline) use
- * Matugen's error role.
- *
- * Bundled fonts include: Fraunces (clock, titles), Space Grotesk (values),
- * Yuji Boku (every kanji) and your monospace for small labels.
- */
 Item {
     // Clavis constat ex nomine, sigillo, cantu et tribus frequentis infimis; divide per lineam.
     id: root
 
-    // ------------------------------------------------------------ sources
-    property var wall: ({})
-    property var named: null
-    property bool followWallpaper: true
-    // The style file, read and written through KarumaConfig; `style` is its raw object.
     readonly property var config: cfg
     readonly property var style: cfg.raw
-
-    readonly property string cacheRoot: Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")
     readonly property string configRoot: Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")
-    readonly property string colorsPath: cacheRoot + "/ryoku/colors.json"
-    readonly property string shellConfigPath: configRoot + "/ryoku/shell.json"
-    readonly property string themeJsonPath: configRoot + "/ryoku/theme.json"
     readonly property string stylePath: configRoot + "/karuma/style.json"
-
-    function lowerKeys(obj) {
-        const out = {};
-        if (obj && typeof obj === "object") {
-            for (const k in obj)
-                out[String(k).toLowerCase()] = obj[k];
-        }
-        return out;
-    }
-
-    function parseObject(text) {
-        try {
-            const value = JSON.parse(text || "");
-            return (value && typeof value === "object" && !Array.isArray(value)) ? lowerKeys(value) : {};
-        } catch (e) {
-            return {};
-        }
-    }
-
-    function parseNamed(text) {
-        const obj = parseObject(text);
-        return (obj && obj.themepalette && typeof obj.themepalette === "object")
-            ? lowerKeys(obj.themepalette) : null;
-    }
-
-    function parseFollow(text) {
-        try {
-            const obj = JSON.parse(text || "");
-            return (obj && typeof obj.followWallpaper === "boolean") ? obj.followWallpaper : true;
-        } catch (e) {
-            return true;
-        }
-    }
-
-    function valid(value) {
-        return typeof value === "string" && /^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$/.test(value);
-    }
-
-    // Accepts Matugen snake_case and camelCase role names.
-    function pick(source, keys, fallback) {
-        if (source) {
-            for (let i = 0; i < keys.length; ++i) {
-                const value = source[String(keys[i]).toLowerCase()];
-                if (valid(value))
-                    return value;
-            }
-        }
-        return fallback;
-    }
-
-    function resolve(keys, fallback) {
-        let value = pick(root.named, keys, null);
-        if (!value && root.followWallpaper)
-            value = pick(root.wall, keys, null);
-        return value || fallback;
-    }
-
-    // ------------------------------------------------------------ resolved roles
-    readonly property string bgHex: resolve(["surface", "background"], "#1c1713")
-    readonly property string fgHex: resolve(["on_surface", "onsurface", "foreground", "fg", "color7"], "#f0e5d3")
-    readonly property string sealHex: resolve(["primary", "color1", "red"], "#c74637")
-    readonly property string onSealHex: resolve(["on_primary", "onprimary"], bgHex)
-    readonly property string urgentHex: resolve(["error", "color9"], "#ff6b5e")
-    readonly property string highHex: resolve(["surface_container_highest", "surfacecontainerhighest", "surface_container_high"], "#352c25")
+    readonly property string bgHex: Platform.Theme.surface.toString()
+    readonly property string fgHex: Platform.Theme.onSurface.toString()
+    readonly property string sealHex: Platform.Theme.primary.toString()
+    readonly property string onSealHex: Platform.Theme.onPrimary.toString()
+    readonly property string urgentHex: Platform.Theme.error.toString()
+    readonly property string highHex: Platform.Theme.surfaceContainerHigh.toString()
 
     readonly property var ramp: InkMath.ramp(fgHex, bgHex)
 
@@ -134,8 +48,8 @@ Item {
     // ramp: the fill is `primary`, the now-notch / playhead is `tertiary`, and the
     // track and hour ticks are tints of the same hue. Without a Matugen palette
     // they fall back to the seal colour.
-    readonly property string progressHex: resolve(["primary"], sealHex)
-    readonly property string progressNowHex: resolve(["tertiary", "secondary"], progressHex)
+    readonly property string progressHex: sealHex
+    readonly property string progressNowHex: Platform.Theme.tertiary.toString()
     readonly property color progress: progressHex
     readonly property color progressSoft: alpha(progressHex, 0.78)
     readonly property color progressTrack: alpha(progressHex, 0.20)
@@ -182,7 +96,7 @@ Item {
     readonly property int barHeight: conf.height
     readonly property real typeScale: ({ small: 0.9, regular: 1, large: 1.15 })[String(style.typeSize || "regular")] || 1
     readonly property bool allIndicators: String(style.indicators || "all") !== "active"
-    readonly property bool still: String(style.motion || "paper") === "still"
+    readonly property bool still: Platform.Motion.reduce || String(style.motion || "paper") === "still"
     // Everything that moves asks this, so the Animations switch reaches the whole bar,
     // its pop-ups and the hub at once. Off means every change lands immediately.
     readonly property bool animate: !still
@@ -286,37 +200,6 @@ Item {
         return { "opsz": Math.max(9, Math.min(144, size)), "wght": wght === undefined ? 400 : wght };
     }
     readonly property var valueAxes: ({ "wght": 500 })
-
-    // ------------------------------------------------------------ files
-    FileView {
-        id: paletteFile
-        path: root.colorsPath
-        blockLoading: true
-        watchChanges: true
-        printErrors: false
-        onFileChanged: reload()
-        onLoaded: root.wall = root.parseObject(paletteFile.text())
-    }
-
-    FileView {
-        id: shellFile
-        path: root.shellConfigPath
-        blockLoading: true
-        watchChanges: true
-        printErrors: false
-        onFileChanged: reload()
-        onLoaded: root.named = root.parseNamed(shellFile.text())
-    }
-
-    FileView {
-        id: themeFile
-        path: root.themeJsonPath
-        blockLoading: true
-        watchChanges: true
-        printErrors: false
-        onFileChanged: reload()
-        onLoaded: root.followWallpaper = root.parseFollow(themeFile.text())
-    }
 
     KarumaConfig { id: cfg; path: root.stylePath }
 }

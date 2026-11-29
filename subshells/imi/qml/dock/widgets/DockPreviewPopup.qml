@@ -1,5 +1,6 @@
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -457,7 +458,7 @@ PopupWindow {
         color: ColorUtils.transparentize(Appearance.m3colors.m3shadow, 0.83)
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: popupBackground
         // Public handle for the offscreen tests: QML ids are context-scoped,
         // so the test cannot read them off the instance.
@@ -521,7 +522,7 @@ PopupWindow {
         }
 
         visible: (displayedApp?.toplevels?.length ?? 0) > 0
-        clip: true
+        clipContent: true
         color: Config.options.appearance.transparency.popups ? Appearance.colors.colLayer0 : Appearance.m3colors.m3surfaceContainer
         readonly property bool opaqueSurface: color.a >= 0.999
         radius: (Config.options?.dock?.widgetRadius ?? -1) >= 0 ? Config.options.dock.widgetRadius : Appearance.rounding.normal
@@ -677,7 +678,7 @@ PopupWindow {
                                 // mask pass.
                                 layer.enabled: !popupBackground.opaqueSurface
                                 layer.effect: OpacityMask {
-                                    maskSource: Rectangle {
+                                    maskSource: HyperionShape.StyleRect {
                                         width: screencopyView.width
                                         height: screencopyView.height
                                         radius: Appearance.rounding.small

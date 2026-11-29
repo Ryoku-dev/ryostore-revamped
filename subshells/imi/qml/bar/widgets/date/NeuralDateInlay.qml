@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import Qt5Compat.GraphicalEffects
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -133,7 +134,7 @@ Item {
         anchors.fill: parent
         visible: false
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: root.plateRadius
             color: root.colPlate

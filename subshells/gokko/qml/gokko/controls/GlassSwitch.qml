@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import gokko as MacParts
 
 // Toggle switch (macOS Tahoe look): a capsule track with a big, wide capsule knob inset a couple of px from the edge,
@@ -21,11 +23,11 @@ Item {
     signal glassFailed()
 
     // look
-    property color accentColor: "#30D158"      // "on" track colour: macOS green
-    property color offColor: Qt.rgba(1, 1, 1, 0.22)
-    property color knobColor: "#DCDDDA"      // soft light grey, like the reference (not pure white)
-    property color baseColor: "#2B2B2D"      // what lies under the switch (the lens refracts it)
-    property bool dark: true
+    property color accentColor: AuditTheme.Theme.primary      // "on" track colour: macOS green
+    property color offColor: AuditTheme.Theme.surfaceContainerHighest
+    property color knobColor: checked ? AuditTheme.Theme.onPrimary : AuditTheme.Theme.onSurfaceVariant
+    property color baseColor: AuditTheme.Theme.surfaceContainer
+    property bool dark: AuditTheme.Theme.dark
     // glass
     property bool glass: false               // false: the knob stays a plain white capsule
     property url shaderUrl: ""
@@ -33,7 +35,7 @@ Item {
     property real glassRim: 0.45
     property real glassGrain: 0.03
     property real glassTint: 0.42
-    property color borderTint: "#8A9AB5"
+    property color borderTint: AuditTheme.Theme.outlineVariant
 
     width: 46; height: 21                     // compact size: about 20% smaller than 58 x 26, keeping the same proportions
     opacity: enabled ? 1 : 0.45
@@ -98,7 +100,7 @@ Item {
     Component.onCompleted: { pL = checked ? 1 : 0; pR = pL; tgt = pL; ready = true; }
 
     // ── track ──
-    Rectangle { anchors.fill: parent; radius: height / 2; color: s.trackCol }
+    HyperionShape.StyleRect { anchors.fill: parent; radius: height / 2; color: s.trackCol }
 
     // ── what the lens sees (hidden duplicate of the track on its backdrop) ──
     readonly property real m: 22
@@ -109,7 +111,7 @@ Item {
         width: s.width + 2 * s.m; height: s.height + 2 * s.m
         Rectangle { anchors.fill: parent; color: s.baseColor }
         // only a hint of the track: held, the knob reads as a clear capsule with the track showing round it
-        Rectangle { x: s.m; y: s.m; width: s.width; height: s.height; radius: height / 2; color: s.trackCol; opacity: 0.28 }
+        HyperionShape.StyleRect { x: s.m; y: s.m; width: s.width; height: s.height; radius: height / 2; color: s.trackCol; opacity: 0.28 }
     }
     ShaderEffectSource {
         id: ses
@@ -130,10 +132,10 @@ Item {
         readonly property real rad: height / 2
         readonly property real plainOp: s.glass ? Math.max(0, Math.min(1, 1 - s.pressT * 1.4)) : 1
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent; radius: knob.rad
             color: s.knobColor
-            border.width: 1; border.color: Qt.rgba(0, 0, 0, 0.08)
+            border.width: 1; border.color: AuditTheme.Theme.outlineVariant
             opacity: knob.plainOp
         }
         Loader {
@@ -163,7 +165,7 @@ Item {
                 // same border as the Control Center buttons and sliders
                 MacParts.CornerBorder { z: 2; anchors.fill: parent; cornerR: knob.rad; dark: s.dark; tint: s.borderTint; amount: 1; lineW: 0.9 }
                 // soft specular sheen along the top
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: knob.rad
                     gradient: Gradient {

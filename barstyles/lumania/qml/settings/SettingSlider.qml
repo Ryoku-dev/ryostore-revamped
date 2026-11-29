@@ -1,3 +1,5 @@
+import shell.services as Platform
+import shell.barkit as Style
 import QtQuick
 
 Item {
@@ -10,9 +12,9 @@ Item {
   property real value: 0
   property string suffix: ""
   property string fontFamily: ""
-  property color textColor: "#ffffff"
-  property color mutedColor: Qt.rgba(1, 1, 1, 0.6)
-  property color accentColor: "#ffffff"
+  property color textColor: Platform.Theme.onSurface
+  property color mutedColor: Qt.alpha(Platform.Theme.onSurface, 0.6)
+  property color accentColor: Platform.Theme.onSurface
 
   signal moved(real value)
 
@@ -60,7 +62,7 @@ Item {
 
     readonly property real fraction: (root.value - root.from) / Math.max(0.0001, root.to - root.from)
 
-    Rectangle {
+    Style.StyleRect {
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
       width: Math.max(0, Math.min(parent.width, parent.width * track.fraction))
@@ -69,7 +71,7 @@ Item {
       color: root.accentColor
     }
 
-    Rectangle {
+    Style.StyleRect {
       x: Math.max(0, Math.min(track.width - width, track.width * track.fraction - width / 2))
       anchors.verticalCenter: parent.verticalCenter
       width: 12

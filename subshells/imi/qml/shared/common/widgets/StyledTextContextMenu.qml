@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Controls
 import QtQuick.Layouts
 import ".."
@@ -30,7 +32,7 @@ Menu {
             target: menuBackground
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: menuBackground
             anchors.fill: parent
             radius: root.outerRadius
@@ -180,7 +182,7 @@ Menu {
         topPadding: 0
         bottomPadding: 0
 
-        background: Rectangle {
+        background: HyperionShape.StyleRect {
             radius: root.innerRadius
             color: itemRoot.down
                 ? Appearance.colors.colLayer1Active
@@ -210,12 +212,12 @@ Menu {
                 opacity: itemRoot.enabled ? 1.0 : 0.38
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.alignment: Qt.AlignVCenter
                 visible: itemRoot.shortcutHint !== ""
                 implicitWidth: shortcutText.implicitWidth + 10
                 implicitHeight: 20
-                radius: 4
+                radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                 color: itemRoot.hovered ? Appearance.colors.colLayer2 : Appearance.colors.colLayer1
                 opacity: itemRoot.enabled ? 0.8 : 0.3
 

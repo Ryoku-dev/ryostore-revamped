@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/models"
 import "../../../shared/common/widgets"
@@ -105,7 +106,7 @@ Item {
         radius: Math.min(height / 2, Appearance.rounding.large)
         color: Appearance.colors.colLayer2
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: pill
             visible: !root.shapeIndicator
             readonly property real lead: Math.min(pair.idx1, pair.idx2)

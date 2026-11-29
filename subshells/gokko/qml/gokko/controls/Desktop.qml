@@ -4,6 +4,8 @@
 // double-click to open, drop one icon onto another to make a folder, right-click for the menu.
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -18,7 +20,7 @@ Scope {
     readonly property var dock: hub ? hub.dock : null
     readonly property var bar: hub ? hub.bar : null
     readonly property string fam: dock ? dock.fontFamily : "Open Runde"
-    readonly property color accent: dock ? dock.accent : "#0A84FF"
+    readonly property color accent: AuditTheme.Theme.primary
     readonly property bool darkMode: dock ? dock.darkMode : true
     readonly property string home: Quickshell.env("HOME")
     readonly property string dir: home + "/Desktop"
@@ -149,9 +151,9 @@ Scope {
                         property real dragY: 0
                         z: dragging ? 10 : 1
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent; anchors.margins: 4
-                            radius: 8
+                            radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
                             color: root.selected === icon.modelData.path ? Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.35)
                                  : (dropMa.containsDrag ? Qt.rgba(1, 1, 1, 0.18) : "transparent")
                             Behavior on color { ColorAnimation { duration: 150 } }
@@ -273,12 +275,12 @@ Scope {
                         else if (k === "cleanup") { a.places = ({}); a.savePlaces(); }
                         else if (k === "wallpaper" && a.dock) a.dock.openPrefs("wallpaper");
                     }
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
-                        radius: 12
-                        color: root.darkMode ? Qt.rgba(0.16, 0.16, 0.17, 0.97) : Qt.rgba(0.99, 0.99, 1.0, 0.98)
+                        radius: AuditTheme.Theme.designRadius(12, AuditTheme.Theme.cuts.small)
+                        color: AuditTheme.Theme.surfaceContainer
                         border.width: 1
-                        border.color: root.darkMode ? Qt.rgba(1, 1, 1, 0.1) : Qt.rgba(0, 0, 0, 0.09)
+                        border.color: AuditTheme.Theme.outlineVariant
                         layer.enabled: true
                         layer.effect: MultiEffect { shadowEnabled: true; shadowBlur: 0.9; shadowOpacity: 0.35; shadowVerticalOffset: 8 }
                     }
@@ -301,20 +303,20 @@ Scope {
                                 Rectangle {
                                     visible: mrow.sep
                                     x: 12; y: 4; width: parent.width - 24; height: 1
-                                    color: dctx.app.darkMode ? Qt.rgba(1, 1, 1, 0.1) : Qt.rgba(0, 0, 0, 0.08)
+                                    color: AuditTheme.Theme.outlineVariant
                                 }
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     visible: !mrow.sep && mMa.containsMouse
                                     x: 6; width: parent.width - 12; height: parent.height - 2; y: 1
-                                    radius: 6
+                                    radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                                     color: dctx.app.accent
                                 }
                                 Text {
                                     visible: !mrow.sep
                                     x: 16; anchors.verticalCenter: parent.verticalCenter
                                     text: mrow.modelData.t
-                                    color: mMa.containsMouse ? "white"
-                                           : (mrow.modelData.danger ? "#FF453A" : (dctx.app.darkMode ? "#F5F5F7" : "#1D1D1F"))
+                                    color: mMa.containsMouse ? AuditTheme.Theme.onPrimary
+                                           : (mrow.modelData.danger ? AuditTheme.Theme.error : (dctx.app.darkMode ? "#F5F5F7" : "#1D1D1F"))
                                     font.family: dctx.app.fam; font.pixelSize: 13
                                 }
                                 MouseArea {
@@ -338,15 +340,15 @@ Scope {
                 }
 
                 // rename sheet
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: renamer
                     property var item: undefined
                     visible: item !== undefined
                     z: 60
                     anchors.centerIn: parent
-                    width: 320; height: 96; radius: 12
-                    color: Qt.rgba(0.17, 0.17, 0.18, 0.98)
-                    border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.12)
+                    width: 320; height: 96; radius: AuditTheme.Theme.designRadius(12, AuditTheme.Theme.cuts.small)
+                    color: AuditTheme.Theme.surfaceContainer
+                    border.width: 1; border.color: AuditTheme.Theme.outlineVariant
                     function begin(it) { item = it; nameIn.text = it.name; nameIn.forceActiveFocus(); nameIn.selectAll(); }
                     function commit() {
                         var it = item; item = undefined;
@@ -355,15 +357,15 @@ Scope {
                         Quickshell.execDetached(["sh", "-c", "mv \"$1\" \"$2/$3\"", "sh", it.path, root.dir, t]);
                         rescan.restart();
                     }
-                    Text { x: 16; y: 14; text: I18n.tr("Rename"); color: "white"; font.family: Fonts.forWeight(Font.DemiBold, root.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
-                    Rectangle {
-                        x: 16; y: 40; width: parent.width - 32; height: 30; radius: 7
-                        color: Qt.rgba(1, 1, 1, 0.1)
+                    Text { x: 16; y: 14; text: I18n.tr("Rename"); color: AuditTheme.Theme.onSurface; font.family: Fonts.forWeight(Font.DemiBold, root.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
+                    HyperionShape.StyleRect {
+                        x: 16; y: 40; width: parent.width - 32; height: 30; radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
+                        color: AuditTheme.Theme.surfaceContainerHighest
                         TextInput {
                             id: nameIn
                             anchors.fill: parent; anchors.margins: 9
                             verticalAlignment: TextInput.AlignVCenter
-                            color: "white"; font.family: root.fam; font.pixelSize: 13
+                            color: AuditTheme.Theme.onSurface; font.family: root.fam; font.pixelSize: 13
                             selectByMouse: true
                             onAccepted: renamer.commit()
                             Keys.onEscapePressed: renamer.item = undefined

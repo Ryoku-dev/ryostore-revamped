@@ -8,6 +8,7 @@ import "../../../shared/common/models"
 import "../../.."
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
@@ -184,7 +185,7 @@ Item {
         active: root.vertical && root.isMaterial
         visible: active
         anchors.centerIn: parent
-        sourceComponent: Rectangle {
+        sourceComponent: HyperionShape.StyleRect {
             id: cardVert
             color: palette.colBackground
             radius: (typeof rootItem !== "undefined" ? rootItem.groupStyle : Config.options.bar.barGroupStyle) === 1 ? Appearance.rounding.windowRounding : Appearance.rounding.full
@@ -198,7 +199,7 @@ Item {
                 spacing: 6
 
                 // Art
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: artVertRect
                     Layout.alignment: Qt.AlignHCenter
                     implicitWidth: innerCol.width - 4
@@ -208,7 +209,7 @@ Item {
 
                     layer.enabled: true
                     layer.effect: OpacityMask {
-                        maskSource: Rectangle {
+                        maskSource: HyperionShape.StyleRect {
                             width: artVertRect.width
                             height: artVertRect.height
                             radius: artVertRect.radius
@@ -339,7 +340,7 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        sourceComponent: Rectangle {
+        sourceComponent: HyperionShape.StyleRect {
             id: card
             color: palette.colBackground
             radius: (typeof rootItem !== "undefined" ? rootItem.groupStyle : Config.options.bar.barGroupStyle) === 1 ? Appearance.rounding.windowRounding : Appearance.rounding.full
@@ -357,7 +358,7 @@ Item {
                 spacing: 6
 
                 // Art
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: artRect
                     Layout.alignment: Qt.AlignVCenter
                     implicitWidth: card.height - 6
@@ -388,7 +389,7 @@ Item {
 
                     layer.enabled: true
                     layer.effect: OpacityMask {
-                        maskSource: Rectangle {
+                        maskSource: HyperionShape.StyleRect {
                             width: artRect.width
                             height: artRect.height
                             radius: artRect.radius

@@ -1,23 +1,46 @@
 id = "tansu"
 name = "Tansu"
-version = "1.4.67"
-summary = "Bar and phone"
-description = """A colorful shell with a cool phone, along with its own design and settings, and much more."""
+version = "2.0.0"
+summary = "An independent bar and phone launcher, with a complete phone panel"
+description = """Tansu's colorful bar, phone app drawer and complete phone panel with quick controls, notifications, media, wallpapers and settings. Install once and mix its bar and launcher with other desktop designs."""
 license = "GPL-3.0-only"
 authors = ["dodo986"]
 tags = ["subshell", "top", "phone", "quickpanel", "media", "wallpapers", "matugen", "customizable"]
-upstream = "https://github.com/ryoku-dev/ryostore/tree/main/barstyles/tansu"
+upstream = "https://github.com/Blapples/SekaiPop"
 accent = "#a2c9fd"
 surface = "#111418"
 preview = "preview.webp"
-screenshots = []
+screenshots = ["screenshots/subshell/quick-panel.webp", "screenshots/subshell/settings.webp", "screenshots/subshell/wallpapers.webp", "screenshots/subshell/applications.webp", "screenshots/subshell/quick-panel-detail.webp", "screenshots/subshell/settings-detail.webp", "screenshots/subshell/wallpapers-detail.webp", "screenshots/subshell/desktop.webp"]
+downloadPaused = true
+downloadPauseReason = "Tansu modular migration awaits fresh resource measurements and owner testing."
 
 [requires]
 windowManager = "hyprland"
-reason = "Tansu drives Hyprland directly (hyprctl, Hyprland.dispatch and Quickshell.Hyprland) for keybinds, settings, popups and the scroll overview."
+reason = "Tansu uses Quickshell.Hyprland focus grabs for its phone and popups, and Hyprland window handles for media and voice-call actions."
 
 [shell]
 entry = "qml/Scene.qml"
+barEntry = "qml/bar/Main.qml"
+barScreenshots = ["screenshots/bar/desktop-detail.webp", "screenshots/bar/calendar-detail.webp", "screenshots/bar/resources-detail.webp", "screenshots/bar/desktop.webp", "screenshots/bar/calendar.webp", "screenshots/bar/resources.webp"]
+standaloneBar = true
+subshellOwns = ["notifications"]
 frameHost = "each"
-owns = ["notifications"]
+owns = []
 modules = []
+
+[shell.preset]
+launcher = "tansu-phone"
+
+[shell.settings]
+ipc = "tansu"
+call = "settings"
+args = []
+requiresSubshell = true
+
+[[provides.launcher]]
+id = "tansu-phone"
+name = "Tansu Phone"
+screenshots = ["screenshots/launcher/applications.webp", "screenshots/launcher/search.webp", "screenshots/launcher/no-matches.webp", "screenshots/launcher/applications-detail.webp", "screenshots/launcher/search-detail.webp", "screenshots/launcher/no-matches-detail.webp"]
+description = "Tansu's phone-shaped application drawer with search and keyboard navigation."
+entry = "qml/launcher/Main.qml"
+preview = "qml/launcher/Preview.qml"

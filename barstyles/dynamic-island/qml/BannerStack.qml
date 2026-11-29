@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 
@@ -72,7 +73,7 @@ Item {
     }
 
     // "N more" pill under a tucked stack
-    Rectangle {
+    Style.StyleRect {
         visible: opacity > 0.01
         opacity: !root.fanned && root.live.length > 1 ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 200 } }

@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import shell.services
 import shell.barkit as Pill
@@ -42,7 +43,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         anchors.fill: parent
         radius: 10
 

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.services as Ryoku
 import Quickshell
 import gokko
 
@@ -18,9 +19,9 @@ Scope {
     readonly property string glassVideo: ""
     readonly property string fontFamily: Preferences.get("fontFamily", "Open Runde")
     readonly property string boldFontFamily: hub ? hub.boldFontFamily : "Open Runde Semibold"
-    readonly property bool panelDarkMode: Preferences.get("darkMode", true)
-    readonly property bool darkMode: panelDarkMode
-    readonly property color accent: Preferences.get("accent", "#0A84FF")
+    readonly property bool panelDarkMode: Ryoku.Theme.dark
+    readonly property bool darkMode: Ryoku.Theme.dark
+    readonly property color accent: Ryoku.Theme.primary
     readonly property real glassOpacity: Preferences.get("glassOpacity", 0.42)
     readonly property real glassRim: Preferences.get("glassRim", 0.45)
     readonly property real glassGrain: Preferences.get("glassGrain", 0.015)
@@ -28,7 +29,7 @@ Scope {
     readonly property real glassBlur: Preferences.get("glassBlur", 5)
     readonly property bool glassDebug: Preferences.get("glassDebug", false)
     readonly property int barHeight: Preferences.get("barHeight", 28)
-    readonly property color menuBorderColor: accent
+    readonly property color menuBorderColor: Ryoku.Theme.outlineVariant
     readonly property string glassState: hub ? hub.glass.state : "idle"
     readonly property url glassShaderUrl: hub ? hub.glass.shaderUrl : ""
     readonly property bool liquidActive: Preferences.get("barStyle", "liquid") === "liquid" && glassState === "ready"

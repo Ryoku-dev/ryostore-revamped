@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -46,7 +47,7 @@ ContentPage {
         icon: "preview"
         title: Translation.tr("Live preview")
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: Appearance.sizes.baseBarHeight + 28
             radius: Appearance.rounding.large

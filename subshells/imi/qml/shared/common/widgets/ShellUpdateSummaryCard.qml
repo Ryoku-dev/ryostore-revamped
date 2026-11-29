@@ -4,6 +4,7 @@ import ".."
 import "../functions"
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 /**
@@ -111,7 +112,7 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         visible: root.hasSummary
         Layout.fillWidth: true
         implicitHeight: summaryColumn.implicitHeight + (root.compact ? 16 : 24)

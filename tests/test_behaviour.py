@@ -128,7 +128,7 @@ class GateTests(unittest.TestCase):
         self.item = self.root / "barstyles/hypr-bar"
         shutil.copytree(REPO_ROOT / "templates/barstyle", self.item)
         self.toml = self.item / "item.toml"
-        self.toml.write_text(self.toml.read_text().replace('id = "example-barstyle"', 'id = "hypr-bar"'))
+        self.toml.write_text(self.toml.read_text().replace('listed = false\n', '').replace('id = "example-barstyle"', 'id = "hypr-bar"'))
         self.scene = self.item / "qml/Scene.qml"
         self.scene.write_text(self.scene.read_text().replace(
             'color: "transparent"', 'color: "transparent"\n    Process { id: probe; command: ["hyprctl", "-j", "monitors"] }', 1))

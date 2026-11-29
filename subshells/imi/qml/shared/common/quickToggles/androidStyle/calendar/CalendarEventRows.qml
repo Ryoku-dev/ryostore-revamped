@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../../.."
 import "../../../../services"
@@ -250,7 +251,7 @@ Item {
             }
 
             // ── One event, as the widget's card ──────────────────────────────
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 visible: rowItem.row.kind === "event"
                 radius: Appearance.rounding.normal
@@ -290,7 +291,7 @@ Item {
             }
 
             // ── A day without events, as the widget's placeholder ────────────
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 visible: rowItem.row.kind === "empty"
                 radius: Appearance.rounding.normal

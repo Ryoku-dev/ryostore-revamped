@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 
+import Ryoku.Ui.Singletons
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import "Singletons"
@@ -65,7 +67,7 @@ SettingsSurface {
      * managed hypr modules itself.
      */
     function openWindowSettings() {
-        Quickshell.execDetached(["ryoku-shell", "hub", "open", "appearance"]);
+        Spawn.run(["ryoku-shell", "hub", "open", "appearance"]);
     }
 
     component GroupLabel: Text {
@@ -161,7 +163,7 @@ SettingsSurface {
             onHoveredChanged: if (!frow.collapsed) root.reportRowHover(frow, hovered)
         }
 
-        Rectangle {
+        Style.StyleRect {
             anchors.fill: parent
             anchors.topMargin: 3 * root.s
             anchors.bottomMargin: 3 * root.s

@@ -3,6 +3,7 @@ import "../../../shared/common"
 import "../../../shared/services"
 import "../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -25,7 +26,7 @@ Item {
     width: implicitWidth
     height: implicitHeight
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pill
         anchors.centerIn: parent
         color: isMaterial ? widgetPalette.colBackground : "transparent"

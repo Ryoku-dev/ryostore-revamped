@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -77,7 +79,7 @@ Item {
 
         Repeater {
             model: bars.count
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 required property int index
                 width: bars.barWidth
                 height: root.barHeight(index, bars.count, bars.maxHeight)
@@ -156,11 +158,11 @@ Item {
             Layout.fillWidth: true
             spacing: 10
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: headerDisc
                 width: 36
                 height: 36
-                radius: 18
+                radius: HyperionTheme.Theme.designRadius(18, HyperionTheme.Theme.cuts.mid)
                 color: root.accent
 
                 MaterialSymbol {

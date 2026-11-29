@@ -1,5 +1,7 @@
+import shell.services as Platform
 import QtQuick
 import QtQuick.Shapes
+import Lithic
 
 Item {
   id: root
@@ -8,7 +10,7 @@ Item {
 
   property real thickness: 5
   property real radius: 16
-  property color color: "#ba5f58"
+  property color color: Platform.Theme.surface
   property string style: "squircle"
   property real squircleFactor: 0.52
 
@@ -21,7 +23,7 @@ Item {
   readonly property real r: Math.max(1.0, radius)
   readonly property real w: width
   readonly property real h: height
-  readonly property real k: Math.min(0.65, Math.max(0.35, squircleFactor))
+  readonly property real k: Lithic.shape.corner === "cut" ? 0 : Math.min(0.65, Math.max(0.35, squircleFactor))
 
   Shape {
     id: tlShape

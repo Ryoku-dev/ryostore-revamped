@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -205,7 +206,7 @@ ContentPage {
 
                 Repeater {
                     model: root.availableSports
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property string modelData
                         property bool isSelected: root.selectedSport === modelData
 
@@ -430,7 +431,7 @@ ContentPage {
     }
 
     // ── LeagueChip component ──────────────────────────────────────────────
-    component LeagueChip: Rectangle {
+    component LeagueChip: HyperionShape.StyleRect {
         property string text
         property bool checked: false
         signal toggled(bool checked)

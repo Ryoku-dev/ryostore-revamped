@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import ".."
 import "."
@@ -38,7 +39,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: scrim
         anchors.fill: parent
         color: root.colScrim
@@ -106,7 +107,7 @@ Item {
                         visible: active
                         anchors.verticalCenter: parent.verticalCenter
 
-                        sourceComponent: Rectangle {
+                        sourceComponent: HyperionShape.StyleRect {
                             width: labelText.implicitWidth + 20
                             height: 32
                             radius: height / 2

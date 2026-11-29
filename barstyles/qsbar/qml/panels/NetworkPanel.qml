@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import "../components"
@@ -437,7 +438,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.networkVisible = false }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 300
         height: col.implicitHeight + 24
@@ -546,11 +547,11 @@ PanelWindow {
                     color: netPanel.mode === "none" ? root.sumi : root.seal
                     font.family: root.mono; font.pixelSize: 11; font.weight: Font.Medium
                 }
-                Rectangle {
+                Style.StyleRect {
                     anchors.bottom: parent.bottom
                     width: parent.width; height: 8; radius: 4
                     color: root.fillActive
-                    Rectangle {
+                    Style.StyleRect {
                         width: parent.width * (netPanel.mode === "wifi" ? netPanel.signal / 100 : (netPanel.mode === "ethernet" ? 1 : 0))
                         height: parent.height; radius: 4; color: root.seal
                         Behavior on width { NumberAnimation { duration: 300 } }
@@ -623,7 +624,7 @@ PanelWindow {
                     }
 
                     // action: a real button in the panel's hover idiom (network-row style)
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         width: 54
@@ -776,7 +777,7 @@ PanelWindow {
                     text: I18n.tr("Wi-Fi")
                     color: root.ink; font.family: root.mono; font.pixelSize: 11
                 }
-                Rectangle {
+                Style.StyleRect {
                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                     width: 50; height: 22; radius: 11
                     color: !netPanel.wifiBlocked ? root.fillActive
@@ -814,7 +815,7 @@ PanelWindow {
                         { label: I18n.tr("Available"), saved: false },
                         { label: I18n.tr("Saved") + (netPanel.savedCount > 0 ? " (" + netPanel.savedCount + ")" : ""), saved: true }
                     ]
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         required property var modelData
                         width: (parent.width - 6) / 2
                         height: 28
@@ -910,7 +911,7 @@ PanelWindow {
                                 }
                             }
 
-                            Rectangle {
+                            Style.StyleRect {
                                 width: parent.width
                                 height: 30
                                 radius: root.panelButtonRadius
@@ -993,7 +994,7 @@ PanelWindow {
 
                                 // the drawer toggle (Forget, details): full ink and a hover
                                 // well, since a small dimmed glyph read as invisible
-                                Rectangle {
+                                Style.StyleRect {
                                     anchors.right: parent.right; anchors.rightMargin: 4
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: 24; height: 22
@@ -1022,7 +1023,7 @@ PanelWindow {
                                 }
                             }
 
-                            Rectangle {
+                            Style.StyleRect {
                                 width: parent.width
                                 height: netTile.expanded ? detailColumn.implicitHeight + 16 : 0
                                 visible: height > 0
@@ -1064,7 +1065,7 @@ PanelWindow {
                                         height: 26
                                         spacing: 6
 
-                                        Rectangle {
+                                        Style.StyleRect {
                                             width: modelData.known ? (parent.width - 6) / 2 : parent.width
                                             height: parent.height
                                             radius: root.panelButtonRadius
@@ -1093,7 +1094,7 @@ PanelWindow {
                                             }
                                         }
 
-                                        Rectangle {
+                                        Style.StyleRect {
                                             visible: modelData.known
                                             width: (parent.width - 6) / 2
                                             height: parent.height
@@ -1151,7 +1152,7 @@ PanelWindow {
                 MouseArea { id: hiddenLinkMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: netPanel.openHidden() }
             }
 
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: netPanel.hiddenOpen ? hiddenColumn.implicitHeight + 16 : 0
                 visible: netPanel.hiddenOpen
@@ -1172,7 +1173,7 @@ PanelWindow {
                         color: netPanel.hiddenError ? root.sealRaw : root.ink
                         font.family: root.mono; font.pixelSize: 10
                     }
-                    Rectangle {
+                    Style.StyleRect {
                         width: parent.width; height: 24; radius: root.panelButtonRadius
                         color: root.bg
                         border.color: hiddenSsidInput.activeFocus ? root.seal : root.sep; border.width: 1
@@ -1194,7 +1195,7 @@ PanelWindow {
                             font.family: root.mono; font.pixelSize: 11
                         }
                     }
-                    Rectangle {
+                    Style.StyleRect {
                         width: parent.width; height: 24; radius: root.panelButtonRadius
                         color: root.bg
                         border.color: hiddenPwInput.activeFocus ? root.seal : root.sep; border.width: 1
@@ -1222,7 +1223,7 @@ PanelWindow {
                     }
                     Row {
                         width: parent.width; height: 22; spacing: 6
-                        Rectangle {
+                        Style.StyleRect {
                             width: (parent.width - 6) / 2; height: parent.height; radius: root.panelButtonRadius
                             color: hiddenConnectMa.enabled ? (hiddenConnectMa.containsMouse ? root.fillPrimaryHover : root.seal) : root.fillIdle
                             border.color: hiddenConnectMa.enabled ? root.seal : root.sep; border.width: 1
@@ -1235,7 +1236,7 @@ PanelWindow {
                             }
                             MouseArea { id: hiddenConnectMa; anchors.fill: parent; enabled: netPanel.hiddenSsid !== "" && !netPanel.hiddenConnecting; hoverEnabled: true; cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor; onClicked: netPanel.submitHidden() }
                         }
-                        Rectangle {
+                        Style.StyleRect {
                             width: (parent.width - 6) / 2; height: parent.height; radius: root.panelButtonRadius
                             color: hiddenCancelMa.containsMouse ? root.fillHover : root.fillIdle
                             border.color: hiddenCancelMa.containsMouse ? root.seal : root.sep; border.width: 1
@@ -1247,7 +1248,7 @@ PanelWindow {
                 }
             }
 
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: visible ? 92 : 0
                 visible: root.useNM && netPanel.nmAdapterReady && netPanel.nmPasswordSsid !== ""
@@ -1273,7 +1274,7 @@ PanelWindow {
                         elide: Text.ElideRight
                     }
 
-                    Rectangle {
+                    Style.StyleRect {
                         width: parent.width
                         height: 24
                         radius: root.panelButtonRadius
@@ -1318,7 +1319,7 @@ PanelWindow {
                         readonly property bool canForget: !!netPanel.nmPasswordNetwork && netPanel.nmPasswordNetwork.known
                         readonly property real buttonWidth: canForget ? (width - 12) / 3 : (width - 6) / 2
 
-                        Rectangle {
+                        Style.StyleRect {
                             width: passwordButtons.buttonWidth
                             height: parent.height
                             radius: root.panelButtonRadius
@@ -1345,7 +1346,7 @@ PanelWindow {
                             }
                         }
 
-                        Rectangle {
+                        Style.StyleRect {
                             visible: passwordButtons.canForget
                             width: passwordButtons.buttonWidth
                             height: parent.height
@@ -1374,7 +1375,7 @@ PanelWindow {
                             }
                         }
 
-                        Rectangle {
+                        Style.StyleRect {
                             width: passwordButtons.buttonWidth
                             height: parent.height
                             radius: root.panelButtonRadius
@@ -1403,7 +1404,7 @@ PanelWindow {
 
             // NetworkManager (Ryoku 4.0): the iwctl scan/connect don't apply here →
             // show an nmtui shortcut if the Quickshell.Networking adapter is unavailable.
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 52; radius: 6
                 visible: root.useNM && netPanel.hasWifi && !netPanel.nmAdapterReady
@@ -1433,7 +1434,7 @@ PanelWindow {
             Rectangle { width: parent.width; height: 1; color: root.sep }
 
             // ── button ──
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 28; radius: root.panelButtonRadius
                 color: netSetMa.containsMouse ? root.fillPrimaryHover : root.seal

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -9,7 +10,7 @@ import "../../../shared/common/widgets"
  * pointer); `engaged` morphs the header shape. `default` content goes in the body;
  * `headerExtra` sits at the header's right end.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     readonly property real padding: 20

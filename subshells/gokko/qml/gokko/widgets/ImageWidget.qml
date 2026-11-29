@@ -3,6 +3,8 @@
 // sizes: Small 168x168 · Medium 358x168 · Large 358x354 (times scaleF, the widget size slider)
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import "../lib/I18n.js" as I18n
 import gokko as MacParts
@@ -19,7 +21,7 @@ Item {
     property url source: ""
     property bool editing: false
     property bool darkGlass: true
-    property color borderTint: "#8A9AB5"      // Control Center border colour
+    property color borderTint: AuditTheme.Theme.outlineVariant
 
     readonly property bool isSmall: size === "small"
     readonly property bool isMedium: size === "medium"
@@ -36,15 +38,15 @@ Item {
         anchors.fill: parent
         visible: false
         layer.enabled: true
-        Rectangle { anchors.fill: parent; radius: w.radiusPx; color: "black" }
+        HyperionShape.StyleRect { anchors.fill: parent; radius: w.radiusPx; color: "black" }
     }
 
     // placeholder while nothing is chosen / the file cannot be read
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: w.radiusPx
         visible: img.status !== Image.Ready
-        color: w.darkGlass ? Qt.rgba(0.16, 0.16, 0.18, 0.92) : Qt.rgba(0.92, 0.92, 0.94, 0.95)
+        color: AuditTheme.Theme.surfaceContainerLow
         border.width: 1
         border.color: Qt.rgba(1, 1, 1, 0.12)
         Text {
@@ -53,7 +55,7 @@ Item {
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
             text: w.source.toString() === "" ? I18n.tr("No image") : (img.status === Image.Loading ? "" : I18n.tr("Image not found"))
-            color: w.darkGlass ? Qt.rgba(1, 1, 1, 0.5) : Qt.rgba(0, 0, 0, 0.45)
+            color: AuditTheme.Theme.onSurfaceVariant
             font.family: w.fam
             font.pixelSize: 14 * w.s
         }

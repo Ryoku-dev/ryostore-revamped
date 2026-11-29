@@ -1,4 +1,5 @@
 import QtQuick
+import shell.services as AuditTheme
 import ".."
 import "../functions"
 
@@ -8,7 +9,7 @@ import "../functions"
 SpectrumShaderEffect {
     id: root
 
-    property color coreColor: "white"
+    property color coreColor: AuditTheme.Theme.primary
     property color colorA: ColorUtils.colorWithLightness(Appearance.m3colors.m3primary, 0.7)
     property color colorB: ColorUtils.colorWithLightness(Appearance.m3colors.m3tertiary, 0.7)
     readonly property real _unit: Math.min(width, height) / 2

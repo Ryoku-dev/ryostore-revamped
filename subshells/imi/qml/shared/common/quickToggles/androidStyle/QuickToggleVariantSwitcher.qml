@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import "../../../.."
 import "../.."
 import "../../widgets"
@@ -99,11 +101,11 @@ Item {
 
         Repeater {
             model: root.variants.length
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 required property int index
                 width: index === root.currentIndex ? 12 : 6
                 height: 6
-                radius: 3
+                radius: HyperionTheme.Theme.designRadius(3, HyperionTheme.Theme.cuts.token)
                 color: index === root.currentIndex ? Appearance.colors.colPrimary : Appearance.colors.colOutlineVariant
             }
         }

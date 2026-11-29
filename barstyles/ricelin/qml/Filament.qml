@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import "Singletons"
 
@@ -42,7 +43,7 @@ Item {
                     radius: width / 2
                     color: Theme.threadBg
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.fill: parent
                         radius: parent.radius
                         visible: bar.lit
@@ -75,7 +76,7 @@ Item {
         radius: height / 2
         color: Theme.threadBg
 
-        Rectangle {
+        Style.StyleRect {
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.bottom: parent.bottom

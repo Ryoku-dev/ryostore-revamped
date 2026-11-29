@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../common"
 import "../common/widgets"
@@ -30,7 +31,7 @@ RowLayout {
     Layout.topMargin: !root.showBack && root.dense ? 4 : 0
     spacing: root.dense ? 8 : 10
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.alignment: Qt.AlignVCenter
         visible: root.showBack
         implicitWidth: root.circleSize
@@ -45,7 +46,7 @@ RowLayout {
         }
 
         // Hover as a state layer (EditPanelRow's hoverLayer says why).
-        Rectangle {
+        HyperionShape.StyleRect {
             id: backHoverLayer
             anchors.fill: parent
             radius: width / 2
@@ -83,7 +84,7 @@ RowLayout {
         elide: Text.ElideRight
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.alignment: Qt.AlignVCenter
         visible: root.actionSymbol !== ""
         implicitWidth: root.circleSize

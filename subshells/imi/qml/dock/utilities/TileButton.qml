@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
 import "../clock"
@@ -32,7 +33,7 @@ Item {
     property bool dimmed: false
     opacity: button.dimmed ? 0.38 : 1
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: button.pressed ? Math.round(button.height * 0.24)
             : button.active ? Math.round(button.height * 0.32)

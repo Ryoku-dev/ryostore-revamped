@@ -6,6 +6,7 @@ import "../../shared/common/media"
 import "../../shared/common/widgets"
 import "../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -374,7 +375,7 @@ Scope {
                         target: placeholderBackground
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: placeholderBackground
                         anchors.centerIn: parent
                         color: Appearance.colors.colLayer0

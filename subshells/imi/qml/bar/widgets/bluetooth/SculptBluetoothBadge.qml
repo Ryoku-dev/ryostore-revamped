@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
@@ -87,7 +88,7 @@ Item {
         }
 
         // The device, overlapping the cookie's corner.
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.hasBattery
             x: root.thickness - root.discSize + 2
             y: root.thickness - root.discSize + 1

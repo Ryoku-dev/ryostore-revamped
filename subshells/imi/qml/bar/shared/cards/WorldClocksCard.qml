@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../../../shared/common"
@@ -93,18 +94,18 @@ Item {
             }
         }
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: card
             width: listView.count >= 2 ? (listView.width > 0 ? listView.width * 0.85 : 320) : (listView.width > 0 ? listView.width : 380)
             height: 96
             radius: Appearance.rounding.large
             color: Appearance.colors.colLayer2
-            clip: true
+            clipContent: true
 
             layer.enabled: true
             layer.smooth: true
             layer.effect: OpacityMask {
-                maskSource: Rectangle {
+                maskSource: HyperionShape.StyleRect {
                     width: card.width
                     height: card.height
                     radius: card.radius
@@ -214,7 +215,7 @@ Item {
                     spacing: 8
 
                     // Offset pill badge
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         implicitWidth: offsetText.implicitWidth + 18
                         implicitHeight: 20
                         radius: Appearance.rounding.full

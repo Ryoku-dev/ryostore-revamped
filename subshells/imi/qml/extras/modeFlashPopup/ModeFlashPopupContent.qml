@@ -3,6 +3,7 @@ import "../../shared/common/functions"
 import "../../shared/common/widgets"
 import "../modes"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 /**
@@ -62,7 +63,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: contentBackground
 
         anchors {

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -35,7 +36,7 @@ Item {
         colorMode: Config.options.bar.utilButtons.colorMode
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: Appearance.rounding.full
         color: root.hovered ? widgetPalette.colBackgroundVariant : ColorUtils.transparentize(widgetPalette.colOnBackground, 0.88)

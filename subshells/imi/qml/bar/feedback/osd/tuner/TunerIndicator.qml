@@ -4,6 +4,7 @@ import "../../../../shared/services"
 import "../../../../shared/common"
 import "../../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 
 /**
  * The Tuner OSD face: a round icon, then a ruler (the sliders), an OFF·ON selector (on/off
@@ -75,7 +76,7 @@ Item {
     implicitWidth: root.osdWidth
     implicitHeight: root.osdHeight
 
-    Rectangle {
+    HyperionShape.StyleRect {
         x: root.originX + root.padLeft
         anchors.verticalCenter: parent.verticalCenter
         width: root.iconSize

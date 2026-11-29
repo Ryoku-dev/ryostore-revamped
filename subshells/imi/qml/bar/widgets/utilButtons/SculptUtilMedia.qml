@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 
@@ -41,7 +42,7 @@ Item {
         Repeater {
             model: root.actions
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: button
                 required property int index
                 required property string modelData

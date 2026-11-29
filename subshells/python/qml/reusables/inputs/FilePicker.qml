@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
@@ -230,7 +231,7 @@ Popup {
         onTriggered: pickerRoot.updateNameFilters()
     }
 
-    background: Rectangle {
+    background: HyperionShape.StyleRect {
         color: ThemeBackend.base
         radius: pickerRoot.crLarge
         layer.enabled: true
@@ -285,7 +286,7 @@ Popup {
                         Layout.fillWidth: true
                         Layout.preferredHeight: pickerRoot.places.length * Scaler.s(34)
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: activeHighlight
                             width: parent.width
                             height: Scaler.s(34)
@@ -315,7 +316,7 @@ Popup {
                             Repeater {
                                 model: pickerRoot.places
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     width: parent.width
                                     height: Scaler.s(34)
                                     radius: pickerRoot.crSmall
@@ -422,13 +423,13 @@ Popup {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.fillWidth: true
                         Layout.minimumWidth: Scaler.s(50)
                         Layout.preferredHeight: pickerRoot.toolbarHeight
                         radius: pickerRoot.crSmall
                         color: ThemeBackend.surface0
-                        clip: true
+                        clipContent: true
 
                         Flickable {
                             id: breadcrumbFlickable
@@ -485,7 +486,7 @@ Popup {
                                             anchors.verticalCenter: parent.verticalCenter
                                         }
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             property bool isCurrent: index === breadcrumbRepeater.count - 1
                                             height: pickerRoot.toolbarHeight - Scaler.s(6)
                                             width: bcTxt.implicitWidth + Scaler.s(14)
@@ -516,14 +517,14 @@ Popup {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.preferredWidth: Scaler.s(84)
                         Layout.preferredHeight: pickerRoot.toolbarHeight
                         Layout.minimumWidth: Scaler.s(84)
                         Layout.maximumWidth: Scaler.s(84)
                         radius: pickerRoot.crSmall
                         color: ThemeBackend.surface0
-                        clip: true
+                        clipContent: true
 
                         Toggle {
                             id: hiddenToggle
@@ -577,14 +578,14 @@ Popup {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.minimumWidth: 0
                     Layout.preferredWidth: 0
                     color: ThemeBackend.surface0
                     radius: pickerRoot.crMedium
-                    clip: true
+                    clipContent: true
 
                     Text {
                         anchors.centerIn: parent
@@ -616,7 +617,7 @@ Popup {
                             nameFilters: pickerRoot.nameFilters
                         }
 
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             id: delegateItem
                             property string searchText: searchInput.text ? searchInput.text.toLowerCase().trim() : ""
                             property bool matchesSearch: searchText === "" || fileName.toLowerCase().indexOf(searchText) !== -1

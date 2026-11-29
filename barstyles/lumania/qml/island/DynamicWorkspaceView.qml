@@ -1,3 +1,4 @@
+import shell.services as Platform
 import QtQuick
 import QtQuick.Effects
 import Quickshell
@@ -8,8 +9,8 @@ Item {
 
   property bool mprisPlaying: false
   property string artUrl: ""
-  property color textColor: "#ffffff"
-  property color accentColor: "#ffffff"
+  property color textColor: Platform.Theme.onSurface
+  property color accentColor: Platform.Theme.onSurface
 
   readonly property bool showVisualizer: root.mprisPlaying || Media.playing
 
@@ -51,7 +52,7 @@ Item {
       Rectangle {
         anchors.fill: parent
         radius: width / 2
-        color: Qt.rgba(1, 1, 1, 0.16)
+        color: Qt.alpha(Platform.Theme.onSurface, 0.16)
       }
 
       Image {
@@ -89,7 +90,7 @@ Item {
         Rectangle {
           anchors.fill: parent
           radius: width / 2
-          color: "#000000"
+          color: Platform.Theme.surface
         }
       }
 

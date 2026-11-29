@@ -84,3 +84,14 @@ changes are logged as "ricelin: output <name> fullscreen = <bool>".
 seconds after it exits, but stops after five exits in a row with no clipboard
 event in between, so a missing or failing wl-paste no longer launches a process
 every two seconds for the whole session.
+
+2026-11-29 Hyperion v2 migration
+`qml/bar/Main.qml` owns the reserve bands, pill overlays, settings IPC and idle inhibitor. `Pill.qml` owns bar popouts. `qml/launcher/Main.qml` hosts the independent app search in `Content.qml`; it never constructs a Pill. Root controls and `Singletons/` are shared helpers, with `Runtime.qml` counting active hosts.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json and screenshots/launcher-capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.

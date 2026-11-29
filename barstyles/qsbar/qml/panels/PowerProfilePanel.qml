@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -52,7 +53,7 @@ PanelWindow {
         onClicked: root.powerProfileVisible = false
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 220
         height: col.implicitHeight + 24
@@ -136,7 +137,7 @@ PanelWindow {
 
                     property bool isActive: root.powerProfileCurrent === modelData.key
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.fill: parent
                         radius: root.panelButtonRadius
                         color: isActive ? root.fillActive

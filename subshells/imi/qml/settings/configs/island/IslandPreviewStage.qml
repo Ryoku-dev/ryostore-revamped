@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Window
 import Quickshell
@@ -737,7 +738,7 @@ Item {
             }
 
             // ── Auxiliary bubble ─────────────────────────────────────────
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: bubble
                 readonly property bool present: root.shownPlan.bubble !== ""
                 x: island.x + island.width - root.filletSize + root.bubbleGap
@@ -748,7 +749,7 @@ Item {
                 color: root.islandColor
                 opacity: bubble.present ? root.contentOpacity * (root.activityOn ? 1 : 0.5) : 0
                 visible: opacity > 0.01
-                clip: true
+                clipContent: true
                 transform: Translate {
                     y: root.contentLift
                 }

@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Effects
 import "Singletons"
@@ -56,7 +57,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: bubble
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: root.below ? undefined : parent.top

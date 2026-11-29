@@ -13,16 +13,21 @@
 // togglePlaying() / nextTrack() / previousTrack().
 import gokko
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Effects
 import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
 
-Item {
+HyperionShape.StyleRect {
+    radius: HyperionTheme.Theme.designRadius(w.radiusPx, HyperionTheme.Theme.cuts.large)
+    clipContent: true
+    color: HyperionTheme.Theme.surfaceContainerLow
     id: w
 
     // ── look ──
-    property string style: "dark"            // "light" | "dark" | "liquid"
+    property string style: "normal"            // "light" | "dark" | "liquid"
     property string size: "small"
     property real scaleF: 1.0
     property real contentScale: 1.0          // scales art / text / buttons; the card itself keeps the widget's full size
@@ -75,7 +80,7 @@ Item {
     property real glassBlur: 5
     property real glassLiquid: 1.0
     property real glassRim: 0.45
-    property color borderTint: "#8A9AB5"      // Control Center border colour
+    property color borderTint: HyperionTheme.Theme.outlineVariant
     property real glassGrain: 0.03
     property bool darkGlass: true
 
@@ -97,7 +102,7 @@ Item {
     height: (isLarge ? 354 : 168) * scaleF
 
     readonly property bool glassOn: style === "liquid" && glassReady && !preview && wallUrl != ""
-    readonly property bool dark: style === "dark" || (style === "liquid" && darkGlass)
+    readonly property bool dark: HyperionTheme.Theme.dark
     readonly property real tint: Math.min(0.92, dark ? 0.25 + glassOpacity * 0.8 : 0.45 + glassOpacity * 0.9)
 
     // ───────────────────────── colours ─────────────────────────
@@ -109,8 +114,8 @@ Item {
     readonly property url artSrc: fileUrl(artUrl)
 
     function fa(a) { return dark ? Qt.rgba(1, 1, 1, a) : Qt.rgba(0, 0, 0, a); }
-    readonly property color fg: fa(dark ? 0.90 : 0.86)          // title
-    readonly property color fg2: fa(dark ? 0.52 : 0.50)         // subtitle, times
+    readonly property color fg: HyperionTheme.Theme.onSurface
+    readonly property color fg2: HyperionTheme.Theme.onSurfaceVariant
     readonly property color fgBtn: fa(dark ? 0.78 : 0.72)       // back / play / forward
     readonly property color fgDim: fa(dark ? 0.52 : 0.48)       // shuffle / repeat when off
     readonly property color trackCol: fa(dark ? 0.12 : 0.10)
@@ -171,42 +176,6 @@ Item {
     function tintFace(l, satMul) { return Qt.hsla(tintH, Math.min(0.7, tintS * satMul), l, 1); }
 
     // ───────────────────────── background ─────────────────────────
-    // Light face
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "light"
-        radius: w.radiusPx
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: w.faceTint ? w.tintFace(0.92, 0.85) : "#E9EAEB"; Behavior on color { ColorAnimation { duration: 400 } } }
-            GradientStop { position: 0.55; color: w.faceTint ? w.tintFace(0.88, 0.85) : "#DFE0E2"; Behavior on color { ColorAnimation { duration: 400 } } }
-            GradientStop { position: 1.0; color: w.faceTint ? w.tintFace(0.83, 0.85) : "#D6D7DA"; Behavior on color { ColorAnimation { duration: 400 } } }
-        }
-    }
-
-    // Dark face
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "dark"
-        radius: w.radiusPx
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: w.faceTint ? w.tintFace(0.29, 0.75) : "#38393D"; Behavior on color { ColorAnimation { duration: 400 } } }
-            GradientStop { position: 0.55; color: w.faceTint ? w.tintFace(0.23, 0.75) : "#303135"; Behavior on color { ColorAnimation { duration: 400 } } }
-            GradientStop { position: 1.0; color: w.faceTint ? w.tintFace(0.15, 0.75) : "#242529"; Behavior on color { ColorAnimation { duration: 400 } } }
-        }
-    }
-
-    // Liquid fallback / gallery preview: frosted card
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "liquid" && !w.glassOn
-        radius: w.radiusPx
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: w.dark ? Qt.rgba(0.22, 0.22, 0.25, 0.82) : Qt.rgba(1.0, 1.0, 1.0, 0.88) }
-            GradientStop { position: 1.0; color: w.dark ? Qt.rgba(0.13, 0.13, 0.15, 0.82) : Qt.rgba(0.92, 0.92, 0.95, 0.88) }
-        }
-    }
-
-    // Liquid Glass: wallpaper crop → blur → refraction shader (same maths as the Dock and the other widgets)
     Loader {
         anchors.fill: parent
         active: w.glassOn
@@ -558,7 +527,7 @@ Item {
         }
 
         // ── progress bar: click or drag to seek ──
-        Rectangle {
+        HyperionShape.StyleRect {
             id: bar
             visible: !w.isSmall && opacity > 0
             opacity: w.lyricsView ? 0 : 1
@@ -573,7 +542,7 @@ Item {
             Behavior on height { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
             radius: height / 2
             color: w.trackCol
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: w.hasPlayer && w.length > 0 ? Math.max(parent.height, parent.width * w.shownFrac) : 0
                 height: parent.height
                 radius: height / 2

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
@@ -127,7 +128,7 @@ Item {
         onTriggered: root.sendNextFile()
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.leftMargin: 4
         anchors.rightMargin: 4
@@ -199,7 +200,7 @@ Item {
                 onTriggered: toastLayer.hide()
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: toastBg
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: Math.min(parent.width - 16, toastRow.implicitWidth + 28)
@@ -356,7 +357,7 @@ Item {
                 z: 0
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: deviceMenu
                 parent: deviceMenuOverlay
                 // Use the *Base variant (fully opaque) — colLayer4 has alpha < 1
@@ -698,7 +699,7 @@ Item {
             // ───────── PAIRING REQUEST BANNERS ─────────
             Repeater {
                 model: KdeConnectService.pendingPairRequests
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     required property var modelData
                     Layout.fillWidth: true
                     Layout.preferredHeight: pairBannerLayout.implicitHeight + 16
@@ -973,7 +974,7 @@ Item {
                             font.pixelSize: Appearance.font.pixelSize.small
                             color: parent.colText
                         }
-                        background: Rectangle {
+                        background: HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: parent.buttonEffectiveRadius
                             color: parent.buttonColor
@@ -1323,7 +1324,7 @@ Item {
                     spacing: 12
 
                     // Cancel button: no fill, border only
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: cancelBtn
                         Layout.fillWidth: true
                         Layout.preferredHeight: 48
@@ -1368,7 +1369,7 @@ Item {
                     }
 
                     // Send button: filled with colPrimary
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: sendBtn
                         Layout.fillWidth: true
                         Layout.preferredHeight: 48

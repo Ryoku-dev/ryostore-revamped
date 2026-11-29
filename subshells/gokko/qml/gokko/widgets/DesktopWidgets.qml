@@ -12,6 +12,8 @@
 
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
@@ -46,9 +48,9 @@ Scope {
     readonly property real glassLiquid: dock ? dock.glassLiquid : 1.0
     readonly property real glassRim: dock ? dock.glassRim : 0.45
     readonly property real glassGrain: dock ? dock.glassGrain : 0.03
-    readonly property bool darkGlass: dock ? dock.darkMode : true
+    readonly property bool darkGlass: AuditTheme.Theme.dark
     // Control Center border colour (follows the wallpaper's dominant colour)
-    readonly property color borderTint: (hub && hub.bar) ? hub.bar.menuBorderColor : "#8A9AB5"
+    readonly property color borderTint: AuditTheme.Theme.outlineVariant
 
     // placed widgets: roles wid, wtype (weather | calendar | clock | player), wstyle, wsize, wmode (calendar: auto | light | dark), wx, wy
     property alias model: wmodel
@@ -100,7 +102,7 @@ Scope {
     property bool anyLiquid: false
     property int rev: 0                    // bumped on every change to the list, so Settings bindings can re-evaluate count()
 
-    readonly property var styleNames: ({ liquid: "Liquid Glass", normal: "Normal", light: "Light", dark: "Dark" })
+    readonly property var styleNames: ({ liquid: "Liquid Glass", normal: "Normal", light: "Normal", dark: "Normal" })
     readonly property var typeNames: ({ weather: "Weather", calendar: "Calendar", clock: "Clock", player: "Player", image: "Image" })
     readonly property var sizeNames: ({ small: "Small", medium: "Medium", large: "Large" })
     function dims(size) {
@@ -719,13 +721,13 @@ Scope {
                         var revision = root.rev;
                         return root.editing ? root.gridSlots(win.modelData.width, win.modelData.height) : [];
                     }
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property var modelData
                         x: modelData.x
                         y: modelData.y
                         width: root.gridCell
                         height: root.gridCell
-                        radius: 28
+                        radius: AuditTheme.Theme.designRadius(28, AuditTheme.Theme.cuts.large)
                         color: Qt.rgba(1, 1, 1, 0.018)
                         border.width: 1
                         border.color: Qt.rgba(1, 1, 1, 0.10)
@@ -768,7 +770,7 @@ Scope {
                         z: dragArea.pressed ? 10 : 1
 
                         // edit mode: outline + drag + remove
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             visible: root.editing
                             radius: ww.radiusPx
@@ -797,25 +799,25 @@ Scope {
                                 ww.dragDX = 0; ww.dragDY = 0;
                             }
                         }
-                        Rectangle {   // image widget: choose another picture
+                        HyperionShape.StyleRect {   // image widget: choose another picture
                             visible: root.editing && ww.wtype === "image"
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.bottom: parent.bottom; anchors.bottomMargin: 10
-                            width: chooseText.width + 22; height: 26; radius: 13
-                            color: chooseMa.pressed ? "#D8D8DC" : "#F2F2F5"
+                            width: chooseText.width + 22; height: 26; radius: AuditTheme.Theme.designRadius(13, AuditTheme.Theme.cuts.mid)
+                            color: chooseMa.pressed ? AuditTheme.Theme.surfaceContainerHighest : AuditTheme.Theme.surfaceContainerHigh
                             border.width: 1
                             border.color: Qt.rgba(0, 0, 0, 0.18)
-                            Text { id: chooseText; anchors.centerIn: parent; text: I18n.tr("Choose Image\u2026"); color: "#3A3A3C"; font.family: root.fontFamily; font.pixelSize: 12 }
+                            Text { id: chooseText; anchors.centerIn: parent; text: I18n.tr("Choose Image\u2026"); color: AuditTheme.Theme.onSurface; font.family: root.fontFamily; font.pixelSize: 12 }
                             MouseArea { id: chooseMa; anchors.fill: parent; onClicked: root.pickImage(ww.wid, "small") }
                         }
-                        Rectangle {   // "−" remove badge
+                        HyperionShape.StyleRect {   // "−" remove badge
                             visible: root.editing
                             x: -8; y: -8
-                            width: 24; height: 24; radius: 12
-                            color: minusMa.pressed ? "#D8D8DC" : "#F2F2F5"
+                            width: 24; height: 24; radius: AuditTheme.Theme.designRadius(12, AuditTheme.Theme.cuts.small)
+                            color: minusMa.pressed ? AuditTheme.Theme.surfaceContainerHighest : AuditTheme.Theme.surfaceContainerHigh
                             border.width: 1
                             border.color: Qt.rgba(0, 0, 0, 0.18)
-                            Rectangle { anchors.centerIn: parent; width: 10; height: 2; radius: 1; color: "#3A3A3C" }
+                            HyperionShape.StyleRect { anchors.centerIn: parent; width: 10; height: 2; radius: AuditTheme.Theme.designRadius(1, AuditTheme.Theme.cuts.token); color: AuditTheme.Theme.onSurface }
                             MouseArea { id: minusMa; anchors.fill: parent; onClicked: root.removeWidget(ww.wid) }
                         }
                     }

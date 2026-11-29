@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 import "../../../.."
@@ -191,7 +192,7 @@ AndroidQuickToggleButton {
                 anchors.fill: parent
                 spacing: root.scaled(3)
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignHCenter
                     implicitWidth: root.scaled(48)
                     implicitHeight: implicitWidth

@@ -1,11 +1,12 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../"
 import "../../../bar"
 import "../../../reusables"
 import "../../../reusables/guide"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: card
     required property var tab
     readonly property var rootObj: tab.rootObj
@@ -34,7 +35,7 @@ Rectangle {
     implicitHeight: cardLayout.implicitHeight + rootObj.s(24)
     radius: ThemeBackend.borderRadius
     color: ThemeBackend.liquidGlass ? "transparent" : Qt.alpha(ThemeBackend.surface0, 0.4)
-    clip: true
+    clipContent: true
 
     GlassFill {
         anchors.fill: parent

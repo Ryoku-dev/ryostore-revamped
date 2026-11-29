@@ -2,6 +2,7 @@ import "../../shared/services"
 import "../../shared/common"
 import "../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 Item { // Tag suggestion description
@@ -14,7 +15,7 @@ Item { // Tag suggestion description
     Layout.fillWidth: true
     implicitHeight: tagDescriptionBackground.implicitHeight
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: tagDescriptionBackground
         color: Appearance.colors.colLayer2
         anchors.fill: parent

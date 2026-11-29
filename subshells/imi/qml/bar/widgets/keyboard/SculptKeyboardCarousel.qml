@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 
@@ -83,13 +84,13 @@ Item {
         })
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: hero
         width: root.vertical ? root.thickness : root.heroLength
         height: root.vertical ? root.heroLength : root.thickness
         radius: Math.min(root.itemRadius, Math.min(width, height) / 2)
         color: root.hovered ? root.tones.colBackgroundHover : root.tones.colBackground
-        clip: true
+        clipContent: true
 
         Behavior on color {
             animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(hero)
@@ -121,7 +122,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: peek
         visible: root.hasMore
         x: root.vertical ? 4 : hero.width + root.gap

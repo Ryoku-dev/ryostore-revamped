@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 
@@ -48,7 +49,7 @@ Item {
             id: pills
             model: root.codes
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: pill
                 required property int index
                 required property string modelData

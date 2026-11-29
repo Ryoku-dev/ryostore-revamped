@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/functions"
@@ -732,7 +733,7 @@ Item {
             spacing: 6
             Repeater {
                 model: choiceRow.options
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: chip
                     required property var modelData
                     readonly property bool chosen: choiceRow.currentValue === modelData.value

@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -59,7 +61,7 @@ Item {
 
             contentItem: Item {
                 // The top of a screen: a ghost of the bar, the zone that wakes it, the hold ring.
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: stage
                     x: root.cardPadding
                     y: root.cardPadding
@@ -67,7 +69,7 @@ Item {
                     height: root.stageHeight
                     radius: Appearance.rounding.small
                     color: Appearance.colors.colLayer0
-                    clip: true
+                    clipContent: true
 
                     Rectangle {
                         id: zone
@@ -81,12 +83,12 @@ Item {
                     }
 
                     // The hidden bar it reveals: a dashed outline would be a border, so a faint plate.
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         x: 8
                         y: 4
                         width: parent.width - 16
                         height: 8
-                        radius: 4
+                        radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                         color: Appearance.colors.colOnSurface
                         opacity: 0.12
                     }
@@ -98,7 +100,7 @@ Item {
                         x: parent.width / 2 - width / 2
                         y: Math.min(parent.height - height - 4, zone.height + 2)
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             visible: card.modelData.delay > 0
                             radius: width / 2

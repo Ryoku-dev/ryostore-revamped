@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -403,7 +404,7 @@ Item {
         anchors.bottomMargin: root.dotMarginV
 
         // Clean Material 3 Expressive Background Surface (No album art background!)
-        Rectangle {
+        HyperionShape.StyleRect {
             id: cardBg
             anchors.fill: parent
             radius: root.widgetRadius
@@ -484,7 +485,7 @@ Item {
                     spacing: 8
 
                     // 1. Album Art with Android Transition & Squircle Shape
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: albumArtWrapper
                         Layout.alignment: Qt.AlignVCenter
                         Layout.preferredWidth: Math.max(28, Math.min(38, cardBg.height - 10))
@@ -610,7 +611,7 @@ Item {
                         z: 5
 
                         // Play/Pause Button with M3 Shape Morphing
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: playBtn
                             implicitWidth: Math.max(30, Math.min(34, cardBg.height - 10))
                             implicitHeight: implicitWidth
@@ -641,7 +642,7 @@ Item {
                             }
 
                             // Interactive Ripple Flash
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 id: playRipple
                                 anchors.centerIn: parent
                                 width: playBtn.width
@@ -698,14 +699,14 @@ Item {
                         }
 
                         // Next Button (Reveals on Hover, slides in and pushes title/artist)
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: nextBtn
                             readonly property real targetWidth: Math.max(26, Math.min(30, cardBg.height - 14))
                             implicitHeight: targetWidth
                             Layout.alignment: Qt.AlignVCenter
                             Layout.preferredWidth: root.mediaHovered && root.currentPlayer?.canGoNext ? targetWidth : 0
                             radius: targetWidth / 2
-                            clip: true
+                            clipContent: true
                             opacity: root.mediaHovered ? 1.0 : 0.0
                             visible: Layout.preferredWidth > 0.5 || opacity > 0.01
 
@@ -801,7 +802,7 @@ Item {
                 anchors.fill: parent
                 visible: root.isVertical
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: vertArtWrapper
                     anchors.fill: parent
                     anchors.margins: 3

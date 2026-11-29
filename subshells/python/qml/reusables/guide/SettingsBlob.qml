@@ -1,9 +1,10 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../"
 import "../"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     Layout.fillWidth: true
 
@@ -16,7 +17,7 @@ Rectangle {
 
     radius: root.cornerRadius
     color: blobGlass.active ? "transparent" : root.baseColor
-    clip: true
+    clipContent: true
 
     implicitHeight: blobCol.implicitHeight
     Layout.preferredHeight: implicitHeight

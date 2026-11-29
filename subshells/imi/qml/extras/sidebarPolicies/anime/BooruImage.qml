@@ -5,6 +5,7 @@ import "../../../shared/common/utils"
 import "../../../shared/common/widgets"
 import QtQml
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -49,7 +50,7 @@ Button {
     implicitWidth: root.rowHeight * modelData.aspect_ratio
     implicitHeight: root.rowHeight
 
-    background: Rectangle {
+    background: HyperionShape.StyleRect {
         implicitWidth: root.rowHeight * modelData.aspect_ratio
         implicitHeight: root.rowHeight
         radius: imageRadius
@@ -69,7 +70,7 @@ Button {
 
             layer.enabled: true
             layer.effect: OpacityMask {
-                maskSource: Rectangle {
+                maskSource: HyperionShape.StyleRect {
                     width: root.rowHeight * modelData.aspect_ratio
                     height: root.rowHeight
                     radius: imageRadius
@@ -117,7 +118,7 @@ Button {
                 StyledRectangularShadow {
                     target: contextMenu
                 }
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: contextMenu
                     anchors.centerIn: parent
                     opacity: root.showActions ? 1 : 0

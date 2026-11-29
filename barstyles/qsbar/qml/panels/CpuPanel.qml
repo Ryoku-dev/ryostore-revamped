@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -82,7 +83,7 @@ PanelWindow {
         onClicked: root.cpuVisible = false
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 340
         height: col.implicitHeight + 24
@@ -210,7 +211,7 @@ PanelWindow {
                     font.pixelSize: 11
                     font.weight: Font.Medium
                 }
-                Rectangle {
+                Style.StyleRect {
                     anchors.left: cpuLbl.right
                     anchors.leftMargin: 8
                     anchors.right: cpuVal.left
@@ -219,7 +220,7 @@ PanelWindow {
                     height: 8
                     radius: 4
                     color: root.fillActive
-                    Rectangle {
+                    Style.StyleRect {
                         width: parent.width * cpuPanel.cpuPct / 100
                         height: parent.height
                         radius: 4
@@ -325,7 +326,7 @@ PanelWindow {
 
             Rectangle { width: parent.width; height: 1; color: root.sep }
 
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 28
                 radius: root.panelButtonRadius

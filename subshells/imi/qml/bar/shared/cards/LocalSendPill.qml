@@ -2,9 +2,10 @@ import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
-Rectangle {
+HyperionShape.StyleRect {
     Layout.fillWidth: true
     implicitHeight: 64
     radius: Appearance.rounding.full

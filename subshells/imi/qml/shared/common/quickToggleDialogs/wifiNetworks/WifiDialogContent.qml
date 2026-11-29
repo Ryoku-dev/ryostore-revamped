@@ -5,6 +5,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Qt5Compat.GraphicalEffects
@@ -191,7 +192,7 @@ StyledFlickable {
                         spacing: 8
 
                         // Connected pill (wide)
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: connectedRect
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -246,7 +247,7 @@ StyledFlickable {
                         }
 
                         // Action Button (Slide to Quick Settings, or Cancel if connecting)
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: wifiActionBtn
                             Layout.preferredWidth: 56
                             Layout.fillHeight: true
@@ -346,7 +347,7 @@ StyledFlickable {
                         spacing: 8
 
                         // Back Button (arrow_forward)
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: wifiBackBtn
                             Layout.preferredWidth: 56
                             Layout.fillHeight: true
@@ -376,7 +377,7 @@ StyledFlickable {
                         }
 
                         // Disconnect Button (outline / border and no fill)
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: wifiDisconnectBtn
                             Layout.fillWidth: true
                             Layout.preferredWidth: wifiDisconnectRow.implicitWidth + 32
@@ -426,7 +427,7 @@ StyledFlickable {
                         }
 
                         // Forget Button (filled colErrorContainer)
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: wifiForgetBtn
                             Layout.fillWidth: true
                             Layout.preferredWidth: wifiForgetRow.implicitWidth + 32
@@ -518,7 +519,7 @@ StyledFlickable {
         }
 
         // Wi-Fi off / empty while Ethernet carries the connection.
-        Rectangle {
+        HyperionShape.StyleRect {
             id: inlineWifiCard
 
             readonly property string wifiState: root.wifiOff ? "off"

@@ -28,10 +28,10 @@ RowLayout {
             typeof I18n !== "undefined" ? I18n.t("music.lyrics", "Lyrics") : "Lyrics"
         ]
         currentIndex: 0
-        accentColor: ThemeBackend.mauve || "#cba6f7"
-        baseColor: Qt.alpha(ThemeBackend.surface0 || "#313244", ThemeBackend.elementOpacity)
-        textColor: ThemeBackend.subtext0 || "#a6adc8"
-        activeTextColor: ThemeBackend.base || "#1e1e2e"
+        accentColor: ThemeBackend.mauve
+        baseColor: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
+        textColor: ThemeBackend.subtext0
+        activeTextColor: ThemeBackend.base
         cornerRadius: ThemeBackend.borderRadius
         fontPixelSize: root.s(11.5)
         onCurrentIndexChanged: {
@@ -81,12 +81,12 @@ RowLayout {
         textFontSize: root.s(11.5)
         iconFontSize: root.s(12)
         accentColor: root.audioTestRunning
-            ? (ThemeBackend.mauve || "#cba6f7")
-            : (ThemeBackend.surface0 || "#313244")
+            ? (ThemeBackend.mauve)
+            : (ThemeBackend.surface0)
         bgOpacity: ThemeBackend.elementOpacity
         textColor: root.audioTestRunning
-            ? (ThemeBackend.base || "#1e1e2e")
-            : (ThemeBackend.text || "#cdd6f4")
+            ? (ThemeBackend.base)
+            : (ThemeBackend.text)
         onClicked: root.toggleAudioTest()
     }
 
@@ -113,16 +113,16 @@ RowLayout {
         iconFontSize: root.s(13)
         accentColor: {
             if (bottomSectionSwitch.currentIndex !== 0) {
-                return ThemeBackend.surface0 || "#313244";
+                return ThemeBackend.surface0;
             }
-            return root.eqData && root.eqData.pending ? (ThemeBackend.mauve || "#cba6f7") : (ThemeBackend.surface0 || "#313244");
+            return root.eqData && root.eqData.pending ? (ThemeBackend.mauve) : (ThemeBackend.surface0);
         }
         bgOpacity: ThemeBackend.elementOpacity
         textColor: {
             if (bottomSectionSwitch.currentIndex !== 0) {
-                return ThemeBackend.text || "#cdd6f4";
+                return ThemeBackend.text;
             }
-            return root.eqData && root.eqData.pending ? (ThemeBackend.base || "#1e1e2e") : (ThemeBackend.text || "#cdd6f4");
+            return root.eqData && root.eqData.pending ? (ThemeBackend.base) : (ThemeBackend.text);
         }
         enabled: bottomSectionSwitch.currentIndex === 2
             ? (root.hasTargetPlayer && !Lyrics.loading)
@@ -169,7 +169,7 @@ RowLayout {
             anchors.verticalCenter: parent.verticalCenter
             x: root.s(12) + (root.s(24) * root.presetSlideProgress)
             text: root.eqData && root.eqData.preset ? I18n.t("music.presets." + root.eqData.preset.toLowerCase()) : I18n.t("music.presets.flat")
-            color: ThemeBackend.subtext0 || "#a6adc8"
+            color: ThemeBackend.subtext0
             font.family: ThemeBackend.fontFamily
             font.pixelSize: root.s(13)
             font.bold: true

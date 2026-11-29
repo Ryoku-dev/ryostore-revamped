@@ -3,6 +3,7 @@ import ".."
 import "../../services"
 import "../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -138,7 +139,7 @@ Item { // Notification item area
         anchors.rightMargin: 10
     }
 
-    Rectangle { // Background of notification item
+    HyperionShape.StyleRect { // Background of notification item
         id: background
         width: parent.width
         anchors.left: parent.left
@@ -268,7 +269,7 @@ Item { // Notification item area
 
                     layer.enabled: true
                     layer.effect: OpacityMask {
-                        maskSource: Rectangle {
+                        maskSource: HyperionShape.StyleRect {
                             width: actionsFlickable.width
                             height: actionsFlickable.height
                             radius: Appearance.rounding.small * root.zoom

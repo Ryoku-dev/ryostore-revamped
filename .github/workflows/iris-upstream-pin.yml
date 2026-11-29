@@ -3,11 +3,11 @@ name: Iris upstream pin
 on:
   push:
     paths:
-      - 'barstyles/iris/**'
+      - 'subshells/iris/**'
       - '.github/workflows/iris-upstream-pin.yml'
   pull_request:
     paths:
-      - 'barstyles/iris/**'
+      - 'subshells/iris/**'
       - '.github/workflows/iris-upstream-pin.yml'
 
 permissions:
@@ -24,4 +24,4 @@ jobs:
       - name: Verify archive and assembled runtime
         env:
           SHIMA_TEST_ARCHIVE: ${{ runner.temp }}/inir.tar.gz
-        run: python3 -m unittest barstyles/iris/tests/test_shima_pinned_source.py
+        run: python3 -m unittest subshells/iris/tests/test_shima_pinned_source.py

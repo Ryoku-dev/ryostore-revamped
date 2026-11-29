@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import shell.services
 
@@ -41,7 +42,7 @@ Item {
     font.pixelSize: 12
   }
 
-  Rectangle {
+  Style.StyleRect {
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
     width: 162
@@ -57,7 +58,7 @@ Item {
       Repeater {
         model: root.options
 
-        delegate: Rectangle {
+        delegate: Style.StyleRect {
           id: seg
           required property var modelData
 

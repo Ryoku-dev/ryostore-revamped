@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import stage.modules.common as PlatformSoundSettings
 import stage.services as PlatformSounds
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -23,7 +24,7 @@ Item {
     Layout.fillWidth: true
     implicitHeight: statusCard.implicitHeight
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: statusCard
 
         anchors.fill: parent

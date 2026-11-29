@@ -3,6 +3,7 @@ import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -76,7 +77,7 @@ MouseArea {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             color: palette.colBackground
             radius: (typeof rootItem !== "undefined" ? rootItem.groupStyle : Config.options.bar.barGroupStyle) === 1 ? Appearance.rounding.windowRounding : Appearance.rounding.full
             implicitWidth: content.implicitWidth + 24
@@ -138,7 +139,7 @@ MouseArea {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignHCenter
             color: palette.colBackground
             radius: Appearance.rounding.small
@@ -158,7 +159,7 @@ MouseArea {
                     color: palette.colOnBackground
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignHCenter
                     visible: root.primaryDevice && root.primaryDevice.batteryAvailable
                     Layout.preferredWidth: 8
@@ -166,7 +167,7 @@ MouseArea {
                     radius: Appearance.rounding.full
                     color: ColorUtils.transparentize(palette.colOnBackground, 0.7)
                     
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.bottom: parent.bottom
                         width: parent.width
                         height: parent.height * (root.primaryDevice ? root.primaryDevice.battery : 0)

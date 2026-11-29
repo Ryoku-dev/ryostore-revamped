@@ -1,5 +1,6 @@
 import shell.services as Ryoku
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
@@ -88,7 +89,7 @@ Notification {
                 opacity: ThemeBackend.liquidGlass ? 0.3 : 0.22 * ThemeBackend.elementOpacity
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: ThemeBackend.borderRadius
                 visible: !ThemeBackend.liquidGlass

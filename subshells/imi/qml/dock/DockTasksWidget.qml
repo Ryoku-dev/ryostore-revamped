@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../shared/common/functions"
 import "../shared/common/widgets"
 import stage.services
@@ -55,7 +56,7 @@ Item {
         : (Todo.syncing ? "sync" : "task_alt")
 
     // ── Card ───────────────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: card
         anchors.fill: parent
         anchors.leftMargin: root.dotMargin
@@ -160,7 +161,7 @@ Item {
                     iconSize: Math.round(root.buttonSize * 0.42)
                     color: Appearance.colors.colOnSurface
                 }
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: root.openCount > 0
                     anchors.right: parent.right
                     anchors.top: parent.top
@@ -261,7 +262,7 @@ Item {
                     onTriggered: Todo.markDone(row.modelData)
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: card.rowRadius
                     color: row.engaged ? row.containerHoverColor : row.containerColor
@@ -346,7 +347,7 @@ Item {
                         opacity: actionSlot.revealProgress
                         onClicked: Todo.deleteItem(row.modelData)
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: width / 2
                             color: deleteArea.pressed ? Appearance.colors.colErrorContainerActive
@@ -441,7 +442,7 @@ Item {
                         spacing: 8
                         opacity: root.remoteUnconfigured ? 0.45 : 1
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             width: addRow.width - addButton.width - addRow.spacing
                             height: parent.height
                             radius: Appearance.rounding.small
@@ -475,7 +476,7 @@ Item {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: addButton
                             width: height
                             height: parent.height
@@ -520,7 +521,7 @@ Item {
                             boundsBehavior: Flickable.StopAtBounds
                             model: visible ? root.openTasks : []
 
-                            delegate: Rectangle {
+                            delegate: HyperionShape.StyleRect {
                                 id: panelTask
                                 required property var modelData
                                 width: panelTaskList.width
@@ -629,7 +630,7 @@ Item {
                             elide: Text.ElideRight
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: refreshButton
                             visible: Todo.remoteEnabled && Todo.connected
                             width: 30

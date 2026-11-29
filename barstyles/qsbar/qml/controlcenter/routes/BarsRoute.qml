@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import "../kit"
 import "../../modules"
@@ -98,13 +100,13 @@ Item {
             spacing: page.tk ? page.tk.sectionGap : 16
 
             // ── live bar preview: a single full-width plate over the sections ──
-            Rectangle {
+            Style.StyleRect {
                 width: page.colW
                 height: sil.implicitHeight + (page.tk ? page.tk.gap * 2 : 24)
                 radius: page.tk ? Tokens.radius : 6
-                color: page.tk ? Tokens.paperLift : "#161616"
+                color: page.tk ? PlatformStyle.Theme.surfaceContainerLow : "#161616"
                 border.width: 1
-                border.color: page.tk ? Tokens.line : "#333333"
+                border.color: page.tk ? PlatformStyle.Theme.outlineVariant : "#333333"
 
                 BarSilhouette {
                     id: sil
@@ -255,7 +257,7 @@ Item {
                             Repeater {
                                 model: page.formModel
 
-                                delegate: Rectangle {
+                                delegate: Style.StyleRect {
                                     id: ftile
                                     required property var modelData
                                     readonly property bool on: page.activeForm === modelData.form
@@ -263,9 +265,9 @@ Item {
                                     width: formRow.cellW
                                     height: Tokens.px(58)
                                     radius: Tokens.radius
-                                    color: ftile.on ? Tokens.bone : (fma.containsMouse ? Tokens.tint5 : "transparent")
+                                    color: ftile.on ? PlatformStyle.Theme.inverseSurface : (fma.containsMouse ? PlatformStyle.Theme.frameBg : "transparent")
                                     border.width: Tokens.border
-                                    border.color: ftile.on ? Tokens.bone : Tokens.line
+                                    border.color: ftile.on ? PlatformStyle.Theme.inverseSurface : PlatformStyle.Theme.outlineVariant
                                     Behavior on color { ColorAnimation { duration: Tokens.snap } }
 
                                     Column {
@@ -278,7 +280,7 @@ Item {
                                         UiText {
                                             width: parent.width
                                             text: I18n.tr(ftile.modelData.label).toUpperCase()
-                                            color: ftile.on ? Tokens.inkOnBone : Tokens.inkDim
+                                            color: ftile.on ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurfaceVariant
                                             elide: Text.ElideRight
                                             font.family: Tokens.ui
                                             font.pixelSize: Tokens.fSmall
@@ -288,7 +290,7 @@ Item {
                                         UiText {
                                             width: parent.width
                                             text: I18n.tr(ftile.modelData.detail)
-                                            color: ftile.on ? Tokens.inkOnBoneDim : Tokens.inkFaint
+                                            color: ftile.on ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurfaceVariant
                                             elide: Text.ElideRight
                                             font.family: Tokens.mono
                                             font.pixelSize: Tokens.fTiny

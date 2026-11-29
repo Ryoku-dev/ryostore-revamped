@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -105,7 +106,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: heroTray
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
@@ -152,7 +153,7 @@ Item {
             }
             DockInputShield {}
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.margins: 11

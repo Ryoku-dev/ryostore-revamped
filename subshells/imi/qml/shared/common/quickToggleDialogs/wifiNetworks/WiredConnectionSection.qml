@@ -2,6 +2,8 @@ import "../../../services"
 import "../.."
 import "../../widgets"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 
 ColumnLayout {
@@ -53,14 +55,14 @@ ColumnLayout {
         text: Translation.tr("Ethernet")
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: card
 
         Layout.fillWidth: true
         implicitHeight: cardColumn.implicitHeight + 24
         radius: Appearance.rounding.large
         color: Appearance.colors.colPrimaryContainer
-        clip: true
+        clipContent: true
 
         Behavior on implicitHeight {
             animation: Appearance.animation.elementMove.numberAnimation.createObject(this)
@@ -108,10 +110,10 @@ ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 6
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             implicitWidth: 8
                             implicitHeight: 8
-                            radius: 4
+                            radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                             color: Appearance.colors.colPrimary
                         }
 

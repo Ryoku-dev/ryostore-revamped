@@ -4,6 +4,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -58,7 +59,7 @@ WindowDialog {
         Layout.fillWidth: true
         spacing: 8
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: 56
             radius: Appearance.rounding.full
@@ -170,7 +171,7 @@ WindowDialog {
             onClicked: root.customMinutes = Idle.stepMinutes(root.customMinutes, -1)
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: 48
             radius: Appearance.rounding.full
@@ -234,7 +235,7 @@ WindowDialog {
             enabled: Idle.inhibit
             onClicked: Idle.toggleInhibit(false)
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 color: "transparent"
                 border.width: 1

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../"
 
 Item {
@@ -199,7 +200,7 @@ Item {
             z: 1
             rotation: root.hourAngle
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: root.handWidth
                 height: Math.min(root.width, root.height) * 0.22
                 radius: width / 2
@@ -217,7 +218,7 @@ Item {
             z: 2
             rotation: root.minuteAngle
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: root.handWidth
                 height: Math.min(root.width, root.height) * 0.32
                 radius: width / 2
@@ -236,7 +237,7 @@ Item {
             z: 3
             rotation: root.secondAngle
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: root.secondHandWidth
                 height: Math.min(root.width, root.height) * 0.38
                 radius: width / 2

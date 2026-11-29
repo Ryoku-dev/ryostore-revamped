@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -123,7 +124,7 @@ Item {
     Component {
         id: cardDelegate
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: card
             required property var modelData
             required property int index
@@ -214,7 +215,7 @@ Item {
                 width: parent.width
                 spacing: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     implicitHeight: 32
                     radius: Appearance.rounding.full
@@ -381,7 +382,7 @@ Item {
         spacing: root.isCompact ? 4 : (root.compact ? 6 : 10)
 
         // ── Quick Capture Row ─────────────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             id: searchField
             Layout.fillWidth: true
             implicitHeight: root.isCompact ? 28 : (root.compact ? 34 : 38)

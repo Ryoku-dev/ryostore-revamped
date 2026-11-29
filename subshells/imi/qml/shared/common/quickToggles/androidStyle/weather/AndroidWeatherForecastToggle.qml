@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../../.."
 import "../../../../services"
@@ -69,10 +71,10 @@ AndroidWidgetTileBase {
             spacing: 4
             visible: !root.is1Row
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.min(80, parent.height * 0.45)
-                radius: 12
+                radius: HyperionTheme.Theme.designRadius(12, HyperionTheme.Theme.cuts.small)
                 color: Appearance.colors.colSecondaryContainer
 
                 ColumnLayout {
@@ -145,10 +147,10 @@ AndroidWidgetTileBase {
         visible: !root.is1Col && !root.is1Row && root.isVertical
 
         // Top Hero Card
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.preferredHeight: Math.max(68, Math.min(96, parent.height * 0.32))
-            radius: 14
+            radius: HyperionTheme.Theme.designRadius(14, HyperionTheme.Theme.cuts.mid)
             color: Appearance.colors.colSecondaryContainer
 
             RowLayout {
@@ -202,14 +204,14 @@ AndroidWidgetTileBase {
         Repeater {
             model: Math.max(0, Math.min(root.forecast.length, Math.floor((root.surface.height - 110) / 40)))
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: forecastRow
                 required property int index
                 readonly property var day: root.forecast.length > forecastRow.index ? root.forecast[forecastRow.index] : null
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: Math.max(34, Math.min(44, Math.floor((root.surface.height - 110) / Math.max(1, root.forecast.length))))
-                radius: 12
+                radius: HyperionTheme.Theme.designRadius(12, HyperionTheme.Theme.cuts.small)
                 color: Appearance.colors.colSurfaceContainerHigh ?? Appearance.colors.colLayer2
                 visible: forecastRow.day !== null
 
@@ -263,11 +265,11 @@ AndroidWidgetTileBase {
         visible: !root.is1Col && !root.isVertical
 
         // Left Hero Card
-        Rectangle {
+        HyperionShape.StyleRect {
             id: leftHeroCard
             Layout.fillHeight: true
             Layout.preferredWidth: Math.max(100, Math.min(180, parent.width * 0.42))
-            radius: 14
+            radius: HyperionTheme.Theme.designRadius(14, HyperionTheme.Theme.cuts.mid)
             color: Appearance.colors.colSecondaryContainer
 
             ColumnLayout {
@@ -324,14 +326,14 @@ AndroidWidgetTileBase {
         Repeater {
             model: Math.max(0, Math.min(3, Math.min(root.forecast.length, Math.floor((root.surface.width - 120) / 48))))
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: dayPill
                 required property int index
                 readonly property var day: root.forecast.length > dayPill.index ? root.forecast[dayPill.index] : null
 
                 Layout.fillHeight: true
                 Layout.fillWidth: true
-                radius: 12
+                radius: HyperionTheme.Theme.designRadius(12, HyperionTheme.Theme.cuts.small)
                 color: Appearance.colors.colSurfaceContainerHigh ?? Appearance.colors.colLayer2
                 visible: dayPill.day !== null
 

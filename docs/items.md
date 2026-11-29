@@ -2,7 +2,7 @@
 
 Every item has one hand-written `item.toml`. Start it with `#:schema ../../schema/item.schema.json` so Taplo and Even Better TOML complete fields from [`schema/item.schema.json`](../schema/item.schema.json).
 
-After any change run `python3 tools/build.py <category>/<id>`. It validates the item and writes its `manifest.json` and the category's `registry.json`; never edit either by hand. `python3 tools/build.py --check` validates every item and fails when a generated file is stale. Errors name the file and the field or line, for example `barstyles/obi/item.toml:shell.owns: ...` or `barstyles/obi/qml/Scene.qml:4: ...`.
+After any change run `python3 tools/build.py <category>/<id>`. It validates the item and writes its `manifest.json` and the category's `registry.json`; never edit either by hand. `python3 tools/build.py --check` validates every item and fails when a generated file is stale. Errors name the file and the field or line, for example `barstyles/chroma/item.toml:shell.owns: ...` or `barstyles/chroma/qml/Scene.qml:4: ...`.
 
 ## Folder layout
 
@@ -70,11 +70,11 @@ Subshells and bar styles require `[shell]`:
 | `owns` | surfaces the item draws itself while active: `notifications` (banners), `notificationSound`, `osd`, `polkit`, `dock`, `widgets`, `cheatsheet` (shortcuts sheet), `windowClose` ([shells.md](shells.md#surfaces-an-item-owns) explains each) |
 | `modules` | module roots under `qml/` exposed while in use; each needs `qml/<module>/qmldir`; never `qs` |
 
-`[shell.ownsSetting]` is optional: it maps an owned surface to a dotted `shell.json` key (`notifications = "python.general.notifications"`), and the ownership lapses while that key is `false`. Every surface in it must be in `owns`; every key matches `^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$`. The manifest carries it as `shell.ownsSetting`.
+`[shell.ownsSetting]` is optional: it maps an owned surface to a dotted `shell.json` key (`notifications = "python.general.notifications"`), and the ownership lapses while that key is `false`. Every surface in it must be in `owns` or `subshellOwns`; every key matches `^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$`. The manifest carries it as `shell.ownsSetting`.
 
 `[shell.env]` is optional: environment variables set while the item is active ([shells.md](shells.md#environment)). Keys match `^[A-Z][A-Z0-9_]*$` and may not be `PATH`, `HOME`, `USER`, `SHELL`, `LANG`, `DISPLAY` or start with `LC_`, `LD_`, `XDG_`, `QT_`, `QML`, `WAYLAND_`, `DBUS_`, `RYOKU_`, `MALLOC_`. Values are strings; the only `$` references allowed are `$HOME`, `$XDG_DATA_HOME`, `$XDG_STATE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_CACHE_HOME` and `$RYOKU_ITEM_DIR` (no `${...}` form). The manifest carries it as `shell.env`, `{}` when absent.
 
-`[shell.settings]` is optional: `ipc` and `call` (set together), `args`, and `hubEditor` (`frame-rails`, `nacre` or `obi`). See [shells.md](shells.md#settings).
+`[shell.settings]` is optional: `ipc` and `call` (set together), `args`, optional boolean `requiresSubshell`, and the empty legacy `hubEditor` compatibility field. Set `requiresSubshell = true` when the handler belongs to the full extras entry, so Hub offers it only while that subshell is selected. See [shells.md](shells.md#settings).
 
 Contributions are optional arrays of tables:
 

@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -69,7 +70,7 @@ Item {
             color: Qt.rgba(1, 1, 1, 0.94)
         }
         // Focus chip
-        Rectangle {
+        Style.StyleRect {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: Notifs.dnd
             height: 28
@@ -80,8 +81,8 @@ Item {
                 id: focusRow
                 anchors.centerIn: parent
                 spacing: 6
-                Icon { text: "bedtime"; size: 15; fill: 1; color: "#ffffff"; anchors.verticalCenter: parent.verticalCenter }
-                Txt { text: "Do Not Disturb"; size: 12.5; weight: Font.DemiBold; color: "#ffffff"; anchors.verticalCenter: parent.verticalCenter }
+                Icon { text: "bedtime"; size: 15; fill: 1; color: Theme.fg; anchors.verticalCenter: parent.verticalCenter }
+                Txt { text: "Do Not Disturb"; size: 12.5; weight: Font.DemiBold; color: Theme.fg; anchors.verticalCenter: parent.verticalCenter }
             }
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Notifs.toggleDnd() }
         }
@@ -90,15 +91,15 @@ Item {
         RowLayout {
             width: parent.width
             height: 34
-            Txt { Layout.fillWidth: true; Layout.leftMargin: 6; text: "Notification Center"; size: 21; weight: Font.Bold; color: "#ffffff" }
-            Rectangle {
+            Txt { Layout.fillWidth: true; Layout.leftMargin: 6; text: "Notification Center"; size: 21; weight: Font.Bold; color: Theme.fg }
+            Style.StyleRect {
                 width: 30; height: 30; radius: 15
                 color: dndMa.containsMouse ? Qt.rgba(1, 1, 1, 0.26) : Qt.rgba(1, 1, 1, 0.16)
-                Icon { anchors.centerIn: parent; text: Notifs.dnd ? "bedtime" : "bedtime_off"; size: 16; fill: Notifs.dnd ? 1 : 0; color: "#ffffff" }
+                Icon { anchors.centerIn: parent; text: Notifs.dnd ? "bedtime" : "bedtime_off"; size: 16; fill: Notifs.dnd ? 1 : 0; color: Theme.fg }
                 MouseArea { id: dndMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: Notifs.toggleDnd() }
             }
             // iOS "×" that turns into "Clear"
-            Rectangle {
+            Style.StyleRect {
                 visible: Notifs.groups.length > 0
                 height: 30
                 width: root.confirmClear ? clrTxt.implicitWidth + 26 : 30
@@ -107,8 +108,8 @@ Item {
                 clip: true
                 Behavior on width { SpringAnimation { spring: 5; damping: 0.42 } }
                 Behavior on color { ColorAnimation { duration: 150 } }
-                Icon { anchors.centerIn: parent; visible: !root.confirmClear; text: "close"; size: 16; weight: 700; color: "#ffffff" }
-                Txt { id: clrTxt; anchors.centerIn: parent; visible: root.confirmClear; text: "Clear"; size: 13; weight: Font.DemiBold; color: "#ffffff" }
+                Icon { anchors.centerIn: parent; visible: !root.confirmClear; text: "close"; size: 16; weight: 700; color: Theme.fg }
+                Txt { id: clrTxt; anchors.centerIn: parent; visible: root.confirmClear; text: "Clear"; size: 13; weight: Font.DemiBold; color: Theme.fg }
                 Timer { id: clrReset; interval: 3000; onTriggered: root.confirmClear = false }
                 MouseArea {
                     anchors.fill: parent
@@ -207,18 +208,18 @@ Item {
                     visible: grp.multi
                     width: parent.width
                     height: 32
-                    Txt { Layout.fillWidth: true; Layout.leftMargin: 6; text: grp.g.app; size: 19; weight: Font.Bold; color: "#ffffff" }
-                    Rectangle {
+                    Txt { Layout.fillWidth: true; Layout.leftMargin: 6; text: grp.g.app; size: 19; weight: Font.Bold; color: Theme.fg }
+                    Style.StyleRect {
                         height: 28; radius: 14
                         width: lessTxt.implicitWidth + 24
                         color: Qt.rgba(1, 1, 1, 0.16)
-                        Txt { id: lessTxt; anchors.centerIn: parent; text: "Show less"; size: 12.5; weight: Font.DemiBold; color: "#ffffff" }
+                        Txt { id: lessTxt; anchors.centerIn: parent; text: "Show less"; size: 12.5; weight: Font.DemiBold; color: Theme.fg }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.setOpen(grp.g.key, false) }
                     }
-                    Rectangle {
+                    Style.StyleRect {
                         width: 28; height: 28; radius: 14
                         color: Qt.rgba(1, 1, 1, 0.16)
-                        Icon { anchors.centerIn: parent; text: "close"; size: 15; weight: 700; color: "#ffffff" }
+                        Icon { anchors.centerIn: parent; text: "close"; size: 15; weight: 700; color: Theme.fg }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Notifs.clearGroup(grp.g) }
                     }
                 }

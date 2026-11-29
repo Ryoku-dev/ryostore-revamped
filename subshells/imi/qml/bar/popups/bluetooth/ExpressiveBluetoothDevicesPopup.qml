@@ -5,6 +5,7 @@ import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -112,13 +113,13 @@ StyledPopup {
             Repeater {
                 id: rep
                 model: BluetoothStatus.connectedDevices
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: deviceCard
                     width: parent.width
                     implicitHeight: root.cardHeight
                     radius: Appearance.rounding.large
                     color: root.colCard
-                    clip: true
+                    clipContent: true
 
                     readonly property bool isEarbud: {
                         let icon = (modelData.icon || "").toLowerCase();

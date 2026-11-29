@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../common"
 import "../common/widgets"
@@ -9,7 +10,7 @@ import "../common/widgets"
  * The bottom navigation bar a narrow window falls back to once the rail no longer fits.
  * Same destinations as the rail; the active one wears a pill that widens into place.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property var tabs: []

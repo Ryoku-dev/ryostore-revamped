@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../shared/common/widgets"
 import ".."
 
@@ -34,7 +35,7 @@ Item {
         z: -1
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: surface
         anchors.fill: parent
         color: root.surfaceColor

@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -323,11 +325,11 @@ FocusScope {
     property real bgOpacity: 1.0
     function withBgOpacity(c) { return Qt.rgba(c.r, c.g, c.b, c.a * root.bgOpacity); }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgShape
         anchors.fill: parent
         radius: root.cornerRadius
-        clip: true
+        clipContent: true
         opacity: root.enabled ? 1.0 : 0.5
         color: glass.active ? "transparent" : root.withBgOpacity(root.isHoveredOrHighlighted ? Qt.darker(root.baseColor, 1.14) : root.baseColor)
         Behavior on color { ColorAnimation { duration: 150 } }
@@ -378,14 +380,14 @@ FocusScope {
                 text: root.placeholderText
                 font.family: root.fontFamily
                 font.pixelSize: root.fontPixelSize
-                color: glass.active ? "#ffffff" : root.subTextColor
+                color: glass.active ? ThemeBackend.text : root.subTextColor
                 opacity: (innerInput.text.length === 0 && charModel.count === 0) ? (glass.active ? 1.0 : 0.45) : 0.0
                 x: root.computeRowX(implicitWidth, fieldArea.width)
                 anchors.verticalCenter: parent.verticalCenter
                 Behavior on opacity { NumberAnimation { duration: 150 } }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: selectionHighlight
                 visible: !root.multiLine
                 readonly property int selMin: Math.min(innerInput.selectionStart, innerInput.selectionEnd)
@@ -394,7 +396,7 @@ FocusScope {
 
                 anchors.verticalCenter: parent.verticalCenter
                 height: Math.min(parent.height - 4, root.fontPixelSize * 1.7)
-                radius: 4
+                radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                 color: root.activeSignalColor
                 opacity: hasSelection ? 0.28 : 0.0
 
@@ -578,9 +580,9 @@ FocusScope {
                     active: multiFlickable.moving || multiFlickable.movingVertically
                     width: 4
                     policy: ScrollBar.AsNeeded
-                    contentItem: Rectangle {
+                    contentItem: HyperionShape.StyleRect {
                         implicitWidth: 4
-                        radius: 2
+                        radius: HyperionTheme.Theme.designRadius(2, HyperionTheme.Theme.cuts.token)
                         color: ThemeBackend.surface2
                     }
                 }
@@ -592,7 +594,7 @@ FocusScope {
                     text: root.placeholderText
                     font.family: root.fontFamily
                     font.pixelSize: root.fontPixelSize
-                    color: glass.active ? "#ffffff" : root.subTextColor
+                    color: glass.active ? ThemeBackend.text : root.subTextColor
                     opacity: (innerTextEdit.text.length === 0) ? (glass.active ? 1.0 : 0.45) : 0.0
                     Behavior on opacity { NumberAnimation { duration: 150 } }
                 }
@@ -710,7 +712,7 @@ FocusScope {
             scale: trailingMa.pressed ? 0.85 : (trailingMa.containsMouse ? 1.05 : 1.0)
             Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutQuint } }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.centerIn: parent
                 width: parent.width
                 height: width

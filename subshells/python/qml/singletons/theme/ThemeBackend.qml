@@ -2,7 +2,6 @@ pragma Singleton
 import QtQuick
 import shell.services as Ryoku
 import "../../"
-import Ryoku.Ui.Singletons as Ui
 
 Item {
     id: root
@@ -17,10 +16,10 @@ Item {
     readonly property bool iconFontReady: true
 
     property var overrides: Config.getSetting("theme", {})
-    property int borderRadius: overrides.borderRadius !== undefined ? Number(overrides.borderRadius) : 8
+    readonly property int borderRadius: Ryoku.Theme.designRadius(overrides.borderRadius !== undefined ? Number(overrides.borderRadius) : 8, Ryoku.Theme.cuts.mid)
     readonly property int clampedBorderRadius: {
-        const r = borderRadius;
-        return Math.floor(r <= 24 ? r : 24 + Math.pow(r - 24, 0.55));
+        if (!Ryoku.Theme.useSubshellDesign) return borderRadius;
+        return Math.floor(borderRadius <= 24 ? borderRadius : 24 + Math.pow(borderRadius - 24, 0.55));
     }
 
     readonly property real configuredOpacity: {
@@ -34,27 +33,14 @@ Item {
     readonly property real elementOpacity: liquidGlass ? liquidGlassOpacity : configuredOpacity
     readonly property bool glassActive: blurBackground && elementOpacity < 0.999
 
-    readonly property var palette: (overrides && overrides.colors && overrides.matugen !== true) ? overrides.colors : ({})
-    readonly property string dockLauncherColorMode: {
-        const mode = overrides.dockLauncherColorMode;
-        return mode === "accent" || mode === "custom" ? mode : "bar";
-    }
-    readonly property string dockLauncherCustomColor: {
-        const value = overrides.dockLauncherCustomColor;
-        return typeof value === "string" && /^#[0-9a-fA-F]{6}$/.test(value)
-            ? value : Ui.Tokens.paper.toString();
-    }
-    readonly property color dockLauncherBase: dockLauncherColorMode === "accent"
-        ? Ui.Tokens.sun
-        : (dockLauncherColorMode === "custom" ? dockLauncherCustomColor : Ui.Tokens.paper)
-    readonly property color dockLauncherText: Ryoku.Theme.inkOn(dockLauncherBase, Ui.Tokens.ink, 4.5)
-    readonly property color dockLauncherSubtext0: Ryoku.Theme.inkOn(dockLauncherBase, Ui.Tokens.inkDim, 4.5)
-    readonly property color dockLauncherSurface0: dockLauncherColorMode === "bar"
-        ? Ui.Tokens.paperLift : mix(dockLauncherBase, dockLauncherText, 0.10)
-    readonly property color dockLauncherSurface1: mix(dockLauncherBase, dockLauncherText, 0.18)
-    readonly property color dockLauncherSurface2: mix(dockLauncherBase, dockLauncherText, 0.28)
-    readonly property color dockLauncherAccent: Ryoku.Theme.inkOn(dockLauncherBase, Ui.Tokens.sun, 3.0)
-    readonly property color dockLauncherOnAccent: Ryoku.Theme.inkOn(dockLauncherAccent, dockLauncherText, 4.5)
+    readonly property color dockLauncherBase: Ryoku.Theme.surfaceContainerLowest
+    readonly property color dockLauncherText: Ryoku.Theme.onSurface
+    readonly property color dockLauncherSubtext0: Ryoku.Theme.onSurfaceVariant
+    readonly property color dockLauncherSurface0: Ryoku.Theme.surfaceContainer
+    readonly property color dockLauncherSurface1: Ryoku.Theme.surfaceContainerHigh
+    readonly property color dockLauncherSurface2: Ryoku.Theme.surfaceContainerHighest
+    readonly property color dockLauncherAccent: Ryoku.Theme.primary
+    readonly property color dockLauncherOnAccent: Ryoku.Theme.onPrimary
 
     function mix(a, b, t) {
         return Qt.rgba(a.r + (b.r - a.r) * t,
@@ -63,36 +49,30 @@ Item {
                        a.a + (b.a - a.a) * t);
     }
 
-    function slot(name, fallback) {
-        const value = root.palette[name];
-        return value !== undefined && value !== null && String(value).length > 0 ? value : fallback;
-    }
+    readonly property color base: Ryoku.Theme.surfaceContainerLowest
+    readonly property color mantle: Ryoku.Theme.surfaceContainerLow
+    readonly property color crust: Ryoku.Theme.surface
+    readonly property color text: Ryoku.Theme.onSurface
+    readonly property color subtext0: Ryoku.Theme.onSurfaceVariant
+    readonly property color subtext1: Ryoku.Theme.onSurfaceVariant
+    readonly property color surface0: Ryoku.Theme.surfaceContainer
+    readonly property color surface1: Ryoku.Theme.surfaceContainerHigh
+    readonly property color surface2: Ryoku.Theme.surfaceContainerHighest
+    readonly property color overlay0: Ryoku.Theme.onSurfaceVariant
+    readonly property color overlay1: Ryoku.Theme.onSurfaceVariant
+    readonly property color overlay2: Ryoku.Theme.onSurfaceVariant
+    readonly property color blue: Ryoku.Theme.primary
+    readonly property color sapphire: Ryoku.Theme.secondary
+    readonly property color peach: Ryoku.Theme.tertiary
+    readonly property color green: Ryoku.Theme.secondary
+    readonly property color red: Ryoku.Theme.error
+    readonly property color mauve: Ryoku.Theme.primary
+    readonly property color pink: Ryoku.Theme.tertiary
+    readonly property color yellow: Ryoku.Theme.tertiary
+    readonly property color maroon: Ryoku.Theme.error
+    readonly property color teal: Ryoku.Theme.secondary
 
-    property color base: slot("base", Ryoku.Theme.surfaceContainerLowest)
-    property color mantle: slot("mantle", Ryoku.Theme.surfaceContainerLow)
-    property color crust: slot("crust", Ryoku.Theme.surface)
-    // Liquid glass is clear over the wallpaper, so text on it is always white.
-    readonly property color text: liquidGlass ? "#ffffff" : slot("text", Ryoku.Theme.onSurface)
-    readonly property color subtext0: liquidGlass ? "#ffffff" : slot("subtext0", Ryoku.Theme.onSurfaceVariant)
-    readonly property color subtext1: liquidGlass ? "#ffffff" : slot("subtext1", mix(Ryoku.Theme.onSurfaceVariant, Ryoku.Theme.onSurface, 0.5))
-    property color surface0: slot("surface0", Ryoku.Theme.surfaceContainer)
-    property color surface1: slot("surface1", Ryoku.Theme.surfaceContainerHigh)
-    property color surface2: slot("surface2", Ryoku.Theme.surfaceContainerHighest)
-    property color overlay0: slot("overlay0", Ryoku.Theme.outline)
-    property color overlay1: slot("overlay1", mix(Ryoku.Theme.outline, Ryoku.Theme.outlineVariant, 0.5))
-    property color overlay2: slot("overlay2", mix(Ryoku.Theme.outlineVariant, Ryoku.Theme.onSurfaceVariant, 0.5))
-    property color blue: slot("blue", Ryoku.Theme.primary)
-    property color sapphire: slot("sapphire", mix(Ryoku.Theme.primary, Ryoku.Theme.tertiary, 0.4))
-    property color peach: slot("peach", Ryoku.Theme.tertiary)
-    property color green: slot("green", mix(Ryoku.Theme.secondary, Ryoku.Theme.tertiary, 0.3))
-    property color red: slot("red", Ryoku.Theme.error)
-    property color mauve: slot("mauve", mix(Ryoku.Theme.primary, Ryoku.Theme.error, 0.35))
-    property color pink: slot("pink", mix(Ryoku.Theme.tertiary, Ryoku.Theme.error, 0.45))
-    property color yellow: slot("yellow", mix(Ryoku.Theme.secondary, Ryoku.Theme.tertiary, 0.5))
-    property color maroon: slot("maroon", mix(Ryoku.Theme.error, Ryoku.Theme.outline, 0.35))
-    property color teal: slot("teal", mix(Ryoku.Theme.secondary, Ryoku.Theme.primary, 0.35))
-
-    readonly property color primary: root.mauve
+    readonly property color primary: Ryoku.Theme.primary
     readonly property color surfaceVariant: root.surface0
     readonly property color primaryContainer: Ryoku.Theme.primaryContainer
     readonly property color secondaryContainer: Ryoku.Theme.secondaryContainer

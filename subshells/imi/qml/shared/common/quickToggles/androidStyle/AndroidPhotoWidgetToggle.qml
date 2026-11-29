@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import Qt5Compat.GraphicalEffects
 import "../../../.."
 import "../../../services"
@@ -118,7 +119,7 @@ AndroidWidgetTileBase {
         layer.enabled: root.hasImage
         layer.smooth: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: imageContainer.width
                 height: imageContainer.height
                 radius: root.surfaceRadius

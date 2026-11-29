@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -450,7 +451,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.preferredHeight: dashboard.segmentHeight
             Layout.preferredWidth: valueRow.implicitWidth + 24
             radius: Appearance.rounding.verysmall

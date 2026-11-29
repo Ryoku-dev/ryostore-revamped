@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
@@ -148,12 +149,12 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: mainBg
         anchors.fill: parent
         color: Appearance.colors.colLayer0
         radius: Appearance.rounding.windowRounding
-        clip: true
+        clipContent: true
 
         // Only the artwork is rounded-clipped. A layer on mainBg would also
         // rasterize the texts below, which come out soft at fractional offsets.
@@ -162,7 +163,7 @@ Item {
             anchors.fill: parent
             layer.enabled: true
             layer.effect: OpacityMask {
-                maskSource: Rectangle {
+                maskSource: HyperionShape.StyleRect {
                     width: mainBg.width
                     height: mainBg.height
                     radius: mainBg.radius

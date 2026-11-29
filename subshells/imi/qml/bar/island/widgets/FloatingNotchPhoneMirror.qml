@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -39,13 +41,13 @@ Item {
         anchors.rightMargin: 16
         spacing: 10
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignVCenter
             implicitWidth: Math.max(22, Math.min(30, root.height - 10))
             implicitHeight: implicitWidth
             radius: width / 2
             color: Appearance.colors.colPrimaryContainer
-            clip: true
+            clipContent: true
 
             Image {
                 id: contractedImg
@@ -96,14 +98,14 @@ Item {
             spacing: 10
 
             // Device Avatar (Image or Icon)
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: headerAvatar
                 Layout.alignment: Qt.AlignVCenter
                 implicitWidth: 36
                 implicitHeight: 36
-                radius: 18
+                radius: HyperionTheme.Theme.designRadius(18, HyperionTheme.Theme.cuts.mid)
                 color: Appearance.colors.colPrimaryContainer
-                clip: true
+                clipContent: true
 
                 Image {
                     id: headerDeviceImg
@@ -252,7 +254,7 @@ Item {
             spacing: 8
 
             // Expressive container for navigation
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 40
                 radius: Appearance.rounding.full

@@ -1,5 +1,6 @@
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Services.UPower
 import "../../.."
@@ -96,7 +97,7 @@ Item {
         height: root.vertical ? root.totalLength : root.thickness
 
         // cluster: a state layer, there is no surface to carry the hover.
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.variant === "cluster"
             anchors.fill: parent
             anchors.margins: -2
@@ -109,7 +110,7 @@ Item {
         }
 
         // tile: the neutral pill the indicators ride in.
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.variant === "tile" && root.hasRow
             width: root.vertical ? band.width : root.pillLength
             height: root.vertical ? root.pillLength : band.height
@@ -121,7 +122,7 @@ Item {
         }
 
         // chip: the chip itself.
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.variant === "chip"
             anchors.fill: parent
             radius: root.sharp ? 0 : root.thickness / 2
@@ -145,7 +146,7 @@ Item {
     Component {
         id: alarmTile
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: tile
 
             property real boldness: root.open ? 1 : 0
@@ -247,7 +248,7 @@ Item {
     Component {
         id: chipBadge
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: badge
             property alias bellIcon: chipBell
             readonly property color colInk: root.open ? dashTones.colOnBackgroundVariant : dashTones.colOnBackground
@@ -301,7 +302,7 @@ Item {
             implicitWidth: root.thickness
             implicitHeight: root.thickness
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: root.sharp ? 0 : width / 2
                 color: root.open

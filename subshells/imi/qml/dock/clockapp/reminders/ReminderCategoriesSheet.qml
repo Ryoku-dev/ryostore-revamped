@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -111,10 +113,10 @@ ClockSheet {
                     anchors.rightMargin: 6
                     spacing: 10
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         implicitWidth: 36
                         implicitHeight: 36
-                        radius: 18
+                        radius: HyperionTheme.Theme.designRadius(18, HyperionTheme.Theme.cuts.mid)
                         color: row.colAccent
 
                         MaterialSymbol {

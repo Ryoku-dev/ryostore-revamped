@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
@@ -299,7 +300,7 @@ Item {
                 }
 
                 // The selection ring, fading as the cover leaves the middle.
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.centerIn: picture
                     width: picture.width + 6
                     height: picture.height + 6

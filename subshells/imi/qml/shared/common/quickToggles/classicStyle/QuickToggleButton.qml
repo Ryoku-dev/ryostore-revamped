@@ -3,6 +3,7 @@ import "../../functions"
 import "../../widgets"
 import ".."
 import QtQuick
+import shell.barkit as HyperionShape
 
 GroupButton {
     id: button
@@ -161,7 +162,7 @@ GroupButton {
             onCanceled: button.endDrag(false)
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             color: "transparent"
             radius: button.buttonRadius
@@ -176,7 +177,7 @@ GroupButton {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: editBadge
             width: 18
             height: 18

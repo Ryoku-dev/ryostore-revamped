@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import Quickshell
 import "../../.."
@@ -998,7 +999,7 @@ Item {
         visible: false
         layer.enabled: shapeBox.visible
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             antialiasing: true
             color: "black"

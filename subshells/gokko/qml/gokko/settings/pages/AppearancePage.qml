@@ -7,7 +7,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
-import shell.services as Ryoku
 import "../../lib/I18n.js" as I18n
 import "../../lib/Fonts.js" as Fonts
 import gokko as MacParts
@@ -26,111 +25,18 @@ Column {
     SCard {
         controller: prefsWindow.controller
         t: pal
-
         SRow {
             controller: prefsWindow.controller
             t: pal
-            title: I18n.tr("Appearance")
-            subtitle: I18n.tr("Light, Dark, or Auto for everything: Dock, Menu Bar, menus, Spotlight, Settings and About. The Control Center tile and the Dark Mode menu item use this same setting.")
-
-            Row {
-                spacing: 14
-
-                SThemeTile {
-                    controller: prefsWindow.controller
-                    t: pal
-                    label: I18n.tr("Light")
-                    dark: false
-                    selected: root.appearanceMode === "light"
-                    onClicked: root.setAppearance("light")
-                }
-
-                SThemeTile {
-                    controller: prefsWindow.controller
-                    t: pal
-                    label: I18n.tr("Dark")
-                    dark: true
-                    selected: root.appearanceMode === "dark"
-                    onClicked: root.setAppearance("dark")
-                }
-
-                SThemeTile {
-                    controller: prefsWindow.controller
-                    t: pal
-                    label: I18n.tr("Auto")
-                    split: true
-                    selected: root.appearanceMode === "auto"
-                    onClicked: root.setAppearance("auto")
-                }
-
+            title: I18n.tr("Desktop appearance")
+            subtitle: I18n.tr("Gokko follows the style, colours and mode chosen once in Ryoku Settings.")
+            SButton {
+                controller: prefsWindow.controller
+                t: pal
+                text: I18n.tr("Open Appearance")
+                onClicked: Quickshell.execDetached(["ryoku-shell", "hub", "open", "style"])
             }
-
         }
-
-    }
-
-    SCard {
-        controller: prefsWindow.controller
-        t: pal
-
-        SRow {
-            controller: prefsWindow.controller
-            t: pal
-            title: I18n.tr("Accent color")
-            subtitle: I18n.tr("Highlights in the Dock menu and this window")
-
-            Row {
-                spacing: 6
-
-                Repeater {
-                    model: root.accentChoices
-
-                    delegate: Item {
-                        id: sw
-
-                        required property var modelData
-                        readonly property bool sel: String(root.accent).toLowerCase() === modelData.c.toLowerCase()
-
-                        width: 26
-                        height: 26
-
-                        Rectangle {
-                            x: 4
-                            y: 4
-                            width: 18
-                            height: 18
-                            radius: 9
-                            color: sw.modelData.c
-                            border.width: 1
-                            border.color: Qt.rgba(0, 0, 0, 0.18)
-                        }
-                        // selection ring: same centre as the dot, whole pixels only
-
-                        Rectangle {
-                            x: 0
-                            y: 0
-                            visible: sw.sel
-                            width: 26
-                            height: 26
-                            radius: 13
-                            color: "transparent"
-                            border.width: 2
-                            border.color: pal.text3
-                        }
-
-                        MouseArea {
-                            anchors.fill: parent
-                            onClicked: root.setLook("accent", sw.modelData.c)
-                        }
-
-                    }
-
-                }
-
-            }
-
-        }
-
     }
 
     SCard {

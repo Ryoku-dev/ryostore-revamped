@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -63,7 +64,7 @@ Scope {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: card
                 anchors.centerIn: parent
                 width: Math.min(520, window.width - 40)
@@ -84,7 +85,7 @@ Scope {
                         Layout.fillWidth: true
                         spacing: 12
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             Layout.preferredWidth: 44
                             Layout.preferredHeight: 44
                             radius: Math.max(0, ThemeBackend.borderRadius - 2)
@@ -147,7 +148,7 @@ Scope {
                         font.family: ThemeBackend.fontFamily
                         color: ThemeBackend.text
                         onAccepted: if (enabled) RyokuServices.Polkit.submit(text)
-                        background: Rectangle {
+                        background: HyperionShape.StyleRect {
                             radius: Math.max(0, ThemeBackend.borderRadius - 4)
                             color: ThemeBackend.surface0
                             border.width: input.activeFocus ? 1 : 0

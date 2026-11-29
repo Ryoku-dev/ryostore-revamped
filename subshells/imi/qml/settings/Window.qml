@@ -5,6 +5,7 @@ pragma ComponentBehavior: Bound
 //@ pragma Env QT_QUICK_FLICKABLE_WHEEL_DECELERATION=10000
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
@@ -472,7 +473,7 @@ FloatingWindow {
     Component {
         id: landmarkFlashComponent
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: flash
             radius: Appearance.rounding.small
             color: Appearance.colors.colPrimary
@@ -654,7 +655,7 @@ FloatingWindow {
         pageLoader.beginGatedLoad(root.pages[root.currentPage].component);
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: windowSurface
         anchors.fill: parent
         color: Appearance.colors.colLayer0
@@ -753,7 +754,7 @@ FloatingWindow {
                 clip: true
                 layer.enabled: !opaqueBackground
                 layer.effect: OpacityMask {
-                    maskSource: Rectangle {
+                    maskSource: HyperionShape.StyleRect {
                         width: contentViewport.width
                         height: contentViewport.height
                         radius: Appearance.windowRounding

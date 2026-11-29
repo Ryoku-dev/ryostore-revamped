@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../services"
 import "../common"
@@ -34,7 +35,7 @@ Item {
 
     clip: true
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.paneRadius
         color: ClockStyle.colPane

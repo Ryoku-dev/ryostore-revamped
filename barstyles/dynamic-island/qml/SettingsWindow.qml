@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls
 import Quickshell
@@ -17,7 +18,7 @@ FloatingWindow {
     property int page: 0
     readonly property var pages: [
         { title: "Appearance",    icon: "palette",            tint: Theme.blue },
-        { title: "Island",        icon: "smart_button",       tint: "#1c1c1e" },
+        { title: "Island",        icon: "smart_button",       tint: Theme.fg2 },
         { title: "Notifications", icon: "notifications",      tint: Theme.red },
         { title: "Focus",         icon: "bedtime",            tint: Theme.indigo },
         { title: "Media",         icon: "music_note",         tint: Theme.pink },
@@ -31,13 +32,13 @@ FloatingWindow {
     Shortcut { sequence: "Ctrl+Tab"; onActivated: win.page = (win.page + 1) % win.pages.length }
 
     // ═══════════════════════ ROW TOOLKIT ═══════════════════════
-    component IconTile: Rectangle {
+    component IconTile: Style.StyleRect {
         id: it
         property string icon: ""
         property color tint: Theme.blue
         width: 29; height: 29; radius: 7
         color: tint
-        Icon { anchors.centerIn: parent; text: it.icon; size: 18; fill: 1; color: "#ffffff" }
+        Icon { anchors.centerIn: parent; text: it.icon; size: 18; fill: 1; color: Theme.fg }
     }
 
     component Section: Column {
@@ -55,7 +56,7 @@ FloatingWindow {
             weight: Font.Medium
             color: Theme.fg2
         }
-        Rectangle {
+        Style.StyleRect {
             width: parent.width
             height: box.implicitHeight
             radius: 12
@@ -191,7 +192,7 @@ FloatingWindow {
             font.pixelSize: 13
             horizontalAlignment: Text.AlignRight
             selectionColor: Theme.accent
-            background: Rectangle { radius: 8; color: Theme.fill; border.width: parent.activeFocus ? 1 : 0; border.color: Theme.accent }
+            background: Style.StyleRect { radius: 8; color: Theme.fill; border.width: parent.activeFocus ? 1 : 0; border.color: Theme.accent }
             onEditingFinished: Config.s[tx.key] = text
         }
     }
@@ -256,12 +257,12 @@ FloatingWindow {
             Item { width: 1; height: 10 }
 
             // profile-style header card
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 64
                 radius: 12
                 color: Theme.group
-                Rectangle {
+                Style.StyleRect {
                     id: avatar
                     x: 12
                     anchors.verticalCenter: parent.verticalCenter
@@ -270,7 +271,7 @@ FloatingWindow {
                         GradientStop { position: 0; color: Qt.lighter(Theme.accent, 1.25) }
                         GradientStop { position: 1; color: Theme.accent }
                     }
-                    Icon { anchors.centerIn: parent; text: "smart_button"; size: 22; fill: 1; color: "#ffffff" }
+                    Icon { anchors.centerIn: parent; text: "smart_button"; size: 22; fill: 1; color: Theme.fg }
                 }
                 Column {
                     anchors.left: avatar.right
@@ -284,7 +285,7 @@ FloatingWindow {
 
             Repeater {
                 model: win.pages
-                Rectangle {
+                Style.StyleRect {
                     id: navItem
                     required property var modelData
                     required property int index
@@ -310,7 +311,7 @@ FloatingWindow {
                         weight: navItem.sel ? Font.DemiBold : Font.Normal
                         color: navItem.sel ? Theme.accentText : Theme.fg
                     }
-                    Rectangle {
+                    Style.StyleRect {
                         visible: navItem.index === 2 && Notifs.visibleCount > 0 && !navItem.sel
                         anchors.right: parent.right
                         anchors.rightMargin: 10
@@ -318,7 +319,7 @@ FloatingWindow {
                         height: 20; radius: 10
                         width: Math.max(20, nbadge.implicitWidth + 10)
                         color: Theme.red
-                        Txt { id: nbadge; anchors.centerIn: parent; text: Notifs.visibleCount; size: 11; weight: Font.Bold; color: "#ffffff" }
+                        Txt { id: nbadge; anchors.centerIn: parent; text: Notifs.visibleCount; size: 11; weight: Font.Bold; color: Theme.fg }
                     }
                     MouseArea {
                         id: navMa
@@ -395,7 +396,7 @@ FloatingWindow {
                         Row {
                             anchors.centerIn: parent
                             spacing: 10
-                            Rectangle { width: 22; height: 22; radius: 11; color: Theme.live; anchors.verticalCenter: parent.verticalCenter }
+                            Style.StyleRect { width: 22; height: 22; radius: 11; color: Theme.live; anchors.verticalCenter: parent.verticalCenter }
                             Txt { text: "Now Playing"; size: 12.5; weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter }
                             Visualizer { count: 5; maxHeight: 14; anchors.verticalCenter: parent.verticalCenter }
                         }
@@ -423,9 +424,8 @@ FloatingWindow {
 
             Section {
                 title: "Style"
-                footer: "Glass is a translucent tint; the compositor blur behind it is not available here. Black is the classic solid look."
-                SegRow { label: "Material"; key: "style"; options: [{ label: "Liquid Glass", value: "glass" }, { label: "Black", value: "black" }] }
-                SegRow { label: "Appearance"; key: "appearance"; options: [{ label: "Auto", value: "auto" }, { label: "Dark", value: "dark" }, { label: "Light", value: "light" }] }
+                footer: "Glass is a translucent tint; the compositor blur behind it is not available here. Solid uses the desktop surface at full opacity."
+                SegRow { label: "Surface"; key: "style"; options: [{ label: "Liquid Glass", value: "glass" }, { label: "Solid", value: "black" }] }
                 SliderRow { label: "Glass Tint"; key: "glassOpacity"; from: 0.15; to: 0.95; fmt: v => Math.round(v * 100) + "%" }
                 SwitchRow { label: "Specular Rim"; sub: "The bright refracted edge of liquid glass"; key: "glassRim" }
                 SwitchRow { label: "Tint Glass with Accent"; sub: "A hint of your theme colour in the glass"; key: "glassAccentTint" }
@@ -433,49 +433,14 @@ FloatingWindow {
             }
 
             Section {
-                title: "Accent Colour"
-                footer: "Automatic picks the first one found: Ryoku theme → Matugen → Pywal/Wallust → Wallpaper → GTK accent. Currently using " + Theme.originLabel + "."
-                CheckRow { label: "Automatic"; sub: "Follow your desktop theme"; key: "accentSource"; value: "auto" }
-                CheckRow { label: "Ryoku Theme"; sub: "Ryoku's active palette"; key: "accentSource"; value: "ryoku" }
-                CheckRow { label: "Matugen"; sub: Theme.matAccent !== "" ? Theme.matAccent : "Not found at " + Config.s.matugenPath; key: "accentSource"; value: "matugen" }
-                CheckRow { label: "Pywal / Wallust"; sub: Theme.walAccent !== "" ? Theme.walAccent : "~/.cache/wal/colors.json not found"; key: "accentSource"; value: "wal" }
-                CheckRow {
-                    label: "Wallpaper"
-                    sub: Theme.wallAccent !== "" ? Theme.wallAccent + " from " + Theme.wallpaper.split("/").pop()
-                       : Theme.wallpaper !== "" ? "Reading " + Theme.wallpaper.split("/").pop() + "…" : "No wallpaper detected — set the path below"
-                    key: "accentSource"; value: "wallpaper"
-                    Rectangle { visible: Theme.wallAccent !== ""; width: 18; height: 18; radius: 9; color: Theme.wallAccent || "transparent"; anchors.verticalCenter: parent.verticalCenter }
-                }
-                CheckRow { label: "GTK Accent"; sub: Theme.gtkAccent !== "" ? Theme.gtkAccent : "Not set"; key: "accentSource"; value: "gtk" }
-                CheckRow { label: "Album Art"; sub: "Changes with the song"; key: "accentSource"; value: "album" }
-                CheckRow { label: "Custom"; key: "accentSource"; value: "custom" }
-                Row_ {
-                    visible: Config.s.accentSource === "custom"
-                    label: "Colour"
-                    minHeight: 54
-                    Repeater {
-                        model: ["#0a84ff", "#bf5af2", "#ff375f", "#ff453a", "#ff9f0a", "#ffd60a", "#30d158", "#40c8e0", "#8e8e93"]
-                        Rectangle {
-                            id: sw
-                            required property string modelData
-                            readonly property bool sel: Config.s.customAccent.toLowerCase() === modelData
-                            width: 26; height: 26; radius: 13
-                            color: modelData
-                            border.width: sel ? 3 : 0
-                            border.color: Theme.dark ? "#ffffff" : "#000000"
-                            anchors.verticalCenter: parent.verticalCenter
-                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Config.s.customAccent = sw.modelData }
-                        }
-                    }
-                }
-                TextRow { visible: Config.s.accentSource === "custom"; label: "Hex"; key: "customAccent"; placeholder: "#0a84ff" }
-                TextRow { visible: Config.s.accentSource === "matugen" || Config.s.accentSource === "auto"; label: "Matugen JSON"; key: "matugenPath"; placeholder: "~/.cache/matugen/colors.json" }
-                TextRow { visible: Config.s.accentSource === "wallpaper" || Config.s.accentSource === "auto"; label: "Wallpaper File"; sub: "Leave empty to detect it"; key: "wallpaperPath"; placeholder: "Automatic" }
+                title: "Desktop style and colours"
+                footer: "Style, colours, light or dark, contrast and tint follow Ryoku Settings."
+                ButtonRow { text: "Open Appearance Style"; onClicked: Bus.run("hub open style") }
             }
 
             Section {
                 title: "Typography"
-                footer: "\"auto\" uses SF Pro if installed, otherwise Inter. Detected: " + Theme.font
+                footer: "\"auto\" follows Ryoku's desktop font. Current: " + Theme.font
                 TextRow { label: "Font Family"; key: "font"; placeholder: "auto" }
             }
         }
@@ -583,7 +548,7 @@ FloatingWindow {
                 SwitchRow { label: "Audio Visualizer"; sub: Hub.cavaAvailable ? "Using cava" : "Install cava for a real visualizer"; key: "visualizer" }
                 SwitchRow { label: "Spinning Album Art"; key: "spinArt" }
                 SwitchRow { label: "Peek on Track Change"; key: "trackChangePeek" }
-                SwitchRow { label: "Album Colour Tint"; sub: "Glow and media controls take the album's colour"; key: "albumTint" }
+                SwitchRow { label: "Media Colour"; sub: "Use the desktop secondary colour while media plays"; key: "albumTint" }
             }
             Section {
                 title: "Players"
@@ -642,7 +607,7 @@ FloatingWindow {
                         font.family: Theme.font
                         font.pixelSize: 13
                         selectionColor: Theme.accent
-                        background: Rectangle { radius: 8; color: Theme.fill; border.width: parent.activeFocus ? 1 : 0; border.color: Theme.accent }
+                        background: Style.StyleRect { radius: 8; color: Theme.fill; border.width: parent.activeFocus ? 1 : 0; border.color: Theme.accent }
                         onAccepted: Hub.searchLocation(text)
                         onTextChanged: searchDebounce.restart()
                         Timer { id: searchDebounce; interval: 500; onTriggered: Hub.searchLocation(citySearch.text) }

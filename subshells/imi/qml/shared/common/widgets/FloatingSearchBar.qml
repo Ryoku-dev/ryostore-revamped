@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
 import ".."
@@ -99,7 +100,7 @@ Item {
         visible: root.tabActive
         layer.enabled: visible
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: searchBackdrop.width
                 height: searchBackdrop.height
                 radius: Appearance.rounding.full
@@ -108,7 +109,7 @@ Item {
 
         // The backing must stay opaque: the blur texture can contain alpha,
         // which would otherwise reveal the original, sharp content beneath it.
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: Appearance.rounding.full
             color: Appearance.colors.colLayer0Base
@@ -142,7 +143,7 @@ Item {
                 searchBackdrop.width, searchBackdrop.height)
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: Appearance.rounding.full
             color: ColorUtils.transparentize(Appearance.colors.colLayer0, 0.99)
@@ -226,7 +227,7 @@ Item {
             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
         }
 
-        background: Rectangle {
+        background: HyperionShape.StyleRect {
             radius: Appearance.rounding.full
             color: "transparent"
             border.width: 1
@@ -237,7 +238,7 @@ Item {
                 animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: parent.radius
                 color: Appearance.colors.colOnSurface

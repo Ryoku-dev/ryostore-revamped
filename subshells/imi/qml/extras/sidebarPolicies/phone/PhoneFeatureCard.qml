@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell
@@ -103,7 +104,7 @@ Item {
     }
 
     // Flat card background — no RippleButton, no OpacityMask layer, no shadow.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardBackground
         anchors.fill: parent
         radius: Appearance.rounding.normal
@@ -119,7 +120,7 @@ Item {
             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: parent.radius
             color: root._isUnavailable || root._isOffline || root._isConnecting
@@ -134,7 +135,7 @@ Item {
         // Subtle hover/press highlight — no shadow/blur. The color is picked
         // to be visible against either the primary gradient or the muted
         // offline/unavailable background.
-        Rectangle {
+        HyperionShape.StyleRect {
             id: hoverOverlay
             anchors.fill: parent
             radius: parent.radius
@@ -428,7 +429,7 @@ Item {
             }
 
             // Inline error banner — visible only if there's a lastError.
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 visible: root.lastError.length > 0
                 Layout.preferredHeight: 26
@@ -566,7 +567,7 @@ Item {
             drag.accepted = true
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: Appearance.rounding.normal
             color: Appearance.colors.colPrimaryContainer

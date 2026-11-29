@@ -1,5 +1,6 @@
 import shell.services as ShellIcons
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
@@ -3384,7 +3385,7 @@ Item {
             height: root.isVertical ? leadingIslandGap + bodyMainExtent : itemHeight
 
             // Horizontal mode: left vertical line
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: delegateWrapper._sepShowBefore && !root.isVertical
                 anchors.left: parent.left
                 anchors.leftMargin: delegateWrapper._separatorLineMargin
@@ -3395,7 +3396,7 @@ Item {
                 color: Appearance.colors.colOutlineVariant
             }
             // Horizontal mode: right vertical line
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: delegateWrapper._sepShowAfter && !root.isVertical
                 anchors.right: parent.right
                 anchors.rightMargin: delegateWrapper._separatorLineMargin
@@ -3406,7 +3407,7 @@ Item {
                 color: Appearance.colors.colOutlineVariant
             }
             // Vertical mode: top horizontal line
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: delegateWrapper._sepShowBefore && root.isVertical
                 anchors.top: parent.top
                 anchors.topMargin: delegateWrapper._separatorLineMargin
@@ -3417,7 +3418,7 @@ Item {
                 color: Appearance.colors.colOutlineVariant
             }
             // Vertical mode: bottom horizontal line
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: delegateWrapper._sepShowAfter && root.isVertical
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: delegateWrapper._separatorLineMargin
@@ -3496,7 +3497,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 readonly property bool _dropArmed: root.isGroupDropTarget(delegateWrapper.delegateIndex)
                 readonly property bool _dropBuilding: root.isGroupDropCandidate(delegateWrapper.delegateIndex)
                 visible: _dropArmed || _dropBuilding
@@ -3511,7 +3512,7 @@ Item {
                 opacity: _dropArmed ? 0.28 : (_dropBuilding ? 0.28 * root._groupDropProgress : 0.0)
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.isGroupDropTarget(delegateWrapper.delegateIndex)
                 width: Math.max(Appearance.font.pixelSize.normal, root.buttonSlotSize * 0.3)
                 height: width

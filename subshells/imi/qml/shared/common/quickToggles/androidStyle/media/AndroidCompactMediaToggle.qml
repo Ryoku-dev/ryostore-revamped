@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -92,13 +93,13 @@ AndroidWidgetTileBase {
         visible: !root.isVertical
 
         // Section 1: Title + Artist (6/12)
-        Rectangle {
+        HyperionShape.StyleRect {
             id: sectionOneHoriz
             width: root.sectionOneWidth
             height: parent.height
             color: WidgetColorScheme.tintBackground(root.colSectionOne)
             radius: Appearance.rounding.normal
-            clip: true
+            clipContent: true
 
             ColumnLayout {
                 anchors.fill: parent
@@ -186,12 +187,12 @@ AndroidWidgetTileBase {
         visible: root.isVertical
 
         // Section 1: Title + Artist (Top)
-        Rectangle {
+        HyperionShape.StyleRect {
             width: parent.width
             height: root.sectionOneHeight
             color: WidgetColorScheme.tintBackground(root.colSectionOne)
             radius: Appearance.rounding.normal
-            clip: true
+            clipContent: true
 
             ColumnLayout {
                 anchors.fill: parent

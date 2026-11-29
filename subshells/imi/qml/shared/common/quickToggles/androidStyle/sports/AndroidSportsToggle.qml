@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../../.."
 import "../../../../services"
@@ -140,7 +142,7 @@ AndroidWidgetTileBase {
         Item { Layout.fillWidth: true }
 
         // Status pill
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.preferredHeight: 22
             Layout.preferredWidth: Math.max(48, statusPillText.implicitWidth + (root.isLive ? 22 : 14))
             Layout.alignment: Qt.AlignVCenter
@@ -157,11 +159,11 @@ AndroidWidgetTileBase {
                 // for as long as any game was live - island closed, tile off
                 // screen included. The bar and dock sports widgets already mark a
                 // live game with a static dot; this matches them and costs nothing.
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: root.isLive
                     width: 6
                     height: 6
-                    radius: 3
+                    radius: HyperionTheme.Theme.designRadius(3, HyperionTheme.Theme.cuts.token)
                     color: Appearance.colors.colOnPrimary
                 }
 
@@ -283,7 +285,7 @@ AndroidWidgetTileBase {
                 color: Appearance.colors.colOnLayer3
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.preferredHeight: 20
                 Layout.preferredWidth: cardStatusText.implicitWidth + (root.isLive ? 18 : 12)
                 radius: Appearance.rounding.full
@@ -296,11 +298,11 @@ AndroidWidgetTileBase {
                     // Static live dot, for the same reason as the compact one: an
                     // infinite animation here repaints the whole island surface
                     // at 60 Hz for as long as the game is live.
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: root.isLive
                         width: 5
                         height: 5
-                        radius: 2.5
+                        radius: HyperionTheme.Theme.designRadius(2.5, HyperionTheme.Theme.cuts.token)
                         color: Appearance.colors.colOnPrimary
                     }
 
@@ -364,11 +366,11 @@ AndroidWidgetTileBase {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: root.game?.state === "pre"
                         width: 32
                         height: 32
-                        radius: 16
+                        radius: HyperionTheme.Theme.designRadius(16, HyperionTheme.Theme.cuts.mid)
                         color: Appearance.colors.colSurfaceContainerHighest
                         anchors.horizontalCenter: parent.horizontalCenter
 

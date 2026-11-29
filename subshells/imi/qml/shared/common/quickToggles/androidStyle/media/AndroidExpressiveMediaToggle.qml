@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
@@ -98,14 +99,14 @@ AndroidWidgetTileBase {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: mainBg
         anchors.fill: parent
         color: WidgetColorScheme.tintBackground(root.colBg)
         radius: Appearance.rounding.large
         border.color: WidgetColorScheme.outlineColor
         border.width: 1
-        clip: true
+        clipContent: true
 
         ColumnLayout {
             anchors.fill: parent
@@ -133,7 +134,7 @@ AndroidWidgetTileBase {
                 spacing: 6
 
                 // 1. Album Art Vinyl Pill (Square aspect)
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: albumPill
                     Layout.fillHeight: true
                     Layout.preferredWidth: height
@@ -173,7 +174,7 @@ AndroidWidgetTileBase {
 
                             layer.enabled: true
                             layer.effect: OpacityMask {
-                                maskSource: Rectangle {
+                                maskSource: HyperionShape.StyleRect {
                                     width: albumArtImage.width
                                     height: albumArtImage.height
                                     radius: width / 2
@@ -190,7 +191,7 @@ AndroidWidgetTileBase {
                         }
 
                         // Inset ring border on vinyl
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             color: "transparent"
                             radius: width / 2
@@ -212,13 +213,13 @@ AndroidWidgetTileBase {
                 }
 
                 // 2. Controls Panel
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.alignment: Qt.AlignVCenter
                     color: WidgetColorScheme.tintBackground(root.colControlsBg)
                     radius: Appearance.rounding.normal
-                    clip: true
+                    clipContent: true
 
                     ColumnLayout {
                         anchors.fill: parent

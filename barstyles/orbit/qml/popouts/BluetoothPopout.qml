@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import Quickshell.Bluetooth
 
@@ -264,7 +265,7 @@ Orbit.OrbitPopup {
                             modelData
                         )
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.fill: parent
 
                         radius: 7

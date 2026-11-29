@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -12,7 +13,7 @@ import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
 
-Rectangle {
+HyperionShape.StyleRect {
     property var controller
     readonly property var root: controller
 
@@ -23,7 +24,7 @@ Rectangle {
     signal clicked()
     width: lbl.implicitWidth + 26
     height: 24
-    radius: 6
+    radius: Ryoku.Theme.designRadius(6, Ryoku.Theme.cuts.small)
     color: ma.pressed ? t.buttonPressed : t.button
     border.width: 1
     border.color: t.buttonBorder

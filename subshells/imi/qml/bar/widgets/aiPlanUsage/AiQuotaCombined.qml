@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
@@ -92,7 +93,7 @@ Item {
         property real iconSize
         property real fontSize
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: Math.min(width, height) / 2
             color: face.fill
@@ -125,7 +126,7 @@ Item {
         property real fontSize
         property real cellRadius
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: cellFace.cellRadius
             color: cellFace.fill
@@ -213,7 +214,7 @@ Item {
 
             // Second window: a stadium ring that closes from the leading cap along both sides at once,
             // meeting at the trailing cap, so it grows the same way the pill fills.
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.hasSecondary
                 anchors.fill: parent
                 radius: Math.min(width, height) / 2

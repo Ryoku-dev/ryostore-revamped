@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -179,7 +180,7 @@ GuideTab {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: osdCustomBadge
                         Layout.alignment: Qt.AlignVCenter
                         implicitHeight: rootObj.s(32)
@@ -194,7 +195,7 @@ GuideTab {
                             tintColor: ThemeBackend.surface0
                             tintAmount: 0.25
                         }
-                        clip: true
+                        clipContent: true
                         opacity: osdTabRoot.isCustomPos ? 1.0 : 0.0
                         visible: opacity > 0.001
 
@@ -208,7 +209,7 @@ GuideTab {
                             font.family: ThemeBackend.fontFamily
                             font.pixelSize: rootObj.s(11)
                             font.bold: true
-                            color: "#ffffff"
+                            color: ThemeBackend.text
                         }
                     }
 
@@ -285,7 +286,7 @@ GuideTab {
                             Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                             Behavior on openProgress { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 id: selectorBox
                                 anchors.left: parent.left
                                 anchors.right: parent.right
@@ -323,7 +324,7 @@ GuideTab {
                                             horizontalPadding: rootObj.s(6)
                                             textFontSize: rootObj.s(11)
                                             accentColor: ThemeBackend.surface1
-                                            textColor: "#ffffff"
+                                            textColor: ThemeBackend.text
                                             buttonText: "X: " + osdTabRoot.horizontalPosition + "%  Y: " + osdTabRoot.verticalPosition + "%"
                                         }
 
@@ -425,11 +426,11 @@ GuideTab {
                                             osdTabRoot.osdSettings = current;
                                         }
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             anchors.fill: parent
                                             radius: rootObj.s(11)
                                             color: osdPreviewGlass.active ? "transparent" : ThemeBackend.base
-                                            clip: true
+                                            clipContent: true
 
                                             GlassFill {
                                                 id: osdPreviewGlass
@@ -447,7 +448,7 @@ GuideTab {
                                                 anchors.rightMargin: rootObj.s(12)
                                                 spacing: rootObj.s(9)
 
-                                                Rectangle {
+                                                HyperionShape.StyleRect {
                                                     Layout.preferredWidth: parent.height - rootObj.s(10)
                                                     Layout.preferredHeight: parent.height - rootObj.s(10)
                                                     Layout.alignment: Qt.AlignVCenter
@@ -496,7 +497,7 @@ GuideTab {
                                                 anchors.bottomMargin: rootObj.s(12)
                                                 spacing: rootObj.s(9)
 
-                                                Rectangle {
+                                                HyperionShape.StyleRect {
                                                     Layout.preferredWidth: parent.width - rootObj.s(10)
                                                     Layout.preferredHeight: parent.width - rootObj.s(10)
                                                     Layout.alignment: Qt.AlignHCenter

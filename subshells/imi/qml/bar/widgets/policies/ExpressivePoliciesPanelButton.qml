@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../.."
 import "../../../shared/services"
 import "../../../shared/common"
@@ -152,7 +153,7 @@ Item {
                 rotation: -shapeContainer.rotation
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: pingBadge
                 opacity: root.showPing ? 1 : 0
                 visible: opacity > 0

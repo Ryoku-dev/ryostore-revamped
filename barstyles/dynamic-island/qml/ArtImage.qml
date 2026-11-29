@@ -1,8 +1,10 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell.Widgets
 
 // Rounded album art with a crossfade and a fallback glyph.
-ClippingRectangle {
+Style.StyleRect {
+        clipContent: true
     id: root
     property string source: ""
     color: Theme.fill2

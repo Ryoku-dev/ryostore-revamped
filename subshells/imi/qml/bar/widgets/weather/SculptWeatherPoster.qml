@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
@@ -33,7 +34,7 @@ Item {
     implicitWidth: root.vertical ? root.thickness : layout.implicitWidth + 4
     implicitHeight: root.vertical ? layout.implicitHeight + 4 : root.thickness
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.margins: -2
         radius: Appearance.rounding.scale === 0 ? 0 : Math.min(width, height) / 2

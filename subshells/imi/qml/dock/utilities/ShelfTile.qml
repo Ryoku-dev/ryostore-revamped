@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -60,7 +61,7 @@ UtilityTile {
         readonly property real step: Math.max(2, Math.round(deck.card * 0.1))
         Repeater {
             model: Math.min(2, tile.count - 1)
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 required property int index
                 readonly property int depth: index + 1
                 z: -depth
@@ -111,7 +112,7 @@ UtilityTile {
             anchors.margins: Math.round(tile.side * 0.06)
             visible: tile.count > 0 && !tile.dropHovering
         }
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: tile.count > 1 && !tile.dropHovering
             anchors.right: parent.right
             anchors.bottom: parent.bottom

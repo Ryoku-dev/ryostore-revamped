@@ -4,6 +4,8 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -72,7 +74,7 @@ WindowDialog {
                 clip: true
                 visible: width > 1
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     width: bgContainer.width
                     height: gSlider.trackWidth
                     radius: gSlider.trackRadius
@@ -89,7 +91,7 @@ WindowDialog {
                 clip: true
                 visible: width > 1
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     x: -(bgContainer.width - bgContainer.rightW)
                     width: bgContainer.width
                     height: gSlider.trackWidth
@@ -140,9 +142,9 @@ WindowDialog {
             color: Appearance.colors.colOnSurface
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
-            radius: 24
+            radius: HyperionTheme.Theme.designRadius(24, HyperionTheme.Theme.cuts.large)
             color: Appearance.colors.colSurfaceContainer
             implicitHeight: emptyCardCol.implicitHeight + 28
 
@@ -312,10 +314,10 @@ WindowDialog {
         }
 
         // ── Hero Card: Shape Badge (Device Toggle) + Output Digits ────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: 160
-            radius: 28
+            radius: HyperionTheme.Theme.designRadius(28, HyperionTheme.Theme.cuts.large)
             color: Appearance.colors.colSurfaceContainer
 
             RowLayout {
@@ -441,7 +443,7 @@ WindowDialog {
         }
 
         // ── Segmented Mode Switcher ("Colour" | "Whites") (Lighting Only) ───────
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.isLighting
             Layout.fillWidth: true
             implicitHeight: 48
@@ -964,10 +966,10 @@ WindowDialog {
             Layout.fillWidth: true
             spacing: 12
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 implicitHeight: socketCol.implicitHeight + 32
-                radius: 24
+                radius: HyperionTheme.Theme.designRadius(24, HyperionTheme.Theme.cuts.large)
                 color: Appearance.colors.colSurfaceContainer
 
                 ColumnLayout {
@@ -1051,9 +1053,9 @@ WindowDialog {
                 Item {
                     width: 36
                     height: 36
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
-                        radius: 18
+                        radius: HyperionTheme.Theme.designRadius(18, HyperionTheme.Theme.cuts.mid)
                         color: Appearance.colors.colSurfaceContainerHighest
                     }
                     MaterialSymbol {
@@ -1085,9 +1087,9 @@ WindowDialog {
                 Item {
                     width: 36
                     height: 36
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
-                        radius: 18
+                        radius: HyperionTheme.Theme.designRadius(18, HyperionTheme.Theme.cuts.mid)
                         color: Appearance.colors.colSurfaceContainerHighest
                     }
                     MaterialSymbol {

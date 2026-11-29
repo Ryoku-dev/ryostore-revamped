@@ -16,7 +16,7 @@ For a modular subshell, `[shell] barEntry` is the independent bar and `entry` is
 the full bundle's extras. `subshellOwns` lists surfaces those extras own. Ryoku
 keeps that Scene alive while its `subshell` is selected, including when another
 bar is chosen. The legacy contract below still applies to items without
-`barEntry`; they wait for their own individual migration and owner test.
+`barEntry`. New ports use independent entries and declare only real contributions.
 
 `[shell] entry` (normally `qml/Scene.qml`) is the Scene. With `frameHost = "each"` Ryoku creates one Scene per monitor; with `"primary"` one Scene on the primary output. The host sets `modelData` to the screen, so the root declares `required property var modelData`. A Scene that draws a bar on another edge sets `Ryoku.Shells.activeBarEdge` to `"top"`, `"bottom"`, `"left"` or `"right"` so Ryoku's own surfaces keep clear of it. Nothing in a Scene may assume a compositor; Ryoku supports Hyprland, niri and Wayfire.
 
@@ -26,7 +26,7 @@ An item may import, by URI:
 
 - Qt's own modules: every URI starting with `Qt` (`QtQuick`, `QtQml`, `Qt5Compat.GraphicalEffects`, `Qt.labs.platform`, ...);
 - every URI starting with `Quickshell`;
-- the Ryoku platform: `shell.services`, `shell.barkit`, `shell.modules.stage.frame`, `stage`, `Ryoku.Ui`, `Ryoku.Ui.Singletons`, `Ryoku.Blobs`, `Ryoku.PluginKit`, `Ryoku.FrameBars`;
+- the Ryoku platform: `shell.services`, `shell.barkit`, `shell.modules.stage.frame`, `stage`, `Ryoku.Ui`, `Ryoku.Ui.Singletons`, `Ryoku.Blobs`, `Ryoku.PluginKit`, `Ryoku.FrameBars`, `Lithic`;
 - its own modules: a folder under `qml/<module>` for every root named in `[shell] modules` (`import inir.modules.iris.style` needs `modules = ["inir"]` and the folder `qml/inir/modules/iris/style/`);
 - system modules named exactly in `[requires] qmlModules`.
 
@@ -35,7 +35,7 @@ The list is pinned in [`tools/platform.json`](../tools/platform.json), together 
 Rules `tools/build.py` enforces:
 
 - `qs` is reserved by Quickshell for the shell config root. Never `import qs` or `qs.*`, and never name a module `qs`.
-- `shell.Ui` and `shell.Commons` no longer exist. Controls an item needs from Ryoku's desktop menus are item-local copies that keep their attribution (`barstyles/iris/qml/desktop/components/` is an example).
+- `shell.Ui` and `shell.Commons` no longer exist. Controls an item needs from Ryoku's desktop menus are item-local copies that keep their attribution (`subshells/iris/qml/desktop/components/` is an example).
 - Relative imports (`import "dir"`, `import "file.js" as X`), `.import "file.js" as X` in JavaScript and ES `import ... from "./x.mjs"` must be relative and stay inside the item folder. URLs and absolute paths are rejected.
 - `import shell.services as Ryoku` is the recommended form, then `Ryoku.Shells`, `Ryoku.Theme`, `Ryoku.Screens.x()`. An unqualified `import shell.services` fails when the file uses a name that is both a local type (a `.qml` file in its own folder or in a folder it imports unqualified) and a `shell.services` export, for example a `widgets/Audio.qml` that reads `Audio.volume`. The error names the file and line.
 
@@ -53,7 +53,7 @@ The scan reads the import lines at the top of each `.qml` file and every line of
 | `notificationSound` | plays its own notification sound | its notification sound |
 | `osd` | volume, brightness and similar on-screen displays | its OSD |
 | `polkit` | the authentication prompt | its polkit island |
-| `dock` | its own dock | its dock surfaces, dock menus and the ii dock host |
+| `dock` | its own dock | its shared dock surfaces and menus |
 | `widgets` | its own desktop widgets | its desktop widgets and deck frost |
 | `cheatsheet` | its own shortcuts sheet | its cheatsheet |
 | `windowClose` | the close-window confirmation | its close keybind handling |
@@ -80,8 +80,10 @@ Settings data stays in Ryoku's `Config.qml` namespaces for compatibility: `qsbar
 
 Inactive items are not loaded, so their IPC targets do not exist. `[shell.settings]` tells the Hub how to open the item's settings:
 
+If the handler exists only in the full extras entry, declare `requiresSubshell = true`. Hub then offers Settings only while that complete subshell is selected; selecting its independent bar alone does not expose a dead action. Omit the flag when the bar entry provides its own settings handler.
+
 - `ipc`, `call` and `args`: for the active item the Hub runs `qs -c shell ipc call <ipc> <call> <args...>`. For an installed but inactive item the Hub offers to switch to it first.
-- `hubEditor`: one of the built-in Hub editors `frame-rails`, `nacre` or `obi`. They edit `shell.json` data and work whether the item is active or not.
+- `hubEditor` is retained only as an empty compatibility field. Retired Nacre/Obi/frame-rail editors are not a porting interface. New items expose their own settings through `ipc`/`call` and send desktop-wide style choices to Settings › Appearance › Style.
 
 Command-line control follows the same rule. `ryoku-shell bar ...` is gone: QS Bar's settings API is its own IPC target `qsbar` (`verbs`, `catalog`, `layout`, `layoutAdd`, `layoutRemove`, `layoutMove`, `move`, `show`, `hide`, `visibility`, `set`, `position`, `form`, `defaults`, `settings`), present only while QS Bar is active, for example `qs -c shell ipc call qsbar show clock`. `ryoku-shell dock show|hide|edge|autohide|pin|unpin|list` stays: it edits Ryoku's universal dock, which is platform.
 
@@ -141,3 +143,13 @@ What breaks the rule: work started from outside the item's Scene or contribution
 ## Tests
 
 Put item tests in `tests/`: `*.test.mjs` (run with `node --test`), `test_*.py` or `*.sh`. `python3 tools/test.py <category>/<id>` runs them.
+
+## Hyperion appearance and porting
+
+Use the shared Theme/StyleRect bridge for live design, palette, mode, contrast and tint. Read [the modular tutorial](modular-subshells.md#follow-hyperions-appearance-live), [porting walkthrough](porting.md), and [native media guide](showcases.md). A bar-only selection never applies a full preset; full-only ownership switches are evaluated against the selected subshell even after its bar changes.
+
+`Theme.subshellDesign` is `system` or `original`; `Theme.useSubshellDesign` is
+its boolean form. `StyleRect` follows it automatically. Supply authored radii
+with `Theme.designRadius(authored, shared)` and faces with
+`Theme.designFont(authored)` when the two modes differ. Original mode changes
+component geometry and typography, never the Settings palette or app style.

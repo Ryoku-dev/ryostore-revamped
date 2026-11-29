@@ -4,6 +4,15 @@ Python is the Serpantinum desktop shell by ilyamiro, adapted to run as a Ryoku s
 
 The port tracks Serpantinum 2.3.1 at commit `3619689`, plus the media module's hide-when-idle option from commit `b4e470a`. The copied code is AGPL-3.0-or-later; see `LICENSE` and `NOTICE`.
 
+## Live desktop appearance
+
+ThemeBackend and the launcher preview forward shared roles. The private palette catalogue/editor is removed. GuidePopup clips through StyleRect, and DockTab no longer redeclares inherited required properties. SysData and Cava claim shared telemetry/audio demand and release it on unload.
+
+Style, colour source, contrast, tint and light/dark mode follow Ryoku Settings
+live. Layout and content options remain item-specific. See
+[the Hyperion validation record](tests/validation.md) and
+[all current images](screenshots/README.md).
+
 ## Media and visualizer options
 
 The media module carries Serpantinum's later **Hide when nothing is playing** option (`python.bar.mediaHideWhenIdle`, upstream `b4e470a`). Ryoku adds two more under the same guide cards: **Fit to the track** (`mediaFitWidth`) sizes the title area to the longer of the title and second line, capped at the module's width, and the visualizer's **Hide when nothing is playing** (`visHideWhenIdle`) removes it from the bar and stops its audio feed while no player is active. All three default off. Album art for a player other than the active one comes only from a local file (`Music.coverFor`), never a web URL.
@@ -21,8 +30,8 @@ The dock and launcher start independently and acquire only their own runtime
 role. `singletons/system/Runtime.qml` manages those roles, one dock menu across
 all dock hosts, lazy panel actions and settings accessible from every part.
 The panel host does not load at startup for a standalone dock or launcher.
-Settings keeps Python's theme radius for its surface, clipped content and input
-region, including when it opens as a standalone window.
+Settings uses canonical style cuts for its surface and clipped content, including
+when it opens as a standalone window.
 
 The bar's panels, launcher and dock share settings and services, not one
 another's surfaces. The panel-to-bar state is a direct reactive binding;
@@ -71,7 +80,7 @@ python/
 │   ├── popouts/              # bar popout implementations
 │   ├── calendar/, media/, network/, volume/
 │   ├── notifications/, syspanel/
-│   ├── assets/               # licensed translations, themes, sounds, shaders
+│   ├── assets/               # licensed translations, sounds, shaders
 │   └── scripts/, watchers/   # focused helpers and gated hardware readers
 ├── screenshots/              # real captures grouped by selected component
 └── tests/                    # package contracts, native runtime and capture
@@ -83,11 +92,11 @@ widget options retain their separately credited Ryoku controls.
 
 ## Validation
 
-The 1.1.0 reorganization is a review candidate. Downloads remain paused until
+The 1.1.1 reorganization is a review candidate. Downloads remain paused until
 fresh resource measurements and owner testing; the 1.0.5 measurement is not
 reused as evidence for this version. See [tests/README.md](tests/README.md) for
 private install/runtime checks and [screenshots/README.md](screenshots/README.md)
-for capture provenance. Other subshells require a separate owner go-ahead.
+for capture provenance.
 
 ## Syncing Serpantinum
 
@@ -101,7 +110,7 @@ Keep these Ryoku seams during the merge:
 - compositor state and actions use `Wm` from `Ryoku.Ui.Singletons`;
 - settings read the `python` namespace and write through the Ryoku settings socket;
 - wallpaper and palette data come from Ryoku services;
-- selecting Matugen clears the previous preset's saved colours, and Matugen ignores stored preset colours;
+- style, palette source, contrast, tint and mode follow the shared Theme roles;
 - payload paths come from `Caching.payloadDir` and `Caching.assetsPath`;
 - recording, updates, audio, network and other system data use Ryoku services;
 - the update badge follows the shared Ryoku update notification choice;

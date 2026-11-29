@@ -2,6 +2,7 @@ import "../../../.."
 import "../../../../shared/common"
 import "../../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Wayland
 
@@ -69,14 +70,14 @@ PanelWindow {
             target: pill
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: pill
             anchors.centerIn: parent
             width: Math.min(root.maxPillWidth, face.osdWidth > 0 ? face.osdWidth : 200)
             height: face.osdHeight
             radius: height / 2
             color: Appearance.colors.colLayer0
-            clip: true
+            clipContent: true
 
             Behavior on width {
                 NumberAnimation {

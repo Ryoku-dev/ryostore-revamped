@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -270,7 +271,7 @@ ItemContextDialog {
     }
     // A text field in the card's idiom: the pill a row would be, holding
     // the caret instead of a label.
-    component MenuField: Rectangle {
+    component MenuField: HyperionShape.StyleRect {
         id: field
         property alias text: fieldInput.text
         property alias placeholder: fieldPlaceholder.text
@@ -805,7 +806,7 @@ esac`
             PageHeader { title: Translation.tr("Details") }
             // The item's identity as a static pill of the row's geometry
             // (circle + two lines), a whole run on its own.
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 implicitHeight: Math.max(58, detailsLayout.implicitHeight + 16)
                 radius: Math.max(Appearance.rounding.verysmall, Appearance.rounding.windowRounding - 8)
@@ -818,7 +819,7 @@ esac`
                     anchors.topMargin: 8
                     anchors.bottomMargin: 8
                     spacing: 12
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         implicitWidth: 38
                         implicitHeight: 38
                         radius: width / 2
@@ -922,7 +923,7 @@ esac`
     }
 
     // A square tool button in the card's idiom, for the align strip.
-    component ToolButton: Rectangle {
+    component ToolButton: HyperionShape.StyleRect {
         id: tool
         property string symbol: ""
         property string tip: ""

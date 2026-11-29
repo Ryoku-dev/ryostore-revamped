@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,7 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
 import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
@@ -41,11 +41,11 @@ Item {
 
     Item {
         x: 14; y: 15; width: 44; height: 44
-        Rectangle {
-            anchors.fill: parent; radius: 10
+        BarKit.StyleRect {
+            anchors.fill: parent; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
             visible: nimg.status !== Image.Ready
             color: nb.t.accent
-            Glyph { controller: nb.controller; anchors.centerIn: parent; width: 24; height: 24; kind: "bell"; color: "white" }
+            Glyph { controller: nb.controller; anchors.centerIn: parent; width: 24; height: 24; kind: "bell"; color: AuditTheme.Theme.onPrimary }
         }
         Image {
             id: nimg
@@ -111,12 +111,12 @@ Item {
         color: nb.t.fg2
         font.family: root.fontForWeight(Font.Normal, nb.t.fam); font.pixelSize: 12
     }
-    Rectangle {
+    BarKit.StyleRect {
         id: xbtn
         visible: nb.showClose
         anchors.right: parent.right; anchors.rightMargin: 10
         y: 10
-        width: 22; height: 22; radius: 11
+        width: 22; height: 22; radius: AuditTheme.Theme.designRadius(11, AuditTheme.Theme.cuts.small)
         color: xma.containsMouse ? nb.t.btnHover : nb.t.btnOff
         Glyph { controller: nb.controller; anchors.centerIn: parent; width: 12; height: 12; kind: "close"; color: nb.t.fg }
         MouseArea { id: xma; anchors.fill: parent; hoverEnabled: true; onClicked: nb.closeClicked() }

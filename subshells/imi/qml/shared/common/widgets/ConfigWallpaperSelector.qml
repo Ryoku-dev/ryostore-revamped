@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -48,7 +49,7 @@ Item {
         cache: !wallpaperSelectorRoot.usesWallpaperEnginePreview
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: wallpaperPreview.width
                 height: wallpaperPreview.height
                 radius: Appearance.rounding.normal
@@ -65,7 +66,7 @@ Item {
         cache: true
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: wallpaperPreviewFallback.width
                 height: wallpaperPreviewFallback.height
                 radius: Appearance.rounding.normal
@@ -85,7 +86,7 @@ Item {
         clip: true
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: videoPreview.width
                 height: videoPreview.height
                 radius: Appearance.rounding.normal
@@ -102,7 +103,7 @@ Item {
         cache: true
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: videoPreviewFallback.width
                 height: videoPreviewFallback.height
                 radius: Appearance.rounding.normal
@@ -136,7 +137,7 @@ Item {
         visible: false
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors {
             left: parent.left
             bottom: parent.bottom

@@ -21,7 +21,7 @@ QtObject {
   readonly property color activeSliderFillColor: accentColor
   readonly property color activeSliderIconColorFilled: accentTextColor
 
-  readonly property bool reduceMotion: settings ? settings.reduceMotion === true : false
+  readonly property bool reduceMotion: Motion.reduce || (settings ? settings.reduceMotion === true : false)
   readonly property bool islandNotifications: settings ? settings.islandNotifications !== false : true
 
   readonly property real topLeftRadius: num("radius", 16)

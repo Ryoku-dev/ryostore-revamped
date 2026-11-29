@@ -3,6 +3,7 @@ import ".."
 import "../models"
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 Item {
@@ -70,7 +71,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: activeIndicator
         z: 0
         color: Appearance.colors.colSecondaryContainer

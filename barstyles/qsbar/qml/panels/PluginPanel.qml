@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -52,7 +53,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.closePluginPanel() }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: pp.cardW
         height: Math.min(pp.maxCardH, (content.item ? content.item.implicitHeight : 0) + 24)

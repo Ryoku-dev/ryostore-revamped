@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -14,7 +15,6 @@ Item {
 
     readonly property bool focusedHere: Wm.focusedOutput === "" || Wm.focusedOutput === screenName
     readonly property bool isExpanded: Hub.expanded && Hub.expandedScreen === screenName
-    readonly property bool isLauncher: Hub.launcherOpen && Hub.launcherScreen === screenName
     property bool peek: false
 
     readonly property string primary: Hub.activities.length > 0 ? Hub.activities[0] : ""
@@ -22,7 +22,6 @@ Item {
     readonly property var notif: Config.s.notifStyle === "island" && focusedHere && Notifs.popups.length > 0 ? Notifs.popups[0] : null
 
     readonly property string mode: {
-        if (isLauncher) return "launcher";
         if (isExpanded) return "expanded";
         if (focusedHere && Hub.event !== "") return Hub.event;      // osd | workspace | device
         if (notif) return "notif";
@@ -43,7 +42,6 @@ Item {
     readonly property int expandedWidth: 700
     readonly property size target: {
         switch (mode) {
-        case "launcher":      return Qt.size(600, launcherPage.wantedHeight);
         case "expanded":      return Qt.size(expandedWidth, tabHeights[Hub.tab] || 360);
         case "notif":         return Qt.size(470, Math.max(76, notifCard.implicitHeight + 24));
         case "osd":           return Qt.size(340, 50);
@@ -109,7 +107,7 @@ Item {
         return Theme.live;
     }
     readonly property real glowStrength: {
-        if (!Config.s.glow || isExpanded || isLauncher) return 0;
+        if (!Config.s.glow || isExpanded) return 0;
         if (Hub.recording || (mode === "notif" && Notifs.critical(notif))) return 0.45;
         if ((mode === "osd" || mode === "device") && Hub.eventTinted) return 0.35;
         if (mode.startsWith("timer")) return 0.25;
@@ -120,17 +118,17 @@ Item {
     Glass {
         id: surface
         anchors.fill: parent
-        radius: root.isExpanded ? 36 : root.isLauncher ? 28 : root.height >= 60 ? 32 : root.height / 2
+        radius: root.isExpanded ? 36 : root.height >= 60 ? 32 : root.height / 2
         glowColor: root.glowColor
         glowStrength: root.glowStrength
-        shadowBlur: root.isExpanded || root.isLauncher ? 40 : 24
-        shadowY: root.isExpanded || root.isLauncher ? 14 : 6
+        shadowBlur: root.isExpanded ? 40 : 24
+        shadowY: root.isExpanded ? 14 : 6
     }
 
     // Whole-island gestures
     MouseArea {
         anchors.fill: parent
-        enabled: !root.isExpanded && !root.isLauncher
+        enabled: !root.isExpanded
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
         cursorShape: Qt.PointingHandCursor
         onClicked: m => {
@@ -168,7 +166,7 @@ Item {
         Behavior on scale { NumberAnimation { duration: Theme.reduced ? 1 : 460; easing.type: Easing.OutBack; easing.overshoot: 1.3 } }
     }
 
-    component PulseDot: Rectangle {
+    component PulseDot: Style.StyleRect {
         width: 8; height: 8; radius: 4
         SequentialAnimation on opacity {
             loops: Animation.Infinite
@@ -210,7 +208,8 @@ Item {
     }
 
     // ═══════════════════════ PAGES ═══════════════════════
-    ClippingRectangle {
+    Style.StyleRect {
+        clipContent: true
         id: content
         anchors.fill: parent
         radius: surface.r
@@ -302,13 +301,13 @@ Item {
                         size: 11.5
                         color: Theme.fg2
                     }
-                    Rectangle {
+                    Style.StyleRect {
                         visible: Notifs.visibleCount > 0
                         anchors.verticalCenter: parent.verticalCenter
                         height: 16; radius: 8
                         width: nb.implicitWidth + 10
                         color: Theme.red
-                        Txt { id: nb; anchors.centerIn: parent; text: Notifs.visibleCount; size: 10; weight: Font.Bold; color: "#ffffff" }
+                        Txt { id: nb; anchors.centerIn: parent; text: Notifs.visibleCount; size: 10; weight: Font.Bold; color: Theme.fg }
                     }
                 }
             }
@@ -602,7 +601,7 @@ Item {
         // ─────────── DEVICE CONNECTED (AirPods-style) ───────────
         Page {
             shown: root.mode === "device"
-            Rectangle {
+            Style.StyleRect {
                 id: devIcon
                 x: 16
                 anchors.verticalCenter: parent.verticalCenter
@@ -658,16 +657,6 @@ Item {
                         }
                     }
                 }
-            }
-        }
-
-        // ─────────── LAUNCHER (Super+Space) ───────────
-        Page {
-            shown: root.mode === "launcher"
-            LauncherPage {
-                id: launcherPage
-                anchors.fill: parent
-                active: root.isLauncher
             }
         }
 
@@ -740,7 +729,7 @@ Item {
                     Item {
                         width: bell.width; height: bell.height
                         IconButton { id: bell; icon: "notifications"; size: 19; pad: 7; onClicked: Notifs.toggleCenter(root.screenName) }
-                        Rectangle {
+                        Style.StyleRect {
                             visible: Notifs.visibleCount > 0
                             anchors.right: parent.right
                             anchors.top: parent.top
@@ -748,7 +737,7 @@ Item {
                             height: 15; radius: 7.5
                             width: Math.max(15, bc.implicitWidth + 8)
                             color: Theme.red
-                            Txt { id: bc; anchors.centerIn: parent; text: Notifs.visibleCount > 99 ? "99+" : Notifs.visibleCount; size: 9.5; weight: Font.Bold; color: "#ffffff" }
+                            Txt { id: bc; anchors.centerIn: parent; text: Notifs.visibleCount > 99 ? "99+" : Notifs.visibleCount; size: 9.5; weight: Font.Bold; color: Theme.fg }
                         }
                     }
                     IconButton { icon: "settings"; size: 19; pad: 7; onClicked: Hub.openSettings() }

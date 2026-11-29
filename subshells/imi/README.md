@@ -1,8 +1,17 @@
 # Imi
 
-Imi 2.1 is an installable subshell with an independently selectable bar and dock.
+Imi 2.1.1 is an installable subshell with an independently selectable bar and dock.
 Its optional implementation lives in this item; Ryoku supplies the platform,
 loaders, shared state and desktop services. Kairos remains part of Ryoku.
+
+## Live desktop appearance
+
+Common and dock appearance adapters forward the same shared roles/cuts. Private palette editing pages and an unused swatch picker are removed. The ResourceUsage compatibility adapter forwards the platform sampler and demand. Shape masks, media art, clocks and device hue/temperature inputs keep their data geometry.
+
+Style, colour source, contrast, tint and light/dark mode follow Ryoku Settings
+live. Layout and content options remain item-specific. See
+[the Hyperion validation record](tests/validation.md) and
+[all current images](screenshots/README.md).
 
 ## Choose the whole desktop or individual parts
 

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -70,7 +71,7 @@ ContentPage {
             Layout.fillWidth: true
             spacing: 10
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 implicitHeight: Appearance.sizes.baseBarHeight + 28
                 radius: Appearance.rounding.large
@@ -78,7 +79,7 @@ ContentPage {
 
                 // The default design owns no surface, so the honest preview is
                 // the one that puts the bar's own chip behind it.
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.centerIn: parent
                     visible: root.style === "default"
                     implicitWidth: horizontalPreview.implicitWidth + 10
@@ -100,14 +101,14 @@ ContentPage {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.preferredWidth: Appearance.sizes.verticalBarWidth + 28
                 Layout.fillHeight: true
                 implicitHeight: Appearance.sizes.baseBarHeight + 28
                 radius: Appearance.rounding.large
                 color: Appearance.colors.colLayer1
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.centerIn: parent
                     visible: root.style === "default"
                     implicitWidth: Appearance.sizes.verticalBarWidth - 8

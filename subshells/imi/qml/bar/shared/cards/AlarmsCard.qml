@@ -1,10 +1,12 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     Layout.fillWidth: true
@@ -12,7 +14,7 @@ Rectangle {
     implicitHeight: columnLayout.implicitHeight + 32
     radius: Appearance.rounding.large
     color: Appearance.colors.colSurfaceContainerHighest
-    clip: true
+    clipContent: true
 
     // Internal animation control
     property bool startAnim: false
@@ -356,13 +358,13 @@ Rectangle {
                     NumberAnimation { properties: "x,y"; duration: 250; easing.type: Easing.OutQuad }
                 }
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: alarmCard
                     width: listView.count >= 2 ? (listView.width > 0 ? listView.width * 0.85 : 320) : (listView.width > 0 ? listView.width : 380)
                     height: 96
                     radius: Appearance.rounding.large
                     color: AlarmService.ringingAlarmIndex === index ? Appearance.colors.colErrorContainer : Appearance.colors.colSurfaceContainerLow
-                    clip: true
+                    clipContent: true
 
                     opacity: alarmCard.cardOpacity
                     transform: Translate {
@@ -473,10 +475,10 @@ Rectangle {
 
                             Repeater {
                                 model: 7
-                                delegate: Rectangle {
+                                delegate: HyperionShape.StyleRect {
                                     width: 8
                                     height: 8
-                                    radius: 4
+                                    radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                                     color: alarmCard.modelData.days[index] ? Appearance.colors.colPrimary : Appearance.colors.colSubtext
                                     opacity: alarmCard.modelData.days[index] ? 1.0 : 0.2
                                 }

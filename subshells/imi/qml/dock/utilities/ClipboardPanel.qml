@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Ryoku.Bus
 import Ryoku.Ui.Singletons
@@ -175,7 +176,7 @@ ColumnLayout {
             first: index === 0
         }
     }
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         visible: pinnedRows.count === 0 && historyRows.count === 0
         implicitHeight: 64

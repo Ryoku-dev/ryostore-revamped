@@ -5,6 +5,7 @@ import "../../shared/common/widgets"
 import "../../shared/common/functions"
 import "../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -224,7 +225,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: background
         anchors.fill: parent
         anchors.leftMargin: 4
@@ -257,7 +258,7 @@ Item {
             }
 
             // ── Album art ──
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: artBackground
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: Math.min(parent.width * 1, parent.height * 0.45)
@@ -289,7 +290,7 @@ Item {
 
                     layer.enabled: true
                     layer.effect: OpacityMask {
-                        maskSource: Rectangle {
+                        maskSource: HyperionShape.StyleRect {
                             width: artBackground.width
                             height: artBackground.height
                             radius: artBackground.radius

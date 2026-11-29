@@ -1,5 +1,6 @@
 import shell.services as Ryoku
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell
@@ -108,7 +109,7 @@ Scope {
                 hoverEnabled: true
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: card
                 anchors.centerIn: parent
                 width: 360
@@ -135,7 +136,7 @@ Scope {
                     anchors.margins: 28
                     spacing: 14
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.alignment: Qt.AlignHCenter
                         Layout.preferredWidth: 72
                         Layout.preferredHeight: 72

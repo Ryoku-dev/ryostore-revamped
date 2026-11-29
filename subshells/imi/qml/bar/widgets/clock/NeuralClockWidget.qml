@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -187,7 +188,7 @@ Item {
                 // Hands are rounded bars pinned at the face's centre and rotated
                 // about that end, which is cheaper and crisper at 32px than a
                 // Shape path and needs no stroke joins.
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: hourHand
                     x: dialFace.x + dialFace.width / 2 - width / 2
                     y: dialFace.y + dialFace.height / 2 - height
@@ -199,7 +200,7 @@ Item {
                     rotation: DateTime.hourProgress * 360
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: minuteHand
                     x: dialFace.x + dialFace.width / 2 - width / 2
                     y: dialFace.y + dialFace.height / 2 - height

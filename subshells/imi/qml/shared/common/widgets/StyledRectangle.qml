@@ -1,12 +1,8 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import ".." as C
 
-// This is to enable future fancy styles for rectangles. Some ideas:
-// - normal rounded rect
-// - osk.sh
-// - 3d
-// i hope i actually get to this and not shrimply forget
-Rectangle {
+HyperionShape.StyleRect {
     antialiasing: true
     smooth: true
     enum ContentLayer { Background, Pane, Group, Subgroup, Control }

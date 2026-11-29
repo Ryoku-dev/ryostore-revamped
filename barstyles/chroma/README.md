@@ -16,3 +16,63 @@ Ryoku already owns those jobs. The bar binds to `shell.services` instead:
 - `ShellState` for launcher and Ryoku menu surfaces
 
 That keeps Chroma a bar style rather than a second shell embedded inside Ryoku.
+
+## Hyperion v2 components
+
+`qml/bar/Main.qml` owns the signal strip. `qml/components/` contains its palette mapping, workspace strip, media module, status cluster, clock and utility buttons. It has no separate launcher, dock, full-desktop extras or settings window.
+
+Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
+selected launcher through `ShellState`; this item never creates a sibling dock
+or launcher as a side effect. There is no full-desktop preset or extra Scene.
+
+Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
+`shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
+Fluent live. Geometric progress tracks, masks and spectrum data keep their
+native shapes. Shared services own weather, telemetry and audio analysis where
+used; optional hardware controls remain subject to device/service availability.
+
+## Native checks and media
+
+`tests/native.qml` exercises the real entry and `tests/native.json` names its
+showcase states and direct capture regions. The common eight-bar harness is
+`barstyles/qsbar/tests/native_check.py`, reusing `tools/ryostore_tools/desktop.py`.
+From the Store root:
+
+```sh
+export TMPDIR=/home/nero/.cache/ryoku-hyperion-catalogue/bars
+python3 barstyles/qsbar/tests/native_check.py --ryoku-root /path/to/ryoku \
+  --item-root barstyles/chroma --wallpaper /path/to/wallpaper.png \
+  --palette /path/to/matugen-dry-run.json --capture
+```
+
+Generate the palette with `matugen --dry-run -j hex --source-color-index 0 image
+/path/to/wallpaper.png`. The harness uses a private niri/Xvfb desktop, private
+HOME/XDG directories and buses; it never changes the running desktop. It changes
+all four styles through actual preference files, verifies no implicit launcher,
+switches the bar out and back, checks unrelated surfaces survive, then asserts
+that final unload leaves no item surfaces or resource claims.
+
+`preview.webp` is a real full-output capture. `screenshots/` contains direct
+native crops and capture JSON with the wallpaper hash, palette command, state,
+layer snapshots and artifact/log paths. No compositing or retouching is used;
+WebP encoding is lossless. The private bus intentionally has no system services:
+network/Bluetooth/audio can be unavailable, and those pictures do not certify
+hardware integration. Downloads remain paused for fresh resource measurements
+and owner testing. Existing measurements have not been relabelled.
+
+The packed-install check uses the real Store backend with a generated catalogue
+only in scratch. It verifies paused downloads are rejected, inactive source stays
+packed, selected components preserve other choices, payload hashes match, and
+removal preserves unrelated settings:
+
+```sh
+python3 barstyles/qsbar/tests/install_check.py --ryostore /path/to/ryostore \
+  --ryoku-root /path/to/ryoku --item-root barstyles/chroma
+```
+
+The dated result and limitations are recorded in
+`barstyles/qsbar/tests/VALIDATION.md` in the Store checkout.
+
+## Preserved credits
+
+aethctl, chroma-shell (MIT), including the signal-strip visual language.

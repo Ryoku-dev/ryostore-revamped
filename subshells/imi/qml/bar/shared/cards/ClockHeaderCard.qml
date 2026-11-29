@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Window
 import Qt5Compat.GraphicalEffects
@@ -6,7 +8,7 @@ import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     Layout.fillWidth: true
@@ -52,7 +54,7 @@ Rectangle {
     layer.smooth: true
     layer.textureSize: Qt.size(Math.max(1, Math.ceil(width * 2)), Math.max(1, Math.ceil(height * 2)))
     layer.effect: OpacityMask {
-        maskSource: Rectangle {
+        maskSource: HyperionShape.StyleRect {
             width: root.width
             height: root.height
             radius: root.radius
@@ -99,7 +101,7 @@ Rectangle {
             y: 1200
 
             // Solid background circle centered inside padding
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: clockCircle.width
                 height: clockCircle.height
                 anchors.centerIn: parent
@@ -120,7 +122,7 @@ Rectangle {
                     delegate: Rectangle {
                         width: 2.5
                         height: parent.width / 2 * 0.17 // r * 0.17 (equivalent to r2 - r1)
-                        color: Qt.rgba(1, 1, 1, 0.45) // Semi-transparent white
+                        color: Qt.alpha(AuditTheme.Theme.onPrimary, 0.45)
                         antialiasing: true
 
                         x: parent.width / 2 - width / 2
@@ -241,12 +243,12 @@ Rectangle {
         }
 
         // 4. Fixed horizontal tertiary hand pointing right, positioned on top of the blur effect
-        Rectangle {
+        HyperionShape.StyleRect {
             id: clockHand
             width: parent.width * 0.183
             height: 4
             color: Appearance.colors.colTertiary
-            radius: 2
+            radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
             z: 10 // Force rendering on top of everything
             opacity: 0.0
 

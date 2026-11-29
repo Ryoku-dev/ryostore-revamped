@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 
 // macOS Control Center module row: the round icon toggles, the rest opens the menu (›).
@@ -15,7 +16,7 @@ Item {
     implicitHeight: 44
     implicitWidth: 220
 
-    Rectangle {
+    Style.StyleRect {
         anchors.fill: parent
         radius: 14
         color: rowMa.containsMouse && root.hasMenu ? Theme.fill : "transparent"
@@ -29,7 +30,7 @@ Item {
         onClicked: root.hasMenu ? root.opened() : root.toggled()
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: circle
         x: 4
         anchors.verticalCenter: parent.verticalCenter
@@ -43,7 +44,7 @@ Item {
             text: root.icon
             size: 19
             fill: root.active ? 1 : 0
-            color: root.active ? (Theme.lum(root.activeColor) > 0.62 ? "#000000" : "#ffffff") : Theme.fg
+            color: root.active ? (Theme.lum(root.activeColor) > 0.62 ? Theme.accentText : Theme.fg) : Theme.fg
         }
         MouseArea {
             id: circMa

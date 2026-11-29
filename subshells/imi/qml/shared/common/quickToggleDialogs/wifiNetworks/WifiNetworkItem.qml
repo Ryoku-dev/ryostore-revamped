@@ -5,6 +5,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -280,7 +281,7 @@ Item {
                 spacing: 4
 
                 // Lock circle — left side dynamic, right side inner
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: lockCircle
                     width: 56
                     height: 56
@@ -346,7 +347,7 @@ Item {
                 }
 
                 // Password input (middle)
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     height: 56
                     radius: root.rInner
@@ -537,7 +538,7 @@ Item {
                 }
 
                 // Confirm/status circle — always rFull on the right side
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: confirmCircle
                     width: 56
                     height: 56
@@ -650,7 +651,7 @@ Item {
 
         spacing: 4
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.preferredWidth: 56
             Layout.preferredHeight: 56
             radius: credentialStep.circleRadius
@@ -684,7 +685,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.preferredHeight: 56
             radius: credentialStep.fieldRadius
@@ -716,7 +717,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.preferredWidth: 56
             Layout.preferredHeight: 56
             radius: credentialStep.circleRadius

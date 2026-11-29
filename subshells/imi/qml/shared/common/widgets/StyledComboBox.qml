@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -157,7 +158,7 @@ ComboBox {
         }
         property color colText: (root.currentIndex === itemDelegate.index) ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer3
 
-        background: Rectangle {
+        background: HyperionShape.StyleRect {
             anchors.fill: parent
             radius: Appearance.rounding.small
             color: itemDelegate.color
@@ -315,7 +316,7 @@ ComboBox {
                 target: popupBackground
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: popupBackground
                 anchors.fill: parent
                 radius: Appearance.rounding.normal

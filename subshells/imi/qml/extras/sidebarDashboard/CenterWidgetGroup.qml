@@ -5,14 +5,15 @@ import "../../shared/common/widgets"
 import "../../shared/services"
 import "../../shared/common/notifications"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     radius: Appearance.rounding.normal
     color: Appearance.colors.colLayer1
-    clip: true
+    clipContent: true
 
     property bool collapsed: false
     property int entranceTrigger: -1

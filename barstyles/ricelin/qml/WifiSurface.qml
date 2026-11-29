@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls
 import Quickshell
@@ -734,7 +735,7 @@ PillSurface {
                         onExpandedChanged: if (asking) Qt.callLater(syncPwField)
                         Component.onCompleted: if (asking) Qt.callLater(syncPwField)
 
-                        Rectangle {
+                        Style.StyleRect {
                             width: parent.width
                             height: 30 * root.s
                             radius: 9 * root.s
@@ -852,7 +853,7 @@ PillSurface {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 6 * root.s
 
-                                Rectangle {
+                                Style.StyleRect {
                                     id: primaryBtn
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: primaryLabel.implicitWidth + 20 * root.s
@@ -884,7 +885,7 @@ PillSurface {
                                     }
                                 }
 
-                                Rectangle {
+                                Style.StyleRect {
                                     id: revealBtn
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: netItem.known
@@ -918,7 +919,7 @@ PillSurface {
                                     }
                                 }
 
-                                Rectangle {
+                                Style.StyleRect {
                                     id: forgetBtn
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: forgetLabel.implicitWidth + 20 * root.s
@@ -1194,7 +1195,7 @@ PillSurface {
                 }
             }
 
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 34 * root.s
                 radius: 10 * root.s

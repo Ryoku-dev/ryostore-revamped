@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Layouts
 
@@ -8,7 +9,7 @@ Item {
     id: root
     clip: true
 
-    component PowerBtn: Rectangle {
+    component PowerBtn: Style.StyleRect {
         id: pb
         property string icon: ""
         property string label: ""
@@ -26,8 +27,8 @@ Item {
         Row {
             anchors.centerIn: parent
             spacing: 6
-            Icon { text: pb.armed ? "check" : pb.icon; size: 17; fill: pb.armed ? 1 : 0; color: pb.armed ? "#ffffff" : Theme.fg; anchors.verticalCenter: parent.verticalCenter }
-            Txt { text: pb.armed ? "Confirm" : pb.label; size: 12; weight: Font.DemiBold; color: pb.armed ? "#ffffff" : Theme.fg; anchors.verticalCenter: parent.verticalCenter }
+            Icon { text: pb.armed ? "check" : pb.icon; size: 17; fill: pb.armed ? 1 : 0; color: pb.armed ? Theme.fg : Theme.fg; anchors.verticalCenter: parent.verticalCenter }
+            Txt { text: pb.armed ? "Confirm" : pb.label; size: 12; weight: Font.DemiBold; color: pb.armed ? Theme.fg : Theme.fg; anchors.verticalCenter: parent.verticalCenter }
         }
         Timer { id: disarm; interval: 2600; onTriggered: pb.armed = false }
         MouseArea {
@@ -127,7 +128,7 @@ Item {
                             barHeight: 38
                             icon: Hub.volumeIcon
                             value: Hub.muted ? 0 : Hub.volume
-                            color: Config.s.ccAccent ? Theme.accent : "#ffffff"
+                            color: Config.s.ccAccent ? Theme.accent : Theme.fg
                             onMoved: v => Hub.setVolume(v)
                         }
                         Txt {
@@ -142,7 +143,7 @@ Item {
                             barHeight: 38
                             icon: "light_mode"
                             value: Hub.brightness
-                            color: Config.s.ccAccent ? Theme.accent : "#ffffff"
+                            color: Config.s.ccAccent ? Theme.accent : Theme.fg
                             onMoved: v => Hub.setBrightness(v)
                         }
                         SliderBar {
@@ -152,7 +153,7 @@ Item {
                             barHeight: 38
                             icon: Hub.micMuted ? "mic_off" : "mic"
                             value: Hub.source && Hub.source.audio && !Hub.micMuted ? Hub.source.audio.volume : 0
-                            color: Config.s.ccAccent ? Theme.accent : "#ffffff"
+                            color: Config.s.ccAccent ? Theme.accent : Theme.fg
                             onMoved: v => { if (Hub.source && Hub.source.audio) { Hub.source.audio.muted = false; Hub.source.audio.volume = v; } }
                         }
                     }
@@ -163,7 +164,7 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 0
-                CCButton { Layout.fillWidth: true; icon: "nightlight"; label: "Night Shift"; sub: Hub.nightLight ? Config.s.nightLightTemp + "K" : "Off"; active: Hub.nightLight; activeColor: Theme.ccTint("#ff9f45"); onClicked: Hub.toggleNightLight() }
+                CCButton { Layout.fillWidth: true; icon: "nightlight"; label: "Night Shift"; sub: Hub.nightLight ? Config.s.nightLightTemp + "K" : "Off"; active: Hub.nightLight; activeColor: Theme.orange; onClicked: Hub.toggleNightLight() }
                 CCButton { Layout.fillWidth: true; icon: "coffee"; label: "Caffeine"; sub: Hub.caffeine ? "Awake" : "Off"; active: Hub.caffeine; activeColor: Theme.ccTint(Theme.orange); onClicked: Hub.toggleCaffeine() }
                 CCButton { Layout.fillWidth: true; icon: "timer"; label: "Timer"; sub: Hub.timerActive ? Hub.fmtTime(Hub.timerLeft) : "25 min"; active: Hub.timerActive; activeColor: Theme.ccTint(Theme.orange); onClicked: Hub.timerActive ? Hub.timerToggle() : Hub.startTimer(1500) }
                 CCButton { Layout.fillWidth: true; icon: Hub.micMuted ? "mic_off" : "mic"; label: "Mic"; sub: Hub.micMuted ? "Muted" : "Live"; active: Hub.micMuted; activeColor: Theme.red; onClicked: Hub.toggleMic() }

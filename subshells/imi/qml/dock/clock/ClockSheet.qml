@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/widgets"
 import stage.services
@@ -59,7 +60,7 @@ FocusScope {
         animation: ClockStyle.motionFast.numberAnimation.createObject(this)
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: ClockStyle.radiusLarge
         color: ClockStyle.colSheet

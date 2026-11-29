@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Window
 import QtQuick.Layouts
@@ -402,7 +403,7 @@ Item {
                     color: Appearance.colors.colOnSurface
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: root.unfinishedTasks.length > 0
                     radius: Appearance.rounding.full
                     color: Appearance.colors.colPrimaryContainer
@@ -450,7 +451,7 @@ Item {
                     flickable: compactListView
                 }
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: compactItemRect
                     required property var modelData
                     width: compactListView.width
@@ -572,7 +573,7 @@ Item {
                     color: Appearance.colors.colOnSurface
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     radius: Appearance.rounding.full
                     color: Appearance.colors.colPrimaryContainer
                     implicitWidth: Math.max(20, wideCountText.implicitWidth + 10)
@@ -590,7 +591,7 @@ Item {
                 Item { Layout.fillWidth: true }
 
                 // Segmented tab toggle: Pending / Done
-                Rectangle {
+                HyperionShape.StyleRect {
                     implicitHeight: 26
                     implicitWidth: tabRow.implicitWidth + 4
                     radius: Appearance.rounding.full
@@ -695,7 +696,7 @@ Item {
                     flickable: wideListView
                 }
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: taskDelegate
                     required property var modelData
                     width: wideListView.width
@@ -751,7 +752,7 @@ Item {
                             elide: Text.ElideRight
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             visible: !!modelData.hasDate && !!modelData.date
                             implicitHeight: 18
                             implicitWidth: dateRow.implicitWidth + 8
@@ -907,7 +908,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: Appearance.rounding.small
                 color: "transparent"

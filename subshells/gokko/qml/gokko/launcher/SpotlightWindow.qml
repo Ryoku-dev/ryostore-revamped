@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,7 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
 import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
@@ -184,8 +184,10 @@ Item {
             root.popCount += (openish ? 1 : -1);
             if (openish && root.nativeBackdrop)
                 Qt.callLater(function () {
-                    spSrc.scheduleUpdate();
-                    spBlur.scheduleUpdate();
+                    if (spotWin && spotWin.openish && spSrc && spBlur) {
+                        spSrc.scheduleUpdate();
+                        spBlur.scheduleUpdate();
+                    }
                 });
         }     // keeps the window-geometry poller running while Spotlight is open
         mask: Region { item: spotWin.openish ? spotRoot : spotNoInput }
@@ -262,10 +264,10 @@ Item {
                     if (out) { clipLaunch.restart(); }
                     else { clipBack.restart(); }
                 }
-                Rectangle {
-                    anchors.fill: parent; radius: 14
-                    color: root.panelDarkMode ? Qt.rgba(0.16, 0.16, 0.18, 0.92) : Qt.rgba(0.97, 0.97, 0.98, 0.95)
-                    border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.18)
+                BarKit.StyleRect {
+                    anchors.fill: parent; radius: AuditTheme.Theme.designRadius(14, AuditTheme.Theme.cuts.mid)
+                    color: AuditTheme.Theme.surfaceContainer
+                    border.width: 1; border.color: AuditTheme.Theme.outlineVariant
                 }
                 Image {
                     visible: clipGhost.en && clipGhost.en.kind === "image"
@@ -278,7 +280,7 @@ Item {
                     anchors.fill: parent; anchors.margins: 12
                     text: clipGhost.en ? clipGhost.en.text : ""
                     wrapMode: Text.Wrap; elide: Text.ElideRight; maximumLineCount: 2
-                    color: root.panelDarkMode ? "white" : "#1d1d1f"; font.family: root.fontForWeight(Font.Normal, root.fontFamily); font.pixelSize: 13
+                    color: AuditTheme.Theme.onSurface; font.family: root.fontForWeight(Font.Normal, root.fontFamily); font.pixelSize: 13
                 }
                 SequentialAnimation {
                     id: wiggleClip; loops: Animation.Infinite
@@ -496,7 +498,7 @@ Item {
                             clip: true
                             color: panelPal.fg
                             selectionColor: root.accent
-                            selectedTextColor: "white"
+                            selectedTextColor: AuditTheme.Theme.onPrimary
                             font.family: root.fontForWeight(Font.Normal, panelPal.fam); font.pixelSize: 17
                             horizontalAlignment: /[\u0590-\u08ff]/.test(text) ? Text.AlignRight : Text.AlignLeft
                             onTextChanged: { if (!ui.spFull) { ui.spQuery = text; ui.spSel = 0; ui.armed = ""; if (text === "") { ui.spPaintQuery = ""; spResultDebounce.stop(); } else spResultDebounce.restart(); if (/^(file|find)\s+/i.test(text)) root.updateFileSearch(text.replace(/^(file|find)\s+/i, "").trim()); } }
@@ -559,11 +561,11 @@ Item {
                         width: parent.width - 16
                         height: parent.height - 16
                         clip: true
-                        Rectangle {
+                        BarKit.StyleRect {
                             y: resPanel.selIdx * 46
-                            width: parent.width; height: 46; radius: 16
+                            width: parent.width; height: 46; radius: AuditTheme.Theme.designRadius(16, AuditTheme.Theme.cuts.mid)
                             color: (resPanel.items[resPanel.selIdx] && resPanel.items[resPanel.selIdx].confirm === true
-                                    && ui.armed === resPanel.items[resPanel.selIdx].title) ? "#FF453A" : root.accent
+                                    && ui.armed === resPanel.items[resPanel.selIdx].title) ? AuditTheme.Theme.error : root.accent
                             Behavior on y { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
                             Behavior on color { ColorAnimation { duration: 120 } }
                         }
@@ -598,7 +600,7 @@ Item {
                                         anchors.centerIn: parent
                                         width: 20; height: 20
                                         kind: (rr.modelData && rr.modelData.glyph) ? rr.modelData.glyph : ""
-                                        color: rr.sel ? "white" : panelPal.fg
+                                        color: rr.sel ? AuditTheme.Theme.onPrimary : panelPal.fg
                                     }
                                 }
                                 Text {
@@ -607,7 +609,7 @@ Item {
                                     width: parent.width - 54 - 140
                                     elide: Text.ElideRight
                                     text: rr.armedNow ? I18n.tr("Press Return again to confirm") : (rr.modelData ? rr.modelData.title : "")
-                                    color: rr.sel ? "white" : panelPal.fg
+                                    color: rr.sel ? AuditTheme.Theme.onPrimary : panelPal.fg
                                     font.family: root.fontForWeight(Font.Normal, panelPal.fam); font.pixelSize: 14
                                 }
                                 Text {
@@ -615,7 +617,7 @@ Item {
                                     anchors.rightMargin: 16
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: rr.modelData ? rr.modelData.sub : ""
-                                    color: rr.sel ? Qt.rgba(1, 1, 1, 0.8) : panelPal.fg2
+                                    color: rr.sel ? AuditTheme.Theme.onPrimary : panelPal.fg2
                                     font.family: root.fontForWeight(Font.Normal, panelPal.fam); font.pixelSize: 12
                                 }
                                 MouseArea {
@@ -660,12 +662,12 @@ Item {
                         x: 20
                         width: parent.width - 40
                         height: 64
-                        Rectangle {
+                        BarKit.StyleRect {
                             id: clipChip
                             anchors.verticalCenter: parent.verticalCenter
-                            width: 34; height: 34; radius: 10
+                            width: 34; height: 34; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
                             color: root.accent
-                            Glyph { controller: spotWin.controller; anchors.centerIn: parent; width: 20; height: 20; kind: "clipboard"; color: "white" }
+                            Glyph { controller: spotWin.controller; anchors.centerIn: parent; width: 20; height: 20; kind: "clipboard"; color: AuditTheme.Theme.onPrimary }
                         }
                         Text {
                             id: clipLabel
@@ -683,7 +685,7 @@ Item {
                             clip: true
                             color: panelPal.fg
                             selectionColor: root.accent
-                            selectedTextColor: "white"
+                            selectedTextColor: AuditTheme.Theme.onPrimary
                             font.family: root.fontForWeight(Font.Normal, panelPal.fam); font.pixelSize: 24
                             onTextChanged: { if (ui.spMode === "clip") { ui.spQuery = text; ui.spSel = 0; } }
                             Keys.onPressed: event => ui.spKey(event)
@@ -724,10 +726,10 @@ Item {
                             readonly property bool sel: index === Math.min(ui.spSel, clipPanel.items.length - 1)
                             width: ListView.view.width
                             height: clipPanel.rowH
-                            Rectangle {
+                            BarKit.StyleRect {
                                 anchors.fill: parent
                                 anchors.topMargin: 2; anchors.bottomMargin: 2
-                                radius: 16
+                                radius: AuditTheme.Theme.designRadius(16, AuditTheme.Theme.cuts.mid)
                                 color: root.accent
                                 opacity: cr.sel ? 1 : 0
                                 Behavior on opacity { NumberAnimation { duration: 90 } }
@@ -736,29 +738,29 @@ Item {
                                 x: 14
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: 36; height: 36
-                                Rectangle {
+                                BarKit.StyleRect {
                                     visible: cr.modelData.kind === "text" || cr.modelData.kind === "url"
                                     anchors.fill: parent
-                                    radius: 10
+                                    radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
                                     color: cr.sel ? Qt.rgba(1, 1, 1, 0.22) : (root.panelDarkMode ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06))
                                     Glyph { controller: spotWin.controller;
                                         anchors.centerIn: parent
                                         width: 20; height: 20
                                         kind: cr.modelData.kind === "url" ? "link" : "doc"
-                                        color: cr.sel ? "white" : panelPal.fg2
+                                        color: cr.sel ? AuditTheme.Theme.onPrimary : panelPal.fg2
                                     }
                                 }
-                                Rectangle {
+                                BarKit.StyleRect {
                                     visible: cr.modelData.kind === "color"
                                     anchors.fill: parent
-                                    radius: 10
+                                    radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
                                     color: cr.modelData.kind === "color" ? cr.modelData.color : "transparent"
                                     border.width: 1; border.color: Qt.rgba(0, 0, 0, 0.25)
                                 }
                                 Item {
                                     visible: cr.modelData.kind === "image"
                                     anchors.fill: parent
-                                    Rectangle { anchors.fill: parent; radius: 10; color: root.panelDarkMode ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06) }
+                                    BarKit.StyleRect { anchors.fill: parent; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small); color: root.panelDarkMode ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06) }
                                     Image {
                                         anchors.fill: parent
                                         source: cr.modelData.kind === "image" ? cr.modelData.thumb : ""
@@ -778,7 +780,7 @@ Item {
                                         anchors.fill: parent
                                         visible: false
                                         layer.enabled: true
-                                        Rectangle { anchors.fill: parent; radius: 10; color: "black" }
+                                        BarKit.StyleRect { anchors.fill: parent; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small); color: "black" }
                                     }
                                 }
                             }
@@ -787,7 +789,7 @@ Item {
                                 width: parent.width - 62 - 56
                                 elide: Text.ElideRight
                                 text: cr.modelData ? cr.modelData.title : ""
-                                color: cr.sel ? "white" : panelPal.fg
+                                color: cr.sel ? AuditTheme.Theme.onPrimary : panelPal.fg
                                 font.family: root.fontForWeight(Font.Normal, panelPal.fam); font.pixelSize: 14
                             }
                             Text {
@@ -795,7 +797,7 @@ Item {
                                 width: parent.width - 62 - 56
                                 elide: Text.ElideRight
                                 text: cr.modelData ? cr.modelData.sub : ""
-                                color: cr.sel ? Qt.rgba(1, 1, 1, 0.8) : panelPal.fg2
+                                color: cr.sel ? AuditTheme.Theme.onPrimary : panelPal.fg2
                                 font.family: root.fontForWeight(Font.Normal, panelPal.fam); font.pixelSize: 12
                             }
                             Glyph { controller: spotWin.controller;
@@ -804,7 +806,7 @@ Item {
                                 anchors.rightMargin: 18
                                 anchors.verticalCenter: parent.verticalCenter
                                 width: 18; height: 18
-                                kind: "return"; color: "white"
+                                kind: "return"; color: AuditTheme.Theme.onPrimary
                             }
                             MouseArea {
                                 anchors.fill: parent
@@ -877,17 +879,17 @@ Item {
                                     required property string modelData
                                     width: parent.width; height: 40
                                     readonly property bool armedNow: modelData === "clear" && ui.armed === "clipclear"
-                                    Rectangle {
+                                    BarKit.StyleRect {
                                         anchors.fill: parent
-                                        radius: 14
-                                        color: cm.armedNow ? "#FF453A" : root.accent
+                                        radius: AuditTheme.Theme.designRadius(14, AuditTheme.Theme.cuts.mid)
+                                        color: cm.armedNow ? AuditTheme.Theme.error : root.accent
                                         opacity: cmMa.containsMouse ? 1 : 0
                                     }
                                     Glyph { controller: spotWin.controller;
                                         visible: cm.modelData === "auto" && root.clipAutoPaste
                                         x: 12; anchors.verticalCenter: parent.verticalCenter
                                         width: 16; height: 16
-                                        kind: "check"; color: cmMa.containsMouse ? "white" : panelPal.fg
+                                        kind: "check"; color: cmMa.containsMouse ? AuditTheme.Theme.onPrimary : panelPal.fg
                                     }
                                     Text {
                                         x: 38
@@ -895,7 +897,7 @@ Item {
                                         text: cm.modelData === "auto" ? I18n.tr("Paste Automatically")
                                               : (cm.modelData === "del" ? "Delete Selected"
                                               : (cm.armedNow ? "Click again to confirm" : "Clear History"))
-                                        color: cmMa.containsMouse ? "white" : ((cm.modelData === "clear") ? "#FF453A" : panelPal.fg)
+                                        color: cmMa.containsMouse ? AuditTheme.Theme.onPrimary : ((cm.modelData === "clear") ? AuditTheme.Theme.error : panelPal.fg)
                                         font.family: root.fontForWeight(Font.Normal, panelPal.fam); font.pixelSize: 14
                                     }
                                     MouseArea {
@@ -942,12 +944,12 @@ Item {
                         x: 20
                         width: parent.width - 40
                         height: 64
-                        Rectangle {
+                        BarKit.StyleRect {
                             id: emojiChip
                             anchors.verticalCenter: parent.verticalCenter
-                            width: 34; height: 34; radius: 10
+                            width: 34; height: 34; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
                             color: root.accent
-                            Glyph { controller: spotWin.controller; anchors.centerIn: parent; width: 20; height: 20; kind: "smile"; color: "white" }
+                            Glyph { controller: spotWin.controller; anchors.centerIn: parent; width: 20; height: 20; kind: "smile"; color: AuditTheme.Theme.onPrimary }
                         }
                         Text {
                             id: emojiLabel
@@ -965,7 +967,7 @@ Item {
                             clip: true
                             color: panelPal.fg
                             selectionColor: root.accent
-                            selectedTextColor: "white"
+                            selectedTextColor: AuditTheme.Theme.onPrimary
                             font.family: root.fontForWeight(Font.Normal, panelPal.fam); font.pixelSize: 24
                             onTextChanged: { if (ui.spMode === "emoji") { ui.spQuery = text; ui.spSel = 0; } }
                             Keys.onPressed: event => ui.spKey(event)
@@ -983,9 +985,9 @@ Item {
                                 required property string modelData
                                 required property int index
                                 width: 60; height: 36
-                                Rectangle {
+                                BarKit.StyleRect {
                                     anchors.centerIn: parent
-                                    width: 48; height: 32; radius: 12
+                                    width: 48; height: 32; radius: AuditTheme.Theme.designRadius(12, AuditTheme.Theme.cuts.small)
                                     color: root.accent
                                     opacity: (ui.emCat === tab.index && ui.spQuery.trim() === "") ? 0.9 : (tabMa.containsMouse ? 0.25 : 0)
                                     Behavior on opacity { NumberAnimation { duration: 100 } }
@@ -1033,10 +1035,10 @@ Item {
                             required property int index
                             readonly property bool sel: index === Math.min(ui.spSel, emojiPanel.items.length - 1)
                             width: emojiPanel.cell; height: emojiPanel.cell
-                            Rectangle {
+                            BarKit.StyleRect {
                                 anchors.centerIn: parent
                                 width: parent.width - 4; height: parent.height - 4
-                                radius: 14
+                                radius: AuditTheme.Theme.designRadius(14, AuditTheme.Theme.cuts.mid)
                                 color: root.accent
                                 opacity: ec.sel ? 1 : 0
                             }
@@ -1130,7 +1132,7 @@ Item {
                             clip: true
                             color: panelPal.fg
                             selectionColor: root.accent
-                            selectedTextColor: "white"
+                            selectedTextColor: AuditTheme.Theme.onPrimary
                             font.family: root.fontForWeight(Font.Normal, panelPal.fam); font.pixelSize: 24
                             onTextChanged: { if (ui.spMode === "apps") { ui.spQuery = text; ui.spSel = 0; } }
                             Keys.onPressed: event => ui.spKey(event)
@@ -1210,10 +1212,10 @@ Item {
                                                 readonly property var e: sec.modelData.apps[index]
                                                 width: appsCol.width / 5
                                                 height: 96
-                                                                                                                                                        Rectangle {
+                                                                                                                                                        BarKit.StyleRect {
                                                     anchors.fill: parent
                                                     anchors.margins: 2
-                                                    radius: 16
+                                                    radius: AuditTheme.Theme.designRadius(16, AuditTheme.Theme.cuts.mid)
                                                     color: cma.containsMouse ? panelPal.hover : "transparent"
                                                 }
                                                 Image {

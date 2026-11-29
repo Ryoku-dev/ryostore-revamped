@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../services"
 import "../.."
 import ".."
@@ -99,7 +100,7 @@ Item {
     implicitWidth: baseWidth
     implicitHeight: baseHeight
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: Appearance.rounding.large
         color: Appearance.colors.colSurfaceContainer

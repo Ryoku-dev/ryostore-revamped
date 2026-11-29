@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../services"
 import ".."
 import "../functions"
@@ -106,7 +107,7 @@ Item {
 
     Repeater {
         model: indicatorContainer.visibleCount
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             readonly property int absoluteIndex: indicatorContainer.windowStart + index
             readonly property bool isFocused: indicatorContainer.focusedIndex >= 0
                 && absoluteIndex === indicatorContainer.focusedIndex

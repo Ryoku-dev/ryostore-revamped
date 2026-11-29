@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Effects
@@ -191,11 +192,11 @@ Item {
         opacity: introMain
         transform: Translate { y: window.s(20) * (1 - introMain) }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: ThemeBackend.borderRadius
             color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-            clip: true
+            clipContent: true
 
             WallpaperBlur {
                 z: -1
@@ -221,7 +222,7 @@ Item {
                         Layout.preferredWidth: window.s(110)
                         Layout.preferredHeight: window.s(110)
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.centerIn: parent
                             width: parent.width + window.s(6)
                             height: width
@@ -248,7 +249,7 @@ Item {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.centerIn: parent
                             width: parent.width + window.s(10)
                             height: width
@@ -277,14 +278,14 @@ Item {
                             z: -1
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: centralCore
                             anchors.fill: parent
                             radius: ThemeBackend.borderRadius
                             color: coreGlass.active ? "transparent" : ThemeBackend.base
                             border.color: window.activeMute ? ThemeBackend.red : Qt.lighter(window.tabColor, 1.1)
                             border.width: coreGlass.active ? 0 : 2
-                            clip: !coreGlass.active
+                            clipContent: !coreGlass.active
                             Behavior on border.color { ColorAnimation { duration: 250 } }
 
                             GlassFill {
@@ -547,7 +548,7 @@ Item {
                             }
                         }
 
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             id: delegateRoot
                             width: contentList.width
 

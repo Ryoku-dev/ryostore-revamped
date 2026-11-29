@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../common"
 import "../common/widgets"
@@ -7,7 +8,7 @@ import "../common/widgets"
  * A text field as the timetable's event rail draws its Title row: an expressive shape
  * with the icon, a small caption, and the input under it on one filled surface.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string symbol: "title"

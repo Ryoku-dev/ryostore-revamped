@@ -1,7 +1,6 @@
 # Test Gokko independently
 
-Gokko is the only item in this migration cycle. These checks produce evidence
-for review; they do not approve the item or authorize work on another subshell.
+These checks produce evidence for review; they do not grant owner acceptance.
 
 ## Package checks
 
@@ -13,7 +12,7 @@ python3 tools/build.py subshells/gokko
 python3 tools/build.py --check
 ```
 
-The candidate is version 0.4.0. Its previous resource measurement describes
+The candidate is version 0.4.1. Its previous resource measurement describes
 0.3.5, so the last command must reject that measurement until a fresh benchmark
 is recorded. Keep downloads paused. Do not relabel the old measurement.
 
@@ -69,7 +68,7 @@ python3 subshells/gokko/tests/runtime_check.py \
 Use `--item-root /path/to/verified/payload` to test the installed payload, and
 `--quickshell /path/to/matching/qs` to select a separate development build without
 changing system packages. Optional trailing mode names select individual cases:
-`host launcher dock bar full settings mix`.
+`host launcher dock bar routing extras full settings mix`.
 
 Each case gets a private home and XDG directories. The nested compositor uses a
 private D-Bus without service activation. The test checks native layer surfaces,
@@ -100,5 +99,22 @@ workflow, personally check:
 5. Check notifications, hardware controls, display changes and capture behavior.
 6. Switch away, then remove Gokko. Fallbacks work and unrelated settings survive.
 
-Record failures before approving Gokko. Wait for the owner's explicit instruction
-before beginning the next subshell. Kairos remains pre-shipped in Ryoku.
+Record failures before accepting Gokko. Kairos remains pre-shipped in Ryoku.
+
+## Live Hyperion appearance
+
+```sh
+TMPDIR=/home/nero/.cache/ryoku-hyperion-catalogue/retained \
+  python3 subshells/gokko/tests/appearance_check.py --ryoku-root /path/to/hyperion
+```
+
+A fresh private desktop changes real shell, mode and wallpaper-palette files
+through 96 combinations: four styles, two colour sources, standard/high contrast,
+three tint levels and light/dark mode. It checks live item roles and canonical
+surfaces, then destroys all entries and checks model, layer and shared-demand
+cleanup. It accepts `--item-root` for a verified packed payload. No style
+environment override substitutes for these file changes.
+
+See [validation.md](validation.md) for this audit and
+[../screenshots/capture.json](../screenshots/capture.json) for exact scene paths,
+capture timestamps, hashes, platform sources and output files.

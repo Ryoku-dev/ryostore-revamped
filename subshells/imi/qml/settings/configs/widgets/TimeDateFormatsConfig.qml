@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../shared/common"
@@ -48,7 +49,7 @@ ContentPage {
 
     // Inline components don't share scope with the enclosing file, so everything this
     // card needs from the page (clock, expanded state) is passed in explicitly.
-    component FormatCard: Rectangle {
+    component FormatCard: HyperionShape.StyleRect {
         id: card
 
         required property string label

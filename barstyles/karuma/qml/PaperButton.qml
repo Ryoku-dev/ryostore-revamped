@@ -1,10 +1,11 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 
 // A tile: a glyph badge, a label and a detail line. Used by the menu sheet and
 // the quick settings toggles. `selected` is the "on" state (seal-tinted).
-Rectangle {
+Style.StyleRect {
     id: root
 
     property string glyph: ""
@@ -46,7 +47,7 @@ Rectangle {
     Behavior on color { enabled: root.animate; ColorAnimation { duration: 120 } }
     Behavior on border.color { enabled: root.animate; ColorAnimation { duration: 120 } }
 
-    Rectangle {
+    Style.StyleRect {
         id: badge
         anchors.left: parent.left
         anchors.leftMargin: root.px(10)

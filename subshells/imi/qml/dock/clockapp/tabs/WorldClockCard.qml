@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -11,7 +12,7 @@ import "../.."
  * animated extent that also elides the name, so nothing jumps and a long city name gets
  * its tooltip instead of pushing the time off the card. The time never hides.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property int clockIndex

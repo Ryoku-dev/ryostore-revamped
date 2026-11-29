@@ -2,7 +2,7 @@
 
 Run these from the catalogue checkout. None installs Imi on the running desktop.
 All native checks use a private HOME, private D-Bus without activation, no system
-bus, and private compositor processes. They preserve their logs in `/tmp/`.
+bus, and private compositor processes. They preserve logs beneath TMPDIR (the audit uses the retained scratch directory).
 
 ## Fast checks
 
@@ -79,3 +79,21 @@ PerfMonitorConfig and DockWorkspaceConfig. These are not certified by the
 checks above. The optional expressive media font LED Dot-Matrix.ttf is also
 absent upstream. Downloads stay paused for fresh resource measurements and
 owner testing; do not relabel old measurements as 2.1 results.
+
+## Live Hyperion appearance
+
+```sh
+TMPDIR=/home/nero/.cache/ryoku-hyperion-catalogue/retained \
+  python3 subshells/imi/tests/appearance_check.py --ryoku-root /path/to/hyperion
+```
+
+A fresh private desktop changes real shell, mode and wallpaper-palette files
+through 96 combinations: four styles, two colour sources, standard/high contrast,
+three tint levels and light/dark mode. It checks live item roles and canonical
+surfaces, then destroys all entries and checks model, layer and shared-demand
+cleanup. It accepts `--item-root` for a verified packed payload. No style
+environment override substitutes for these file changes.
+
+See [validation.md](validation.md) for this audit and
+[../screenshots/capture.json](../screenshots/capture.json) for exact scene paths,
+capture timestamps, hashes, platform sources and output files.

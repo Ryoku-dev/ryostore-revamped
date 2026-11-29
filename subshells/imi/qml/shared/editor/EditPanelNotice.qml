@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../common"
 import "../common/widgets"
@@ -8,7 +9,7 @@ import "../common/widgets"
  * cut down to a 380px column - one line of icon, one paragraph, no card inside
  * a card.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string text: ""

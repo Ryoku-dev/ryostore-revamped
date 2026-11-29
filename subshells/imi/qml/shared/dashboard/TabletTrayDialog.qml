@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.SystemTray
@@ -53,7 +54,7 @@ WindowDialog {
             values: root.trayItems
         }
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: entry
             required property SystemTrayItem modelData
 

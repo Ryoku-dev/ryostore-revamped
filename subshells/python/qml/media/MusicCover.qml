@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Effects
@@ -65,7 +66,7 @@ Item {
             width: (coverHost.artRadius * 2) + (coverHost.maxBarHeight * 2.2)
             height: width
             radius: width / 2
-            color: ThemeBackend.mauve || "#cba6f7"
+            color: ThemeBackend.mauve
             opacity: (root.targetPlayer && root.targetPlayer.isPlaying) ? (0.005 + (root.bassLevel * 0.035)) : 0.0
             scale: 0.985 + (root.bassLevel * 0.0375)
 
@@ -89,7 +90,7 @@ Item {
             width: (coverHost.artRadius * 2) + (coverHost.maxBarHeight * 1.5)
             height: width
             radius: width / 2
-            color: ThemeBackend.mauve || "#cba6f7"
+            color: ThemeBackend.mauve
             opacity: (root.targetPlayer && root.targetPlayer.isPlaying) ? (0.01 + (root.kickLevel * 0.055)) : 0.0
             scale: 0.992 + (root.kickLevel * 0.02625)
 
@@ -114,7 +115,7 @@ Item {
             height: width
             active: root.cavaRegistered
             count: root.barCount
-            color: ThemeBackend.mauve || "#cba6f7"
+            color: ThemeBackend.mauve
             mirrored: false
             curve: 1.15
             threshold: 0.0
@@ -136,13 +137,13 @@ Item {
 
             property real borderWidth: 0
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 z: -1
                 anchors.centerIn: parent
                 width: parent.width + root.s(12)
                 height: parent.height + root.s(12)
                 radius: width / 2
-                color: ThemeBackend.mauve || "#cba6f7"
+                color: ThemeBackend.mauve
                 opacity: (root.targetPlayer && root.targetPlayer.isPlaying) ? (0.35 + root.kickLevel * 0.25) : 0.0
                 Behavior on opacity { NumberAnimation { duration: 500 } }
                 layer.enabled: true
@@ -153,13 +154,13 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: vinylBase
                 anchors.fill: parent
                 radius: width / 2
-                color: ThemeBackend.surface1 || "#45475a"
+                color: ThemeBackend.surface1
                 border.width: discContainer.borderWidth
-                border.color: (root.targetPlayer && root.targetPlayer.isPlaying) ? (ThemeBackend.mauve || "#cba6f7") : (ThemeBackend.overlay0 || "#6c7086")
+                border.color: (root.targetPlayer && root.targetPlayer.isPlaying) ? (ThemeBackend.mauve) : (ThemeBackend.overlay0)
                 Behavior on border.color { ColorAnimation { duration: 500 } }
 
                 NumberAnimation on rotation {
@@ -236,11 +237,11 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: fallbackPlaceholder
                         anchors.fill: parent
                         radius: width / 2
-                        color: ThemeBackend.mantle || "#1e1e2e"
+                        color: ThemeBackend.mantle
                         opacity: (root.hasTargetPlayer && root.activeArtUrl) ? 0.0 : 1.0
                         Behavior on opacity { NumberAnimation { duration: 400 } }
 
@@ -248,11 +249,11 @@ Item {
                             anchors.centerIn: parent
                             text: "󰝚"
                             font.pixelSize: parent.width * 0.26
-                            color: ThemeBackend.overlay1 || "#7f849c"
+                            color: ThemeBackend.overlay1
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: discTinter
                         anchors.fill: parent
                         radius: width / 2
@@ -284,7 +285,7 @@ Item {
                         width: parent.width * 0.28
                         height: width
                         radius: width / 2
-                        color: ThemeBackend.crust || "#11111b"
+                        color: ThemeBackend.crust
                         opacity: 0.96
                         scale: 1.0 + (root.kickLevel * 0.0135)
                         border.width: 1.5
@@ -306,7 +307,7 @@ Item {
                             width: parent.width * 0.68
                             height: width
                             radius: width / 2
-                            color: ThemeBackend.surface2 || "#585b70"
+                            color: ThemeBackend.surface2
                             border.width: 1
                             border.color: Qt.rgba(1, 1, 1, 0.18)
 

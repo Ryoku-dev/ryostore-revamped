@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -508,7 +510,7 @@ Item {
                 }
 
                 // Search: the field fills the toolbar, filters below it.
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     visible: root.view === "search"
                     implicitHeight: 44
@@ -913,7 +915,7 @@ Item {
 
         // ── Add reminder ────────────────────────────────────────────────
         // Samsung's bottom bar: type and press Enter, or dictate.
-        Rectangle {
+        HyperionShape.StyleRect {
             id: quickBar
             Layout.fillWidth: true
             Layout.rightMargin: ClockStyle.fabSizeLarge + ClockStyle.gapLarge * 2 - ClockStyle.paneGap
@@ -1185,11 +1187,11 @@ Item {
         contentItem: RowLayout {
             spacing: 12
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.leftMargin: 10
                 implicitWidth: 38
                 implicitHeight: 38
-                radius: 19
+                radius: HyperionTheme.Theme.designRadius(19, HyperionTheme.Theme.cuts.mid)
                 color: row.colAccent
 
                 MaterialSymbol {

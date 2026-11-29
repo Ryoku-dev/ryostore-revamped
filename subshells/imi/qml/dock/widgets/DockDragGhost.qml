@@ -1,5 +1,6 @@
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Widgets
 import "../../shared/common/widgets"
@@ -56,7 +57,7 @@ Item {
         id: fixedComponent
         Item {
             anchors.fill: parent
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.centerIn: parent
                 width: Appearance.sizes.dockButtonSize
                 height: Appearance.sizes.dockButtonSize
@@ -95,7 +96,7 @@ Item {
 
             layer.enabled: true
             layer.effect: OpacityMask {
-                maskSource: Rectangle {
+                maskSource: HyperionShape.StyleRect {
                     width: ghostThumbnail.width
                     height: ghostThumbnail.height
                     radius: Appearance.rounding.small

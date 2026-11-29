@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import "../../../shared/common/functions"
@@ -553,7 +554,7 @@ ClockSheet {
     Repeater {
         model: root.draftChecklist
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: itemRow
             required property var modelData
             required property int index
@@ -629,7 +630,7 @@ ClockSheet {
     // ── Notes ───────────────────────────────────────────────────────────
     // A form row grown to hold paragraphs. Its shape changes into another while the
     // notes have focus, instead of turning.
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         Layout.topMargin: 6
         implicitHeight: Math.max(76, notesColumn.implicitHeight + 20)
@@ -719,14 +720,14 @@ ClockSheet {
         Repeater {
             model: root.draftAttachments.filter(item => item.kind === "image")
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: imageTile
                 required property var modelData
                 width: 76
                 height: 76
                 radius: ClockStyle.radiusSmall
                 color: ClockStyle.colField
-                clip: true
+                clipContent: true
 
                 StyledImage {
                     anchors.fill: parent

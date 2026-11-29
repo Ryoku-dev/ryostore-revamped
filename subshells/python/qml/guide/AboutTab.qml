@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -248,7 +249,7 @@ GuideTab {
                             { icon: "󰋊", label: I18n.t("guide.about.hardware.disk_capacity"), value: (typeof SystemInfo !== "undefined" && SystemInfo.diskTotalGb > 0) ? SystemInfo.diskUsedGb + " / " + SystemInfo.diskTotalGb + " GB" : I18n.t("guide.about.unknown") }
                         ]
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             required property var modelData
                             required property int index
 
@@ -284,7 +285,7 @@ GuideTab {
                                     buttonIcon: modelData.icon
                                     iconFontSize: rootObj.s(16)
                                     accentColor: ThemeBackend.surface0
-                                    textColor: "#ffffff"
+                                    textColor: ThemeBackend.text
                                 }
 
                                 MarqueeText {
@@ -327,7 +328,7 @@ GuideTab {
                             { icon: "󰔛", label: I18n.t("guide.about.system.uptime"), value: (typeof SystemInfo !== "undefined" && SystemInfo.uptime !== "") ? SystemInfo.uptime : I18n.t("guide.about.unknown") }
                         ]
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             required property var modelData
                             required property int index
 
@@ -363,7 +364,7 @@ GuideTab {
                                     buttonIcon: modelData.icon
                                     iconFontSize: rootObj.s(16)
                                     accentColor: ThemeBackend.surface0
-                                    textColor: "#ffffff"
+                                    textColor: ThemeBackend.text
                                 }
 
                                 MarqueeText {

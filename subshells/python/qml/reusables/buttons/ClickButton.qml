@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../"
@@ -64,11 +66,11 @@ Item {
     readonly property color displayTextColor: (glass.active && (0.2126 * textColor.r + 0.7152 * textColor.g + 0.0722 * textColor.b) < 0.5) ? ThemeBackend.text : textColor
     function withBgOpacity(c) { return Qt.rgba(c.r, c.g, c.b, c.a * root.bgOpacity); }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: btnShape
         anchors.fill: parent
         radius: root.cornerRadius
-        clip: !glass.active
+        clipContent: !glass.active
         color: glass.active ? "transparent" : root.withBgOpacity((btnMa.pressed && root.enabled) ? Qt.darker(root.accentColor, 1.28) : (root.isHoveredOrHighlighted ? Qt.darker(root.accentColor, 1.14) : root.accentColor))
         opacity: 1.0
 
@@ -154,17 +156,17 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: root.cornerRadius
-            color: "#ffffff"
+            color: AuditTheme.Theme.onSurface
             opacity: root.flashOpacity
             visible: !glass.active
             PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.margins: -2
         radius: root.cornerRadius + 2

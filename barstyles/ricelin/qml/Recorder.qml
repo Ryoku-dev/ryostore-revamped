@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Shapes
 import Quickshell.Io
@@ -194,7 +195,7 @@ PillSurface {
      * `{ label, value }`; the pill whose value equals `value` lights with a solid
      * card-top fill and cream text. Picking a pill emits `picked(value)`.
      */
-    component MiniSeg: Rectangle {
+    component MiniSeg: Style.StyleRect {
         id: seg
         property var options: []
         property var value
@@ -215,7 +216,7 @@ PillSurface {
             Repeater {
                 model: seg.options
 
-                Rectangle {
+                Style.StyleRect {
                     id: opt
                     required property var modelData
                     readonly property bool current: seg.value === modelData.value
@@ -445,7 +446,7 @@ PillSurface {
             width: parent.width
             height: stage.height + drawer.height
 
-            Rectangle {
+            Style.StyleRect {
                 id: stage
                 property bool pressActive: false
                 width: parent.width
@@ -604,7 +605,7 @@ PillSurface {
                 visible: height > 0
                 Behavior on height { NumberAnimation { duration: Motion.standard; easing.type: Motion.easeStandard } }
 
-                Rectangle {
+                Style.StyleRect {
                     anchors.fill: parent
                     radius: 13 * root.s
                     color: Theme.cardBot
@@ -686,7 +687,7 @@ PillSurface {
             width: parent.width
             height: 44 * root.s
 
-            Rectangle {
+            Style.StyleRect {
                 id: actionBar
                 anchors.fill: parent
                 radius: 14 * root.s
@@ -697,7 +698,8 @@ PillSurface {
                     GradientStop { position: 1.0; color: ScreenRec.recording ? Qt.alpha(Theme.verm, 0.16) : Qt.alpha(Theme.flameGlow, 0.09) }
                 }
 
-                ClippingRectangle {
+                Style.StyleRect {
+        clipContent: true
                     anchors.fill: parent
                     radius: actionBar.radius
                     color: "transparent"
@@ -730,7 +732,7 @@ PillSurface {
                     }
                 }
 
-                Rectangle {
+                Style.StyleRect {
                     id: stopSquare
                     anchors.left: parent.left
                     anchors.leftMargin: 18 * root.s
@@ -793,7 +795,7 @@ PillSurface {
                 }
             }
 
-            Rectangle {
+            Style.StyleRect {
                 id: chooser
                 anchors.fill: parent
                 visible: root.chooserOpen
@@ -818,7 +820,7 @@ PillSurface {
                             { kind: "window", label: "Window / Region", glyph: "video" }
                         ]
 
-                        Rectangle {
+                        Style.StyleRect {
                             id: srcTile
                             required property var modelData
                             width: (chooser.width - 12 * root.s - 6 * root.s) / 2
@@ -863,7 +865,7 @@ PillSurface {
                 }
             }
 
-            Rectangle {
+            Style.StyleRect {
                 id: screenChooser
                 anchors.fill: parent
                 visible: root.screenChooserOpen
@@ -888,7 +890,7 @@ PillSurface {
                     boundsBehavior: Flickable.StopAtBounds
                     model: ScreenRec.monitors
 
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         id: monTile
                         required property var modelData
                         width: 152 * root.s
@@ -1247,7 +1249,8 @@ PillSurface {
                     width: 108 * root.s
                     height: filmstrip.height
 
-                    ClippingRectangle {
+                    Style.StyleRect {
+        clipContent: true
                         id: thumb
                         anchors.top: parent.top
                         anchors.left: parent.left
@@ -1306,7 +1309,7 @@ PillSurface {
                         }
                     }
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.fill: thumb
                         radius: thumb.radius
                         color: "transparent"

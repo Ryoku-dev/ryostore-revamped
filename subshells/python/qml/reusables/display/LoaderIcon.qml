@@ -1,4 +1,5 @@
 import QtQuick
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../"
 import "../"
@@ -8,7 +9,7 @@ Item {
     implicitWidth: 64
     implicitHeight: 64
 
-    property color accentColor: "#89b4fa"
+    property color accentColor: HyperionTheme.Theme.primary
     property bool running: true
     property real morphSpeed: 1.0
 

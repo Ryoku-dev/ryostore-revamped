@@ -13,7 +13,7 @@ RowLayout {
     readonly property bool inApp: header.tab.selectedAppClass !== "" && !header.tab.isSettingsView
     readonly property bool showNav: !header.tab.isSettingsView
     readonly property bool compact: width < rootObj.s(640)
-    readonly property color iconText: ThemeBackend.liquidGlass ? "#ffffff" : (ThemeBackend.overlay0)
+    readonly property color iconText: ThemeBackend.liquidGlass ? ThemeBackend.text : (ThemeBackend.overlay0)
 
     Layout.fillWidth: true
     Layout.preferredHeight: rootObj.s(36)
@@ -31,7 +31,7 @@ RowLayout {
         buttonIcon: "󰁍"
         iconFontSize: rootObj.s(16)
         accentColor: ThemeBackend.surface0
-        textColor: ThemeBackend.liquidGlass ? "#ffffff" : (isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.subtext0)
+        textColor: ThemeBackend.liquidGlass ? ThemeBackend.text : (isHoveredOrHighlighted ? ThemeBackend.text : ThemeBackend.subtext0)
         onClicked: {
             if (header.tab.isSettingsView) header.tab.isSettingsView = false;
             else header.tab.clearSelectedApp();
@@ -91,7 +91,7 @@ RowLayout {
         buttonIcon: "󰅁"
         iconFontSize: rootObj.s(15)
         accentColor: ThemeBackend.surface0
-        textColor: ThemeBackend.liquidGlass ? "#ffffff" : (isHoveredOrHighlighted ? ThemeBackend.text : header.iconText)
+        textColor: ThemeBackend.liquidGlass ? ThemeBackend.text : (isHoveredOrHighlighted ? ThemeBackend.text : header.iconText)
         onClicked: header.tab.changeDay(header.tab.isWeekView && !header.inApp ? -7 : -1)
     }
 
@@ -145,7 +145,7 @@ RowLayout {
         buttonIcon: "󰅂"
         iconFontSize: rootObj.s(15)
         accentColor: ThemeBackend.surface0
-        textColor: ThemeBackend.liquidGlass ? "#ffffff" : (isHoveredOrHighlighted ? ThemeBackend.text : header.iconText)
+        textColor: ThemeBackend.liquidGlass ? ThemeBackend.text : (isHoveredOrHighlighted ? ThemeBackend.text : header.iconText)
         onClicked: header.tab.changeDay(header.tab.isWeekView && !header.inApp ? 7 : 1)
     }
 
@@ -157,7 +157,7 @@ RowLayout {
         buttonIcon: "󰒓"
         iconFontSize: rootObj.s(16)
         accentColor: header.tab.isSettingsView ? ThemeBackend.mauve : ThemeBackend.surface0
-        textColor: header.tab.isSettingsView ? ThemeBackend.crust : (ThemeBackend.liquidGlass ? "#ffffff" : (isHoveredOrHighlighted ? ThemeBackend.text : header.iconText))
+        textColor: header.tab.isSettingsView ? ThemeBackend.crust : (ThemeBackend.liquidGlass ? ThemeBackend.text : (isHoveredOrHighlighted ? ThemeBackend.text : header.iconText))
         onClicked: header.tab.isSettingsView = !header.tab.isSettingsView
     }
 }

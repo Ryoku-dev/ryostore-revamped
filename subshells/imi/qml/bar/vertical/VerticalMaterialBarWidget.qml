@@ -2,6 +2,7 @@ import "../../shared/common"
 import "../../shared/common/widgets"
 import "../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 Item {
@@ -61,7 +62,7 @@ Item {
         sourceComponent: secondarySource
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pill
         anchors.centerIn: parent
         width: root.implicitWidth
@@ -105,7 +106,7 @@ Item {
 
     Component {
         id: primaryWrapper
-        Rectangle {
+        HyperionShape.StyleRect {
             color: Appearance.colors.colPrimary
             radius: Appearance.rounding.full
             implicitWidth: pill.width - root.primaryPadding

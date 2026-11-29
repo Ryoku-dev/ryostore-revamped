@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
@@ -32,7 +33,7 @@ ClockSettingsSection {
         onClicked: root.options[key] = !root.options[key]
     }
 
-    component Panel: Rectangle {
+    component Panel: HyperionShape.StyleRect {
         default property alias content: panelFlow.data
         Layout.fillWidth: true
         implicitHeight: panelFlow.implicitHeight + ClockStyle.gapLarge * 2
@@ -235,7 +236,7 @@ ClockSettingsSection {
     /// A background colour to pick. The chosen one stretches from a dot into a pill around a
     /// check: the fill itself marks it, no outline (the category sheet's swatches morph
     /// their silhouette instead, so the two pickers don't repeat one trick).
-    component Swatch: Rectangle {
+    component Swatch: HyperionShape.StyleRect {
         id: swatchItem
         property string swatch: ""
         readonly property color fill: swatchItem.swatch.length > 0 ? swatchItem.swatch : ClockStyle.colSurfaceHighest

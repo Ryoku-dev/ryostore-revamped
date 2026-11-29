@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../"
@@ -13,7 +15,7 @@ Item {
     property int currentIndex: 0
 
     property color accentColor: ThemeBackend.blue
-    property color baseColor: "#1affffff"
+    property color baseColor: AuditTheme.Theme.surfaceContainer
     property color textColor: ThemeBackend.text
     property color activeTextColor: ThemeBackend.crust
 
@@ -111,12 +113,12 @@ Item {
     property real bgOpacity: 1.0
     function withBgOpacity(c) { return Qt.rgba(c.r, c.g, c.b, c.a * root.bgOpacity); }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgShape
         anchors.fill: parent
         radius: root.cornerRadius
         color: ThemeBackend.liquidGlass ? "transparent" : root.withBgOpacity(root.baseColor)
-        clip: !baseGlass.active
+        clipContent: !baseGlass.active
         opacity: root.enabled ? 1.0 : 0.5
 
         Behavior on color { ColorAnimation { duration: 150 } }
@@ -241,7 +243,7 @@ Item {
                         bottomLeftRadius: optionItem.index === 0 ? root.cornerRadius : root.smallRadius
                         topRightRadius: optionItem.index === root.options.length - 1 ? root.cornerRadius : root.smallRadius
                         bottomRightRadius: optionItem.index === root.options.length - 1 ? root.cornerRadius : root.smallRadius
-                        color: (root.currentIndex === optionItem.index || optionGlass.active) ? "transparent" : (optionMa.containsMouse ? "#1affffff" : "transparent")
+                        color: (root.currentIndex === optionItem.index || optionGlass.active) ? "transparent" : (optionMa.containsMouse ? Qt.alpha(ThemeBackend.text, 0.1) : "transparent")
                         Behavior on color { ColorAnimation { duration: 250 } }
 
                         GlassFill {
@@ -302,10 +304,10 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: root.cornerRadius
-            color: "#ffffff"
+            color: AuditTheme.Theme.onSurface
             opacity: root.flashOpacity
             visible: !baseGlass.active
             z: 2

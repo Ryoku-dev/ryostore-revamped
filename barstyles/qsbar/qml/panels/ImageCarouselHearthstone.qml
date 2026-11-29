@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Shapes
 import Quickshell
@@ -636,7 +637,7 @@ PanelWindow {
                     }
                 }
                 // "current" marker
-                Rectangle {
+                Style.StyleRect {
                     visible: card.entry && card.entry.current === true
                     width: 9; height: 9; radius: 4.5
                     x: 14; y: 14; z: 5
@@ -676,7 +677,7 @@ PanelWindow {
             Repeater {
                 model: (panel.selMeta && panel.selMeta.palette.length > 0)
                        ? panel.selMeta.palette.split(",") : []
-                delegate: Rectangle {
+                delegate: Style.StyleRect {
                     required property var modelData
                     width: 13; height: 13; radius: 6.5
                     color: modelData

@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls
 import Quickshell.Widgets
@@ -216,7 +217,8 @@ Item {
                     fallback: root.crit ? "warning" : "notifications"
                     fallbackColor: root.crit ? Theme.red : Theme.accent
                 }
-                ClippingRectangle {
+                Style.StyleRect {
+        clipContent: true
                     visible: root.avatar
                     anchors.fill: parent
                     radius: width / 2
@@ -230,13 +232,13 @@ Item {
                         sourceSize.height: 96
                     }
                 }
-                Rectangle {
+                Style.StyleRect {
                     visible: root.avatar && appIco.ok
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
                     anchors.margins: -4
                     width: 20; height: 20; radius: 6
-                    color: Theme.dark ? "#2c2c2e" : "#ffffff"
+                    color: Theme.fill2
                     AppIcon { anchors.centerIn: parent; size: 16; source: root.icon }
                 }
             }
@@ -285,7 +287,7 @@ Item {
                             opacity: meta.chevOn ? 0 : 1
                             Behavior on opacity { NumberAnimation { duration: 140 } }
                         }
-                        Rectangle {
+                        Style.StyleRect {
                             id: chev
                             visible: opacity > 0.01
                             opacity: meta.chevOn ? 1 : 0
@@ -329,7 +331,8 @@ Item {
             }
 
             // image attachment (iOS puts it on the right)
-            ClippingRectangle {
+            Style.StyleRect {
+        clipContent: true
                 id: thumbBox
                 visible: root.thumb
                 anchors.right: parent.right
@@ -348,13 +351,13 @@ Item {
         }
 
         // macOS-style close button
-        Rectangle {
+        Style.StyleRect {
             visible: opacity > 0.01
             opacity: !root.bare && hov.hovered && !root.leaving && !root.revealed ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 150 } }
             x: -7; y: -7
             width: 22; height: 22; radius: 11
-            color: Theme.dark ? "#3a3a3c" : "#f2f2f7"
+            color: Theme.fill2
             border.width: 0.5
             border.color: Theme.sep
             Icon { anchors.centerIn: parent; text: "close"; size: 13; weight: 700; color: Theme.fg2 }
@@ -412,7 +415,7 @@ Item {
                 onActiveFocusChanged: Notifs.replying = activeFocus
                 onAccepted: send.go()
             }
-            Rectangle {
+            Style.StyleRect {
                 id: send
                 anchors.right: parent.right
                 anchors.rightMargin: 5
@@ -457,7 +460,7 @@ Item {
                         required property int index
                         width: actCol.width
                         height: 44
-                        Rectangle {
+                        Style.StyleRect {
                             anchors.fill: parent
                             anchors.margins: 4
                             radius: 14

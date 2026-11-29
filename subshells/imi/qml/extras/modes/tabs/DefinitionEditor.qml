@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -430,7 +431,7 @@ Rectangle {
             visible: root.hasDef
 
             // ── Header card ─────────────────────────────────────────────
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: header
                 Layout.fillWidth: true
                 Layout.columnSpan: column.columns
@@ -476,7 +477,7 @@ Rectangle {
                                 colSymbol: root.isActive ? header.color : ModeUi.onAccent(root.colorKey)
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors {
                                     right: parent.right
                                     bottom: parent.bottom
@@ -541,7 +542,7 @@ Rectangle {
                                         nameField.text = root.def?.name ?? "";
                                 }
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     anchors.fill: parent
                                     z: -1
                                     radius: ClockStyle.radiusSmall
@@ -605,7 +606,7 @@ Rectangle {
 
             // Running with stale actions: offer the restart instead of silently
             // re-applying under the user.
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.columnSpan: column.columns
                 Layout.topMargin: -ClockStyle.gap

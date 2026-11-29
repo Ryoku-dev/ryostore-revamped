@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Ryoku.Ui.Singletons
@@ -27,7 +28,7 @@ Item {
     }
 
     // count badge - top-right, theme red with high-contrast text
-    Rectangle {
+    Style.StyleRect {
         visible: root.notifCount > 0
         width: Math.max(12, badgeTxt.implicitWidth + 6)
         height: 12

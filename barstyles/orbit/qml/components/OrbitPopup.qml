@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import shell.services
 
@@ -201,7 +202,7 @@ Item {
     // Dock: the panel is visually part of the route, not a detached card
     // -------------------------------------------------------------------------
 
-    Rectangle {
+    Style.StyleRect {
         id: body
 
         x: 0
@@ -229,7 +230,7 @@ Item {
         )
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: dock
 
         x:

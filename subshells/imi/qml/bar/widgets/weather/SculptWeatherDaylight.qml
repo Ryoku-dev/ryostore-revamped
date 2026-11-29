@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Shapes
 import "../../../shared/common"
 import "../../../shared/common/functions"
@@ -50,7 +52,7 @@ Item {
     implicitWidth: root.vertical ? root.thickness : root.arcWidth + (labels.visible ? labels.implicitWidth + 6 : tempOnly.implicitWidth + 6)
     implicitHeight: root.vertical ? root.thickness + tempOnly.implicitHeight + 2 : root.thickness
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.margins: -2
         radius: Appearance.rounding.scale === 0 ? 0 : Math.min(width, height) / 2
@@ -144,12 +146,12 @@ Item {
             y: root.horizon - root.dayRy * Math.sin(angle) - height / 2
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             readonly property real angle: Math.PI * root.animatedP
             visible: root.night
             width: 8
             height: 8
-            radius: 4
+            radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
             color: root.tones.colBare
             x: root.cx + root.rx * Math.cos(angle) - width / 2
             y: root.horizon + root.nightRy * Math.sin(angle) - height / 2

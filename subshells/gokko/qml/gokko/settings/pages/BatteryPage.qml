@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -7,7 +9,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
-import shell.services as Ryoku
 import "../../lib/I18n.js" as I18n
 import "../../lib/Fonts.js" as Fonts
 import gokko as MacParts
@@ -54,18 +55,18 @@ Column {
             Row {
                 spacing: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     width: 120
                     height: 10
-                    radius: 5
+                    radius: AuditTheme.Theme.designRadius(5, AuditTheme.Theme.cuts.small)
                     color: pal.track
                     anchors.verticalCenter: parent.verticalCenter
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: parent.width * batPane.pct / 100
                         height: parent.height
-                        radius: 5
-                        color: batPane.pct <= 20 && !batPane.charging ? "#FF453A" : "#30D158"
+                        radius: AuditTheme.Theme.designRadius(5, AuditTheme.Theme.cuts.small)
+                        color: batPane.pct <= 20 && !batPane.charging ? AuditTheme.Theme.error : AuditTheme.Theme.primary
                     }
 
                 }

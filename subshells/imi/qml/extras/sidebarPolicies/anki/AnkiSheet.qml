@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -11,7 +12,7 @@ import "../../../shared/clock"
  * scrolling body of form rows, and the footer actions. Enters with a fade and a short
  * rise; Esc closes.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string title: ""

@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import "../kit"
@@ -158,7 +160,7 @@ Item {
 
     // one widget as a lane row: its glyph (or initial), its label, and its own
     // switch. Dimmed while hidden, a bone plate while selected.
-    component WRow: Rectangle {
+    component WRow: Style.StyleRect {
         id: wrow
         property string wid: ""
         property string section: ""
@@ -170,7 +172,7 @@ Item {
         width: parent ? parent.width : 0
         height: page.tk ? page.tk.rowH - 6 : 34
         radius: Tokens.radius
-        color: wrow.sel ? Tokens.bone : (rma.containsMouse ? Tokens.tint5 : "transparent")
+        color: wrow.sel ? PlatformStyle.Theme.inverseSurface : (rma.containsMouse ? PlatformStyle.Theme.frameBg : "transparent")
         Behavior on color { ColorAnimation { duration: Tokens.snap } }
 
         IconText {
@@ -180,7 +182,7 @@ Item {
             anchors.leftMargin: page.tk ? page.tk.gap / 2 : 6
             anchors.verticalCenter: parent.verticalCenter
             text: wrow.glyph
-            color: wrow.sel ? Tokens.inkOnBone : (wrow.shown ? Tokens.inkDim : Tokens.inkFaint)
+            color: wrow.sel ? PlatformStyle.Theme.inverseOnSurface : (wrow.shown ? PlatformStyle.Theme.onSurfaceVariant : PlatformStyle.Theme.outline)
             font.pixelSize: Tokens.fBody
         }
         UiText {
@@ -192,7 +194,7 @@ Item {
             width: Tokens.fBody
             horizontalAlignment: Text.AlignHCenter
             text: Widgets.initialFor(page.labelOf(wrow.wid))
-            color: wrow.sel ? Tokens.inkOnBone : (wrow.shown ? Tokens.inkDim : Tokens.inkFaint)
+            color: wrow.sel ? PlatformStyle.Theme.inverseOnSurface : (wrow.shown ? PlatformStyle.Theme.onSurfaceVariant : PlatformStyle.Theme.onSurfaceVariant)
             font.family: Tokens.mono
             font.pixelSize: Tokens.fSmall
             font.weight: Font.DemiBold
@@ -204,7 +206,7 @@ Item {
             anchors.rightMargin: page.tk ? page.tk.gap / 2 : 6
             anchors.verticalCenter: parent.verticalCenter
             text: I18n.tr(page.labelOf(wrow.wid))
-            color: wrow.sel ? Tokens.inkOnBone : (wrow.shown ? Tokens.ink : Tokens.inkFaint)
+            color: wrow.sel ? PlatformStyle.Theme.inverseOnSurface : (wrow.shown ? PlatformStyle.Theme.onSurface : PlatformStyle.Theme.onSurfaceVariant)
             font.family: Tokens.ui
             font.pixelSize: Tokens.fSmall
             elide: Text.ElideRight
@@ -246,7 +248,7 @@ Item {
             spacing: page.tk ? page.tk.gap / 2 : 6
             UiText {
                 text: lane.caption
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fTiny
                 font.letterSpacing: Tokens.trackMark
@@ -254,20 +256,20 @@ Item {
             }
             UiText {
                 text: "" + lane.ids.length
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fTiny
                 opacity: 0.7
             }
         }
 
-        Rectangle {
+        Style.StyleRect {
             width: lane.width
             height: Math.max(page.tk ? page.tk.rowH : 40, laneCol.implicitHeight + (page.tk ? page.tk.gap : 12))
             radius: Tokens.radius
-            color: Tokens.paperLift
+            color: PlatformStyle.Theme.surfaceContainerLow
             border.width: Tokens.border
-            border.color: Tokens.line
+            border.color: PlatformStyle.Theme.outlineVariant
 
             Column {
                 id: laneCol
@@ -289,7 +291,7 @@ Item {
                 anchors.centerIn: parent
                 visible: lane.ids.length === 0
                 text: I18n.tr("empty")
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fTiny
             }
@@ -367,13 +369,13 @@ Item {
             Entrance {
                 width: page.colW
                 index: 2
-                Rectangle {
+                Style.StyleRect {
                     width: page.colW
                     height: stripRow.implicitHeight + (page.tk ? page.tk.gap * 2 : 24)
                     radius: Tokens.radius
                     color: "transparent"
                     border.width: Tokens.border
-                    border.color: Tokens.line
+                    border.color: PlatformStyle.Theme.outlineVariant
 
                     Row {
                         id: stripRow
@@ -391,7 +393,7 @@ Item {
                             UiText {
                                 width: parent.width
                                 text: page.selEntry ? I18n.tr(page.selEntry.label) : I18n.tr("Pick a widget")
-                                color: page.selEntry ? Tokens.ink : Tokens.inkFaint
+                                color: page.selEntry ? PlatformStyle.Theme.onSurface : PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.ui
                                 font.pixelSize: Tokens.fRow
                                 font.weight: Font.DemiBold
@@ -403,7 +405,7 @@ Item {
                                     ? ((page.selEntry.kind === "plugin" ? I18n.tr("Plugin") : I18n.tr("Built-in"))
                                        + (page.selEntry.gloss ? "  " + page.selEntry.gloss : ""))
                                     : I18n.tr("Then move it up, down, or across a lane")
-                                color: Tokens.inkFaint
+                                color: PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.ui
                                 font.pixelSize: Tokens.fSmall
                                 elide: Text.ElideRight
@@ -461,18 +463,18 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            color: page.tk ? Qt.rgba(Tokens.ink.r, Tokens.ink.g, Tokens.ink.b, 0.32) : Qt.rgba(0, 0, 0, 0.38)
+            color: page.tk ? Qt.rgba(PlatformStyle.Theme.onSurface.r, PlatformStyle.Theme.onSurface.g, PlatformStyle.Theme.onSurface.b, 0.32) : Qt.rgba(0, 0, 0, 0.38)
             MouseArea { anchors.fill: parent; onClicked: page.pickerOpen = false }
         }
 
-        Rectangle {
+        Style.StyleRect {
             anchors.centerIn: parent
             width: Math.min(page.width - (page.tk ? page.tk.pad * 2 : 40), page.tk ? page.tk.contentW : 640)
             height: Math.min(page.height - (page.tk ? page.tk.pad * 2 : 40), pickerCol.implicitHeight + (page.tk ? page.tk.pad * 2 : 40))
             radius: Tokens.radius
-            color: Tokens.paperLift
+            color: PlatformStyle.Theme.surfaceContainerLow
             border.width: Tokens.border
-            border.color: Tokens.lineStrong
+            border.color: PlatformStyle.Theme.outline
 
             MouseArea { anchors.fill: parent; onClicked: {} }   // eat clicks inside
 
@@ -494,7 +496,7 @@ Item {
                         width: parent.width
                         UiText {
                             text: I18n.tr("ADD WIDGET")
-                            color: Tokens.inkMuted
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.mono
                             font.pixelSize: Tokens.fMicro
                             font.letterSpacing: Tokens.trackMark
@@ -503,7 +505,7 @@ Item {
                         Item { width: parent.width - 200; height: 1 }
                         UiText {
                             text: "\u5f15\u5165"
-                            color: Tokens.inkFaint
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.jp
                             font.pixelSize: Tokens.fSmall
                         }
@@ -515,13 +517,13 @@ Item {
                     PickGroup { caption: I18n.tr("PLUGINS"); pool: page.barPlugins() }
 
                     // the open door: the store, for widgets that are not installed.
-                    Rectangle {
+                    Style.StyleRect {
                         width: parent.width
                         height: page.tk ? page.tk.rowH : 40
                         radius: Tokens.radius
-                        color: storeMa.containsMouse ? Tokens.tint5 : "transparent"
+                        color: storeMa.containsMouse ? PlatformStyle.Theme.frameBg : "transparent"
                         border.width: Tokens.border
-                        border.color: Tokens.line
+                        border.color: PlatformStyle.Theme.outlineVariant
                         Behavior on color { ColorAnimation { duration: Tokens.snap } }
                         Row {
                             anchors.left: parent.left
@@ -531,13 +533,13 @@ Item {
                             IconText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "storefront"
-                                color: Tokens.inkDim
+                                color: PlatformStyle.Theme.onSurfaceVariant
                                 font.pixelSize: Tokens.fBody
                             }
                             UiText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: I18n.tr("GET MORE IN RYOSTORE")
-                                color: storeMa.containsMouse ? Tokens.ink : Tokens.inkDim
+                                color: storeMa.containsMouse ? PlatformStyle.Theme.onSurface : PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.mono
                                 font.pixelSize: Tokens.fTiny
                                 font.letterSpacing: Tokens.trackLabel
@@ -548,7 +550,7 @@ Item {
                             anchors.rightMargin: page.tk ? page.tk.gap : 12
                             anchors.verticalCenter: parent.verticalCenter
                             text: "\u276f"
-                            color: Tokens.inkFaint
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.mono
                             font.pixelSize: Tokens.fTiny
                         }
@@ -581,7 +583,7 @@ Item {
             spacing: page.tk ? page.tk.gap / 2 : 6
             UiText {
                 text: pg.caption
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fTiny
                 font.letterSpacing: Tokens.trackMark
@@ -589,7 +591,7 @@ Item {
             }
             UiText {
                 text: "" + pg.pool.length
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fTiny
                 opacity: 0.7
@@ -602,22 +604,22 @@ Item {
             leftPadding: page.tk ? page.tk.gap : 12
             text: pg.caption === I18n.tr("PLUGINS") ? I18n.tr("No bar plugins installed yet.")
                                                     : I18n.tr("Every built-in is already on the bar.")
-            color: Tokens.inkFaint
+            color: PlatformStyle.Theme.onSurfaceVariant
             font.family: Tokens.ui
             font.pixelSize: Tokens.fSmall
         }
 
         Repeater {
             model: pg.pool
-            delegate: Rectangle {
+            delegate: Style.StyleRect {
                 id: prow
                 required property var modelData
                 width: pg.width
                 height: page.tk ? page.tk.rowH + (prow.modelData.desc ? page.tk.gap : 0) : 48
                 radius: Tokens.radius
-                color: prowMa.containsMouse ? Tokens.tint5 : "transparent"
+                color: prowMa.containsMouse ? PlatformStyle.Theme.frameBg : "transparent"
                 border.width: Tokens.border
-                border.color: Tokens.line
+                border.color: PlatformStyle.Theme.outlineVariant
                 Behavior on color { ColorAnimation { duration: Tokens.snap } }
 
                 IconText {
@@ -627,7 +629,7 @@ Item {
                     anchors.leftMargin: page.tk ? page.tk.gap : 12
                     anchors.verticalCenter: parent.verticalCenter
                     text: Widgets.glyphFor(prow.modelData.id)
-                    color: Tokens.inkDim
+                    color: PlatformStyle.Theme.onSurfaceVariant
                     font.pixelSize: Tokens.fRow
                 }
                 Column {
@@ -642,7 +644,7 @@ Item {
                         UiText {
                             anchors.verticalCenter: parent.verticalCenter
                             text: I18n.tr(prow.modelData.label)
-                            color: Tokens.ink
+                            color: PlatformStyle.Theme.onSurface
                             font.family: Tokens.ui
                             font.pixelSize: Tokens.fBody
                         }
@@ -650,7 +652,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             text: UiPreferences.text(prow.modelData.gloss || "", "")
                                 + (prow.modelData.category ? "  " + String(prow.modelData.category).toUpperCase() : "")
-                            color: Tokens.inkFaint
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.jp
                             font.pixelSize: Tokens.fTiny
                         }
@@ -659,7 +661,7 @@ Item {
                         visible: !!prow.modelData.desc
                         width: parent.width
                         text: I18n.tr(prow.modelData.desc || "")
-                        color: Tokens.inkMuted
+                        color: PlatformStyle.Theme.onSurfaceVariant
                         font.family: Tokens.ui
                         font.pixelSize: Tokens.fSmall
                         elide: Text.ElideRight
@@ -671,7 +673,7 @@ Item {
                     anchors.rightMargin: page.tk ? page.tk.gap : 12
                     anchors.verticalCenter: parent.verticalCenter
                     text: "+"
-                    color: prowMa.containsMouse ? Tokens.ink : Tokens.inkFaint
+                    color: prowMa.containsMouse ? PlatformStyle.Theme.onSurface : PlatformStyle.Theme.onSurfaceVariant
                     font.family: Tokens.ui
                     font.pixelSize: Tokens.fRow
                 }

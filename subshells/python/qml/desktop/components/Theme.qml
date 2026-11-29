@@ -4,8 +4,8 @@ import shell.services as Ryoku
 import Ryoku.Ui.Singletons as Ui
 
 QtObject {
-    readonly property color brand: "#e2342a"
-    readonly property color gold: "#d9a441"
+    readonly property color brand: Ryoku.Theme.primary
+    readonly property color gold: Ryoku.Theme.tertiary
     readonly property color accent: Ryoku.Theme.primary
     readonly property color bone: Ui.Tokens.bone
     readonly property color inkOnBone: Ui.Tokens.inkOnBone

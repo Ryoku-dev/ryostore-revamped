@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -179,7 +180,7 @@ Item {
     Component {
         id: slabVariant
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: slab
 
             readonly property real inset: Math.round(root.thickness * (root.vertical ? 0.16 : 0.26))
@@ -249,14 +250,14 @@ Item {
                 anchors.bottomMargin: Math.round(slab.inset * 0.5)
                 implicitHeight: slab.railThickness
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: Appearance.rounding.full
                     color: slab.colContent
                     opacity: 0.24
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: slabRailFill
                     height: parent.height
                     width: parent.width * Math.max(0, Math.min(1, root.minuteProgress))
@@ -302,14 +303,14 @@ Item {
                 implicitWidth: root.vertical ? meterRoot.railLength : meterRoot.railThickness
                 implicitHeight: root.vertical ? meterRoot.railThickness : meterRoot.railLength
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: Appearance.rounding.full
                     color: theme.colBare
                     opacity: 0.2
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: meterFill
                     readonly property real fraction: Math.max(0, Math.min(1, root.minuteProgress))
 

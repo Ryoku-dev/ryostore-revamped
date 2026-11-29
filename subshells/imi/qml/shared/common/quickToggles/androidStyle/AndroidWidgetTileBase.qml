@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../.."
 import "../.."
 import "QuickToggleCatalog.js" as QuickToggleCatalog
@@ -115,7 +116,7 @@ Item {
     }
 
     // ── The surface ──────────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: visualButton
         width: editableItem.resizing ? editableItem.previewWidth : root.width
         height: editableItem.resizing ? editableItem.previewHeight : root.height

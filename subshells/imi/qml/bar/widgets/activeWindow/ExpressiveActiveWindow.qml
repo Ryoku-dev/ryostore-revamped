@@ -3,6 +3,7 @@ import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -226,14 +227,14 @@ Item {
         colorMode: Config.options.bar.activeWindow.colorMode
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.margins: 4
         radius: Appearance.rounding.full
         color: "transparent"
         border.color: root.containsMouse ? palette.colBackgroundHover : palette.colBackground
         border.width: 2
-        clip: true
+        clipContent: true
 
         Item {
             id: incomingWrapper

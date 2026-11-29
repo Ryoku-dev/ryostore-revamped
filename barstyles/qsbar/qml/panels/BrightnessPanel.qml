@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -68,7 +69,7 @@ PanelWindow {
         runner.running = true
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 280
         height: col.implicitHeight + 24
@@ -133,12 +134,12 @@ PanelWindow {
                     color: root.seal
                     font.family: root.mono; font.pixelSize: 11; font.weight: Font.Medium
                 }
-                Rectangle {
+                Style.StyleRect {
                     id: track
                     anchors.bottom: parent.bottom
                     width: parent.width; height: 8; radius: 4
                     color: root.fillActive
-                    Rectangle {
+                    Style.StyleRect {
                         width: parent.width * briPanel.percent / 100
                         height: parent.height; radius: 4; color: root.seal
                         Behavior on width { NumberAnimation { duration: 150 } }
@@ -162,7 +163,7 @@ PanelWindow {
             Row {
                 width: parent.width
                 spacing: 8
-                Rectangle {
+                Style.StyleRect {
                     id: btnDown
                     width: root.evenW((parent.width - 8) / 2); height: 28; radius: root.panelButtonRadius
                     color: _dn.containsMouse ? root.fillHover : root.fillIdle
@@ -181,7 +182,7 @@ PanelWindow {
                         onClicked: briPanel.runStep(false)
                     }
                 }
-                Rectangle {
+                Style.StyleRect {
                     id: btnUp
                     width: root.evenW((parent.width - 8) / 2); height: 28; radius: root.panelButtonRadius
                     color: _up.containsMouse ? root.fillHover : root.fillIdle

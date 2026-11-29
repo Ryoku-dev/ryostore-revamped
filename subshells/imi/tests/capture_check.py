@@ -23,18 +23,19 @@ def main():
     args=parser.parse_args()
     item=args.item_root.resolve()
     output=args.output.resolve();output.mkdir(parents=True,exist_ok=True)
-    artifacts={}
+    artifacts=json.loads((output/"capture.json").read_text()).get("artifacts",{}) if (output/"capture.json").is_file() else {}
     for mode in args.modes or list(STATES):
         with ImiDesktop(args.ryoku_root,item,geometry=(1920,1080)) as desktop:
             print("Artifacts:",desktop.root,flush=True)
             artifacts[mode]=str(desktop.root)
-            env=desktop.home(mode)
+            env={k:v for k,v in desktop.home(mode).items() if not k.startswith("LITHIC_")}
             env["IMI_CAPTURE_WALLPAPER"]=str(args.wallpaper.resolve())
             case=Path(env["HOME"]).parent
             config=Path(env["XDG_CONFIG_HOME"])/"ryoku"
             (config/"subshells/imi").mkdir(parents=True)
             (config/"subshells/imi/config.json").write_text('{}')
-            (config/"shell.json").write_text(json.dumps({"barStyle":"imi" if mode!="dock" else "orpheus","subshell":"imi" if mode=="subshell" else "","dock":{"enabled":True,"design":"ii","autohide":False,"pinned":["firefox","kitty","org.kde.dolphin","steam"],"ii":{"showOverviewButton":True,"showPinButton":True}}}))
+            (config/"shell.json").write_text(json.dumps({"theme":{"design":"lithic","colours":"ryoku","contrast":"standard","tint":"off"},"barStyle":"imi" if mode!="dock" else "orpheus","subshell":"imi" if mode=="subshell" else "","dock":{"enabled":True,"design":"ii","autohide":False,"pinned":["firefox","kitty","org.kde.dolphin","steam"],"ii":{"showOverviewButton":True,"showPinButton":True}}}))
+            (config/"matugen.json").write_text(json.dumps({"mode":"dark"}))
             desktop.run(["gsettings","set","org.gnome.desktop.interface","icon-theme","Papirus-Dark"],env=env)
             qml=case/"shell.qml"
             source=Path(__file__).with_name("capture.qml").read_text()

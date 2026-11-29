@@ -1,9 +1,10 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../"
 import "../../../reusables"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: editor
     required property var tab
     readonly property var rootObj: tab.rootObj
@@ -41,7 +42,7 @@ Rectangle {
                 buttonIcon: "󰒓"
                 iconFontSize: rootObj.s(16)
                 accentColor: ThemeBackend.surface0
-                textColor: "#ffffff"
+                textColor: ThemeBackend.text
             }
 
             ColumnLayout {

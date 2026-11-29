@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 
 /*
@@ -78,7 +79,7 @@ Item {
         }
 
         // Levels sit together on one raised card.
-        Rectangle {
+        Style.StyleRect {
             visible: root.anySlider
             width: parent.width
             implicitHeight: levels.implicitHeight + 2 * root.px(10)

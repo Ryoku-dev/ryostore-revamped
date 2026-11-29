@@ -2,6 +2,7 @@ import ".."
 import "../functions"
 import "../../services"
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects 
 import Quickshell.Services.Mpris
@@ -136,7 +137,7 @@ Item {
                         font: lyricText.font
                         horizontalAlignment: lyricText.horizontalAlignment
                         wrapMode: lyricText.wrapMode
-                        color: Appearance.m3colors.darkmode ? "#22ffffff" : "#22000000"
+                        color: Qt.alpha(AuditTheme.Theme.onSurface, 0.13)
                         opacity: isCurrent ? 1.0 : 0.4
 
                         layer.enabled: isCurrent

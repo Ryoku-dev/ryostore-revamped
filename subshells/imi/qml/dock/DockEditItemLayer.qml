@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "."
 
 /**
@@ -23,7 +24,7 @@ Item {
 
     // The plate: the item reads as picked up while hovered or while its menu
     // is open. A fill, never a ring.
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: Appearance.rounding.normal
         color: Appearance.colors.colPrimaryContainer

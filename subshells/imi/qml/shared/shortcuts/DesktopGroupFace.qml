@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../common"
 import "../common/widgets"
 
@@ -25,7 +26,7 @@ Item {
     readonly property bool round: root.material || root.shape === "circle"
     readonly property real mosaicIcon: root.width * (root.round ? 0.31 : 0.36)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         visible: !root.material
         radius: root.shape === "circle" ? width / 2

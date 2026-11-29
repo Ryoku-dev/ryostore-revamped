@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -90,13 +91,13 @@ MouseArea {
     implicitWidth: !root.shown ? 0 : (root.vertical ? Appearance.sizes.verticalBarWidth : root.pillLength + 8)
     implicitHeight: !root.shown ? 0 : (root.vertical ? root.pillLength + 8 : Appearance.sizes.baseBarHeight)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pill
 
         anchors.centerIn: parent
         radius: Appearance.rounding.full
         color: Appearance.colors.colTertiary
-        clip: true
+        clipContent: true
 
         width: root.vertical ? root.pillThickness : root.pillLength
         height: root.vertical ? root.pillLength : root.pillThickness

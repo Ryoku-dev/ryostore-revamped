@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -125,12 +126,12 @@ Column {
                 "type": "clock",
                 "name": I18n.tr("Clock"),
                 "hint": I18n.tr("Analog clock face"),
-                "styles": [["liquid", I18n.tr("Liquid Glass")], ["light", I18n.tr("Light")], ["dark", I18n.tr("Dark")]]
+                "styles": [["liquid", I18n.tr("Liquid Glass")], ["normal", I18n.tr("Normal")]]
             }, {
                 "type": "player",
                 "name": I18n.tr("Player"),
                 "hint": I18n.tr("Now Playing with controls and lyrics"),
-                "styles": [["liquid", I18n.tr("Liquid Glass")], ["light", I18n.tr("Light")], ["dark", I18n.tr("Dark")]]
+                "styles": [["liquid", I18n.tr("Liquid Glass")], ["normal", I18n.tr("Normal")]]
             }, {
                 "type": "image",
                 "name": I18n.tr("Image"),
@@ -423,10 +424,10 @@ Column {
             title: I18n.tr("City")
             subtitle: I18n.tr("For example: Riyadh, Dubai, London")
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: 210
                 height: 26
-                radius: 6
+                radius: Ryoku.Theme.designRadius(6, Ryoku.Theme.cuts.small)
                 color: pal.ctrl
                 border.width: 1
                 border.color: pal.cardBorder

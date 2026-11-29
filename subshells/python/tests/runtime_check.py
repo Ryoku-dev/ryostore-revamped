@@ -46,7 +46,7 @@ def main():
             log = case / "qs.log"
             qs = desktop.shell_process([args.quickshell, "-p", str(qml), "--no-color"], log, env=env)
             try:
-                desktop.wait(lambda: "PYTHON_READY" in log.read_text() or "PYTHON_FAIL" in log.read_text(), qs, "Python entries did not load; see " + str(log))
+                desktop.wait(lambda: "PYTHON_READY" in log.read_text() or "PYTHON_FAIL" in log.read_text(), qs, "Python entries did not load; see " + str(log), seconds=120)
                 if "PYTHON_FAIL" in log.read_text():
                     raise RuntimeError("Native assertion failed; see " + str(log))
                 if mode in ("launcher", "full", "mixed"):

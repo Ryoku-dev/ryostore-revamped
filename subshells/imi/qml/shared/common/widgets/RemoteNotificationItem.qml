@@ -5,6 +5,7 @@ import "."
 import "../functions"
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -465,7 +466,7 @@ Item {
 
                     layer.enabled: true
                     layer.effect: OpacityMask {
-                        maskSource: Rectangle {
+                        maskSource: HyperionShape.StyleRect {
                             width: actionsFlickable.width
                             height: actionsFlickable.height
                             radius: Appearance.rounding.small
@@ -539,7 +540,7 @@ Item {
                                 visible: root.hasReply
                                 spacing: 6
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: replyBg
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 36

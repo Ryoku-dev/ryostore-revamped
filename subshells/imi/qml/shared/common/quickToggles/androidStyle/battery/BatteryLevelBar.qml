@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../../.."
 import "../../.."
 import "../../../functions"
@@ -33,13 +34,13 @@ Item {
     readonly property real fillLength: root.level <= 0 ? 0
         : Math.max(root.barRadius * 2, root.span * Math.max(0, Math.min(1, root.level)))
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.barRadius
         color: root.trackColor
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: fill
 
         x: 0
@@ -71,7 +72,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.centerIn: parent
             width: root.vertical ? Math.round(fill.width * 0.30) : Math.max(2, Math.round(root.thickness * 0.05))
             height: root.vertical ? Math.max(2, Math.round(root.thickness * 0.05)) : Math.round(fill.height * 0.30)

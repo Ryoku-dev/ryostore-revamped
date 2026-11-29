@@ -4,6 +4,7 @@ import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -344,7 +345,7 @@ Item {
         : Appearance.sizes.barHeight
 
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pill
         anchors.centerIn: parent
         color: "transparent"
@@ -654,7 +655,7 @@ Item {
                                 }
                                 Repeater {
                                     model: Math.min(slotItem.appToplevels.length, 3)
-                                    delegate: Rectangle {
+                                    delegate: HyperionShape.StyleRect {
                                         required property int index
                                         readonly property int topCount: slotItem.appToplevels.length
                                         readonly property bool isSingleActive: slotItem.appActive && topCount === 1
@@ -867,7 +868,7 @@ Item {
                                 }
                                 Repeater {
                                     model: Math.min(activeSlot.activeToplevels.length, 3)
-                                    delegate: Rectangle {
+                                    delegate: HyperionShape.StyleRect {
                                         required property int index
                                         readonly property int topCount: activeSlot.activeToplevels.length
                                         readonly property bool isSingleActive: activeSlot.appIsActive && topCount === 1
@@ -1021,7 +1022,7 @@ Item {
                             constraintSize: Qt.size(240, 150)
                             layer.enabled: true
                             layer.effect: OpacityMask {
-                                maskSource: Rectangle {
+                                maskSource: HyperionShape.StyleRect {
                                     width: screencopyView.width
                                     height: screencopyView.height
                                     radius: Appearance.rounding.small

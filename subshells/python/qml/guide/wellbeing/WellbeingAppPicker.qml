@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../../"
@@ -53,14 +54,14 @@ Item {
         color: Qt.alpha(ThemeBackend.crust, 0.55)
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: card
         anchors.centerIn: parent
         width: Math.min(parent.width - rootObj.s(32), rootObj.s(480))
         height: Math.min(parent.height - rootObj.s(32), rootObj.s(70) + rootObj.s(48) * 6 + rootObj.s(56))
         radius: ThemeBackend.borderRadius <= 16 ? ThemeBackend.borderRadius * 1.5 : 24
         color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-        clip: true
+        clipContent: true
         scale: picker.active ? 1.0 : 0.94
         Behavior on scale { NumberAnimation { duration: 280; easing.type: Easing.OutBack; easing.overshoot: 1.1 } }
 
@@ -112,10 +113,10 @@ Item {
                     active: appList.moving
                     width: rootObj.s(4)
                     policy: ScrollBar.AsNeeded
-                    contentItem: Rectangle { implicitWidth: rootObj.s(4); radius: rootObj.s(2); color: ThemeBackend.surface2 }
+                    contentItem: HyperionShape.StyleRect { implicitWidth: rootObj.s(4); radius: rootObj.s(2); color: ThemeBackend.surface2 }
                 }
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: row
                     required property var modelData
                     readonly property bool isSelected: picker.selectedClass === modelData.class
@@ -131,13 +132,13 @@ Item {
                         anchors.rightMargin: rootObj.s(8)
                         spacing: rootObj.s(8)
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             Layout.preferredWidth: rootObj.s(28)
                             Layout.preferredHeight: rootObj.s(28)
                             Layout.alignment: Qt.AlignVCenter
                             radius: Math.round(rootObj.s(28) * 0.28)
                             color: row.isSelected ? Qt.tint(ThemeBackend.surface0, Qt.alpha(ThemeBackend.mauve, 0.2)) : ThemeBackend.surface0
-                            clip: true
+                            clipContent: true
 
                             Image {
                                 id: rowIcon

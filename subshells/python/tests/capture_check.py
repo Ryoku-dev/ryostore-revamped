@@ -8,7 +8,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
 from ryostore_tools.desktop import Desktop
 
-STATES = {"subshell":["desktop","quick-actions","launcher","settings"], "bar":["desktop","network","volume"], "dock":["desktop","app-menu","compact"], "launcher":["applications","search","calculator"]}
+STATES = {"subshell":["desktop","quick-actions","launcher","settings"], "bar":["desktop","calendar","volume"], "dock":["desktop","app-menu","compact"], "launcher":["applications","search","calculator"]}
 SETTINGS_CAPTURE_RULE = '''window-rule {
     match app-id="^org[.]quickshell$" title="^Settings$"
     focus-ring { off; }
@@ -31,7 +31,7 @@ def frame_settings(desktop, qs, env):
         current = settings_window()
         return current and current["is_floating"] and current["layout"]["window_size"] == [1400, 880]
     desktop.wait(fully_open, qs, "Settings window remained tiled or clipped")
-    desktop.run(["wtype", "-k", "Down", "-k", "Down", "-k", "Down", "-k", "Down", "-s", "200"], env=env)
+    desktop.run(["wtype", "-M", "ctrl", "-k", "Tab", "-s", "150", "-k", "Tab", "-s", "150", "-k", "Tab", "-s", "150", "-k", "Tab", "-m", "ctrl", "-s", "300"], env=env)
 
 
 def main():
@@ -45,17 +45,18 @@ def main():
     item = Path(__file__).resolve().parents[1]
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
-    artifacts = {}
+    artifacts=json.loads((output/"capture.json").read_text()).get("artifacts",{}) if (output/"capture.json").is_file() else {}
     for mode in args.modes or list(STATES):
         with Desktop(args.ryoku_root, item, geometry=(1920,1080), compositor_config=SETTINGS_CAPTURE_RULE) as desktop:
             print("Artifacts:", desktop.root, flush=True)
             artifacts[mode] = str(desktop.root)
-            env = desktop.home(mode)
+            env = {k:v for k,v in desktop.home(mode).items() if not k.startswith("LITHIC_")}
             env.update(PYTHON_CAPTURE_WALLPAPER=str(args.wallpaper.resolve()), QS_DISABLE_DMABUF="1")
             case = Path(env["HOME"]).parent
             configs = Path(env["XDG_CONFIG_HOME"]) / "ryoku"
             configs.mkdir(parents=True)
-            (configs / "shell.json").write_text(json.dumps({"barStyle":"python" if mode in ("bar","subshell") else "orpheus", "subshell":"python" if mode == "subshell" else "", "dock":{"enabled":True,"design":"python","autohide":False,"size":52,"pinned":["firefox","kitty","org.kde.dolphin","steam"]}, "python":{"general":{"quickactions":True},"theme":{"preset":"Mocha"},"bar":{"left":["left","workspaces"],"center":["timedate"],"right":["wifi","vol","bat"]}}}))
+            (configs / "shell.json").write_text(json.dumps({"theme":{"design":"lithic","colours":"ryoku","contrast":"standard","tint":"off"},"barStyle":"python" if mode in ("bar","subshell") else "orpheus", "subshell":"python" if mode == "subshell" else "", "dock":{"enabled":True,"design":"python","autohide":False,"size":52,"pinned":["firefox","kitty","org.kde.dolphin","steam"]}, "python":{"general":{"quickactions":True},"theme":{"preset":"Mocha"},"bar":{"left":["left","workspaces"],"center":["timedate"],"right":["wifi","vol","bat"]}}}))
+            (configs / "matugen.json").write_text(json.dumps({"mode":"dark"}))
             desktop.run(["gsettings", "set", "org.gnome.desktop.interface", "icon-theme", "Papirus-Dark"], env=env)
             qml = case / "shell.qml"
             names = ["full","bar","dock","launcher"] if mode == "subshell" else [mode]
@@ -65,13 +66,19 @@ def main():
             log = case / "qs.log"
             qs = desktop.shell_process([args.quickshell, "-p", str(qml), "--no-color"], log, env=env)
             try:
-                desktop.wait(lambda: "PYTHON_CAPTURE_READY" in log.read_text(), qs, "Capture failed; see " + str(log))
+                desktop.wait(lambda: "PYTHON_CAPTURE_READY" in log.read_text(), qs, "Capture failed; see " + str(log), seconds=120)
                 group = output / mode
                 group.mkdir(exist_ok=True)
                 for state in STATES[mode]:
+                    if mode == "subshell" and state == "launcher":
+                        desktop.run(["wtype", "-k", "Escape", "-s", "200", "-k", "Escape"], env=env)
+                        time.sleep(.5)
                     action = "launcher" if mode == "launcher" else state
                     desktop.run([args.quickshell, "ipc", "-p", str(qml), "call", "python-capture", "state", action], env=env)
-                    time.sleep(1.5)
+                    if state == "quick-actions":
+                        window = desktop.run(["xdotool", "search", "--name", "niri"]).stdout.splitlines()[0]
+                        desktop.run(["xdotool", "mousemove", "--window", window, "100", "500"])
+                    time.sleep(6 if state == "quick-actions" else 4 if state == "calendar" else 1.5)
                     if state == "settings":
                         frame_settings(desktop, qs, env)
                         time.sleep(.5)
@@ -80,7 +87,7 @@ def main():
                         desktop.run(["wtype", "fire" if state == "search" else "12*7"], env=env)
                         time.sleep(.5)
                     region = None
-                    if mode == "bar": region = {"desktop":"0,0 1920x90", "network":"1100,0 820x800", "volume":"1420,0 500x720"}[state]
+                    if mode == "bar": region = {"desktop":"0,0 1920x90", "calendar":"240,0 1440x620", "volume":"1420,0 500x720"}[state]
                     if mode == "dock": region = "740,620 440x460" if state == "app-menu" else "780,850 380x230"
                     if mode == "launcher": region = "540,0 840x460" if state == "applications" else "540,0 840x190"
                     desktop.screenshot(group / (state + ".png"), region)

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Shapes
 import Quickshell
 import Quickshell.Io
@@ -791,7 +792,7 @@ PanelWindow {
         }
 
         // What the mode is and how to leave it, in the corner it least covers.
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             anchors.bottomMargin: root.trayBottomMargin

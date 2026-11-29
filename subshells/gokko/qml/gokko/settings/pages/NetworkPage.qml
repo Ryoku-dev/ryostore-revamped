@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -7,7 +9,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
-import shell.services as Ryoku
 import "../../lib/I18n.js" as I18n
 import "../../lib/Fonts.js" as Fonts
 import gokko as MacParts
@@ -84,11 +85,11 @@ Column {
                 })[modelData.type] || modelData.dev
                 subtitle: (up ? I18n.tr("Connected") : I18n.tr("Not Connected")) + (modelData.con !== "" ? " · " + modelData.con : "") + (modelData.ip !== "" ? " · " + modelData.ip : "")
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     width: 10
                     height: 10
-                    radius: 5
-                    color: parent.up ? "#30D158" : pal.text3
+                    radius: AuditTheme.Theme.designRadius(5, AuditTheme.Theme.cuts.small)
+                    color: parent.up ? AuditTheme.Theme.primary : pal.text3
                 }
 
             }

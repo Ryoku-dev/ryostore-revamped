@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import "Singletons"
 
@@ -33,7 +34,7 @@ Item {
         onHoveredChanged: if (srow.surface) srow.surface.reportRowHover(srow, hovered)
     }
 
-    Rectangle {
+    Style.StyleRect {
         anchors.fill: parent
         anchors.topMargin: 3 * srow.s
         anchors.bottomMargin: 3 * srow.s

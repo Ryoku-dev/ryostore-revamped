@@ -4,6 +4,7 @@ import "../../../../shared/services"
 import "../../../../shared/common"
 import "../../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 /**
@@ -55,7 +56,7 @@ Item {
             Behavior on colSymbol { ColorAnimation { duration: 150 } }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.preferredHeight: root.shapeSize
             Layout.alignment: Qt.AlignVCenter

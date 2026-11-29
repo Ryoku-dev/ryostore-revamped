@@ -153,7 +153,7 @@ Singleton {
         id: cdTimer
         interval: 1000
         repeat: true
-        running: false
+        running: Runtime.barUsers > 0 && (false)
         onTriggered: {
             root.countdown -= 1;
             if (root.countdown <= 0) {
@@ -510,7 +510,7 @@ Singleton {
 
     Timer {
         interval: 1000
-        running: root.recording || root.recorderOpen
+        running: Runtime.barUsers > 0 && (root.recording || root.recorderOpen)
         repeat: true
         onTriggered: if (!pollProc.running) pollProc.running = true
     }

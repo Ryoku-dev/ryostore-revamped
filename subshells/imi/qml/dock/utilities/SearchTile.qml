@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../.."
 import stage.services
@@ -49,7 +50,7 @@ UtilityTile {
     }
 
     // ── Wide: a search bar ──────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         visible: tile.wide && tile.background
         radius: height / 2

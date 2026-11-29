@@ -6,6 +6,7 @@ import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
 import "../../modes"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 /**
@@ -83,7 +84,7 @@ WindowDialog {
                     }
                     spacing: 10
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         implicitWidth: 36
                         implicitHeight: 36
                         radius: Appearance.rounding.full
@@ -133,7 +134,7 @@ WindowDialog {
         Repeater {
             model: Modes.routineRuns
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: runChip
                 required property var modelData
                 readonly property var routine: Modes.routineById(runChip.modelData.id)
@@ -197,7 +198,7 @@ WindowDialog {
                 GlobalStates.modesOpen = true;
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 color: "transparent"
                 border.width: 1

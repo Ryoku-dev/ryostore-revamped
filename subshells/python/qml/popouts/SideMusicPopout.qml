@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -345,7 +346,7 @@ PanelWindow {
             fragmentShader: "file://" + Caching.assetsPath + "/shaders/ui/corner_cutout.frag.qsb"
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: menuBox
             anchors.fill: parent
             color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
@@ -355,7 +356,7 @@ PanelWindow {
             topRightRadius: (flatCorners && (sideMusicPopout.isSideBar ? sideMusicPopout.alignRight : !sideMusicPopout.alignBottom)) ? 0 : sideMusicPopout.cornerRadius
             bottomLeftRadius: (flatCorners && (sideMusicPopout.isSideBar ? !sideMusicPopout.alignRight : sideMusicPopout.alignBottom)) ? 0 : sideMusicPopout.cornerRadius
             bottomRightRadius: (flatCorners && (sideMusicPopout.isSideBar ? sideMusicPopout.alignRight : sideMusicPopout.alignBottom)) ? 0 : sideMusicPopout.cornerRadius
-            clip: true
+            clipContent: true
 
             WallpaperBlur {
                 z: -1

@@ -9,6 +9,8 @@
 // put it at  assets/linux-logo.svg  (or .png)  and it is used instead.
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Effects
 import Quickshell
@@ -126,29 +128,29 @@ Scope {
         QtObject {
             id: pal
             readonly property bool dark: root.darkMode
-            readonly property color bg: dark ? Qt.rgba(0.17, 0.17, 0.18, 0.97) : Qt.rgba(0.88, 0.87, 0.86, 0.97)
-            readonly property color text: dark ? "#F5F5F7" : "#1D1D1F"
-            readonly property color text2: dark ? Qt.rgba(1, 1, 1, 0.55) : Qt.rgba(0, 0, 0, 0.5)
-            readonly property color text3: dark ? Qt.rgba(1, 1, 1, 0.38) : Qt.rgba(0, 0, 0, 0.42)
-            readonly property color border: dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(0, 0, 0, 0.18)
-            readonly property color edgeOuter: dark ? Qt.rgba(0, 0, 0, 0.55) : Qt.rgba(0, 0, 0, 0.40)     // thin dark line on the outside
-            readonly property color edgeInner: dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(1, 1, 1, 0.65)      // soft highlight just inside it
+            readonly property color bg: AuditTheme.Theme.surface
+            readonly property color text: AuditTheme.Theme.onSurface
+            readonly property color text2: AuditTheme.Theme.onSurfaceVariant
+            readonly property color text3: AuditTheme.Theme.onSurfaceVariant
+            readonly property color border: AuditTheme.Theme.outlineVariant
+            readonly property color edgeOuter: AuditTheme.Theme.outlineVariant
+            readonly property color edgeInner: AuditTheme.Theme.outlineVariant
             function lightBorder(active, c) { return active ? Qt.darker(c, dark ? 1.12 : 1.22) : "transparent"; }
-            readonly property color lightOff: dark ? Qt.rgba(1, 1, 1, 0.2) : Qt.rgba(0, 0, 0, 0.15)
-            readonly property color btn: dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.75)
-            readonly property color btnDown: dark ? Qt.rgba(1, 1, 1, 0.2) : Qt.rgba(1, 1, 1, 0.5)
+            readonly property color lightOff: AuditTheme.Theme.surfaceContainerHighest
+            readonly property color btn: AuditTheme.Theme.surfaceContainerHigh
+            readonly property color btnDown: AuditTheme.Theme.secondaryContainer
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: frame
             anchors.fill: parent
-            radius: 18
+            radius: AuditTheme.Theme.designRadius(18, AuditTheme.Theme.cuts.mid)
             color: pal.bg
             border.width: 1; border.color: pal.edgeOuter
-            clip: true
+            clipContent: true
 
             // inner highlight: together with the outer line this is the two-tone edge macOS windows have
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent; anchors.margins: 1
                 radius: frame.radius - 1
                 color: "transparent"
@@ -168,9 +170,9 @@ Scope {
                     spacing: 8
                     Repeater {
                         model: [{ c: "#FF5F57", on: true }, { c: "#FEBC2E", on: false }, { c: "#28C840", on: false }]
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             required property var modelData
-                            width: 14; height: 14; radius: 7
+                            width: 14; height: 14; radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
                             color: (modelData.on && (win.active || tl.containsMouse)) ? modelData.c : pal.lightOff
                             border.width: 1; border.color: pal.lightBorder(modelData.on && (win.active || tl.containsMouse), modelData.c)
                             Canvas {
@@ -225,10 +227,10 @@ Scope {
                         smooth: true; mipmap: true
                     }
                     // last resort: a plain terminal window
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.centerIn: parent
                         visible: !userLogo.visible && !distroImg.visible
-                        width: 108; height: 78; radius: 9
+                        width: 108; height: 78; radius: AuditTheme.Theme.designRadius(9, AuditTheme.Theme.cuts.small)
                         color: "transparent"
                         border.width: 4; border.color: pal.text2
                         Text { anchors.centerIn: parent; text: ">_"; font.family: Fonts.forWeight((true ? Font.Bold : Font.Normal), root.fam); font.pixelSize: 30; font.bold: true; color: pal.text2 }
@@ -302,9 +304,9 @@ Scope {
                 // ── More Info… ──
                 Item {
                     width: parent.width; height: 24
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.centerIn: parent
-                        width: moreTxt.implicitWidth + 30; height: 24; radius: 7
+                        width: moreTxt.implicitWidth + 30; height: 24; radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
                         color: moreMa.pressed ? pal.btnDown : pal.btn
                         border.width: 1; border.color: pal.border
                         Text { id: moreTxt; anchors.centerIn: parent; text: I18n.tr("More Info\u2026"); color: pal.text; font.family: root.fontForWeight(Font.Normal, root.fam); font.pixelSize: 12 }

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Controls
@@ -30,7 +31,7 @@ Item {
 
     readonly property var timerEntries: TimerState.entries
     readonly property bool isTimerActive: timerEntries.length > 0
-    readonly property color greenColor: (typeof ThemeBackend !== "undefined" && ThemeBackend.green !== undefined) ? ThemeBackend.green : Qt.rgba(166/255, 227/255, 161/255, 1.0)
+    readonly property color greenColor: ThemeBackend.green
 
     readonly property bool hasActiveContent: isRecording || isTimerActive
 
@@ -82,7 +83,7 @@ Item {
                     NumberAnimation { duration: 250 }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: recDot
                     width: barWindow ? barWindow.cs(root.isCompact ? 8 : 10) : (root.isCompact ? 8 : 10)
                     height: barWindow ? barWindow.cs(root.isCompact ? 8 : 10) : (root.isCompact ? 8 : 10)

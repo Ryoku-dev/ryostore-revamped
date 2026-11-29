@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import Ryoku.Ui.Singletons
 
 // Stage sheets can be narrower than desktop menus, so the label and readout
@@ -68,24 +70,24 @@ Item {
         height: 26
         anchors.verticalCenter: parent.verticalCenter
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width
             height: 2
-            radius: 1
+            radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
             color: Theme.line
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: Math.round(parent.width * sld.frac)
                 height: parent.height
-                radius: 1
+                radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                 color: Theme.ink
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             width: 12
             height: 12
-            radius: 6
+            radius: HyperionTheme.Theme.designRadius(6, HyperionTheme.Theme.cuts.small)
             anchors.verticalCenter: parent.verticalCenter
             x: Math.max(0, Math.round((track.width - width) * sld.frac))
             color: Theme.surface

@@ -1,3 +1,4 @@
+import shell.services as Platform
 import QtQuick
 import Quickshell
 import shell.services
@@ -19,6 +20,7 @@ Item {
   }
 
   onActiveChanged: {
+    AudioBars.setActive(root, active)
     if (!active) {
       barHeights = []
       settling = true
@@ -49,8 +51,8 @@ Item {
   property var barHeights: []
   property var barColors: []
 
-  property color startColor: "#ffffff"
-  property color endColor: Qt.rgba(1, 1, 1, 0.70)
+  property color startColor: Platform.Theme.onSurface
+  property color endColor: Qt.alpha(Platform.Theme.onSurface, 0.70)
 
   readonly property real springStiffness: 1400
   readonly property real riseDamping: 40
@@ -139,7 +141,7 @@ Item {
   Component.onCompleted: {
     initColors()
     ensureSpringState()
-    AudioBars.setActive(root, true)
+    AudioBars.setActive(root, root.active)
     pullLevels()
   }
 

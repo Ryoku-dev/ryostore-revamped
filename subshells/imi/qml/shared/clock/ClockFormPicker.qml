@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../common"
 import "../common/widgets"
@@ -7,7 +8,7 @@ import "../common/widgets"
  * A row that opens something: the timetable rail's Date / Calendar row. The shape morphs
  * under the pointer, and the chevron turns down while what it opened is showing below.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string symbol: ""

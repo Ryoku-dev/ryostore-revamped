@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.UPower
@@ -103,12 +104,12 @@ Item {
         return I18n.t("syspanel.battery.left_time", { hours: h, mins: m });
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgContainer
         anchors.fill: parent
         color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.borderRadius
-        clip: true
+        clipContent: true
 
         WallpaperBlur {
             z: -1

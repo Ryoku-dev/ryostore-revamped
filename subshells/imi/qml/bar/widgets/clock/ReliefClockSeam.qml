@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import Qt5Compat.GraphicalEffects
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -87,7 +88,7 @@ Item {
         anchors.fill: parent
         visible: false
 
-        Rectangle {
+        HyperionShape.StyleRect {
             x: root.vertical ? Math.round((root.width - root.ruleWeight) / 2) : 0
             y: root.vertical ? 0 : Math.round((root.height - root.ruleWeight) / 2)
             width: root.vertical ? root.ruleWeight : root.width

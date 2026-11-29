@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import "../../../shared/services"
@@ -88,7 +89,7 @@ Item {
                 spacing: ClockStyle.gapSmall
 
                 // ── Hero ────────────────────────────────────────────────
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: hero
                     Layout.fillWidth: true
                     implicitHeight: heroColumn.implicitHeight + ClockStyle.cardPadding * 2
@@ -222,7 +223,7 @@ Item {
                 }
 
                 // ── Sync banners ────────────────────────────────────────
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     visible: Anki.syncConflict
                     implicitHeight: conflictColumn.implicitHeight + ClockStyle.gapLarge * 2
@@ -263,7 +264,7 @@ Item {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     visible: Anki.syncError.length > 0
                     implicitHeight: errorRow.implicitHeight + ClockStyle.gap * 2

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -460,7 +461,7 @@ Item {
                                 }
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 visible: (clockRow.modelData.tz || "") !== "" && !clockRow.searchFailed && !clockRow.isSearching && clockRow.modelData.name !== ""
                                 Layout.preferredHeight: 40
                                 Layout.preferredWidth: Math.max(tzChipText.implicitWidth + 24, 60)

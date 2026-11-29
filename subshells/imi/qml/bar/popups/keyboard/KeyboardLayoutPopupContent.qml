@@ -4,6 +4,7 @@ import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -107,7 +108,7 @@ ColumnLayout {
     }
 
     // ── Hero: the layout in use ─────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: hero
 
         Layout.fillWidth: true
@@ -172,7 +173,7 @@ ColumnLayout {
                     visible: content.activeVariant.length > 0 || content.activeSignature.length > 0
                     spacing: 10
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: content.activeVariant.length > 0
                         implicitWidth: variantText.implicitWidth + 18
                         implicitHeight: variantText.implicitHeight + 6

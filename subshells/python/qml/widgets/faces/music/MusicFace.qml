@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
@@ -98,7 +99,7 @@ Item {
         return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgContainer
         anchors.fill: parent
         color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
@@ -150,7 +151,7 @@ Item {
             anchors.fill: parent
             anchors.margins: root.dynMargin
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: artRect
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter

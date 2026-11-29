@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Shapes
 import gokko as MacParts
@@ -135,7 +136,7 @@ Item {
         maskEnabled: true
         maskSource: artMask
     }
-    Rectangle {   // hairline around the art
+    HyperionShape.StyleRect {   // hairline around the art
         anchors.fill: parent
         radius: art.r
         color: "transparent"

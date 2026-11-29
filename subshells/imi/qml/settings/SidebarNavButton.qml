@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../shared/common"
 import "../shared/common/widgets"
@@ -106,14 +108,14 @@ Item {
         spacing: 12
 
         // Circle icon container
-        Rectangle {
+        HyperionShape.StyleRect {
             id: iconCircle
             implicitWidth: 36
             implicitHeight: 36
             radius: width / 2
             Layout.alignment: Qt.AlignVCenter
 
-            color: isActive ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(Appearance.colors.colOnLayer2.r, Appearance.colors.colOnLayer2.g, Appearance.colors.colOnLayer2.b, 0.10)
+            color: isActive ? Qt.alpha(AuditTheme.Theme.onPrimary, 0.18) : Qt.rgba(Appearance.colors.colOnLayer2.r, Appearance.colors.colOnLayer2.g, Appearance.colors.colOnLayer2.b, 0.10)
 
             Behavior on color {
                 animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)

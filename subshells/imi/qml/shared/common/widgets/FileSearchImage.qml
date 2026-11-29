@@ -4,10 +4,11 @@ import "../../services"
 import "../functions"
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Io
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     property string imagePath: ""
     property real maxWidth
@@ -29,7 +30,7 @@ Rectangle {
 
     layer.enabled: true
     layer.effect: OpacityMask {
-        maskSource: Rectangle {
+        maskSource: HyperionShape.StyleRect {
             width: image.width
             height: image.height
             radius: root.radius

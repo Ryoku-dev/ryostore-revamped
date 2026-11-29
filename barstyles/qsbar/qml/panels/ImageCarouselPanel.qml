@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -566,7 +567,7 @@ PanelWindow {
                 // hairline frame; the photo is clipped to the rounded INNER shape
                 // (ClippingRectangle = AA shader mask) so its corners round to match
                 // the frame instead of poking out square. radius 5 = concentric (8 - 3px).
-                Rectangle {
+                Style.StyleRect {
                     id: frame
                     anchors.fill: parent
                     radius: 8
@@ -575,7 +576,8 @@ PanelWindow {
                     border.color: item.focused ? root.seal : root.sep
                     Behavior on border.color { ColorAnimation { duration: 180 } }
 
-                    ClippingRectangle {
+                    Style.StyleRect {
+        clipContent: true
                         anchors.fill: parent
                         anchors.margins: 3
                         radius: 5
@@ -616,7 +618,7 @@ PanelWindow {
                 }
 
                 // "current" marker - seal dot on the active theme/wallpaper
-                Rectangle {
+                Style.StyleRect {
                     visible: item.entry && item.entry.current === true
                     width: 8; height: 8; radius: 4
                     x: 9; y: 9; z: 5
@@ -672,7 +674,7 @@ PanelWindow {
             Repeater {
                 model: (panel.selMeta && panel.selMeta.palette.length > 0)
                        ? panel.selMeta.palette.split(",") : []
-                delegate: Rectangle {
+                delegate: Style.StyleRect {
                     required property var modelData
                     width: 13; height: 13; radius: 6.5
                     color: modelData

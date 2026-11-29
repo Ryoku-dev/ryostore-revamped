@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import "Singletons"
 
@@ -128,7 +129,7 @@ PillSurface {
             radius: 1.5 * root.s
             color: Theme.threadBg
 
-            Rectangle {
+            Style.StyleRect {
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom

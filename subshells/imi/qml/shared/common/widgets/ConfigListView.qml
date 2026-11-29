@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQml.Models
 
@@ -8,7 +9,7 @@ import "../../services"
 import ".."
 import "."
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     Layout.fillWidth: true

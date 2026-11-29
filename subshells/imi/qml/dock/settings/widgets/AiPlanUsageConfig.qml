@@ -4,6 +4,7 @@ import "../../../shared/common/widgets"
 import stage.services
 import "../.."
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 ContentPage {
@@ -203,7 +204,7 @@ ContentPage {
             text: Translation.tr("Each provider automatically shows the quota windows it publishes. Antigravity model pools are separate stops; OpenRouter always shows remaining credits regardless of the percentage setting.")
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: 78
             radius: Appearance.rounding.normal
@@ -335,7 +336,7 @@ ContentPage {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 implicitHeight: 46
                 radius: Appearance.rounding.small
@@ -356,7 +357,7 @@ ContentPage {
         Repeater {
             model: ["chatgpt", "claude", "antigravity", "zai", "kimi", "opencode", "openrouter"]
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 required property string modelData
 
                 Layout.fillWidth: true

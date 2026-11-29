@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import "Singletons"
 
@@ -9,7 +10,7 @@ import "Singletons"
  * `picked(value)`; selection keys off the source value, never a child's effective
  * visibility. The host passes `s` for scale.
  */
-Rectangle {
+Style.StyleRect {
     id: seg
 
     property real s: 1
@@ -41,7 +42,7 @@ Rectangle {
         Repeater {
             model: seg.options
 
-            Rectangle {
+            Style.StyleRect {
                 id: opt
                 required property var modelData
                 readonly property bool current: seg.value === modelData.value

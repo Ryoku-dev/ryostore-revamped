@@ -7,6 +7,8 @@
 // the lock screen read the same file, so a running timer / stopwatch shows there too.
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Effects
 import Quickshell
@@ -26,11 +28,11 @@ Scope {
     readonly property var bar: hub ? hub.bar : null
     readonly property bool darkMode: dock ? dock.darkMode : true
     readonly property string fam: dock ? dock.fontFamily : "Open Runde"
-    readonly property color accent: dock ? dock.accent : "#0A84FF"
+    readonly property color accent: AuditTheme.Theme.primary
     readonly property bool use24h: bar ? bar.use24h : true
     readonly property string home: Quickshell.env("HOME")
     readonly property string soundDir: home + "/.local/share/sounds/macshell"
-    readonly property color orange: "#FF9F0A"
+    readonly property color orange: AuditTheme.Theme.tertiary
 
     // ═════════════ STATE (saved) ═════════════
     property var alarms: []        // { id, h, m, label, on, days: [0..6] (0 = Sunday; empty = once) }
@@ -293,20 +295,20 @@ Scope {
         color: "transparent"
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "macshell-clock-alert"
-        Rectangle {
+        HyperionShape.StyleRect {
             id: bannerCard
             width: 356; height: 80; x: 8; y: 4
-            radius: 20
+            radius: AuditTheme.Theme.designRadius(20, AuditTheme.Theme.cuts.mid)
             readonly property bool on: root.ringing !== null
             opacity: on ? 1 : 0
             transform: Translate { x: bannerCard.on ? 0 : 60; Behavior on x { NumberAnimation { duration: 520; easing.type: Easing.OutQuint } } }
             Behavior on opacity { NumberAnimation { duration: 320; easing.type: Easing.OutCubic } }
-            color: root.darkMode ? Qt.rgba(0.17, 0.17, 0.18, 0.92) : Qt.rgba(0.97, 0.97, 0.98, 0.94)
+            color: AuditTheme.Theme.surfaceContainer
             border.width: 1; border.color: root.darkMode ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.10)
             layer.enabled: true
             layer.effect: MultiEffect { shadowEnabled: true; shadowBlur: 0.8; shadowOpacity: 0.35; shadowVerticalOffset: 6 }
-            readonly property color fg: root.darkMode ? "white" : "#1D1D1F"
-            readonly property color fg2: root.darkMode ? Qt.rgba(1, 1, 1, 0.6) : Qt.rgba(0, 0, 0, 0.55)
+            readonly property color fg: AuditTheme.Theme.onSurface
+            readonly property color fg2: AuditTheme.Theme.onSurfaceVariant
             ClockFace { x: 14; anchors.verticalCenter: parent.verticalCenter; width: 40; height: 40; night: true; date: new Date(root.nowMs); seconds: false }
             Column {
                 x: 66; anchors.verticalCenter: parent.verticalCenter
@@ -321,11 +323,11 @@ Scope {
                 spacing: 6
                 Repeater {
                     model: root.ringing ? (root.ringing.kind === "timer" ? ["Repeat", "Stop"] : ["Snooze", "Stop"]) : []
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property string modelData
-                        width: 78; height: 28; radius: 14
+                        width: 78; height: 28; radius: AuditTheme.Theme.designRadius(14, AuditTheme.Theme.cuts.mid)
                         color: modelData === "Stop" ? root.orange : (bma.pressed ? Qt.rgba(0.5, 0.5, 0.5, 0.45) : Qt.rgba(0.5, 0.5, 0.5, 0.28))
-                        Text { anchors.centerIn: parent; text: I18n.tr(parent.modelData); color: parent.modelData === "Stop" ? "black" : bannerCard.fg; font.family: Fonts.forWeight(Font.DemiBold, root.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
+                        Text { anchors.centerIn: parent; text: I18n.tr(parent.modelData); color: parent.modelData === "Stop" ? AuditTheme.Theme.onPrimary : bannerCard.fg; font.family: Fonts.forWeight(Font.DemiBold, root.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
                         MouseArea {
                             id: bma; anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                             onClicked: {
@@ -356,27 +358,27 @@ Scope {
         QtObject {
             id: pal
             readonly property bool dark: root.darkMode
-            readonly property color bg: dark ? "#1C1C1E" : "#F2F2F7"
-            readonly property color bar: dark ? "#2A2A2C" : "#E8E8ED"
-            readonly property color card: dark ? "#2C2C2E" : "#FFFFFF"
-            readonly property color text: dark ? "#F5F5F7" : "#1D1D1F"
-            readonly property color text2: dark ? Qt.rgba(1, 1, 1, 0.55) : Qt.rgba(0, 0, 0, 0.5)
-            readonly property color text3: dark ? Qt.rgba(1, 1, 1, 0.3) : Qt.rgba(0, 0, 0, 0.28)
-            readonly property color sep: dark ? Qt.rgba(1, 1, 1, 0.09) : Qt.rgba(0, 0, 0, 0.09)
-            readonly property color ctrl: dark ? Qt.rgba(1, 1, 1, 0.10) : Qt.rgba(0, 0, 0, 0.06)
-            readonly property color ctrlSel: dark ? "#636366" : "#FFFFFF"
-            readonly property color border: dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(0, 0, 0, 0.2)
+            readonly property color bg: AuditTheme.Theme.surface
+            readonly property color bar: AuditTheme.Theme.surfaceContainer
+            readonly property color card: AuditTheme.Theme.surfaceContainer
+            readonly property color text: AuditTheme.Theme.onSurface
+            readonly property color text2: AuditTheme.Theme.onSurfaceVariant
+            readonly property color text3: AuditTheme.Theme.onSurfaceVariant
+            readonly property color sep: AuditTheme.Theme.outlineVariant
+            readonly property color ctrl: AuditTheme.Theme.surfaceContainer
+            readonly property color ctrlSel: AuditTheme.Theme.secondaryContainer
+            readonly property color border: AuditTheme.Theme.outlineVariant
             function lightBorder(active, c) { return active ? Qt.darker(c, dark ? 1.12 : 1.22) : "transparent"; }
-            readonly property color lightOff: dark ? Qt.rgba(1, 1, 1, 0.2) : Qt.rgba(0, 0, 0, 0.15)
+            readonly property color lightOff: AuditTheme.Theme.surfaceContainerHighest
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: frame
             anchors.fill: parent
-            radius: 12
+            radius: AuditTheme.Theme.designRadius(12, AuditTheme.Theme.cuts.small)
             color: pal.bg
             border.width: 1; border.color: pal.border
-            clip: true
+            clipContent: true
 
             // resize edges
             MouseArea { x: parent.width - 8; y: parent.height - 8; width: 8; height: 8; z: 100; cursorShape: Qt.SizeFDiagCursor; onPressed: win.startSystemResize(Qt.BottomEdge | Qt.RightEdge) }
@@ -399,9 +401,9 @@ Scope {
                         spacing: 8
                         Repeater {
                             model: [{ c: "#FF5F57", g: "×", on: true }, { c: "#FEBC2E", g: "−", on: false }, { c: "#28C840", g: "↗", on: true }]
-                            delegate: Rectangle {
+                            delegate: HyperionShape.StyleRect {
                                 required property var modelData
-                                width: 14; height: 14; radius: 7
+                                width: 14; height: 14; radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
                                 color: (modelData.on && (win.active || tlMa.containsMouse)) ? modelData.c : pal.lightOff
                                 border.width: 1; border.color: pal.lightBorder(modelData.on && (win.active || tlMa.containsMouse), modelData.c)
                                 Canvas {
@@ -473,12 +475,12 @@ Scope {
                     glassRim: root.dock ? root.dock.glassRim : 0.45
                     glassGrain: root.dock ? root.dock.glassGrain : 0.03
                     glassTint: root.dock ? root.dock.glassOpacity : 0.42
-                    borderTint: root.bar ? root.bar.menuBorderColor : "#8A9AB5"
+                    borderTint: root.bar ? root.bar.menuBorderColor : AuditTheme.Theme.outlineVariant
                 }
                 // + (add)
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.right: parent.right; anchors.rightMargin: 14; anchors.verticalCenter: parent.verticalCenter
-                    width: 30; height: 26; radius: 7
+                    width: 30; height: 26; radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
                     visible: win.tab === 0 || win.tab === 1
                     color: addMa.pressed ? pal.ctrl : (addMa.containsMouse ? Qt.rgba(0.5, 0.5, 0.5, 0.15) : "transparent")
                     Text { anchors.centerIn: parent; anchors.verticalCenterOffset: -1; text: "+"; color: pal.text; font.family: Fonts.forWeight(Font.Light, root.fam); font.pixelSize: 22; font.weight: Font.Light }
@@ -564,9 +566,9 @@ Scope {
                                 Text { anchors.horizontalCenter: parent.horizontalCenter; text: root.fmtHM(cc.d.getHours(), cc.d.getMinutes()) + (root.use24h ? "" : " " + root.ampm(cc.d.getHours())); color: pal.text2; font.family: root.fam; font.pixelSize: 13 }
                             }
                             // remove (hover)
-                            Rectangle {
-                                x: 6; y: 2; width: 22; height: 22; radius: 11
-                                color: "#FF453A"
+                            HyperionShape.StyleRect {
+                                x: 6; y: 2; width: 22; height: 22; radius: AuditTheme.Theme.designRadius(11, AuditTheme.Theme.cuts.small)
+                                color: AuditTheme.Theme.error
                                 opacity: cma.containsMouse ? 1 : 0
                                 Behavior on opacity { NumberAnimation { duration: 160 } }
                                 Text { anchors.centerIn: parent; anchors.verticalCenterOffset: -1; text: "−"; color: "white"; font.family: Fonts.forWeight((true ? Font.Bold : Font.Normal), root.fam); font.pixelSize: 16; font.bold: true }
@@ -604,7 +606,7 @@ Scope {
                             required property var modelData
                             required property int index
                             width: alCol.width; height: 92
-                            Rectangle { anchors.fill: parent; anchors.topMargin: 2; anchors.bottomMargin: 2; radius: 10; color: rowMa.containsMouse ? Qt.rgba(0.5, 0.5, 0.5, 0.08) : "transparent" }
+                            HyperionShape.StyleRect { anchors.fill: parent; anchors.topMargin: 2; anchors.bottomMargin: 2; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small); color: rowMa.containsMouse ? Qt.rgba(0.5, 0.5, 0.5, 0.08) : "transparent" }
                             Rectangle { anchors.bottom: parent.bottom; x: 12; width: parent.width - 24; height: 1; color: pal.sep; visible: ar.index < root.alarms.length - 1 }
                             MouseArea { id: rowMa; anchors.fill: parent; hoverEnabled: true; onClicked: { win.editing = ar.modelData; win.sheet = "alarm"; } }
                             Row {
@@ -630,10 +632,10 @@ Scope {
                                 font.family: root.fam; font.pixelSize: 13
                             }
                             // delete (hover)
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.right: sw1.left; anchors.rightMargin: 16; anchors.verticalCenter: parent.verticalCenter
-                                width: 26; height: 26; radius: 13
-                                color: delMa.containsMouse ? "#FF453A" : Qt.rgba(0.5, 0.5, 0.5, 0.22)
+                                width: 26; height: 26; radius: AuditTheme.Theme.designRadius(13, AuditTheme.Theme.cuts.mid)
+                                color: delMa.containsMouse ? AuditTheme.Theme.error : Qt.rgba(0.5, 0.5, 0.5, 0.22)
                                 opacity: rowMa.containsMouse || delMa.containsMouse ? 1 : 0
                                 Behavior on opacity { NumberAnimation { duration: 160 } }
                                 Text { anchors.centerIn: parent; text: "✕"; color: "white"; font.family: Fonts.forWeight((true ? Font.Bold : Font.Normal), root.fam); font.pixelSize: 11; font.bold: true }
@@ -682,7 +684,7 @@ Scope {
                     RoundBtn {
                         label: root.sw.running ? "Stop" : I18n.tr("Start")
                         fill: root.sw.running ? Qt.rgba(1, 0.27, 0.23, 0.28) : Qt.rgba(0.19, 0.82, 0.35, 0.28)
-                        ink: root.sw.running ? "#FF453A" : "#30D158"
+                        ink: root.sw.running ? AuditTheme.Theme.error : AuditTheme.Theme.primary
                         onClicked: root.sw.running ? root.swStop() : root.swStart()
                     }
                 }
@@ -707,7 +709,7 @@ Scope {
                         required property int index
                         width: laps.width; height: 40
                         readonly property real t: laps.lapTimes[index] || 0
-                        readonly property color c: (index > 0 || !root.swActive) && t === laps.best ? "#30D158" : ((index > 0 || !root.swActive) && t === laps.worst ? "#FF453A" : pal.text)
+                        readonly property color c: (index > 0 || !root.swActive) && t === laps.best ? AuditTheme.Theme.primary : ((index > 0 || !root.swActive) && t === laps.worst ? AuditTheme.Theme.error : pal.text)
                         Rectangle { anchors.top: parent.top; width: parent.width; height: 1; color: pal.sep }
                         Text { anchors.verticalCenter: parent.verticalCenter; text: I18n.tr("Lap ") + (laps.count - parent.index); color: parent.c; font.family: root.fam; font.pixelSize: 15 }
                         Text { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; text: root.fmtSw(parent.t); color: parent.c; font.family: root.fam; font.pixelSize: 15; font.features: { "tnum": 1 } }
@@ -728,10 +730,10 @@ Scope {
                     visible: opacity > 0
                     Behavior on opacity { NumberAnimation { duration: 260 } }
                     // the selection band behind the middle row, then the three wheels
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: wheels.y + wheels.height / 2 - 18
-                        width: wheels.width + 24; height: 36; radius: 8; color: pal.ctrl
+                        width: wheels.width + 24; height: 36; radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small); color: pal.ctrl
                     }
                     Row {
                         id: wheels
@@ -758,10 +760,10 @@ Scope {
                             }
                         }
                     }
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: wheels.y + wheels.height + 14
-                        width: 300; height: 34; radius: 8; color: pal.ctrl
+                        width: 300; height: 34; radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small); color: pal.ctrl
                         Text { x: 12; anchors.verticalCenter: parent.verticalCenter; text: I18n.tr("Label"); color: pal.text; font.family: root.fam; font.pixelSize: 13 }
                         TextInput {
                             id: tLabel
@@ -776,7 +778,7 @@ Scope {
                         anchors.horizontalCenter: parent.horizontalCenter
                         y: wheels.y + wheels.height + 66
                         label: I18n.tr("Start")
-                        fill: Qt.rgba(0.19, 0.82, 0.35, 0.28); ink: "#30D158"
+                        fill: Qt.rgba(0.19, 0.82, 0.35, 0.28); ink: AuditTheme.Theme.primary
                         onClicked: root.startTimer(((tp.parts[0] || 0) * 3600 + (tp.parts[1] || 0) * 60 + (tp.parts[2] || 0)) * 1000, tLabel.text)
                     }
                     // recents
@@ -788,9 +790,9 @@ Scope {
                         Text { anchors.verticalCenter: parent.verticalCenter; text: I18n.tr("Recents"); color: pal.text2; font.family: Fonts.forWeight(Font.DemiBold, root.fam); font.pixelSize: 12; font.weight: Font.DemiBold }
                         Repeater {
                             model: root.recents
-                            delegate: Rectangle {
+                            delegate: HyperionShape.StyleRect {
                                 required property var modelData
-                                width: rt.implicitWidth + 22; height: 26; radius: 13
+                                width: rt.implicitWidth + 22; height: 26; radius: AuditTheme.Theme.designRadius(13, AuditTheme.Theme.cuts.mid)
                                 color: rma.pressed ? pal.ctrlSel : pal.ctrl
                                 Text { id: rt; anchors.centerIn: parent; text: root.fmtDur(parent.modelData); color: pal.text; font.family: root.fam; font.pixelSize: 12 }
                                 MouseArea { id: rma; anchors.fill: parent; onClicked: root.startTimer(parent.modelData, "") }
@@ -838,7 +840,7 @@ Scope {
                         RoundBtn {
                             label: root.timer.state === "running" ? I18n.tr("Pause") : I18n.tr("Resume")
                             fill: root.timer.state === "running" ? Qt.rgba(1, 0.62, 0.04, 0.26) : Qt.rgba(0.19, 0.82, 0.35, 0.28)
-                            ink: root.timer.state === "running" ? root.orange : "#30D158"
+                            ink: root.timer.state === "running" ? root.orange : AuditTheme.Theme.primary
                             onClicked: root.timer.state === "running" ? root.pauseTimer() : root.resumeTimer()
                         }
                     }
@@ -849,9 +851,9 @@ Scope {
         // ═════ sheets ═════
         Component {
             id: sAlarm
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: sa
-                width: 360; height: 360; radius: 14
+                width: 360; height: 360; radius: AuditTheme.Theme.designRadius(14, AuditTheme.Theme.cuts.mid)
                 color: pal.card
                 border.width: 1; border.color: pal.sep
                 layer.enabled: true
@@ -860,10 +862,10 @@ Scope {
                 property var days: ed ? ed.days.slice() : []
                 property bool pm: ed ? ed.h >= 12 : false
                 Text { x: 20; y: 16; text: sa.ed ? I18n.tr("Edit Alarm") : I18n.tr("Add Alarm"); color: pal.text; font.family: Fonts.forWeight(Font.DemiBold, root.fam); font.pixelSize: 15; font.weight: Font.DemiBold }
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: tw.y + tw.height / 2 - 18
-                    width: tw.width + 20; height: 36; radius: 8; color: pal.ctrl
+                    width: tw.width + 20; height: 36; radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small); color: pal.ctrl
                 }
                 Row {
                     id: tw
@@ -887,14 +889,14 @@ Scope {
                     spacing: 6
                     Repeater {
                         model: ["S", "M", "T", "W", "T", "F", "S"]
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             required property string modelData
                             required property int index
                             readonly property bool sel: sa.days.indexOf(index) >= 0
-                            width: 32; height: 32; radius: 16
+                            width: 32; height: 32; radius: AuditTheme.Theme.designRadius(16, AuditTheme.Theme.cuts.mid)
                             color: sel ? root.orange : pal.ctrl
                             Behavior on color { ColorAnimation { duration: 160 } }
-                            Text { anchors.centerIn: parent; text: parent.modelData; color: parent.sel ? "black" : pal.text; font.family: Fonts.forWeight(Font.DemiBold, root.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
+                            Text { anchors.centerIn: parent; text: parent.modelData; color: parent.sel ? AuditTheme.Theme.onPrimary : pal.text; font.family: Fonts.forWeight(Font.DemiBold, root.fam); font.pixelSize: 13; font.weight: Font.DemiBold }
                             MouseArea {
                                 anchors.fill: parent
                                 onClicked: {
@@ -906,10 +908,10 @@ Scope {
                         }
                     }
                 }
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: tw.y + tw.height + 58
-                    width: 320; height: 32; radius: 8; color: pal.ctrl
+                    width: 320; height: 32; radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small); color: pal.ctrl
                     Text { x: 12; anchors.verticalCenter: parent.verticalCenter; text: I18n.tr("Label"); color: pal.text; font.family: root.fam; font.pixelSize: 13 }
                     TextInput {
                         id: aLabel
@@ -926,11 +928,11 @@ Scope {
                     spacing: 8
                     Repeater {
                         model: ["Cancel", "Save"]
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             required property string modelData
-                            width: 84; height: 28; radius: 7
+                            width: 84; height: 28; radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
                             color: modelData === "Save" ? root.accent : pal.ctrl
-                            Text { anchors.centerIn: parent; text: I18n.tr(parent.modelData); color: parent.modelData === "Save" ? "white" : pal.text; font.family: root.fam; font.pixelSize: 13 }
+                            Text { anchors.centerIn: parent; text: I18n.tr(parent.modelData); color: parent.modelData === "Save" ? AuditTheme.Theme.onPrimary : pal.text; font.family: root.fam; font.pixelSize: 13 }
                             MouseArea {
                                 anchors.fill: parent
                                 onClicked: {
@@ -949,15 +951,15 @@ Scope {
         }
         Component {
             id: sCity
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: sc
-                width: 360; height: 400; radius: 14
+                width: 360; height: 400; radius: AuditTheme.Theme.designRadius(14, AuditTheme.Theme.cuts.mid)
                 color: pal.card
                 border.width: 1; border.color: pal.sep
                 layer.enabled: true
                 layer.effect: MultiEffect { shadowEnabled: true; shadowBlur: 1.0; shadowOpacity: 0.4; shadowVerticalOffset: 10 }
-                Rectangle {
-                    x: 14; y: 14; width: parent.width - 28; height: 30; radius: 8; color: pal.ctrl
+                HyperionShape.StyleRect {
+                    x: 14; y: 14; width: parent.width - 28; height: 30; radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small); color: pal.ctrl
                     TextInput {
                         id: q
                         x: 10; anchors.verticalCenter: parent.verticalCenter; width: parent.width - 20
@@ -971,11 +973,11 @@ Scope {
                     x: 6; y: 54; width: parent.width - 12; height: parent.height - 64
                     clip: true
                     model: root.cityChoices.filter(function (c) { return q.text === "" || c[0].toLowerCase().indexOf(q.text.toLowerCase()) >= 0; })
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property var modelData
-                        width: ListView.view.width; height: 32; radius: 6
+                        width: ListView.view.width; height: 32; radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                         color: cma2.containsMouse ? root.accent : "transparent"
-                        Text { x: 12; anchors.verticalCenter: parent.verticalCenter; text: parent.modelData[0]; color: cma2.containsMouse ? "white" : pal.text; font.family: root.fam; font.pixelSize: 13 }
+                        Text { x: 12; anchors.verticalCenter: parent.verticalCenter; text: parent.modelData[0]; color: cma2.containsMouse ? AuditTheme.Theme.onPrimary : pal.text; font.family: root.fam; font.pixelSize: 13 }
                         MouseArea { id: cma2; anchors.fill: parent; hoverEnabled: true; onClicked: { root.addCity(parent.modelData[0], parent.modelData[1]); win.sheet = ""; } }
                     }
                 }
@@ -990,36 +992,36 @@ Scope {
         id: csw
         property bool on: false
         checked: on
-        accentColor: "#30D158"
+        accentColor: AuditTheme.Theme.primary
         offColor: root.darkMode ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(0, 0, 0, 0.14)
         dark: root.darkMode
-        baseColor: root.darkMode ? "#2C2C2E" : "#FFFFFF"
+        baseColor: AuditTheme.Theme.surfaceContainer
         glass: root.dock ? root.dock.settingsGlass : false
         shaderUrl: root.dock ? root.dock.glassShaderUrl : ""
         glassLiquid: root.dock ? root.dock.glassLiquid : 1
         glassRim: root.dock ? root.dock.glassRim : 0.45
         glassGrain: root.dock ? root.dock.glassGrain : 0.03
         glassTint: root.dock ? root.dock.glassOpacity : 0.42
-        borderTint: root.bar ? root.bar.menuBorderColor : "#8A9AB5"
+        borderTint: root.bar ? root.bar.menuBorderColor : AuditTheme.Theme.outlineVariant
         Component.onCompleted: if (root.dock && root.dock.glassState === "idle") root.dock.startGlass()
     }
     component RoundBtn: Item {
         id: rb
         property string label: ""
         property color fill: "gray"
-        property color ink: "white"
+        property color ink: AuditTheme.Theme.onSurface
         property bool enabledBtn: true
         signal clicked()
         width: 78; height: 78
         opacity: enabledBtn ? 1 : 0.45
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent; radius: width / 2
             color: rb.fill
-            border.width: 2; border.color: root.darkMode ? "#1C1C1E" : "#F2F2F7"
+            border.width: 2; border.color: AuditTheme.Theme.outlineVariant
             scale: rbMa.pressed ? 0.94 : 1
             Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutQuint } }
             Behavior on color { ColorAnimation { duration: 220 } }
-            Rectangle { anchors.fill: parent; anchors.margins: 3; radius: width / 2; color: "transparent"; border.width: 1.5; border.color: rb.fill }
+            HyperionShape.StyleRect { anchors.fill: parent; anchors.margins: 3; radius: width / 2; color: "transparent"; border.width: 1.5; border.color: rb.fill }
             Text { anchors.centerIn: parent; text: rb.label; color: rb.ink; font.family: root.fam; font.pixelSize: 15; font.weight: Font.Medium }
         }
         MouseArea { id: rbMa; anchors.fill: parent; enabled: rb.enabledBtn; cursorShape: Qt.PointingHandCursor; onClicked: rb.clicked() }
@@ -1027,7 +1029,7 @@ Scope {
     component Ring: Canvas {
         id: rg
         property real frac: 1
-        property color ink: "orange"
+        property color ink: AuditTheme.Theme.onSurface
         property real lineW: 8
         property bool smoothFrac: false
         property real shown: frac
@@ -1051,15 +1053,15 @@ Scope {
         property bool night: false
         property bool seconds: true
         readonly property color face: night ? "#1C1C1E" : "#F5F5F7"
-        readonly property color ink: night ? "white" : "black"
-        Rectangle { anchors.fill: parent; radius: width / 2; color: cf.face; border.width: cf.night ? 1 : 0; border.color: Qt.rgba(1, 1, 1, 0.12) }
+        readonly property color ink: AuditTheme.Theme.onSurface
+        HyperionShape.StyleRect { anchors.fill: parent; radius: width / 2; color: cf.face; border.width: cf.night ? 1 : 0; border.color: Qt.rgba(1, 1, 1, 0.12) }
         Repeater {
             model: cf.width >= 100 ? 0 : 12
             delegate: Item {
                 required property int index
                 anchors.fill: parent
                 rotation: index * 30
-                Rectangle { x: cf.width / 2 - width / 2; y: cf.width * 0.06; width: Math.max(1.5, cf.width * 0.016); height: cf.width * 0.07; radius: 1; color: cf.ink; opacity: 0.85 }
+                HyperionShape.StyleRect { x: cf.width / 2 - width / 2; y: cf.width * 0.06; width: Math.max(1.5, cf.width * 0.016); height: cf.width * 0.07; radius: AuditTheme.Theme.designRadius(1, AuditTheme.Theme.cuts.token); color: cf.ink; opacity: 0.85 }
             }
         }
         Repeater {
@@ -1076,12 +1078,12 @@ Scope {
         Item {
             anchors.fill: parent
             rotation: (cf.date.getHours() % 12) * 30 + cf.date.getMinutes() * 0.5
-            Rectangle { x: cf.width / 2 - width / 2; y: cf.height * 0.24; width: Math.max(3, cf.width * 0.035); height: cf.height * 0.28; radius: width / 2; color: cf.ink }
+            HyperionShape.StyleRect { x: cf.width / 2 - width / 2; y: cf.height * 0.24; width: Math.max(3, cf.width * 0.035); height: cf.height * 0.28; radius: width / 2; color: cf.ink }
         }
         Item {
             anchors.fill: parent
             rotation: cf.date.getMinutes() * 6 + cf.date.getSeconds() * 0.1
-            Rectangle { x: cf.width / 2 - width / 2; y: cf.height * 0.1; width: Math.max(2, cf.width * 0.025); height: cf.height * 0.42; radius: width / 2; color: cf.ink }
+            HyperionShape.StyleRect { x: cf.width / 2 - width / 2; y: cf.height * 0.1; width: Math.max(2, cf.width * 0.025); height: cf.height * 0.42; radius: width / 2; color: cf.ink }
         }
         Item {
             anchors.fill: parent

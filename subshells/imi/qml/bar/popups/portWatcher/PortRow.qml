@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/functions"
@@ -284,7 +285,7 @@ Item {
                 spacing: 8
 
                 // Back
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.preferredWidth: 56
                     Layout.fillHeight: true
                     radius: root.rFull
@@ -322,7 +323,7 @@ Item {
                 }
 
                 // Copy address
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.preferredWidth: 56
                     Layout.fillHeight: true
                     radius: root.rFull
@@ -363,7 +364,7 @@ Item {
                 }
 
                 // Open in the browser
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.preferredWidth: 56
                     Layout.fillHeight: true
                     radius: root.rFull
@@ -406,7 +407,7 @@ Item {
                 }
 
                 // Stop the owning process
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: root.rFull
@@ -493,7 +494,7 @@ Item {
                 }
 
                 // Force stop
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.preferredWidth: 56
                     Layout.fillHeight: true
                     radius: root.rFull

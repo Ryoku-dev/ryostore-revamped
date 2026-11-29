@@ -5,6 +5,7 @@ import "../../shared/services"
 import "../.."
 import "../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell.Services.Mpris
@@ -138,7 +139,7 @@ MouseArea {
         return minW + norm * (maxBarLength - minW);
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pillContainer
         anchors.fill: parent
         radius: Appearance.rounding.full
@@ -146,7 +147,7 @@ MouseArea {
 
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: pillContainer.width
                 height: pillContainer.height
                 radius: pillContainer.radius
@@ -213,7 +214,7 @@ MouseArea {
 
         Repeater {
             model: 4
-            Rectangle {
+            HyperionShape.StyleRect {
                 required property int index
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: root.getBarLength(index)

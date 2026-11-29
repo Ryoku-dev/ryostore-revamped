@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -7,7 +8,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
-import shell.services as Ryoku
 import "../../lib/I18n.js" as I18n
 import "../../lib/Fonts.js" as Fonts
 import gokko as MacParts
@@ -43,7 +43,7 @@ Column {
                 visible: false
                 layer.enabled: true
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: width / 2
                     color: "black"
@@ -51,7 +51,7 @@ Column {
 
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: width / 2
                 color: pal.ctrl

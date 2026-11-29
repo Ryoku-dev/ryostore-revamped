@@ -15,10 +15,13 @@ import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
 
-Item {
+BarKit.StyleRect {
     property var controller
     readonly property var root: controller
 
+    radius: cornerR
+    clipContent: true
+    color: Shell.Theme.surfaceContainerLow
     id: gg
     required property var gx
     property real cornerR: 22
@@ -37,22 +40,22 @@ Item {
     }
     readonly property point fp: framePos()
 
-    Rectangle {
+    BarKit.StyleRect {
         visible: !gg.gx.liquid
         anchors.fill: parent
         radius: gg.cornerR
         // identical to the Dock's "Normal Blur" pane: a translucent tint over the compositor blur
-        color: gg.gx.dark ? Qt.rgba(0.10, 0.10, 0.11, gg.gx.niriTiles === true ? 0.72 : gg.gx.tint) : Qt.rgba(1, 1, 1, gg.gx.niriTiles === true ? 0.75 : gg.gx.tint * 0.55)
+        color: Shell.Theme.surfaceContainerLow
         border.width: 1
-        border.color: gg.gx.dark ? Qt.rgba(0, 0, 0, 0.45) : Qt.rgba(0, 0, 0, 0.12)
-        Rectangle {
+        border.color: Shell.Theme.outlineVariant
+        BarKit.StyleRect {
             anchors.fill: parent
             visible: gg.gx.whiteEdge
             anchors.margins: 1
             radius: parent.radius - 1
             color: "transparent"
             border.width: 1
-            border.color: gg.gx.dark ? Qt.rgba(1, 1, 1, 0.22) : Qt.rgba(1, 1, 1, 0.45)
+            border.color: Shell.Theme.outlineVariant
         }
     }
     Loader {

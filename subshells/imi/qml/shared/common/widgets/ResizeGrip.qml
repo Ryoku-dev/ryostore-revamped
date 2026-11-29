@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import ".."
 import "."
 
@@ -50,14 +52,14 @@ Item {
     height: 40
     z: 99
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: grip
         anchors.centerIn: parent
         anchors.horizontalCenterOffset: -3
         anchors.verticalCenterOffset: -3
         width: 22
         height: 22
-        radius: 7
+        radius: HyperionTheme.Theme.designRadius(7, HyperionTheme.Theme.cuts.small)
         color: root.active || root.hovered
             ? Appearance.colors.colPrimary
             : Appearance.colors.colSecondaryContainer

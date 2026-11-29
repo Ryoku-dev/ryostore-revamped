@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import ".."
 import "../functions"
@@ -21,7 +22,7 @@ ScrollBar {
         opacity: root.contentItem.opacity
 
         // Top track
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.horizontalCenter: parent.horizontalCenter
             width: root.barWidth
             y: root.topPadding
@@ -32,7 +33,7 @@ ScrollBar {
         }
 
         // Bottom track
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.horizontalCenter: parent.horizontalCenter
             width: root.barWidth
             property real startY: root.contentItem.y + root.contentItem.height + root.trackGap

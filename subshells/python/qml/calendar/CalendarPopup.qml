@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtCore
@@ -460,11 +461,11 @@ Item {
         scale: 0.95 + (0.05 * introMain)
         opacity: introMain
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: ThemeBackend.borderRadius
             color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-            clip: true
+            clipContent: true
 
             WallpaperBlur {
                 z: -1
@@ -741,7 +742,7 @@ Item {
                             width: window.s(52)
                             height: window.s(86)
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.fill: parent
                                 radius: Math.min(window.s(26), ThemeBackend.borderRadius * 1.75)
                                 color: hourGlass.active ? "transparent" : (isHighlighted ? window.textAccent : Qt.alpha(hrMa.containsMouse ? Qt.lighter(window.surface0, 1.12) : window.surface0, 1.0))
@@ -798,7 +799,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: calendarRect
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter

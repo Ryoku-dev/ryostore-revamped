@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../../.."
 import "../../../../services"
@@ -221,7 +222,7 @@ Item {
     }
 
     // ── The card ─────────────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardBackground
         anchors.fill: parent
         radius: root.radius
@@ -251,7 +252,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: cardBackground.width
                 height: cardBackground.height
                 y: fillWindow.height - cardBackground.height
@@ -331,7 +332,7 @@ Item {
             spacing: 0
             visible: root.stacked
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.preferredWidth: root.badgeSize
                 Layout.preferredHeight: root.badgeSize
                 radius: width / 2

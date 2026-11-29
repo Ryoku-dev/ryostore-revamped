@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,8 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
-import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
@@ -34,7 +33,7 @@ Item {
     Rectangle {
         z: -3
         anchors.fill: parent
-        color: "#20232C" // neutral fallback while the wallpaper poster is unresolved
+        color: AuditTheme.Theme.surface
     }
     // Niri exposes whole-output screencopy, not the
     // per-window export used on Hyprland. Keep the output

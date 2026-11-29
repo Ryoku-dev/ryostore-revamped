@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Copy legacy Tansu preferences once without replacing either user's file."""
+import os
+from pathlib import Path
+import shutil
+import tempfile
+
+
+def main():
+    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+    source = config / "ryoku/barstyle-tansu.json"
+    target = config / "ryoku/subshells/tansu/config.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists() or target.is_symlink() or not source.is_file():
+        return
+    descriptor, name = tempfile.mkstemp(prefix=".migrate-", dir=target.parent)
+    staging = Path(name)
+    try:
+        with os.fdopen(descriptor, "wb") as destination, source.open("rb") as original:
+            shutil.copyfileobj(original, destination)
+        try:
+            os.link(staging, target)
+        except FileExistsError:
+            pass
+    finally:
+        staging.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    main()

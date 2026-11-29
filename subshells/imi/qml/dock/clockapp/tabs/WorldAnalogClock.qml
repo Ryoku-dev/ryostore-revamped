@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common/widgets"
 import "../.."
 
@@ -40,7 +41,7 @@ Item {
     implicitWidth: 280
     implicitHeight: 280
 
-    component Hand: Rectangle {
+    component Hand: HyperionShape.StyleRect {
         id: hand
         property real angle: 0
         property real length: 0
@@ -72,7 +73,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.centerIn: parent
         width: root.size
         height: root.size
@@ -142,7 +143,7 @@ Item {
                 opacity: 0.55
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: tagText.implicitWidth + root.tagHeight * 0.7
                 height: root.tagHeight
                 radius: height / 2

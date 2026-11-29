@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Window
 import Quickshell
@@ -190,7 +191,7 @@ Item {
             Repeater {
                 model: root.parts
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: cell
                     required property var modelData
                     readonly property int level: Math.round(cell.modelData.level)

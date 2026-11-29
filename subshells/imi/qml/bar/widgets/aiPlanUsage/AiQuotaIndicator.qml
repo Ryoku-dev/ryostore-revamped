@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/functions"
@@ -256,7 +257,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.centerIn: parent
                 width: Math.round(root.indicatorSize * 0.55)
                 height: width

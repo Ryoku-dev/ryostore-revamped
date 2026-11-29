@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -979,7 +980,7 @@ Item {
                                 visible: !root.isMarkdownPreview
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 id: previewContainer
                                 anchors.fill: parent
                                 color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
@@ -999,7 +1000,7 @@ Item {
                                         active: previewFlickable.moving || previewFlickable.movingVertically
                                         width: root.s(4)
                                         policy: ScrollBar.AsNeeded
-                                        contentItem: Rectangle {
+                                        contentItem: HyperionShape.StyleRect {
                                             implicitWidth: root.s(4)
                                             radius: root.s(2)
                                             color: ThemeBackend.surface2

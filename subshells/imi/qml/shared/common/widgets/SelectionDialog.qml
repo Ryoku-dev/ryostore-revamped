@@ -2,6 +2,7 @@ import ".."
 import "."
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -33,7 +34,7 @@ Item {
     signal canceled
     signal selected(var result)
 
-    Rectangle { // Scrim
+    HyperionShape.StyleRect { // Scrim
         id: scrimOverlay
         anchors.fill: parent
         radius: Appearance.rounding.small
@@ -46,7 +47,7 @@ Item {
         }
     }
 
-    Rectangle { // The dialog
+    HyperionShape.StyleRect { // The dialog
         id: dialog
         color: Appearance.m3colors.m3surfaceContainerHighest
         radius: Appearance.rounding.normal
@@ -70,7 +71,7 @@ Item {
                 text: root.titleText
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.enableSearch
                 Layout.fillWidth: true
                 Layout.leftMargin: dialogPadding
@@ -105,7 +106,7 @@ Item {
                         bottomPadding: 8
                         clip: true
                         wrapMode: TextEdit.NoWrap
-                        background: Rectangle {
+                        background: HyperionShape.StyleRect {
                             radius: 0
                             color: "transparent"
                         }

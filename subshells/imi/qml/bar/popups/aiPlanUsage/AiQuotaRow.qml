@@ -1,13 +1,14 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var quota

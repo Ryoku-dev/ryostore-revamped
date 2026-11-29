@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -480,7 +481,7 @@ Item {
             active: parent.moving || parent.movingVertically
             width: rootObj.s(4)
             policy: ScrollBar.AsNeeded
-            contentItem: Rectangle {
+            contentItem: HyperionShape.StyleRect {
                 implicitWidth: rootObj.s(4)
                 radius: rootObj.s(2)
                 color: ThemeBackend.surface2
@@ -494,13 +495,13 @@ Item {
 
             Repeater {
                 model: displayTabRoot.monitorsList
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: monDelegate
                     required property var modelData
                     required property int index
 
                     Layout.fillWidth: true
-                    clip: true
+                    clipContent: true
                     radius: ThemeBackend.borderRadius
 
                     property string monName: modelData.name

@@ -5,6 +5,7 @@ import "../.."
 import "../../animations"
 import "../../widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -72,7 +73,7 @@ Item {
     Component {
         id: lapItemDelegate
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: lapItem
             required property int index
             required property var modelData

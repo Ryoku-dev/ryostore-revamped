@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,7 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
 import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
@@ -157,13 +157,13 @@ PanelWindow {
                 tint: root.menuBorderColor
             }
 
-            Rectangle {
+            BarKit.StyleRect {
                 anchors.fill: parent
                 visible: swPanel.style === "opaque"
-                radius: 26
-                color: root.effDark ? "#232325" : "#F2F2F5"
+                radius: AuditTheme.Theme.designRadius(26, AuditTheme.Theme.cuts.large)
+                color: AuditTheme.Theme.surfaceContainer
                 border.width: 1
-                border.color: root.effDark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(0, 0, 0, 0.1)
+                border.color: AuditTheme.Theme.outlineVariant
                 layer.enabled: true
 
                 layer.effect: MultiEffect {
@@ -176,16 +176,16 @@ PanelWindow {
             }
 
             // selection highlight (slides between apps)
-            Rectangle {
+            BarKit.StyleRect {
                 visible: swPanel.n > 0
                 x: swPanel.pad + root.swIndex * swPanel.cw
                 y: swPanel.padY
                 width: swPanel.cw
                 height: swPanel.cellH
-                radius: 17
-                color: root.darkMode ? Qt.rgba(1, 1, 1, 0.2) : Qt.rgba(0, 0, 0, 0.11)
+                radius: AuditTheme.Theme.designRadius(17, AuditTheme.Theme.cuts.mid)
+                color: AuditTheme.Theme.surfaceContainerHigh
                 border.width: 1
-                border.color: root.darkMode ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(0, 0, 0, 0.06)
+                border.color: AuditTheme.Theme.outlineVariant
 
                 Behavior on x {
                     NumberAnimation {
@@ -270,7 +270,7 @@ PanelWindow {
 
                     width: parent.width
                     text: root.swApps.length > root.swIndex ? root.swApps[root.swIndex].name : ""
-                    color: swPanel.style === "opaque" ? (root.effDark ? "white" : "#1D1D1F") : pal.fg
+                    color: swPanel.style === "opaque" ? AuditTheme.Theme.onSurface : pal.fg
                     font.family: root.fontForWeight(Font.Medium, pal.fam)
                     font.pixelSize: 13
                     font.weight: Font.Medium

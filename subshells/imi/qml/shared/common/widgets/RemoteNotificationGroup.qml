@@ -5,6 +5,7 @@ import "."
 import "../functions"
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -311,7 +312,7 @@ Item {
                 color: Appearance.colors.colSurfaceContainerHighest
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.alignment: Qt.AlignTop
                 Layout.preferredWidth: 80
                 Layout.preferredHeight: 45
@@ -331,7 +332,7 @@ Item {
                     cache: false
                     layer.enabled: true
                     layer.effect: OpacityMask {
-                        maskSource: Rectangle {
+                        maskSource: HyperionShape.StyleRect {
                             width: groupThumbImage.width
                             height: groupThumbImage.height
                             radius: Appearance.rounding.verysmall

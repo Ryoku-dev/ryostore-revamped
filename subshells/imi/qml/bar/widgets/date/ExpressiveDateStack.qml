@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import Qt5Compat.GraphicalEffects
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -156,7 +157,7 @@ Item {
                     color: "black"
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     x: root.chipX + cutSample.modelData.dx
                     y: root.chipY + cutSample.modelData.dy
                     width: root.chipW
@@ -190,7 +191,7 @@ Item {
         color: root.colMonth
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: weekdayChip
         x: root.chipX
         y: root.chipY

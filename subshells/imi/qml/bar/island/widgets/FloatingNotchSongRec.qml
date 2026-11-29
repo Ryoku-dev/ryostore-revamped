@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -36,7 +37,7 @@ Item {
         anchors.rightMargin: 10
         spacing: 10
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignVCenter
             implicitWidth: Math.max(26, Math.min(34, root.height - 10))
             implicitHeight: implicitWidth

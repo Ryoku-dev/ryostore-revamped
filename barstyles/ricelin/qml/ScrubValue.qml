@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import "Singletons"
 
@@ -65,7 +66,7 @@ Item {
     Keys.onLeftPressed: bump(-1)
     Keys.onRightPressed: bump(1)
 
-    Rectangle {
+    Style.StyleRect {
         anchors.fill: parent
         radius: Motion.rSmall * root.s
         color: Qt.alpha(Theme.onGlow, root.hovered ? 0.14 : 0)

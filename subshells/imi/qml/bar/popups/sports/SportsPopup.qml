@@ -1,5 +1,6 @@
 import "../../shared"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -130,7 +131,7 @@ StyledPopup {
                 Repeater {
                     id: rep
                     model: SportsService.allGames
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         id: card
                         width: 485
                         height: modelData?.lastPlay ? 190 : 140
@@ -165,7 +166,7 @@ StyledPopup {
 
                         color: root.colCard
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: parent.radius
                             color: Appearance.colors.colPrimaryContainer
@@ -367,7 +368,7 @@ StyledPopup {
                                 width: 140
                                 height: 100
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: homeLogoCont
                                     width: 72
                                     height: 72
@@ -448,7 +449,7 @@ StyledPopup {
                                 width: 140
                                 spacing: 12
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: statusPill
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     height: 32
@@ -510,7 +511,7 @@ StyledPopup {
                                 width: 140
                                 height: 100
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: awayLogoCont
                                     width: 72
                                     height: 72

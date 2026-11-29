@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 
 import "../../../shared/services"
@@ -103,7 +105,7 @@ SectionCard {
                         opacity: barItem.barOpacity
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: barRect
                         anchors.bottom: timeLabel.top
                         anchors.bottomMargin: 4
@@ -142,22 +144,22 @@ SectionCard {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             visible: isCurrentHour
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.bottom: parent.bottom
                             anchors.bottomMargin: 6
                             width: 20
                             height: 20
-                            radius: 10
+                            radius: HyperionTheme.Theme.designRadius(10, HyperionTheme.Theme.cuts.small)
                             color: Appearance.colors.colPrimary
                             opacity: barItem.barOpacity
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.centerIn: parent
                                 width: 8
                                 height: 8
-                                radius: 4
+                                radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                                 color: Appearance.colors.colOnPrimary
                             }
                         }

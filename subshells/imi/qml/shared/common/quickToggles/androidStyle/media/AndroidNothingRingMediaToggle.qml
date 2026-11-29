@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell.Services.Mpris
 import "../../../../.."
@@ -53,7 +54,7 @@ AndroidWidgetTileBase {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: mainContainer
         anchors.centerIn: parent
         width: root.containerSize

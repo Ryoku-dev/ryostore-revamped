@@ -2,7 +2,7 @@
 
 QS Bar is Ryoku's port of [Quickshell Rise](https://github.com/HANCORE-linux/quickshell-dots) by HANCORE-linux. It keeps the upstream bar forms, widgets, panels, settings window, and draggable layout while using Ryoku's compositor-neutral services, palette, shell settings, and plugin host.
 
-The item loads only while `barStyle` is `qsbar`. Its entry point is `qml/Scene.qml`; `frameHost = "primary"` makes Ryoku host it once, on the primary output, and the scene creates one bar per output.
+The item loads only while `barStyle` is `qsbar`. Its entry point is `qml/bar/Main.qml`; `frameHost = "primary"` makes Ryoku host it once, on the primary output, and the scene creates one bar per output.
 
 It is also the bar that hosts `topbarGlyph` plugins (`qml/BarPlugins.qml` finds them, `qml/BarSlot.qml` draws them), which is why the Hacker profile installs it.
 
@@ -10,7 +10,7 @@ It is also the bar that hosts `topbarGlyph` plugins (`qml/BarPlugins.qml` finds 
 
 | Path | What it is |
 |---|---|
-| `qml/Scene.qml` | Entry point Ryoku loads. |
+| `qml/bar/Main.qml` | Entry point Ryoku loads. |
 | `qml/VariantRoot.qml` | One bar per output, panels, the settings window. |
 | `qml/Theme.qml` | Live settings, layout, and every write to `shell.json`. |
 | `qml/core/widgets.json` | Built-in widget catalogue: ids, visibility keys, settings rows. |
@@ -85,3 +85,63 @@ The runtime under `qml/` came from Ryoku's maintained Quickshell Rise port. Upda
 ## License
 
 Quickshell Rise is copyright 2026 HANCORE-linux and released under the MIT License. Ryoku's modifications keep that license in `LICENSE`.
+
+## Hyperion v2 components
+
+`qml/bar/Main.qml` owns the bar host. `VariantRoot.qml`, `BarSlot.qml`, `core/`, `modules/`, `panels/` and `controlcenter/` implement its layouts, widgets and popouts. The form called Dock is a bar form; the universal app dock remains a separate platform selection.
+
+Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
+selected launcher through `ShellState`; this item never creates a sibling dock
+or launcher as a side effect. There is no full-desktop preset or extra Scene.
+
+Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
+`shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
+Fluent live. Geometric progress tracks, masks and spectrum data keep their
+native shapes. Shared services own weather, telemetry and audio analysis where
+used; optional hardware controls remain subject to device/service availability.
+
+## Native checks and media
+
+`tests/native.qml` exercises the real entry and `tests/native.json` names its
+showcase states and direct capture regions. The common eight-bar harness is
+`barstyles/qsbar/tests/native_check.py`, reusing `tools/ryostore_tools/desktop.py`.
+From the Store root:
+
+```sh
+export TMPDIR=/home/nero/.cache/ryoku-hyperion-catalogue/bars
+python3 barstyles/qsbar/tests/native_check.py --ryoku-root /path/to/ryoku \
+  --item-root barstyles/qsbar --wallpaper /path/to/wallpaper.png \
+  --palette /path/to/matugen-dry-run.json --capture
+```
+
+Generate the palette with `matugen --dry-run -j hex --source-color-index 0 image
+/path/to/wallpaper.png`. The harness uses a private niri/Xvfb desktop, private
+HOME/XDG directories and buses; it never changes the running desktop. It changes
+all four styles through actual preference files, verifies no implicit launcher,
+switches the bar out and back, checks unrelated surfaces survive, then asserts
+that final unload leaves no item surfaces or resource claims.
+
+`preview.webp` is a real full-output capture. `screenshots/` contains direct
+native crops and capture JSON with the wallpaper hash, palette command, state,
+layer snapshots and artifact/log paths. No compositing or retouching is used;
+WebP encoding is lossless. The private bus intentionally has no system services:
+network/Bluetooth/audio can be unavailable, and those pictures do not certify
+hardware integration. Downloads remain paused for fresh resource measurements
+and owner testing. Existing measurements have not been relabelled.
+
+The packed-install check uses the real Store backend with a generated catalogue
+only in scratch. It verifies paused downloads are rejected, inactive source stays
+packed, selected components preserve other choices, payload hashes match, and
+removal preserves unrelated settings:
+
+```sh
+python3 barstyles/qsbar/tests/install_check.py --ryostore /path/to/ryostore \
+  --ryoku-root /path/to/ryoku --item-root barstyles/qsbar
+```
+
+The dated result and limitations are recorded in
+`barstyles/qsbar/tests/VALIDATION.md` in the Store checkout.
+
+## Preserved credits
+
+HANCORE-linux, Quickshell Rise / quickshell-dots (MIT); Ryoku integration by Ryoku Team.

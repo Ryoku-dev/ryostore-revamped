@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Shapes
@@ -35,7 +36,6 @@ Item {
     readonly property bool held: pinned || forcePinned
     readonly property bool mixerOpen: surface === "mixer"
     readonly property bool calendarOpen: surface === "calendar"
-    readonly property bool launcherOpen: surface === "launcher"
     readonly property bool clipboardOpen: surface === "clipboard"
     readonly property bool wallpaperOpen: surface === "wallpaper"
     readonly property bool powerOpen: surface === "power"
@@ -138,8 +138,6 @@ Item {
     readonly property real hoverW: hoverRow.implicitWidth + 2 * hoverPad
     readonly property real hoverH: 58 * s
     readonly property real mixerH: 214 * s
-    readonly property real launcherW: 360 * s
-    readonly property real launcherH: 332 * s
     readonly property real clipboardW: 360 * s
     readonly property real clipboardH: 332 * s
     readonly property real wallpaperW: 720 * s
@@ -196,7 +194,6 @@ Item {
      */
     readonly property var surfaces: ({
         calendar:  { size: () => { const it = surfaceItem(ldCalendar); return Qt.size((it.implicitWidth > 0 ? it.implicitWidth : 282 * s) + 36 * s, it.implicitHeight + 32 * s); }, ame: () => surfaceItem(ldCalendar) },
-        launcher:  { size: () => { surfaceItem(ldLauncher); return Qt.size(launcherW, launcherH); }, ame: () => surfaceItem(ldLauncher) },
         clipboard: { size: () => { surfaceItem(ldClip); return Qt.size(clipboardW, clipboardH); }, ame: () => surfaceItem(ldClip) },
         wallpaper: { size: () => { surfaceItem(ldWall); return Qt.size(wallpaperW, wallpaperH); }, ame: () => null },
         power:     { size: () => { surfaceItem(ldPower); return Qt.size(powerW, powerH); }, ame: () => surfaceItem(ldPower) },
@@ -562,7 +559,7 @@ Item {
      */
     readonly property bool morphing: morphAnimW.running || morphAnimH.running || morphAnimR.running
 
-    Rectangle {
+    Style.StyleRect {
         id: bud
         readonly property bool shown: pill.mode === "hover" && pill.hasMedia
         property real budR: (budArea.containsMouse ? 15 : 12) * pill.s
@@ -620,7 +617,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: body
         anchors.fill: parent
 
@@ -985,7 +982,7 @@ Item {
                 width: dragOverView.brLen
                 height: dragOverView.brLen
 
-                Rectangle {
+                Style.StyleRect {
                     width: dragOverView.brLen
                     height: dragOverView.brThick
                     radius: dragOverView.brThick / 2
@@ -995,7 +992,7 @@ Item {
                     anchors.left: corner.rightSide ? undefined : parent.left
                     anchors.right: corner.rightSide ? parent.right : undefined
                 }
-                Rectangle {
+                Style.StyleRect {
                     width: dragOverView.brThick
                     height: dragOverView.brLen
                     radius: dragOverView.brThick / 2
@@ -1094,7 +1091,7 @@ Item {
             visible: opacity > 0.01
             Behavior on opacity { NumberAnimation { duration: Motion.standard; easing.type: Motion.easeStandard } }
 
-            Rectangle {
+            Style.StyleRect {
                 anchors.verticalCenter: parent.verticalCenter
                 width: 26 * pill.s
                 height: 26 * pill.s
@@ -1172,7 +1169,7 @@ Item {
                 radius: 1.5 * pill.s
                 color: Theme.threadBg
 
-                Rectangle {
+                Style.StyleRect {
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
@@ -1829,18 +1826,6 @@ Item {
     }
 
     Loader {
-        id: ldLauncher
-        active: false
-        anchors.fill: parent
-        sourceComponent: Launcher {
-            s: pill.s
-            open: pill.launcherOpen
-            morphCloseness: pill.morphCloseness
-            onRequestClose: pill.requestClose()
-        }
-    }
-
-    Loader {
         id: ldClip
         active: false
         anchors.fill: parent
@@ -2117,7 +2102,7 @@ Item {
                     { kind: "window", label: "Window / Region", glyph: "video" }
                 ]
 
-                Rectangle {
+                Style.StyleRect {
                     id: qSrcTile
                     required property var modelData
                     width: (quickSources.width - 6 * pill.s) / 2
@@ -2172,7 +2157,7 @@ Item {
             boundsBehavior: Flickable.StopAtBounds
             model: ScreenRec.monitors
 
-            delegate: Rectangle {
+            delegate: Style.StyleRect {
                 id: qMonTile
                 required property var modelData
                 width: 152 * pill.s

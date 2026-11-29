@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
@@ -400,7 +401,7 @@ Item {
         ghost.y = p.y - ghost.height / 2;
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: panel
         anchors.left: parent.left
         anchors.top: parent.top
@@ -427,7 +428,7 @@ Item {
                 // One control does both jobs: an icon at a root, the way back
                 // on a page. Same circle either way, so the header does not
                 // change shape as the panel navigates.
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignVCenter
                     implicitWidth: 38
                     implicitHeight: 38
@@ -642,7 +643,8 @@ Item {
             // `ClippingRectangle` clips through the scene graph rather than
             // through a layer, so a list being scrolled inside it does not pay
             // for a full-surface redraw per frame.
-            ClippingRectangle {
+            HyperionShape.StyleRect {
+        clipContent: true
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 color: "transparent"
@@ -1036,7 +1038,7 @@ Item {
 
     // The drag ghost: the row's name carried under the pointer, parented
     // outside the reveal so it is not clipped at the panel's edge.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: ghost
         parent: root.ghostParent ?? root
         visible: root.dragMetadata !== null

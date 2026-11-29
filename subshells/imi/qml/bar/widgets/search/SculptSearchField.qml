@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -45,7 +46,7 @@ Item {
         onTapped: root.activate()
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         visible: !root.compact
         radius: root.sharp ? 0 : root.thickness / 2
@@ -90,7 +91,7 @@ Item {
     }
 
     // ── The action ──────────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: action
         x: root.vertical ? Math.round((root.width - width) / 2) : root.width - width - (root.compact ? 0 : 3)
         y: root.vertical ? root.height - height - (root.compact ? 0 : 3) : Math.round((root.height - height) / 2)

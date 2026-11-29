@@ -4,11 +4,12 @@ import "../../services"
 import "../functions"
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Io
 import Quickshell.Widgets
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     property string entry
     property real maxWidth

@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -7,7 +9,7 @@ import "../.."
 import "../../widgets"
 
 
-Rectangle {
+HyperionShape.StyleRect {
     id: dayPopRect
 
     width: 200
@@ -58,11 +60,11 @@ Rectangle {
                                 elide: Text.ElideRight
                             }
 
-                            Rectangle { // color indicator
+                            HyperionShape.StyleRect { // color indicator
                                 Layout.rightMargin: 10
                                 width: 12
                                 height: 12
-                                radius: 6
+                                radius: HyperionTheme.Theme.designRadius(6, HyperionTheme.Theme.cuts.small)
                                 color:  modelData.color
                             }
                         }

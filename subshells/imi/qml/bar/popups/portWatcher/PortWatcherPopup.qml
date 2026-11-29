@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -178,7 +180,7 @@ StyledPopup {
         }
 
         // ── The list ─────────────────────────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             id: portsCard
 
             Layout.fillWidth: true
@@ -268,7 +270,7 @@ StyledPopup {
 
                     // Live connections across every listed port. Hidden when
                     // quiet — an always-present zero is just noise.
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: PortWatcher.connectionCount > 0
                         implicitWidth: liveRow.implicitWidth + 18
                         implicitHeight: 26
@@ -334,10 +336,10 @@ StyledPopup {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 2
-                    radius: 1
+                    radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                     color: Appearance.colors.colSurfaceContainerHighest
                 }
 

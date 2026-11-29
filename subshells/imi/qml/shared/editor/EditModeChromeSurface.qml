@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Wayland
 import "../.."
@@ -610,7 +611,7 @@ PanelWindow {
         // loads to match, and a chip that has been stretched over the whole
         // screen is not obviously a chip.
         sourceComponent: Item {
-            Rectangle {
+            HyperionShape.StyleRect {
                 readonly property real clear: EditModeInsets.barThickness + 6
                 readonly property string side: EditModeInsets.barSide
                 readonly property point at: root.fromBarWindow(GlobalStates.editBarHoverX, GlobalStates.editBarHoverY,

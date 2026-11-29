@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import Ryoku.Ui.Singletons
 import QtQuick
 import QtQuick.Shapes
@@ -226,7 +227,7 @@ Item {
 
                     // ── DEFAULT style: glow + dot ──
                 // glow - alle states, nur opacity variiert
-                Rectangle {
+                Style.StyleRect {
                     visible: root.workspaceStyle === "default"
                     anchors.centerIn: parent
                     width:  isFocused ? 34 : 16
@@ -261,7 +262,7 @@ Item {
                 }
 
                 // ── NUMBERS style: a digit on the shared 6px V2 button shape. ──
-                Rectangle {
+                Style.StyleRect {
                     visible: root.workspaceStyle === "numbers"
                     anchors.centerIn: parent
                     width:  20

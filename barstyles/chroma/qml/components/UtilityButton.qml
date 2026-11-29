@@ -1,10 +1,11 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import shell.services
 import shell.barkit as Pill
 
-Rectangle {
+Style.StyleRect {
     id: root
 
     required property var colors

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import ".."
 
@@ -152,7 +153,7 @@ Item {
     }
 
     // The gap the floating row will drop into.
-    Rectangle {
+    HyperionShape.StyleRect {
         visible: root.dragging && root.dropAt !== -1
         x: 0
         y: root.slotY()

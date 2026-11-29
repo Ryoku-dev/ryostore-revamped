@@ -6,6 +6,7 @@ import "../../shared/common/widgets"
 import "../../shared/common/widgets/bluetooth"
 import "../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -117,7 +118,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: contentBackground
         anchors {
             fill: parent
@@ -368,7 +369,7 @@ Item {
                 spacing: 8
 
                 // Disconnect button
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: disconnectBtnRect
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 40
@@ -406,7 +407,7 @@ Item {
                 }
 
                 // Settings / Open BT settings button
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: settingsBtnRect
                     Layout.fillWidth: true
                     Layout.preferredHeight: 40

@@ -5,6 +5,8 @@ import "../../widgets"
 import "../../functions"
 import QtQuick.Controls
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 
@@ -112,7 +114,7 @@ StyledFlickable {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: TailscaleService.enabled && TailscaleService.errorMessage.length > 0
             Layout.fillWidth: true
             implicitHeight: errorText.implicitHeight + 20
@@ -144,7 +146,7 @@ StyledFlickable {
             RowLayout {
                 anchors.fill: parent
                 spacing: 8
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 56
                     radius: Appearance.rounding.full
@@ -197,7 +199,7 @@ StyledFlickable {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: TailscaleService.backendState === "NeedsLogin" || TailscaleService.loginUrl.length > 0
             Layout.fillWidth: true
             implicitHeight: loginColumn.implicitHeight + 20
@@ -247,7 +249,7 @@ StyledFlickable {
             Layout.fillWidth: true
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: TailscaleService.available
             Layout.fillWidth: true
             implicitHeight: localColumn.implicitHeight + 20
@@ -363,7 +365,7 @@ StyledFlickable {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: TailscaleService.available
             Layout.fillWidth: true
             implicitHeight: diagnosticsColumn.implicitHeight + 20
@@ -404,7 +406,7 @@ StyledFlickable {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: TailscaleService.available
             Layout.fillWidth: true
             implicitHeight: exitColumn.implicitHeight + 20
@@ -613,7 +615,7 @@ StyledFlickable {
                     required property var modelData
                     Layout.fillWidth: true
                     spacing: 8
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 52
                         radius: Appearance.rounding.full
@@ -623,10 +625,10 @@ StyledFlickable {
                             anchors.leftMargin: 16
                             anchors.rightMargin: 16
                             spacing: 10
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 width: 10
                                 height: 10
-                                radius: 5
+                                radius: HyperionTheme.Theme.designRadius(5, HyperionTheme.Theme.cuts.small)
                                 color: modelData.online ? Appearance.colors.colPrimary : Appearance.colors.colSubtext
                             }
                             ColumnLayout {

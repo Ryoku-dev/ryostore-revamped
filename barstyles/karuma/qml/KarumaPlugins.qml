@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import Ryoku.Ui.Singletons
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -56,13 +57,13 @@ Item {
         if (!id.length) return
         // The daemon performs the host + enabled mutation as one ordered action.
         // Two detached ryoku-plugins-place writes can race on plugins.json.
-        Quickshell.execDetached(["ryoku-shell", "bar", on === true ? "show" : "hide", id])
+        Spawn.run(["ryoku-shell", "bar", on === true ? "show" : "hide", id])
     }
 
     function saveSetting(id, key, value) {
         const patch = ({})
         patch[String(key)] = value
-        Quickshell.execDetached([root.placeTool, String(id), "settings", JSON.stringify(patch)])
+        Spawn.run([root.placeTool, String(id), "settings", JSON.stringify(patch)])
     }
 
     function hostsBar(entry) {

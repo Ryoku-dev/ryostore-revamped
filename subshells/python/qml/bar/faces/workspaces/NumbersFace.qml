@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../reusables"
 import "../../../"
@@ -39,7 +40,7 @@ Item {
     implicitWidth: wsLayout.implicitWidth
     implicitHeight: wsLayout.implicitHeight
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: activeHighlight
         z: 0
         x: numbersFaceRoot.isVertical ? wsLayout.x + (wsLayout.width - width) / 2 : actualStart
@@ -135,7 +136,7 @@ Item {
                 width: numbersFaceRoot.isVertical ? numbersFaceRoot.pillSize : (shown ? numbersFaceRoot.pillSize : 0)
                 height: numbersFaceRoot.isVertical ? (shown ? numbersFaceRoot.pillSize : 0) : numbersFaceRoot.pillSize
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: numbersFaceRoot.pillRadius
                     color: numbersHoverGlass.active ? "transparent" : wsPill.isHovered

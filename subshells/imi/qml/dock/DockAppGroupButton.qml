@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import Quickshell
 import "../shared/common/widgets"
@@ -140,7 +141,7 @@ DockButton {
         blur: 1 - groupMotion.progress
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: groupSurface
         width: root.buttonSize * 0.92
         height: root.buttonSize * 0.92
@@ -222,7 +223,7 @@ DockButton {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.apps.length > 4
             width: Math.max(root.buttonSize * 0.25, Appearance.font.pixelSize.small)
             height: width

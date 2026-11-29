@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 
+import Ryoku.Ui.Singletons
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Ryoku.PluginKit
@@ -125,7 +127,7 @@ Item {
         return s === "accent" ? pal.sealEdge : (s === "outline" ? pal.lineStrong : pal.line)
     }
 
-    Rectangle {
+    Style.StyleRect {
         anchors.fill: parent
         visible: !root.islands
         radius: root.corner
@@ -143,7 +145,7 @@ Item {
         height: implicitHeight
         spacing: root.gap
 
-        Rectangle {
+        Style.StyleRect {
             id: seal
             anchors.horizontalCenter: parent.horizontalCenter
             width: Math.min(parent.width, Math.round(root.px(30) * root.pal.iconScale))
@@ -215,7 +217,7 @@ Item {
 
     Repeater {
         model: root.islands ? [leftIslandHit, centerIslandHit, rightIslandHit] : []
-        delegate: Rectangle {
+        delegate: Style.StyleRect {
             required property var modelData
             x: modelData.x; y: modelData.y; width: modelData.width; height: modelData.height
             visible: modelData.visible && modelData.height > 0
@@ -446,7 +448,7 @@ Item {
                 spacing: root.px(3)
                 Repeater {
                     model: root.spaces
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         id: ws
                         required property var modelData
                         readonly property bool liveWs: String(modelData.id) === root.activeWorkspace
@@ -568,7 +570,7 @@ Item {
                 spacing: root.px(3)
                 Repeater {
                     model: parent.parent.rows
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         id: st
                         required property var modelData
                         width: root.width - root.islandPad * 2 - root.px(8)
@@ -607,7 +609,7 @@ Item {
                 spacing: root.px(4)
                 Repeater {
                     model: root.indicators
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         id: ind
                         required property var modelData
                         width: root.px(22); height: width
@@ -628,7 +630,7 @@ Item {
             readonly property bool shown: root.notifications.length > 0
             implicitHeight: shown ? root.px(32) : 0
             width: parent ? parent.width : root.width
-            Rectangle {
+            Style.StyleRect {
                 anchors.centerIn: parent
                 width: root.px(28); height: root.px(24)
                 radius: root.controlRadius(width, height)
@@ -657,7 +659,7 @@ Item {
             readonly property bool shown: true
             implicitHeight: root.px(32)
             width: parent ? parent.width : root.width
-            Rectangle {
+            Style.StyleRect {
                 anchors.centerIn: parent
                 width: root.px(26); height: width
                 radius: root.controlRadius(width, height)
@@ -695,7 +697,7 @@ Item {
                 function openPanel() { if (hasPanel) root.pluginPanelRequested(pluginView.pid, this) }
                 function closePanel() { if (panelOpen) root.pluginPanelRequested("", this) }
                 function togglePanel() { root.pluginPanelRequested(panelOpen ? "" : pluginView.pid, this) }
-                Component.onCompleted: if (stateDir.length) Quickshell.execDetached(["mkdir", "-p", stateDir])
+                Component.onCompleted: if (stateDir.length) Spawn.run(["mkdir", "-p", stateDir])
             }
 
             PluginObjectSlot {

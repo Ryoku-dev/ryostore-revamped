@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -439,7 +440,7 @@ Loader {
                 // wallpaper behind the shadow is not blurred into a halo.
                 color: ColorUtils.transparentize(Appearance.m3colors.m3shadow, 0.83)
             }
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: plate
                 visible: root.plateShown
                 width: parent.width
@@ -452,7 +453,7 @@ Loader {
                     anchors.margins: root.dense ? 8 : 12
                     spacing: root.dense ? 10 : 12
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         implicitWidth: root.dense ? 36 : 64
                         implicitHeight: implicitWidth
                         radius: Math.max(Appearance.rounding.verysmall, root.cardRadius - (root.dense ? 8 : 12))
@@ -506,7 +507,7 @@ Loader {
                 // wallpaper behind the shadow is not blurred into a halo.
                 color: ColorUtils.transparentize(Appearance.m3colors.m3shadow, 0.83)
             }
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: card
                 y: root.plateBlock
                 width: parent.width
@@ -516,7 +517,7 @@ Loader {
                 color: root.surfaceColor
                 // While the height animates the content is already at its new
                 // size; clip it to the card instead of letting it spill out.
-                clip: heightAnimation.running
+                clipContent: heightAnimation.running
 
                 Behavior on implicitHeight {
                     id: heightBehavior

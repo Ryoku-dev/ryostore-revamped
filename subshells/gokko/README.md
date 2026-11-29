@@ -4,9 +4,17 @@ A macOS-inspired subshell with a menu bar, Control Center, dock, Spotlight and
 desktop widgets. Install one package and choose the parts independently.
 The bar's search button opens whichever launcher the user selected in Ryoku.
 
-**0.4.0 is a migration candidate. Downloads remain paused pending resource
-measurements and the owner's personal test. No other subshell is part of this
-review cycle. Kairos stays pre-shipped with Ryoku.**
+**0.4.1 is a migration candidate. Downloads remain paused pending resource
+measurements and the owner's personal test. Kairos stays pre-shipped with Ryoku.**
+
+## Live desktop appearance
+
+Its bar, dock, Spotlight and widget plates follow shared roles. The bar uses the selected-launcher surface handoff. Legacy palette/mode/radius keys remain preserved data; they no longer override the desktop. Hand-drawn icon and clock geometry, glass refraction and image masks keep their specific rendering.
+
+Style, colour source, contrast, tint and light/dark mode follow Ryoku Settings
+live. Layout and content options remain item-specific. See
+[the Hyperion validation record](tests/validation.md) and
+[all current images](screenshots/README.md).
 
 ## Choosing Gokko
 
@@ -91,7 +99,7 @@ Before approval, test a clean install, each part alone, the full bundle, mixing
 parts, settings, switching away, removal, multiple displays and the running
 compositor's capture behavior. Keep downloads paused until measurement and
 review requirements are met. Automated checks do not grant owner approval.
-Wait for the owner to test Gokko and explicitly authorize the next subshell.
+
 
 ## Credits
 

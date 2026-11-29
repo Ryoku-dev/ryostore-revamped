@@ -4,6 +4,8 @@ import "../../../shared/common/widgets"
 import "../../../shared/common/models"
 import "../../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
@@ -84,7 +86,7 @@ Item {
 
         Component {
             id: rectangleComponent
-            Rectangle {
+            HyperionShape.StyleRect {
                 radius: Appearance.rounding.full
                 color: widgetPalette.colBackground
                 opacity: Config.options.bar.workspaces.activeIndicatorOpacity / 100
@@ -240,11 +242,11 @@ Item {
             color: widgetPalette.colAccent
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.centerIn: parent
             width: 4
             height: 4
-            radius: 2
+            radius: HyperionTheme.Theme.designRadius(2, HyperionTheme.Theme.cuts.token)
             color: widgetPalette.colOnAccent
             opacity: 1.0
 

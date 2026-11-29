@@ -1,6 +1,7 @@
 import ".."
 import "."
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 Rectangle {
@@ -90,7 +91,7 @@ Rectangle {
                 delegate: RowLayout {
                     spacing: 6
                     
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         implicitWidth: keyText.implicitWidth + 16
                         implicitHeight: keyText.implicitHeight + 8
                         radius: Appearance.rounding.verysmall

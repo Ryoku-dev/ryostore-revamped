@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 
 /*
@@ -38,7 +39,7 @@ Item {
         lv.moved(v);
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: gbox
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter

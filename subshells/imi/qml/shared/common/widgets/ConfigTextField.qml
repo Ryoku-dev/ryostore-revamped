@@ -2,6 +2,7 @@ import "."
 import ".."
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 Rectangle {
@@ -139,7 +140,7 @@ Rectangle {
                 opacity: root.enabled ? 1 : 0.4
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.badgeText.length > 0
                 Layout.alignment: Qt.AlignVCenter
                 implicitHeight: 22

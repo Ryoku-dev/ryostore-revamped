@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import gokko
 import Ryoku.Ui.Singletons as Platform
@@ -8,6 +9,8 @@ Scope {
     id: test
     property var entries: ({})
     property int step: 0
+    property bool proceed: false
+    property var routed: []
     property bool failed: false
     property bool snapshotReceived: false
     readonly property string mode: Quickshell.env("GOKKO_TEST_MODE")
@@ -57,11 +60,25 @@ Scope {
         Platform.Wm._apply({ready:true,provider:"niri",outputs:Quickshell.screens.map(s => ({name:s.name,width:s.width,height:s.height,scale:1,activeWorkspace:"1"})),focusedOutput:Quickshell.screens[0].name,windows:[],workspaces:[]});
         // CREATE_ENTRIES
     }
+    Connections {
+        target: Shell.ShellState
+        function onSurfaceRequested(id, monitor, context) { test.routed.push(id); }
+    }
+    IpcHandler {
+        target: "gokko-test"
+        function proceed(): void { test.proceed = true; }
+        function query(): string { return Runtime.launcher ? Runtime.launcher.launcherQuery : ""; }
+    }
     Timer {
         interval: 2000; running: true; repeat: true
         onTriggered: {
+            if (test.step === 3 && !test.proceed) return;
             test.step++;
             if (test.step === 1) {
+                if (test.mode === "routing") {
+                    Runtime.bar.search();
+                    test.check(test.routed.length === 1 && test.routed[0] === "launcher", "Bar bypassed the selected launcher");
+                }
                 if (test.mode === "settings") Runtime.openSettings("general");
                 if (Shell.Shells.desktopCanvas) Shell.Shells.desktopCanvas.addWidget("clock", "normal", "small", "");
                 if (test.entries.dock) test.entries.dock.stageEditing = true;
@@ -112,6 +129,7 @@ Scope {
             }
             if (test.step === 6) {
                 if (Runtime.bar || Runtime.dock || Runtime.launcher || Runtime.fullActive) test.check(false, "Models survived their entrypoints");
+                test.check(Shell.AudioBars.activeOwners.length === 0 && Shell.StatsFeed.owners.length === 0, "Shared demand survived unload");
                 if (!test.failed) console.log("GOKKO_DONE");
                 Qt.quit();
             }

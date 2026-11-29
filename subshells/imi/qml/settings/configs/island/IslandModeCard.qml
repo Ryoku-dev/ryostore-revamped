@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -11,7 +12,7 @@ import "../../../shared/common/widgets"
  * the current bar cannot host says why instead of offering a switch that refuses,
  * with the way to the setting that unlocks it.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string symbol: ""

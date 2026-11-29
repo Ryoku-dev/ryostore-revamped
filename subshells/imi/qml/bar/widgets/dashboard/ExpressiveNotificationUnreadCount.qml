@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../.."
 import "../../../shared/services"
 import "../../../shared/common"
@@ -17,7 +18,7 @@ MaterialSymbol {
     color: palette.colAccent
     fill: Notifications.silent ? 0 : (Notifications.unread > 0 ? 1 : 0)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: notifPing
         visible: !Notifications.silent && Notifications.unread > 0
         anchors {

@@ -1,6 +1,7 @@
 import "../../.."
 import "../../shared"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
@@ -196,7 +197,7 @@ Item {
                 implicitWidth: useCircle ? 26 : trayItem.implicitWidth
                 implicitHeight: useCircle ? 26 : trayItem.implicitHeight
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.centerIn: parent
                     width: parent.width
                     height: parent.height

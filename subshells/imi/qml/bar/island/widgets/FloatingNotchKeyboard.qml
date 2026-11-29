@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/common"
@@ -113,7 +114,7 @@ RowLayout {
         }
 
         // Sliding capsule selection background
-        Rectangle {
+        HyperionShape.StyleRect {
             id: highlightPill
             width: layoutsContainer.itemWidth
             height: Math.max(16, Math.min(32, root.height - 4))

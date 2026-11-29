@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell
@@ -6,7 +7,7 @@ import ".."
 import "../functions"
 import "."
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property bool show: false
@@ -108,7 +109,7 @@ Rectangle {
         onWheel: (wheel) => wheel.accepted = true
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: dialogBackground
         anchors.horizontalCenter: parent.horizontalCenter
         radius: root.pageMode ? 0 : Appearance.rounding.large

@@ -163,13 +163,13 @@ Scope {
                 }
 
                 // size badge follows the pointer while selecting
-                Rectangle {
+                BarKit.StyleRect {
                     visible: shw.hasSel && !shw.grabbing
                     x: Math.max(8, Math.min(shw.width - width - 8, shw.px + 14))
                     y: Math.max(8, Math.min(shw.height - height - 8, shw.py + 18))
                     width: sizeTxt.implicitWidth + 18
                     height: 24
-                    radius: 12
+                    radius: Shell.Theme.designRadius(12, Shell.Theme.cuts.small)
                     color: Qt.rgba(0, 0, 0, 0.72)
 
                     Text {
@@ -185,13 +185,13 @@ Scope {
 
                 }
 
-                Rectangle {
+                BarKit.StyleRect {
                     visible: !shw.hasSel && !shw.grabbing
                     anchors.horizontalCenter: parent.horizontalCenter
                     y: 56
                     width: hintTxt.implicitWidth + 28
                     height: 32
-                    radius: 16
+                    radius: Shell.Theme.designRadius(16, Shell.Theme.cuts.mid)
                     color: Qt.rgba(0, 0, 0, 0.72)
 
                     Text {

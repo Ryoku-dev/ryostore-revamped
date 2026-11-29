@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/widgets"
 import stage.services
@@ -18,7 +19,7 @@ ColumnLayout {
     spacing: 8
 
     // Drag everything at once.
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         visible: panel.items.length > 1
         implicitHeight: 52
@@ -63,7 +64,7 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         visible: panel.items.length === 0
         implicitHeight: 96

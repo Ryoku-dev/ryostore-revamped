@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -48,7 +50,7 @@ ColumnLayout {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: 96
             radius: ClockStyle.radiusLarge
@@ -56,12 +58,12 @@ ColumnLayout {
             readonly property color ink: panel.glasses >= panel.goal ? ClockStyle.colOnPrimaryContainer : ClockStyle.colOnSurface
 
             // The share of the goal, as water along the foot of the block.
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.left: parent.left
                 anchors.bottom: parent.bottom
                 anchors.margins: 10
                 height: 6
-                radius: 3
+                radius: HyperionTheme.Theme.designRadius(3, HyperionTheme.Theme.cuts.token)
                 width: (parent.width - 20) * Math.min(1, panel.glasses / panel.goal)
                 color: ClockStyle.colPrimary
                 Behavior on width {
@@ -122,7 +124,7 @@ ColumnLayout {
         font.weight: Font.Bold
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: 150
         radius: ClockStyle.radiusLarge
@@ -153,7 +155,7 @@ ColumnLayout {
                     Item {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.bottom: parent.bottom
                             anchors.horizontalCenter: parent.horizontalCenter
                             width: Math.min(parent.width, 26)
@@ -177,7 +179,7 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: 52
         radius: ClockStyle.radiusNormal

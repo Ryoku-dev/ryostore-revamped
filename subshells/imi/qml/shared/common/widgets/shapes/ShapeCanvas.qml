@@ -1,10 +1,11 @@
 import "../.."
 import QtQuick
+import shell.services as AuditTheme
 import "shapes/morph.js" as Morph
 
 Canvas {
     id: root
-    property color color: "#685496"
+    property color color: AuditTheme.Theme.primary
     property var roundedPolygon: null
     property bool polygonIsNormalized: true
     property real borderWidth: 0

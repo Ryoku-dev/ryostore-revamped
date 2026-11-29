@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../"
@@ -53,7 +55,7 @@ Item {
     property int iconFontSize: 16
     property real iconCornerRadius: ThemeBackend.borderRadius
     property color iconAccentColor: ThemeBackend.surface0
-    property color iconTextColor: "#ffffff"
+    property color iconTextColor: HyperionTheme.Theme.onPrimary
 
     property string title: ""
     property string description: ""
@@ -141,7 +143,7 @@ Item {
                 Layout.preferredWidth: root.s(20)
                 Layout.fillHeight: true
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom

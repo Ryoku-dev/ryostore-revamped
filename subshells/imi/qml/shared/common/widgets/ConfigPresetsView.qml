@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -209,7 +210,7 @@ ColumnLayout {
             Repeater {
                 model: presetsModel
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: presetItem
                     width: flowLayout.itemWidth
                     height: width * 0.8
@@ -273,7 +274,7 @@ ColumnLayout {
                                 fillMode: Image.PreserveAspectCrop
                                 layer.enabled: true
                                 layer.effect: OpacityMask {
-                                    maskSource: Rectangle {
+                                    maskSource: HyperionShape.StyleRect {
                                         width: previewImage.width
                                         height: previewImage.height
                                         radius: Appearance.rounding.small
@@ -281,7 +282,7 @@ ColumnLayout {
                                 }
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.top: parent.top
                                 anchors.right: parent.right
                                 anchors.margins: 6

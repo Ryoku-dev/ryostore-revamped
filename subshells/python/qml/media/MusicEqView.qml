@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -156,7 +158,7 @@ Item {
                                         shadowVerticalOffset: 1
                                     }
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         z: -1
                                         anchors.centerIn: parent
                                         width: parent.width + root.s(17) + sliderDelegate.ringPulse * root.s(34)
@@ -227,7 +229,7 @@ Item {
                                                     orientation: Gradient.Vertical
                                                     GradientStop { position: 0.0; color: "transparent" }
                                                     GradientStop { position: 0.2; color: root.eqAccentColor }
-                                                    GradientStop { position: 0.5; color: ThemeBackend.text || "#ffffff" }
+                                                    GradientStop { position: 0.5; color: ThemeBackend.text }
                                                     GradientStop { position: 0.8; color: Qt.lighter(root.eqAccentColor, 1.2) }
                                                     GradientStop { position: 1.0; color: "transparent" }
                                                 }
@@ -241,7 +243,7 @@ Item {
                                     }
                                 }
 
-                                handle: Rectangle {
+                                handle: HyperionShape.StyleRect {
                                     id: eqHandle
                                     x: eqSlider.leftPadding + (eqSlider.availableWidth - width) / 2
                                     y: eqSlider.topPadding + eqSlider.visualPosition * (eqSlider.availableHeight - height)
@@ -250,7 +252,7 @@ Item {
                                     width: root.s(16); height: root.s(16)
                                     radius: root.s(8)
 
-                                    property color handleColor: ThemeBackend.text || "#cdd6f4"
+                                    property color handleColor: ThemeBackend.text
                                     property color handleHoverColor: Qt.lighter(root.eqAccentColor, 1.15)
                                     property color handleDragColor: Qt.lighter(root.eqAccentColor, 1.30)
 
@@ -305,10 +307,10 @@ Item {
 
                                     property var catColors: [
                                         root.eqAccentColor,
-                                        ThemeBackend.pink || "#f5c2e7",
-                                        ThemeBackend.lavender || "#b4befe",
+                                        ThemeBackend.pink,
+                                        ThemeBackend.lavender,
                                         root.eqAccentColor,
-                                        ThemeBackend.blue || "#89b4fa"
+                                        ThemeBackend.blue
                                     ]
 
                                     Rectangle {
@@ -322,10 +324,10 @@ Item {
                                         layer.effect: MultiEffect { blurEnabled: true; blurMax: 32; blur: 1.0 }
                                     }
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         anchors.fill: parent
                                         radius: parent.radius
-                                        color: "#ffffff"
+                                        color: AuditTheme.Theme.onSurface
                                         opacity: eqHandle.flashOpacity
                                         PropertyAnimation on opacity { id: eqHandleFlashAnim; to: 0; duration: 250; easing.type: Easing.OutCubic }
                                     }
@@ -335,7 +337,7 @@ Item {
                             }
                             Text {
                                 text: modelData.lbl
-                                color: ThemeBackend.overlay1 || "#7f849c"
+                                color: ThemeBackend.overlay1
                                 font.family: ThemeBackend.fontFamily
                                 font.pixelSize: root.s(9.5)
                                 font.bold: true

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../.."
@@ -218,7 +219,8 @@ Item {
                 target: toolbarPill
             }
 
-            ClippingRectangle {
+            HyperionShape.StyleRect {
+        clipContent: true
                 id: toolbarPill
                 anchors.fill: parent
                 radius: Config.options.appearance.sharpMode ? Appearance.rounding.full : height / 2
@@ -323,7 +325,7 @@ Item {
         //
         // One group rather than loose buttons because a group with one job
         // reads as one control: which catalogue.
-            Rectangle {
+            HyperionShape.StyleRect {
             id: sectionGroup
             opacity: root.slotReveal(1)
             scale: root.slotScale(1)
@@ -397,7 +399,7 @@ Item {
         // row would slide under the pointer on the first edit.
             // Undo and redo as one group, the same surface the catalogues sit
             // on: a pair that belongs together reads as one control.
-            Rectangle {
+            HyperionShape.StyleRect {
             id: historyGroup
             opacity: root.slotReveal(2)
             scale: root.slotScale(2)

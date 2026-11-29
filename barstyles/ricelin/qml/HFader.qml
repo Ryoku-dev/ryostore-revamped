@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "Singletons"
 
@@ -45,7 +46,7 @@ Item {
         radius: height / 2
         color: Theme.threadBg
 
-        Rectangle {
+        Style.StyleRect {
             id: fill
             anchors.left: parent.left
             anchors.top: parent.top

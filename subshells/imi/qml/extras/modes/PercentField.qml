@@ -2,10 +2,11 @@ import "../../shared/common"
 import "../../shared/common/widgets"
 import "../../shared/clock"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 /** 0–100 on the clock's filled field surface; empty means "not set" (null). */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property var value: null

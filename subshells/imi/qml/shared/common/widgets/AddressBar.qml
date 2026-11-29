@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../services"
 import ".."
@@ -46,7 +47,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: directoryEntry
                 visible: !root.showBreadcrumb
                 anchors.fill: parent

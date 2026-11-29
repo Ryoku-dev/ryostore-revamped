@@ -4,23 +4,23 @@
       "accent": "#9bd8f5",
       "author": "aethctl",
       "description": "A colourful modular Ryoku top bar with wallpaper-driven theming, workspace controls, media integration, utilities, and playback visualisation.",
+      "downloadPauseReason": "chroma v2 migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
       "id": "chroma",
       "manifest": "manifest.json",
-      "manifestSha256": "b90d1a35e3ebf9c106b2bbc61e7680ae8d4d9b19083744f7f4e5abe1104f31f5",
+      "manifestSha256": "e3d8ff0fc8972fd2831af054eeeebae34879316bb29d1ffc424b708b98c57969",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.05,
-          "gpuMB": -5.9,
-          "launchesPerMin": 0.0,
-          "pssMB": -5.1,
-          "wakeupsPerSec": 1.6
-        },
-        "resourceTier": "light"
+        "standaloneBar": true
       },
       "name": "Chroma",
       "path": "barstyles/chroma",
       "preview": "preview.webp",
-      "screenshots": [],
+      "screenshots": [
+        "screenshots/desktop.webp",
+        "screenshots/bar.webp",
+        "screenshots/light.webp",
+        "screenshots/workspaces.webp"
+      ],
       "summary": "Matugen signal bar",
       "surface": "#10191f",
       "tags": [
@@ -31,29 +31,35 @@
         "workspaces"
       ],
       "upstream": "https://github.com/aethctl/chroma-shell",
-      "version": "1.0.2"
+      "version": "1.1.0"
     },
     {
       "accent": "#0a84ff",
       "author": "Alan-Betty, eduardoaugustolb",
-      "description": "The quickshell-DynamicIsland shell ported to Ryoku: a glass island that grows for live activities (music, timer, recording), draws the notification banners and Notification Center over the shell's daemon, and morphs into a Spotlight-style app launcher. Full settings window included.",
+      "description": "The quickshell-DynamicIsland shell ported to Ryoku: a glass island that grows for live activities (music, timer, recording), draws the notification banners and Notification Center over the shell's daemon, and supplies an independently selectable Spotlight-style app launcher. Full settings window included.",
+      "downloadPauseReason": "dynamic-island v2 migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
       "id": "dynamic-island",
       "manifest": "manifest.json",
-      "manifestSha256": "05797924d57b1b33cafa1b83db92e9bd97bf339511770b4a28d74e44a6866478",
+      "manifestSha256": "f7db2ab8869c5eb4ac227cbe3355ddc598828aa3eb57cbfdbad232fd2d63ca0e",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.22,
-          "gpuMB": 42.7,
-          "launchesPerMin": 78.1,
-          "pssMB": 24.4,
-          "wakeupsPerSec": 21.2
-        },
-        "resourceTier": "heavy"
+        "standaloneBar": true
       },
       "name": "Dynamic Island",
       "path": "barstyles/dynamic-island",
       "preview": "preview.webp",
-      "screenshots": [],
+      "provides": {
+        "launcher": [
+          "dynamic-island"
+        ]
+      },
+      "screenshots": [
+        "screenshots/desktop.webp",
+        "screenshots/bar.webp",
+        "screenshots/controls.webp",
+        "screenshots/timer.webp",
+        "screenshots/settings.webp"
+      ],
       "summary": "Liquid-glass dynamic island",
       "surface": "#0d0d10",
       "tags": [
@@ -65,79 +71,29 @@
         "media"
       ],
       "upstream": "https://github.com/Alan-Betty/quickshell-DynamicIsland",
-      "version": "1.0.0"
-    },
-    {
-      "accent": "#91b4df",
-      "author": "snowarch and iNiR contributors, Ryoku Team",
-      "description": "Shima brings the iRiS, Material ii and Waffle panel families, widgets, panels and visual effects into Ryoku.",
-      "id": "iris",
-      "manifest": "manifest.json",
-      "manifestSha256": "91ee7c7245102210b1dba10d53c3ccc50b34166f98b3ec608ee59a078451aeb3",
-      "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.03,
-          "gpuMB": 40.8,
-          "launchesPerMin": 71.0,
-          "pssMB": 99.2,
-          "wakeupsPerSec": 2.8
-        },
-        "resourceTier": "heavy"
-      },
-      "name": "Shima",
-      "path": "barstyles/iris",
-      "preview": "preview.webp",
-      "provides": {
-        "desktopWidgets": [
-          "inir"
-        ],
-        "dock": [
-          "shima"
-        ],
-        "launcher": [
-          "spotlight"
-        ]
-      },
-      "requiresQmlModules": [
-        "QtCore",
-        "QtMultimedia",
-        "QtQml",
-        "Qt.labs.folderlistmodel",
-        "Qt5Compat.GraphicalEffects"
-      ],
-      "screenshots": [],
-      "summary": "iNiR's three panel families integrated with Ryoku",
-      "surface": "#17191f",
-      "tags": [
-        "panels",
-        "widgets",
-        "music",
-        "visualizer"
-      ],
-      "upstream": "https://github.com/snowarch/iNiR",
-      "version": "2.33.2"
+      "version": "1.1.0"
     },
     {
       "accent": "#c74637",
       "author": "feelyourwarmth",
       "description": "A configurable Ryoku bar with a paper-and-ink surface, movable modules, kanji workspaces, media and tray integration, quick settings, profiles, and an adaptive side rail.",
+      "downloadPauseReason": "karuma v2 migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
       "id": "karuma",
       "manifest": "manifest.json",
-      "manifestSha256": "60fb6ddcbbc01b1bde1218a48537a3e2c97a8ac6b68bbe0992307d6e807a2d38",
+      "manifestSha256": "17ecdc1f52935aeb84f3737adf5e49b94b09dd152977af32b785b1b51413b37d",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.28,
-          "gpuMB": -0.5,
-          "launchesPerMin": 193.0,
-          "pssMB": 10.8,
-          "wakeupsPerSec": 10.2
-        },
-        "resourceTier": "heavy"
+        "standaloneBar": true
       },
       "name": "Karuma",
       "path": "barstyles/karuma",
       "preview": "preview.webp",
-      "screenshots": [],
+      "screenshots": [
+        "screenshots/desktop.webp",
+        "screenshots/bar.webp",
+        "screenshots/quick.webp",
+        "screenshots/settings.webp"
+      ],
       "summary": "Paper-and-ink adaptive bar",
       "surface": "#1c1713",
       "tags": [
@@ -150,124 +106,65 @@
         "media"
       ],
       "upstream": "https://github.com/Ryoku-dev/ryostore/tree/main/barstyles/karuma",
-      "version": "1.0.2"
+      "version": "1.1.0"
     },
     {
-      "accent": "#68c7c1",
-      "author": "Ryoku Team",
-      "description": "Configurable islands whose widgets and spacing compose into a technical top bar.",
-      "id": "nacre",
+      "accent": "#7aa2f7",
+      "author": "rover, dodo986",
+      "description": "A thin desktop frame with dedicated notches for media, workspaces, tray, controls, wallpaper, search, and session actions.",
+      "downloadPauseReason": "lumania v2 migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
+      "id": "lumania",
       "manifest": "manifest.json",
-      "manifestSha256": "3a9aadd927f68cd18de136ab3548f7f343df7ba68813d51b2338823907e74163",
+      "manifestSha256": "f4c8c03a9c87f2f180982ae12d0f7208dda02d6bd4d7bb20ee98fc166257b503",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.25,
-          "gpuMB": 45.2,
-          "launchesPerMin": 0.0,
-          "pssMB": 12.2,
-          "wakeupsPerSec": 16.5
-        },
-        "resourceTier": "standard"
+        "standaloneBar": true
       },
-      "name": "Nacre",
-      "path": "barstyles/nacre",
+      "name": "Lumania",
+      "path": "barstyles/lumania",
       "preview": "preview.webp",
-      "screenshots": [],
-      "summary": "Instrument archipelago",
-      "surface": "#0b1115",
-      "tags": [
-        "top",
-        "islands",
-        "configurable"
+      "requiresQmlModules": [
+        "Lithic"
       ],
-      "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/barstyles/nacre",
-      "version": "1.0.3"
-    },
-    {
-      "accent": "#b6a0ff",
-      "author": "37signals LLC and Omarchy contributors, Noctalia contributors, Ryoku Team",
-      "description": "Nomarchy brings Omarchy's configurable bar, panels, menus, themes, notifications, OSD and plugin host to Ryoku's compositor-neutral shell platform.",
-      "id": "nomarchy",
-      "manifest": "manifest.json",
-      "manifestSha256": "6258ee675ff8b205a7481de6282e4ef22e0264a5a677be7ab3081eef3b04ef7b",
-      "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.0,
-          "gpuMB": -11.2,
-          "launchesPerMin": 1.1,
-          "pssMB": 52.3,
-          "wakeupsPerSec": 1.6
-        },
-        "resourceTier": "standard"
-      },
-      "name": "Nomarchy",
-      "official": true,
-      "path": "barstyles/nomarchy",
-      "preview": "preview.webp",
-      "screenshots": [],
-      "summary": "Omarchy's plugin-driven bar and panels adapted to Ryoku",
-      "surface": "#111118",
-      "tags": [
-        "bar",
-        "panels",
-        "plugins",
-        "themes"
+      "screenshots": [
+        "screenshots/frame.webp",
+        "screenshots/controls.webp",
+        "screenshots/settings.webp",
+        "screenshots/workspaces.webp"
       ],
-      "upstream": "https://github.com/basecamp/omarchy",
-      "version": "1.0.1"
-    },
-    {
-      "accent": "#b86b5f",
-      "author": "Ryoku Team",
-      "description": "A compact floating top bar with kanji workspaces, paper groups, and live popouts.",
-      "id": "obi",
-      "manifest": "manifest.json",
-      "manifestSha256": "ebc42bc4bf562a0f89532a51fb7763ab671a15fd584656ef731ad33c8aeb5d49",
-      "metadata": {
-        "resourceDelta": {
-          "cpuPct": 1.6,
-          "gpuMB": 8.6,
-          "launchesPerMin": 0.0,
-          "pssMB": 0.9,
-          "wakeupsPerSec": 271.9
-        },
-        "resourceTier": "heavy"
-      },
-      "name": "Obi",
-      "path": "barstyles/obi",
-      "preview": "preview.webp",
-      "screenshots": [],
-      "summary": "Floating sash",
-      "surface": "#11100f",
+      "summary": "Notches on a screen frame",
+      "surface": "#101010",
       "tags": [
-        "top",
-        "floating",
-        "compact"
+        "frame",
+        "notches",
+        "workspaces",
+        "media",
+        "wallpaper"
       ],
-      "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/barstyles/obi",
-      "version": "1.0.1"
+      "upstream": "https://github.com/rover-001/lumania-shell",
+      "version": "1.1.0"
     },
     {
       "accent": "#9aa7e8",
       "author": "aethctl",
       "description": "A motion-led top bar built around a live trajectory, adaptive media core, workspace satellites, native tray, and docked system popouts.",
+      "downloadPauseReason": "orbit v2 migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
       "id": "orbit",
       "manifest": "manifest.json",
-      "manifestSha256": "0d66b846ca0668462bb45d811ce53d6fad45aa94cf7ddaf5535559748344cd38",
+      "manifestSha256": "2136b9049596c0487fccd872a6821f0a19054c3378d4ff0601984c47f764462c",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 4.15,
-          "gpuMB": 28.6,
-          "launchesPerMin": 0.0,
-          "pssMB": -0.3,
-          "wakeupsPerSec": 727.1
-        },
-        "resourceTier": "heavy"
+        "standaloneBar": true
       },
       "name": "Orbit",
       "path": "barstyles/orbit",
       "preview": "preview.webp",
-      "screenshots": [],
+      "screenshots": [
+        "screenshots/desktop.webp",
+        "screenshots/bar.webp",
+        "screenshots/network.webp",
+        "screenshots/audio.webp"
+      ],
       "summary": "Animated trajectory bar",
       "surface": "#11131b",
       "tags": [
@@ -279,30 +176,30 @@
         "minimal"
       ],
       "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/barstyles/orbit",
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "accent": "#c4746e",
       "author": "HANCORE-linux, Ryoku Team",
       "description": "Quickshell Rise's configurable horizontal bar, with five forms, draggable widgets, panels, plugin slots, and its own settings window on Ryoku's platform services.",
+      "downloadPauseReason": "qsbar v2 migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
       "id": "qsbar",
       "manifest": "manifest.json",
-      "manifestSha256": "2f1452708d2a2716474ab0a5b83c3d6b02ffada79485716f129b69804399f925",
+      "manifestSha256": "10d262370437ef7d6fc5248efa1458dad38641b29ac0fd53c2e9100625a600da",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.67,
-          "gpuMB": 17.7,
-          "launchesPerMin": 465.0,
-          "pssMB": 45.9,
-          "wakeupsPerSec": 62.7
-        },
-        "resourceTier": "heavy"
+        "standaloneBar": true
       },
       "name": "QS Bar",
       "official": true,
       "path": "barstyles/qsbar",
       "preview": "preview.webp",
-      "screenshots": [],
+      "screenshots": [
+        "screenshots/desktop.webp",
+        "screenshots/bar.webp",
+        "screenshots/settings.webp",
+        "screenshots/layout.webp"
+      ],
       "summary": "Hancore's adaptable top bar",
       "surface": "#181616",
       "tags": [
@@ -312,29 +209,35 @@
         "panels"
       ],
       "upstream": "https://github.com/HANCORE-linux/quickshell-dots",
-      "version": "1.0.1"
+      "version": "1.1.0"
     },
     {
       "accent": "#5b9bff",
       "author": "feelyourwarmth",
       "description": "Ricelin is a modern pill-style bar focused on clean visuals, smooth animations, dynamic theming, and extensive customization. It integrates with Ryoku and supports dynamic colors.",
+      "downloadPauseReason": "ricelin v2 migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
       "id": "ricelin",
       "manifest": "manifest.json",
-      "manifestSha256": "4378a7c921e03059cc79910fa331b81a470225a2eb7577118624fb034d13248e",
+      "manifestSha256": "e7af0f44fd3630f88a4fc9ed151d1e873c21bb27fa7c27518d37333fff08ed76",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.12,
-          "gpuMB": 40.2,
-          "launchesPerMin": 135.0,
-          "pssMB": 23.2,
-          "wakeupsPerSec": 5.6
-        },
-        "resourceTier": "heavy"
+        "standaloneBar": true
       },
       "name": "Ricelin",
       "path": "barstyles/ricelin",
       "preview": "preview.webp",
-      "screenshots": [],
+      "provides": {
+        "launcher": [
+          "ricelin"
+        ]
+      },
+      "screenshots": [
+        "screenshots/desktop.webp",
+        "screenshots/bar.webp",
+        "screenshots/expanded.webp",
+        "screenshots/calendar.webp",
+        "screenshots/settings.webp"
+      ],
       "summary": "A sleek, customizable pill-style bar for Ryoku.",
       "surface": "#181a20",
       "tags": [
@@ -346,29 +249,28 @@
         "customizable"
       ],
       "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/barstyles/ricelin",
-      "version": "1.2.3"
+      "version": "1.3.0"
     },
     {
       "accent": "#d58b73",
       "author": "aethctl",
       "description": "A Matugen-aware Ryoku bar style that expands into a full left command rail on empty or floating-only workspaces and collapses into a three-pill top bar when tiled windows appear.",
+      "downloadPauseReason": "sukunabikona v2 migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
       "id": "sukunabikona",
       "manifest": "manifest.json",
-      "manifestSha256": "aecb363affbe5049bdc9a9221ca3498f0c9fb01c236d1a01fd4bbe88e28dc2ab",
+      "manifestSha256": "963d0441a422584b58dbd2457a40dd99aef8867e24264aaba1e53064a5fb296b",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.35,
-          "gpuMB": 14.3,
-          "launchesPerMin": 0.0,
-          "pssMB": 15.7,
-          "wakeupsPerSec": 16.5
-        },
-        "resourceTier": "standard"
+        "standaloneBar": true
       },
       "name": "Sukunabikona",
       "path": "barstyles/sukunabikona",
       "preview": "preview.webp",
-      "screenshots": [],
+      "screenshots": [
+        "screenshots/desktop.webp",
+        "screenshots/rail.webp",
+        "screenshots/compact.webp"
+      ],
       "summary": "Adaptive rail-to-pill command surface",
       "surface": "#120d0c",
       "tags": [
@@ -381,38 +283,7 @@
         "visualizer"
       ],
       "upstream": "https://github.com/Ryoku-dev/ryostore/tree/main/barstyles/sukunabikona",
-      "version": "1.0.3"
-    },
-    {
-      "accent": "#7aa2f7",
-      "author": "Ryoku Team",
-      "description": "The built-in left rail: paper, ink, and a vertical working edge.",
-      "id": "sumi",
-      "manifest": "manifest.json",
-      "manifestSha256": "783d70b3f397355d327a0a15a5fbf306520634e3f699bba43479027140848b2c",
-      "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.02,
-          "gpuMB": 58.9,
-          "launchesPerMin": 0.0,
-          "pssMB": 20.8,
-          "wakeupsPerSec": 0.4
-        },
-        "resourceTier": "light"
-      },
-      "name": "Sumi",
-      "path": "barstyles/sumi",
-      "preview": "preview.webp",
-      "screenshots": [],
-      "summary": "Ink spine",
-      "surface": "#101010",
-      "tags": [
-        "rail",
-        "vertical",
-        "built-in"
-      ],
-      "upstream": "",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ],
   "schema": 1

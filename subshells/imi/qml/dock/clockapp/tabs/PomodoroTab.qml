@@ -3,6 +3,8 @@ pragma ComponentBehavior: Bound
 import stage.modules.common as PlatformTime
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -73,7 +75,7 @@ Item {
         spacing: ClockStyle.gapLarge
 
         // ── Phase ───────────────────────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignHCenter
             implicitWidth: phaseRow.implicitWidth + ClockStyle.gapHuge * 2
             implicitHeight: ClockStyle.chipHeight + ClockStyle.gapSmall
@@ -182,7 +184,7 @@ Item {
             Repeater {
                 model: root.cycles
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: segment
                     required property int index
                     readonly property bool done: segment.index < root.cycle || (segment.index === root.cycle && root.onBreak)
@@ -190,7 +192,7 @@ Item {
 
                     implicitWidth: segment.current ? 44 : 14
                     implicitHeight: 14
-                    radius: 7
+                    radius: HyperionTheme.Theme.designRadius(7, HyperionTheme.Theme.cuts.small)
                     color: segment.done ? root.colPhase : segment.current ? root.colPhaseContainer : ClockStyle.colField
 
                     Behavior on implicitWidth {
@@ -202,7 +204,7 @@ Item {
 
                     // The current segment fills with the phase, so the row itself is a
                     // second progress bar for the whole cycle.
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: segment.current && !root.onBreak
                         anchors {
                             left: parent.left
@@ -261,7 +263,7 @@ Item {
         }
     }
 
-    component DurationRow: Rectangle {
+    component DurationRow: HyperionShape.StyleRect {
         id: row
         property string symbol: ""
         property int shapeKind: MaterialShape.Shape.Cookie7Sided
@@ -316,7 +318,7 @@ Item {
         }
     }
 
-    component Durations: Rectangle {
+    component Durations: HyperionShape.StyleRect {
         radius: ClockStyle.radiusLarge
         color: ClockStyle.colPane
         implicitHeight: durationsColumn.implicitHeight + 28
@@ -389,7 +391,7 @@ Item {
         sourceComponent: RowLayout {
             spacing: ClockStyle.paneGap
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: ClockStyle.radiusLarge
@@ -431,7 +433,7 @@ Item {
                 width: stackFlick.width
                 spacing: ClockStyle.paneGap
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     implicitHeight: stackTimer.implicitHeight + ClockStyle.gapHuge * 2
                     radius: ClockStyle.radiusLarge

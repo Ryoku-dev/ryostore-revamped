@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -12,7 +13,7 @@ import "../../../shared/common/widgets"
  * the one big number, and the button that opens that sidebar so the choices below can be
  * tried against the real thing. The placement sits beside it as a quiet pill.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     readonly property real padding: 24
@@ -136,7 +137,7 @@ Rectangle {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.alignment: root.compact ? Qt.AlignLeft : Qt.AlignRight
                 implicitHeight: root.pillHeight
                 implicitWidth: pillRow.implicitWidth + 24

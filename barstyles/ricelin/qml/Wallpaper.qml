@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Effects
 import QtMultimedia
@@ -552,7 +553,8 @@ PillSurface {
 
             onFocusedChanged: if (!focused) trashHeat.cancel()
 
-            ClippingRectangle {
+            Style.StyleRect {
+        clipContent: true
                 id: card
                 anchors.fill: parent
                 radius: tile.corner
@@ -691,7 +693,7 @@ PillSurface {
                 }
             }
 
-            Rectangle {
+            Style.StyleRect {
                 anchors.fill: parent
                 radius: tile.corner
                 color: "transparent"
@@ -724,7 +726,7 @@ PillSurface {
              * without a legend. Sits above the tile's press area, so a click
              * here never reaches the trash HeatHold underneath.
              */
-            Rectangle {
+            Style.StyleRect {
                 id: monPick
 
                 property string hoverOut: ""
@@ -768,7 +770,7 @@ PillSurface {
                     Repeater {
                         model: root.monMap.tiles
 
-                        delegate: Rectangle {
+                        delegate: Style.StyleRect {
                             id: mrect
                             required property var modelData
 
@@ -824,7 +826,7 @@ PillSurface {
 
         spacing: 5 * root.s
 
-        Rectangle {
+        Style.StyleRect {
             anchors.verticalCenter: parent.verticalCenter
             width: keyText.implicitWidth + 11 * root.s
             height: keyText.implicitHeight + 6 * root.s

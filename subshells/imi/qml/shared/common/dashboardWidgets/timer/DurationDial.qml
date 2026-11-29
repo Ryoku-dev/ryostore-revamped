@@ -1,6 +1,7 @@
 import "../.."
 import "../../widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 
 /**
  * One unit of the countdown picker. Drag up/down or scroll over it to change
@@ -44,7 +45,7 @@ Item {
             dial.valueRequested(next);
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: Appearance.rounding.small
         color: dial.active ? Appearance.colors.colLayer2Hover : Appearance.colors.colLayer2

@@ -1,3 +1,5 @@
+import shell.services as Platform
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Shapes
 import Quickshell
@@ -9,9 +11,9 @@ Item {
 
   required property var frameConfig
   property int borderThickness: frameConfig ? frameConfig.borderThickness : 5
-  property color notchColor: frameConfig ? frameConfig.activeBorderColor : "#ba5f58"
-  property color textColor: frameConfig ? frameConfig.activeTextColor : "#ffffff"
-  property color mutedColor: frameConfig ? frameConfig.mutedColor : Qt.rgba(1, 1, 1, 0.6)
+  property color notchColor: frameConfig ? frameConfig.activeBorderColor : Platform.Theme.surface
+  property color textColor: frameConfig ? frameConfig.activeTextColor : Platform.Theme.onSurface
+  property color mutedColor: frameConfig ? frameConfig.mutedColor : Qt.alpha(Platform.Theme.onSurface, 0.6)
   property string fontFamily: Theme.fontPrimary
   property bool hasOpenApps: false
 
@@ -231,7 +233,7 @@ Item {
           }
         }
 
-        Rectangle {
+        Style.StyleRect {
           anchors.fill: parent
           radius: root.itemRadius
           color: root.micMuted
@@ -245,7 +247,7 @@ Item {
           text: root.micMuted ? "\uf131" : "\uf130"
           font.family: Theme.mono
           font.pixelSize: 14
-          color: root.micMuted ? "#ff7878" : (micBtn.isHovered ? root.textColor : Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.90))
+          color: root.micMuted ? Platform.Theme.error : (micBtn.isHovered ? root.textColor : Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.90))
         }
 
         HoverHandler {
@@ -299,7 +301,7 @@ Item {
               }
             }
 
-            Rectangle {
+            Style.StyleRect {
               anchors.fill: parent
               radius: root.itemRadius
               color: traySlot.isHovered ? Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.10) : "transparent"

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -14,7 +15,7 @@ Item {
     property alias nightLight: nightLightBtn
     property alias coffee: coffeeBtn
 
-    component QuickActionBtn : Rectangle {
+    component QuickActionBtn : HyperionShape.StyleRect {
         id: qaBtn
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -187,7 +188,7 @@ Item {
 
         QuickActionBtn {
             id: coffeeBtn
-            activeColor: Qt.tint(ThemeBackend.peach, "#5c3016")
+            activeColor: ThemeBackend.peach
 
             property double coffeeStartTime: 0
             property double coffeeEndTime: 0

@@ -6,6 +6,7 @@
     "Quickshell"
   ],
   "modules": [
+    "Lithic",
     "shell.services",
     "shell.barkit",
     "shell.modules.stage.frame",

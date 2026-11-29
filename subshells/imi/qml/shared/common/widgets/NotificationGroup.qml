@@ -2,6 +2,7 @@ import "../../services"
 import ".."
 import "../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Notifications
@@ -268,7 +269,7 @@ MouseArea { // Notification group area
         target: background
         visible: popup && !(Config.options?.appearance?.transparency?.enable ?? false)
     }
-    Rectangle { // Background of the notification
+    HyperionShape.StyleRect { // Background of the notification
         id: background
         anchors.left: parent.left
         width: parent.width
@@ -308,7 +309,7 @@ MouseArea { // Notification group area
             }
         }
 
-        clip: true
+        clipContent: true
         // Reserve the height of every visible preview; expanded groups grow with
         // the full Column + Repeater body as lazy loading adds more delegates.
         implicitHeight: row.implicitHeight + root.padding * 2

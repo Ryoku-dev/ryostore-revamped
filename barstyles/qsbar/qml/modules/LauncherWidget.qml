@@ -121,10 +121,7 @@ Item {
         onExited:  { tip.hide() }
         onClicked: {
             tip.hide()
-            if (Ryoku.Config.launcherTarget === "quick")
-                Ryoku.ShellState.requestSurfaceActive("sidebar-left", undefined)
-            else
-                root.controlVisible = !root.controlVisible
+            Ryoku.ShellState.requestSurfaceActive("launcher", undefined)
         }
     }
 }

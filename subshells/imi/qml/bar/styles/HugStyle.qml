@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import "../shared"
 import ".."
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell
@@ -26,7 +27,7 @@ Item {
     property int screenRounding: Config.options.appearance.fakeScreenRounding
 
     property color actualColor: root.showBarBackground
-        ? (Config.options.bar.amoledBackground ? "#000000"
+        ? (Config.options.bar.amoledBackground ? Appearance.colors.colLayer0
             : Config.options.bar.expressiveColors
             ? root.activeTheme.barBackground
             : Appearance.colors.colLayer0)
@@ -47,7 +48,7 @@ Item {
     // so this background stays transparent to prevent duplicate blending.
     readonly property bool weldedToFrame: root.screenRounding === 3 && root.backgroundStyle !== 3
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: barBackground
         anchors.fill: parent
         color: (root.isIslandMode || root.weldedToFrame) ? "transparent" : root.actualColor

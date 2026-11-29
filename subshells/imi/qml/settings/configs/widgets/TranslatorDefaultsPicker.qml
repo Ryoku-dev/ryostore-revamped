@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -27,7 +28,7 @@ GridLayout {
         Config.options.language.translator.defaultTargetLanguage = source;
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         Layout.minimumWidth: root.columns === 3 ? 190 : 0
         implicitHeight: sourceLayout.implicitHeight + 28
@@ -99,7 +100,7 @@ GridLayout {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         Layout.minimumWidth: root.columns === 3 ? 190 : 0
         implicitHeight: targetLayout.implicitHeight + 28

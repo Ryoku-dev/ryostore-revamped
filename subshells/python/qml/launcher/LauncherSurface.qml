@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -1257,14 +1258,14 @@ PanelWindow {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: bgCard
             anchors.fill: parent
             radius: container.dynamicCornerRadius
             color: ThemeBackend.dockLauncherBase
             border.width: 0
             border.color: launcherWindow.isCentered ? Qt.alpha(ThemeBackend.dockLauncherSurface2, 0.6) : "transparent"
-            clip: true
+            clipContent: true
 
             Rectangle {
                 visible: launcherWindow.attachEdge === "top" && container.dynamicCornerRadius > 0.5
@@ -1538,7 +1539,7 @@ PanelWindow {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: morphHighlight
                             parent: appList.contentItem
                             z: 0
@@ -1598,7 +1599,7 @@ PanelWindow {
                                 scale: ma.pressed ? 0.98 : 1.0
                                 Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     anchors.fill: parent
                                     radius: ThemeBackend.borderRadius
                                     color: ThemeBackend.dockLauncherSurface0
@@ -1626,7 +1627,7 @@ PanelWindow {
                                         readonly property real boxRadius: launcherWindow.s(8)
                                         readonly property real boxPadding: launcherWindow.s(4)
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             anchors.fill: parent
                                             anchors.topMargin: launcherWindow.s(1.5)
                                             anchors.bottomMargin: -launcherWindow.s(1.5)
@@ -1634,7 +1635,7 @@ PanelWindow {
                                             color: Qt.rgba(0, 0, 0, 0.12)
                                         }
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             anchors.fill: parent
                                             radius: parent.boxRadius
                                             color: delegateRoot.isSelected ? Qt.tint(ThemeBackend.dockLauncherSurface2, Qt.rgba(ThemeBackend.dockLauncherAccent.r, ThemeBackend.dockLauncherAccent.g, ThemeBackend.dockLauncherAccent.b, 0.2)) : ThemeBackend.dockLauncherSurface2
@@ -1642,13 +1643,13 @@ PanelWindow {
                                             Behavior on color { ColorAnimation { duration: 150; easing.type: Easing.OutCubic } }
                                         }
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             id: iconContainer
                                             anchors.fill: parent
                                             anchors.margins: parent.boxPadding
                                             radius: Math.max(0, parent.boxRadius - parent.boxPadding)
                                             color: "transparent"
-                                            clip: true
+                                            clipContent: true
 
                                             Image {
                                                 id: delegateIcon

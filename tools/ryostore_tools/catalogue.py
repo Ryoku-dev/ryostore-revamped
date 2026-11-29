@@ -35,7 +35,7 @@ TOP_LEVEL_KEYS = {
 }
 OWNED_SURFACES = {"notifications", "notificationSound", "osd", "polkit", "dock", "widgets", "cheatsheet", "windowClose"}
 SETTING_KEY_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$")
-HUB_EDITORS = {"", "frame-rails", "nacre", "obi"}
+HUB_EDITORS = {""}
 PACKAGE_MANAGERS = {"pacman", "dnf", "xbps"}
 ENV_KEY_PATTERN = re.compile(r"^[A-Z][A-Z0-9_]*$")
 PROTECTED_ENV = {"PATH", "HOME", "USER", "SHELL", "LANG", "DISPLAY"}
@@ -262,8 +262,8 @@ class _Item:
         owns_setting = self.table(shell, "ownsSetting", optional=True)
         for surface in sorted(owns_setting):
             field = f"shell.ownsSetting.{surface}"
-            if surface not in owns:
-                raise _error(self.toml, field, "surface is not listed in shell.owns")
+            if surface not in owns and surface not in subshell_owns:
+                raise _error(self.toml, field, "surface is not listed in shell.owns or shell.subshellOwns")
             key = owns_setting[surface]
             if not isinstance(key, str) or not SETTING_KEY_PATTERN.fullmatch(key):
                 raise _error(self.toml, field, "expected a dotted shell.json key such as 'python.general.notifications'")
@@ -289,7 +289,7 @@ class _Item:
             if not any(module_dir.rglob("qmldir")):
                 raise _error(self.toml, field, f"qml/{module} has no qmldir")
         settings = self.table(shell, "settings", optional=True)
-        self.known_keys(settings, {"ipc", "call", "args", "hubEditor"}, "shell.settings")
+        self.known_keys(settings, {"ipc", "call", "args", "hubEditor", "requiresSubshell"}, "shell.settings")
         normalized_settings: dict[str, Any] = {
             field: self.string(settings, field, optional=True, label="shell.settings")
             for field in ("ipc", "call", "hubEditor")
@@ -298,10 +298,15 @@ class _Item:
         if not isinstance(args, list) or any(not isinstance(arg, str) for arg in args):
             raise _error(self.toml, "shell.settings.args", "expected an array of strings")
         normalized_settings["args"] = args
+        requires_subshell = settings.get("requiresSubshell", False)
+        if not isinstance(requires_subshell, bool):
+            raise _error(self.toml, "shell.settings.requiresSubshell", "expected a boolean")
+        if requires_subshell:
+            normalized_settings["requiresSubshell"] = True
         if bool(normalized_settings["ipc"]) != bool(normalized_settings["call"]):
             raise _error(self.toml, "shell.settings", "set ipc and call together")
         if normalized_settings["hubEditor"] not in HUB_EDITORS:
-            raise _error(self.toml, "shell.settings.hubEditor", f"allowed: {', '.join(sorted(HUB_EDITORS - {''}))}")
+            raise _error(self.toml, "shell.settings.hubEditor", "retired Hub editors are not supported; use shell.settings.ipc and call")
         result = {
             "entry": entry,
             "frameHost": frame_host,

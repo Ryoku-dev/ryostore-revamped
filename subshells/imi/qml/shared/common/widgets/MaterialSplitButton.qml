@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -236,7 +237,7 @@ Item {
                 target: popupCard
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: popupCard
                 anchors.fill: parent
                 radius: Appearance.rounding.large

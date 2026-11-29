@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../"
@@ -95,7 +96,7 @@ Rectangle {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: activeHighlight
                 z: -1
                 radius: ThemeBackend.borderRadius
@@ -177,7 +178,7 @@ Rectangle {
                             color: Qt.alpha(ThemeBackend.surface2, 0.4)
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: header
                             Layout.fillWidth: true
                             Layout.preferredHeight: sidebar.headerH
@@ -216,7 +217,7 @@ Rectangle {
                                     bgOpacity: 2.0
                                     iconFontSize: popup.s(15)
                                     accentColor: ThemeBackend.surface0
-                                    textColor: "#ffffff"
+                                    textColor: ThemeBackend.text
                                 }
 
                                 Text {
@@ -270,7 +271,7 @@ Rectangle {
                             opacity: Math.max(0.0, (tabDelegate.expandProgress - 0.15) / 0.85)
                             clip: true
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.fill: parent
                                 anchors.topMargin: popup.s(2)
                                 anchors.bottomMargin: popup.s(2)
@@ -291,7 +292,7 @@ Rectangle {
                                     Layout.preferredWidth: popup.s(20)
                                     Layout.fillHeight: true
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         anchors.horizontalCenter: parent.horizontalCenter
                                         anchors.top: parent.top
                                         anchors.bottom: parent.bottom
@@ -309,7 +310,7 @@ Rectangle {
 
                                     Repeater {
                                         model: tabDelegate.hasSubtabs ? tabDelegate.modelData.subtabs : []
-                                        delegate: Rectangle {
+                                        delegate: HyperionShape.StyleRect {
                                             id: sub
                                             required property var modelData
                                             required property int index
@@ -354,7 +355,7 @@ Rectangle {
                                                     bgOpacity: 2.0
                                                     iconFontSize: popup.s(12)
                                                     accentColor: ThemeBackend.surface0
-                                                    textColor: "#ffffff"
+                                                    textColor: ThemeBackend.text
                                                 }
 
                                                 Text {

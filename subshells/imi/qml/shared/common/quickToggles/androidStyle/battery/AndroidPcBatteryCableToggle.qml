@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../../../../.."
@@ -31,12 +32,12 @@ AndroidWidgetTileBase {
     readonly property color cardBgColor: WidgetColorScheme.cardBgColor
     readonly property color fgColor: WidgetColorScheme.textColorOnBg
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardBg
         anchors.fill: parent
         color: WidgetColorScheme.tintBackground(root.cardBgColor)
         radius: Appearance.rounding.large
-        clip: true
+        clipContent: true
 
         Item {
             anchors.fill: parent
@@ -62,7 +63,7 @@ AndroidWidgetTileBase {
                 }
 
                 // Charger Plug Body
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: plugBody
                     anchors.left: cableWire.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -73,7 +74,7 @@ AndroidWidgetTileBase {
                 }
 
                 // Charger Connector Tip
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.left: plugBody.right
                     anchors.verticalCenter: plugBody.verticalCenter
                     anchors.leftMargin: -Math.max(2, Math.round(plugBody.height * 0.15))

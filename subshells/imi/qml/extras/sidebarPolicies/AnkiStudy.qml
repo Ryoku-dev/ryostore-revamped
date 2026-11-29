@@ -5,6 +5,7 @@ import "../../shared/common/widgets"
 import "../../shared/clock"
 import "anki"
 import QtQuick
+import shell.barkit as HyperionShape
 
 /**
  * Anki tab: study your Anki collection from the sidebar, on Anki's own engine
@@ -111,7 +112,7 @@ Item {
     }
 
     // ── Toast ────────────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: toast
         property string message: ""
         anchors {

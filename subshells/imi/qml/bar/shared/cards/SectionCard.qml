@@ -1,10 +1,12 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: sectionCardRoot
 
     Layout.fillWidth: true
@@ -79,12 +81,12 @@ Rectangle {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: sectionCardRoot.showDivider
             Layout.fillWidth: true
             height: 2
             color: Appearance.colors.colSurfaceContainerHighest
-            radius: 1
+            radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
         }
 
         ColumnLayout {

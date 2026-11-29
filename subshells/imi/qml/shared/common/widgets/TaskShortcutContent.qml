@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import ".."
 import "."
 
@@ -82,7 +83,7 @@ Item {
         transform: Translate { y: -root.hintProgress * root.iconSize / 3 }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.centerIn: parent
         width: root.circle ? root.iconSize : parent.width
         height: root.circle ? width : parent.height

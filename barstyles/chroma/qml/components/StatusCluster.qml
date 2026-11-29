@@ -1,11 +1,13 @@
 pragma ComponentBehavior: Bound
 
+import Ryoku.Ui.Singletons
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import shell.services
 import "." as C
 
-Rectangle {
+Style.StyleRect {
     id: root
 
     required property var colors
@@ -74,7 +76,7 @@ Rectangle {
             scrollable: true
             accentIndex: 5
             onClicked: ShellState.requestSurfaceActive("audio", undefined)
-            onScrolled: steps => Quickshell.execDetached(["ryoku-shell", "audio", steps > 0 ? "up" : "down"])
+            onScrolled: steps => Spawn.run(["ryoku-shell", "audio", steps > 0 ? "up" : "down"])
         }
 
         C.UtilityButton {

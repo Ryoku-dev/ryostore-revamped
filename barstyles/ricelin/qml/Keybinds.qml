@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 
+import Ryoku.Ui.Singletons
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls
 import Quickshell
@@ -106,7 +108,7 @@ PillSurface {
     }
 
     function openKeybindSettings() {
-        Quickshell.execDetached(["ryoku-shell", "hub", "open", "keybinds"]);
+        Spawn.run(["ryoku-shell", "hub", "open", "keybinds"]);
     }
 
     onActiveChanged: {
@@ -283,7 +285,7 @@ PillSurface {
                     onHoveredChanged: if (hovered) root.focusIndex = brow.index
                 }
 
-                Rectangle {
+                Style.StyleRect {
                     anchors.fill: parent
                     anchors.topMargin: 3 * root.s
                     anchors.bottomMargin: 3 * root.s
@@ -292,7 +294,7 @@ PillSurface {
                     Behavior on color { ColorAnimation { duration: Motion.fast } }
                 }
 
-                Rectangle {
+                Style.StyleRect {
                     id: comboChip
                     anchors.left: parent.left
                     anchors.leftMargin: 12 * root.s
@@ -366,7 +368,7 @@ PillSurface {
             width: parent.width
             height: 38 * root.s
 
-            Rectangle {
+            Style.StyleRect {
                 anchors.fill: parent
                 anchors.topMargin: 5 * root.s
                 anchors.bottomMargin: 5 * root.s

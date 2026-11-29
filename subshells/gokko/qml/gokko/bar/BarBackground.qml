@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,8 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
-import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
@@ -53,7 +52,7 @@ PanelWindow {
         readonly property real barTint: root.nativeBackdrop ? Math.max(0.16, root.barBgOpacity) : root.barBgOpacity
 
         anchors.fill: parent
-        color: root.darkMode ? Qt.rgba(0.1, 0.1, 0.11, barTint) : Qt.rgba(1, 1, 1, barTint)
+        color: Qt.alpha(AuditTheme.Theme.surface, barTint)
     }
 
     mask: Region {

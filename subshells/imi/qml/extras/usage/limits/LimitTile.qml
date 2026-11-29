@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -16,7 +17,7 @@ import "../../../shared/clock"
  * warning window, error once spent, the pane colour when off or not today — and the
  * switch and hover actions follow that family, as the clock's alarm tiles do.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var limit
@@ -135,7 +136,7 @@ Rectangle {
                 Repeater {
                     model: Math.min(3, root.keys.length)
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: iconPad
                         required property int index
                         x: index * 20

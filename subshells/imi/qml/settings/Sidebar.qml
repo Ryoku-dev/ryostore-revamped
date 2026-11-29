@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -63,7 +64,7 @@ Item {
         spacing: 10
 
         // ── Pages container rectangle ───────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             id: sidebarContainer
             Layout.fillWidth: true
             Layout.fillHeight: true
@@ -76,7 +77,7 @@ Item {
 
             layer.enabled: !opaqueBackground
             layer.effect: OpacityMask {
-                maskSource: Rectangle {
+                maskSource: HyperionShape.StyleRect {
                     width: sidebarContainer.width
                     height: sidebarContainer.height
                     radius: sidebarContainer.radius

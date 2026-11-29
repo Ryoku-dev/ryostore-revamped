@@ -214,7 +214,7 @@ Item {
                             let pShiftY = pacmanFaceRoot.isVertical ? pShift : 0;
                             ctx.arc(eye1X + pShiftX, eyeY + pShiftY, pupilR, 0, 2 * Math.PI, false);
                             ctx.arc(eye2X + pShiftX, eyeY + pShiftY, pupilR, 0, 2 * Math.PI, false);
-                            ctx.fillStyle = (ThemeBackend && ThemeBackend.crust) ? ThemeBackend.crust : "#11111b";
+                            ctx.fillStyle = ThemeBackend.crust;
                             ctx.fill();
                         }
                     }
@@ -287,7 +287,7 @@ Item {
             property color bodyColor: (widget && widget.isCompact)
                 ? Qt.lighter(pacmanFaceRoot.pacmanColor, 1.05)
                 : pacmanFaceRoot.pacmanColor
-            property color eyeColor: (ThemeBackend && ThemeBackend.crust) ? ThemeBackend.crust : "#11111b"
+            property color eyeColor: ThemeBackend.crust
 
             fragmentShader: "file://" + Caching.assetsPath + "/shaders/widgets/pacman.frag.qsb"
         }

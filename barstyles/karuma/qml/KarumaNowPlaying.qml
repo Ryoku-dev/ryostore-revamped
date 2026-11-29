@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import shell.services as Shell
 
@@ -59,7 +60,7 @@ Flickable {
             height: 92 * view.k
             spacing: 14 * view.k
 
-            Rectangle {
+            Style.StyleRect {
                 id: cover
                 width: 92 * view.k
                 height: width
@@ -229,7 +230,7 @@ Flickable {
                 font.letterSpacing: 1.2
             }
             Item { width: Math.max(1, parent.width - eqLabel.implicitWidth - eqButton.width - 8 * view.k); height: 1 }
-            Rectangle {
+            Style.StyleRect {
                 id: eqButton
                 width: 54 * view.k
                 height: 25 * view.k
@@ -308,7 +309,7 @@ Flickable {
                             y: Math.min(parent.height / 2, (1 - (band.gain + Shell.Equalizer.range) / (Shell.Equalizer.range * 2)) * parent.height)
                             height: Math.abs(parent.height / 2 - (1 - (band.gain + Shell.Equalizer.range) / (Shell.Equalizer.range * 2)) * parent.height)
                         }
-                        Rectangle {
+                        Style.StyleRect {
                             anchors.horizontalCenter: parent.horizontalCenter
                             width: 16 * view.k
                             height: 8 * view.k
@@ -367,7 +368,7 @@ Flickable {
             rowSpacing: 6 * view.k
             Repeater {
                 model: Shell.Equalizer.presets
-                delegate: Rectangle {
+                delegate: Style.StyleRect {
                     id: preset
                     required property string modelData
                     readonly property bool selected: Shell.Equalizer.preset === modelData

@@ -9,6 +9,7 @@ import "../../shared/common/widgets"
 import "../../shared/clock"
 import "../usage/limits"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -97,7 +98,7 @@ Scope {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: card
                 visible: window.primary
                 anchors.centerIn: parent
@@ -134,7 +135,7 @@ Scope {
                     spacing: 12
 
                     // ── Hero ────────────────────────────────────────────
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.fillWidth: true
                         implicitHeight: heroColumn.implicitHeight + 48
                         radius: Appearance.rounding.large
@@ -208,7 +209,7 @@ Scope {
                                         { value: `${PlatformTimers.TimerService.pomodoroFocusToday}`, label: Translation.tr("focus today") }
                                     ]
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         id: figure
                                         required property var modelData
                                         implicitWidth: figureColumn.implicitWidth + 28

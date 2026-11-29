@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 
 Item {
@@ -20,7 +21,7 @@ Item {
 
     Behavior on opacity { NumberAnimation { duration: 220 } }
 
-    Rectangle {
+    Style.StyleRect {
         id: frame
         anchors.fill: parent
         radius: 14
@@ -133,7 +134,7 @@ Item {
         font.pixelSize: 8
     }
 
-    Rectangle {
+    Style.StyleRect {
         x: 30
         y: 232
         width: 286
@@ -217,7 +218,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         x: 30
         y: 336
         width: 76
@@ -399,7 +400,7 @@ Item {
                     font.pixelSize: 14
                 }
 
-                Rectangle {
+                Style.StyleRect {
                     x: 27
                     y: 28
                     width: 8
@@ -407,7 +408,7 @@ Item {
                     radius: 4
                     color: rail.controller.raised
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.bottom: parent.bottom
                         width: parent.width
                         height: parent.height * Math.min(100, modelData.value) / 100
@@ -469,7 +470,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         x: 30
         y: 740
         width: 286
@@ -615,7 +616,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         x: 30
         y: 931
         width: 286
@@ -737,7 +738,7 @@ Item {
             }
         }
 
-        Rectangle {
+        Style.StyleRect {
             y: 28
             width: 286
             height: 58
@@ -832,7 +833,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         x: 30
         y: 1273
         width: 286

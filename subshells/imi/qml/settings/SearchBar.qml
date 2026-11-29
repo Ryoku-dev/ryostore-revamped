@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../shared/services"
 import "../shared/common"
@@ -218,11 +219,11 @@ RowLayout {
         onAccepted: root.accepted(text)
 
         // Action button (arrow_forward) appearing inside search input on the right (40x40 circle)
-        Rectangle {
+        HyperionShape.StyleRect {
             id: searchActionBtn
             property bool hasText: searchInput.text.length > 0
             visible: hasText || width > 0.5
-            clip: true
+            clipContent: true
 
             anchors {
                 right: parent.right

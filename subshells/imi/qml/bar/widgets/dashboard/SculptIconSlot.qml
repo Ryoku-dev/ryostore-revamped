@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 
@@ -39,7 +40,7 @@ Item {
     implicitWidth: root.bubble ? (root.vertical ? root.thickness : root.thickness - 2) : root.thickness - 10
     implicitHeight: root.bubble ? (root.vertical ? root.thickness - 2 : root.thickness) : root.thickness - 10
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: disc
         visible: root.bubble
         readonly property real factor: root.open ? 0.82 : root.sizes[root.seed % root.sizes.length]

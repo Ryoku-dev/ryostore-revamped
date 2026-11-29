@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -15,7 +16,7 @@ import ".."
  * Add copies it straight into the list. Once a copy exists the button says so and still
  * adds another.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var template

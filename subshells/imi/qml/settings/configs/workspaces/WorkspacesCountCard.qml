@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -10,7 +11,7 @@ import "../../../shared/common/widgets"
  * and the number drawn under it — as many dots as the value ("dots") or a bar filled to
  * its place in the range ("bar") — so the value reads before it is counted.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     readonly property real padding: 18
@@ -164,13 +165,13 @@ Rectangle {
                 : root.dotRowsReserved * root.dotSize + (root.dotRowsReserved - 1) * root.dotGap
             clip: true
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.visual === "bar"
                 anchors.fill: parent
                 radius: height / 2
                 color: Appearance.colors.colLayer2
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     width: Math.max(parent.height, parent.width * root.fraction)
                     height: parent.height
                     radius: height / 2

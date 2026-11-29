@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../shared/common"
@@ -102,7 +103,7 @@ ContentPage {
         Item { Layout.fillWidth: true }
 
         // Status pill
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.preferredHeight: 30
             Layout.preferredWidth: micStatusPill.implicitWidth + 22
             radius: Appearance.rounding.full

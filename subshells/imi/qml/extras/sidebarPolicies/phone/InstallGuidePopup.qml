@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../shared/common"
@@ -89,7 +90,7 @@ Item {
             onClicked: root.closeRequested()
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: popupCard
             anchors.centerIn: parent
             width: Math.min(parent.width - 16, 420)
@@ -210,7 +211,7 @@ Item {
                 Repeater {
                     model: root.missingDeps
 
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property var modelData
                         Layout.fillWidth: true
                         Layout.preferredHeight: depColumn.implicitHeight + 18
@@ -263,7 +264,7 @@ Item {
                             }
 
                             // Install command box + copy button
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: Math.max(34, cmdRow.implicitHeight + 10)
                                 radius: Appearance.rounding.small

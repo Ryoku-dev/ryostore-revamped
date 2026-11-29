@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
@@ -71,7 +72,7 @@ Item {
         onTriggered: root.player.positionChanged()
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: mainBg
         anchors.fill: parent
         anchors.margins: 8
@@ -79,7 +80,7 @@ Item {
         radius: root.globalRadius
         border.color: Appearance.colors.colLayer0Border
         border.width: 1
-        clip: true
+        clipContent: true
 
         ColumnLayout {
             anchors.fill: parent
@@ -102,7 +103,7 @@ Item {
                 Layout.fillHeight: true
                 spacing: root.cardSpacing
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: albumPill
                     Layout.fillHeight: true
                     Layout.preferredWidth: height
@@ -139,7 +140,7 @@ Item {
 
                             layer.enabled: true
                             layer.effect: OpacityMask {
-                                maskSource: Rectangle {
+                                maskSource: HyperionShape.StyleRect {
                                     width: albumArtImage.width
                                     height: albumArtImage.height
                                     radius: width / 2
@@ -156,7 +157,7 @@ Item {
                         }
 
                         // Inset ring border on top of image
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             color: "transparent"
                             radius: width / 2
@@ -177,13 +178,13 @@ Item {
                 }
 
                 // Controls panel
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     Layout.alignment: Qt.AlignVCenter
                     color: root.colControlsBg
                     radius: root.controlsRadius
-                    clip: true
+                    clipContent: true
 
                     ColumnLayout {
                         anchors.fill: parent

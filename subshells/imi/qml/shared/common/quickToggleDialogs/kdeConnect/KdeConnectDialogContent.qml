@@ -4,6 +4,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -204,7 +205,7 @@ StyledFlickable {
                 anchors.fill: parent
                 spacing: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: Appearance.rounding.full
@@ -272,7 +273,7 @@ StyledFlickable {
         }
 
         // ── Action feedback ─────────────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.feedbackMessage.length > 0
             Layout.fillWidth: true
             implicitHeight: feedbackText.implicitHeight + 20

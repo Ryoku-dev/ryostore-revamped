@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Services.Notifications
@@ -47,7 +48,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: iconTile
         anchors.left: parent.left
         anchors.top: parent.top
@@ -135,7 +136,7 @@ Item {
                 width: 8 * root.s
                 height: 8 * root.s
 
-                Rectangle {
+                Style.StyleRect {
                     anchors.centerIn: parent
                     width: 8 * root.s
                     height: 8 * root.s
@@ -185,7 +186,7 @@ Item {
             Repeater {
                 model: root.acts
 
-                Rectangle {
+                Style.StyleRect {
                     id: actPill
                     required property var modelData
                     required property int index

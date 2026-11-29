@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import shell.services as Ryoku
 import "../modules"
@@ -118,7 +119,7 @@ Column {
                 { label: I18n.tr("Custom"), value: "custom" }
             ]
 
-            delegate: Rectangle {
+            delegate: Style.StyleRect {
                 id: providerButton
 
                 required property var modelData
@@ -172,7 +173,7 @@ Column {
             NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
         }
 
-        Rectangle {
+        Style.StyleRect {
             anchors.left: parent.left
             anchors.right: applyButton.left
             anchors.rightMargin: 4
@@ -213,7 +214,7 @@ Column {
             }
         }
 
-        Rectangle {
+        Style.StyleRect {
             id: applyButton
             anchors.right: parent.right
             width: 48

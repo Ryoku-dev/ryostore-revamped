@@ -3,6 +3,7 @@ import ".."
 import "../../services"
 import "../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 
@@ -146,7 +147,7 @@ RippleButton {
             }
 
             // Optional warning badge
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: (typeof root.warning === "boolean" && root.warning) || (typeof root.warning === "string" && root.warning.length > 0)
                 Layout.alignment: Qt.AlignVCenter
                 implicitHeight: 22
@@ -175,7 +176,7 @@ RippleButton {
             }
 
             // Optional badge
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.badgeText.length > 0
                 Layout.alignment: Qt.AlignVCenter
                 implicitHeight: 22

@@ -4,6 +4,7 @@ import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -51,7 +52,7 @@ MouseArea {
         colorMode: Config.options.bar.keyboardLayout.colorMode
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: (typeof rootItem !== "undefined" ? rootItem.groupStyle : Config.options.bar.barGroupStyle) === 1 ? Appearance.rounding.windowRounding : Appearance.rounding.full
         color: "transparent"

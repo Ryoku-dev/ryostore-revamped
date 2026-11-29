@@ -2,6 +2,8 @@ import "../../shared/common"
 import "../../shared/common/widgets"
 import "../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import ".." as Bar
@@ -194,11 +196,11 @@ MouseArea {
                                 }
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 width: 2
                                 height: 6
                                 anchors.verticalCenter: parent.verticalCenter
-                                radius: 1
+                                radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                                 antialiasing: true
                                 color: (root.percentage >= 0.98) ? batteryProgress.highlightColor : batteryProgress.trackColor
                             }
@@ -270,13 +272,13 @@ MouseArea {
                                     width: (batteryContainer.width - 9) * clampedPct
                                     z: 0
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         y: 3
                                         anchors.left: parent.left
 
                                         height: 8
                                         width: batteryContainer.width - 9
-                                        radius: 2
+                                        radius: HyperionTheme.Theme.designRadius(2, HyperionTheme.Theme.cuts.token)
 
                                         color: {
                                             if (root.isCritical && !root.effectivelyCharging)
@@ -446,11 +448,11 @@ MouseArea {
                                     }
                                 }
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     width: 2
                                     height: 6
                                     anchors.verticalCenter: parent.verticalCenter
-                                    radius: 1
+                                    radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                                     antialiasing: true
                                     color: (root.percentage >= 0.98) ? batteryProgress.highlightColor : batteryProgress.trackColor
                                 }

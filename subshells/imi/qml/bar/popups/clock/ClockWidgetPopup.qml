@@ -7,6 +7,7 @@ import "../../../shared/common/widgets"
 import "../../shared/cards"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -157,7 +158,7 @@ StyledPopup {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors {
                     top: parent.top
                     right: parent.right

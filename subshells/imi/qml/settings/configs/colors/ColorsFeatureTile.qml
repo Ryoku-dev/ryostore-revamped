@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -11,7 +12,7 @@ import "../../../shared/common/widgets"
  * and actions follow that family, and the icon's shape morphs with the state.
  * `default` content goes in the footer, left of the optional "Configure" action.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string symbol: ""

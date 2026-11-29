@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../.."
 import "../../functions"
@@ -81,7 +82,7 @@ Item {
     }
 
     // Capsule pill background
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgPill
         anchors.fill: parent
         radius: height / 2

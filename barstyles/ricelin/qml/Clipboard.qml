@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import "Singletons"
 
@@ -240,7 +241,7 @@ PillSurface {
                 }
             }
 
-            Rectangle {
+            Style.StyleRect {
                 anchors.fill: parent
                 radius: 9 * root.s
                 visible: row.selected || rowHover.hovered
@@ -264,7 +265,7 @@ PillSurface {
                 anchors.leftMargin: 11 * root.s
                 anchors.rightMargin: 11 * root.s
 
-                Rectangle {
+                Style.StyleRect {
                     id: thumbTile
                     anchors.verticalCenter: parent.verticalCenter
                     visible: row.entry !== undefined && row.entry.isImage

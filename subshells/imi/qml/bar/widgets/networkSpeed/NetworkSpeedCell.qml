@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -47,7 +48,7 @@ GridLayout {
         implicitHeight: root.chipSize > 0 ? root.chipSize : arrow.implicitHeight
         Layout.alignment: root.stacked ? Qt.AlignHCenter : Qt.AlignVCenter
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             visible: root.chipSize > 0
             radius: width / 2

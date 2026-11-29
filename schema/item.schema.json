@@ -255,6 +255,10 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
+            "requiresSubshell": {
+              "type": "boolean",
+              "description": "The settings IPC target exists only while this complete subshell is selected."
+            },
             "ipc": {
               "type": "string"
             },
@@ -269,10 +273,7 @@
             },
             "hubEditor": {
               "enum": [
-                "",
-                "frame-rails",
-                "nacre",
-                "obi"
+                ""
               ]
             }
           }

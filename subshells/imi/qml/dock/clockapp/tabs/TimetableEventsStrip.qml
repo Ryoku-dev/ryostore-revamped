@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -86,7 +87,7 @@ ColumnLayout {
             }
         }
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: eventCard
             required property int index
             readonly property var event: root.events[eventCard.index]

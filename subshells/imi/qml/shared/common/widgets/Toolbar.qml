@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import ".."
 import "."
@@ -30,7 +31,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: background
         anchors.fill: parent
         color: Appearance.m3colors.m3surfaceContainer

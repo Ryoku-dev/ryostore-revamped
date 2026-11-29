@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import ".."
@@ -74,7 +75,7 @@ Item {
             anchors.leftMargin: 1
             clip: true
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: parent.width * 2
                 height: parent.height
                 radius: height / 2
@@ -91,7 +92,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: false
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: batteryHeight * batteryRadiusScale
                 color: root.colorEmptyTrack
@@ -117,7 +118,7 @@ Item {
                 width: parent.width * (root.boundedBatteryLevel / 100)
                 clip: true
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     width: batteryBase.width
                     height: batteryBase.height
                     radius: batteryBase.height * batteryRadiusScale

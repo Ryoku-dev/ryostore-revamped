@@ -27,7 +27,7 @@ Item {
             text: root.icon
             size: root.size * 0.44
             fill: root.active ? 1 : 0
-            color: root.active ? (Theme.lum(root.activeColor) > 0.62 ? "#000000" : "#ffffff") : Theme.fg
+            color: root.active ? (Theme.lum(root.activeColor) > 0.62 ? Theme.accentText : Theme.fg) : Theme.fg
         }
     }
     Column {

@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -80,7 +81,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.dashboardVisible = false }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 916
         height: 404
@@ -123,7 +124,7 @@ PanelWindow {
             readonly property int calW: 300
 
             // ───────────────── calendar island (left, full height) ────────────
-            Rectangle {
+            Style.StyleRect {
                 id: calTile
                 anchors { left: parent.left; top: parent.top; bottom: parent.bottom }
                 width: parent.calW
@@ -205,13 +206,13 @@ PanelWindow {
                                     return dayOfWeek >= 5 ? root.seal : root.ink;
                                 }
 
-                                Rectangle {
+                                Style.StyleRect {
                                     anchors.centerIn: parent
                                     width: 30; height: 30; radius: 15
                                     color: root.seal
                                     visible: isToday
                                 }
-                                Rectangle {
+                                Style.StyleRect {
                                     anchors.centerIn: parent
                                     width: 30; height: 30; radius: 15
                                     border.color: root.seal; border.width: 1; color: "transparent"
@@ -244,7 +245,7 @@ PanelWindow {
                 anchors { left: calTile.right; leftMargin: parent.g; right: parent.right; top: parent.top; bottom: parent.bottom }
 
                 // clock island
-                Rectangle {
+                Style.StyleRect {
                     id: clockTile
                     anchors { left: parent.left; right: parent.right; top: parent.top }
                     height: 104
@@ -298,7 +299,7 @@ PanelWindow {
                 readonly property int rowH: 128
                 readonly property int halfW: (width - 14) / 2
 
-                Rectangle {
+                Style.StyleRect {
                     id: heroTile
                     anchors { left: parent.left; top: parent.top; topMargin: rightCol.rowY }
                     width: rightCol.halfW
@@ -351,7 +352,7 @@ PanelWindow {
                     }
                 }
 
-                Rectangle {
+                Style.StyleRect {
                     id: metricsTile
                     anchors { right: parent.right; top: parent.top; topMargin: rightCol.rowY }
                     width: rightCol.halfW
@@ -405,7 +406,7 @@ PanelWindow {
                 }
 
                 // temperature area-graph island (coming hours)
-                Rectangle {
+                Style.StyleRect {
                     id: graphTile
                     anchors { left: parent.left; right: parent.right; top: parent.top; topMargin: rightCol.rowY + rightCol.rowH + 14; bottom: parent.bottom }
                     radius: dash.tileRadius

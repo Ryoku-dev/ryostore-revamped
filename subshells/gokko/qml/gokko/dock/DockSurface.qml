@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -7,7 +9,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
-import shell.services as Ryoku
 import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
@@ -65,7 +66,7 @@ PanelWindow {
             opacity: 0
             transformOrigin: Item.Center
             RectangularShadow { anchors.fill: parent; radius: 10; blur: 30; offset.y: 8; color: Qt.rgba(0, 0, 0, 0.30) }
-            Rectangle { anchors.fill: parent; radius: 10; color: Qt.rgba(0.09, 0.08, 0.09, 0.88) }
+            HyperionShape.StyleRect { anchors.fill: parent; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small); color: AuditTheme.Theme.surfaceContainer }
             ScreencopyView {
                 id: oldSv
                 anchors.fill: parent
@@ -73,7 +74,7 @@ PanelWindow {
                 layer.enabled: true
                 layer.effect: MultiEffect { maskEnabled: true; maskSource: oldMask; maskThresholdMin: 0.5; maskSpreadAtMin: 1.0 }
             }
-            Item { id: oldMask; anchors.fill: parent; visible: false; layer.enabled: true; Rectangle { anchors.fill: parent; radius: 10; color: "black" } }
+            Item { id: oldMask; anchors.fill: parent; visible: false; layer.enabled: true; HyperionShape.StyleRect { anchors.fill: parent; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small); color: "black" } }
             ParallelAnimation {
                 id: oldOut
                 NumberAnimation { target: oldSnap; property: "opacity"; from: 1; to: 0; duration: 340; easing.type: Easing.OutCubic }
@@ -117,10 +118,10 @@ PanelWindow {
             }
             // translucent windows (terminals) get Hyprland's blur behind them; the lifted copy can't, so it gets a
             // dark backing instead — otherwise it reads as a faint see-through ghost, not the window
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: tearGhost.isWin
-                anchors.fill: parent; radius: 10
-                color: Qt.rgba(0.09, 0.08, 0.09, 0.88)
+                anchors.fill: parent; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
+                color: AuditTheme.Theme.surfaceContainer
             }
             ScreencopyView {
                 id: gsv
@@ -131,11 +132,11 @@ PanelWindow {
                 layer.enabled: true
                 layer.effect: MultiEffect { maskEnabled: true; maskSource: gsvMask; maskThresholdMin: 0.5; maskSpreadAtMin: 1.0 }
             }
-            Item { id: gsvMask; anchors.fill: parent; visible: false; layer.enabled: true; Rectangle { anchors.fill: parent; radius: 10; color: "black" } }
-            Rectangle {
+            Item { id: gsvMask; anchors.fill: parent; visible: false; layer.enabled: true; HyperionShape.StyleRect { anchors.fill: parent; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small); color: "black" } }
+            HyperionShape.StyleRect {
                 visible: tearGhost.isWin
-                anchors.fill: parent; radius: 10; color: "transparent"
-                border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.25)
+                anchors.fill: parent; radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small); color: "transparent"
+                border.width: 1; border.color: AuditTheme.Theme.outlineVariant
             }
             // light wiggle while held
             SequentialAnimation on wob {
@@ -386,7 +387,7 @@ PanelWindow {
                 // placeholder until a wallpaper loads: deliberately colourful so a missing wallpaper is obvious
                 Rectangle {
                     anchors.fill: parent
-                    color: "#20232C" // neutral fallback while the wallpaper poster is unresolved
+                    color: AuditTheme.Theme.surface
                 }
                 // Bind the image directly to Ryogami's current poster.
                 // The old hidden wpNext -> wpShown hand-off could remain
@@ -548,7 +549,7 @@ PanelWindow {
                 sourceComponent: Item {
                     id: dg
                     // wallpaper's dominant colour: the edge light leans toward it (slides to the new colour when the wallpaper changes)
-                    property color edgeCol: root.bar ? root.bar.menuBorderColor : "#8A9AB5"
+                    property color edgeCol: AuditTheme.Theme.outlineVariant
                     Behavior on edgeCol { ColorAnimation { duration: 450; easing.type: Easing.OutCubic } }
                     // blurring at half resolution is visually identical for radii >= 8 px and costs a quarter of the GPU work
                     readonly property real ds: root.glassBlur >= 8 ? 0.5 : 1.0
@@ -647,22 +648,21 @@ PanelWindow {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: !root.liquidActive
                 anchors.fill: parent
                 radius: root.cornerRadius
-                color: root.dockDark ? Qt.rgba(0.10, 0.10, 0.11, root.glassOpacity)
-                                     : Qt.rgba(1, 1, 1, root.glassOpacity * 0.55)
+                color: Qt.alpha(AuditTheme.Theme.surfaceContainerLow, root.glassOpacity)
                 border.width: 0.35
-                border.color: root.dockDark ? Qt.rgba(0, 0, 0, 0.12) : Qt.rgba(0, 0, 0, 0.03)
+                border.color: AuditTheme.Theme.outlineVariant
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     anchors.margins: 0.35
                     radius: parent.radius - 0.35
                     color: "transparent"
                     border.width: 0.25
-                    border.color: root.dockDark ? Qt.rgba(1, 1, 1, 0.06) : Qt.rgba(1, 1, 1, 0.12)
+                    border.color: AuditTheme.Theme.outlineVariant
                 }
             }
 
@@ -677,7 +677,7 @@ PanelWindow {
                     anchors.fill: parent
                     cornerR: root.cornerRadius
                     dark: root.dockDark
-                    tint: root.bar ? root.bar.menuBorderColor : "#8A9AB5"
+                    tint: root.bar ? root.bar.menuBorderColor : AuditTheme.Theme.outlineVariant
                     amount: 0.12
                     lineW: 0.35
                     fade: false
@@ -819,12 +819,12 @@ PanelWindow {
                             visible: cell.useThumb
                             opacity: cell.thumbReady ? 1 : 0.01
 
-                            Rectangle {      // soft drop shadow
+                            HyperionShape.StyleRect {      // soft drop shadow
                                 x: sv.x
                                 y: sv.y + 3
                                 width: sv.width
                                 height: sv.height
-                                radius: 5
+                                radius: AuditTheme.Theme.designRadius(5, AuditTheme.Theme.cuts.small)
                                 color: Qt.rgba(0, 0, 0, 0.32)
                             }
                             ScreencopyView {
@@ -844,12 +844,12 @@ PanelWindow {
                                 width: Math.min(th.width, th.height * ar)
                                 height: width / ar
                             }
-                            Rectangle {      // thin frame + pressed dimming
+                            HyperionShape.StyleRect {      // thin frame + pressed dimming
                                 anchors.fill: sv
-                                radius: 3
+                                radius: AuditTheme.Theme.designRadius(3, AuditTheme.Theme.cuts.token)
                                 color: ma.pressed ? Qt.rgba(0, 0, 0, 0.3) : "transparent"
                                 border.width: 1
-                                border.color: root.dockDark ? Qt.rgba(1, 1, 1, 0.28) : Qt.rgba(0, 0, 0, 0.28)
+                                border.color: AuditTheme.Theme.outlineVariant
                             }
                         }
                         // small app icon in the corner, so you can tell which app the window belongs to
@@ -868,9 +868,9 @@ PanelWindow {
                             mipmap: true
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             visible: !cell.isSep && cell.modelData.running && root.showIndicators
-                            width: 4; height: 4; radius: 2
+                            width: 4; height: 4; radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
                             color: root.dockDark ? Qt.rgba(1, 1, 1, 0.85) : Qt.rgba(0, 0, 0, 0.6)
                             anchors.horizontalCenter: parent.horizontalCenter
                             y: cell.height + 3
@@ -916,7 +916,7 @@ PanelWindow {
                             onFinished: cell.bounceStep()              // relaunched while settling: bounce again
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: tip
                             visible: opacity > 0
                             opacity: (root.showLabels && !cell.isSep && ma.containsMouse && !ma.pressed && !ui.menuOpen && !ui.dragging) ? 1 : 0
@@ -924,19 +924,19 @@ PanelWindow {
                             z: 10
                             width: label.implicitWidth + 22
                             height: label.implicitHeight + 10
-                            radius: 9
-                            color: Qt.rgba(0.12, 0.12, 0.13, 0.72)
+                            radius: AuditTheme.Theme.designRadius(9, AuditTheme.Theme.cuts.small)
+                            color: AuditTheme.Theme.surfaceContainerHigh
                             border.width: 1
-                            border.color: Qt.rgba(1, 1, 1, 0.14)
+                            border.color: AuditTheme.Theme.outlineVariant
                             // dark hairline just outside, so the label keeps its edge over a bright window behind it
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.fill: parent
                                 anchors.margins: -1
                                 z: -1
                                 radius: parent.radius + 1
                                 color: "transparent"
                                 border.width: 1
-                                border.color: Qt.rgba(0, 0, 0, 0.22)
+                                border.color: AuditTheme.Theme.outlineVariant
                             }
                             anchors.horizontalCenter: parent.horizontalCenter
                             y: cell.height - img.height - img.lift - height - 10
@@ -945,7 +945,7 @@ PanelWindow {
                                 id: label
                                 anchors.centerIn: parent
                                 text: cell.isSep ? "" : ((cell.modelData.kind === "win" && cell.modelData.tl && cell.modelData.tl.title) ? cell.modelData.tl.title : cell.modelData.name)
-                                color: "white"
+                                color: AuditTheme.Theme.onSurface
                                 font.pixelSize: 13
                                 font.family: root.fontForWeight(Font.Normal, root.fontFamily)
                             }
@@ -1018,7 +1018,7 @@ PanelWindow {
             onPressed: ui.menuItem = null
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: menu
             z: 60
             visible: opacity > 0
@@ -1032,10 +1032,10 @@ PanelWindow {
             height: menuCol.height + 10
             x: Math.max(8, Math.min(ui.width - width - 8, ui.menuCx - width / 2))
             y: ui.height - root.margin - root.bgHeight - root.iconSize * (root.effMag - 1) - 14 - height
-            radius: 10
-            color: Qt.rgba(0.14, 0.14, 0.15, 0.62)
+            radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
+            color: AuditTheme.Theme.surfaceContainer
             border.width: 1
-            border.color: Qt.rgba(1, 1, 1, 0.16)
+            border.color: AuditTheme.Theme.outlineVariant
 
             Column {
                 id: menuCol
@@ -1063,11 +1063,11 @@ PanelWindow {
                             height: 1
                             color: Qt.rgba(1, 1, 1, 0.14)
                         }
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             visible: !mi.isSep && !mi.off && mia.containsMouse
                             anchors.fill: parent
-                            radius: 5
-                            color: mi.armedNow ? "#FF453A" : root.accent
+                            radius: AuditTheme.Theme.designRadius(5, AuditTheme.Theme.cuts.small)
+                            color: mi.armedNow ? AuditTheme.Theme.error : root.accent
                         }
                         Text {
                             visible: !mi.isSep
@@ -1076,7 +1076,9 @@ PanelWindow {
                             width: parent.width - 20
                             elide: Text.ElideRight
                             text: mi.isSep ? "" : (mi.armedNow ? I18n.tr("Click again to confirm") : I18n.tr(mi.modelData.label))
-                            color: mi.off ? Qt.rgba(1, 1, 1, 0.4) : "white"
+                            color: mi.off ? AuditTheme.Theme.onSurfaceVariant
+                                : mia.containsMouse ? (mi.armedNow ? AuditTheme.Theme.onError : AuditTheme.Theme.onPrimary)
+                                : AuditTheme.Theme.onSurface
                             font.pixelSize: 13
                             font.family: root.fontForWeight(Font.Normal, root.fontFamily)
                         }

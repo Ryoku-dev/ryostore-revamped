@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../shared/common"
@@ -91,7 +92,7 @@ ContentPage {
         Item { Layout.fillWidth: true }
 
         // Status pill (running/idle/offline/unavailable)
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.preferredHeight: 30
             Layout.preferredWidth: statusPill.implicitWidth + 22
             radius: Appearance.rounding.full
@@ -548,7 +549,7 @@ ContentPage {
         }
 
         // Live readout of the target the next launch will use.
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.preferredHeight: hostReadout.implicitHeight + 20
             visible: Config.options.phone.scrcpy.useWireless

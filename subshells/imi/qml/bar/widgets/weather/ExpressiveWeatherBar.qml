@@ -4,6 +4,7 @@ import "../../popups/weather"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 MouseArea {
@@ -68,7 +69,7 @@ MouseArea {
     }
 
     // Material Pill (Horizontal)
-    Rectangle {
+    HyperionShape.StyleRect {
         id: materialPill
         visible: !root.vertical && root.isMaterial
         anchors.centerIn: parent
@@ -91,7 +92,7 @@ MouseArea {
             verticalAlignment: Text.AlignVCenter
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: iconCircle
             anchors.right: parent.right
             anchors.rightMargin: 4
@@ -110,7 +111,7 @@ MouseArea {
     }
 
     // Material Pill (Vertical)
-    Rectangle {
+    HyperionShape.StyleRect {
         id: materialPillVert
         visible: root.vertical && root.isMaterial
         anchors.centerIn: parent
@@ -132,7 +133,7 @@ MouseArea {
             horizontalAlignment: Text.AlignHCenter
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: iconCircleVert
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 2

@@ -7,6 +7,7 @@ import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
 import "../../shared"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -261,7 +262,7 @@ MouseArea {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: indicator.preset.length > 0
             height: 32
             implicitWidth: nameText.implicitWidth + 20

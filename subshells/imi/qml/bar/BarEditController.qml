@@ -4,6 +4,8 @@ import "../shared/common/widgets"
 import "../shared/common/functions"
 import "registry"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import Quickshell
 
 /**
@@ -693,7 +695,7 @@ Item {
     }
 
     // The room the drop reserves, drawn as the widget-shaped hole it is (used for external drops).
-    Rectangle {
+    HyperionShape.StyleRect {
         id: indicator
         property bool shown: false
         visible: root.previewActive && shown && !root.dragActive
@@ -704,14 +706,14 @@ Item {
     }
 
     // The chip riding the pointer: kept hidden since the widget itself moves.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: ghost
         property bool shown: false
         visible: false
         z: 1
         width: ghostLabel.implicitWidth + 20
         height: 26
-        radius: 13
+        radius: HyperionTheme.Theme.designRadius(13, HyperionTheme.Theme.cuts.mid)
         color: Appearance.colors.colSecondaryContainer
 
         StyledText {

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -56,7 +57,7 @@ ContentPage {
             Layout.fillWidth: true
             spacing: 10
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 implicitHeight: Appearance.sizes.baseBarHeight + 28
                 radius: Appearance.rounding.large
@@ -68,7 +69,7 @@ ContentPage {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.preferredWidth: Appearance.sizes.verticalBarWidth + 28
                 Layout.fillHeight: true
                 implicitHeight: Appearance.sizes.baseBarHeight + 28
@@ -194,7 +195,7 @@ ContentPage {
         ConfigRow {
             uniform: true
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 implicitHeight: 44
                 radius: Appearance.rounding.small
@@ -209,7 +210,7 @@ ContentPage {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 implicitHeight: 44
                 radius: Appearance.rounding.small

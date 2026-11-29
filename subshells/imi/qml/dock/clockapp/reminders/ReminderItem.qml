@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
@@ -17,7 +18,7 @@ import "../.."
  * A click opens the editor; a right click or a long press starts selecting, after which
  * a click toggles the selection instead.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var reminder
@@ -121,7 +122,7 @@ Rectangle {
 
             // While selecting, the circle becomes the selection mark: a tinted square, filled
             // in the selected card's own family (the switch-on-row pairing, guide §2.2).
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.selecting
                 anchors.centerIn: parent
                 width: check.size
@@ -274,7 +275,7 @@ Rectangle {
                         spacing: 6
 
                         // Tinted until ticked, then solid: fills, not an outline (guide §0).
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             implicitWidth: 18
                             implicitHeight: 18
                             radius: Appearance.rounding.unsharpenmore
@@ -426,7 +427,7 @@ Rectangle {
         }
     }
 
-    component MetaChip: Rectangle {
+    component MetaChip: HyperionShape.StyleRect {
         id: chip
         property string symbol: ""
         property string label: ""
@@ -443,7 +444,7 @@ Rectangle {
             anchors.centerIn: parent
             spacing: 4
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: chip.dotColor.a > 0
                 implicitWidth: 8
                 implicitHeight: 8

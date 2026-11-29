@@ -9,6 +9,7 @@ import "../../../extras/modes"
 import "../../shared"
 import "../../shared/cards"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -114,7 +115,7 @@ MouseArea {
                 Repeater {
                     model: Modes.routineRuns
 
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         id: runChip
                         required property var modelData
                         readonly property var routine: Modes.routineById(runChip.modelData.id)
@@ -254,7 +255,7 @@ MouseArea {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             height: 32
             implicitWidth: nameText.implicitWidth + 20
             radius: height / 2

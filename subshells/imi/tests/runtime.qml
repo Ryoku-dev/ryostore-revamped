@@ -172,6 +172,7 @@ Scope {
             }
             if (test.step === 4) {
                 test.check(!Lifecycle.Runtime.inUse && !Lifecycle.Runtime.settingsWindow, "Imi retained users/settings after unload");
+                test.check(Services.ResourceUsage.resourcePopupMonitoringRequests === 0 && Services.ResourceUsage.diskMonitoringRequests === 0 && Services.ResourceUsage.gpuMonitoringRequests === 0 && Services.ResourceUsage.historyMonitoringRequests === 0 && Host.AudioBars.activeOwners.length === 0, "Shared resource demand survived unload");
                 if (!test.failed) console.log("IMI_DONE");
                 Qt.quit();
             }

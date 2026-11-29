@@ -3,6 +3,7 @@
 // The surface spans the full output width at a compact 33px visible height;
 // a single screen-facing border and shadow replace the rounded section islands.
 // ─────────────────────────────────────────────────────────────────────────────
+import shell.barkit as Style
 import QtQuick
 import Ryoku.Ui.Singletons
 import QtQuick.Effects
@@ -153,7 +154,7 @@ PanelWindow {
     // One uninterrupted surface across the output. On the default top edge the
     // border is literally the bottom border requested for V2; the optional V1
     // bottom placement mirrors it so the shadow still opens toward the desktop.
-    Rectangle {
+    Style.StyleRect {
         id: continuousBarSurface
         parent: frameLayer.rest
         transform: Translate { y: barSlot.hideShift }
@@ -1363,7 +1364,7 @@ PanelWindow {
                 Behavior on opacity { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
                 Behavior on width { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
 
-                Rectangle {
+                Style.StyleRect {
                     id: widgetColorSurface
                     readonly property real insetLocalX: {
                         void(edgeBorder.curvedInsetPixel)
@@ -1714,7 +1715,7 @@ PanelWindow {
                             function openPanel() { if (hasPanel) barSlot.root.openPluginPanel(slot.pluginId, this) }
                             function closePanel() { if (panelOpen) barSlot.root.closePluginPanel() }
                             function togglePanel() { if (hasPanel) barSlot.root.togglePluginPanel(slot.pluginId, this) }
-                            Component.onCompleted: Quickshell.execDetached(["mkdir", "-p", stateDir])
+                            Component.onCompleted: Spawn.run(["mkdir", "-p", stateDir])
                         }
 
                         PluginObjectSlot {
@@ -1767,7 +1768,7 @@ PanelWindow {
 
                 // Quiet drop slot in edit mode. Added empty slots can be removed;
                 // an empty base slot remains as the return target for its widget.
-                Rectangle {
+                Style.StyleRect {
                     id: emptySlot
                     anchors.centerIn: parent
                     width: 28
@@ -1817,7 +1818,7 @@ PanelWindow {
                     onReleased: barSlot.endDrag()
                     onCanceled: barSlot.cancelDrag()
                 }
-                Rectangle {
+                Style.StyleRect {
                     anchors.fill: parent
                     radius: barSlot.shellRadius
                     color: Qt.rgba(barSlot.accent.r, barSlot.accent.g, barSlot.accent.b, 0.18)
@@ -1862,7 +1863,7 @@ PanelWindow {
             }
         }
 
-        Rectangle {
+        Style.StyleRect {
             id: addSlot
             width: visible ? 28 : 0
             height: 28
@@ -1926,7 +1927,7 @@ PanelWindow {
             + Math.max(0, fitRegionCount - 1) * fitRegionGap)
 
         // edit-mode frame around the bar while unlocked (gentle pulse)
-        Rectangle {
+        Style.StyleRect {
             anchors.fill: parent
             radius: continuousBarSurface.desktopCornerRadius
             color: "transparent"
@@ -2115,7 +2116,7 @@ PanelWindow {
         // flows through the gaps between the pills, exactly as the old split bar.
         Repeater {
             model: barSlot.islandsShell ? island.islandRuns : []
-            delegate: Rectangle {
+            delegate: Style.StyleRect {
                 required property var modelData
                 readonly property int islandsPad: barSlot.islandsPad
                 readonly property real rawLeft: modelData ? modelData.a - islandsPad : 0

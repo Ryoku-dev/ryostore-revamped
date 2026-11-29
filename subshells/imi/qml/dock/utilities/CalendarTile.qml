@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../.."
 import stage.services
@@ -80,7 +81,7 @@ UtilityTile {
         visible: tile.wide
         spacing: tile.pad
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillHeight: true
             Layout.topMargin: Math.round(tile.pad * 0.5)
             Layout.bottomMargin: Math.round(tile.pad * 0.5)

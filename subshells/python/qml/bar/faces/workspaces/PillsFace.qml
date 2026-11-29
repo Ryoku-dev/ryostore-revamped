@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../reusables"
 import "../../../"
@@ -13,7 +14,7 @@ Item {
     implicitWidth: wsLayout.implicitWidth
     implicitHeight: wsLayout.implicitHeight
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: activeHighlight
         z: 3
         radius: widget ? widget.s(widget.isCompact ? 7 : 8) : 8
@@ -129,7 +130,7 @@ Item {
                     NumberAnimation { duration: 400; easing.type: Easing.OutQuint }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: wsVisualShape
                     anchors.fill: parent
                     radius: widget ? widget.s(widget.isCompact ? 8 : 10) : 10

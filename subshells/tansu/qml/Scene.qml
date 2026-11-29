@@ -1,104 +1,50 @@
-pragma ComponentBehavior: Bound
-
 import QtQuick
 import Quickshell
-import Ryoku.Ui.Singletons
-import "services"
-import "modules/tansu/bar"
-import "modules/tansu/quickPanel"
+import Quickshell.Io
+import "shared/services"
+import "shared/common"
+import "extras/quickPanel"
 
 Scope {
     id: root
+    required property var modelData
 
-    property var modelData: null
-
-    readonly property var screen: root.modelData
-    // The phone is one window: it lives on the first screen that has a bar.
-    readonly property bool isPrimary: {
-        if (!root.screen)
-            return false
-        for (const s of Quickshell.screens) {
-            if (s && s.name && Tokens.barEnabledFor(s.name))
-                return s.name === root.screen.name
-        }
-        return false
-    }
-    readonly property var phone: PhoneLink.panel
-
-    // The one bar to build (Variants, below), carrying the edge it is on.
-    // Moving the bar (Settings -> Bar -> Position) does not re-anchor and
-    // resize a live layer-shell window — which left the bar, the space it
-    // reserves and the popups out of step until the shell was restarted — it
-    // builds a fresh window on the new edge and drops the old one: exactly what
-    // a restart does. The entry changes only when the edge or the bar's
-    // visibility does, so an unrelated setting doesn't rebuild the window.
-    // Nothing is built until the saved edge has been read, so startup doesn't
-    // create a "top" bar only to move it a moment later.
-    readonly property var barModels: {
-        if (!root.screen || !BarPositionService.loaded || !SettingsService.flag("bar.visible"))
-            return []
-        return [{ screen: root.screen, position: BarPositionService.position }]
-    }
-
-    TraySource {
-        id: trayState
-    }
+    readonly property bool primary: !!modelData && Quickshell.screens.length > 0
+        && modelData.name === Quickshell.screens[0].name
+    readonly property var phone: phoneLoader.item
 
     QuickSource {
         id: quickState
         active: !!root.phone && (root.phone.open || root.phone.settingsShown)
-        targetScreen: root.phone ? root.phone.targetScreen : root.screen
+        targetScreen: root.phone ? root.phone.targetScreen : root.modelData
     }
-
     NotificationSource {
-        id: notificationState
+        id: notifications
         doNotDisturb: !quickState.notificationsOn
-        quietWhenFullscreen: false
         popupsSuppressed: !!root.phone && root.phone.open
     }
-
-    MediaSource {
-        id: mediaState
-    }
+    MediaSource { id: media }
 
     Loader {
-        id: panelLoader
-        active: root.isPrimary
-        sourceComponent: Component {
-            QuickPanel {
-                source: quickState
-                notificationSource: notificationState
-                mediaSource: mediaState
-                picker: wallpaperEntry
+        id: phoneLoader
+        active: root.primary
+        sourceComponent: QuickPanel {
+            source: quickState
+            notificationSource: notifications
+            mediaSource: media
+            Component.onDestruction: {
+                if (PhoneLink.panel === this) PhoneLink.panel = null;
+                PanelImages.close();
             }
         }
         onLoaded: PhoneLink.panel = item
-        onActiveChanged: if (!active) PhoneLink.panel = null
     }
 
-    QtObject {
-        id: wallpaperEntry
-
-        function openOn(screen, which) {
-            if (PhoneLink.panel)
-                PhoneLink.panel.openWallpapers(screen, which)
-        }
-
-        function toggleOn(screen, which) {
-            if (PhoneLink.panel)
-                PhoneLink.panel.toggleWallpapersOn(screen, which)
-        }
-    }
-
-    Variants {
-        model: root.barModels
-
-        delegate: Component {
-            Bar {
-                traySource: trayState
-                quickPanel: PhoneLink.panel
-                picker: PhoneLink.panel ? wallpaperEntry : null
-            }
-        }
+    IpcHandler {
+        target: root.primary ? "tansu" : ""
+        function settings(): void { if (root.phone) root.phone.openSettings(root.modelData); }
+        function toggle(): void { if (root.phone) root.phone.toggleOn(root.modelData); }
+        function show(): void { if (root.phone) root.phone.openOn(root.modelData); }
+        function hide(): void { if (root.phone) root.phone.close(); }
     }
 }

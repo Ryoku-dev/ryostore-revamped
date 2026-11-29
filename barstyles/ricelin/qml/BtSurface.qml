@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import Quickshell.Io
 import Quickshell.Bluetooth
@@ -314,7 +315,7 @@ PillSurface {
                         width: devCol.width
                         spacing: 2 * root.s
 
-                        Rectangle {
+                        Style.StyleRect {
                             width: parent.width
                             height: 38 * root.s
                             radius: 9 * root.s
@@ -328,7 +329,7 @@ PillSurface {
                                 onClicked: root.activateDevice(devItem.modelData)
                             }
 
-                            Rectangle {
+                            Style.StyleRect {
                                 id: devTile
                                 anchors.left: parent.left
                                 anchors.leftMargin: 6 * root.s
@@ -422,7 +423,7 @@ PillSurface {
                                     font.features: { "tnum": 1 }
                                 }
 
-                                Rectangle {
+                                Style.StyleRect {
                                     anchors.verticalCenter: parent.verticalCenter
                                     visible: !devItem.isPaired && !devItem.pairing
                                     radius: 999
@@ -481,7 +482,7 @@ PillSurface {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 6 * root.s
 
-                                Rectangle {
+                                Style.StyleRect {
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: primaryLabel.implicitWidth + 20 * root.s
                                     height: 22 * root.s
@@ -512,7 +513,7 @@ PillSurface {
                                     }
                                 }
 
-                                Rectangle {
+                                Style.StyleRect {
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: forgetLabel.implicitWidth + 20 * root.s
                                     height: 22 * root.s

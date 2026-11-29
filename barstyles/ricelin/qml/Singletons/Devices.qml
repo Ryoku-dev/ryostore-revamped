@@ -1,4 +1,5 @@
 pragma Singleton
+import Ryoku.Ui.Singletons
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -58,11 +59,11 @@ Singleton {
 
     function applyVibrance(pct) {
         var raw = Math.round(Math.max(0, Math.min(100, pct)) * 1023 / 100);
-        Quickshell.execDetached(["nvibrant", String(raw), "0", String(raw)]);
+        Spawn.run(["nvibrant", String(raw), "0", String(raw)]);
     }
 
     function saveVibrance(pct) {
-        Quickshell.execDetached(["sh", "-c",
+        Spawn.run(["sh", "-c",
             'mkdir -p "$(dirname "$1")" && printf "%s\n" "$2" > "$1"',
             "_", root.stateFile, String(Math.round(pct))]);
     }
@@ -73,7 +74,7 @@ Singleton {
     }
 
     function setBrightness(bus, pct) {
-        Quickshell.execDetached(["timeout", "3", "ddcutil", "setvcp", "10",
+        Spawn.run(["timeout", "3", "ddcutil", "setvcp", "10",
             String(pct), "--bus", bus, "--noverify"]);
     }
 
@@ -84,7 +85,7 @@ Singleton {
      */
     function setBacklight(pct) {
         root.backlightPct = Math.round(Math.max(1, Math.min(100, pct)));
-        Quickshell.execDetached(["brightnessctl", "set", root.backlightPct + "%"]);
+        Spawn.run(["brightnessctl", "set", root.backlightPct + "%"]);
     }
 
     /**

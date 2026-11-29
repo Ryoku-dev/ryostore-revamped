@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../"
 import "../../reusables"
@@ -11,7 +12,7 @@ RowLayout {
     readonly property bool noData: tab.totalSeconds === 0 && tab.yesterdaySeconds === 0
     readonly property int limit: tab.activeLimitSeconds
     readonly property bool overLimit: limit > 0 && tab.totalSeconds >= limit
-    readonly property color deltaColor: ThemeBackend.liquidGlass ? "#ffffff" : (diff > 0 ? ThemeBackend.peach : ThemeBackend.green)
+    readonly property color deltaColor: ThemeBackend.liquidGlass ? ThemeBackend.text : (diff > 0 ? ThemeBackend.peach : ThemeBackend.green)
 
     Layout.fillWidth: true
     Layout.preferredHeight: timeCard.implicitHeight
@@ -20,7 +21,7 @@ RowLayout {
     opacity: stats.tab.introStats
     transform: Translate { y: rootObj.s(30) * (1 - stats.tab.introStats) }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: timeCard
         Layout.fillWidth: true
         Layout.preferredWidth: rootObj.s(270)
@@ -89,13 +90,13 @@ RowLayout {
                 Layout.topMargin: rootObj.s(10)
                 spacing: rootObj.s(4)
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.preferredHeight: rootObj.s(6)
                     radius: height / 2
                     color: ThemeBackend.surface1
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         height: parent.height
                         width: parent.width * Math.min(1, stats.tab.totalSeconds / Math.max(1, stats.limit))
                         radius: parent.radius
@@ -125,7 +126,7 @@ RowLayout {
             { id: "avg", min: 480 }
         ]
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: card
             required property var modelData
             readonly property bool shown: stats.width >= rootObj.s(modelData.min)

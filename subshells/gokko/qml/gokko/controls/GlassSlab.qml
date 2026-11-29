@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import gokko as MacParts
 
 // A small Liquid Glass slab that refracts a LOCAL picture instead of the shared backdrop texture of a popover.
@@ -18,7 +20,7 @@ Item {
     property var src: null
     property size srcSize: Qt.size(1, 1)
     property point origin: Qt.point(0, 0)
-    property color baseColor: "#2B2B2D"
+    property color baseColor: AuditTheme.Theme.surfaceContainer
 
     property bool glass: true
     property url shaderUrl: ""
@@ -59,13 +61,13 @@ Item {
     }
 
     // ── fallback: plain frosted pane ──
-    Rectangle {
+    HyperionShape.StyleRect {
         visible: !gs.glass
         anchors.fill: parent
         radius: gs.cornerR
-        color: gs.dark ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.78)
+        color: AuditTheme.Theme.surfaceContainerLow
         border.width: 1
-        border.color: gs.dark ? Qt.rgba(1, 1, 1, 0.14) : Qt.rgba(0, 0, 0, 0.06)
+        border.color: AuditTheme.Theme.outlineVariant
     }
 
     // ── the glass itself ──

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -1144,7 +1145,8 @@ Item {
         opacity: introBase
         scale: root.standalone ? 1.0 : 0.95 + (0.05 * introBase)
 
-        Widgets.ClippingRectangle {
+        HyperionShape.StyleRect {
+            clipContent: true
             id: guideSurface
             anchors.fill: parent
             radius: ThemeBackend.clampedBorderRadius

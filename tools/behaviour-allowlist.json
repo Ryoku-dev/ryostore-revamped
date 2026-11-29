@@ -9,56 +9,56 @@
       "reason": "1 s tick of the clock the bar always shows; no process."
     },
     {
-      "item": "barstyles/iris",
+      "item": "subshells/iris",
       "check": "compositor",
       "file": "bin/runtime-wanted",
       "key": "niri",
       "reason": "Reads NIRI_SOCKET to decide whether the pinned upstream runtime applies; it calls nothing."
     },
     {
-      "item": "barstyles/iris",
+      "item": "subshells/iris",
       "check": "compositor",
       "file": "qml/inir/modules/iris/components/IrisMotionMeter.qml",
       "key": "niri",
       "reason": "Developer motion meter started only through the iris `motion` IPC call; it reads the refresh rate with `niri msg -j outputs` and keeps the default 60 Hz when that fails."
     },
     {
-      "item": "barstyles/iris",
+      "item": "subshells/iris",
       "check": "compositor",
       "file": "qml/inir/scripts/niri-config.py",
       "key": "niri",
       "reason": "Run only from IrisCompositorBlur.reload(), which is gated on CompositorService.compositorBlur (false in this port)."
     },
     {
-      "item": "barstyles/iris",
+      "item": "subshells/iris",
       "check": "compositor",
       "file": "qml/inir/services/brightnessPolicy.js",
       "key": "niri",
       "reason": "iNiR's display-sleep queue speaks `niri msg`; it runs only when the user puts displays to sleep, and outside niri the command exits with an error and the outputs stay on (kept as upstream)."
     },
     {
-      "item": "barstyles/iris",
+      "item": "subshells/iris",
       "check": "timer",
       "file": "qml/inir/services/DateTime.qml",
       "key": "Timer@1",
       "reason": "60 s uptime refresh from upstream iNiR; reads /proc/uptime, no process."
     },
     {
-      "item": "barstyles/iris",
+      "item": "subshells/iris",
       "check": "timer",
       "file": "qml/inir/services/Weather.qml",
       "key": "clockTickTimer",
       "reason": "60 s tick (_clockTick) that recomputes the time-dependent weather bindings; no process."
     },
     {
-      "item": "barstyles/iris",
+      "item": "subshells/iris",
       "check": "timer",
       "file": "qml/inir/services/WorldClock.qml",
       "key": "Timer@1",
       "reason": "1 s world-clock tick; runs only while the World Clock desktop widget is enabled."
     },
     {
-      "item": "barstyles/iris",
+      "item": "subshells/iris",
       "check": "timer",
       "file": "qml/inir/services/YtMusic.qml",
       "key": "Timer@3",
@@ -79,88 +79,81 @@
       "reason": "1 s tick of the island clock the bar always shows; no process."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/agents/Main.qml",
       "key": "Timer@2",
       "reason": "Agent usage refresh every refreshIntervalSec (default 900 s, at least 30 s; 180 s near a limit)."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/bar/widgets/SystemUpdate.qml",
       "key": "Timer@1",
       "reason": "Update check every 6 hours."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/notifications/Service.qml",
       "key": "Timer@2",
       "reason": "50 ms countdown of a notification card's lifetime; exists per shown card and runs only while that card is counting down and not hovered (ticking)."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/panels/audio/Panel.qml",
       "key": "Timer@2",
       "reason": "15 s re-resolve of the default sink for the audio panel."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/panels/dropbox/Service.qml",
       "key": "refreshTimer",
       "reason": "Dropbox status refresh every refreshIntervalSec (default 60 s, at least 10 s)."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/panels/dropbox/Service.qml",
       "key": "startupRamp",
       "reason": "2 s start-up ramp that stops itself once dropboxd answers or after about 30 s."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/panels/elsewhen/Globe.qml",
       "key": "Timer@1",
       "reason": "20 s repaint of the time-zone globe's day/night line; no process."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/panels/elsewhen/Globe.qml",
       "key": "Timer@2",
       "reason": "5 min time-zone probe for the globe."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/panels/tailscale/Service.qml",
       "key": "refreshTimer",
       "reason": "Tailscale status refresh every refreshIntervalSec."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/panels/tailscale/Service.qml",
       "key": "startupRamp",
       "reason": "2 s start-up ramp that stops itself once tailscaled answers or after about 30 s."
     },
     {
-      "item": "barstyles/nomarchy",
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/panels/weather/Panel.qml",
       "key": "refreshTimer",
       "reason": "Weather refresh every refreshMinutes (default 15 min)."
-    },
-    {
-      "item": "barstyles/orbit",
-      "check": "timer",
-      "file": "qml/Scene.qml",
-      "key": "Timer@1",
-      "reason": "1 s tick of the clock the bar always shows; no process."
     },
     {
       "item": "barstyles/qsbar",
@@ -175,27 +168,6 @@
       "file": "qml/Theme.qml",
       "key": "Timer@2",
       "reason": "System telemetry file reads (/proc stat, loadavg, meminfo): 2 s while a CPU or memory module is shown, 10 s otherwise, scaled by Ryoku.Perf.pollFactor; no process."
-    },
-    {
-      "item": "barstyles/ricelin",
-      "check": "compositor",
-      "file": "qml/Singletons/MediaShortcuts.qml",
-      "key": "hyprland",
-      "reason": "Imports Quickshell.Hyprland only for GlobalShortcut media keys, instantiated only when Wm.caps.globalShortcuts is true."
-    },
-    {
-      "item": "barstyles/ricelin",
-      "check": "timer",
-      "file": "qml/Singletons/Weather.qml",
-      "key": "Timer@1",
-      "reason": "Weather refresh every 20 minutes."
-    },
-    {
-      "item": "barstyles/sukunabikona",
-      "check": "timer",
-      "file": "qml/Scene.qml",
-      "key": "Timer@1",
-      "reason": "1 s tick of the clock the bar always shows; no process."
     },
     {
       "item": "subshells/caelestia",
@@ -331,13 +303,6 @@
       "reason": "1 s /proc/net/dev read; runs only while monitoring is on or a widget holds the service (polling = monitoring || holderCount > 0)."
     },
     {
-      "item": "subshells/imi",
-      "check": "timer",
-      "file": "qml/shared/services/ResourceUsage.qml",
-      "key": "cpuRamTimer",
-      "reason": "CPU and memory file reads at effectiveResourceInterval, faster only while the resource popup monitors; no process."
-    },
-    {
       "item": "subshells/python",
       "check": "timer",
       "file": "qml/singletons/environment/Weather.qml",
@@ -357,13 +322,6 @@
       "file": "qml/widgets/faces/notes/NotesFace.qml",
       "key": "Timer@1",
       "reason": "10 s relative-time ticker of the notes widget face; no process."
-    },
-    {
-      "item": "subshells/tansu",
-      "check": "compositor",
-      "file": "qml/services/NiriWorkspaces.qml",
-      "key": "niri",
-      "reason": "Connects only when NIRI_SOCKET is set; under the item's Hyprland gate it stays idle."
     }
   ]
 }

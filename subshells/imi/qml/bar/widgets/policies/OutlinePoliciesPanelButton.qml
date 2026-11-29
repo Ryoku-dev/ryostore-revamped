@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Shapes
 import "../../.."
 import "../../../shared/services"
@@ -181,7 +182,7 @@ Item {
 
     // With no surface to tint, the ping needs a mark of its own. It sits inside
     // the ring's own box, so it cannot push the widget past its bounds either.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pingDot
         opacity: root.showPing ? 1 : 0
         visible: opacity > 0

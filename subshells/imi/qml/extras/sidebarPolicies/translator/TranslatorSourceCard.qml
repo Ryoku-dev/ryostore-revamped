@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../.."
@@ -16,7 +17,7 @@ import "../../../shared/clock"
  * In the sidebar the pane owns the text; in the overview the search field does, and the
  * pane mirrors it (`editable: false`, `externalText`) and asks the host to paste/clear.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property alias textArea: inputTextArea

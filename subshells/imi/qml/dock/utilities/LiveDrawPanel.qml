@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -113,7 +114,7 @@ ColumnLayout {
     }
 
     // ── Ink ─────────────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: inkColumn.implicitHeight + 24
         radius: ClockStyle.radiusLarge
@@ -210,7 +211,7 @@ ColumnLayout {
                                     Layout.alignment: Qt.AlignHCenter
                                     implicitWidth: 34
                                     implicitHeight: 16
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         anchors.centerIn: parent
                                         width: parent.width
                                         height: Math.min(16, step.modelData.width)

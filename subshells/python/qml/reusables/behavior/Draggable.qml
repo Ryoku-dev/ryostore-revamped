@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../"
@@ -18,11 +20,11 @@ Item {
     property real stepSize: 0.0
     property real defaultValue: from
 
-    property color accentColor: "#89b4fa"
+    property color accentColor: AuditTheme.Theme.primary
     property color gradColor1: root.accentColor
     property color gradColor2: Qt.lighter(root.accentColor, 1.05)
     property color gradColor3: Qt.lighter(root.accentColor, 1.10)
-    property color backgroundColor: "#1e1e2e"
+    property color backgroundColor: AuditTheme.Theme.surfaceContainer
 
     property color handleColor: root.accentColor
     property color handleHoverColor: Qt.lighter(root.handleColor, 1.15)
@@ -167,13 +169,13 @@ Item {
         handlePopAnim.restart();
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgTrack
         anchors.fill: parent
         radius: root.cornerRadius
         color: trackGlass.active ? "transparent" : root.backgroundColor
         opacity: root.enabled ? 1.0 : 0.5
-        clip: true
+        clipContent: true
 
         GlassFill {
             id: trackGlass
@@ -199,7 +201,7 @@ Item {
             height: root.vertical ? Math.max(0, Math.min(bgTrack.height, bgTrack.height - handle.y)) : bgTrack.height
             opacity: root.animPosition > 0.001 ? 1.0 : 0.0
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: root.cornerRadius
                 visible: !fillGlass.active
@@ -232,7 +234,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.cornerRadius
         color: "transparent"
@@ -311,10 +313,10 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: parent.radius
-            color: "#ffffff"
+            color: AuditTheme.Theme.onSurface
             opacity: handle.flashOpacity
             visible: !handleGlass.active
             PropertyAnimation on opacity { id: handleFlashAnim; to: 0; duration: 250; easing.type: Easing.OutCubic }
@@ -334,7 +336,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: valueBubble
         property real previewVal: root.valueAtPos(sliderMa.mouseX, sliderMa.mouseY)
         property bool shouldShow: root.showTooltip && !root.isDragging && root.isHoveredOrHighlighted && (root.valueFormatter(previewVal) !== root.valueFormatter(root.effectiveValue))
@@ -358,7 +360,7 @@ Item {
 
         width: bubbleText.contentWidth + 16
         height: 22
-        radius: 8
+        radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
         color: root.accentColor
 
         property real targetCenter: root.vertical

@@ -5,6 +5,7 @@ import "../../../shared/services"
 import "../../.."
 import "../../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -92,7 +93,7 @@ Item {
         width: artworkEnabled ? artworkBoxSize : 0
         height: artworkEnabled ? artworkBoxSize : 0
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             color: Appearance.colors.colPrimaryContainer
             radius: Appearance.rounding.full
@@ -110,7 +111,7 @@ Item {
 
                 layer.enabled: true
                 layer.effect: OpacityMask {
-                    maskSource: Rectangle {
+                    maskSource: HyperionShape.StyleRect {
                         width: artworkItem.width
                         height: artworkItem.height
                         radius: Appearance.rounding.full

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -19,7 +20,7 @@ import ".."
  * The share menu is a column of rows that each say what they do and the key that does
  * it; the other two are a single row of the same round tools the tray uses.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string kind: ""

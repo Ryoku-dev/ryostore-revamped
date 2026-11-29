@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls
 import Quickshell
@@ -315,7 +316,7 @@ PillSurface {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
-                            cityField.text = Flags.weatherCity;
+                            cityField.text = Weather.locationSetting;
                             cityBox.editing = true;
                             cityField.forceActiveFocus();
                             cityField.selectAll();
@@ -342,6 +343,7 @@ PillSurface {
                         selectionColor: Theme.verm
                         onAccepted: {
                             Flags.weatherCity = text.trim();
+                            Weather.setCity(Flags.weatherCity);
                             cityBox.editing = false;
                         }
                         Keys.onEscapePressed: cityBox.editing = false
@@ -510,7 +512,7 @@ PillSurface {
                 Repeater {
                     model: [-1, 1]
 
-                    Rectangle {
+                    Style.StyleRect {
                         id: nav
                         required property int modelData
                         width: 22 * root.s
@@ -613,7 +615,7 @@ PillSurface {
                         ? root.daysInMonth(root.viewYear, root.viewMonth - 1) + dayNum
                         : dayNum - root.monthLen
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.centerIn: parent
                         width: 22 * root.s
                         height: 22 * root.s
@@ -622,7 +624,7 @@ PillSurface {
                             ? Qt.rgba(0.94, 0.88, 0.84, 0.04) : "transparent"
                     }
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.centerIn: parent
                         width: 24 * root.s
                         height: 24 * root.s
@@ -850,7 +852,7 @@ PillSurface {
                         Repeater {
                             model: editor.dayEvents
 
-                            Rectangle {
+                            Style.StyleRect {
                                 id: evRow
                                 required property var modelData
                                 width: edList.width
@@ -991,7 +993,7 @@ PillSurface {
                     }
                 }
 
-                Rectangle {
+                Style.StyleRect {
                     id: addBtn
                     anchors.verticalCenter: parent.verticalCenter
                     width: 28 * root.s
@@ -1136,7 +1138,7 @@ PillSurface {
                 spacing: 8 * root.s
                 visible: editor.recur === ""
 
-                Rectangle {
+                Style.StyleRect {
                     id: spanChip
                     anchors.verticalCenter: parent.verticalCenter
                     width: parent.width - extendBtn.width - clearSpan.width - 16 * root.s
@@ -1152,7 +1154,7 @@ PillSurface {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: 7 * root.s
 
-                        Rectangle {
+                        Style.StyleRect {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 9 * root.s
                             height: 9 * root.s
@@ -1171,7 +1173,7 @@ PillSurface {
                     }
                 }
 
-                Rectangle {
+                Style.StyleRect {
                     id: extendBtn
                     anchors.verticalCenter: parent.verticalCenter
                     readonly property bool armed: root.pickingEnd

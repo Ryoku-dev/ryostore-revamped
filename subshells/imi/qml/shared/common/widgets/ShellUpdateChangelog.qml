@@ -4,6 +4,7 @@ import ".."
 import "../functions"
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 /**
@@ -117,7 +118,7 @@ ColumnLayout {
             Repeater {
                 model: groupItem.modelData.commits
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: row
                     required property var modelData
 
@@ -143,7 +144,7 @@ ColumnLayout {
                         }
                         spacing: 8
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             visible: row.modelData.scope !== "" || row.modelData.breaking
                             radius: Appearance.rounding.verysmall
                             color: row.modelData.breaking ? Appearance.colors.colError : root.groupColor(groupItem.modelData.id)

@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -115,7 +116,7 @@ Item {
         onPressed: root.close()
       }
 
-      Rectangle {
+      Style.StyleRect {
         id: card
         readonly property real bw: Theme.borderWidth
         readonly property real minW: 170
@@ -207,7 +208,7 @@ Item {
                   color: Theme.outlineVariant
                 }
 
-                Rectangle {
+                Style.StyleRect {
                   visible: !row.sep
                   anchors.fill: parent
                   anchors.leftMargin: 4

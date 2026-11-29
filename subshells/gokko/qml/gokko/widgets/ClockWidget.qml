@@ -4,14 +4,19 @@
 
 import gokko
 import QtQuick
+import shell.services as HyperionTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
 
-Item {
+HyperionShape.StyleRect {
+    radius: HyperionTheme.Theme.designRadius(w.radiusPx, HyperionTheme.Theme.cuts.large)
+    clipContent: true
+    color: HyperionTheme.Theme.surfaceContainerLow
     id: w
 
-    property string style: "light"       // "light" | "dark" | "liquid"
+    property string style: "normal"       // "light" | "dark" | "liquid"
     property string size: "small"
     property real scaleF: 1.0
     property string fam: "Open Runde"
@@ -38,7 +43,7 @@ Item {
     property real glassBlur: 5
     property real glassLiquid: 1.0
     property real glassRim: 0.45
-    property color borderTint: "#8A9AB5"      // Control Center border colour
+    property color borderTint: HyperionTheme.Theme.outlineVariant
     property real glassGrain: 0.03
     property bool darkGlass: true
 
@@ -54,8 +59,7 @@ Item {
     // same corner radius as the Weather / Calendar widgets
     readonly property real radiusPx: 28 * scaleF * (isSmall ? 168 / 158 : (isMedium ? 358 / 338 : 1))
 
-    readonly property bool dark:
-        style === "dark" || (style === "liquid" && darkGlass)
+    readonly property bool dark: HyperionTheme.Theme.dark
 
     readonly property bool glassOn:
         style === "liquid" && glassReady && !preview && wallUrl != ""
@@ -95,71 +99,6 @@ Item {
     readonly property real secs:
         preview ? 30.4 : w.now.getSeconds() + w.now.getMilliseconds() / 1000
 
-    // Light face.
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "light"
-        radius: w.radiusPx
-
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: "#E9EAEB" }
-            GradientStop { position: 0.55; color: "#DFE0E2" }
-            GradientStop { position: 1.0; color: "#D6D7DA" }
-        }
-    }
-
-    // Dark face.
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "dark"
-        radius: w.radiusPx
-
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: "#38393D" }
-            GradientStop { position: 0.55; color: "#303135" }
-            GradientStop { position: 1.0; color: "#242529" }
-        }
-    }
-
-    // Liquid style fallback and Settings preview.
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "liquid" && !w.glassOn
-        radius: w.radiusPx
-
-        gradient: Gradient {
-            GradientStop {
-                position: 0.0
-                color: w.dark
-                    ? Qt.rgba(0.22, 0.22, 0.25, 0.82)
-                    : Qt.rgba(1.0, 1.0, 1.0, 0.88)
-            }
-            GradientStop {
-                position: 1.0
-                color: w.dark
-                    ? Qt.rgba(0.13, 0.13, 0.15, 0.82)
-                    : Qt.rgba(0.92, 0.92, 0.95, 0.88)
-            }
-        }
-
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-
-            gradient: Gradient {
-                GradientStop {
-                    position: 0.0
-                    color: Qt.rgba(1, 1, 1, w.dark ? 0.10 : 0.35)
-                }
-                GradientStop {
-                    position: 0.6
-                    color: Qt.rgba(1, 1, 1, 0.0)
-                }
-            }
-        }
-    }
-
-    // Live wallpaper backdrop and refraction shader.
     Loader {
         anchors.fill: parent
         active: w.glassOn
@@ -352,7 +291,7 @@ Item {
             y: tick.y - height / 2
             radius: width / 2
             rotation: tick.a
-            color: w.dark ? "white" : "#0C0D0F"
+            color: HyperionTheme.Theme.onSurface
             opacity: (w.dark ? 0.9 : 1.0) * (ahead + (past - ahead) * frac)
         }
     }
@@ -397,7 +336,7 @@ Item {
 
         text: w.displayTime
 
-        color: w.dark ? "#FFFFFF" : "#0C0D0F"
+        color: HyperionTheme.Theme.onSurface
         opacity: 0.96
 
         font.family: w.boldFam

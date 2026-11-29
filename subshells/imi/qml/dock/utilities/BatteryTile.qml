@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../.."
 import stage.services
@@ -53,10 +54,10 @@ UtilityTile {
     panelWidth: 320
 
     // The level as a thick pill; the fill keeps rounded ends at every level.
-    component LevelBar: Rectangle {
+    component LevelBar: HyperionShape.StyleRect {
         radius: height / 2
         color: ColorUtils.applyAlpha(tile.contentColor, 0.14)
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             height: parent.height

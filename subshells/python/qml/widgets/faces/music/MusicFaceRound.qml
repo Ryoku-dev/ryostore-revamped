@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import QtQuick.Shapes
@@ -195,13 +196,13 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: vinylBase
                 anchors.fill: parent
                 radius: width / 2
                 color: ThemeBackend.surface1
                 border.width: discContainer.borderWidth
-                border.color: (root.isMediaActive && MprisController.isPlaying) ? (ThemeBackend.mauve || "#cba6f7") : (ThemeBackend.overlay0 || "#6c7086")
+                border.color: (root.isMediaActive && MprisController.isPlaying) ? (ThemeBackend.mauve) : (ThemeBackend.overlay0)
                 Behavior on border.color { ColorAnimation { duration: 500 } }
 
                 NumberAnimation on rotation {
@@ -244,7 +245,7 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: fallbackPlaceholder
                         anchors.fill: parent
                         radius: width / 2
@@ -263,7 +264,7 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         radius: width / 2
                         color: Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.08 + (root.kickLevel * 0.08))

@@ -60,11 +60,13 @@ Any other field fails the check. Ryostore turns the name into the store's id (`E
 
 Each of these categories installs only through the hashed manifest: Ryostore downloads each listed file, checks its size and sha256, and installs it as a whole or not at all. Each one also runs from Ryostore's own index, so a second store's copy can live in its own folder.
 
-Only the official stores may serve the other categories, and a store that lists one is refused:
+Other retained categories, including official account profiles, colour schemes,
+lockscreens, Fastfetch, Vesktop themes and emblems, are reserved for the official
+stores. A user store that lists one is refused.
 
-- `profiles` and `bundles`: they change accounts, packages and system settings.
-- `rices`, `colorschemes`, `nautilus`, installers and live wallpapers: they install without a per-file hash manifest.
-- `lockscreens`, `fastfetch`, `ryotunes-skins`, `vesktop-themes`, `decors`, `launcher-images` and `fastfetch-emblems`: they are applied from a folder that is shared with other apps, outside the store's own folders.
+Rices, bundles, app/tool installers, Nautilus scripts, Ryotunes skins and
+decor/launcher artwork are retired offerings. They cannot be installed from an
+official or added store. Existing receipts remain removable.
 
 ## Registries and manifests
 
@@ -111,7 +113,7 @@ The manifest lists every file of the item:
 
 - `destination` is always `ryoku/<category>/<id>`. Ryostore installs a user store's copy into its own folder, `~/.local/share/ryoku/sources/<store-id>/<category>/<id>/`.
 - `mode` is `0644`, or `0755` for a script with a shebang. Files with `install: false` (the preview, screenshots, a plugin's README and LICENSE) are listed but never downloaded.
-- At most 2048 files, 256 MiB per file and 512 MiB per item. No symlinks, no `.ryostore-` names.
+- At most 4096 files, 256 MiB per file and 512 MiB per item. No symlinks, no `.ryostore-` names.
 - `id`, `category` and `version` must match the registry entry. A changed file needs a new manifest, a new `manifestSha256`, and a new `version` so installed copies update.
 
 ### Subshells and bar styles: tools/build.py
@@ -123,7 +125,16 @@ python3 tools/build.py              # validates every item, writes manifest.json
 python3 tools/build.py --check      # fails when a generated file is stale or a measurement is missing
 ```
 
-A plain build prints missing resource measurements as warnings and still writes the registry, so a store does not need `tools/measure.py`. Without a measurement the item gets no resource tier in Ryostore. `--check` treats a missing measurement as an error, so use it only if you measure. Add `ryostore.json` at the root with `"categories": ["subshells", "barstyles"]` (or one of them). The build also writes an empty `profiles/registry.json`. Leave `profiles` out of the index, because a user store cannot serve it.
+A plain build prints measurement problems as warnings and still writes the
+registry. An item without a current measurement gets no resource tier in
+Ryostore. Use `--check` as the release gate: listed, downloadable items require
+current measurements. A missing record is allowed for a paused candidate;
+an existing record for an older version is still reported as stale. Keep the
+historical record and measure the new version before releasing it.
+
+Add `ryostore.json` at the root with `"categories": ["subshells", "barstyles"]`
+(or one of them). The build also writes an empty `profiles/registry.json`.
+Leave `profiles` out of the index, because a user store cannot serve it.
 
 ### Plugins and the other QML categories: the script
 

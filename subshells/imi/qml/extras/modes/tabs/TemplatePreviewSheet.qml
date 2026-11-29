@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -57,7 +58,7 @@ ClockSheet {
     }
 
     // A small value chip on a read-only row.
-    component ValueChip: Rectangle {
+    component ValueChip: HyperionShape.StyleRect {
         id: valueChip
         property string label: ""
 
@@ -77,7 +78,7 @@ ClockSheet {
     }
 
     // ── What it is ──────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: introColumn.implicitHeight + ClockStyle.gapLarge * 2
         radius: ClockStyle.radiusLarge
@@ -110,7 +111,7 @@ ClockSheet {
                     Layout.fillWidth: true
                     spacing: ClockStyle.gapTiny + 2
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         implicitWidth: kindRow.implicitWidth + ClockStyle.gap * 2
                         implicitHeight: 28
                         radius: ClockStyle.radiusSmall
@@ -136,7 +137,7 @@ ClockSheet {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: root.copies > 0
                         implicitWidth: copiesRow.implicitWidth + ClockStyle.gap * 2
                         implicitHeight: 28

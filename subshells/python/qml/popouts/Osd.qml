@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Shapes
@@ -407,7 +408,7 @@ PanelWindow {
             property color color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
             fragmentShader: "file://" + Caching.assetsPath + "/shaders/ui/corner_cutout.frag.qsb"
         }
-        Rectangle {
+        HyperionShape.StyleRect {
             id: osdBox
             anchors.fill: parent
             color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
@@ -420,7 +421,7 @@ PanelWindow {
             topRightRadius: (flatTop || flatRight) ? 0 : osdWindow.cornerRadius
             bottomLeftRadius: (flatBottom || flatLeft) ? 0 : osdWindow.cornerRadius
             bottomRightRadius: (flatBottom || flatRight) ? 0 : osdWindow.cornerRadius
-            clip: true
+            clipContent: true
 
             WallpaperBlur {
                 z: -1
@@ -515,7 +516,7 @@ PanelWindow {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: osdWindow.isToggleKind
                     Layout.alignment: Qt.AlignHCenter
                     Layout.preferredWidth: osdWindow.s(28)

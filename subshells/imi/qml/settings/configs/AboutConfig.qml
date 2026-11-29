@@ -1,5 +1,6 @@
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../.."
 import Quickshell
@@ -257,7 +258,7 @@ Item {
                 Layout.preferredWidth: 40
                 Layout.preferredHeight: 40
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: width / 2
                     color: Appearance.colors.colSecondaryContainer
@@ -284,7 +285,7 @@ Item {
                     layer.enabled: true
                     layer.smooth: true
                     layer.effect: OpacityMask {
-                        maskSource: Rectangle {
+                        maskSource: HyperionShape.StyleRect {
                             width: avatar.width
                             height: avatar.height
                             radius: width / 2
@@ -336,7 +337,7 @@ Item {
         // The logo is the card. It spans the card's height on the left, and
         // everything else - name, branch, status, actions - sits in one column
         // beside it, so the mark is never a small badge above a row of buttons.
-        Rectangle {
+        HyperionShape.StyleRect {
             id: hero
             Layout.fillWidth: true
             implicitHeight: heroRow.implicitHeight + 48
@@ -387,7 +388,7 @@ Item {
                         source: "ii-vynx"
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         radius: Appearance.rounding.full
                         color: Appearance.colors.colLayer2
@@ -436,7 +437,7 @@ Item {
                             Layout.alignment: Qt.AlignTop
                             spacing: 6
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 id: statusPill
                                 Layout.alignment: Qt.AlignRight
                                 implicitWidth: statusRow.implicitWidth + 24

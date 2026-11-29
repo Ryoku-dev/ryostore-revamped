@@ -1,6 +1,7 @@
 import stage.modules.common as PlatformSoundSettings
 import stage.services as PlatformSounds
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Dialogs
@@ -234,7 +235,7 @@ Item {
         }
     }
 
-    component ThemeCard: Rectangle {
+    component ThemeCard: HyperionShape.StyleRect {
         id: card
 
         required property var modelData
@@ -293,7 +294,7 @@ Item {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     implicitWidth: countText.implicitWidth + 16
                     implicitHeight: countText.implicitHeight + 6
                     radius: Appearance.rounding.full

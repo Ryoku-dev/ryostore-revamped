@@ -4,6 +4,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -37,7 +38,7 @@ WindowDialog {
      * size up: the label where there is one, and the fat slider below. No
      * value chrome — the reading lives in the handle's tooltip.
      */
-    component SliderCard: Rectangle {
+    component SliderCard: HyperionShape.StyleRect {
         id: card
         property alias text: sliderName.text
         property alias from: sliderWidget.from

@@ -1,5 +1,6 @@
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -225,7 +226,7 @@ UtilityTile {
                 required property int modelData
                 Layout.fillWidth: true
                 Layout.preferredHeight: tile.badgeSize
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: presetArea.pressed ? Math.round(height * 0.24) : height / 2
                     color: ColorUtils.applyAlpha(tile.contentColor, presetArea.pressed ? 0.2 : presetArea.containsMouse ? 0.14 : 0.07)

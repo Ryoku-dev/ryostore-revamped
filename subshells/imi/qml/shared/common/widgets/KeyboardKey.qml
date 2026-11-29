@@ -1,7 +1,8 @@
 import ".."
 import QtQuick
+import shell.barkit as HyperionShape
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     property string key
 
@@ -31,7 +32,7 @@ Rectangle {
     radius: borderRadius
     color: borderColor
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: keyFace
         anchors {
             fill: parent

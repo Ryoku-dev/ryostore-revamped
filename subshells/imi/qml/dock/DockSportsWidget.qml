@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../shared/common/widgets"
@@ -221,7 +222,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: sportsBackground
         anchors.fill: parent
         anchors.leftMargin: root.dotMargin
@@ -229,7 +230,7 @@ Item {
         anchors.topMargin: root.dotMarginV
         anchors.bottomMargin: root.dotMarginV
         radius: root.widgetRadius
-        clip: true
+        clipContent: true
         color: root.activated
             ? Appearance.colors.colPrimaryContainer
             : (root.sportsHovered ? Appearance.colors.colLayer2Base : Appearance.colors.colLayer1Base)
@@ -277,7 +278,7 @@ Item {
                 animateChange: true
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.preferredHeight: 20
                 Layout.preferredWidth: statusText.implicitWidth + root.statusPadding * 2
                 Layout.alignment: Qt.AlignVCenter

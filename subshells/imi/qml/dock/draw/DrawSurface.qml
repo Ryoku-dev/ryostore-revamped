@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 
 import stage.modules.common.draw as StageDraw
 import ".."
@@ -319,7 +320,7 @@ Item {
              * come out. Both carry the current colour, so the cursor also answers "what am I
              * about to draw with" without a glance at the toolbar.
              */
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: width / 2
                 color: root.eraser ? Appearance.colors.colSubtext : root.color

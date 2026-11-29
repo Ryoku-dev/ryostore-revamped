@@ -35,9 +35,32 @@ class CatalogueTree:
     def add(self, category: str, item_id: str) -> Path:
         template = CATEGORY_TEMPLATES[category]
         destination = self.root / category / item_id
-        shutil.copytree(REPO_ROOT / "templates" / template, destination)
-        item = destination / "item.toml"
-        item.write_text(item.read_text(encoding="utf-8").replace(f'id = "{TEMPLATE_IDS[template]}"', f'id = "{item_id}"', 1), encoding="utf-8")
+        if category == "profiles":
+            shutil.copytree(REPO_ROOT / "templates" / template, destination)
+            item = destination / "item.toml"
+            item.write_text(item.read_text().replace(f'id = "{TEMPLATE_IDS[template]}"', f'id = "{item_id}"', 1))
+        else:
+            (destination / "qml").mkdir(parents=True)
+            (destination / "qml/Scene.qml").write_text('import QtQuick\nRectangle { color: "#101010" }\n')
+            (destination / "preview.webp").write_bytes(webp(1920, 1080))
+            (destination / "LICENSE").write_text("Test fixture\n")
+            (destination / "README.md").write_text("# Test fixture\n")
+            (destination / "item.toml").write_text(f'''id = "{item_id}"
+name = "Test Item"
+version = "0.1.0"
+summary = "Catalogue fixture"
+description = "A minimal validation fixture."
+license = "GPL-3.0-or-later"
+authors = ["Test"]
+tags = []
+preview = "preview.webp"
+screenshots = []
+[shell]
+entry = "qml/Scene.qml"
+frameHost = "each"
+owns = []
+modules = []
+''')
         profile = destination / "profile.json"
         if profile.is_file():
             value = json.loads(profile.read_text(encoding="utf-8"))
@@ -83,7 +106,19 @@ class TreeTest(unittest.TestCase):
 
 
 class TemplateTests(TreeTest):
-    def test_every_template_builds(self) -> None:
+    def test_full_scene_settings_availability_survives_generation(self) -> None:
+        item = self.tree.add("subshells", "phone")
+        edit_toml(item, tail='\n[shell.settings]\nipc = "phone"\ncall = "settings"\nrequiresSubshell = true\n')
+        build(self.root, ["subshells/phone"], check=False)
+        manifest = json.loads((item / "manifest.json").read_text())
+        self.assertTrue(manifest["shell"]["settings"]["requiresSubshell"])
+
+    def test_settings_availability_requires_a_boolean(self) -> None:
+        item = self.tree.add("subshells", "phone")
+        edit_toml(item, tail='\n[shell.settings]\nipc = "phone"\ncall = "settings"\nrequiresSubshell = "true"\n')
+        self.assertFails("subshells", r"shell.settings.requiresSubshell.*boolean")
+
+    def test_catalogue_fixtures_build(self) -> None:
         for category in CATEGORY_TEMPLATES:
             self.tree.add(category, f"sample-{category}")
         written = build(self.root, [], check=False)

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Shapes
 
 /**
@@ -46,7 +47,7 @@ Item {
     property real bottomRadius: 0
     readonly property alias bodyRadius: root.bottomRadius
 
-    property color color: "black"
+    property color color: AuditTheme.Theme.surface
 
     /**
      * The sculpted shell: each side is one long S instead of a small concave

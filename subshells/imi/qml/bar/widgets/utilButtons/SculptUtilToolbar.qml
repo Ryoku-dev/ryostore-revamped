@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
@@ -38,7 +39,7 @@ Item {
         spacing: root.gap
 
         // ── The toolbar ─────────────────────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.toolKeys.length > 0
             width: root.vertical ? root.thickness : tools.implicitWidth + 6
             height: root.vertical ? tools.implicitHeight + 6 : root.thickness
@@ -62,7 +63,7 @@ Item {
                         implicitWidth: root.itemSize
                         implicitHeight: root.itemSize
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: root.sharp ? 0 : width / 2
                             color: tool.active
@@ -92,7 +93,7 @@ Item {
         }
 
         // ── The FAB ─────────────────────────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             id: fab
             readonly property bool active: root.actionSet.activeFor(root.fabKey)
             readonly property real corner: root.sharp ? 0

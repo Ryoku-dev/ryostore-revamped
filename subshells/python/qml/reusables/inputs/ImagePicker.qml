@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import "../../"
 import "../"
@@ -37,14 +38,14 @@ FilePicker {
         Item {
             anchors.fill: parent
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 property real side: Math.min(parent.width, parent.height)
                 width: side
                 height: side
                 anchors.centerIn: parent
                 color: ThemeBackend.surface0
                 radius: imagePickerRoot.showCircleMask ? (side / 2) : imagePickerRoot.crMedium
-                clip: true
+                clipContent: true
 
                 BoundedImage {
                     anchors.fill: parent

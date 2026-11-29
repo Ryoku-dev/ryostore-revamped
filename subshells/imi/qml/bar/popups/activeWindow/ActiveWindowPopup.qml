@@ -3,6 +3,7 @@ import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -46,7 +47,7 @@ StyledPopup {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: mainCard
         implicitWidth: Math.max(popupRoot.popupWidth, Math.min(popupRoot.maxPopupWidth, popupText.implicitWidth + 32))
         implicitHeight: contentCol.implicitHeight + 32
@@ -105,7 +106,7 @@ StyledPopup {
             RowLayout {
                 spacing: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: appNameContainer
                     color: Appearance.colors.colPrimaryContainer
                     radius: Appearance.rounding.verysmall

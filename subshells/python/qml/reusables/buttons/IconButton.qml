@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../"
@@ -60,11 +62,11 @@ Item {
             NumberAnimation { target: root; property: "popScale"; to: 1.0; duration: 400; easing.type: Easing.OutQuint }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: btnShape
             anchors.fill: parent
             radius: root.cornerRadius
-            clip: !glass.active
+            clipContent: !glass.active
             color: ThemeBackend.liquidGlass ? "transparent" : (!root.enabled ? root.accentColor : (btnMa.pressed ? Qt.darker(root.accentColor, 1.12) : (root.isHoveredOrHighlighted ? Qt.lighter(root.accentColor, 1.12) : root.accentColor)))
             opacity: (root.enabled ? 1.0 : 0.5) * root.bgOpacity
 
@@ -98,10 +100,10 @@ Item {
             opacity: root.enabled ? 1.0 : 0.5
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: root.cornerRadius
-            color: "#ffffff"
+            color: AuditTheme.Theme.onSurface
             opacity: root.flashOpacity
             visible: !glass.active
             PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
@@ -133,7 +135,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.margins: -2
         radius: root.cornerRadius + 2

@@ -2,6 +2,7 @@ import "../../shared"
 import "../.."
 import "../../widgets/resources"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../../shared/services"
@@ -390,7 +391,7 @@ StyledPopup {
         }
 
         // Hero Card
-        Rectangle {
+        HyperionShape.StyleRect {
             id: heroCard
             implicitWidth: 380
             implicitHeight: 140
@@ -559,7 +560,7 @@ StyledPopup {
                     Layout.alignment: Qt.AlignRight
                     spacing: 4
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: distroPill
                         Layout.alignment: Qt.AlignRight
                         color: Appearance.colors.colPrimary
@@ -733,7 +734,7 @@ StyledPopup {
             }
 
             // CPU Card
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: cpuCard
                 Layout.fillWidth: true
                 implicitHeight: 195
@@ -955,7 +956,7 @@ StyledPopup {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: cpuGraphBg
                             Layout.fillWidth: true
                             implicitHeight: 48
@@ -963,7 +964,7 @@ StyledPopup {
                             color: Appearance.colors.colSecondaryContainer
                             layer.enabled: true
                             layer.effect: OpacityMask {
-                                maskSource: Rectangle {
+                                maskSource: HyperionShape.StyleRect {
                                     width: cpuGraphBg.width
                                     height: cpuGraphBg.height
                                     radius: cpuGraphBg.radius
@@ -981,7 +982,7 @@ StyledPopup {
             }
 
             // GPU Card
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: gpuCard
                 Layout.fillWidth: true
                 implicitHeight: 195
@@ -1203,7 +1204,7 @@ StyledPopup {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: gpuGraphBg
                             Layout.fillWidth: true
                             implicitHeight: 48
@@ -1211,7 +1212,7 @@ StyledPopup {
                             color: Appearance.colors.colSecondaryContainer
                             layer.enabled: true
                             layer.effect: OpacityMask {
-                                maskSource: Rectangle {
+                                maskSource: HyperionShape.StyleRect {
                                     width: gpuGraphBg.width
                                     height: gpuGraphBg.height
                                     radius: gpuGraphBg.radius
@@ -1230,7 +1231,7 @@ StyledPopup {
         }
 
         // RAM Pill
-        Rectangle {
+        HyperionShape.StyleRect {
             id: ramCard
             Layout.fillWidth: true
             implicitHeight: 64
@@ -1249,14 +1250,14 @@ StyledPopup {
                 layer.samples: 4
                 layer.smooth: true
                 layer.effect: OpacityMask {
-                    maskSource: Rectangle {
+                    maskSource: HyperionShape.StyleRect {
                         width: ramCard.width
                         height: ramCard.height
                         radius: ramCard.radius
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: ramFill
                     anchors.left: parent.left
                     anchors.top: parent.top
@@ -1516,7 +1517,7 @@ StyledPopup {
         }
 
         // SWAP Pill
-        Rectangle {
+        HyperionShape.StyleRect {
             id: swapCard
             visible: Config.options.bar.resources.alwaysShowSwap
             Layout.fillWidth: true
@@ -1535,14 +1536,14 @@ StyledPopup {
                 layer.samples: 4
                 layer.smooth: true
                 layer.effect: OpacityMask {
-                    maskSource: Rectangle {
+                    maskSource: HyperionShape.StyleRect {
                         width: swapCard.width
                         height: swapCard.height
                         radius: swapCard.radius
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: swapFill
                     anchors.left: parent.left
                     anchors.top: parent.top
@@ -1802,7 +1803,7 @@ StyledPopup {
         }
 
         // Disk Pill
-        Rectangle {
+        HyperionShape.StyleRect {
             id: diskCard
             Layout.fillWidth: true
             implicitHeight: 64
@@ -1820,14 +1821,14 @@ StyledPopup {
                 layer.samples: 4
                 layer.smooth: true
                 layer.effect: OpacityMask {
-                    maskSource: Rectangle {
+                    maskSource: HyperionShape.StyleRect {
                         width: diskCard.width
                         height: diskCard.height
                         radius: diskCard.radius
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: diskFill
                     anchors.left: parent.left
                     anchors.top: parent.top

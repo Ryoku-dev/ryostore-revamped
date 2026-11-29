@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -45,7 +46,7 @@ PanelWindow {
         onClicked: root.memVisible = false
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 320
         height: col.implicitHeight + 24
@@ -127,11 +128,11 @@ PanelWindow {
                     color: root.seal
                     font.family: root.mono; font.pixelSize: 11; font.weight: Font.Medium
                 }
-                Rectangle {
+                Style.StyleRect {
                     anchors.bottom: parent.bottom
                     width: parent.width; height: 8; radius: 4
                     color: root.fillActive
-                    Rectangle {
+                    Style.StyleRect {
                         width: parent.width * memPanel.pct / 100
                         height: parent.height; radius: 4
                         color: root.seal
@@ -181,7 +182,7 @@ PanelWindow {
             Rectangle { width: parent.width; height: 1; color: root.sep }
 
             // ── button ──
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 28; radius: root.panelButtonRadius
                 color: btopMa.containsMouse ? root.fillPrimaryHover : root.seal

@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -72,7 +74,7 @@ Item {
         anchors.rightMargin: 16
         spacing: 10
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignVCenter
             implicitWidth: Math.max(22, Math.min(30, root.height - 10))
             implicitHeight: implicitWidth
@@ -135,12 +137,12 @@ Item {
                 Layout.preferredHeight: root.rowHeight
                 spacing: 10
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: streamBadge
                     Layout.alignment: Qt.AlignVCenter
                     implicitWidth: 28
                     implicitHeight: 28
-                    radius: 14
+                    radius: HyperionTheme.Theme.designRadius(14, HyperionTheme.Theme.cuts.mid)
                     color: Appearance.colors.colPrimary
 
                     MaterialSymbol {

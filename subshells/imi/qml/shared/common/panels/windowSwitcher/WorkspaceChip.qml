@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../services"
 import "../.."
 import "../../widgets"
@@ -9,7 +10,7 @@ import "../../../services/windowSwitcher/WindowSwitcherLogic.js" as Logic
  * (WindowSwitcher.workspaceAtOpen). A special workspace is marked as one. Shared by the
  * island and the panel.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: chip
 
     required property var entry

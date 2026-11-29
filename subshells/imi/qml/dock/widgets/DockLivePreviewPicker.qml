@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -191,7 +192,7 @@ PopupWindow {
         function onScaleChanged() { root.requestAnchorUpdate(); }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pickerSurface
         implicitWidth: root.popupWidth
         readonly property real popupPadding: Appearance.sizes.elevationMargin

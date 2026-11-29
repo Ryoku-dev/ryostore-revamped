@@ -1,10 +1,11 @@
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Shapes
 
 Shape {
     id: root
 
-    property color color: "#ffffff"
+    property color color: AuditTheme.Theme.outline
     property int dashLength: 6
     property int gapLength: 4
     property int borderWidth: 1

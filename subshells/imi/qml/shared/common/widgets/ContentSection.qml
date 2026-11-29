@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../services"
@@ -155,7 +156,7 @@ ColumnLayout {
 
     ScrollAnimate {}
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardContainer
         Layout.fillWidth: true
         implicitHeight: cardInnerLayout.implicitHeight + 32

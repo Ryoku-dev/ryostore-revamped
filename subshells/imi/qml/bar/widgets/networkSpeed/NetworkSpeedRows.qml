@@ -2,6 +2,8 @@ import "../../../shared/common"
 import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 
 /**
@@ -36,7 +38,7 @@ Item {
     implicitWidth: root.vertical ? root.thickness : rows.implicitWidth + root.edgeInset + root.net.tight(12, 8)
     implicitHeight: root.vertical ? rows.implicitHeight + root.net.tight(14, 8) : root.thickness
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.pillRadius
         color: root.hovered ? root.palette.colBackgroundHover : root.palette.colBackground
@@ -80,12 +82,12 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: root.vertical && root.both
             Layout.alignment: Qt.AlignHCenter
             implicitWidth: root.thickness - 12
             implicitHeight: 2
-            radius: 1
+            radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
             color: ColorUtils.transparentize(root.palette.colOnBackground, 0.82)
         }
 

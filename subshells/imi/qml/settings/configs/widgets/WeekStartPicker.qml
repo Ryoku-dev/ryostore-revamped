@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/functions"
@@ -88,7 +89,7 @@ GridLayout {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         implicitWidth: selectedLabel.implicitWidth + 16
                         implicitHeight: 26
                         radius: Appearance.rounding.full
@@ -126,7 +127,7 @@ GridLayout {
                         color: weekChoice.selected ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer1
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         implicitWidth: firstDayLabel.implicitWidth + 14
                         implicitHeight: 24
                         radius: Appearance.rounding.full
@@ -160,7 +161,7 @@ GridLayout {
                             Layout.fillWidth: true
                             implicitHeight: 34
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.centerIn: parent
                                 width: 30
                                 height: 30

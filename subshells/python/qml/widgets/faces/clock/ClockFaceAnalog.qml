@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../reusables"
 import "../../../"
 
@@ -25,7 +26,7 @@ Item {
         onTriggered: root.fallbackTime = new Date()
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: width / 2
         color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
@@ -36,7 +37,7 @@ Item {
             radius: parent.radius
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             width: parent.width * 0.045
             height: parent.height * 0.32
             color: ThemeBackend.text
@@ -55,7 +56,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             width: parent.width * 0.03
             height: parent.height * 0.42
             color: ThemeBackend.subtext0
@@ -74,7 +75,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             width: parent.width * 0.015
             height: parent.height * 0.46
             color: ThemeBackend.mauve

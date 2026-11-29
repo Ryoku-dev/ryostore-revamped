@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import ".."
 import "."
@@ -22,7 +23,7 @@ Row {
     Repeater {
         model: root.keys
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             required property string modelData
 
             implicitWidth: Math.max(14, label.implicitWidth + 10)

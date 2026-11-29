@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../../../services"
@@ -146,7 +147,7 @@ Item {
     implicitWidth: baseWidth
     implicitHeight: (root.isVertical || root.effectiveSizeH > 1) ? baseHeight : Math.min(baseHeight, compactHeight)
     
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors {
             fill: parent
             leftMargin: root.horizontalMargin

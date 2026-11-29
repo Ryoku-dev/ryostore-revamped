@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import QtQuick.Window
 import Qt5Compat.GraphicalEffects as GE
@@ -1146,7 +1148,7 @@ Item {
     }
 
     // The landing spot of a single autoArrange drag.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: dropGhost
         readonly property bool shown: root.dragPlan !== null
         // Placed by onDragPlanChanged: it keeps its last cell while fading
@@ -1298,7 +1300,7 @@ Item {
                 target: sectionPlate
                 visible: Config.options.background.widgets.enableShadows ?? true
             }
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: sectionPlate
                 anchors.fill: parent
                 radius: Appearance.rounding.windowRounding
@@ -1412,13 +1414,13 @@ Item {
                     if (!captionEdit.focus && caption.editing)
                         root.finishCaptionEdit(captionEdit.text, true);
                 }
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.bottom
                     anchors.topMargin: 2
                     height: 2
-                    radius: 1
+                    radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                     color: Appearance.colors.colPrimary
                 }
             }
@@ -1842,7 +1844,7 @@ Item {
                     }
                 ]
                 // Selection: a filled tonal plate, no outline.
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     anchors.margins: root.plateInset
                     radius: root.plateRadius
@@ -1855,7 +1857,7 @@ Item {
                     }
                 }
                 // Hover and merge-target plates.
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: root.plateRadius
                     color: root.dropTargetId === tile.entry.id ? Appearance.colors.colPrimaryContainer
@@ -1887,7 +1889,7 @@ Item {
                         readonly property bool shaped: plate.style === "circle" || plate.style === "squircle"
                         // The icon backdrop: a translucent card, or a
                         // palette-tinted circle or squircle the glyph sits in.
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             visible: plate.style !== "none" && tile.entry.type !== "group"
                             radius: plate.style === "circle" ? width / 2
@@ -1969,7 +1971,7 @@ Item {
                         Behavior on opacity {
                             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
                         }
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.top: parent.top
                             width: Math.min(parent.width, tileLabel.contentWidth + 12)

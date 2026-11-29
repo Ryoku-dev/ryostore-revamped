@@ -1,5 +1,6 @@
 import ".."
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls.Material
 import QtQuick.Controls
 
@@ -46,7 +47,7 @@ TextField {
     }
     wrapMode: TextEdit.Wrap
 
-    background: Rectangle {
+    background: HyperionShape.StyleRect {
         implicitHeight: 56
         radius: Appearance.rounding.normal
         color: Appearance.m3colors.m3surface

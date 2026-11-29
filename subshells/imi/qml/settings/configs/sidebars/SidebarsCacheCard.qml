@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -13,7 +14,7 @@ import "../../../shared/common/widgets"
  * container and the header's shape morphs. The header names the sidebar and the panel it
  * holds, so two cards in a row cannot be mistaken for each other.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     readonly property real padding: 20

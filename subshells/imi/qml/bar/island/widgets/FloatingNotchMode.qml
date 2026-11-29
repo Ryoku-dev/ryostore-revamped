@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -205,11 +207,11 @@ Item {
             }
 
             // iOS-style "ON" Pill Badge
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.alignment: Qt.AlignVCenter
                 implicitHeight: 22
                 implicitWidth: onRow.implicitWidth + 14
-                radius: 11
+                radius: HyperionTheme.Theme.designRadius(11, HyperionTheme.Theme.cuts.small)
                 color: ColorUtils.transparentize(ModeUi.accent(root.colorKey), 0.82)
 
                 Row {
@@ -217,11 +219,11 @@ Item {
                     anchors.centerIn: parent
                     spacing: 5
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.verticalCenter: parent.verticalCenter
                         width: 6
                         height: 6
-                        radius: 3
+                        radius: HyperionTheme.Theme.designRadius(3, HyperionTheme.Theme.cuts.token)
                         color: ModeUi.accent(root.colorKey)
 
                         SequentialAnimation on opacity {
@@ -244,10 +246,10 @@ Item {
         }
 
         // Info / Trigger details chip
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: 28
-            radius: 8
+            radius: HyperionTheme.Theme.designRadius(8, HyperionTheme.Theme.cuts.small)
             color: ColorUtils.transparentize(Appearance.colors.colLayer2, 0.45)
             visible: root.detailText.length > 0
 

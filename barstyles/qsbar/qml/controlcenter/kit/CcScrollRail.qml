@@ -1,3 +1,4 @@
+import shell.services as PlatformStyle
 import QtQuick
 import Ryoku.Ui.Singletons
 
@@ -30,7 +31,7 @@ Item {
         width: rail.engaged ? 3 : 2
         radius: width / 2
         color: rail.tk
-            ? Qt.rgba(Tokens.ink.r, Tokens.ink.g, Tokens.ink.b, rail.engaged ? 0.42 : 0.24)
+            ? Qt.rgba(PlatformStyle.Theme.onSurface.r, PlatformStyle.Theme.onSurface.g, PlatformStyle.Theme.onSurface.b, rail.engaged ? 0.42 : 0.24)
             : "transparent"
         height: rail.flick && rail.flick.contentHeight > 0
             ? Math.max(24, rail.height * Math.min(1, rail.flick.height / rail.flick.contentHeight))

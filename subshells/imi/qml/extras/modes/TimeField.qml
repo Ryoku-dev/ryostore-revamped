@@ -3,6 +3,7 @@ import "../../shared/common"
 import "../../shared/common/widgets"
 import "../../shared/clock"
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../shared/services/modes/ModeSchema.js" as ModeSchema
 
 /**
@@ -11,7 +12,7 @@ import "../../shared/services/modes/ModeSchema.js" as ModeSchema
  * up the parent chain) it is typed. `committed` fires only with a valid time; an invalid
  * one turns the field red and falls back to the last good value when focus leaves.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string value: "00:00"

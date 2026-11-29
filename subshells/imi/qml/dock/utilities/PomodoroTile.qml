@@ -1,5 +1,6 @@
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -162,7 +163,7 @@ UtilityTile {
                     spacing: Math.max(2, Math.round(tile.captionSize * 0.3))
                     Repeater {
                         model: tile.cycles
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             required property int index
                             readonly property bool current: index === tile.cycle && !tile.isBreak
                             readonly property bool done: index < tile.cycle || (index === tile.cycle && tile.isBreak)

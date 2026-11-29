@@ -6,6 +6,7 @@ import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import Quickshell
 
@@ -116,7 +117,7 @@ Item {
                     cursorShape: Qt.PointingHandCursor
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: pillBody
                     x: (parent.width - width) / 2
                     y: (parent.height - height) / 2

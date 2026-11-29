@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Shapes
 
@@ -29,7 +30,7 @@ Item {
         bottomLeftRadius: 3; bottomRightRadius: 3
         color: sil.surface
     }
-    Rectangle {                              // fit: inset rounded capsule
+    Style.StyleRect {                              // fit: inset rounded capsule
         visible: sil.form === "fit"
         x: sil.bodyX; y: 4; width: sil.bodyW; height: sil.barH
         radius: sil.barH / 2
@@ -68,7 +69,7 @@ Item {
         spacing: 10
         Repeater {
             model: 3
-            delegate: Rectangle {
+            delegate: Style.StyleRect {
                 width: (sil.width - 2 * sil.inset - 20) / 3
                 height: sil.barH
                 radius: sil.barH / 2

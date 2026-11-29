@@ -15,6 +15,7 @@ import Ryoku.Ui.Singletons
 // Live system state + services the island reacts to.
 Singleton {
     id: root
+    readonly property bool active: Runtime.barUsers > 0
 
     // ═══════════════════════════ CLOCK ═══════════════════════════
     SystemClock { id: clock; precision: SystemClock.Seconds }
@@ -71,18 +72,10 @@ Singleton {
     }
     function openSettings() { expanded = false; Notifs.centerOpen = false; settingsOpen = true; }
 
-    // ── Launcher (Super+Space): the island morphs into a search field ──
-    property bool launcherOpen: false
-    property string launcherScreen: ""
-    function openLauncher(screenName) {
-        expanded = false;
-        Notifs.centerOpen = false;
-        clearEvent();
-        launcherScreen = screenName || focusedScreen();
-        launcherOpen = true;
+    function toggleLauncher() {
+        root.expanded = false;
+        Shell.ShellState.requestSurfaceActive("launcher", root.focusedScreen());
     }
-    function closeLauncher() { launcherOpen = false; }
-    function toggleLauncher() { if (launcherOpen) closeLauncher(); else openLauncher(""); }
 
     // ═════════════════ TRANSIENT EVENTS (OSD etc.) ═══════════════
     property string event: ""        // "", "osd", "workspace", "device"
@@ -94,7 +87,7 @@ Singleton {
     property bool eventTinted: false
     property int eventSerial: 0
     property bool armed: false
-    Timer { interval: 2500; running: true; onTriggered: root.armed = true }
+    Timer { interval: 2500; running: root.active && (true); onTriggered: root.armed = true }
     Timer { id: eventTimer; onTriggered: root.event = "" }
 
     function flash(kind, icon, label, value, color, ms, sub) {
@@ -159,7 +152,7 @@ Singleton {
     readonly property string artUrl: player ? (player.trackArtUrl || "") : ""
 
     Timer {
-        running: root.playing; interval: 500; repeat: true
+        running: root.active && (root.playing); interval: 500; repeat: true
         onTriggered: root.player.positionChanged()
     }
     // keep the media activity around briefly after pausing, like iOS
@@ -203,46 +196,21 @@ Singleton {
         return best && best.hslSaturation >= 0.15 ? best : null;
     }
     readonly property bool albumColorValid: albumPick !== null
-    readonly property color albumColor: albumPick ?? "#0a84ff"
+    readonly property color albumColor: albumPick ?? Theme.accent
 
-    // Visualizer (cava, fake fallback)
-    property bool cavaAvailable: false
-    property var bars: []
-    Process {
-        running: true
-        command: ["sh", "-c", "command -v cava"]
-        onExited: code => root.cavaAvailable = code === 0
-    }
-    readonly property string cavaConf:
-        "[general]\nbars = 16\nframerate = 60\nautosens = 1\nsleep_timer = 3\n" +
-        "[input]\nmethod = pulse\nsource = auto\n" +
-        "[output]\nmethod = raw\nraw_target = /dev/stdout\ndata_format = ascii\n" +
-        "ascii_max_range = 100\nbar_delimiter = 59\nframe_delimiter = 10\n" +
-        "[smoothing]\nnoise_reduction = 55\n"
-    Process {
-        running: Config.s.visualizer && root.cavaAvailable && root.playing
-        command: ["sh", "-c",
-            "f=\"${XDG_RUNTIME_DIR:-/tmp}/qs-island-cava.conf\"; printf '%s' \"$1\" > \"$f\" && exec cava -p \"$f\"",
-            "sh", root.cavaConf]
-        stdout: SplitParser {
-            onRead: data => {
-                const out = [];
-                const parts = data.split(";");
-                for (let i = 0; i < parts.length; i++) if (parts[i] !== "") out.push(Number(parts[i]));
-                root.bars = out;
-            }
-        }
-        onRunningChanged: if (!running) root.bars = []
-    }
-    Timer {
-        interval: 110; repeat: true
-        running: Config.s.visualizer && !root.cavaAvailable && root.playing
-        onTriggered: {
-            const a = [];
-            for (let i = 0; i < 16; i++) a.push(15 + Math.random() * 80);
-            root.bars = a;
-        }
-        onRunningChanged: if (!running) root.bars = []
+    readonly property bool cavaAvailable: true
+    readonly property bool visualizerWanted: root.active && Config.s.visualizer && root.playing
+    readonly property var bars: Shell.AudioBars.levels.map(value => value * 100)
+    onVisualizerWantedChanged: Shell.AudioBars.setActive(root, visualizerWanted)
+    function closeAll() {
+        root.expanded = false;
+        root.settingsOpen = false;
+        root.timerRunning = false;
+        root.swRunning = false;
+        root.clearEvent();
+        Notifs.centerOpen = false;
+        Notifs.clearPopups();
+        Shell.AudioBars.setActive(root, false);
     }
 
     // ═══════════════════════════ AUDIO ═══════════════════════════
@@ -289,7 +257,7 @@ Singleton {
     property bool hasBacklight: false
     property real brightness: 0
     Process {
-        running: true
+        running: root.active && (true)
         command: ["sh", "-c", "ls /sys/class/backlight 2>/dev/null | head -1"]
         stdout: StdioCollector { onStreamFinished: root.hasBacklight = this.text.trim() !== "" }
     }
@@ -311,7 +279,7 @@ Singleton {
     function refreshBrightness() { brightRead.osd = false; brightRead.running = true; }
     function setBrightness(v) {
         brightness = Math.max(0.01, Math.min(1, v));
-        Quickshell.execDetached(["brightnessctl", "-q", "s", Math.round(brightness * 100) + "%"]);
+        Spawn.run(["brightnessctl", "-q", "s", Math.round(brightness * 100) + "%"]);
     }
 
     // ═════════════════════════ WORKSPACES ════════════════════════
@@ -489,8 +457,8 @@ Singleton {
             }
         }
     }
-    Timer { interval: 3000; repeat: true; triggeredOnStart: true; running: Config.s.showPrivacy; onTriggered: privacyProc.running = true }
-    Timer { interval: 1000; repeat: true; running: root.recording; onTriggered: root.recordSeconds++ }
+    Timer { interval: 3000; repeat: true; triggeredOnStart: true; running: root.active && (Config.s.showPrivacy); onTriggered: privacyProc.running = true }
+    Timer { interval: 1000; repeat: true; running: root.active && (root.recording); onTriggered: root.recordSeconds++ }
     Connections {
         target: Shell.Recorder
         function onAnyActiveChanged() {
@@ -713,12 +681,12 @@ Singleton {
     }
     Timer {   // weather every 20 min
         interval: 1200000; repeat: true
-        running: Config.s.weather && root.hasLocation
+        running: root.active && (Config.s.weather && root.hasLocation)
         onTriggered: root.fetchWeather()
     }
     Timer {   // re-locate every 2 h (you may have moved), and once at start
         interval: 7200000; repeat: true; triggeredOnStart: true
-        running: Config.s.weather
+        running: root.active && (Config.s.weather)
         onTriggered: root.resolveLocation()
     }
     function refreshWeather() { resolveLocation(); }
@@ -766,7 +734,7 @@ Singleton {
     }
     Timer {
         interval: 2000; repeat: true; triggeredOnStart: true
-        running: root.expanded
+        running: root.active && (root.expanded)
         onTriggered: statProc.running = true
     }
     function parseStats(t) {
@@ -825,7 +793,7 @@ Singleton {
     }
     Timer {
         interval: 5000; repeat: true; triggeredOnStart: true
-        running: root.expanded || root.settingsOpen
+        running: root.active && (root.expanded || root.settingsOpen)
         onTriggered: { netProc.running = true; if (root.hasBacklight) root.refreshBrightness(); }
     }
     Timer { id: netRefresh; interval: 1500; onTriggered: { netProc.running = true; if (root.wifiMenuOpen) wifiList.running = true; } }
@@ -833,7 +801,7 @@ Singleton {
     function setWifi(on) {
         wifiOn = on;
         if (!on) wifiNetworks = [];
-        Quickshell.execDetached(["nmcli", "radio", "wifi", on ? "on" : "off"]);
+        Spawn.run(["nmcli", "radio", "wifi", on ? "on" : "off"]);
         netRefresh.restart();
     }
 
@@ -856,7 +824,7 @@ Singleton {
     readonly property bool wifiMenuOpen: ccPage === "wifi" && expanded && tab === 2
     readonly property bool btMenuOpen: ccPage === "bt" && expanded && tab === 2
     onBtMenuOpenChanged: btScan(btMenuOpen)
-    onExpandedChanged: { if (!expanded) ccPage = ""; else launcherOpen = false; }
+    onExpandedChanged: { if (!expanded) ccPage = "";  }
     function openCC(page, screenName) { ccPage = page; openTab(screenName, 2); }
     property var wifiNetworks: []        // [{ssid, signal, secure, active, known}]
     property var wifiKnown: []
@@ -906,7 +874,7 @@ Singleton {
     Timer { id: wifiListLater; interval: 2200; onTriggered: wifiList.running = true }
     Timer {
         interval: 10000; repeat: true; triggeredOnStart: true
-        running: root.wifiMenuOpen && root.wifiOn && root.expanded
+        running: root.active && (root.wifiMenuOpen && root.wifiOn && root.expanded)
         onTriggered: root.wifiScan()
     }
     function wifiScan() {
@@ -933,7 +901,7 @@ Singleton {
                 root.wifiNeedsPassword = secrets ? ssid : "";
                 root.wifiError = secrets ? "Incorrect password for “" + ssid + "”" : (msg.replace(/^Error:\s*/, "") || "Couldn't join “" + ssid + "”");
                 // don't leave a broken profile behind for a network we just tried
-                if (!wasKnown) Quickshell.execDetached(["nmcli", "connection", "delete", "id", ssid]);
+                if (!wasKnown) Spawn.run(["nmcli", "connection", "delete", "id", ssid]);
             }
             netRefresh.restart();
         }
@@ -953,12 +921,12 @@ Singleton {
     }
     function wifiDisconnect(net) {
         if (!net) return;
-        Quickshell.execDetached(["nmcli", "connection", "down", "id", net.ssid]);
+        Spawn.run(["nmcli", "connection", "down", "id", net.ssid]);
         netRefresh.restart();
     }
     function wifiForget(net) {
         if (!net) return;
-        Quickshell.execDetached(["nmcli", "connection", "delete", "id", net.ssid]);
+        Spawn.run(["nmcli", "connection", "delete", "id", net.ssid]);
         netRefresh.restart();
     }
     function signalIcon(s) {
@@ -994,7 +962,7 @@ Singleton {
 
     function run(cmd, collapse) {
         if (collapse) expanded = false;
-        Quickshell.execDetached(["sh", "-c", cmd]);
+        Spawn.run(["sh", "-c", cmd]);
     }
     function screenshot() {
         expanded = false;
@@ -1045,7 +1013,7 @@ Singleton {
     readonly property bool timerActive: timerRunning || timerLeft > 0
     Timer {
         interval: 1000; repeat: true
-        running: root.timerRunning
+        running: root.active && (root.timerRunning)
         onTriggered: { root.timerLeft -= 1; if (root.timerLeft <= 0) root.timerDone(); }
     }
     function startTimer(s) { timerSet = s; timerTotal = s; timerLeft = s; timerRunning = true; }
@@ -1059,7 +1027,7 @@ Singleton {
         timerRunning = false;
         timerLeft = 0;
         flash("osd", "alarm", "Timer Done", -1, Theme.orange, 7000);
-        Quickshell.execDetached(["sh", "-c", "paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null || true"]);
+        Spawn.run(["sh", "-c", "paplay /usr/share/sounds/freedesktop/stereo/complete.oga 2>/dev/null || true"]);
     }
 
     property bool swRunning: false
@@ -1068,7 +1036,7 @@ Singleton {
     property real swTick: 0
     readonly property real swElapsed: swRunning ? swAccum + (swTick - swStart) : swAccum
     readonly property bool swActive: swRunning || swAccum > 0
-    Timer { interval: 33; repeat: true; running: root.swRunning; onTriggered: root.swTick = Date.now() }
+    Timer { interval: 33; repeat: true; running: root.active && (root.swRunning); onTriggered: root.swTick = Date.now() }
     function swToggle() {
         if (swRunning) { swAccum += Date.now() - swStart; swRunning = false; }
         else { swStart = Date.now(); swTick = swStart; swRunning = true; }
@@ -1096,7 +1064,9 @@ Singleton {
 
     // ════════════════════ IPC + GLOBAL SHORTCUTS ═════════════════
     // qs -c island ipc call island <function> [args]
-    IpcHandler {
+    Loader {
+      active: root.active
+      sourceComponent: IpcHandler {
         target: "island"
         function toggle(): void { root.toggle(""); }
         function open(tab: int): void { root.openTab("", tab); }
@@ -1113,6 +1083,8 @@ Singleton {
         function next(): void { root.nextTrack(); }
         function previous(): void { root.prevTrack(); }
     }
+    }
+
     ShellShortcut { name: "islandLauncher"; description: "App launcher in the island"; onPressed: root.toggleLauncher() }
     ShellShortcut { name: "islandToggle"; description: "Toggle the dynamic island"; onPressed: root.toggle("") }
     ShellShortcut { name: "islandCenter"; description: "Notification Center"; onPressed: Notifs.toggleCenter() }

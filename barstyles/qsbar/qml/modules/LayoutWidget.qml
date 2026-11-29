@@ -102,7 +102,7 @@ Item {
             if (mouse.button === Qt.RightButton)
                 Wm.cycleKeyboardLayout()
             else
-                Quickshell.execDetached(["ryoku-shell", "hub", "open", "input"])
+                Spawn.run(["ryoku-shell", "hub", "open", "input"])
         }
     }
 }

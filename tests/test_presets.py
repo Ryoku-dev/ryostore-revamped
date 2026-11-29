@@ -32,6 +32,15 @@ class PresetTests(TreeTest):
         self.assertEqual(shell["barEntry"], "qml/bar.qml")
         self.assertEqual(shell["subshellOwns"], ["widgets"])
 
+    def test_full_extras_ownership_can_follow_a_daemon_setting(self):
+        item = self.add_modular()
+        (item / "qml/bar.qml").write_text("import QtQuick\nItem {}\n")
+        path = item / "item.toml"
+        path.write_text(path.read_text().replace("standaloneBar = true", 'standaloneBar = true\nbarEntry = "qml/bar.qml"\nsubshellOwns = ["notifications"]') + '\n[shell.ownsSetting]\nnotifications = "example.notifications"\n')
+        output = generate_category(self.root, "subshells")
+        shell = json.loads(output[item / "manifest.json"])["shell"]
+        self.assertEqual(shell["ownsSetting"], {"notifications":"example.notifications"})
+
     def add_modular(self):
         return add_modular(self.tree)
 

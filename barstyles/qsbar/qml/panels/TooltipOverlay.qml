@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -30,7 +31,7 @@ PanelWindow {
     }
     visible: reveal > 0.001
 
-    Rectangle {
+    Style.StyleRect {
         id: tip
         readonly property int padH: 10
         readonly property int padV: 4

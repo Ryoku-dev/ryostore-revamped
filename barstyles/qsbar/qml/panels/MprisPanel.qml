@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Effects
 import Quickshell
@@ -158,7 +159,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.mprisVisible = false }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         // Wide enough for the record beside a full track block, and for ten band
         // sliders that still read as sliders rather than hairlines.
@@ -435,7 +436,7 @@ PanelWindow {
                         opacity: mprisPanel.inText
                         transform: Translate { x: 20 * (1 - mprisPanel.inText) }
 
-                        component Chip : Rectangle {
+                        component Chip : Style.StyleRect {
                             id: chip
                             property string glyph: ""
                             property string label: ""
@@ -503,7 +504,7 @@ PanelWindow {
                             anchors.top: parent.top; anchors.topMargin: 4
                             height: 5; radius: 2.5
                             color: root.fillActive
-                            Rectangle {
+                            Style.StyleRect {
                                 id: played
                                 height: parent.height; radius: parent.radius
                                 color: root.seal
@@ -553,7 +554,7 @@ PanelWindow {
                         opacity: mprisPanel.inControls
                         transform: Translate { y: 12 * (1 - mprisPanel.inControls) }
 
-                        component TransportButton : Rectangle {
+                        component TransportButton : Style.StyleRect {
                             id: tb
                             property string glyph: ""
                             property bool enabled: true
@@ -631,7 +632,7 @@ PanelWindow {
                         color: root.sumiHi
                         font.family: root.mono; font.pixelSize: 10; font.letterSpacing: 1
                     }
-                    Rectangle {
+                    Style.StyleRect {
                         id: eqToggle
                         anchors.verticalCenter: parent.verticalCenter
                         width: 44; height: 20
@@ -710,7 +711,7 @@ PanelWindow {
                             Behavior on border.color { ColorAnimation { duration: 120 } }
 
                             // filled from the floor, the way a graphic EQ reads
-                            Rectangle {
+                            Style.StyleRect {
                                 anchors.bottom: parent.bottom
                                 anchors.left: parent.left
                                 anchors.right: parent.right
@@ -809,7 +810,7 @@ PanelWindow {
 
                 Repeater {
                     model: Ryoku.Equalizer.presets
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         id: presetTile
                         required property string modelData
                         readonly property bool on: Ryoku.Equalizer.preset === modelData

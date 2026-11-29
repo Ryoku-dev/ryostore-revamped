@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell.Io
@@ -8,7 +9,7 @@ import ".."
 import "."
 import "../../services"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     signal remove()
@@ -143,14 +144,14 @@ Rectangle {
 
                     layer.enabled: true
                     layer.effect: OpacityMask {
-                        maskSource: Rectangle {
+                        maskSource: HyperionShape.StyleRect {
                             width: imagePreview.width
                             height: imagePreview.height
                             radius: Appearance.rounding.normal
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         color: "transparent"
                         border.width: 1

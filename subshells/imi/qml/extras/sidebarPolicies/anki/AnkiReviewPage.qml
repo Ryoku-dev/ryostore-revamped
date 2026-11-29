@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -236,7 +237,7 @@ Item {
                     }
 
                     // Question (or the revealed cloze, which repeats it)
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: questionPane
                         Layout.fillWidth: true
                         // Short cards sit in a pane that fills the view; long ones grow.
@@ -271,7 +272,7 @@ Item {
                     }
 
                     // Answer
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: answerPane
                         Layout.fillWidth: true
                         visible: root.revealed && !root.answerReplacesQuestion

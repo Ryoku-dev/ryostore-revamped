@@ -1,12 +1,13 @@
 // Monochrome glyphs, extracted unchanged from MacShell/MacBar.qml (component Glyph)
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import gokko as MacParts
 
 Canvas {
     id: gl
     property string kind: ""
-    property color color: "white"
+    property color color: AuditTheme.Theme.onSurface
     property real level: 3          // speaker / sun intensity 0..3, wifi bars 0..3, battery 0..100
     property bool flag: false       // "disabled" slash for wifi / bluetooth
     width: 18; height: 18

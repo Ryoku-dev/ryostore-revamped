@@ -1,10 +1,11 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: heroCardRoot
 
     Layout.fillWidth: true
@@ -126,7 +127,7 @@ Rectangle {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pill
         visible: heroCardRoot.pillText !== "" && heroCardRoot.pillIcon !== ""
         implicitHeight: cityRow.implicitHeight + 12

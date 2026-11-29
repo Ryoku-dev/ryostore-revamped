@@ -1,0 +1,54 @@
+id = "nomarchy"
+name = "Nomarchy"
+version = "1.1.0"
+summary = "Omarchy's plugin-driven bar and panels adapted to Ryoku"
+description = "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform."
+downloadPaused = true
+downloadPauseReason = "Updated modular subshell awaits fresh resource measurements and owner testing."
+license = "MIT"
+authors = ["37signals LLC and Omarchy contributors", "Noctalia contributors", "Ryoku Team"]
+tags = ["bar", "panels", "plugins", "notifications"]
+upstream = "https://github.com/basecamp/omarchy"
+accent = "#c75a2b"
+surface = "#000000"
+preview = "preview.webp"
+screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/extras/notification.png", "screenshots/extras/osd.png"]
+official = true
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/bar/Main.qml"
+barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/audio.png", "screenshots/bar/calendar.png"]
+standaloneBar = true
+subshellOwns = ["notifications", "osd"]
+frameHost = "primary"
+owns = []
+modules = ["nomarchy"]
+
+[shell.preset]
+launcher = "nomarchy"
+
+[[provides.launcher]]
+id = "nomarchy"
+name = "Nomarchy"
+description = "Omarchy's searchable application and command menu, on its own."
+entry = "qml/launcher/Main.qml"
+preview = "qml/launcher/Preview.qml"
+screenshots = ["screenshots/launcher/launcher.png", "screenshots/launcher/apps.png", "screenshots/launcher/search.png"]
+
+[shell.ownsSetting]
+notifications = "nomarchy.notifications"
+osd = "nomarchy.osd"
+
+[shell.env]
+OMARCHY_PATH = "$XDG_DATA_HOME/ryoku/nomarchy"
+
+[shell.settings]
+ipc = "nomarchy"
+call = "settings"
+args = []
+
+[lifecycle]
+activate = "bin/activate"
+deactivate = "bin/deactivate"
+palette = "bin/palette"

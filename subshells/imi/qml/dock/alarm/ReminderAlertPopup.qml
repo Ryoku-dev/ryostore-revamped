@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -104,7 +105,7 @@ Scope {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: card
 
             ShellRegionTarget {

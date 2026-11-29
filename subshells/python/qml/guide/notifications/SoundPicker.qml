@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../"
@@ -38,7 +39,7 @@ FilePicker {
         Item {
             anchors.fill: parent
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 color: gf1.active ? "transparent" : ThemeBackend.surface0
 
@@ -50,14 +51,14 @@ FilePicker {
                     tintAmount: 0.25
                 }
                 radius: soundPickerRoot.crMedium
-                clip: true
+                clipContent: true
 
                 ColumnLayout {
                     anchors.centerIn: parent
                     width: parent.width - soundPickerRoot.s(32)
                     spacing: soundPickerRoot.s(16)
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.alignment: Qt.AlignHCenter
                         Layout.preferredWidth: soundPickerRoot.s(80)
                         Layout.preferredHeight: soundPickerRoot.s(80)

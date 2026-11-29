@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../common"
 
 /**
@@ -72,7 +73,7 @@ Item {
     Repeater {
         model: slots
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: plate
             required property real px
             required property real py

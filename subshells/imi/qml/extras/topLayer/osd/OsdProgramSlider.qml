@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Pipewire
@@ -88,11 +90,11 @@ Item {
     }
 
     // Muted overlay
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: iconOverlay
         color: "#80000000"
         visible: root.isMuted
-        radius: 4
+        radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
 
         MaterialSymbol {
             anchors.centerIn: parent

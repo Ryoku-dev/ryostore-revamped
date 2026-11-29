@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import stage.services
@@ -43,7 +44,7 @@ UtilityTile {
     component Glass: Item {
         id: glass
         property real cornerRadius: 10
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: glass.cornerRadius
             color: ColorUtils.applyAlpha(ClockStyle.colPrimary, 0.14)
@@ -146,7 +147,7 @@ UtilityTile {
                     readonly property bool today: day.index === 6
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.bottom: parent.bottom
                         anchors.horizontalCenter: parent.horizontalCenter
                         width: Math.min(parent.width, Math.round(tile.height * 0.12))

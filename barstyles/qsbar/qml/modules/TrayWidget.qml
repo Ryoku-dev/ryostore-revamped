@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import Quickshell
 import shell.services as Ryoku
 import QtQuick
@@ -94,7 +95,7 @@ Item {
             }
 
             // count badge - top-right
-            Rectangle {
+            Style.StyleRect {
                 id: toggleBadge
                 visible: toggleBtn.hiddenCount > 0
                 width: Math.max(12, toggleBadgeTxt.implicitWidth + 6)

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../"
@@ -20,7 +21,7 @@ Flickable {
         active: searchResultsFlickable.moving || searchResultsFlickable.movingVertically
         width: popup.s(4)
         policy: ScrollBar.AsNeeded
-        contentItem: Rectangle {
+        contentItem: HyperionShape.StyleRect {
             implicitWidth: popup.s(4)
             radius: popup.s(2)
             color: ThemeBackend.surface2
@@ -65,7 +66,7 @@ Flickable {
                 Layout.fillWidth: true
                 spacing: popup.s(4)
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: tabHeaderItem
                     Layout.fillWidth: true
                     Layout.preferredHeight: popup.s(44)
@@ -105,7 +106,7 @@ Flickable {
                             buttonIcon: tabGroup.modelData.icon || "󰒓"
                             iconFontSize: popup.s(16)
                             accentColor: ThemeBackend.surface0
-                            textColor: "#ffffff"
+                            textColor: ThemeBackend.text
                         }
 
                         Text {
@@ -143,7 +144,7 @@ Flickable {
                         Layout.preferredWidth: popup.s(20)
                         Layout.fillHeight: true
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.top: parent.top
                             anchors.bottom: parent.bottom
@@ -162,7 +163,7 @@ Flickable {
                         Repeater {
                             id: directItemsRepeater
                             model: tabGroup.modelData.directItems
-                            delegate: Rectangle {
+                            delegate: HyperionShape.StyleRect {
                                 id: directItemRow
                                 required property var modelData
                                 required property int index
@@ -222,7 +223,7 @@ Flickable {
 
                                     Behavior on anchors.leftMargin { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         Layout.preferredWidth: popup.s(28)
                                         Layout.preferredHeight: popup.s(28)
                                         Layout.alignment: Qt.AlignVCenter
@@ -233,7 +234,7 @@ Flickable {
                                             text: directItemRow.modelData.icon || "󰒓"
                                             font.family: ThemeBackend.iconFont
                                             font.pixelSize: popup.s(14)
-                                            color: "#ffffff"
+                                            color: ThemeBackend.text
                                         }
                                     }
 
@@ -281,7 +282,7 @@ Flickable {
                                 Layout.fillWidth: true
                                 spacing: popup.s(4)
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: subtabHeaderItem
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: popup.s(36)
@@ -321,7 +322,7 @@ Flickable {
                                             buttonIcon: subGroup.modelData.icon || "󰒓"
                                             iconFontSize: popup.s(13)
                                             accentColor: ThemeBackend.surface0
-                                            textColor: "#ffffff"
+                                            textColor: ThemeBackend.text
                                         }
 
                                         Text {
@@ -359,7 +360,7 @@ Flickable {
                                         Layout.preferredWidth: popup.s(20)
                                         Layout.fillHeight: true
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             anchors.horizontalCenter: parent.horizontalCenter
                                             anchors.top: parent.top
                                             anchors.bottom: parent.bottom
@@ -378,7 +379,7 @@ Flickable {
                                         Repeater {
                                             id: subGroupItemsRepeater
                                             model: subGroup.modelData.items
-                                            delegate: Rectangle {
+                                            delegate: HyperionShape.StyleRect {
                                                 id: subItemRow
                                                 required property var modelData
                                                 required property int index
@@ -438,7 +439,7 @@ Flickable {
 
                                                     Behavior on anchors.leftMargin { NumberAnimation { duration: 250; easing.type: Easing.OutQuint } }
 
-                                                    Rectangle {
+                                                    HyperionShape.StyleRect {
                                         Layout.preferredWidth: popup.s(28)
                                         Layout.preferredHeight: popup.s(28)
                                         Layout.alignment: Qt.AlignVCenter
@@ -449,7 +450,7 @@ Flickable {
                                             text: subItemRow.modelData.icon || "󰒓"
                                             font.family: ThemeBackend.iconFont
                                             font.pixelSize: popup.s(14)
-                                            color: "#ffffff"
+                                            color: ThemeBackend.text
                                         }
                                     }
 

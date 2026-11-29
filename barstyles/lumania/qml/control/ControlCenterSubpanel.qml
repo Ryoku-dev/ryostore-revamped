@@ -1,3 +1,5 @@
+import shell.services as Platform
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -12,7 +14,7 @@ Item {
 
   property int borderThickness: frameConfig.borderThickness
   property color notchColor: frameConfig.activeBorderColor
-  property color activeTextColor: "#ffffff"
+  property color activeTextColor: Platform.Theme.onSurface
   property string fontFamily: "Adwaita Sans, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
   readonly property string iconFont: "JetBrainsMono Nerd Font, Font Awesome 7 Free, sans-serif"
 
@@ -260,7 +262,7 @@ Item {
 
           model: root.wifiNetworks
 
-          delegate: Rectangle {
+          delegate: Style.StyleRect {
             id: netItem
             width: wifiList.width
             height: 28
@@ -269,8 +271,8 @@ Item {
             readonly property bool isPressed: netTap.pressed
 
             color: netItem.isPressed
-              ? Qt.rgba(255, 255, 255, 0.24)
-              : (netItemHover.hovered ? Qt.rgba(255, 255, 255, 0.15) : "transparent")
+              ? Qt.alpha(Platform.Theme.onSurface, 0.24)
+              : (netItemHover.hovered ? Qt.alpha(Platform.Theme.onSurface, 0.15) : "transparent")
 
             Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -292,7 +294,7 @@ Item {
                 }
                 font.family: root.iconFont
                 font.pixelSize: 13
-                color: modelData.active ? "#ffffff" : Qt.rgba(255, 255, 255, 0.70)
+                color: modelData.active ? Platform.Theme.onSurface : Qt.alpha(Platform.Theme.onSurface, 0.70)
               }
 
               Text {
@@ -301,7 +303,7 @@ Item {
                 font.family: root.fontFamily
                 font.pixelSize: 11
                 font.weight: modelData.active ? Font.DemiBold : Font.Normal
-                color: "#ffffff"
+                color: Platform.Theme.onSurface
                 elide: Text.ElideRight
                 Layout.fillWidth: true
               }
@@ -312,7 +314,7 @@ Item {
                 font.family: root.fontFamily
                 font.pixelSize: 9
                 font.weight: Font.Bold
-                color: "#ffffff"
+                color: Platform.Theme.onSurface
               }
 
               Text {
@@ -320,7 +322,7 @@ Item {
                 text: "󰌾"
                 font.family: root.iconFont
                 font.pixelSize: 10
-                color: Qt.rgba(255, 255, 255, 0.60)
+                color: Qt.alpha(Platform.Theme.onSurface, 0.60)
               }
             }
 
@@ -346,7 +348,7 @@ Item {
                 : (root.wifiData.connected ? "No other networks" : "No networks found"))
           font.family: root.fontFamily
           font.pixelSize: 11
-          color: Qt.rgba(255, 255, 255, 0.60)
+          color: Qt.alpha(Platform.Theme.onSurface, 0.60)
         }
       }
     }
@@ -374,7 +376,7 @@ Item {
           visible: root.btData.enabled
           model: root.btDevices
 
-          delegate: Rectangle {
+          delegate: Style.StyleRect {
             id: btItem
             width: btList.width
             height: 28
@@ -383,8 +385,8 @@ Item {
             readonly property bool isPressed: btTap.pressed
 
             color: btItem.isPressed
-              ? Qt.rgba(255, 255, 255, 0.24)
-              : (btItemHover.hovered ? Qt.rgba(255, 255, 255, 0.15) : "transparent")
+              ? Qt.alpha(Platform.Theme.onSurface, 0.24)
+              : (btItemHover.hovered ? Qt.alpha(Platform.Theme.onSurface, 0.15) : "transparent")
 
             Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -404,7 +406,7 @@ Item {
                 }
                 font.family: root.iconFont
                 font.pixelSize: 13
-                color: modelData.connected ? "#ffffff" : Qt.rgba(255, 255, 255, 0.70)
+                color: modelData.connected ? Platform.Theme.onSurface : Qt.alpha(Platform.Theme.onSurface, 0.70)
               }
 
               Text {
@@ -413,7 +415,7 @@ Item {
                 font.family: root.fontFamily
                 font.pixelSize: 11
                 font.weight: modelData.connected ? Font.DemiBold : Font.Normal
-                color: "#ffffff"
+                color: Platform.Theme.onSurface
                 elide: Text.ElideRight
                 Layout.fillWidth: true
               }
@@ -423,7 +425,7 @@ Item {
                 font.family: root.fontFamily
                 font.pixelSize: 10
                 font.weight: Font.DemiBold
-                color: modelData.connected ? "#ffffff" : Qt.rgba(255, 255, 255, 0.80)
+                color: modelData.connected ? Platform.Theme.onSurface : Qt.alpha(Platform.Theme.onSurface, 0.80)
               }
             }
 
@@ -446,7 +448,7 @@ Item {
           text: root.btData.enabled ? "No devices found" : "Bluetooth off"
           font.family: root.fontFamily
           font.pixelSize: 11
-          color: Qt.rgba(255, 255, 255, 0.60)
+          color: Qt.alpha(Platform.Theme.onSurface, 0.60)
         }
       }
     }
@@ -473,7 +475,7 @@ Item {
           boundsBehavior: Flickable.StopAtBounds
           model: root.dnsPresets
 
-          delegate: Rectangle {
+          delegate: Style.StyleRect {
             id: dnsItem
             width: dnsList.width
             height: 28
@@ -482,8 +484,8 @@ Item {
             readonly property bool isSelected: root.dnsData.preset === modelData.id
 
             color: dnsItem.isSelected
-              ? Qt.rgba(255, 255, 255, 0.24)
-              : (dnsItemHover.hovered ? Qt.rgba(255, 255, 255, 0.15) : "transparent")
+              ? Qt.alpha(Platform.Theme.onSurface, 0.24)
+              : (dnsItemHover.hovered ? Qt.alpha(Platform.Theme.onSurface, 0.15) : "transparent")
 
             Behavior on color { ColorAnimation { duration: 140; easing.type: Easing.OutCubic } }
 
@@ -495,11 +497,11 @@ Item {
               anchors.rightMargin: 8
               spacing: 6
 
-              Rectangle {
+              Style.StyleRect {
                 width: 8
                 height: 8
                 radius: 4
-                color: dnsItem.isSelected ? "#ffffff" : Qt.rgba(255, 255, 255, 0.30)
+                color: dnsItem.isSelected ? Platform.Theme.onSurface : Qt.alpha(Platform.Theme.onSurface, 0.30)
               }
 
               Text {
@@ -507,7 +509,7 @@ Item {
                 font.family: root.fontFamily
                 font.pixelSize: 11
                 font.weight: dnsItem.isSelected ? Font.DemiBold : Font.Normal
-                color: "#ffffff"
+                color: Platform.Theme.onSurface
                 elide: Text.ElideRight
                 Layout.fillWidth: true
               }
@@ -516,7 +518,7 @@ Item {
                 text: modelData.desc
                 font.family: root.fontFamily
                 font.pixelSize: 9
-                color: Qt.rgba(255, 255, 255, 0.65)
+                color: Qt.alpha(Platform.Theme.onSurface, 0.65)
               }
             }
 

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Controls
@@ -6,7 +7,7 @@ import Quickshell
 import "../reusables"
 import "../"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string orientation: "horizontal"
@@ -94,7 +95,7 @@ Rectangle {
 
     radius: ThemeBackend.borderRadius
     color: isGrouped || pillGlass.active ? "transparent" : (isSolid ? (distinctPills ? Qt.alpha(Qt.darker(ThemeBackend.surface0, 1.15), root.barOpacity) : "transparent") : Qt.alpha(ThemeBackend.base, root.barOpacity))
-    clip: true
+    clipContent: true
 
     WallpaperBlur {
         id: ownBlur

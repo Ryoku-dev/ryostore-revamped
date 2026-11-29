@@ -14,41 +14,41 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "2e2ea3a9af72d7ec2b87074901d40f228efd2e4487b2d6e49ec8e967c79536ee",
-      "size": 219,
+      "sha256": "5063b0bce54d293fd4865ab9594c068dd9bf2c4926d428d092bfcb6311b5088c",
+      "size": 1135,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "6a07bc8aa26f697a2670f846c373d006c650e6bb4c5138c3903e5e8465779b72",
-      "size": 365,
+      "sha256": "8951b05c8ba3b4b03f3d43cd07dc92fd686c22a81144bc6b944282c223292977",
+      "size": 3474,
       "source": "README.md"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "70570190713ee75388904ca1523fd1334264cf6f123e748afb01e02aee432ba8",
-      "size": 586,
+      "sha256": "4c0cb967d17c5abd0e9f574a47b3c1760c7b254f9484742efa83c012f531017c",
+      "size": 948,
       "source": "item.toml"
     },
     {
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "31c9aa299c37bfbdad018b3fd59d810c229d072433a00ee1455a89e8e6ac0250",
-      "size": 156072,
+      "sha256": "8a537808abefb1d211ce5db75fa36a9b70011b2d2dad702abce8af3a5973872d",
+      "size": 1439748,
       "source": "preview.webp"
     },
     {
-      "destination": "qml/Scene.qml",
+      "destination": "qml/bar/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "08ad65b0bc4b9cf22e44b429d7505f4ba19fe0f1487bb8e1aab088c998b7edf3",
-      "size": 23383,
-      "source": "qml/Scene.qml"
+      "sha256": "6c4249b3c5a60f9b1658d8f5c300afca0a6f99436a88267c77f109dea7a80608",
+      "size": 23576,
+      "source": "qml/bar/Main.qml"
     },
     {
       "destination": "qml/components/OrbitEqualizer.qml",
@@ -62,8 +62,8 @@
       "destination": "qml/components/OrbitIconButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "15308410acbfae28904a58736016e3f9ac571dc82b179571a6efc8af6796a6cf",
-      "size": 3680,
+      "sha256": "8e930659e9b3f64a6302b67d5491005966b0be0bbaeeacb869c94ba85d5154a0",
+      "size": 3715,
       "source": "qml/components/OrbitIconButton.qml"
     },
     {
@@ -78,16 +78,16 @@
       "destination": "qml/components/OrbitNode.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "be24d42dc3404dd62db1a1058a40a58db2d57135ba82e53da2e2d6f22ae1f25a",
-      "size": 6048,
+      "sha256": "0719f58d6d2a952b7793cbbe59e827974b3fd6a79316765dda54aa82de186185",
+      "size": 6083,
       "source": "qml/components/OrbitNode.qml"
     },
     {
       "destination": "qml/components/OrbitPopup.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d47cd2c7e9b151e26be96f1c862bd1cec2c36f98bd21d1a632fdbdaa83eaa96c",
-      "size": 8637,
+      "sha256": "d9bc790c20e239c3dd836e8eba96bc1cd631c8e120b389b3ce893c3435d8b34d",
+      "size": 8678,
       "source": "qml/components/OrbitPopup.qml"
     },
     {
@@ -118,47 +118,116 @@
       "destination": "qml/popouts/AudioPopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "51c2a191a1a35f88006ecb08447ef902c8416f2ab087b8aad1c2b61b46e3101b",
-      "size": 11492,
+      "sha256": "1fa96dbbf06f113c17e339e2060cac668b712116162e4e09107fa6877fc39cc4",
+      "size": 11527,
       "source": "qml/popouts/AudioPopout.qml"
     },
     {
       "destination": "qml/popouts/BatteryPopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e3511450b4269cd1bdb6a1db455417e0f37b2c435118f894b6397d84edf7068c",
-      "size": 5334,
+      "sha256": "042586d0c17fe4109e6ff4b348d8935f86ab77786b353d57ee2b94d1b1870ad1",
+      "size": 5369,
       "source": "qml/popouts/BatteryPopout.qml"
     },
     {
       "destination": "qml/popouts/BluetoothPopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "59f22ffbbf07ac804d13f53c51d4086b1ce2520a46d47a626020e4b1fb1c97f9",
-      "size": 9889,
+      "sha256": "fb1d361ec02fc493d4ee054e7dfc00e368e8a0dc89668c1587d441de42d2ad5b",
+      "size": 9924,
       "source": "qml/popouts/BluetoothPopout.qml"
     },
     {
       "destination": "qml/popouts/MediaPopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5612898e5bfe3a97ba328950739672b62bf718a3993037551931dc68a39705fa",
-      "size": 19550,
+      "sha256": "add4bd325dcd5000200615094d9a9a977601c26dce81fd5b1401e3a640e423d4",
+      "size": 19615,
       "source": "qml/popouts/MediaPopout.qml"
     },
     {
       "destination": "qml/popouts/NetworkPopout.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2f6ae8dee045d2f1da4cd852063069aca564c9cf018e5d78820fadeaed8e05ce",
-      "size": 8195,
+      "sha256": "6062d6822b788d5da9405c369c53584d0b2ae94d1eaa68fd82d22853cae527d5",
+      "size": 8230,
       "source": "qml/popouts/NetworkPopout.qml"
+    },
+    {
+      "destination": "screenshots/audio.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f211adb77d5f2e50757f49eb224c561e00f0a13d4832d8e1a824ac7ea19c9e0b",
+      "size": 56528,
+      "source": "screenshots/audio.webp"
+    },
+    {
+      "destination": "screenshots/bar.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f38339b4b0d64f1b90f5869019fb44fe150a5109c04c4f24e16027bcebd9243",
+      "size": 48124,
+      "source": "screenshots/bar.webp"
+    },
+    {
+      "destination": "screenshots/capture.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a1330b22fb88782d4c42e90e8faa457ec8e253945f16c4dc9621ab8daa9ae824",
+      "size": 9663,
+      "source": "screenshots/capture.json"
+    },
+    {
+      "destination": "screenshots/desktop.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a537808abefb1d211ce5db75fa36a9b70011b2d2dad702abce8af3a5973872d",
+      "size": 1439748,
+      "source": "screenshots/desktop.webp"
+    },
+    {
+      "destination": "screenshots/network.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7cf1d620a80a408e43d28ef729a27f53cf98b18be929f58600712c2490ef1000",
+      "size": 25054,
+      "source": "screenshots/network.webp"
+    },
+    {
+      "destination": "tests/native.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "27b3fa752227557c98f7364e918c8fe4be268c5b683c68125e71ff96a453986f",
+      "size": 131,
+      "source": "tests/native.json"
+    },
+    {
+      "destination": "tests/native.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "172ac2c17ddf7c16f2a677aac12f6b2b7b6adc8f97d1b7393dc77ab45cbbb769",
+      "size": 4312,
+      "source": "tests/native.qml"
+    },
+    {
+      "destination": "tests/test_components.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a1d4da0a5313ee6d6362dbdf1270208688010370994c6d9dcb39ecb054683aaf",
+      "size": 2038,
+      "source": "tests/test_components.py"
     }
   ],
   "id": "orbit",
   "schema": 1,
   "shell": {
-    "entry": "qml/Scene.qml",
+    "barScreenshots": [
+      "screenshots/bar.webp",
+      "screenshots/network.webp",
+      "screenshots/audio.webp"
+    ],
+    "entry": "qml/bar/Main.qml",
     "env": {},
     "frameHost": "each",
     "lifecycle": {},
@@ -176,7 +245,8 @@
       "call": "",
       "hubEditor": "",
       "ipc": ""
-    }
+    },
+    "standaloneBar": true
   },
-  "version": "1.0.1"
+  "version": "1.1.0"
 }

@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell.Widgets
 import Ryoku.Ui.Singletons
@@ -245,7 +246,7 @@ Item {
             radius: 2 * root.s
             color: Theme.threadBg
 
-            Rectangle {
+            Style.StyleRect {
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
@@ -265,7 +266,8 @@ Item {
         visible: opacity > 0.01
         Behavior on opacity { NumberAnimation { duration: 150 } }
 
-        ClippingRectangle {
+        Style.StyleRect {
+        clipContent: true
             id: coverBox
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
@@ -408,7 +410,7 @@ Item {
             radius: 2 * root.s
             color: Theme.threadBg
 
-            Rectangle {
+            Style.StyleRect {
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom
@@ -463,7 +465,7 @@ Item {
             color: Theme.threadBg
             clip: true
 
-            Rectangle {
+            Style.StyleRect {
                 id: battFill
                 anchors.left: parent.left
                 anchors.top: parent.top

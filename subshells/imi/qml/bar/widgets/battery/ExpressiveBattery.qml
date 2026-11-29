@@ -4,6 +4,7 @@ import "../../../shared/common/widgets"
 import "../../../shared/services"
 import Quickshell.Services.UPower
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 MouseArea {
@@ -43,7 +44,7 @@ MouseArea {
         colorMode: Config.options.bar.battery.colorMode
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pill
         anchors.centerIn: vertical ? undefined : parent
         anchors.fill: vertical ? parent : undefined

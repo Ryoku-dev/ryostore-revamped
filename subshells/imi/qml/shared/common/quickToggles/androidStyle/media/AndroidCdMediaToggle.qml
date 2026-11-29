@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
@@ -93,12 +95,12 @@ AndroidWidgetTileBase {
     readonly property real discViewportHeight: Math.max(26, Math.round(root.surface.height * 0.34))
     readonly property real discTopMargin: -Math.round(root.discDiameter * 0.52)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgRect
         anchors.fill: parent
         color: WidgetColorScheme.tintBackground(root.cardBgColor)
         radius: Appearance.rounding.large
-        clip: true
+        clipContent: true
 
         MouseArea {
             anchors.fill: parent
@@ -173,7 +175,7 @@ AndroidWidgetTileBase {
                     }
 
                     // Vinyl border ring
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         color: "transparent"
                         radius: width / 2
@@ -243,17 +245,17 @@ AndroidWidgetTileBase {
                     Layout.preferredWidth: Math.max(40, Math.min(100, Math.round(root.surface.width * 0.45)))
                     Layout.preferredHeight: 3
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         color: Qt.rgba(root.subtextColorOnBg.r, root.subtextColorOnBg.g, root.subtextColorOnBg.b, 0.25)
-                        radius: 1.5
+                        radius: HyperionTheme.Theme.designRadius(1.5, HyperionTheme.Theme.cuts.token)
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         height: parent.height
                         width: parent.width * (root.length > 0 ? Math.min(1.0, Math.max(0.0, root.position / root.length)) : 0.63)
                         color: root.accentColor
-                        radius: 1.5
+                        radius: HyperionTheme.Theme.designRadius(1.5, HyperionTheme.Theme.cuts.token)
                     }
                 }
 

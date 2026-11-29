@@ -1,12 +1,13 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     readonly property bool automaticLocation: Config.options.bar.weather.enableGPS
@@ -77,7 +78,7 @@ Rectangle {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 implicitWidth: temperatureChipContent.implicitWidth + Appearance.font.pixelSize.small
                 implicitHeight: temperatureChipContent.implicitHeight + Appearance.font.pixelSize.smallest
                 radius: Appearance.rounding.full

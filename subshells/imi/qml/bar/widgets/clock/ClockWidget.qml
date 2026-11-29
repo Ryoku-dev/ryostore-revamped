@@ -3,6 +3,7 @@ import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 Item {
@@ -50,7 +51,7 @@ Item {
                 }
 
                 // LocalSend files attached chip
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: attachedChip
                     visible: LocalSend.droppedFiles.length > 0
                     implicitWidth: chipRow.implicitWidth + 12
@@ -171,7 +172,7 @@ Item {
     }
 
     // Drag & Drop visual overlay feedback
-    Rectangle {
+    HyperionShape.StyleRect {
         id: dropOverlay
         anchors.fill: parent
         radius: Appearance.rounding.small

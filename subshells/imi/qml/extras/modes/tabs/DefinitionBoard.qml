@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -794,7 +795,7 @@ Item {
                         z: root.dragging ? 1 : 0
 
                         // Where the held tile will land.
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             x: root.dropPoint.x
                             y: root.dropPoint.y
                             width: Math.floor(root.tileWidth)
@@ -910,7 +911,7 @@ Item {
                     }
 
                     // ── Empty ───────────────────────────────────────────
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: root.count === 0
                         Layout.fillWidth: true
                         implicitHeight: emptyColumn.implicitHeight + ClockStyle.gapHuge * 2

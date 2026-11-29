@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common"
 import "../../shared/common/widgets"
@@ -148,7 +149,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: countBadge
                 visible: readout.badgeCount > 1
                 Layout.alignment: Qt.AlignHCenter

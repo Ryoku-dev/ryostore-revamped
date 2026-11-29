@@ -3,6 +3,7 @@ import "../../services"
 import ".."
 import "../widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import Qt5Compat.GraphicalEffects
 import QtQuick.Layouts
 import Quickshell
@@ -742,7 +743,7 @@ AbstractQuickPanel {
 
             Repeater {
                 model: root.displayPages.length
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     required property int index
                     width: root.currentPage === index ? 16 : 8
                     height: 8
@@ -816,7 +817,7 @@ AbstractQuickPanel {
                 }
 
                 // Page label
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.preferredHeight: root.baseCellHeight * 0.6
                     radius: Appearance.rounding.full
@@ -999,7 +1000,7 @@ AbstractQuickPanel {
                         Repeater {
                             model: traySectionModel
 
-                            delegate: Rectangle {
+                            delegate: HyperionShape.StyleRect {
                                 id: section
                                 required property var sectionData
                                 readonly property var modelData: section.sectionData

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -107,7 +108,7 @@ Item {
     readonly property color tintSoft: Appearance.colors.colOnLayer2
     readonly property color tintBold: Appearance.colors.colPrimary
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: visualButton
         width: editableItem.resizing ? editableItem.previewWidth : root.width
         height: editableItem.resizing ? editableItem.previewHeight : root.height
@@ -115,7 +116,7 @@ Item {
         color: Appearance.colors.colLayer2
         scale: root.isDragging ? 1.05 : 1.0
         opacity: root.isDragging ? 0.95 : 1.0
-        clip: true
+        clipContent: true
 
         transform: Translate {
             x: root.isDragging ? root.dragOffsetX : 0

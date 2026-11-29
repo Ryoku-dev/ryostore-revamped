@@ -1,17 +1,42 @@
-# Contributing
+# Contributing to RyoStore
 
-One pull request adds or updates one item. Python 3.11 or newer is all the tooling needs.
+Keep one item in one folder, with a clear owner and independently usable parts.
+Python 3.11 or newer runs the catalogue tools. Native checks also need the current
+Ryoku v2 Hyperion checkout and its packaged QML dependencies.
 
-## Add or update an item in five steps
+1. Create a local branch and scaffold an item:
+   `python3 tools/new.py subshell my-desktop` (or `barstyle my-bar`, `profile my-profile`).
+   New shell templates start unlisted. Replace the sample preview and author details.
+2. Follow [the modular subshell guide](docs/modular-subshells.md) to build a new
+   design, or [the porting walkthrough](docs/porting.md) to bring existing code.
+   Use [the platform API](docs/shells.md) and [metadata reference](docs/items.md).
+3. Keep each real bar, dock, launcher and full-desktop extra separate. Declare
+   only the parts the code actually supplies. Test every entry alone and mixed
+   with another package before calling it modular.
+   Preserve authored shapes and typography for the optional Subshell design
+   mode; both that mode and the four Ryoku styles keep the Settings palette.
+4. Capture real, readable previews using [the showcase guide](docs/showcases.md).
+   Every supplied component needs its own images; a wallpaper alone is not a preview.
+5. Bump `version`, run `python3 tools/build.py <category>/<id>`, then
+   `python3 tools/test.py <category>/<id>`. Run tooling tests with
+   `python3 -m unittest discover -s tests -p 'test_*.py'`.
+   Generated manifests and registries belong in the change; never hand-edit them.
+6. Include native load/show/hide/unload and mixed-selection evidence, source and
+   wallpaper provenance, dependency/file/network details, and the folder map in
+   the item's README. Review [the acceptance gates](docs/review.md), including
+   current resource measurements. `python3 tools/build.py --check` is the final
+   generated-file and measurement gate.
+7. Submit a focused pull request with maintenance contact and upstream credits.
+   Do not describe isolated screenshots as hardware or release certification.
 
-1. **Start from a template.** `python3 tools/new.py <subshell|barstyle|profile> <id>` copies `templates/<kind>/` to `<category>/<id>/` and fills in the id and name. To update an existing item, work in its folder and bump `version` in `item.toml`.
-2. **Write it.** Edit `item.toml` ([docs/items.md](docs/items.md)) and the code: `qml/` for what the shell loads, `bin/` for scripts Ryoku runs, `data/` for anything else, `tests/` for tests. A profile edits `profile.json` and `home/` ([docs/profiles.md](docs/profiles.md)). Keep upstream `LICENSE`, `NOTICE` and `PROVENANCE.txt`, and say in `README.md` where the code came from and how it is updated. [docs/shells.md](docs/shells.md) lists what a subshell or bar style may import and how Ryoku hosts it.
-3. **Capture the preview.** Replace `preview.webp` with a real 1920x1080 WebP capture of the item running on Ryoku.
-4. **Build and test.** `python3 tools/build.py <category>/<id>` validates the item and regenerates its `manifest.json` and the category `registry.json`; fix every message it prints. Then `python3 tools/test.py <category>/<id>` runs the item's tests. CI runs `python3 tools/build.py --check`, so commit the generated files. The check also wants a current resource measurement (`measurements/<id>.json`) for every listed item; the build prints `warning: ... missing measurement` or `... older than its version` until a maintainer measures the new version in the lab ([docs/review.md](docs/review.md#measuring-items)) and commits the record. Calling a compositor directly, a repeating Timer that runs while nothing needs it, or a Process that restarts itself fails the build ([docs/review.md](docs/review.md#behaviour-checks)).
-5. **Open a pull request.** Say what the item runs, which files it reads and writes, what it contacts on the network, which compositors you tried, and who maintains it.
+Ryoku ships Kairos and Orpheus. Their implementations stay in Ryoku. Optional
+subshells live here. Nacre, Obi, Sumi, legacy rices, Ryotunes skins, decor/launcher
+art and software/tool installation bundles are retired offerings. Fastfetch
+presets and emblems remain in the legacy catalogue under Decor; developer tools
+in this repository are maintained tooling, not products to install.
 
-## After it lands
-
-You maintain what you submit: answer reports, bump the version with every change, and say so in an issue if you stop maintaining it. An item that is not ready yet can stay in the repo with `listed = false`; an item with a known problem can pause downloads with `downloadPaused = true` and a `downloadPauseReason`.
-
-[docs/review.md](docs/review.md) lists what CI checks and what reviewers look for.
+You maintain what you submit. Preserve upstream licences, NOTICE and provenance;
+explain how future upstream changes will be ported. Keep incomplete work
+`listed = false`. To show an existing candidate while preventing downloads, use
+`downloadPaused = true` with an honest `downloadPauseReason`. Installed copies
+remain removable. Removing a pause is a release decision after the checks pass.

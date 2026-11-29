@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,7 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
 import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
@@ -190,7 +190,6 @@ PanelWindow {
         // notifications arriving with no panel open: measure what's behind the banners
         onToastsShownChanged: {
             if (toastsShown && pop === "") {
-                root.measureTone(win.modelData.x + ui.width - 374, win.modelData.y + root.barHeight + 8, 364, 90);
             }
         }
         onAnyVisibleChanged: root.popCount += (anyVisible ? 1 : -1)
@@ -228,7 +227,7 @@ PanelWindow {
             height: root.barHeight
             // The Niri top strip is genuinely transparent, with no fallback tint.
             visible: false
-            color: root.darkMode ? Qt.rgba(0.1, 0.1, 0.11, root.barBgOpacity) : Qt.rgba(1, 1, 1, root.barBgOpacity)
+            color: Qt.alpha(AuditTheme.Theme.surface, root.barBgOpacity)
         }
 
         Timer {
@@ -366,7 +365,6 @@ PanelWindow {
                 if (r.width <= 0)
                     return ;
 
-                root.measureTone(win.modelData.x + r.x + 64, win.modelData.y + r.y + 64, r.width - 128, r.height - 128);
             }
         }
 
@@ -532,7 +530,7 @@ PanelWindow {
                 height: 24
                 kind: root.osdKind === "brightness" ? "sun" : "speaker"
                 level: root.osdKind === "brightness" ? 3 : (root.osdValue < 0.34 ? 1 : (root.osdValue < 0.67 ? 2 : 3))
-                color: "white"
+                color: AuditTheme.Theme.onSurface
             }
             // segmented level bar: bright segments are filled, the rest are dim
 
@@ -549,13 +547,13 @@ PanelWindow {
                 Repeater {
                     model: osdBar.n
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         required property int index
 
                         width: osdBar.segW
                         height: 4
-                        radius: 2
-                        color: "white"
+                        radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
+                        color: AuditTheme.Theme.onSurface
                         // partial last segment fades proportionally
                         opacity: Math.max(0.28, Math.min(1, root.osdValue * osdBar.n - index) * 0.95)
 
@@ -631,11 +629,11 @@ PanelWindow {
                         width: modelData.id === "apple" ? 30 : tl.implicitWidth + 20
                         height: 28
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             anchors.centerIn: parent
                             width: parent.width - 2
                             height: parent.height - 6
-                            radius: 6
+                            radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                             color: mt.open ? bpal.hover : "transparent"
                         }
 
@@ -789,11 +787,11 @@ PanelWindow {
                         width: 22
                         height: 28
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             anchors.centerIn: parent
                             width: parent.width - 2
                             height: parent.height - 6
-                            radius: 6
+                            radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                             color: wsi.cur ? bpal.hover : "transparent"
                             opacity: wsi.cur || wsMa.containsMouse ? 1 : 0
 
@@ -863,7 +861,7 @@ PanelWindow {
                 // of Quickshell's own SystemTray. Closed apps disappear from the frame, so
                 // icons no longer pile up in the bar, and a restarted app can reappear.
                 Repeater {
-                    model: root.showTray ? Shell.Tray.items : null
+                    model: root.showTray ? AuditTheme.Tray.items : null
 
                     delegate: Item {
                         id: tray
@@ -880,11 +878,11 @@ PanelWindow {
                         width: 26
                         height: 28
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             anchors.centerIn: parent
                             width: parent.width - 2
                             height: parent.height - 6
-                            radius: 6
+                            radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                             color: trayArea.containsMouse ? bpal.hover : "transparent"
                         }
 
@@ -912,13 +910,13 @@ PanelWindow {
                                     if (item.menu)
                                         trayMenu.openFor(item, tray);
                                     else
-                                        Shell.Tray.contextMenu(item.service, Math.round(pt.x), Math.round(pt.y));
+                                        AuditTheme.Tray.contextMenu(item.service, Math.round(pt.x), Math.round(pt.y));
                                 } else {
-                                    Shell.Tray.activate(item.service, Math.round(pt.x), Math.round(pt.y));
+                                    AuditTheme.Tray.activate(item.service, Math.round(pt.x), Math.round(pt.y));
                                 }
                             }
                             onWheel: (wheel) => {
-                                return Shell.Tray.scroll(tray.modelData.service, wheel.angleDelta.y, "vertical");
+                                return AuditTheme.Tray.scroll(tray.modelData.service, wheel.angleDelta.y, "vertical");
                             }
                         }
 
@@ -934,11 +932,11 @@ PanelWindow {
                     width: root.barWidgetEnabled("bluetooth") ? 26 : 0
                     height: 28
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.centerIn: parent
                         width: parent.width - 2
                         height: parent.height - 6
-                        radius: 6
+                        radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                         color: ui.pop === "bt" ? bpal.hover : "transparent"
                     }
 
@@ -966,11 +964,11 @@ PanelWindow {
                     width: root.barWidgetEnabled("volume") ? 28 : 0
                     height: 28
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.centerIn: parent
                         width: parent.width - 2
                         height: parent.height - 6
-                        radius: 6
+                        radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                         color: ui.pop === "vol" ? bpal.hover : "transparent"
                     }
 
@@ -1002,11 +1000,11 @@ PanelWindow {
                     width: root.barWidgetEnabled("keyboard") && root.kbLayouts.length !== 1 ? 34 : 0
                     height: 28
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.centerIn: parent
                         width: parent.width - 2
                         height: parent.height - 6
-                        radius: 6
+                        radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                         color: (ui.pop === "kb" || kbMouse.containsMouse) ? bpal.hover : "transparent"
                     }
 
@@ -1064,33 +1062,33 @@ PanelWindow {
                             width: 25
                             height: 12
 
-                            Rectangle {
+                            BarKit.StyleRect {
                                 id: bbody
 
                                 width: 22
                                 height: 12
-                                radius: 3.5
+                                radius: AuditTheme.Theme.designRadius(3.5, AuditTheme.Theme.cuts.small)
                                 color: "transparent"
                                 border.width: 1
                                 border.color: bpal.fg2
 
-                                Rectangle {
+                                BarKit.StyleRect {
                                     x: 1.5
                                     y: 1.5
                                     width: Math.max(2, (parent.width - 3) * Math.min(1, root.batPct / 100))
                                     height: parent.height - 3
-                                    radius: 2
-                                    color: root.charging ? "#30D158" : (root.batPct <= 15 ? "#FF453A" : bpal.fg)
+                                    radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
+                                    color: root.charging ? AuditTheme.Theme.primary : (root.batPct <= 15 ? AuditTheme.Theme.error : bpal.fg)
                                 }
 
                             }
 
-                            Rectangle {
+                            BarKit.StyleRect {
                                 x: 23
                                 y: 4
                                 width: 2
                                 height: 4
-                                radius: 1
+                                radius: AuditTheme.Theme.designRadius(1, AuditTheme.Theme.cuts.token)
                                 color: bpal.fg2
                             }
 
@@ -1101,7 +1099,7 @@ PanelWindow {
                                 width: 9
                                 height: 9
                                 kind: "bolt"
-                                color: bpal.dark ? "#111" : "#fff"
+                                color: AuditTheme.Theme.surface
                             }
 
                         }
@@ -1123,11 +1121,11 @@ PanelWindow {
                     width: root.barWidgetEnabled("notifications") ? 28 : 0
                     height: 28
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.centerIn: parent
                         width: parent.width - 2
                         height: parent.height - 6
-                        radius: 6
+                        radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                         color: ui.pop === "notif" ? bpal.hover : "transparent"
                     }
 
@@ -1140,14 +1138,14 @@ PanelWindow {
                         color: root.notifDnd ? bpal.fg2 : bpal.fg
                     }
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         visible: root.notifUnread > 0 && !root.notifDnd
                         x: parent.width / 2 + 2
                         y: parent.height / 2 - 8
                         width: 7
                         height: 7
-                        radius: 3.5
-                        color: "#FF453A"
+                        radius: AuditTheme.Theme.designRadius(3.5, AuditTheme.Theme.cuts.small)
+                        color: AuditTheme.Theme.error
                     }
 
                     MouseArea {
@@ -1165,11 +1163,11 @@ PanelWindow {
                     width: root.barWidgetEnabled("wifi") ? 28 : 0
                     height: 28
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.centerIn: parent
                         width: parent.width - 2
                         height: parent.height - 6
-                        radius: 6
+                        radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                         color: ui.pop === "wifi" ? bpal.hover : "transparent"
                     }
 
@@ -1227,11 +1225,11 @@ PanelWindow {
                     width: (root.ccEnabled && root.barWidgetEnabled("controlCenter")) ? 30 + (dotsOn ? ccDots.width + 2 : 0) : 0
                     height: 28
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.centerIn: parent
                         width: parent.width - 2
                         height: parent.height - 6
-                        radius: 6
+                        radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                         color: ui.pop === "cc" ? bpal.hover : "transparent"
                     }
 
@@ -1257,12 +1255,12 @@ PanelWindow {
                         Repeater {
                             model: root.privacyDots
 
-                            delegate: Rectangle {
+                            delegate: BarKit.StyleRect {
                                 required property string modelData
 
                                 width: 7
                                 height: 7
-                                radius: 3.5
+                                radius: AuditTheme.Theme.designRadius(3.5, AuditTheme.Theme.cuts.small)
                                 color: modelData
                                 border.width: 0.5
                                 border.color: Qt.rgba(0, 0, 0, 0.35)
@@ -1295,11 +1293,11 @@ PanelWindow {
                     width: root.barWidgetEnabled("clock") ? clockText.implicitWidth + 16 : 0
                     height: 28
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.centerIn: parent
                         width: parent.width - 2
                         height: parent.height - 6
-                        radius: 6
+                        radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
                         color: ui.pop === "cal" ? bpal.hover : "transparent"
                     }
 
@@ -1618,12 +1616,12 @@ PanelWindow {
                                     font.weight: Font.DemiBold
                                 }
 
-                                Rectangle {
+                                BarKit.StyleRect {
                                     anchors.right: parent.right
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: 30
                                     height: 30
-                                    radius: 15
+                                    radius: AuditTheme.Theme.designRadius(15, AuditTheme.Theme.cuts.mid)
                                     color: root.micMuted ? pal.btnOff : pal.accent
 
                                     Glyph {
@@ -1633,7 +1631,7 @@ PanelWindow {
                                         height: 16
                                         kind: "mic"
                                         flag: root.micMuted
-                                        color: root.micMuted ? pal.fg : "white"
+                                        color: root.micMuted ? pal.fg : AuditTheme.Theme.onPrimary
                                     }
 
                                     MouseArea {
@@ -1794,9 +1792,9 @@ PanelWindow {
                         width: parent.width
                         height: 40
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             anchors.fill: parent
-                            radius: 12
+                            radius: AuditTheme.Theme.designRadius(12, AuditTheme.Theme.cuts.small)
                             color: pal.hover
                             opacity: krMa.containsMouse ? 1 : 0
                         }
@@ -2235,13 +2233,13 @@ PanelWindow {
                             font.weight: Font.DemiBold
                         }
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             visible: notifHist.count > 0
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             width: clrText.implicitWidth + 20
                             height: 24
-                            radius: 12
+                            radius: AuditTheme.Theme.designRadius(12, AuditTheme.Theme.cuts.small)
                             color: clrMa.containsMouse ? pal.btnHover : pal.btnOff
 
                             Text {
@@ -2274,9 +2272,9 @@ PanelWindow {
                         height: 36
                         opacity: notifPop.chrome
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             anchors.fill: parent
-                            radius: 12
+                            radius: AuditTheme.Theme.designRadius(12, AuditTheme.Theme.cuts.small)
                             color: pal.tile
                             border.width: 1
                             border.color: Qt.rgba(pal.tileBorder.r, pal.tileBorder.g, pal.tileBorder.b, pal.tileBorder.a * 0.4)
@@ -2504,7 +2502,7 @@ PanelWindow {
                                         target: root
                                     }
 
-                                    Rectangle {
+                                    BarKit.StyleRect {
                                         id: hc
 
                                         readonly property int nid: hcd.nid
@@ -2517,7 +2515,7 @@ PanelWindow {
 
                                         width: hcd.width
                                         height: hbody.height
-                                        radius: 18
+                                        radius: AuditTheme.Theme.designRadius(18, AuditTheme.Theme.cuts.mid)
                                         color: pal.tile
                                         border.width: 1
                                         border.color: Qt.rgba(pal.tileBorder.r, pal.tileBorder.g, pal.tileBorder.b, pal.tileBorder.a * 0.4)
@@ -2694,11 +2692,11 @@ PanelWindow {
                             color: panelPal.sep
                         }
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             visible: it.hot
                             anchors.fill: parent
-                            radius: 6
-                            color: it.armedNow ? "#FF453A" : root.accent
+                            radius: AuditTheme.Theme.designRadius(6, AuditTheme.Theme.cuts.small)
+                            color: it.armedNow ? AuditTheme.Theme.error : root.accent
                         }
 
                         Glyph {
@@ -2709,7 +2707,7 @@ PanelWindow {
                             width: 15
                             height: 15
                             kind: it.modelData.glyph !== undefined ? it.modelData.glyph : ""
-                            color: it.hot ? "white" : (it.off ? panelPal.fg2 : panelPal.fg)
+                            color: it.hot ? AuditTheme.Theme.onPrimary : (it.off ? panelPal.fg2 : panelPal.fg)
                         }
 
                         Text {
@@ -2717,7 +2715,7 @@ PanelWindow {
                             x: 11
                             anchors.verticalCenter: parent.verticalCenter
                             text: "\u2713"
-                            color: it.hot ? "white" : panelPal.fg
+                            color: it.hot ? AuditTheme.Theme.onPrimary : panelPal.fg
                             font.family: Fonts.forWeight(Font.Normal, "Open Runde")
                             font.pixelSize: 13
                             font.weight: Font.Normal
@@ -2730,7 +2728,7 @@ PanelWindow {
                             width: parent.width - x - 12 - (sc.visible ? sc.implicitWidth + 12 : 0)
                             elide: Text.ElideRight
                             text: it.isSep ? "" : (it.armedNow ? I18n.tr("Click again to confirm") : I18n.tr(it.modelData.label))
-                            color: it.hot ? "white" : (it.off ? panelPal.fg2 : panelPal.fg)
+                            color: it.hot ? AuditTheme.Theme.onPrimary : (it.off ? panelPal.fg2 : panelPal.fg)
                             font.family: Fonts.forWeight(Font.Normal, "Open Runde")
                             font.pixelSize: 13
                             font.weight: Font.Normal
@@ -2744,7 +2742,7 @@ PanelWindow {
                             anchors.rightMargin: 12
                             anchors.verticalCenter: parent.verticalCenter
                             text: it.isSep ? "" : (it.modelData.shortcut || "")
-                            color: it.hot ? Qt.rgba(1, 1, 1, 0.8) : panelPal.fg2
+                            color: it.hot ? AuditTheme.Theme.onPrimary : panelPal.fg2
                             font.family: Fonts.forWeight(Font.Normal, "Open Runde")
                             font.pixelSize: 12
                             font.weight: Font.Normal
@@ -2897,9 +2895,9 @@ PanelWindow {
                             width: parent.width
                             height: 30
 
-                            Rectangle {
+                            BarKit.StyleRect {
                                 anchors.fill: parent
-                                radius: 8
+                                radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
                                 color: connMa.containsMouse ? pp.hover : "transparent"
                             }
 
@@ -3005,9 +3003,9 @@ PanelWindow {
                                     width: parent.width
                                     height: 38
 
-                                    Rectangle {
+                                    BarKit.StyleRect {
                                         anchors.fill: parent
-                                        radius: 8
+                                        radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
                                         color: root.accent
                                         visible: wma.containsMouse
                                     }
@@ -3020,7 +3018,7 @@ PanelWindow {
                                         width: 14
                                         height: 14
                                         kind: "check"
-                                        color: wma.containsMouse ? "white" : pp.fg
+                                        color: wma.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg
                                     }
 
                                     Text {
@@ -3029,7 +3027,7 @@ PanelWindow {
                                         width: parent.width - 30 - 96
                                         elide: Text.ElideRight
                                         text: nr.modelData.ssid
-                                        color: wma.containsMouse ? "white" : pp.fg
+                                        color: wma.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg
                                         font.family: root.fontForWeight(nr.modelData.inUse ? Font.DemiBold : Font.Normal, pp.fam)
                                         font.pixelSize: 13
                                         font.weight: nr.modelData.inUse ? Font.DemiBold : Font.Normal
@@ -3052,7 +3050,7 @@ PanelWindow {
                                         anchors.rightMargin: 12
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: I18n.tr("Disconnect")
-                                        color: "white"
+                                        color: AuditTheme.Theme.onSurface
                                         font.family: root.fontForWeight(Font.Normal, pp.fam)
                                         font.pixelSize: 12
                                     }
@@ -3071,7 +3069,7 @@ PanelWindow {
                                             width: 13
                                             height: 13
                                             kind: "lock"
-                                            color: wma.containsMouse ? "white" : pp.fg2
+                                            color: wma.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg2
                                         }
 
                                         Glyph {
@@ -3081,7 +3079,7 @@ PanelWindow {
                                             height: 16
                                             kind: "wifi"
                                             level: root.sigLevel(nr.modelData.signal)
-                                            color: wma.containsMouse ? "white" : pp.fg
+                                            color: wma.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg
                                         }
 
                                     }
@@ -3103,12 +3101,12 @@ PanelWindow {
                                     width: parent.width
                                     height: 42
 
-                                    Rectangle {
+                                    BarKit.StyleRect {
                                         x: 30
                                         y: 3
                                         width: parent.width - 30 - 4
                                         height: 32
-                                        radius: 10
+                                        radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
                                         color: pp.btnOff
                                     }
 
@@ -3136,7 +3134,7 @@ PanelWindow {
                                         echoMode: TextInput.Password
                                         color: pp.fg
                                         selectionColor: root.accent
-                                        selectedTextColor: "white"
+                                        selectedTextColor: AuditTheme.Theme.onPrimary
                                         font.family: root.fontForWeight(Font.Normal, pp.fam)
                                         font.pixelSize: 13
                                         onVisibleChanged: {
@@ -3193,7 +3191,7 @@ PanelWindow {
                     rightPadding: 6
                     wrapMode: Text.WordWrap
                     text: root.wifiError
-                    color: "#FF6961"
+                    color: AuditTheme.Theme.error
                     font.family: root.fontForWeight(Font.Normal, pp.fam)
                     font.pixelSize: 12
                 }
@@ -3208,9 +3206,9 @@ PanelWindow {
                     width: parent.width
                     height: 30
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.fill: parent
-                        radius: 8
+                        radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
                         color: root.accent
                         visible: wsa.containsMouse
                     }
@@ -3219,7 +3217,7 @@ PanelWindow {
                         x: 10
                         anchors.verticalCenter: parent.verticalCenter
                         text: I18n.tr("Wi-Fi Settings\u2026")
-                        color: wsa.containsMouse ? "white" : pp.fg
+                        color: wsa.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg
                         font.family: root.fontForWeight(Font.Normal, pp.fam)
                         font.pixelSize: 13
                     }
@@ -3530,9 +3528,9 @@ PanelWindow {
                                 width: btList.width
                                 height: 38
 
-                                Rectangle {
+                                BarKit.StyleRect {
                                     anchors.fill: parent
-                                    radius: 8
+                                    radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
                                     color: root.accent
                                     visible: bma.containsMouse
                                 }
@@ -3545,7 +3543,7 @@ PanelWindow {
                                     width: 14
                                     height: 14
                                     kind: "check"
-                                    color: bma.containsMouse ? "white" : pp.fg
+                                    color: bma.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg
                                 }
 
                                 Glyph {
@@ -3556,7 +3554,7 @@ PanelWindow {
                                     width: 14
                                     height: 14
                                     kind: devRow.modelData.icon || "bluetooth"
-                                    color: bma.containsMouse ? "white" : pp.fg2
+                                    color: bma.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg2
                                 }
 
                                 Text {
@@ -3565,7 +3563,7 @@ PanelWindow {
                                     width: parent.width - 30 - 100
                                     elide: Text.ElideRight
                                     text: devRow.modelData.name || devRow.modelData.mac
-                                    color: bma.containsMouse ? "white" : pp.fg
+                                    color: bma.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg
                                     font.family: root.fontForWeight(devRow.modelData.connected ? Font.DemiBold : Font.Normal, pp.fam)
                                     font.pixelSize: 13
                                     font.weight: devRow.modelData.connected ? Font.DemiBold : Font.Normal
@@ -3577,7 +3575,7 @@ PanelWindow {
                                     anchors.rightMargin: 12
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: devRow.modelData.connected ? I18n.tr("Disconnecting\u2026") : I18n.tr("Connecting\u2026")
-                                    color: bma.containsMouse ? "white" : pp.fg2
+                                    color: bma.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg2
                                     font.family: root.fontForWeight(Font.Normal, pp.fam)
                                     font.pixelSize: 12
                                 }
@@ -3588,7 +3586,7 @@ PanelWindow {
                                     anchors.rightMargin: 12
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: I18n.tr("Disconnect")
-                                    color: "white"
+                                    color: AuditTheme.Theme.onSurface
                                     font.family: root.fontForWeight(Font.Normal, pp.fam)
                                     font.pixelSize: 12
                                 }
@@ -3610,7 +3608,7 @@ PanelWindow {
                                     anchors.rightMargin: 12
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: I18n.tr("Connect")
-                                    color: "white"
+                                    color: AuditTheme.Theme.onSurface
                                     font.family: root.fontForWeight(Font.Normal, pp.fam)
                                     font.pixelSize: 12
                                 }
@@ -3650,7 +3648,7 @@ PanelWindow {
                     rightPadding: 6
                     wrapMode: Text.WordWrap
                     text: root.btError
-                    color: "#FF6961"
+                    color: AuditTheme.Theme.error
                     font.family: root.fontForWeight(Font.Normal, pp.fam)
                     font.pixelSize: 12
                 }
@@ -3665,9 +3663,9 @@ PanelWindow {
                     width: parent.width
                     height: 30
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.fill: parent
-                        radius: 8
+                        radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
                         color: root.accent
                         visible: bsa.containsMouse
                     }
@@ -3676,7 +3674,7 @@ PanelWindow {
                         x: 10
                         anchors.verticalCenter: parent.verticalCenter
                         text: I18n.tr("Bluetooth Settings\u2026")
-                        color: bsa.containsMouse ? "white" : pp.fg
+                        color: bsa.containsMouse ? AuditTheme.Theme.onPrimary : pp.fg
                         font.family: root.fontForWeight(Font.Normal, pp.fam)
                         font.pixelSize: 13
                     }
@@ -3907,12 +3905,12 @@ PanelWindow {
                                 "d": 1
                             }]
 
-                            delegate: Rectangle {
+                            delegate: BarKit.StyleRect {
                                 required property var modelData
 
                                 width: 26
                                 height: 26
-                                radius: 13
+                                radius: AuditTheme.Theme.designRadius(13, AuditTheme.Theme.cuts.mid)
                                 color: cna.containsMouse ? pal.hover : "transparent"
 
                                 Glyph {
@@ -3972,18 +3970,18 @@ PanelWindow {
                             width: calCol.width / 7
                             height: 32
 
-                            Rectangle {
+                            BarKit.StyleRect {
                                 anchors.centerIn: parent
                                 width: 28
                                 height: 28
-                                radius: 14
+                                radius: AuditTheme.Theme.designRadius(14, AuditTheme.Theme.cuts.mid)
                                 color: parent.modelData.today ? root.accent : "transparent"
                             }
 
                             Text {
                                 anchors.centerIn: parent
                                 text: parent.modelData.n
-                                color: parent.modelData.today ? "white" : (parent.modelData.cur ? pal.fg : pal.fg3)
+                                color: parent.modelData.today ? AuditTheme.Theme.onPrimary : (parent.modelData.cur ? pal.fg : pal.fg3)
                                 font.family: root.fontForWeight(parent.modelData.today ? Font.DemiBold : Font.Normal, pal.fam)
                                 font.pixelSize: 13
                                 font.weight: parent.modelData.today ? Font.DemiBold : Font.Normal
@@ -4407,7 +4405,7 @@ PanelWindow {
                     controller: view.controller
                     clickable: true
                     on: root.gaming
-                    onTint: "#30D158"
+                    onTint: AuditTheme.Theme.primary
                     onClicked: root.gamingMode = !root.gaming
                     t: ccPal
                     gx: ccg
@@ -4421,7 +4419,7 @@ PanelWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         kind: "gamepad"
                         on: root.gaming
-                        onTint: "#30D158"
+                        onTint: AuditTheme.Theme.primary
                     }
 
                     Column {
@@ -4466,7 +4464,7 @@ PanelWindow {
                     controller: view.controller
                     clickable: true
                     on: root.recording
-                    onTint: "#FF453A"
+                    onTint: AuditTheme.Theme.error
                     onClicked: root.toggleRecording()
                     t: ccPal
                     gx: ccg
@@ -4480,7 +4478,7 @@ PanelWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         kind: root.recording ? "stoprec" : "record"
                         on: root.recording
-                        onTint: "#FF453A"
+                        onTint: AuditTheme.Theme.error
                     }
 
                     Column {
@@ -4611,14 +4609,14 @@ PanelWindow {
                     t: ccPal
                     gx: ccg
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         id: art
 
                         x: 12
                         y: 12
                         width: 52
                         height: 52
-                        radius: 10
+                        radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
                         color: ccPal.btnOff
 
                         Glyph {
@@ -4630,7 +4628,7 @@ PanelWindow {
                             kind: "note"
                             color: ccPal.fg2
                         }
-                        // `clip: true` only clips to a plain rectangle, so the cover is masked with a rounded shape instead
+                        // `clipContent: true` only clips to a plain rectangle, so the cover is masked with a rounded shape instead
 
                         Item {
                             id: artMask
@@ -4640,7 +4638,7 @@ PanelWindow {
                             layer.enabled: true
                             layer.smooth: true
 
-                            Rectangle {
+                            BarKit.StyleRect {
                                 anchors.fill: parent
                                 radius: art.radius
                                 color: "black"
@@ -4669,7 +4667,7 @@ PanelWindow {
                         }
                         // hairline edge like the macOS cover art
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             anchors.fill: parent
                             radius: art.radius
                             color: "transparent"
@@ -5108,12 +5106,12 @@ PanelWindow {
                             Repeater {
                                 model: ccPriv.icons
 
-                                delegate: Rectangle {
+                                delegate: BarKit.StyleRect {
                                     required property var modelData
 
                                     width: 18
                                     height: 18
-                                    radius: 9
+                                    radius: AuditTheme.Theme.designRadius(9, AuditTheme.Theme.cuts.small)
                                     color: modelData.c
 
                                     Glyph {
@@ -5122,7 +5120,7 @@ PanelWindow {
                                         width: 10
                                         height: 10
                                         kind: modelData.glyph
-                                        color: "white"
+                                        color: AuditTheme.Theme.onSurface
                                     }
 
                                 }
@@ -5146,20 +5144,20 @@ PanelWindow {
                         }
                         // while recording, the pill also carries the Stop button
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             visible: root.recording
                             anchors.right: parent.right
                             anchors.rightMargin: 7
                             anchors.verticalCenter: parent.verticalCenter
                             width: 44
                             height: 20
-                            radius: 10
-                            color: "#FF453A"
+                            radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
+                            color: AuditTheme.Theme.error
 
                             Text {
                                 anchors.centerIn: parent
                                 text: "Stop"
-                                color: "white"
+                                color: AuditTheme.Theme.onError
                                 font.family: root.fontForWeight(Font.DemiBold, ccPal.fam)
                                 font.pixelSize: 11
                                 font.weight: Font.DemiBold
@@ -5302,24 +5300,24 @@ PanelWindow {
                             }
 
                             // remove badge
-                            Rectangle {
+                            BarKit.StyleRect {
                                 visible: ui.ccEdit
                                 z: 60
                                 x: -5
                                 y: -5
                                 width: 22
                                 height: 22
-                                radius: 11
-                                color: ccPal.dark ? "#636366" : "#8E8E93"
+                                radius: AuditTheme.Theme.designRadius(11, AuditTheme.Theme.cuts.small)
+                                color: AuditTheme.Theme.surfaceContainerHighest
                                 border.width: 1.5
                                 border.color: ccPal.dark ? Qt.rgba(1, 1, 1, 0.35) : "white"
 
-                                Rectangle {
+                                BarKit.StyleRect {
                                     anchors.centerIn: parent
                                     width: 10
                                     height: 2
-                                    radius: 1
-                                    color: "white"
+                                    radius: AuditTheme.Theme.designRadius(1, AuditTheme.Theme.cuts.token)
+                                    color: AuditTheme.Theme.onSurface
                                 }
 
                                 MouseArea {
@@ -5412,17 +5410,17 @@ PanelWindow {
                                     anchors.centerIn: parent
                                     spacing: 7
 
-                                    Rectangle {
+                                    BarKit.StyleRect {
                                         width: 18
                                         height: 18
-                                        radius: 9
-                                        color: "#30D158"
+                                        radius: AuditTheme.Theme.designRadius(9, AuditTheme.Theme.cuts.small)
+                                        color: AuditTheme.Theme.primary
                                         anchors.verticalCenter: parent.verticalCenter
 
                                         Text {
                                             anchors.centerIn: parent
                                             text: "+"
-                                            color: "white"
+                                            color: AuditTheme.Theme.onPrimary
                                             font.family: Fonts.forWeight(Font.Bold, pal.fam)
                                             font.pixelSize: 14
                                             font.weight: Font.Bold

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../.."
 import "../../functions"
@@ -83,7 +84,7 @@ Item {
                     visible: root.compact
                     spacing: 4
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.preferredWidth: 18
                         Layout.preferredHeight: 18
                         radius: Appearance.rounding.full
@@ -124,7 +125,7 @@ Item {
                         spacing: 4
 
                         // Badge / Icon
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             Layout.preferredWidth: 20
                             Layout.preferredHeight: 20
                             radius: Appearance.rounding.full

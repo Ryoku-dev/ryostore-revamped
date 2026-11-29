@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../island/core"
@@ -39,7 +40,7 @@ Item {
         id: timerState
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: Appearance.rounding.full
         color: Appearance.colors.colPrimaryContainer
@@ -142,7 +143,7 @@ Item {
                 color: Appearance.colors.colOnPrimaryContainer
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: readout.badgeCount > 1
                 Layout.alignment: Qt.AlignVCenter
                 implicitWidth: 18

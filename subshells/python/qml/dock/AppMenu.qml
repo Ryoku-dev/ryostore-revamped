@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Shapes
@@ -232,12 +233,12 @@ PanelWindow {
                 anchors.top: parent.top
                 spacing: dockAppMenuWindow.s(4)
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.preferredHeight: dockAppMenuWindow.s(32) + dockAppMenuWindow.s(8)
                     color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
                     radius: dockAppMenuWindow.cornerRadius
-                    clip: true
+                    clipContent: true
 
                     WallpaperBlur {
                         z: -1
@@ -283,7 +284,7 @@ PanelWindow {
                             visible: status === Image.Ready
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             visible: dockAppMenuWindow.hasWindows
                             anchors.right: parent.right
                             anchors.rightMargin: dockAppMenuWindow.s(8)
@@ -305,13 +306,13 @@ PanelWindow {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: dockAppMenuWindow.hasWindows
                     Layout.fillWidth: true
                     Layout.preferredHeight: windowsCol.implicitHeight + dockAppMenuWindow.s(8)
                     color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
                     radius: dockAppMenuWindow.cornerRadius
-                    clip: true
+                    clipContent: true
 
                     WallpaperBlur {
                         z: -1
@@ -398,12 +399,12 @@ PanelWindow {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.preferredHeight: actionsCol.implicitHeight + dockAppMenuWindow.s(8)
                     color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
                     radius: dockAppMenuWindow.cornerRadius
-                    clip: true
+                    clipContent: true
 
                     WallpaperBlur {
                         z: -1

@@ -1,6 +1,7 @@
 import stage.modules.common as PlatformSoundSettings
 import stage.services as PlatformSounds
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
@@ -92,7 +93,7 @@ Item {
             Repeater {
                 model: subPageRoot.customizableEvents
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: customRow
                     required property var modelData
                     readonly property string customPath: PlatformSoundSettings.Config.options.sounds.custom[modelData.key] ?? ""

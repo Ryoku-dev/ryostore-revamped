@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../shared/common"
 
@@ -29,7 +30,7 @@ Item {
         Repeater {
             model: 3
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 required property int index
 
                 Layout.fillWidth: true
@@ -42,7 +43,7 @@ Item {
                     anchors.margins: Appearance.rounding.large
                     spacing: Appearance.rounding.small
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.preferredWidth: parent.width * (index === 0 ? 0.34 : 0.48)
                         Layout.preferredHeight: Appearance.font.pixelSize.normal
                         radius: Appearance.rounding.small
@@ -56,7 +57,7 @@ Item {
                     Repeater {
                         model: 2
 
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             Layout.fillWidth: true
                             Layout.preferredHeight: Appearance.font.pixelSize.small
                             radius: Appearance.rounding.small

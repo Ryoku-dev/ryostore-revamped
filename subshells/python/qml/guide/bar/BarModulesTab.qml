@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../"
@@ -36,7 +37,7 @@ BarModulesSettings {
             active: parent.moving || parent.movingVertically
             width: rootObj.s(4)
             policy: ScrollBar.AsNeeded
-            contentItem: Rectangle {
+            contentItem: HyperionShape.StyleRect {
                 implicitWidth: rootObj.s(4)
                 radius: rootObj.s(2)
                 color: ThemeBackend.surface2

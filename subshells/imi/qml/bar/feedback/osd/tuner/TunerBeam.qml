@@ -1,4 +1,5 @@
 import QtQuick
+import shell.services as AuditTheme
 
 /**
  * The Tuner's fixed marker: a thin line of light through the tick band, soft sideways and
@@ -7,7 +8,7 @@ import QtQuick
 Canvas {
     id: root
 
-    property color color: "white"
+    property color color: AuditTheme.Theme.primary
 
     onColorChanged: root.requestPaint()
     onWidthChanged: root.requestPaint()

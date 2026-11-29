@@ -20,7 +20,7 @@ Singleton {
 
     Process {
         command: ["sh", "-c", "dev=$(ls /sys/class/backlight 2>/dev/null | head -n1); [ -n \"$dev\" ] || exit 0; max=$(cat /sys/class/backlight/$dev/max_brightness); last=\"\"; while true; do val=$(cat /sys/class/backlight/$dev/brightness); if [ \"$val\" != \"$last\" ]; then echo \"$(( val * 100 / max ))\"; last=\"$val\"; fi; sleep 1; done"]
-        running: true
+        running: Runtime.barUsers > 0 && (true)
         stdout: SplitParser {
             onRead: (line) => {
                 var pct = parseInt(line.trim(), 10);

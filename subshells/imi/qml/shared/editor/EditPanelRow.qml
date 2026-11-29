@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell.Widgets
 import "../common"
@@ -212,7 +213,7 @@ EditDragArea {
 
         // The circle. It is what makes a run of rows read as a list of things
         // rather than as a stack of labels.
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignVCenter
             visible: root.symbol !== "" || root.iconSource !== ""
             implicitWidth: root.iconBoxSize
@@ -359,7 +360,7 @@ EditDragArea {
         }
     }
 
-    component StepButton: Rectangle {
+    component StepButton: HyperionShape.StyleRect {
         id: step
         property string symbol: ""
         signal triggered()

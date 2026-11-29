@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../../shared/services"
@@ -103,7 +104,7 @@ Item {
             }
 
             // Total Docker RAM usage pill
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: DockerService.dockerRunning && DockerService.totalMemoryMb > 0
                 radius: Appearance.rounding.full
                 color: Qt.rgba(Appearance.colors.colPrimary.r, Appearance.colors.colPrimary.g, Appearance.colors.colPrimary.b, 0.12)
@@ -213,7 +214,7 @@ Item {
             implicitHeight: 90
             visible: !DockerService.isLoading && (!DockerService.dockerAvailable || DockerService.containers.length === 0)
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: Appearance.rounding.large
                 color: Appearance.colors.colSurfaceContainerHigh
@@ -411,7 +412,7 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
 
                 // ── Main Card ────────────────────────────────────────────────
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: itemRect
                     width: card.actionPanelOpen ? 185 : cardWrapper.width
                     height: 60
@@ -480,7 +481,7 @@ Item {
                                 }
 
                                 // Uptime pill (hidden when action panel is open)
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     visible: (card.containerData?.isRunning ?? false) && !card.actionPanelOpen
                                     radius: Appearance.rounding.full
                                     color: card.containerData?.isRunning ? Qt.rgba(Appearance.m3colors.m3onPrimary.r, Appearance.m3colors.m3onPrimary.g, Appearance.m3colors.m3onPrimary.b, 0.15) : Qt.rgba(Appearance.colors.colOnLayer1.r, Appearance.colors.colOnLayer1.g, Appearance.colors.colOnLayer1.b, 0.07)
@@ -515,7 +516,7 @@ Item {
                                 visible: !card.actionPanelOpen
 
                                 // Image name chip
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     radius: Appearance.rounding.full
                                     color: card.containerData?.isRunning ? Qt.rgba(Appearance.m3colors.m3onPrimary.r, Appearance.m3colors.m3onPrimary.g, Appearance.m3colors.m3onPrimary.b, 0.12) : Qt.rgba(Appearance.colors.colOnLayer1.r, Appearance.colors.colOnLayer1.g, Appearance.colors.colOnLayer1.b, 0.07)
                                     implicitHeight: 14
@@ -549,7 +550,7 @@ Item {
                                             DockerService.openInBrowser(modelData.hostPort);
                                         }
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             anchors.fill: parent
                                             radius: Appearance.rounding.full
                                             color: portMouseArea.containsMouse ? (card.containerData?.isRunning ? Qt.rgba(Appearance.m3colors.m3onPrimary.r, Appearance.m3colors.m3onPrimary.g, Appearance.m3colors.m3onPrimary.b, 0.22) : Appearance.colors.colPrimaryContainerHover) : (card.containerData?.isRunning ? Qt.rgba(Appearance.m3colors.m3onPrimary.r, Appearance.m3colors.m3onPrimary.g, Appearance.m3colors.m3onPrimary.b, 0.12) : Appearance.colors.colPrimaryContainer)

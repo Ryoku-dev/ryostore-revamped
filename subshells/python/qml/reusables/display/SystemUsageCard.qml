@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../"
 import "../"
@@ -107,7 +108,7 @@ Item {
 
 
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.topMargin: root.s(2)
         anchors.bottomMargin: -root.s(2)
@@ -116,7 +117,7 @@ Item {
         visible: root.hasShadow
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.cardRadius
         color: cardGlass.active ? "transparent" : Qt.alpha(root.colorBase, root.bgOpacity)
@@ -141,7 +142,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.cardRadius
         color: "transparent"

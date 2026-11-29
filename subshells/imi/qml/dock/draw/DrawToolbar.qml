@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -27,7 +28,7 @@ import ".."
  * The ink controls are shared with the Notes sketch editor, which sets none of the
  * `show*` flags and gets the plain pen tray it always had.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     /// Host buttons, appended after the shared controls.
@@ -319,7 +320,7 @@ Rectangle {
 
         // ── Ink ─────────────────────────────────────────────────────────────
         // On a pill of their own, one step up the surface ladder.
-        Rectangle {
+        HyperionShape.StyleRect {
             id: inksPill
             readonly property bool wanted: root.full && root.palette.length > 0
             visible: wanted && root.level < 2
@@ -411,7 +412,7 @@ Rectangle {
             onClicked: root.inkMenuRequested(inkButton)
 
             contentItem: Item {
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.centerIn: parent
                     width: 26
                     height: 26
@@ -663,7 +664,7 @@ Rectangle {
 
     // Confirmation of a save, and the reason a save failed. Outside the tray: a line
     // that comes and goes inside it would move every control.
-    Rectangle {
+    HyperionShape.StyleRect {
         x: root.vertical ? (root.x > 200 ? -width - 8 : root.width + 8) : (root.width - width) / 2
         y: root.vertical ? (root.height - height) / 2 : root.height + 6
         visible: root.statusText.length > 0

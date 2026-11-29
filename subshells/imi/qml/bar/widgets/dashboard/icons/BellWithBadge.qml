@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../.."
 import "../../../../shared/services"
 import "../../../../shared/common"
@@ -35,7 +36,7 @@ Item {
         silent: root.silent
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: notifPing
         visible: !Notifications.silent && Notifications.unread > 0
         anchors {

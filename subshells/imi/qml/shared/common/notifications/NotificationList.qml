@@ -3,6 +3,7 @@ import "../animations"
 import "../widgets"
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -156,7 +157,7 @@ Item {
             // and is released by QML otherwise.
             layer.enabled: visible && Appearance.rounding.normal > 0
             layer.effect: OpacityMask {
-                maskSource: Rectangle {
+                maskSource: HyperionShape.StyleRect {
                     width: listview.width
                     height: listview.height
                     radius: Appearance.rounding.normal

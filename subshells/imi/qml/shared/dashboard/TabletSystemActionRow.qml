@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 
@@ -42,7 +43,7 @@ Item {
         }
 
         // ── Profile picture (display only) ──────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             id: profileCircle
             Layout.preferredWidth: root.circleSize
             Layout.preferredHeight: root.circleSize
@@ -64,7 +65,7 @@ Item {
                 layer.enabled: true
                 visible: false
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: Appearance.rounding.full
                     color: "black"

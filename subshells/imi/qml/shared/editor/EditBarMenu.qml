@@ -4,6 +4,7 @@ import "../common"
 import "../common/widgets"
 import "../menus"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 /**
@@ -16,7 +17,7 @@ import QtQuick.Layouts
  * "editBar" in ContextMenus, with the same compact style and motion as every
  * other menu.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property var controller: null

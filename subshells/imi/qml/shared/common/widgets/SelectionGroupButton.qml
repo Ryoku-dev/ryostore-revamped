@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -53,7 +54,7 @@ GroupButton {
 
         Component {
             id: rectangleShapeComp
-            Rectangle {
+            HyperionShape.StyleRect {
                 implicitWidth: Appearance.font.pixelSize.larger
                 implicitHeight: Appearance.font.pixelSize.larger
                 radius: Math.min(implicitWidth / 2, Appearance.rounding.windowRounding > 0 ? 4 : 0)

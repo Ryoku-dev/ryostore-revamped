@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import stage.modules.common
@@ -251,7 +252,7 @@ StyledFlickable {
 
             Repeater {
                 model: root.iiShapes
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: shapeChip
                     required property string modelData
                     readonly property bool current: root.designCfg("shapeMask", "Circle") === modelData
@@ -464,7 +465,7 @@ StyledFlickable {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: saveLayout
                 function save() {
                     const name = presetName.text.trim();

@@ -1,0 +1,25 @@
+module tansu.shared.services
+singleton BarLayoutService 1.0 BarLayoutService.qml
+singleton BarPositionService 1.0 BarPositionService.qml
+singleton BarStyleService 1.0 BarStyleService.qml
+BatterySource 1.0 BatterySource.qml
+singleton DiscordVoiceService 1.0 DiscordVoiceService.qml
+singleton GameModeService 1.0 GameModeService.qml
+singleton LyricsService 1.0 LyricsService.qml
+MediaSource 1.0 MediaSource.qml
+NotificationSource 1.0 NotificationSource.qml
+singleton PackageUpdatesService 1.0 PackageUpdatesService.qml
+singleton PopupHandoff 1.0 PopupHandoff.qml
+singleton PowerBusyService 1.0 PowerBusyService.qml
+singleton PrivacyService 1.0 PrivacyService.qml
+QuickSource 1.0 QuickSource.qml
+ResourceSource 1.0 ResourceSource.qml
+singleton SettingsService 1.0 SettingsService.qml
+singleton ShellScale 1.0 ShellScale.qml
+singleton StatusIconsService 1.0 StatusIconsService.qml
+singleton ThemeService 1.0 ThemeService.qml
+TraySource 1.0 TraySource.qml
+singleton WallpaperService 1.0 WallpaperService.qml
+WeatherSource 1.0 WeatherSource.qml
+singleton PhoneLink 1.0 PhoneLink.qml
+MediaTap 1.0 MediaTap.qml

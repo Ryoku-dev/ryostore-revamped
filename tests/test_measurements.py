@@ -194,7 +194,7 @@ class RegistryTests(unittest.TestCase):
         self.item = self.root / "barstyles/thin-bar"
         shutil.copytree(REPO_ROOT / "templates/barstyle", self.item)
         toml = self.item / "item.toml"
-        toml.write_text(toml.read_text().replace('id = "example-barstyle"', 'id = "thin-bar"'))
+        toml.write_text(toml.read_text().replace('listed = false\n', '').replace('standaloneBar = true\n', '').replace('id = "example-barstyle"', 'id = "thin-bar"'))
 
     def tearDown(self) -> None:
         self.temp.cleanup()

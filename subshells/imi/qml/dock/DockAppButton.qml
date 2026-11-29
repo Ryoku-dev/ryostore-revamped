@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 
 import "../shared/common/functions"
 import "../shared/editor"
@@ -141,7 +142,7 @@ DockButton {
         width: root.buttonSize
         height: root.buttonSize
         sourceComponent: Item {
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: Appearance.rounding.normal
                 visible: root.editPinned

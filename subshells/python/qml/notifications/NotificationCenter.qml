@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -96,12 +97,12 @@ Item {
         event.accepted = true;
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: sidebarPanel
         anchors.fill: parent
         color: ThemeBackend.faded(ThemeBackend.base)
         radius: ThemeBackend.borderRadius
-        clip: true
+        clipContent: true
         opacity: root.introContent
 
         Rectangle {

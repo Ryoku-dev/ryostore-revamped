@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../services"
 import "../.."
 import "../../widgets"
@@ -51,7 +52,7 @@ Item {
     }
     onPeekingChanged: badge.fill = badge.peeking ? 1 : (badge.arming ? badge.fill : 0)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: width / 2
         color: Appearance.colors.colLayer0

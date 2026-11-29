@@ -5,6 +5,7 @@ import "../../shared/common/widgets"
 import "../../shared/common/functions"
 import "../../shared/clock"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -252,7 +253,7 @@ ColumnLayout {
         Repeater {
             model: root.values
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: chip
                 required property string modelData
                 required property int index
@@ -305,7 +306,7 @@ ColumnLayout {
         Layout.fillWidth: true
         spacing: ClockStyle.gapTiny + 2
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: 40
             radius: ClockStyle.radiusSmall
@@ -428,7 +429,7 @@ ColumnLayout {
                     }
                 }
 
-                background: Rectangle {
+                background: HyperionShape.StyleRect {
                     radius: ClockStyle.radiusLarge
                     color: ClockStyle.colSheet
 

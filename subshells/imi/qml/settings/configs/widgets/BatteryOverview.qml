@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -38,7 +39,7 @@ ColumnLayout {
         return Translation.tr("%1 remaining").arg(duration);
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: heroLayout.implicitHeight + 32
         radius: Appearance.rounding.large
@@ -116,7 +117,7 @@ ColumnLayout {
         columnSpacing: 8
         rowSpacing: 8
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: Battery.health > 0
             Layout.fillWidth: true
             implicitHeight: 72
@@ -154,7 +155,7 @@ ColumnLayout {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: Battery.cycles >= 0
             Layout.fillWidth: true
             implicitHeight: 72
@@ -192,7 +193,7 @@ ColumnLayout {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: Math.abs(Battery.energyRate) > 0.01
             Layout.fillWidth: true
             implicitHeight: 72
@@ -230,7 +231,7 @@ ColumnLayout {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: Battery.chargeLimitActive
             Layout.fillWidth: true
             implicitHeight: 72

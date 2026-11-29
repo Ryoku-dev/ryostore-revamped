@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/functions"
@@ -98,7 +99,7 @@ MouseArea {
                 ? temperatureText.implicitWidth + Appearance.sizes.elevationMargin * 1.6
                 : root.thickness
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 visible: !root.bare
                 radius: Appearance.rounding.full

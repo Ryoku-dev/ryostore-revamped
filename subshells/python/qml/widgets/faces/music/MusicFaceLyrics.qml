@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell
@@ -224,12 +225,12 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgContainer
         anchors.fill: parent
         color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: root.widgetRadius
-        clip: true
+        clipContent: true
 
         WallpaperBlur {
             z: -1
@@ -298,7 +299,7 @@ Item {
             lineHeight: Math.max(Scaler.s(18), root.baseActiveFont * 1.4)
             lineSpacing: Math.max(Scaler.s(2), root.baseActiveFont * 0.25)
             activeLineColor: root.activeLineColor
-            inactiveLineColor: ThemeBackend.text || "#cdd6f4"
+            inactiveLineColor: ThemeBackend.text
             fontFamily: ThemeBackend.fontFamily
         }
 

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -15,7 +16,7 @@ AnkiSheet {
     title: Translation.tr("AnkiWeb")
     subtitle: Anki.username
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: infoColumn.implicitHeight + ClockStyle.gapLarge * 2
         radius: Appearance.rounding.small

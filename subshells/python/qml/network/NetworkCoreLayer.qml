@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import QtQuick.Window
@@ -82,7 +84,7 @@ Item {
                 Behavior on shadowOpacity { enabled: window.visible; NumberAnimation { duration: 600 } }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: centralCore
                 anchors.fill: parent
                 radius: width / 2
@@ -149,10 +151,10 @@ Item {
                     Behavior on tintAmount { NumberAnimation { duration: 250 } }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: parent.radius
-                    color: "#ffffff"
+                    color: AuditTheme.Theme.onSurface
                     visible: !coreGlass.active
                     opacity: centralCore.flashOpacity
                     PropertyAnimation on opacity { id: coreFlashAnim; to: 0; duration: 500; easing.type: Easing.OutExpo }
@@ -313,7 +315,7 @@ Item {
                             color: coreGlass.active ? ThemeBackend.text : ThemeBackend.crust; text: window.pendingWifiSsid; elide: Text.ElideRight
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             Layout.alignment: Qt.AlignHCenter
                             Layout.preferredWidth: pwdLayer.width - window.s(30); height: window.s(32)
                             radius: ThemeBackend.borderRadius
@@ -385,7 +387,7 @@ Item {
                             id: coreStatusText
                             Layout.alignment: Qt.AlignHCenter
                             font.family: ThemeBackend.fontFamily; font.weight: Font.Bold; font.pixelSize: window.s(10)
-                            color: isMyDisconnecting ? ThemeBackend.overlay1 : (coreGlass.active ? Qt.alpha(ThemeBackend.text, coreMa.containsMouse ? 1.0 : 0.7) : (coreMa.containsMouse ? ThemeBackend.crust : "#99000000"))
+                            color: isMyDisconnecting ? ThemeBackend.overlay1 : (coreGlass.active ? Qt.alpha(ThemeBackend.text, coreMa.containsMouse ? 1.0 : 0.7) : (coreMa.containsMouse ? ThemeBackend.crust : ThemeBackend.text))
                             text: isMyDisconnecting ? (I18n.t("network.status.disconnecting") || "Disconnecting...") : (centralCore.disconnectFill > 0.01 ? (I18n.t("network.status.hold") || "Hold to Disconnect") : (I18n.t("network.status.connected") || "Connected"))
                             Behavior on color { enabled: window.visible; ColorAnimation { duration: 250 } }
                         }

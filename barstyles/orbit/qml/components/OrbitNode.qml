@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import shell.services
 import shell.barkit as Pill
@@ -60,7 +61,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         anchors.centerIn: parent
         width: parent.width
         height: 28

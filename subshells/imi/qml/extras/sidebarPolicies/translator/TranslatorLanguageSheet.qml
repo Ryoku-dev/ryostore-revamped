@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -151,7 +152,7 @@ Rectangle {
         }
 
         // ── Search ──────────────────────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: ClockStyle.rowHeight
             radius: ClockStyle.pill(ClockStyle.rowHeight)
@@ -224,7 +225,7 @@ Rectangle {
         // ── List ────────────────────────────────────────────────────────
         // The settings sidebar's scheme: rows scroll under rounded corners — painted
         // corner pieces over an opaque page, a layer mask only when it is translucent.
-        Rectangle {
+        HyperionShape.StyleRect {
             id: listContainer
             Layout.fillWidth: true
             Layout.fillHeight: true

@@ -28,8 +28,8 @@ Item {
     width: plText.implicitWidth + 32; height: 28
     GGlass { controller: pl.controller; anchors.fill: parent; gx: pl.gx; cornerR: 14; thickness: 14; strengthMul: 0.6; shadowAmt: 0; flatInner: 1 }
     MacParts.CornerBorder { z: 2; anchors.fill: parent; cornerR: 14; dark: pl.gx.dark; tint: pl.gx.borderTint; amount: pl.gx.borderAmount; lineW: 0.8 }
-    Rectangle {
-        anchors.fill: parent; radius: 14
+    BarKit.StyleRect {
+        anchors.fill: parent; radius: Shell.Theme.designRadius(14, Shell.Theme.cuts.mid)
         color: pla.containsMouse ? (pl.t.dark ? Qt.rgba(1, 1, 1, 0.04) : Qt.rgba(1, 1, 1, 0.09)) : Qt.rgba(1, 1, 1, 0)
     }
     Text {

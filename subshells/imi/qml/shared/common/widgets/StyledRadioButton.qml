@@ -3,6 +3,7 @@ import "."
 import "../../services"
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell.Widgets
@@ -13,8 +14,8 @@ RadioButton {
     padding: 4
     implicitHeight: contentItem.implicitHeight + padding * 2
     property string description
-    property color activeColor: Appearance?.colors.colPrimary ?? "#685496"
-    property color inactiveColor: Appearance?.m3colors.m3onSurfaceVariant ?? "#45464F"
+    property color activeColor: Appearance.m3colors.m3primary
+    property color inactiveColor: Appearance.m3colors.m3onSurfaceVariant
 
     PointingHandInteraction {}
 
@@ -24,7 +25,7 @@ RadioButton {
         id: contentItem
         Layout.fillWidth: true
         spacing: 12
-        Rectangle {
+        HyperionShape.StyleRect {
             id: radio
             Layout.fillWidth: false
             Layout.alignment: Qt.AlignVCenter
@@ -36,7 +37,7 @@ RadioButton {
             color: "transparent"
 
             // Checked indicator
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.centerIn: parent
                 width: checked ? 10 : 4
                 height: checked ? 10 : 4
@@ -57,7 +58,7 @@ RadioButton {
             }
 
             // Hover
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.centerIn: parent
                 width: root.hovered ? 40 : 20
                 height: root.hovered ? 40 : 20

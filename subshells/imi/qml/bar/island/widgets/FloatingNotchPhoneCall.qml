@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import "../../.."
@@ -37,8 +39,8 @@ Item {
     readonly property string callerName: root.sample ? root.sample.displayName : PhoneCallService.displayName
     readonly property string avatarPath: root.sample ? root.sample.avatarPath : PhoneCallService.avatarPath
 
-    readonly property color acceptColor: "#34C759"
-    readonly property color declineColor: "#FF453A"
+    readonly property color acceptColor: AuditTheme.Theme.primary
+    readonly property color declineColor: AuditTheme.Theme.error
 
     // ── Ringing and in progress ──────────────────────────────────────────────
     RowLayout {
@@ -54,7 +56,7 @@ Item {
             implicitWidth: Math.min(48, root.height - 20)
             implicitHeight: implicitWidth
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: width / 2
                 color: Appearance.colors.colLayer2
@@ -177,7 +179,7 @@ Item {
         id: button
         required property string iconName
         required property color fillColor
-        property color glyphColor: "#FFFFFF"
+        property color glyphColor: AuditTheme.Theme.onPrimary
         signal triggered()
 
         Layout.alignment: Qt.AlignVCenter

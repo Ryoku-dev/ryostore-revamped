@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -167,7 +168,7 @@ Item {
         model: root.lapCount
         boundsBehavior: Flickable.StopAtBounds
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: lap
             required property int index
             readonly property int lapIndex: root.lapCount - 1 - lap.index
@@ -237,7 +238,7 @@ Item {
         }
     }
 
-    component LapsPane: Rectangle {
+    component LapsPane: HyperionShape.StyleRect {
         radius: ClockStyle.radiusLarge
         color: ClockStyle.colPane
 
@@ -275,7 +276,7 @@ Item {
         }
     }
 
-    component Stage: Rectangle {
+    component Stage: HyperionShape.StyleRect {
         radius: ClockStyle.radiusLarge
         color: ClockStyle.colPane
 

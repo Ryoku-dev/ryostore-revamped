@@ -7,6 +7,7 @@ import "../.."
 import "../../animations"
 import "../../widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -152,7 +153,7 @@ Item {
     Component {
         id: countdownItemDelegate
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: countdownItem
             required property var modelData
             required property int index
@@ -175,7 +176,7 @@ Item {
             color: countdownItem.done ? Appearance.colors.colErrorContainer
                 : (countdownList && countdownList.currentIndex === countdownItem.index) ? Appearance.colors.colLayer2Hover : Appearance.colors.colLayer2
 
-            Rectangle { // Remaining-time fill
+            HyperionShape.StyleRect { // Remaining-time fill
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.bottom: parent.bottom

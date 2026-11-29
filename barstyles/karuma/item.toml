@@ -1,6 +1,6 @@
 id = "karuma"
 name = "Karuma"
-version = "1.0.2"
+version = "1.1.0"
 summary = "Paper-and-ink adaptive bar"
 description = "A configurable Ryoku bar with a paper-and-ink surface, movable modules, kanji workspaces, media and tray integration, quick settings, profiles, and an adaptive side rail."
 license = "MIT"
@@ -12,8 +12,20 @@ surface = "#1c1713"
 preview = "preview.webp"
 official = false
 
+downloadPaused = true
+downloadPauseReason = "karuma v2 migration awaits fresh resource measurements and owner testing."
+
+screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/quick.webp", "screenshots/settings.webp"]
+
 [shell]
-entry = "qml/Scene.qml"
+standaloneBar = true
+barScreenshots = ["screenshots/bar.webp", "screenshots/quick.webp", "screenshots/settings.webp"]
+entry = "qml/bar/Main.qml"
 frameHost = "each"
 owns = []
 modules = []
+
+[shell.settings]
+ipc = "karuma"
+call = "openSettings"
+args = []

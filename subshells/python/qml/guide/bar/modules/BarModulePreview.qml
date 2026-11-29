@@ -1,9 +1,10 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../"
 import "../../../reusables"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: box
     required property var tab
     readonly property var rootObj: tab.rootObj
@@ -30,7 +31,7 @@ Rectangle {
     implicitHeight: rootObj.s(tab.isSideBar ? sideHeight : 72)
     radius: ThemeBackend.borderRadius
     color: ThemeBackend.glassActive ? ThemeBackend.faded(ThemeBackend.base) : Qt.darker(ThemeBackend.mantle, 1.1)
-    clip: true
+    clipContent: true
 
     WallpaperBlur {
         z: -1

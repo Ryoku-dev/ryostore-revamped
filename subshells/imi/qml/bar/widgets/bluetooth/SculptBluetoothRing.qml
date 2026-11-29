@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import "../../../shared/common"
 import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
@@ -34,7 +36,7 @@ Item {
     implicitWidth: root.vertical ? root.thickness : layout.implicitWidth
     implicitHeight: root.vertical ? layout.implicitHeight : root.thickness
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         anchors.margins: -2
         radius: Math.min(width, height) / 2
@@ -87,13 +89,13 @@ Item {
             }
 
             // Several devices: their count, tucked on the ring.
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.deviceCount > 1
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 width: 12
                 height: 12
-                radius: 6
+                radius: HyperionTheme.Theme.designRadius(6, HyperionTheme.Theme.cuts.small)
                 color: root.tones.colBackground
 
                 StyledText {

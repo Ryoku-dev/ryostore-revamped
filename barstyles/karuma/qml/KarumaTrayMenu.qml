@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -107,7 +108,7 @@ PopupWindow {
                 height: visible ? win.px(30) : 0
                 implicitWidth: win.px(10) + backGlyph.implicitWidth + win.px(8) + backText.implicitWidth + win.px(10)
 
-                Rectangle {
+                Style.StyleRect {
                     anchors.fill: parent
                     radius: win.px(win.pal.radiusS + 2)
                     color: backArea.pressed ? win.pal.press : (backArea.containsMouse ? win.pal.hover : "transparent")
@@ -191,7 +192,7 @@ PopupWindow {
         }
 
         // Hover / press plate.
-        Rectangle {
+        Style.StyleRect {
             visible: !row.isSep
             anchors.fill: parent
             radius: win.px(win.pal.radiusS + 2)

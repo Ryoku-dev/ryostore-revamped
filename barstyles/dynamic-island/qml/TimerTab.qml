@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
@@ -15,7 +16,7 @@ RowLayout {
     Behavior on shownFrac { enabled: !root.sw; NumberAnimation { duration: 950 } }
     readonly property color ringColor: sw ? Theme.green : Theme.orange
 
-    component Pill: Rectangle {
+    component Pill: Style.StyleRect {
         id: pill
         property string label: ""
         property color tint: Theme.fill2
@@ -86,19 +87,19 @@ RowLayout {
         spacing: 10
 
         // Segmented Timer / Stopwatch switch
-        Rectangle {
+        Style.StyleRect {
             id: seg
             Layout.fillWidth: true
             implicitHeight: 34
             radius: 17
             color: Theme.fill
-            Rectangle {
+            Style.StyleRect {
                 y: 3
                 width: seg.width / 2 - 4
                 height: 28
                 radius: 14
                 x: root.sw ? seg.width / 2 + 1 : 3
-                color: (Theme.dark ? Qt.rgba(1, 1, 1, 0.2) : "#ffffff")
+                color: (Theme.dark ? Qt.rgba(1, 1, 1, 0.2) : Theme.fg)
                 Behavior on x { SpringAnimation { spring: 5; damping: 0.38 } }
             }
             Row {
@@ -133,7 +134,7 @@ RowLayout {
             columnSpacing: 6
             Repeater {
                 model: [60, 300, 600, 900, 1500, 2700]
-                Rectangle {
+                Style.StyleRect {
                     id: preset
                     required property int modelData
                     Layout.fillWidth: true
@@ -164,7 +165,7 @@ RowLayout {
             Pill {
                 tint: root.sw ? (Hub.swRunning ? Theme.alpha(Theme.red, 0.25) : Theme.alpha(Theme.green, 0.25))
                               : (Hub.timerRunning ? Theme.alpha(Theme.orange, 0.25) : Theme.orange)
-                textColor: !root.sw && !Hub.timerRunning ? "#000000" : root.sw ? (Hub.swRunning ? Theme.red : Theme.green) : Theme.orange
+                textColor: !root.sw && !Hub.timerRunning ? Theme.accentText : root.sw ? (Hub.swRunning ? Theme.red : Theme.green) : Theme.orange
                 label: root.sw ? (Hub.swRunning ? "Stop" : (Hub.swElapsed > 0 ? "Resume" : "Start"))
                                : (Hub.timerRunning ? "Pause" : (Hub.timerLeft > 0 ? "Resume" : "Start"))
                 onClicked: root.sw ? Hub.swToggle() : Hub.timerToggle()

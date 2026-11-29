@@ -1,5 +1,6 @@
 import shell.services as Ryoku
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -93,7 +94,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: shadowRect
         anchors.fill: parent
         anchors.topMargin: root.s(2)
@@ -103,12 +104,12 @@ Item {
         visible: root.hasShadow && !ThemeBackend.glassActive
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgRect
         anchors.fill: parent
         radius: root.cornerRadius
         color: bgGlass.active ? "transparent" : root.baseColor
-        clip: true
+        clipContent: true
 
         GlassFill {
             id: bgGlass
@@ -129,7 +130,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.cornerRadius
         color: "transparent"
@@ -266,7 +267,7 @@ Item {
                     active: notifList.moving || notifList.movingVertically
                     width: root.s(4)
                     policy: ScrollBar.AsNeeded
-                    contentItem: Rectangle { implicitWidth: root.s(4); radius: root.s(2); color: ThemeBackend.liquidGlass ? Qt.alpha(ThemeBackend.text, 0.45) : ThemeBackend.surface2 }
+                    contentItem: HyperionShape.StyleRect { implicitWidth: root.s(4); radius: root.s(2); color: ThemeBackend.liquidGlass ? Qt.alpha(ThemeBackend.text, 0.45) : ThemeBackend.surface2 }
                 }
 
                 add: Transition {
@@ -476,7 +477,7 @@ Item {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: root.s(60)
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: groupUnderShadow
                                     visible: !ThemeBackend.glassActive && !groupWrapper.isExpanded && groupWrapper.memberCount > 1
                                     anchors.fill: groupHeaderCard
@@ -488,7 +489,7 @@ Item {
                                     opacity: Math.max(0.0, 1.0 - groupWrapper.groupExpandProgress * 2.0)
                                 }
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: stackCard1
                                     visible: !groupWrapper.isExpanded && groupWrapper.memberCount > 1
                                     anchors.left: groupHeaderCard.left
@@ -513,7 +514,7 @@ Item {
                                     }
                                 }
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: groupCardShadow
                                     anchors.fill: groupHeaderCard
                                     anchors.topMargin: Math.max(0, groupWrapper.dragY * 0.4)
@@ -524,7 +525,7 @@ Item {
                                     z: -1
                                 }
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: groupHeaderCard
                                     anchors.fill: parent
                                     radius: root.cardRadius
@@ -533,7 +534,7 @@ Item {
                                     scale: (groupHeaderMa.pressed && !groupHeaderMa.draggingH && !groupHeaderMa.draggingV) ? 0.98 : 1.0
                                     Behavior on color { enabled: !groupHeaderMa.draggingH && !groupHeaderMa.draggingV; ColorAnimation { duration: 150 } }
                                     Behavior on scale { enabled: !groupHeaderMa.draggingH && !groupHeaderMa.draggingV; NumberAnimation { duration: 150; easing.type: Easing.OutQuint } }
-                                    clip: true
+                                    clipContent: true
 
                                     GlassFill {
                                         id: headerGlass
@@ -657,7 +658,7 @@ Item {
                                             Layout.preferredWidth: root.s(40)
                                             Layout.preferredHeight: root.s(40)
 
-                                            Rectangle {
+                                            HyperionShape.StyleRect {
                                                 anchors.fill: parent
                                                 radius: root.s(10)
                                                 color: groupIconGlass.active ? "transparent" : ThemeBackend.faded(ThemeBackend.surface2)
@@ -672,12 +673,12 @@ Item {
                                                 }
                                             }
 
-                                            Rectangle {
+                                            HyperionShape.StyleRect {
                                                 anchors.fill: parent
                                                 anchors.margins: root.s(5)
                                                 radius: root.s(5)
                                                 color: "transparent"
-                                                clip: true
+                                                clipContent: true
 
                                                 Text {
                                                     anchors.centerIn: parent
@@ -825,7 +826,7 @@ Item {
                                                 Layout.preferredWidth: Math.max(root.s(30), countText.implicitWidth + root.s(10))
                                                 Layout.preferredHeight: root.s(30)
 
-                                                Rectangle {
+                                                HyperionShape.StyleRect {
                                                     anchors.fill: parent
                                                     radius: root.s(8)
                                                     color: countGlass.active ? "transparent" : ThemeBackend.faded(ThemeBackend.surface2)
@@ -850,7 +851,7 @@ Item {
                                                     color: ThemeBackend.text
                                                 }
 
-                                                Rectangle {
+                                                HyperionShape.StyleRect {
                                                     width: root.s(8)
                                                     height: root.s(8)
                                                     radius: root.s(4)
@@ -907,7 +908,7 @@ Item {
                                         Layout.preferredWidth: root.s(14)
                                         Layout.fillHeight: true
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             anchors.horizontalCenter: parent.horizontalCenter
                                             anchors.top: parent.top
                                             anchors.bottom: parent.bottom

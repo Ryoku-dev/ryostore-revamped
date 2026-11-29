@@ -1,10 +1,11 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import ".."
 import "../widgets"
 
 // Unread notifications from an app, on the icon's top-right corner. Shared by
 // the dock and the desktop icons.
-Rectangle {
+HyperionShape.StyleRect {
     id: badge
 
     property int count: 0

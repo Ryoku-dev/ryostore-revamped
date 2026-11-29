@@ -4,6 +4,8 @@ import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 
@@ -256,7 +258,7 @@ StyledPopup {
         }
 
         // HERO CARD
-        Rectangle {
+        HyperionShape.StyleRect {
             id: batteryHero
             Layout.preferredWidth: 380
             Layout.preferredHeight: 220
@@ -432,18 +434,18 @@ StyledPopup {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 64
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: batteryTrack
                         anchors.fill: parent
-                        radius: 16
+                        radius: HyperionTheme.Theme.designRadius(16, HyperionTheme.Theme.cuts.mid)
                         color: ColorUtils.transparentize(Appearance.colors.colOnSurface, 0.9)
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: batteryFill
                         width: parent.width * Battery.percentage * batteryHero.animProgress
                         height: parent.height
-                        radius: 16
+                        radius: HyperionTheme.Theme.designRadius(16, HyperionTheme.Theme.cuts.mid)
                         color: root.heroGlowColor
 
                         SequentialAnimation {
@@ -453,12 +455,12 @@ StyledPopup {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: centerMarkerLine
                         width: 2
                         height: parent.height / 3
                         anchors.centerIn: parent
-                        radius: 1
+                        radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                         color: ColorUtils.transparentize(Appearance.colors.colOnSurfaceVariant, 0.9)
                         z: 1  // to stay above the fill
                     }
@@ -468,10 +470,10 @@ StyledPopup {
                         anchors.verticalCenter: parent.verticalCenter
                         x: batteryBarContainer.width * (Battery.chargeLimit / 100) - width / 2
                         z: 1  // to stay above the fill, same as the center marker
-                        sourceComponent: Rectangle {
+                        sourceComponent: HyperionShape.StyleRect {
                             implicitWidth: 2
                             implicitHeight: batteryBarContainer.height / 3
-                            radius: 1
+                            radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                             color: ColorUtils.transparentize(Appearance.colors.colOnSurfaceVariant, 0.9)
                         }
                     }
@@ -479,11 +481,11 @@ StyledPopup {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: divider
             Layout.fillWidth: true
             height: 2
-            radius: 1
+            radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
             color: Appearance.colors.colSurfaceContainerHighest
 
             opacity: 0.0
@@ -502,7 +504,7 @@ StyledPopup {
             rowSpacing: 12
             columnSpacing: 12
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: cellHealth
                 Layout.fillWidth: true
                 Layout.preferredHeight: 70
@@ -600,7 +602,7 @@ StyledPopup {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: cellWattage
                 Layout.fillWidth: true
                 Layout.preferredHeight: 70
@@ -698,7 +700,7 @@ StyledPopup {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: cellCycles
                 Layout.fillWidth: true
                 Layout.preferredHeight: 70
@@ -801,7 +803,7 @@ StyledPopup {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: cellStatus
                 Layout.fillWidth: true
                 Layout.preferredHeight: 70

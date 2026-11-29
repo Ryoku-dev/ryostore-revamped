@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import "kit/Routes.js" as Routes
@@ -34,7 +36,7 @@ Item {
         : 560
 
     // one route in the rail; a count on the right when the route carries one.
-    component NavItem: Rectangle {
+    component NavItem: Style.StyleRect {
         id: item
         required property var modelData
         property int count: -1
@@ -44,7 +46,7 @@ Item {
         x: rail.tk.gap
         height: rail.tk.navH
         radius: Tokens.radius
-        color: item.on ? Tokens.bone : (ma.containsMouse ? Tokens.tint5 : "transparent")
+        color: item.on ? PlatformStyle.Theme.inverseSurface : (ma.containsMouse ? PlatformStyle.Theme.frameBg : "transparent")
         Behavior on color { ColorAnimation { duration: Tokens.snap } }
 
         Row {
@@ -59,14 +61,14 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: item.on
                 text: "//"
-                color: Tokens.inkOnBoneDim
+                color: PlatformStyle.Theme.inverseOnSurface
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fMicro
             }
             UiText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: I18n.tr(item.modelData.label)
-                color: item.on ? Tokens.inkOnBone : Tokens.inkDim
+                color: item.on ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.ui
                 font.pixelSize: Tokens.fBody
                 font.weight: item.on ? Font.DemiBold : Font.Normal
@@ -81,14 +83,14 @@ Item {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: item.count >= 0
                 text: String(item.count)
-                color: item.on ? Tokens.inkOnBoneDim : Tokens.inkFaint
+                color: item.on ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fTiny
             }
             UiText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: UiPreferences.text(item.modelData.gloss || "", "")
-                color: item.on ? Tokens.inkOnBoneDim : Tokens.inkFaint
+                color: item.on ? PlatformStyle.Theme.inverseOnSurface : PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.jp
                 font.pixelSize: Tokens.fTiny
             }
@@ -121,14 +123,14 @@ Item {
             UiText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: UiPreferences.brandMark("\u529b")
-                color: Tokens.sun
+                color: PlatformStyle.Theme.primary
                 font.family: Tokens.jp
                 font.pixelSize: Tokens.fBody
             }
             UiText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "RYOKU"
-                color: Tokens.ink
+                color: PlatformStyle.Theme.onSurface
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fMicro
                 font.letterSpacing: Tokens.trackMark
@@ -137,7 +139,7 @@ Item {
             UiText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: I18n.tr("QS BAR SETTINGS")
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fTiny
                 font.letterSpacing: Tokens.trackLabel
@@ -146,7 +148,7 @@ Item {
         Rectangle {
             anchors { bottom: parent.bottom; left: parent.left; right: parent.right }
             height: 1
-            color: Tokens.lineSoft
+            color: PlatformStyle.Theme.outlineVariant
         }
     }
 
@@ -173,7 +175,7 @@ Item {
                 anchors.leftMargin: rail.tk.gap * 2
                 anchors.rightMargin: rail.tk.gap * 2
                 height: 1
-                color: Tokens.lineSoft
+                color: PlatformStyle.Theme.outlineVariant
             }
             UiText {
                 id: partLabel
@@ -181,7 +183,7 @@ Item {
                 anchors.leftMargin: rail.tk.gap * 2
                 anchors.bottom: parent.bottom
                 text: I18n.tr("COMMUNITY")
-                color: Tokens.inkFaint
+                color: PlatformStyle.Theme.onSurfaceVariant
                 font.family: Tokens.mono
                 font.pixelSize: Tokens.fMicro
                 font.letterSpacing: Tokens.trackMark
@@ -197,6 +199,6 @@ Item {
     Rectangle {
         anchors { top: parent.top; bottom: parent.bottom; right: parent.right }
         width: 1
-        color: Tokens.lineSoft
+        color: PlatformStyle.Theme.outlineVariant
     }
 }

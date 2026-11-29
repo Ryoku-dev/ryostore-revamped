@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
@@ -57,17 +58,17 @@ GridLayout {
         precision: SystemClock.Seconds
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: clockCard
         Layout.fillWidth: true
         Layout.minimumWidth: root.columns === 2 ? 210 : 0
         implicitHeight: 166
         radius: Appearance.rounding.large
         color: Appearance.colors.colPrimaryContainer
-        clip: true
+        clipContent: true
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: clockCard.width
                 height: clockCard.height
                 radius: clockCard.radius
@@ -142,17 +143,17 @@ GridLayout {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: dateCard
         Layout.fillWidth: true
         Layout.minimumWidth: root.columns === 2 ? 210 : 0
         implicitHeight: 166
         radius: Appearance.rounding.large
         color: Appearance.colors.colTertiaryContainer
-        clip: true
+        clipContent: true
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: dateCard.width
                 height: dateCard.height
                 radius: dateCard.radius

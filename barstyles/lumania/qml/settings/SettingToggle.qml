@@ -1,3 +1,5 @@
+import shell.services as Platform
+import shell.barkit as Style
 import QtQuick
 
 Item {
@@ -6,8 +8,8 @@ Item {
   property string label: ""
   property bool checked: false
   property string fontFamily: ""
-  property color textColor: "#ffffff"
-  property color accentColor: "#ffffff"
+  property color textColor: Platform.Theme.onSurface
+  property color accentColor: Platform.Theme.onSurface
 
   signal toggled(bool checked)
 
@@ -22,7 +24,7 @@ Item {
     font.pixelSize: 12
   }
 
-  Rectangle {
+  Style.StyleRect {
     id: pill
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
@@ -37,7 +39,7 @@ Item {
       ColorAnimation { duration: 160 }
     }
 
-    Rectangle {
+    Style.StyleRect {
       width: 14
       height: 14
       radius: 7

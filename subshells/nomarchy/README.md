@@ -1,0 +1,58 @@
+# Nomarchy
+
+Nomarchy adapts the [Omarchy](https://github.com/basecamp/omarchy) quattro shell to Ryoku's compositor-neutral platform. It preserves the configurable bar, system panels, application/command menu, notifications, OSD, reminders and plugin host. Its public item ID remains `nomarchy`.
+
+Version 1.1.0 is a modular subshell. Choosing it in Desktop > Subshells sets `subshell = "nomarchy"` and applies its independent bar and `nomarchy` launcher preset. Choosing its bar alone changes `barStyle`. It supplies no dock, so its preset preserves the independently selected dock. Downloads remain paused for fresh resource measurements and owner testing; older records are unchanged.
+
+## Components and folders
+
+| Path | Responsibility |
+|---|---|
+| `qml/Scene.qml` | Full-choice notifications, OSD and the optional reminders/emoji/image-picker plugin panels. |
+| `qml/bar/Main.qml` | Independent bar, its plugin widgets and system panels. It does not own full-choice notification or OSD policy. |
+| `qml/bar/Settings.qml` | Explicit bar-settings menu, opened through `nomarchy settings`; it does not load the application launcher. |
+| `qml/launcher/Main.qml` | Independent searchable application/command menu with `show`, `hide`, `toggle` and `stateDump`. |
+| `qml/launcher/Preview.qml` | Service-free contribution preview. |
+| `qml/nomarchy/Runtime.qml` | Shared, reference-counted host and app library; one host when bar and full extras are selected together. |
+| `qml/Host.qml` | Plugin discovery, isolated plugin APIs, native IPC and lifecycle ownership. |
+| `qml/nomarchy/Commons/`, `qml/nomarchy/Ui/` | Shared item modules, imported as `nomarchy.Commons` and `nomarchy.Ui`. |
+| `qml/plugins/`, `qml/services/` | First-party plugins and their service APIs. |
+| `bin/` | Item-local Omarchy-compatible helpers, lifecycle hooks, safe preference migration and local command runner. |
+| `data/` | Default config/menu/templates and retained legacy theme assets. |
+| `tests/`, `screenshots/` | Contract, migration, packed and native tests; actual native media and provenance. |
+
+The full entry does not instantiate a bar or application menu. The bar's menu button requests Ryoku's selected launcher; choosing another launcher changes that button's destination. The standalone launcher only acquires the app library and private data preparation. Replacing the bar leaves full-choice notifications and OSD active, and teardown destroys the host's detached plugin services.
+
+Colours follow `shell.services.Theme` live. Ordinary kit surfaces use the platform's `StyleRect` and canonical logical cuts, adapting to Lithic, Material, Adwaita and Fluent. The old theme menu now opens Ryoku's global Style settings. Retained legacy theme files support helper compatibility; they do not select a separate desktop palette.
+
+## Private files and helper compatibility
+
+Configuration is under `$XDG_CONFIG_HOME/ryoku/subshells/nomarchy/`; state is under `$XDG_STATE_HOME/ryoku/subshells/nomarchy/`. `bin/migrate-settings` copies missing files from the legacy `omarchy/` directories in those roots, including missing children of existing directories. Canonical files always win and originals remain in place. The shipped `shell.json` is seeded only when absent. Existing daemon-owned `nomarchy.notifications` and `nomarchy.osd` switches retain their ownership keys.
+
+`OMARCHY_PATH` remains `${XDG_DATA_HOME:-$HOME/.local/share}/ryoku/nomarchy`, a compatibility root containing links into the unpacked item:
+
+| Compatibility path | Item source |
+|---|---|
+| `bin/` | `bin/` |
+| `config/`, `default/`, `themes/` | Corresponding `data/` directories |
+| `shell/shell.qml` | `qml/Host.qml` |
+| `shell/plugins/`, `shell/services/` | `qml/plugins/`, `qml/services/` |
+| `shell/Commons/`, `shell/Ui/` | Corresponding `qml/nomarchy/` modules |
+
+Each contribution runs `activate --prepare` once before reading its private files. This creates only its compatibility data and links. The source-local `run-local` wrapper supplies the item's helper PATH for commands launched by independent panels or menu entries, without relying on globally installed aliases.
+
+Full activation also exposes owned `omarchy` command links in `$XDG_BIN_HOME`; deactivation removes only links pointing into this item's compatibility root. No unowned executable is replaced. The legacy `palette` hook can export the wallpaper palette for command compatibility; QML reads the canonical live palette directly and does not require a generated theme to load.
+
+Third-party plugins keep their original files. `PluginRegistry` stages `qs.Commons` / `qs.Ui` imports as `nomarchy.*` in the item cache, and the existing platform compatibility check gates those plugins. Application and notification icons use Ryoku's file-backed resolver.
+
+## Verification and media
+
+[tests/README.md](tests/README.md) documents independent/full/mixed/switch/unload checks and private packed installation. [screenshots/README.md](screenshots/README.md) records native bar/audio/calendar, application menu/search, full/settings, notification and OSD captures, including source and image hashes.
+
+These checks run stock Quickshell with real compositor surfaces and keyboard input in private sessions. The window-manager state is an isolated snapshot, while system/audio buses are unavailable. Physical hardware actions, multiple real outputs, authentication, resource measurements and a complete daemon session still require owner/lab testing.
+
+## Credit and updates
+
+The port tracks Omarchy commit `d9b970dd`, created by 37signals LLC and Omarchy contributors. Its shared component lineage also credits the [Noctalia Shell](https://github.com/noctalia-dev/noctalia) contributors. [NOTICE](NOTICE) and [LICENSE](LICENSE) preserve their attribution and MIT terms. Nomarchy is Ryoku's adapted work and claims no upstream endorsement. Wallpaper authorship is recorded separately in the capture ledger.
+
+When updating, retain source-relative data paths, the window-manager/service seams, canonical private-file migration, public IDs and separate entries. Upstream `shell/Commons` and `shell/Ui` belong under `qml/nomarchy/`, configs/templates/themes under `data/`, and `qs.Commons` / `qs.Ui` imports become `nomarchy.*`. Qualify `shell.services` imports as `Ryoku`. Keep QtQuick imports at 6.11 where the item owns a `Color` singleton, avoiding the newer QtQuick name collision.

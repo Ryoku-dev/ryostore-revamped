@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 
 // A row in the Wi-Fi / Bluetooth menus.
@@ -23,7 +24,7 @@ Item {
     width: parent ? parent.width : 0
     implicitHeight: 46 + extraBox.childrenRect.height
 
-    Rectangle {
+    Style.StyleRect {
         width: parent.width
         height: 46
         radius: 12
@@ -40,7 +41,7 @@ Item {
         onClicked: root.clicked()
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: ic
         x: 8; y: 7
         width: 32; height: 32; radius: 16
@@ -70,7 +71,7 @@ Item {
             text: "progress_activity"; size: 18; color: Theme.fg2
             RotationAnimator on rotation { from: 0; to: 360; duration: 900; loops: Animation.Infinite; running: root.busy }
         }
-        Rectangle {
+        Style.StyleRect {
             visible: root.trailingIcon !== "" && (root.hovered || trMa.containsMouse) && !root.busy
             anchors.verticalCenter: parent.verticalCenter
             width: 22; height: 22; radius: 11

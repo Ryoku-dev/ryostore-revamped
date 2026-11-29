@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import ".."
 
@@ -64,7 +65,7 @@ RippleButton {
 
     contentItem: RowLayout {
         spacing: 12
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.leftMargin: root.circleInset
             implicitWidth: 38
             implicitHeight: 38

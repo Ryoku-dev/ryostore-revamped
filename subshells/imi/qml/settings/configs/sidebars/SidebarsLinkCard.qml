@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -84,7 +85,7 @@ RippleButton {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 implicitWidth: root.arrowSize
                 implicitHeight: root.arrowSize
                 radius: width / 2

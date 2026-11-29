@@ -2,7 +2,7 @@
 
 The catalogue Ryoku 2.0 installs subshells, bar styles and official account profiles from. Every item is one folder with its source, metadata, licence, preview, tests and a generated manifest. Ryoku itself ships only the Orpheus and Kairos subshells; everything else lives here.
 
-New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/items.md). For independent parts and the one-at-a-time migration process, see [docs/modular-subshells.md](docs/modular-subshells.md). To run a store of your own that Ryoku users can add next to this one, read [docs/host-a-store.md](docs/host-a-store.md).
+New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/items.md). For independent parts and the modular component contract, see [docs/modular-subshells.md](docs/modular-subshells.md). To run a store of your own that Ryoku users can add next to this one, read [docs/host-a-store.md](docs/host-a-store.md).
 
 ## Map
 
@@ -54,3 +54,11 @@ Shipped Orpheus and Kairos skip steps 1 to 3: their `shells.json` paths are rela
 ## The resource rule
 
 An installed item costs nothing unless it is the active bar style or one of its contributions is selected. It stays packed otherwise, no Ryoku file imports it, and a committed switch restarts the shell so nothing of the previous item keeps running.
+
+## Develop for Hyperion
+
+Start at [CONTRIBUTING.md](CONTRIBUTING.md). The [modular subshell tutorial](docs/modular-subshells.md)
+explains the folder tree, full presets and independent bar/dock/launcher entries.
+[Porting](docs/porting.md) covers platform services, safe preference migration,
+live appearance and native checks. [Showcases](docs/showcases.md) documents real
+screenshots, component groups and reproducible capture evidence.

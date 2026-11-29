@@ -1,6 +1,7 @@
 import ".."
 import "."
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 Item {
@@ -17,7 +18,7 @@ Item {
     implicitWidth: tabBarColumn.implicitWidth
     Layout.topMargin: 25
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: tabBarHighlight
         visible: root.currentIndex >= 0
         property real itemHeight: tabBarColumn.children[0]?.baseSize ?? 56

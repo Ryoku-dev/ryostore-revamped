@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import ".."
 import "."
 import "../../services"
@@ -182,7 +183,7 @@ Item {
         root.monitorConfig.save();
     }
 
-    component MonitorRect: Rectangle {
+    component MonitorRect: HyperionShape.StyleRect {
         id: rectRoot
 
         required property var monitor
@@ -368,7 +369,7 @@ Item {
             visible: rectRoot.isSelected && !rectRoot.isDragging
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             parent: rectRoot.parent
             visible: rectRoot.isDragging && !rectRoot.hasOverlap
             x: rectRoot.snappedX * rectRoot.scaleFactor + rectRoot.canvasOffset.x
@@ -495,7 +496,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: Appearance.rounding.normal
         color: Appearance.colors.colLayer2Base
@@ -547,7 +548,7 @@ Item {
             Repeater {
                 model: root.snapPoints
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: snapPoint
                     required property var modelData
                     property int pulseToken: root.snapPulseToken

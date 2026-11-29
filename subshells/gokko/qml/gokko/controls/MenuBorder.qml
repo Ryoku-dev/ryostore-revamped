@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import gokko as MacParts
 
 // Extra edge detail for the top-bar dropdown menus, drawn over the glass (whose own shader draws the bright rim that
@@ -9,28 +11,28 @@ import gokko as MacParts
 // `tint` animates, so the colour slides to the new one when the wallpaper changes.
 Item {
     id: mb
-    property color tint: "#8A9AB5"
+    property color tint: AuditTheme.Theme.outlineVariant
     property bool dark: true
     property real cornerR: 14
     property real amount: 1             // overall strength of both lines (1 = menus, <1 = subtler)
 
     Behavior on tint { ColorAnimation { duration: 450; easing.type: Easing.OutCubic } }
 
-    Rectangle {                                         // dark hairline, just outside
+    HyperionShape.StyleRect {                                         // dark hairline, just outside
         anchors.fill: parent
         anchors.margins: -1
         radius: mb.cornerR + 1
         color: "transparent"
         antialiasing: true
         border.width: 1
-        border.color: mb.dark ? Qt.rgba(0, 0, 0, 0.42 * mb.amount) : Qt.rgba(0, 0, 0, 0.14 * mb.amount)
+        border.color: AuditTheme.Theme.outlineVariant
     }
-    Rectangle {                                         // faint dominant-colour edge
+    HyperionShape.StyleRect {                                         // faint dominant-colour edge
         anchors.fill: parent
         radius: mb.cornerR
         color: "transparent"
         antialiasing: true
         border.width: 1.25
-        border.color: Qt.rgba(mb.tint.r, mb.tint.g, mb.tint.b, (mb.dark ? 0.16 : 0.12) * mb.amount)
+        border.color: AuditTheme.Theme.outlineVariant
     }
 }

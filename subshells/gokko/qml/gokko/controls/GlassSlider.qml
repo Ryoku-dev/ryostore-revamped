@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import gokko as MacParts
 
 // Slider that looks and behaves exactly like the Control Center sliders (CCSlider in MacBar.qml): a thin 4 px track with a
@@ -22,13 +24,13 @@ Item {
     signal glassFailed()
 
     // look
-    property color fg: "white"                          // resting knob
+    property color fg: AuditTheme.Theme.onSurface
     property color fillColor: fg                        // the filled part of the bar
     property color knobColor: fg
-    property color trackColor: Qt.rgba(1, 1, 1, 0.20)
-    property color labelColor: Qt.rgba(1, 1, 1, 0.56)
+    property color trackColor: AuditTheme.Theme.surfaceContainerHighest
+    property color labelColor: AuditTheme.Theme.onSurfaceVariant
     property string fontFamily: ""
-    property color baseColor: "#2B2B2D"                 // what lies under the slider (the lens refracts it)
+    property color baseColor: AuditTheme.Theme.surfaceContainer
     property bool dark: true
     property real knobSize: 1.0                         // knob size multiplier (the settings sliders use a bigger one)
     property real pressGrow: 1.0                        // how much the knob grows (and turns to glass) while held
@@ -40,7 +42,7 @@ Item {
     property real glassRim: 0.45
     property real glassGrain: 0.03
     property real glassTint: 0.42
-    property color borderTint: "#8A9AB5"
+    property color borderTint: AuditTheme.Theme.outlineVariant
 
     width: 230
     height: (leftLabel !== "" || rightLabel !== "") ? 40 : 22
@@ -78,14 +80,14 @@ Item {
     Timer { id: jigIdle; interval: 70; onTriggered: { s.vel = 0; s.jig = 0; } }
 
     // ── track + fill ──
-    Rectangle {
-        x: s.trackX; y: s.cy - 2; width: s.trackW; height: 4; radius: 2
+    HyperionShape.StyleRect {
+        x: s.trackX; y: s.cy - 2; width: s.trackW; height: 4; radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
         color: s.trackColor
     }
-    Rectangle {
+    HyperionShape.StyleRect {
         x: s.trackX; y: s.cy - 2
         width: s.pos * s.trackW
-        height: 4; radius: 2
+        height: 4; radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
         color: s.fillColor
     }
 
@@ -114,14 +116,14 @@ Item {
         x: -s.m; y: -s.m
         width: s.width + 2 * s.m; height: s.height + 2 * s.m
         Rectangle { anchors.fill: parent; color: s.baseColor }
-        Rectangle {
-            x: s.m + s.trackX; y: s.m + s.cy - 2; width: s.trackW; height: 4; radius: 2
+        HyperionShape.StyleRect {
+            x: s.m + s.trackX; y: s.m + s.cy - 2; width: s.trackW; height: 4; radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
             color: s.trackColor
         }
-        Rectangle {
+        HyperionShape.StyleRect {
             x: s.m + s.trackX; y: s.m + s.cy - 2
             width: s.pos * s.trackW
-            height: 4; radius: 2
+            height: 4; radius: AuditTheme.Theme.designRadius(2, AuditTheme.Theme.cuts.token)
             color: s.fillColor
         }
     }
@@ -154,11 +156,11 @@ Item {
         readonly property real rad: Math.max(2, Math.min(height / 2, 8 + 3 * s.pressT))
 
         // solid square (fades out while the glass takes over)
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: knob.rad
             color: s.knobColor
-            border.width: 1; border.color: Qt.rgba(0, 0, 0, 0.08)
+            border.width: 1; border.color: AuditTheme.Theme.outlineVariant
             opacity: s.glass ? Math.max(0, 1 - s.pressT * 1.4) : 1
         }
         Loader {
@@ -188,7 +190,7 @@ Item {
                 // edge: the same border as the Control Center buttons
                 MacParts.CornerBorder { z: 2; anchors.fill: parent; cornerR: knob.rad; dark: s.dark; tint: s.borderTint; amount: 1; lineW: 0.8 }
                 // glassy sheen: a soft specular highlight along the top, fading out towards the middle
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: knob.rad
                     gradient: Gradient {

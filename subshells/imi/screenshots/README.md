@@ -1,25 +1,38 @@
-# Real Imi previews
+# Imi 2.1.1 native images
 
-These ten images are native captures of the actual Imi QML. They are not mockups,
-upstream screenshots or composite UI images. PNG captures were converted to
-lossless WebP without changing their pixels.
+All 10 images show current native UI with Lithic, Ryoku colours, standard
+contrast, tint off and dark mode. Other appearances are verified by the live
+96-state matrix. Captures use actual output/direct grim regions; there is no
+compositing or retouching. Imi's WebP files and each preview.webp are lossless
+format encodings of the native PNG output.
 
-- `subshell/`: complete desktop, dashboard, session screen and fully opened
-  settings window at 1920x1080.
-- `bar/`: independent vertical bar, horizontal bar and corrected notification.
-- `dock/`: independent floating dock, a real Firefox context menu and islands
-  design. The menu opens through the pinned application's actual `altAction`.
+Imi retains the Python forest fixture already used for its previews. Captures run on a native headless output; Settings is floated at 1400x900. The notification and dock menu are actual native interactions.
 
-There is no launcher group because this package has no launcher implementation.
-The selected launcher remains a Ryoku setting and Imi routes search to it.
+[capture.json](capture.json) records every final image path, original capture time,
+native scene/output hashes, QML/JS source identity and the five shared platform
+source hashes. Papirus-Dark supplies installed application icons. Private
+hardware/system buses and audio are disconnected; off/unknown readings are
+actual fixture states. These are rendering evidence, not resource measurements
+or owner acceptance.
 
-Capture command and isolation details are in [../tests/README.md](../tests/README.md).
-The scene uses the generated forest background already used for Python's
-isolated previews (`subshells/python/tests/capture-wallpaper.png` in the source
-checkout). It is a capture fixture, not a runtime dependency or an installed
-wallpaper override. Device/network services are intentionally isolated, so
-unknown/disconnected hardware readings are real fixture values.
+## Subshell
 
-`capture.json` records the capture processes, file sizes and image hashes.
-`screenshots` in item.toml selects the full bundle; shell.barScreenshots and the
-dock contribution each select their own images for the Hub/Store preview modal.
+- [desktop](subshell/desktop.webp)
+- [dashboard](subshell/dashboard.webp)
+- [session](subshell/session.webp)
+- [settings](subshell/settings.webp)
+
+## Bar
+
+- [vertical](bar/vertical.webp)
+- [horizontal](bar/horizontal.webp)
+- [notification](bar/notification.webp)
+
+## Dock
+
+- [desktop](dock/desktop.webp)
+- [app menu](dock/app-menu.webp)
+- [islands](dock/islands.webp)
+
+Wallpaper provenance and the original generation prompt are retained in
+[Python’s capture notes](../../python/screenshots/README.md#wallpaper-provenance).

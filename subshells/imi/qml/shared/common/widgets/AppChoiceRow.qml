@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import ".."
 import "../functions"
@@ -23,7 +24,7 @@ AppSettingRow {
         Repeater {
             model: choiceRow.options
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: chip
                 required property var modelData
                 readonly property bool chosen: choiceRow.currentValue === modelData.value

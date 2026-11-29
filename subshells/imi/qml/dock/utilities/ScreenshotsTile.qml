@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell.Io
 import "../../shared/common/functions"
@@ -109,7 +110,7 @@ UtilityTile {
 
     // A capture not looked at yet: a primary dot in the corner, standing on
     // a ring of the dock's colour so it reads over any picture.
-    component NewDot: Rectangle {
+    component NewDot: HyperionShape.StyleRect {
         property real size: 8
         width: size
         height: size

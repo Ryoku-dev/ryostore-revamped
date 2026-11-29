@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -135,7 +136,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.bluetoothVisible = false }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 300
         height: col.implicitHeight + 24
@@ -205,7 +206,7 @@ PanelWindow {
                     anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                     spacing: 10
                     // power toggle pill
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.verticalCenter: parent.verticalCenter
                         width: 46; height: 20; radius: 10
                         color: btPanel.btOn ? root.fillActive
@@ -213,7 +214,7 @@ PanelWindow {
                         border.color: btPanel.btOn ? root.seal : root.sep
                         border.width: 1
                         Behavior on color { ColorAnimation { duration: 150 } }
-                        Rectangle {
+                        Style.StyleRect {
                             width: 14; height: 14; radius: 7
                             anchors.verticalCenter: parent.verticalCenter
                             x: btPanel.btOn ? parent.width - width - 3 : 3
@@ -249,7 +250,7 @@ PanelWindow {
             }
 
             // ── scan control (only when on) ──
-            Rectangle {
+            Style.StyleRect {
                 visible: btPanel.btOn
                 width: parent.width
                 height: 28; radius: root.panelButtonRadius
@@ -291,7 +292,7 @@ PanelWindow {
                 visible: btPanel.btOn
                 Repeater {
                     model: btPanel.shownDevices
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         id: devTile
                         required property var modelData
                         readonly property var nativeDev: modelData
@@ -354,7 +355,7 @@ PanelWindow {
                             }
 
                             // info toggle: connected rows only, reveals the inline detail area
-                            Rectangle {
+                            Style.StyleRect {
                                 id: infoPill
                                 visible: devTile.canExpand
                                 anchors.right: actionButton.left; anchors.rightMargin: 6
@@ -380,7 +381,7 @@ PanelWindow {
                                 }
                             }
 
-                            Rectangle {
+                            Style.StyleRect {
                                 id: actionButton
                                 anchors.right: parent.right; anchors.rightMargin: 8
                                 anchors.verticalCenter: parent.verticalCenter
@@ -438,7 +439,7 @@ PanelWindow {
                             Item {
                                 width: parent.width; height: 24
                                 visible: devTile.devPaired
-                                Rectangle {
+                                Style.StyleRect {
                                     anchors.right: parent.right
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: forgetLabel.implicitWidth + 16
@@ -466,7 +467,7 @@ PanelWindow {
 
             Rectangle { width: parent.width; height: 1; color: root.sep }
 
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 28; radius: root.panelButtonRadius
                 color: btSetMa.containsMouse ? root.fillPrimaryHover : root.seal

@@ -1,0 +1,66 @@
+id = "iris"
+name = "Shima"
+version = "2.34.0"
+summary = "Island bar, Shima dock, Spotlight and widgets for Ryoku"
+description = "Shima adapts iNiR's island panels as a modular subshell, with independently selectable bar, dock, Spotlight and desktop widgets."
+downloadPaused = true
+downloadPauseReason = "Updated modular subshell awaits fresh resource measurements and owner testing."
+license = "GPL-3.0-only"
+authors = ["snowarch and iNiR contributors", "Ryoku Team"]
+tags = ["panels", "widgets", "music", "visualizer"]
+upstream = "https://github.com/snowarch/iNiR"
+accent = "#c75a2b"
+surface = "#000000"
+preview = "preview.webp"
+screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/subshell/widgets.png", "screenshots/widgets/clocks.png", "screenshots/widgets/tools.png", "screenshots/widgets/typography.png", "screenshots/extras/notification.png", "screenshots/extras/cheatsheet.png"]
+
+[requires]
+qmlModules = ["QtCore", "QtMultimedia", "QtQml", "Qt.labs.folderlistmodel", "Qt5Compat.GraphicalEffects"]
+
+[shell]
+entry = "qml/Scene.qml"
+barEntry = "qml/bar/Main.qml"
+barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/today.png", "screenshots/bar/island.png"]
+standaloneBar = true
+subshellOwns = ["notifications", "osd", "polkit", "cheatsheet", "windowClose"]
+frameHost = "primary"
+owns = ["notifications", "osd"]
+modules = ["inir"]
+
+[shell.preset]
+dock = "shima"
+launcher = "spotlight"
+
+[shell.ownsSetting]
+notifications = "inir.iris.modules.notificationPopup"
+osd = "inir.iris.modules.osd"
+
+[shell.settings]
+ipc = "iris"
+call = "settings"
+args = []
+
+[[provides.dock]]
+id = "shima"
+name = "Shima"
+entry = "qml/dock/Dock.qml"
+screenshots = ["screenshots/dock/desktop.png", "screenshots/dock/app-menu.png", "screenshots/dock/compact.png"]
+
+[[provides.launcher]]
+id = "spotlight"
+name = "Spotlight"
+description = "The Shima launcher: the frame's morphing-glass search, with apps, actions, commands and web in one row."
+entry = "qml/launcher/Main.qml"
+preview = "qml/launcher/Preview.qml"
+screenshots = ["screenshots/launcher/launcher.png", "screenshots/launcher/search.png", "screenshots/launcher/calculator.png"]
+
+[[provides.desktopWidgets]]
+id = "inir"
+roster = "qml/desktop/roster.json"
+widget = "qml/desktop/Widget.qml"
+options = "qml/desktop/options"
+
+[runtime]
+check = "bin/runtime-wanted"
+install = "bin/runtime-install"
+start = "bin/runtime-start"

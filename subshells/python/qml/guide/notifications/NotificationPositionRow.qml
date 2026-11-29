@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../"
 import "../../reusables"
@@ -33,7 +34,7 @@ SettingsRow {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: notifCustomPosBox
         Layout.alignment: Qt.AlignVCenter
         implicitHeight: rootObj.s(32)
@@ -48,7 +49,7 @@ SettingsRow {
             tintColor: ThemeBackend.surface0
             tintAmount: 0.25
         }
-        clip: true
+        clipContent: true
         opacity: row.tab.isCustomPos ? 1.0 : 0.0
         visible: opacity > 0.001
 
@@ -62,7 +63,7 @@ SettingsRow {
             font.family: ThemeBackend.fontFamily
             font.pixelSize: rootObj.s(11)
             font.bold: true
-            color: "#ffffff"
+            color: ThemeBackend.text
         }
     }
 
@@ -135,7 +136,7 @@ SettingsRow {
             Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
             Behavior on openProgress { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: selectorBox
                 anchors.left: parent.left
                 anchors.right: parent.right
@@ -173,7 +174,7 @@ SettingsRow {
                             horizontalPadding: rootObj.s(6)
                             textFontSize: rootObj.s(11)
                             accentColor: ThemeBackend.surface1
-                            textColor: "#ffffff"
+                            textColor: ThemeBackend.text
                             buttonText: "X: " + row.tab.horizontalPosition + "%  Y: " + row.tab.verticalPosition + "%"
                         }
 
@@ -264,11 +265,11 @@ SettingsRow {
                             row.tab.notifSettings = current;
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: rootObj.s(8)
                             color: notifPreviewGlass.active ? "transparent" : ThemeBackend.base
-                            clip: true
+                            clipContent: true
 
                             GlassFill {
                                 id: notifPreviewGlass
@@ -284,7 +285,7 @@ SettingsRow {
                                 anchors.margins: rootObj.s(6)
                                 spacing: rootObj.s(8)
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     Layout.preferredWidth: parent.height
                                     Layout.preferredHeight: parent.height
                                     Layout.alignment: Qt.AlignVCenter
@@ -313,7 +314,7 @@ SettingsRow {
                                     Layout.alignment: Qt.AlignVCenter
                                     spacing: rootObj.s(4)
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         Layout.fillWidth: true
                                         Layout.maximumWidth: rootObj.s(80)
                                         height: rootObj.s(6)
@@ -321,7 +322,7 @@ SettingsRow {
                                         color: ThemeBackend.text
                                     }
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         Layout.fillWidth: true
                                         Layout.maximumWidth: rootObj.s(110)
                                         height: rootObj.s(5)

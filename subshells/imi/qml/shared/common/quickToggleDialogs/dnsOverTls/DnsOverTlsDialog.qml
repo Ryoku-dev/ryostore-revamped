@@ -4,6 +4,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -44,7 +45,7 @@ WindowDialog {
         active: !DnsOverTls.polkitRuleInstalled
         visible: active // Inactive items still take up space in a ColumnLayout, invisible ones don't
 
-        sourceComponent: Rectangle {
+        sourceComponent: HyperionShape.StyleRect {
             implicitHeight: setupColumn.implicitHeight + 24
             radius: Appearance.rounding.normal
             color: Appearance.colors.colSecondaryContainer
@@ -87,7 +88,7 @@ WindowDialog {
                     wrapMode: Text.Wrap
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     implicitHeight: commandText.implicitHeight + 16
                     radius: Appearance.rounding.small

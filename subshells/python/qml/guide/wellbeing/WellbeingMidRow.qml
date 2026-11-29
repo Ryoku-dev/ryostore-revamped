@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../"
 import "../../reusables"
@@ -13,7 +14,7 @@ RowLayout {
     Layout.fillHeight: false
     spacing: rootObj.s(8)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         Layout.fillHeight: true
         Layout.preferredWidth: rootObj.s(440)
@@ -78,7 +79,7 @@ RowLayout {
                             NumberAnimation { duration: 600; easing.type: Easing.OutQuint }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: rootObj.s(3)
                             color: ThemeBackend.surface2
@@ -87,7 +88,7 @@ RowLayout {
                             Behavior on color { ColorAnimation { duration: 400; easing.type: Easing.OutCubic } }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: rootObj.s(3)
                             visible: model.isTarget && !weekBarGlass.active
@@ -129,7 +130,7 @@ RowLayout {
                         font.family: ThemeBackend.fontFamily
                         font.weight: Font.DemiBold
                         font.pixelSize: rootObj.s(11)
-                        color: ThemeBackend.liquidGlass ? "#ffffff" : (model.isTarget ? ThemeBackend.text : ThemeBackend.overlay0)
+                        color: ThemeBackend.liquidGlass ? ThemeBackend.text : (model.isTarget ? ThemeBackend.text : ThemeBackend.overlay0)
                         text: model.dayName
                         Behavior on color { ColorAnimation { duration: 400 } }
                     }
@@ -138,7 +139,7 @@ RowLayout {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         visible: middleSection.width >= rootObj.s(600)
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -183,7 +184,7 @@ RowLayout {
 
                 Repeater {
                     model: middleSection.tab.monthListModel
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         width: rootObj.s(22)
                         height: rootObj.s(22)
                         radius: rootObj.s(3)
@@ -202,7 +203,7 @@ RowLayout {
                             tintStrength: 1.0
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: parent.radius
                             color: "transparent"

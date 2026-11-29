@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls
 import Quickshell
@@ -24,7 +25,7 @@ Item {
         Txt { text: st.value; size: 14; weight: Font.DemiBold; color: st.tint }
     }
 
-    component ShortcutTile: Rectangle {
+    component ShortcutTile: Style.StyleRect {
         id: sc
         property string icon: ""
         property string label: ""
@@ -36,8 +37,8 @@ Item {
         color: Theme.alpha(tint, scMa.containsMouse ? 0.95 : 0.85)
         scale: scMa.pressed ? 0.94 : 1
         Behavior on scale { NumberAnimation { duration: 220; easing.type: Easing.OutBack; easing.overshoot: 2.5 } }
-        Icon { x: 9; y: 7; text: sc.icon; size: 16; fill: 1; color: "#ffffff" }
-        Txt { x: 9; anchors.bottom: parent.bottom; anchors.bottomMargin: 6; text: sc.label; size: 10.5; weight: Font.DemiBold; color: "#ffffff" }
+        Icon { x: 9; y: 7; text: sc.icon; size: 16; fill: 1; color: Theme.fg }
+        Txt { x: 9; anchors.bottom: parent.bottom; anchors.bottomMargin: 6; text: sc.label; size: 10.5; weight: Font.DemiBold; color: Theme.fg }
         MouseArea { id: scMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: sc.clicked() }
     }
 
@@ -193,7 +194,7 @@ Item {
                 required property var model
                 implicitWidth: 20
                 implicitHeight: 15
-                Rectangle {
+                Style.StyleRect {
                     anchors.centerIn: parent
                     width: 18; height: 18; radius: 9
                     visible: cell.model.today
@@ -205,7 +206,7 @@ Item {
                     size: 10
                     weight: cell.model.today ? Font.Bold : Font.Medium
                     opacity: cell.model.month === grid.month ? 1 : 0
-                    color: cell.model.today ? "#ffffff" : Theme.fg
+                    color: cell.model.today ? Theme.fg : Theme.fg
                 }
             }
         }
@@ -329,12 +330,12 @@ Item {
                 Txt { width: parent.width; text: Hub.player ? (Hub.player.trackTitle || "Unknown") : ""; size: 13; weight: Font.DemiBold }
                 Txt { width: parent.width; text: Hub.player ? (Hub.player.trackArtist || Hub.player.identity) : ""; size: 11.5; color: Theme.fg2 }
             }
-            Rectangle {
+            Style.StyleRect {
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 width: 34; height: 34; radius: 17
                 color: Theme.fg
-                Icon { anchors.centerIn: parent; text: Hub.playing ? "pause" : "play_arrow"; size: 20; fill: 1; color: Theme.dark ? "#000000" : "#ffffff" }
+                Icon { anchors.centerIn: parent; text: Hub.playing ? "pause" : "play_arrow"; size: 20; fill: 1; color: Theme.accentText }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Hub.player.togglePlaying() }
             }
         }

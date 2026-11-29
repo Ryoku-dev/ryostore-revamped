@@ -1,5 +1,13 @@
 # Example Barstyle
 
-Replace the sample scene with your bar and describe its upstream and maintenance process here.
+A standalone bar that requests Ryoku's selected launcher. Its surface reads the
+shared live palette and shape style. Keep a bar-only design in `barstyles/`; add
+only genuinely independent contributions when the source supplies them.
 
-`preview.webp` must be a real 1920x1080 capture of the item running on Ryoku. Replace the starter image before submitting.
+Replace the example scene, author details and preview. The template starts
+unlisted. `preview.webp` must become a real 1920x1080 native capture; put multiple
+bar states and close views under `screenshots/` and declare `shell.barScreenshots`.
+
+See [the developer guide](../../docs/modular-subshells.md),
+[porting](../../docs/porting.md) and [showcases](../../docs/showcases.md). Document
+upstream provenance, dependencies, settings, lifecycle and verification here.

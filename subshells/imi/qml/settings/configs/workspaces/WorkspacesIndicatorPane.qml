@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -57,7 +58,7 @@ WorkspacesPane {
         onSelected: value => root.setMode(value)
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: demoColumn.implicitHeight + root.padding
         radius: Appearance.rounding.large

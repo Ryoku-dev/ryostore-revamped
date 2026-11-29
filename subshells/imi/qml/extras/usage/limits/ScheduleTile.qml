@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -13,7 +14,7 @@ import "../../../shared/clock"
  * apps it holds back, and whether it is on right now. A running schedule takes the
  * secondary colour pair; an idle one sits on the pane.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var schedule
@@ -194,7 +195,7 @@ Rectangle {
             Repeater {
                 model: 7
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: dayDot
                     required property int index
                     readonly property int day: (((Config.options?.time?.firstDayOfWeek ?? 6) + 1) % 7 + dayDot.index) % 7
@@ -224,7 +225,7 @@ Rectangle {
             spacing: ClockStyle.gapSmall
 
             // Which apps: every one, or up to four icons and a count.
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.schedule?.allApps === true
                 implicitWidth: allRow.implicitWidth + 20
                 implicitHeight: 30

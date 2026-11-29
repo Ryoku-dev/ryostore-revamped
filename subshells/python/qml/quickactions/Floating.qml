@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Shapes
 import Quickshell
@@ -1200,7 +1201,7 @@ Variants {
 
             property real peekBarLength: Math.max(floatingWidget.s(20), (floatingWidget.baseSidebarH - floatingWidget.s(20)) * 0.75)
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: peekBar
                 width: (floatingWidget.activeEdge === "bottom" || floatingWidget.activeEdge === "top") ? peekBarLength : floatingWidget.s(11)
                 height: (floatingWidget.activeEdge === "bottom" || floatingWidget.activeEdge === "top") ? floatingWidget.s(11) : peekBarLength
@@ -1259,7 +1260,7 @@ Variants {
                 Behavior on x { enabled: !floatingWidget.disableAnim && !peekMouse.pressed && floatingWidget.isPeekVisible; NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
                 Behavior on y { enabled: !floatingWidget.disableAnim && !peekMouse.pressed && floatingWidget.isPeekVisible; NumberAnimation { duration: 400; easing.type: Easing.OutExpo } }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.centerIn: parent
                     width: (floatingWidget.activeEdge === "bottom" || floatingWidget.activeEdge === "top") ? floatingWidget.s(20) : floatingWidget.s(3.5)
                     height: (floatingWidget.activeEdge === "bottom" || floatingWidget.activeEdge === "top") ? floatingWidget.s(3.5) : floatingWidget.s(20)
@@ -1395,7 +1396,7 @@ Variants {
                         property color color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
                         fragmentShader: "file://" + Caching.assetsPath + "/shaders/ui/corner_cutout.frag.qsb"
                     }
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: morphingBackground
                         x: -floatingWidget.edgeBleed
                         y: 0
@@ -1477,10 +1478,10 @@ Variants {
                         opacity: floatingWidget.expandProgress
                         clip: true
 
-                        component EmptyBlock : Rectangle {
+                        component EmptyBlock : HyperionShape.StyleRect {
                             radius: Math.min(floatingWidget.s(10), Math.min(width, height) / 2)
                             color: blockGlass.active ? "transparent" : Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.05)
-                            clip: true
+                            clipContent: true
 
                             GlassFill {
                                 id: blockGlass
@@ -1651,7 +1652,7 @@ Variants {
                                             Behavior on color { ColorAnimation { duration: 250 } }
                                         }
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             x: parent.pivotX
                                             anchors.verticalCenter: parent.verticalCenter
                                             width: floatingWidget.s(10)
@@ -1663,7 +1664,7 @@ Variants {
                                             Behavior on color { ColorAnimation { duration: 250 } }
                                         }
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             x: parent.pivotX
                                             anchors.verticalCenter: parent.verticalCenter
                                             width: floatingWidget.s(10)
@@ -1711,7 +1712,7 @@ Variants {
                                     }
                                 }
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: pinButton
                                     width: floatingWidget.buttonSize
                                     height: floatingWidget.buttonSize
@@ -1771,7 +1772,7 @@ Variants {
                                 }
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 id: activeHighlight
                                 x: 0
                                 width: parent.width
@@ -1819,7 +1820,7 @@ Variants {
 
                             Repeater {
                                 model: floatingWidget.tabCount
-                                delegate: Rectangle {
+                                delegate: HyperionShape.StyleRect {
                                     id: barPill
                                     property bool isActive: floatingWidget.activeIndex === index
                                     property bool isHovered: barMouse.containsMouse

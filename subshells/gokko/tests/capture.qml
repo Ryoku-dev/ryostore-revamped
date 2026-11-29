@@ -61,17 +61,24 @@ Scope {
         target: "gokko-capture"
         function state(name: string): void {
             if (Runtime.bar) Runtime.bar.ccRequest(false);
-            if (capture.entries.launcher) capture.entries.launcher.hide();
+            const launcherState = ["home", "apps", "emoji"].indexOf(name) >= 0;
+            if (capture.entries.launcher && !launcherState) capture.entries.launcher.hide();
             if (Runtime.widgets) Runtime.widgets.editing = false;
             if (Runtime.dock && Runtime.dock.preferences) Runtime.dock.preferences.visible = false;
             if (name === "control-center") Runtime.bar.ccRequest(true);
             else if (name === "widgets") Runtime.widgets.editing = true;
             else if (name === "compact") { Runtime.dock.iconSize = 38; Runtime.dock.spacing = 4; }
-            else if (["home", "apps", "emoji"].indexOf(name) >= 0) {
+            else if (launcherState) {
                 Runtime.launcher.spotWant = name;
                 capture.entries.launcher.show(Quickshell.screens[0].name);
                 Runtime.launcher.spotRequest++;
             }
+        }
+        function launcherState(): string {
+            return JSON.stringify({shown: capture.entries.launcher.shown,
+                query: Runtime.launcher.launcherQuery,
+                matches: Runtime.launcher.searchApps("fire").length,
+                icon: Runtime.launcher.iconSrc("firefox")});
         }
     }
 }

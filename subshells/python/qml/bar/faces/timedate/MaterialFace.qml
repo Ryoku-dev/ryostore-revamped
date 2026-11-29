@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../reusables"
 import "../../../"
@@ -217,7 +218,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: dateDivider
                 visible: widget ? widget.showDate : true
                 width: widget ? widget.s(widget.isCompact ? 1.5 : 2) : 2
@@ -400,7 +401,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: sideDateDivider
                 visible: widget ? widget.showDate : true
                 anchors.horizontalCenter: parent.horizontalCenter

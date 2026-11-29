@@ -3,6 +3,7 @@ import ".."
 import "."
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell.Widgets
@@ -90,7 +91,7 @@ Slider {
         animation: Appearance?.animation.elementMoveFast.numberAnimation.createObject(this)
     }
 
-    component TrackDot: Rectangle {
+    component TrackDot: HyperionShape.StyleRect {
         required property real value
         property real normalizedValue: (value - root.from) / (root.to - root.from)
         anchors.verticalCenter: parent.verticalCenter

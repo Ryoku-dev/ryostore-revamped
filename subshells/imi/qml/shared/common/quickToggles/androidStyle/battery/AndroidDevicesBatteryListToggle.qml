@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../../../../.."
@@ -85,12 +86,12 @@ AndroidWidgetTileBase {
         return list;
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardBg
         anchors.fill: parent
         color: WidgetColorScheme.tintBackground(root.cardBgColor)
         radius: Appearance.rounding.large
-        clip: true
+        clipContent: true
 
         ColumnLayout {
             anchors.fill: parent
@@ -112,7 +113,7 @@ AndroidWidgetTileBase {
                     readonly property color activeOnColor: hasItem ? itemData.onContainer : Appearance.colors.colOnSurfaceVariant
 
                     // Compact Pill Background Track
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: pillTrack
                         anchors.fill: parent
                         radius: height / 2
@@ -129,7 +130,7 @@ AndroidWidgetTileBase {
                         }
 
                         // Horizontal Liquid Fill Level Bar
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: fillBar
                             anchors.left: parent.left
                             anchors.top: parent.top
@@ -181,7 +182,7 @@ AndroidWidgetTileBase {
                                 }
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 Layout.preferredWidth: Math.max(14, Math.round(parent.height * 0.60))
                                 Layout.preferredHeight: Math.max(14, Math.round(parent.height * 0.60))
                                 radius: width / 2
@@ -208,7 +209,7 @@ AndroidWidgetTileBase {
                             layer.enabled: true
                             layer.smooth: true
                             layer.effect: OpacityMask {
-                                maskSource: Rectangle {
+                                maskSource: HyperionShape.StyleRect {
                                     x: fillBar.x
                                     y: fillBar.y
                                     width: fillBar.width
@@ -248,7 +249,7 @@ AndroidWidgetTileBase {
                                 }
                             }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 Layout.preferredWidth: Math.max(14, Math.round(parent.height * 0.60))
                                 Layout.preferredHeight: Math.max(14, Math.round(parent.height * 0.60))
                                 radius: width / 2

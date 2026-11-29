@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import "../../modules"
 import Ryoku.Ui.Singletons
@@ -29,7 +31,7 @@ Item {
         spacing: grow.cellGap
         UiText {
             text: grow.glabel
-            color: pop.tk ? Tokens.inkMuted : "#958f87"
+            color: pop.tk ? PlatformStyle.Theme.onSurfaceVariant : "#958f87"
             font.family: pop.tk ? Tokens.mono : "monospace"
             font.pixelSize: pop.tk ? Tokens.fTiny : 9
             font.letterSpacing: pop.tk ? Tokens.trackLabel : 0.7
@@ -39,21 +41,21 @@ Item {
             spacing: grow.cellGap
             Repeater {
                 model: grow.opts
-                delegate: Rectangle {
+                delegate: Style.StyleRect {
                     required property var modelData
                     readonly property bool sel: pop.root.widgetGeomOf(pop.gid)[grow.gkey] === modelData.v
                     width: pop.root.evenW((grow.width - (grow.opts.length - 1) * grow.cellGap) / grow.opts.length)
                     height: pop.tk ? Tokens.ctlH : 26
                     radius: pop.tk ? Tokens.radius : 6
-                    color: sel ? (pop.tk ? Tokens.bone : "#cdc4ba")
-                        : gma.containsMouse ? (pop.tk ? Tokens.tint5 : "#111111") : "transparent"
-                    border.color: sel ? "transparent" : (pop.tk ? Tokens.line : "#333333")
+                    color: sel ? (pop.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba")
+                        : gma.containsMouse ? (pop.tk ? PlatformStyle.Theme.frameBg : "#111111") : "transparent"
+                    border.color: sel ? "transparent" : (pop.tk ? PlatformStyle.Theme.outlineVariant : "#333333")
                     border.width: 1
                     Behavior on color { ColorAnimation { duration: pop.tk ? Tokens.snap : 90 } }
                     UiText {
                         anchors.centerIn: parent
                         text: I18n.tr(modelData.label)
-                        color: parent.sel ? (pop.tk ? Tokens.inkOnBone : "#000000") : (pop.tk ? Tokens.ink : "#cdc4ba")
+                        color: parent.sel ? (pop.tk ? PlatformStyle.Theme.inverseOnSurface : "#000000") : (pop.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba")
                         font.family: pop.tk ? Tokens.mono : "monospace"
                         font.pixelSize: pop.tk ? Tokens.fSmall : 13
                     }
@@ -80,7 +82,7 @@ Item {
         spacing: fwrow.cellGap
         UiText {
             text: fwrow.glabel
-            color: pop.tk ? Tokens.inkMuted : "#958f87"
+            color: pop.tk ? PlatformStyle.Theme.onSurfaceVariant : "#958f87"
             font.family: pop.tk ? Tokens.mono : "monospace"
             font.pixelSize: pop.tk ? Tokens.fTiny : 9
             font.letterSpacing: pop.tk ? Tokens.trackLabel : 0.7
@@ -90,21 +92,21 @@ Item {
             spacing: fwrow.cellGap
             Repeater {
                 model: fwrow.opts
-                delegate: Rectangle {
+                delegate: Style.StyleRect {
                     required property var modelData
                     readonly property bool sel: pop.root.widgetBorderWidth(pop.gid) === modelData.v
                     width: pop.root.evenW((fwrow.width - (fwrow.opts.length - 1) * fwrow.cellGap) / fwrow.opts.length)
                     height: pop.tk ? Tokens.ctlH : 26
                     radius: pop.tk ? Tokens.radius : 6
-                    color: sel ? (pop.tk ? Tokens.bone : "#cdc4ba")
-                        : fwma.containsMouse ? (pop.tk ? Tokens.tint5 : "#111111") : "transparent"
-                    border.color: sel ? "transparent" : (pop.tk ? Tokens.line : "#333333")
+                    color: sel ? (pop.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba")
+                        : fwma.containsMouse ? (pop.tk ? PlatformStyle.Theme.frameBg : "#111111") : "transparent"
+                    border.color: sel ? "transparent" : (pop.tk ? PlatformStyle.Theme.outlineVariant : "#333333")
                     border.width: 1
                     Behavior on color { ColorAnimation { duration: pop.tk ? Tokens.snap : 90 } }
                     UiText {
                         anchors.centerIn: parent
                         text: I18n.tr(modelData.label)
-                        color: parent.sel ? (pop.tk ? Tokens.inkOnBone : "#000000") : (pop.tk ? Tokens.ink : "#cdc4ba")
+                        color: parent.sel ? (pop.tk ? PlatformStyle.Theme.inverseOnSurface : "#000000") : (pop.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba")
                         font.family: pop.tk ? Tokens.mono : "monospace"
                         font.pixelSize: pop.tk ? Tokens.fSmall : 13
                     }
@@ -131,7 +133,7 @@ Item {
         spacing: pop.tk ? pop.tk.gap / 3 : 4
         UiText {
             text: fcrow.glabel
-            color: pop.tk ? Tokens.inkMuted : "#958f87"
+            color: pop.tk ? PlatformStyle.Theme.onSurfaceVariant : "#958f87"
             font.family: pop.tk ? Tokens.mono : "monospace"
             font.pixelSize: pop.tk ? Tokens.fTiny : 9
             font.letterSpacing: pop.tk ? Tokens.trackLabel : 0.7
@@ -143,7 +145,7 @@ Item {
             rowSpacing: fcrow.cellGap
             Repeater {
                 model: ["inherit", "surface"].concat(pop.root.barColorOptions)
-                delegate: Rectangle {
+                delegate: Style.StyleRect {
                     required property string modelData
                     readonly property bool labelled: modelData === "inherit" || modelData === "surface"
                     readonly property bool selected: pop.root.widgetBorderColorKey(pop.gid) === modelData
@@ -151,13 +153,13 @@ Item {
                     height: pop.tk ? Tokens.ctlH : 26
                     radius: pop.tk ? Tokens.radius : 6
                     color: labelled
-                        ? (selected ? (pop.tk ? Tokens.bone : "#cdc4ba")
-                            : fcma.containsMouse ? (pop.tk ? Tokens.tint5 : "#111111") : "transparent")
+                        ? (selected ? (pop.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba")
+                            : fcma.containsMouse ? (pop.tk ? PlatformStyle.Theme.frameBg : "#111111") : "transparent")
                         : pop.root.paletteColor(modelData)
                     border.color: labelled
                         ? (selected ? "transparent"
-                            : (fcma.containsMouse ? (pop.tk ? Tokens.ink : "#cccccc") : (pop.tk ? Tokens.line : "#333333")))
-                        : (selected ? (pop.tk ? Tokens.bone : "#cdc4ba") : (pop.tk ? Tokens.line : "#333333"))
+                            : (fcma.containsMouse ? (pop.tk ? PlatformStyle.Theme.onSurface : "#cccccc") : (pop.tk ? PlatformStyle.Theme.outlineVariant : "#333333")))
+                        : (selected ? (pop.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba") : (pop.tk ? PlatformStyle.Theme.outlineVariant : "#333333"))
                     border.width: (!labelled && selected) ? 2 : 1
                     scale: fcma.containsMouse ? 1.06 : 1.0
                     z: fcma.containsMouse ? 1 : 0
@@ -168,7 +170,7 @@ Item {
                             ? (modelData === "inherit" ? I18n.tr("Auto") : I18n.tr("Fill"))
                             : (modelData === "foreground" ? "F" : modelData.slice(-1))
                         color: parent.labelled
-                            ? (parent.selected ? (pop.tk ? Tokens.inkOnBone : "#000000") : (pop.tk ? Tokens.ink : "#cdc4ba"))
+                            ? (parent.selected ? (pop.tk ? PlatformStyle.Theme.inverseOnSurface : "#000000") : (pop.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba"))
                             : pop.root.paletteContrastColor(modelData)
                         font.family: pop.tk ? Tokens.mono : "monospace"
                         font.pixelSize: pop.tk ? Tokens.fTiny : 9
@@ -190,11 +192,11 @@ Item {
     // not a hardcoded black, so it darkens paper honestly.
     Rectangle {
         anchors.fill: parent
-        color: pop.tk ? Qt.rgba(Tokens.ink.r, Tokens.ink.g, Tokens.ink.b, 0.32) : Qt.rgba(0, 0, 0, 0.38)
+        color: pop.tk ? Qt.rgba(PlatformStyle.Theme.onSurface.r, PlatformStyle.Theme.onSurface.g, PlatformStyle.Theme.onSurface.b, 0.32) : Qt.rgba(0, 0, 0, 0.38)
         MouseArea { anchors.fill: parent; onClicked: pop.dismissed() }
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: menu
         anchors.centerIn: parent
         readonly property int cell: pop.tk ? Tokens.ctlH : 26
@@ -203,8 +205,8 @@ Item {
             8 * cell + 7 * (pop.tk ? pop.tk.gap / 2 : 4) + 2 * pad)
         height: menuCol.implicitHeight + 2 * pad
         radius: pop.tk ? Tokens.radius : 6
-        color: pop.tk ? Tokens.paperLift : "#161310"
-        border.color: pop.tk ? Tokens.line : "#333333"
+        color: pop.tk ? PlatformStyle.Theme.surfaceContainerLow : "#161310"
+        border.color: pop.tk ? PlatformStyle.Theme.outlineVariant : "#333333"
         border.width: 1
 
         MouseArea { anchors.fill: parent; onClicked: {} }   // eat clicks inside
@@ -223,7 +225,7 @@ Item {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: I18n.tr("%1 APPEARANCE").arg(pop.label.toUpperCase())
-                    color: pop.tk ? Tokens.inkMuted : "#958f87"
+                    color: pop.tk ? PlatformStyle.Theme.onSurfaceVariant : "#958f87"
                     font.family: pop.tk ? Tokens.mono : "monospace"
                     font.pixelSize: pop.tk ? Tokens.fMicro : 11
                     font.letterSpacing: pop.tk ? Tokens.trackMark : 2.2
@@ -233,7 +235,7 @@ Item {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     text: (pop.root.widgetPaletteId(pop.gid) === "inherit" && !pop.root.widgetGeomCustomized(pop.gid)) ? I18n.tr("INHERIT") : I18n.tr("RESET")
-                    color: resetMa.containsMouse ? (pop.tk ? Tokens.ink : "#cdc4ba") : (pop.tk ? Tokens.inkFaint : "#7a756e")
+                    color: resetMa.containsMouse ? (pop.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba") : (pop.tk ? PlatformStyle.Theme.onSurfaceVariant : "#7a756e")
                     font.family: pop.tk ? Tokens.mono : "monospace"
                     font.pixelSize: pop.tk ? Tokens.fTiny : 9
                 }
@@ -259,7 +261,7 @@ Item {
                 rowSpacing: pop.tk ? pop.tk.gap / 2 : 4
                 Repeater {
                     model: pop.root.barColorOptions
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         required property string modelData
                         readonly property bool selected:
                             pop.root.widgetPaletteId(pop.gid) === modelData
@@ -267,7 +269,7 @@ Item {
                         height: pop.tk ? Tokens.ctlH : 26
                         radius: pop.tk ? Tokens.radius : 6
                         color: pop.root.paletteColor(modelData)
-                        border.color: selected ? (pop.tk ? Tokens.bone : "#cdc4ba") : (pop.tk ? Tokens.line : "#333333")
+                        border.color: selected ? (pop.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba") : (pop.tk ? PlatformStyle.Theme.outlineVariant : "#333333")
                         border.width: selected ? 2 : 1
                         scale: swatchMa.containsMouse ? 1.06 : 1.0
                         z: swatchMa.containsMouse ? 1 : 0
@@ -295,20 +297,20 @@ Item {
             }
 
             // frame (border) toggle - a bone plate when on, inversion, not a tint.
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: pop.tk ? Tokens.ctlH : 26
                 radius: pop.tk ? Tokens.radius : 6
                 readonly property bool outlineOn: pop.root.widgetHasBorder(pop.gid)
-                color: outlineOn ? (pop.tk ? Tokens.bone : "#cdc4ba")
-                    : borderMa.containsMouse ? (pop.tk ? Tokens.tint5 : "#111111") : "transparent"
-                border.color: outlineOn ? "transparent" : (pop.tk ? Tokens.line : "#333333")
+                color: outlineOn ? (pop.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba")
+                    : borderMa.containsMouse ? (pop.tk ? PlatformStyle.Theme.frameBg : "#111111") : "transparent"
+                border.color: outlineOn ? "transparent" : (pop.tk ? PlatformStyle.Theme.outlineVariant : "#333333")
                 border.width: 1
                 Behavior on color { ColorAnimation { duration: pop.tk ? Tokens.snap : 90 } }
                 UiText {
                     anchors.centerIn: parent
                     text: I18n.tr("Frame")
-                    color: parent.outlineOn ? (pop.tk ? Tokens.inkOnBone : "#000000") : (pop.tk ? Tokens.ink : "#cdc4ba")
+                    color: parent.outlineOn ? (pop.tk ? PlatformStyle.Theme.inverseOnSurface : "#000000") : (pop.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba")
                     font.family: pop.tk ? Tokens.mono : "monospace"
                     font.pixelSize: pop.tk ? Tokens.fSmall : 13
                 }
@@ -343,22 +345,22 @@ Item {
                         { id: "background", label: "BG" },
                         { id: "foreground", label: "FG" }
                     ]
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         required property var modelData
                         readonly property bool selected:
                             pop.root.widgetTone(pop.gid) === modelData.id
                         width: pop.root.evenW((menuCol.width - 2 * (pop.tk ? pop.tk.gap / 3 : 4)) / 3)
                         height: pop.tk ? Tokens.ctlH : 26
                         radius: pop.tk ? Tokens.radius : 6
-                        color: selected ? (pop.tk ? Tokens.bone : "#cdc4ba")
-                            : toneMa.containsMouse ? (pop.tk ? Tokens.tint5 : "#111111") : "transparent"
-                        border.color: selected ? "transparent" : (pop.tk ? Tokens.line : "#333333")
+                        color: selected ? (pop.tk ? PlatformStyle.Theme.inverseSurface : "#cdc4ba")
+                            : toneMa.containsMouse ? (pop.tk ? PlatformStyle.Theme.frameBg : "#111111") : "transparent"
+                        border.color: selected ? "transparent" : (pop.tk ? PlatformStyle.Theme.outlineVariant : "#333333")
                         border.width: 1
                         Behavior on color { ColorAnimation { duration: pop.tk ? Tokens.snap : 90 } }
                         UiText {
                             anchors.centerIn: parent
                             text: I18n.tr(modelData.label)
-                            color: parent.selected ? (pop.tk ? Tokens.inkOnBone : "#000000") : (pop.tk ? Tokens.ink : "#cdc4ba")
+                            color: parent.selected ? (pop.tk ? PlatformStyle.Theme.inverseOnSurface : "#000000") : (pop.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba")
                             font.family: pop.tk ? Tokens.mono : "monospace"
                             font.pixelSize: pop.tk ? Tokens.fSmall : 13
                         }
@@ -373,7 +375,7 @@ Item {
                 }
             }
 
-            Rectangle { width: parent.width; height: 1; color: pop.tk ? Tokens.line : "#333333" }
+            Rectangle { width: parent.width; height: 1; color: pop.tk ? PlatformStyle.Theme.outlineVariant : "#333333" }
             GeomRow {
                 glabel: I18n.tr("OPACITY")
                 gkey: "opacity"

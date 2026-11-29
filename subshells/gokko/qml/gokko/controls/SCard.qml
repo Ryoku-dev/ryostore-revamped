@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -12,7 +13,7 @@ import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
 
-Rectangle {
+HyperionShape.StyleRect {
     property var controller
     readonly property var root: controller
 
@@ -21,7 +22,7 @@ Rectangle {
     default property alias content: col.data
     width: parent ? parent.width : 0
     height: col.implicitHeight
-    radius: 10
+    radius: Ryoku.Theme.designRadius(10, Ryoku.Theme.cuts.small)
     color: t.card
     border.width: 1
     border.color: t.cardBorder

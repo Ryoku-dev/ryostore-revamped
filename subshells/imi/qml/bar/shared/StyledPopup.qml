@@ -4,6 +4,7 @@ import "../../shared/common"
 import "../../shared/common/widgets"
 import "../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Wayland
@@ -555,7 +556,7 @@ LazyLoader {
                 visible: !Config.options.appearance.transparency.popups
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: popupBackground
 
                 ShellRegionTarget {
@@ -629,7 +630,7 @@ LazyLoader {
                 radius: root.popupRadius
                 // During close the surface shrinks before the content tree is destroyed.
                 // Clip that subtree to the same animated bounds so cards cannot spill out.
-                clip: root._isClosing
+                clipContent: root._isClosing
 
                 Item {
                     id: contentContainer

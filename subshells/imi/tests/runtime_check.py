@@ -33,6 +33,10 @@ def main():
             config=Path(env["XDG_CONFIG_HOME"])/"ryoku"
             (config/"subshells/imi").mkdir(parents=True)
             (config/"subshells/imi/config.json").write_text('{}')
+            (config/"subshells/imi/states.json").write_text('{}')
+            platform_state=Path(env["XDG_STATE_HOME"])/"quickshell"
+            platform_state.mkdir(parents=True,exist_ok=True)
+            (platform_state/"states.json").write_text('{}')
             (config/"shell.json").write_text(json.dumps({"barStyle":"imi" if "bar" in MODES[mode] else "orpheus", "subshell":"imi" if "full" in MODES[mode] else "", "dock":{"enabled":True,"design":"ii","autohide":False,"pinned":["firefox","kitty"],"ii":{"showOverviewButton":True,"showPinButton":True}}}))
             env["IMI_TEST_MODE"]=mode
             env["IMI_ITEM_ROOT"]=str(item)

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import QtQuick.Window
@@ -29,7 +30,7 @@ Item {
         fontPixelSize: window.s(14)
         cornerRadius: ThemeBackend.borderRadius
         accentColor: window.activeColor
-        baseColor: "#1affffff"
+        baseColor: Qt.alpha(ThemeBackend.text, 0.1)
         textColor: ThemeBackend.text
         activeTextColor: ThemeBackend.crust
         switchSound: "network/switch.wav"
@@ -109,7 +110,7 @@ Item {
         x: ((parent.width / 2) - window.s(70)) + ((parent.width - window.s(24) - window.s(42)) - ((parent.width / 2) - window.s(70))) * pwrMorph
         y: (((parent.height - window.s(65)) / 2) - window.s(70)) + ((parent.height - window.s(24) - window.s(42)) - (((parent.height - window.s(65)) / 2) - window.s(70))) * pwrMorph
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             anchors.topMargin: window.s(2)
             anchors.bottomMargin: -window.s(2)
@@ -119,7 +120,7 @@ Item {
             z: -1
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: powerBtnRect
             anchors.fill: parent
             radius: width / 2
@@ -146,7 +147,7 @@ Item {
                 Behavior on tintAmount { NumberAnimation { duration: 800; easing.type: Easing.InOutQuint } }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: parent.radius
                 visible: !powerGlass.active

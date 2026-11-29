@@ -21,7 +21,7 @@ Text {
         pixelSize: Appearance?.font.pixelSize.small ?? 15
         variableAxes: shouldUseNumberFont ? ({}) : Appearance.font.variableAxes.main
     }
-    color: Appearance?.m3colors.m3onBackground ?? "black"
+    color: Appearance.m3colors.m3onBackground
     linkColor: Appearance?.m3colors.m3primary
 
     transform: Translate {

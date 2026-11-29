@@ -1,10 +1,11 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../"
 import "../../../bar"
 import "../../../reusables"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: styleCard
     required property var tab
     required property var variant
@@ -24,7 +25,7 @@ Rectangle {
     Layout.preferredWidth: 1
     implicitHeight: innerCol.implicitHeight + rootObj.s(16)
     radius: ThemeBackend.borderRadius
-    clip: true
+    clipContent: true
 
     color: ThemeBackend.liquidGlass ? "transparent" : (mouse.pressed
         ? Qt.darker(ThemeBackend.surface0, 1.15)
@@ -54,10 +55,10 @@ Rectangle {
         id: hover
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: parent.radius
-        color: "#ffffff"
+        color: ThemeBackend.text
         opacity: styleCard.flashOpacity
         visible: !glass.active
         PropertyAnimation on opacity { id: flashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }

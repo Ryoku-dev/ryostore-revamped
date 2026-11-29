@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../../"
@@ -29,7 +30,7 @@ Flickable {
         active: sv.moving
         width: rootObj.s(4)
         policy: ScrollBar.AsNeeded
-        contentItem: Rectangle { implicitWidth: rootObj.s(4); radius: rootObj.s(2); color: ThemeBackend.surface2 }
+        contentItem: HyperionShape.StyleRect { implicitWidth: rootObj.s(4); radius: rootObj.s(2); color: ThemeBackend.surface2 }
     }
 
     component AppLabel: RowLayout {
@@ -39,7 +40,7 @@ Flickable {
         readonly property var info: view.tab.appInfo(appClass)
         spacing: view.rootObj.s(10)
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.preferredWidth: view.rootObj.s(32)
             Layout.preferredHeight: view.rootObj.s(32)
             radius: Math.round(view.rootObj.s(32) * 0.28)

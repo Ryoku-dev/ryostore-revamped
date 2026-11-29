@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import ".."
 import "."
@@ -137,7 +138,7 @@ Item {
     readonly property bool hasVisibleImage: (!root.isAnimated && staticImg.visible) || (root.isAnimated && avatarImg.visible)
 
     // Outer border shape matching avatar shape / rectangle if borderWidth is set
-    Rectangle {
+    HyperionShape.StyleRect {
         id: borderRect
         anchors.centerIn: parent
         width: parent.width + root.borderWidth * 2
@@ -160,7 +161,7 @@ Item {
     }
 
     // Base shape with solid color and fallback initial text
-    Rectangle {
+    HyperionShape.StyleRect {
         id: baseRect
         anchors.fill: parent
         radius: Appearance.rounding.windowRounding
@@ -215,7 +216,7 @@ Item {
                 width: staticImg.width
                 height: staticImg.height
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: Appearance.rounding.windowRounding
                     visible: root.isRectangle
@@ -259,7 +260,7 @@ Item {
                 width: avatarImg.width
                 height: avatarImg.height
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: Appearance.rounding.windowRounding
                     visible: root.isRectangle

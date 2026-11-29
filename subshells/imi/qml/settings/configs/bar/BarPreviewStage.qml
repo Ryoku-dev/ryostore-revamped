@@ -56,7 +56,7 @@ Item {
     // Adaptive draws its plate while windows are open: that is the look worth showing.
     readonly property bool showBarBackground: root.backgroundStyle !== 0
     readonly property color barColor: root.showBarBackground
-        ? (root.bar.amoledBackground ? "#000000" : root.bar.expressiveColors ? themes.getTheme(root.bar.expressiveColorTheme).barBackground : Appearance.colors.colLayer0)
+        ? (root.bar.amoledBackground ? Appearance.colors.colLayer0 : root.bar.expressiveColors ? themes.getTheme(root.bar.expressiveColorTheme).barBackground : Appearance.colors.colLayer0)
         : "transparent"
     readonly property bool wrapped: root.screenRounding === 3
     readonly property bool weldedToFrame: root.wrapped && root.cornerStyle !== 1 && root.cornerStyle !== 3 && root.backgroundStyle !== 3

@@ -4,6 +4,7 @@ import "../../../shared/common/widgets"
 import "../../popups/portWatcher"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 
 /**
  * Port Watcher — expressive bar style.
@@ -59,7 +60,7 @@ MouseArea {
     }
 
     // ── Horizontal capsule ───────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pill
 
         visible: !root.vertical
@@ -132,7 +133,7 @@ MouseArea {
     }
 
     // ── Vertical capsule ─────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pillVertical
 
         visible: root.vertical

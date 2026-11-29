@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -318,7 +319,7 @@ Item {
         rotation: root.counterRotation
         clip: true
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             color: "transparent"
             radius: ThemeBackend.borderRadius
@@ -559,7 +560,7 @@ Item {
                                 model: root.swLapData.length
                                 spacing: root.s(6)
 
-                                delegate: Rectangle {
+                                delegate: HyperionShape.StyleRect {
                                     width: lapList.width
                                     height: root.s(32)
                                     radius: ThemeBackend.borderRadius
@@ -708,7 +709,7 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.centerIn: parent
                         width: root.s(270)
                         height: root.s(160)

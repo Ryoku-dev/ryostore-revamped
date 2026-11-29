@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
@@ -33,7 +34,7 @@ Notification {
         Item {
             anchors.fill: parent
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: width / 2
                 color: Qt.alpha(ThemeBackend.green, 0.15)

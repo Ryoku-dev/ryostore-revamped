@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -555,7 +556,7 @@ Item {
             anchors.rightMargin: s(20)
             spacing: s(12)
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 width: zoomRow.width + s(24)
                 height: s(44)
                 radius: ThemeBackend.borderRadius
@@ -585,7 +586,7 @@ Item {
 
                     Item {
                         width: s(48); height: s(32)
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent; radius: ThemeBackend.borderRadius; z:-1
                             color: zoomResetMouse.containsMouse ? ThemeBackend.surface0 : "transparent"
                         }
@@ -659,7 +660,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: sizeConfigPopup
             z: 20
             width: s(260)
@@ -694,13 +695,13 @@ Item {
                     opacity: 0.7
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     height: s(6)
                     radius: s(3)
                     color: Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.1)
                     
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: parent.width * root.currentSizeRatio
                         height: parent.height
                         radius: parent.radius
@@ -732,7 +733,7 @@ Item {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     width: s(40)
                     height: s(28)
                     color: ThemeBackend.surface0
@@ -792,7 +793,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: colorPickerPopup
             z: 20
             width: s(320)
@@ -822,13 +823,13 @@ Item {
                     spacing: s(16)
                     anchors.horizontalCenter: parent.horizontalCenter
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: s(220); height: s(200)
                         radius: ThemeBackend.borderRadius
                         color: Qt.hsva(root.activeColorSlot === 0 ? root.primaryHSV.h : root.secondaryHSV.h, 1, 1, 1)
-                        clip: true
+                        clipContent: true
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: parent.radius
                             gradient: Gradient {
@@ -837,7 +838,7 @@ Item {
                                 GradientStop { position: 1.0; color: "transparent" }
                             }
                         }
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: parent.radius
                             gradient: Gradient {
@@ -873,10 +874,10 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: s(24); height: s(200)
                         radius: ThemeBackend.borderRadius
-                        clip: true
+                        clipContent: true
                         gradient: Gradient {
                             orientation: Gradient.Vertical
                             GradientStop { position: 0.0; color: "#ff0000" }
@@ -888,7 +889,7 @@ Item {
                             GradientStop { position: 1.0; color: "#ff0000" }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             width: parent.width; height: s(8)
                             radius: s(4)
                             border.width: 1; border.color: "black"
@@ -951,7 +952,7 @@ Item {
                     Repeater {
                         model: root.colorPalettes[root.activePaletteIndex] ? root.colorPalettes[root.activePaletteIndex].colors : []
                         
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             width: s(20)
                             height: s(20)
                             radius: width / 2
@@ -985,7 +986,7 @@ Item {
                         font.bold: true
                     }
                     
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: s(120)
                         height: s(28)
                         color: ThemeBackend.surface0
@@ -1012,7 +1013,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: toolbar
             z: 10
             anchors.bottom: parent.bottom
@@ -1071,7 +1072,7 @@ Item {
                     width: toolsListLayout.width
                     height: s(32)
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: toolsActiveHighlight
                         y: 0
                         height: s(32)
@@ -1160,7 +1161,7 @@ Item {
                         anchors.centerIn: parent
                         spacing: s(6)
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             width: s(26)
                             height: s(26)
                             radius: width / 2
@@ -1197,7 +1198,7 @@ Item {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             width: s(26)
                             height: s(26)
                             radius: width / 2

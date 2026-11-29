@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Effects
 import Qt5Compat.GraphicalEffects
@@ -20,7 +21,8 @@ import "QuickToggleResize.js" as Resize
 // horizontal one (details, audio chip and transport on the edges, `next` from
 // two rows, `prev` from three, a seekbar at five columns), and their morphs in
 // between.
-ClippingRectangle {
+HyperionShape.StyleRect {
+    clipContent: true
     id: root
     required property var tile
     // Hosts can pin this content to a specific player (the Phone tab pins the KDE
@@ -692,7 +694,7 @@ ClippingRectangle {
     // underneath: with nothing to play, the tile used to read as a black card
     // among the toggles beside it. The media faces keep their own surface for
     // the art-less player they were mixed for.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: emptyState
         objectName: "quickToggleMediaEmptyState"
         anchors.fill: parent

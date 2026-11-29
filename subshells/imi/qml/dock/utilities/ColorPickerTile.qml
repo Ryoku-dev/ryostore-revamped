@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -146,7 +147,7 @@ UtilityTile {
             Layout.fillWidth: true
             Layout.fillHeight: true
             visible: tile.latest !== ""
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: latestArea.pressed ? Math.round(height * 0.24) : Math.max(4, tile.radius - tile.pad)
                 color: tile.latest || "transparent"
@@ -178,7 +179,7 @@ UtilityTile {
                 required property string modelData
                 implicitWidth: Math.round(tile.badgeSize * 0.7)
                 implicitHeight: implicitWidth
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     radius: olderArea.pressed ? Math.round(height * 0.24) : height / 2
                     color: older.modelData

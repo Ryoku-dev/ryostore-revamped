@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell.Widgets
 
@@ -19,7 +20,8 @@ Item {
     implicitHeight: big ? barHeight : 20
     implicitWidth: 120
 
-    ClippingRectangle {
+    Style.StyleRect {
+        clipContent: true
         id: track
         anchors.verticalCenter: parent.verticalCenter
         width: parent.width
@@ -30,7 +32,7 @@ Item {
         Behavior on height { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
         Behavior on scale { NumberAnimation { duration: 260; easing.type: Easing.OutBack; easing.overshoot: 2 } }
 
-        Rectangle {
+        Style.StyleRect {
             height: track.height
             radius: root.big ? 0 : track.radius
             width: root.big ? parent.width * root.shownValue : Math.max(height, parent.width * root.shownValue)
@@ -46,7 +48,7 @@ Item {
             text: root.icon
             fill: 1
             size: Math.min(20, root.barHeight * 0.55)
-            color: root.shownValue > 0.12 ? (Theme.lum(root.color) > 0.6 ? "#000000" : "#ffffff") : Theme.fg2
+            color: root.shownValue > 0.12 ? (Theme.lum(root.color) > 0.6 ? Theme.accentText : Theme.fg) : Theme.fg2
         }
     }
 

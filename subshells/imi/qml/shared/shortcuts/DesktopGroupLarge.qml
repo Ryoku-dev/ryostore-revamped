@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../common"
 
 /**
@@ -54,7 +55,7 @@ Item {
 
     // The plate. A circle or a cookie this size would cut its own corner
     // spots, so the round shapes become a deeply rounded square.
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.width * (root.round ? 0.36 : root.shape === "squircle" ? 0.28 : 0.2)
         color: root.fill
@@ -62,7 +63,7 @@ Item {
         border.color: root.rim
     }
     // The hovered spot's own plate, gliding between spots.
-    Rectangle {
+    HyperionShape.StyleRect {
         readonly property rect r: root.spotRect(Math.max(0, root.hoveredSpot))
         readonly property real grow: root.gap * 0.4
         x: r.x - grow

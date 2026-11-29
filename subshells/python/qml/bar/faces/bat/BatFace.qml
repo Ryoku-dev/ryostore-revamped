@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Controls
@@ -274,7 +275,7 @@ Item {
             spacing: 0
             readonly property var pill: batPill
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: batPill
                 property bool initAnimTrigger: root.isPreview
 
@@ -333,7 +334,7 @@ Item {
                     press: batMouseArea.pressed ? 1 : (batMouseArea.containsMouse ? 0.25 : 0)
                     Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                 }
-                clip: true
+                clipContent: true
 
                 Timer {
                     running: !root.isPreview && (!module || module.moduleActive) && root.showLayout && !batPill.initAnimTrigger
@@ -440,7 +441,7 @@ Item {
                 width: visible ? s(root.isCompact ? 4 : 5) : 0
                 height: root.pillHeight
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     width: s(root.isCompact ? 3 : 4)
@@ -466,7 +467,7 @@ Item {
                 width: batBtn.width
                 height: visible ? s(root.isCompact ? 3 : 4) : 0
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.bottom: parent.bottom
                     width: Math.round(batBtn.width * 0.38)
@@ -476,7 +477,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: batBtn
                 width: s(root.isCompact ? (root.isDesktop ? 28 : 26) : (root.isDesktop ? 30 : 28))
                 height: root.isDesktop ? width : s(root.isCompact ? 36 : 40)
@@ -498,7 +499,7 @@ Item {
                     Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                 }
                 property color baseBorderColor: root.isCompact ? ThemeBackend.surface2 : ThemeBackend.surface1
-                clip: true
+                clipContent: true
 
                 scale: sideBatMouseArea.pressed ? 0.94 : (sideBatMouseArea.containsMouse ? 1.04 : 1.0)
                 Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }

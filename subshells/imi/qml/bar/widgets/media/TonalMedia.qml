@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../../../shared/services"
@@ -50,7 +51,7 @@ MediaWidgetBase {
         text: root.cleanedTitle
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: card
         anchors.centerIn: parent
         width: root.vertical ? root.thickness : parent.width
@@ -63,7 +64,7 @@ MediaWidgetBase {
         // the only thing that actually rounds a child.
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: card.width
                 height: card.height
                 radius: card.radius

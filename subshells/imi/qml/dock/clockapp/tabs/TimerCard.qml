@@ -1,5 +1,6 @@
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -15,7 +16,7 @@ import "../.."
  * rather than swapping it for a different ring. Rename and delete reveal on hover like
  * the dashboard's to-do rows.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var countdown

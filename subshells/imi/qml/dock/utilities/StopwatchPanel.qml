@@ -1,5 +1,6 @@
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../.."
 import stage.services
@@ -30,7 +31,7 @@ ColumnLayout {
     spacing: 8
 
     // ── Time: the main digits and the hundredths on one baseline ───────
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: 116
         radius: ClockStyle.radiusLarge
@@ -111,7 +112,7 @@ ColumnLayout {
         spacing: 3
         boundsBehavior: Flickable.StopAtBounds
         model: panel.laps.length
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: lapRow
             required property int index
             readonly property int lapIndex: panel.laps.length - 1 - lapRow.index

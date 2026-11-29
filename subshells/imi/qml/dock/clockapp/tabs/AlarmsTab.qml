@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import "../../../shared/common/functions"
@@ -76,7 +77,7 @@ Item {
             Repeater {
                 model: AlarmService.missedAlarms
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: missedRow
                     required property var modelData
                     required property int index
@@ -147,7 +148,7 @@ Item {
                 }
 
                 // ── Next alarm ──────────────────────────────────────────
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: hero
                     width: Math.floor(root.tileLayoutWidth * root.heroSpan + root.gridGap * (root.heroSpan - 1))
                     height: root.tileHeight
@@ -281,7 +282,7 @@ Item {
 
                         // The phone's next alarm, mirrored over ADB. Tinted as a warning
                         // when it and this PC's next alarm disagree.
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: phoneChip
                             visible: PhoneAlarmService.nextAt !== null
                             Layout.topMargin: ClockStyle.gapTiny

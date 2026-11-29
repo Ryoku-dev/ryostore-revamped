@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
@@ -8,7 +9,7 @@ Item {
     id: b
     required property var wd
     property string kind: "play"
-    property color col: "white"
+    property color col: AuditTheme.Theme.onSurface
     property real gw: 30                 // glyph size in px
     property real gh: 30
     property bool on: false              // shuffle / repeat engaged: round highlight behind the glyph

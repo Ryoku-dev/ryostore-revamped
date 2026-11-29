@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -62,7 +64,7 @@ ColumnLayout {
     // ── Limits ──────────────────────────────────────────────────────────
     Repeater {
         model: panel.items
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: row
             required property var modelData
             required property int index
@@ -112,13 +114,13 @@ ColumnLayout {
                         font.pixelSize: 28
                     }
                 }
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     visible: !row.credits
                     implicitHeight: 8
-                    radius: 4
+                    radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                     color: ColorUtils.applyAlpha(ClockStyle.colOnSurface, 0.1)
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         height: parent.height
                         width: Math.max(height, parent.width * row.used / 100)
                         radius: height / 2
@@ -129,7 +131,7 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         visible: panel.items.length === 0
         implicitHeight: 72

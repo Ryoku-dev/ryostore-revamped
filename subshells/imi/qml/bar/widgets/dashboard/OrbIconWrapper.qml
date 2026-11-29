@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 
 /**
@@ -16,7 +17,7 @@ import "../../../shared/common"
  * > stops at this file and the policies `outline` button; it opens no
  * > precedent for hierarchy-by-stroke anywhere else.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property bool vertical: false

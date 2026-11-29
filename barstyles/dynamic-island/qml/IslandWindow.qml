@@ -17,7 +17,7 @@ PanelWindow {
     // (videos, games). Opening the island or the Notification Center still
     // works and brings it back until it is closed again.
     readonly property bool fullscreenHere: Wm.outputHasFullscreen(screenName)
-    readonly property bool hiddenForFullscreen: fullscreenHere && !island.isExpanded && !island.isLauncher && !centerShown
+    readonly property bool hiddenForFullscreen: fullscreenHere && !island.isExpanded && !centerShown
     visible: !hiddenForFullscreen
 
     anchors.top: true
@@ -30,11 +30,11 @@ PanelWindow {
     color: "transparent"
 
     readonly property bool centerShown: Notifs.centerOpen && Notifs.centerScreen === screenName
-    readonly property bool interactive: island.isExpanded || island.isLauncher || centerShown || Notifs.replying || banners.hovered
+    readonly property bool interactive: island.isExpanded || centerShown || Notifs.replying || banners.hovered
 
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "quickshell:island"
-    WlrLayershell.keyboardFocus: interactive ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+    WlrLayershell.keyboardFocus: interactive ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
     mask: Region {
         item: island
@@ -79,7 +79,6 @@ PanelWindow {
             onPressed: {
                 Hub.expanded = false;
                 Notifs.centerOpen = false;
-                Hub.launcherOpen = false;
                 Notifs.replying = false;
             }
         }

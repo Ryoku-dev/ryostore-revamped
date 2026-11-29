@@ -241,7 +241,7 @@ Singleton {
 
     Timer {
         interval: 30000
-        running: root.count > 0
+        running: Runtime.barUsers > 0 && (root.count > 0)
         repeat: true
         onTriggered: root.tick++
     }

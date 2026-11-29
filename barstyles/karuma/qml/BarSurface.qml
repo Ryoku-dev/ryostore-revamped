@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 
+import Ryoku.Ui.Singletons
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Ryoku.PluginKit
@@ -226,7 +228,7 @@ Item {
     // ------------------------------------------------------------ paper
     // The page the strip is printed on. Only this surface follows the opacity
     // setting; the ink on it stays fully drawn.
-    Rectangle {
+    Style.StyleRect {
         anchors.fill: parent
         visible: !root.islands
         radius: root.corner
@@ -269,7 +271,7 @@ Item {
 
     Repeater {
         model: root.islands ? [leftIslandHit, centerIslandHit, rightIslandHit] : []
-        delegate: Rectangle {
+        delegate: Style.StyleRect {
             required property var modelData
             x: modelData.x
             y: modelData.y
@@ -473,7 +475,7 @@ Item {
 
         // The seal remains Karuma's fixed brand anchor. Everything after it is
         // data-driven and may move freely between lanes.
-        Rectangle {
+        Style.StyleRect {
             id: seal
             readonly property int size: Math.round((root.compact ? root.px(22) : root.px(26)) * root.pal.iconScale)
             anchors.verticalCenter: parent.verticalCenter
@@ -483,7 +485,7 @@ Item {
             color: root.pal.seal
             antialiasing: true
 
-            Rectangle {
+            Style.StyleRect {
                 anchors.fill: parent
                 anchors.margins: Math.max(2, Math.round(seal.size * 0.08))
                 radius: Math.max(1, seal.radius - 1)
@@ -692,7 +694,7 @@ Item {
                 function openPanel() { if (hasPanel) root.pluginPanelRequested(pluginView.pid, this) }
                 function closePanel() { if (panelOpen) root.pluginPanelRequested("", this) }
                 function togglePanel() { root.pluginPanelRequested(panelOpen ? "" : pluginView.pid, this) }
-                Component.onCompleted: if (stateDir.length) Quickshell.execDetached(["mkdir", "-p", stateDir])
+                Component.onCompleted: if (stateDir.length) Spawn.run(["mkdir", "-p", stateDir])
             }
 
             PluginObjectSlot {
@@ -748,7 +750,7 @@ Item {
                 else if (liveCell === item) liveCell = null;
             }
 
-            Rectangle {
+            Style.StyleRect {
                 id: plate
                 visible: spacesView.textual && spacesView.liveCell !== null
                 x: wsRow.x + (spacesView.liveCell ? spacesView.liveCell.x : 0)
@@ -1202,7 +1204,7 @@ Item {
                         rotation: ind.on && !pointer.hovered ? HD.tilt(ind.modelData.key) : 0
                         Behavior on rotation { enabled: root.live; NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
 
-                        Rectangle {
+                        Style.StyleRect {
                             visible: ind.on
                             anchors.fill: parent
                             anchors.margins: 2

@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../"
@@ -18,10 +20,10 @@ Item {
     property bool isEditing: hoursSeg.isEditing || minsSeg.isEditing || secsSeg.isEditing
 
     property string iconFont: ThemeBackend.iconFont
-    property color accentColor: "#cba6f7"
-    property color textColor: "#cdd6f4"
-    property color subTextColor: "#a6adc8"
-    property color baseColor: "#313244"
+    property color accentColor: AuditTheme.Theme.primary
+    property color textColor: AuditTheme.Theme.onSurface
+    property color subTextColor: AuditTheme.Theme.onSurfaceVariant
+    property color baseColor: AuditTheme.Theme.surfaceContainer
     property color borderColor: root.alpha(root.subTextColor, 0.15)
     property color activeTextColor: ThemeBackend.crust
     property real scaleMultiplier: 1.0
@@ -160,10 +162,10 @@ Item {
             NumberAnimation { target: segRoot; property: "popScale"; to: 1.0; duration: 400; easing.type: Easing.OutQuint }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: root.s(8)
-            color: "#ffffff"
+            color: AuditTheme.Theme.onSurface
             opacity: flashOpacity
             visible: !pillGlass.active
             PropertyAnimation on opacity { id: segFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }
@@ -264,12 +266,12 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgShape
         anchors.fill: parent
         radius: root.cornerRadius
         color: glass.active ? "transparent" : root.baseColor
-        clip: true
+        clipContent: true
         opacity: root.enabled ? 1.0 : 0.5
         
         Behavior on color { ColorAnimation { duration: 150 } }
@@ -284,7 +286,7 @@ Item {
             Behavior on tintAmount { NumberAnimation { duration: 150 } }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: activePill
             property var activeSegItem: root.activeSegment === 0 ? hoursSeg : (root.activeSegment === 1 ? minsSeg : secsSeg)
             readonly property real targetX: mainRow.x + activeSegItem.x

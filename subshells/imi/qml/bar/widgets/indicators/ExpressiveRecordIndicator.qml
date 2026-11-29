@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -74,7 +75,7 @@ Item {
     Component {
         id: capsuleVariant
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: capsule
 
             implicitWidth: root.vertical
@@ -190,7 +191,7 @@ Item {
                 animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(badgeRoot)
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: timePlate
                 visible: root.showTime
                 implicitWidth: root.vertical
@@ -267,7 +268,7 @@ Item {
     Component {
         id: ribbonVariant
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: ribbon
 
             // The wordmark end. It is sized off the type, not off a circle:
@@ -305,7 +306,7 @@ Item {
                 animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(ribbon)
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: ribbonCap
                 width: root.vertical ? root.thickness : ribbon.capLength
                 height: root.vertical ? ribbon.capLength : root.thickness

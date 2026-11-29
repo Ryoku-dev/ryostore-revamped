@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Services.SystemTray
@@ -29,7 +30,7 @@ MouseArea {
     // before activate/menu/pin can tear down this item underneath its anchor.
     property bool suppressTooltip: false
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.centerIn: parent
         width: parent.width + 12
         height: parent.height + 12

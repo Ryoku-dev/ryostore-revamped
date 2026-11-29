@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell.Widgets
 import "../clock"
 import "../../shared/common/functions"
@@ -19,7 +20,7 @@ Item {
     property color colSymbol: ClockStyle.colOnSecondaryContainer
     readonly property bool image: UtilityFiles.isImage(thumb.path)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         visible: !thumb.image || picture.status !== Image.Ready
         radius: thumb.radius

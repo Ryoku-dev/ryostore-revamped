@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -227,7 +228,7 @@ Item {
                 anchors.centerIn: parent
                 spacing: root.s(6)
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.preferredHeight: root.s(28)
                     Layout.preferredWidth: root.s(125)
                     radius: root.s(14)
@@ -268,7 +269,7 @@ Item {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.preferredHeight: root.s(28)
                     Layout.preferredWidth: root.s(125)
                     radius: root.s(14)

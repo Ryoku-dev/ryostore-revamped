@@ -54,9 +54,9 @@ ColumnLayout {
                 horizontalPadding: root.s(10)
                 buttonText: (root.activeDeviceIcon || "󰓃") + " " + (root.activeDeviceName || I18n.t("music.speaker"))
                 textFontSize: root.s(11.5)
-                accentColor: ThemeBackend.surface0 || "#313244"
+                accentColor: ThemeBackend.surface0
                 bgOpacity: ThemeBackend.elementOpacity
-                textColor: ThemeBackend.text || "#cdd6f4"
+                textColor: ThemeBackend.text
             }
             Dropdown {
                 id: sourceDropdown
@@ -69,13 +69,13 @@ ColumnLayout {
                 currentIndex: root.currentPlayerIndex
                 fontPixelSize: root.s(11.5)
                 iconSize: root.s(12)
-                accentColor: ThemeBackend.mauve || "#cba6f7"
-                baseColor: Qt.alpha(ThemeBackend.surface0 || "#313244", ThemeBackend.elementOpacity)
-                hoverColor: ThemeBackend.surface1 || "#45475a"
+                accentColor: ThemeBackend.mauve
+                baseColor: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
+                hoverColor: ThemeBackend.surface1
                 dropdownColor: ThemeBackend.surface0
-                borderColor: Qt.alpha(ThemeBackend.surface2 || "#585b70", 0.6)
-                textColor: ThemeBackend.text || "#cdd6f4"
-                activeTextColor: ThemeBackend.crust || "#11111b"
+                borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
+                textColor: ThemeBackend.text
+                activeTextColor: ThemeBackend.crust
                 onValueChanged: (index, value) => {
                     root.selectPlayerByIndex(index);
                 }
@@ -88,9 +88,9 @@ ColumnLayout {
                 horizontalPadding: root.s(10)
                 buttonText: I18n.t("music.via_source", { "source": root.targetPlayer ? (root.targetPlayer.identity || root.targetPlayer.desktopEntry || "Media") : I18n.t("music.offline") })
                 textFontSize: root.s(11.5)
-                accentColor: ThemeBackend.surface0 || "#313244"
+                accentColor: ThemeBackend.surface0
                 bgOpacity: ThemeBackend.elementOpacity
-                textColor: ThemeBackend.subtext0 || "#9399b2"
+                textColor: ThemeBackend.subtext0
             }
         }
     }
@@ -113,7 +113,7 @@ ColumnLayout {
             to: root.targetPlayer ? root.targetPlayer.length : 100.0
             value: root.currentLivePosition
             playing: root.targetPlayer ? root.targetPlayer.isPlaying : false
-            waveColor: ThemeBackend.mauve || "#cba6f7"
+            waveColor: ThemeBackend.mauve
 
             property bool seekPending: false
 
@@ -178,9 +178,9 @@ ColumnLayout {
             cornerRadius: ThemeBackend.borderRadius
             buttonIcon: "󰒮"
             iconFontSize: root.s(11)
-            accentColor: ThemeBackend.surface0 || "#313244"
+            accentColor: ThemeBackend.surface0
             bgOpacity: ThemeBackend.liquidGlass ? 1.0 : ThemeBackend.elementOpacity
-            textColor: isHoveredOrHighlighted ? (ThemeBackend.text || "#cdd6f4") : (ThemeBackend.subtext0 || "#a6adc8")
+            textColor: isHoveredOrHighlighted ? (ThemeBackend.text) : (ThemeBackend.subtext0)
             Layout.alignment: Qt.AlignVCenter
             onClicked: if (root.targetPlayer && root.targetPlayer.canGoPrevious) root.targetPlayer.previous()
         }
@@ -192,9 +192,9 @@ ColumnLayout {
             cornerRadius: ThemeBackend.borderRadius
             buttonIcon: (root.targetPlayer && root.targetPlayer.isPlaying) ? "󰏤" : "󰐊"
             iconFontSize: root.s(15)
-            accentColor: ThemeBackend.surface0 || "#313244"
+            accentColor: ThemeBackend.surface0
             bgOpacity: ThemeBackend.liquidGlass ? 1.0 : ThemeBackend.elementOpacity
-            textColor: isHoveredOrHighlighted ? (ThemeBackend.mauve || "#cba6f7") : (ThemeBackend.text || "#cdd6f4")
+            textColor: isHoveredOrHighlighted ? (ThemeBackend.mauve) : (ThemeBackend.text)
             Layout.alignment: Qt.AlignVCenter
             onClicked: if (root.targetPlayer && root.targetPlayer.canTogglePlaying) root.targetPlayer.togglePlaying()
         }
@@ -206,9 +206,9 @@ ColumnLayout {
             cornerRadius: ThemeBackend.borderRadius
             buttonIcon: "󰒭"
             iconFontSize: root.s(11)
-            accentColor: ThemeBackend.surface0 || "#313244"
+            accentColor: ThemeBackend.surface0
             bgOpacity: ThemeBackend.liquidGlass ? 1.0 : ThemeBackend.elementOpacity
-            textColor: isHoveredOrHighlighted ? (ThemeBackend.text || "#cdd6f4") : (ThemeBackend.subtext0 || "#a6adc8")
+            textColor: isHoveredOrHighlighted ? (ThemeBackend.text) : (ThemeBackend.subtext0)
             Layout.alignment: Qt.AlignVCenter
             onClicked: if (root.targetPlayer && root.targetPlayer.canGoNext) root.targetPlayer.next()
         }

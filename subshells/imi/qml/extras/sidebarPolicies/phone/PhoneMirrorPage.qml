@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
@@ -255,7 +256,7 @@ Item {
         }
 
         // A dot says the same as a labelled pill in a fraction of the width.
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignVCenter
             implicitWidth: 8
             implicitHeight: 8

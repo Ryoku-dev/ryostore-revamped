@@ -6,6 +6,7 @@ import "../../island/core"
 import "../../../shared/common/widgets"
 import "../../../extras/topLayer/osd"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -748,7 +749,7 @@ Scope {
                         onHoveredChanged: osdRoot._updateOsdHover(hovered)
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: protectionMessageBackground
                         anchors.centerIn: parent
                         color: Appearance.m3colors.m3error
@@ -807,7 +808,7 @@ Scope {
                         transparentBorder: true
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: osdContainer
                         anchors.top: parent.top
                         anchors.topMargin: osdMargin

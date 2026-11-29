@@ -1,8 +1,7 @@
 """Imi's declared compositor, nested inside the private capture desktop."""
 import json
 from pathlib import Path
-import shutil
-import tempfile
+import uuid
 
 from ryostore_tools.desktop import Desktop
 
@@ -13,8 +12,10 @@ class ImiDesktop(Desktop):
         super().start()
         self.geometry=capture_size
         # The compositor's instance id is long; Unix sockets have a 108-byte path limit.
-        self.inner_runtime=Path(tempfile.mkdtemp(prefix="ih-"))
-        self.inner_runtime.chmod(0o700)
+        self.inner_storage=self.root/"inner-run"
+        self.inner_storage.mkdir(mode=0o700)
+        self.inner_runtime=Path("/tmp")/("rih-"+uuid.uuid4().hex[:8])
+        self.inner_runtime.symlink_to(self.inner_storage,target_is_directory=True)
         config=self.root/"hyprland.lua"
         config.write_text('hl.monitor({output="",mode="preferred",position="auto",scale=1})\nhl.config({general={border_size=0},misc={disable_hyprland_logo=true,disable_splash_rendering=true,disable_watchdog_warning=true,force_default_wallpaper=0},animations={enabled=false}})\n')
         env=dict(self.env,XDG_RUNTIME_DIR=str(self.inner_runtime),WAYLAND_DISPLAY=str(self.runtime/self.env["WAYLAND_DISPLAY"]),AQ_DRM_DEVICES="/dev/ryoku-test-no-drm",HYPRLAND_NO_SD_NOTIFY="1",XDG_CURRENT_DESKTOP="Hyprland",XDG_SESSION_DESKTOP="Hyprland")
@@ -54,4 +55,4 @@ class ImiDesktop(Desktop):
 
     def close(self):
         super().close()
-        if hasattr(self,"inner_runtime"):shutil.rmtree(self.inner_runtime,ignore_errors=True)
+        if hasattr(self,"inner_runtime"):self.inner_runtime.unlink(missing_ok=True)

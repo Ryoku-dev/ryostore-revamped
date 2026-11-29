@@ -27,15 +27,12 @@ Singleton {
 
     // Host palette. Colors come from Ryoku's matugen pipeline through
     // shell.services Theme; the subshell keeps no private colour source.
-    readonly property bool hostDark: HostServices.Theme.surface.hslLightness < 0.5
+    readonly property bool hostDark: HostServices.Theme.dark
     readonly property string hostWallpaper: HostServices.Session.wallpaper ?? ""
 
-    readonly property int windowRounding: {
-        let rv = Config.options.appearance.roundingValue;
-        if (rv <= 0)
-            return 0;
-        return Math.round(18 * rv / 24.0);
-    }
+    readonly property int windowRounding: HostServices.Theme.designRadius(
+        Config.options.appearance.roundingValue <= 0 ? 0 : Math.round(18 * Config.options.appearance.roundingValue / 24),
+        HostServices.Theme.cuts.large)
 
     // Transparency. The quadratic functions were derived from analysis of hand-picked transparency values.
     ColorQuantizer {
@@ -107,10 +104,10 @@ Singleton {
         property color m3tertiaryFixedDim: HostServices.Theme.tertiary
         property color m3onTertiaryFixed: HostServices.Theme.onTertiary
         property color m3onTertiaryFixedVariant: HostServices.Theme.onTertiaryContainer
-        property color m3success: "#B5CCBA"
-        property color m3onSuccess: "#213528"
-        property color m3successContainer: "#374B3E"
-        property color m3onSuccessContainer: "#D1E9D6"
+        property color m3success: HostServices.Theme.primary
+        property color m3onSuccess: HostServices.Theme.onPrimary
+        property color m3successContainer: HostServices.Theme.primaryContainer
+        property color m3onSuccessContainer: HostServices.Theme.onPrimaryContainer
         property color term0: "#EDE4E4"
         property color term1: "#B52755"
         property color term2: "#A97363"
@@ -130,7 +127,7 @@ Singleton {
     }
 
     colors: QtObject {
-        property color colSubtext: m3colors.m3outline
+        property color colSubtext: m3colors.m3onSurfaceVariant
         // Layer 0
         property color colLayer0Base: ColorUtils.mix(m3colors.m3background, m3colors.m3primary, Config.options.appearance.extraBackgroundTint ? 0.99 : 1)
         property color colLayer0: ColorUtils.transparentize(colLayer0Base, root.backgroundTransparency)
@@ -224,44 +221,33 @@ Singleton {
     }
 
     rounding: QtObject {
-        property real scale: {
-            let rv = Config.options.appearance.roundingValue;
-            if (rv > 0)
-                return rv / 24.0;
-            if (rv < 0)
-                return 1.0; // not yet migrated, default to large
-            return 0.0; // roundingValue === 0 → sharp
+        readonly property real scale: {
+            if (!HostServices.Theme.useSubshellDesign) return 1;
+            const value = Config.options.appearance.roundingValue;
+            return value < 0 ? 1 : value / 24;
         }
-
-        property int unsharpen: Math.round(2 * scale)
-        property int unsharpenmore: Math.round(6 * scale)
-        property int verysmall: Math.round(8 * scale)
-        property int small: Math.round(12 * scale)
-        property int normal: Math.round(17 * scale)
-        property int large: Math.round(24 * scale)
-        property int verylarge: Math.round(32 * scale)
-        property int full: scale === 0 ? 0 : 9999
-        property int screenRounding: {
-            if (scale === 0)
-                return 0;
-
-            // Harmonious concentric screen rounding (UI/UX concentric radius rule):
-            // Outer Screen Radius = Bar Radius + Margins between bar and screen edge
-            if (BarInteraction.cornerStyle === 1 || BarInteraction.cornerStyle === 3 || BarInteraction.cornerStyle === 0) {
-                const isVertical = BarPlacement.vertical;
-                const barDim = isVertical
+        readonly property int unsharpen: HostServices.Theme.designRadius(Math.round(2 * scale), HostServices.Theme.cuts.token)
+        readonly property int unsharpenmore: HostServices.Theme.designRadius(Math.round(6 * scale), HostServices.Theme.cuts.small)
+        readonly property int verysmall: HostServices.Theme.designRadius(Math.round(8 * scale), HostServices.Theme.cuts.small)
+        readonly property int small: HostServices.Theme.designRadius(Math.round(12 * scale), HostServices.Theme.cuts.small)
+        readonly property int normal: HostServices.Theme.designRadius(Math.round(17 * scale), HostServices.Theme.cuts.mid)
+        readonly property int large: HostServices.Theme.designRadius(Math.round(24 * scale), HostServices.Theme.cuts.large)
+        readonly property int verylarge: HostServices.Theme.designRadius(Math.round(32 * scale), HostServices.Theme.cuts.large)
+        readonly property int full: HostServices.Theme.designRadius(scale === 0 ? 0 : 9999, HostServices.Theme.cuts.large)
+        readonly property int screenRounding: {
+            if (!HostServices.Theme.useSubshellDesign) return HostServices.Theme.cuts.large;
+            if (scale === 0) return 0;
+            if ([0, 1, 3].indexOf(BarInteraction.cornerStyle) >= 0) {
+                const dimension = BarPlacement.vertical
                     ? (root.sizes?.baseVerticalBarWidth ?? Config.options?.bar?.sizes?.width ?? 44)
                     : (root.sizes?.baseBarHeight ?? Config.options?.bar?.sizes?.height ?? 40);
-                const barRadius = Math.round(barDim / 2);
-                const barMargin = (BarInteraction.cornerStyle === 1)
-                    ? (root.sizes?.hyprlandGapsOut ?? Config.options?.appearance?.gapsOut ?? 5)
-                    : 0;
-                return barRadius + barMargin;
+                const margin = BarInteraction.cornerStyle === 1
+                    ? (root.sizes?.hyprlandGapsOut ?? Config.options?.appearance?.gapsOut ?? 5) : 0;
+                return Math.round(dimension / 2) + margin;
             }
-
             return large;
         }
-        property int windowRounding: root.windowRounding
+        readonly property int windowRounding: root.windowRounding
     }
 
     property color activeBorderColor: {

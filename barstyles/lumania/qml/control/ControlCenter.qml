@@ -1,3 +1,4 @@
+import shell.services as Platform
 import QtQuick
 import QtQuick.Shapes
 import Quickshell
@@ -1185,7 +1186,7 @@ Item {
               font.family: root.iconFont
               font.pixelSize: 20
               color: btnRecord.isActive
-                ? "#ffffff"
+                ? Platform.Theme.onSurface
                 : frameConfig.powerButtonInactiveIcon
               renderType: Text.NativeRendering
             }

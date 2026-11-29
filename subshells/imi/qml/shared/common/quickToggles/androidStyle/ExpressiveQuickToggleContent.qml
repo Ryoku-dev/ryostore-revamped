@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import "../../../.."
 import "../../../services"
@@ -116,7 +117,7 @@ Item {
         width: size
         height: size
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: root.sharp ? Appearance.rounding.unsharpen : width / 2
             color: ColorUtils.transparentize(spot.ink, spotArea.pressed ? 0.7 : 0.82)
@@ -156,7 +157,7 @@ Item {
         colRipple: ColorUtils.transparentize(arrow.contentColor, 0.76)
         onClicked: root.tile.altAction()
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: width / 2
             color: "transparent"
@@ -364,7 +365,7 @@ Item {
             id: chipItem
             readonly property real pad: root.s(8)
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: chipBadge
                 x: chipItem.pad
                 width: chipItem.height - chipItem.pad * 2
@@ -412,7 +413,7 @@ Item {
                 font.weight: Font.DemiBold
                 text: chip.label
             }
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: chip
                 readonly property string label: root.hasHero ? root.heroValue + root.heroUnit
                     : (root.isOn ? (root.tile.statusText || Translation.tr("On")) : Translation.tr("Off"))
@@ -469,7 +470,7 @@ Item {
                 return root.isOn ? Appearance.colors.colOnPrimary : Appearance.colors.colOnLayer3;
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: fill
                 anchors.bottom: parent.bottom
                 width: parent.width
@@ -833,7 +834,7 @@ Item {
             readonly property real pad: root.s(8)
             readonly property real blockSize: Math.min(height - pad * 2, width * 0.42)
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: block
                 x: split.pad
                 y: split.pad

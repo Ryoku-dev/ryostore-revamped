@@ -1,26 +1,44 @@
-# Python previews
+# Python 1.1.1 native images
 
-Thirteen real PNG captures from the organized 1.1.0 candidate:
+All 13 images show current native UI with Lithic, Ryoku colours, standard
+contrast, tint off and dark mode. Other appearances are verified by the live
+96-state matrix. Captures use actual output/direct grim regions; there is no
+compositing or retouching. Imi's WebP files and each preview.webp are lossless
+format encodings of the native PNG output.
 
-- `subshell/`: full desktop, quick-action rail, launcher and fully framed Settings.
-- `bar/`: independent bar, network panel, audio panel.
-- `dock/`: independent dock, its app menu, compact sizing.
-- `launcher/`: application list, search, calculator result.
+Python retains its existing generated forest fixture. Settings is fully framed at 1400x880; native keyboard input opens Bar > General. The Notes capture keeps the actual panel hovered while its asynchronous content loads. The independent bar shows its real populated calendar and clock; the disconnected weather service remains Unknown.
 
-The private desktop runs at 1920x1080. Full images capture the output;
-standalone images use direct grim regions and load only their own entry.
-There is no compositing or retouching. Hardware/system buses and audio are
-isolated, so empty network/audio states are expected and are not hardware tests.
-The original forest backdrop is [the Python capture fixture](../tests/capture-wallpaper.png).
-Settings is floated at 1400×880 in the private compositor and its Bar page is
-opened with real keyboard input. Its complete window fits within the capture,
-above the dock. Only this capture fixture changes window placement.
-Its surface and input region follow Python's theme radius. The capture disables
-the private compositor's stock focus ring and border for Settings so a square
-blue frame does not surround the shell's rounded window.
-Papirus-Dark supplies installed application icons. See ../tests/README.md.
-A separate temporary Quickshell test build handles the X11 DMA-BUF v3 capture
-path; the normal installed executable is used for Wayland runtime acceptance.
+[capture.json](capture.json) records every final image path, original capture time,
+native scene/output hashes, QML/JS source identity and the five shared platform
+source hashes. Papirus-Dark supplies installed application icons. Private
+hardware/system buses and audio are disconnected; off/unknown readings are
+actual fixture states. These are rendering evidence, not resource measurements
+or owner acceptance.
+
+## Subshell
+
+- [desktop](subshell/desktop.png)
+- [quick actions](subshell/quick-actions.png)
+- [launcher](subshell/launcher.png)
+- [settings](subshell/settings.png)
+
+## Bar
+
+- [desktop](bar/desktop.png)
+- [calendar](bar/calendar.png)
+- [volume](bar/volume.png)
+
+## Dock
+
+- [desktop](dock/desktop.png)
+- [app menu](dock/app-menu.png)
+- [compact](dock/compact.png)
+
+## Launcher
+
+- [applications](launcher/applications.png)
+- [search](launcher/search.png)
+- [calculator](launcher/calculator.png)
 
 ## Wallpaper provenance
 

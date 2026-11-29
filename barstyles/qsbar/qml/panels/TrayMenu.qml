@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -94,7 +95,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.trayMenuVisible = false }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 220
         height: col.implicitHeight + 16
@@ -211,7 +212,7 @@ PanelWindow {
                     }
 
                     // entry row
-                    Rectangle {
+                    Style.StyleRect {
                         visible: !entry.sep
                         anchors.fill: parent
                         radius: root.panelButtonRadius

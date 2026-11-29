@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -600,9 +601,9 @@ Scope {
                                 && !Config.options.appearance.transparency.enable
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: dockVisualBackground
-                            clip: false
+                            clipContent: false
 
                             width: Math.max(1, Math.min(
                                 dockRoot.sizing.backgroundWidth,

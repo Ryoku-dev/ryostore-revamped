@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../"
@@ -253,7 +255,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardShadow
         anchors.fill: parent
         anchors.topMargin: 2
@@ -266,7 +268,7 @@ Item {
         Behavior on opacity { NumberAnimation { duration: 150 } }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardGlowShadow
         anchors.fill: parent
         anchors.topMargin: 2
@@ -279,11 +281,11 @@ Item {
         Behavior on opacity { NumberAnimation { duration: 250 } }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: btnShape
         anchors.fill: parent
         radius: root.effectiveRadius
-        clip: !glass.active
+        clipContent: !glass.active
         color: glass.active ? "transparent" : Qt.alpha(root.isHoveredOrHighlighted ? root.hoverColor : root.baseColor, Math.min(1, root.bgOpacity * (root.isHoveredOrHighlighted ? root.hoverColor.a : root.baseColor.a)))
 
         Behavior on color { ColorAnimation { duration: 150 } }
@@ -347,10 +349,10 @@ Item {
             scale: 1.0 + 0.07 * lift
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: root.effectiveRadius
-            color: "#ffffff"
+            color: AuditTheme.Theme.onSurface
             opacity: root.flashOpacity
             visible: !glass.active
             PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }

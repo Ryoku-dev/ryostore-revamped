@@ -1,7 +1,8 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import ".."
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     radius: Appearance.rounding.normal

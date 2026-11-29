@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -25,12 +27,12 @@ RowLayout {
             ListElement { cmd: "poweroff"; icon: ""; weight: 3.5 }
         }
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: actionCapsule
             Layout.fillWidth: true
             Layout.fillHeight: true
             radius: panel.boxRadius
-            clip: !capsuleGlass.active
+            clipContent: !capsuleGlass.active
 
             property bool isHibernate: cmd === "hibernate"
             property bool isDisabled: isHibernate && !panel.canHibernate
@@ -140,14 +142,14 @@ RowLayout {
                 scale: 1.0 + 0.07 * lift
             }
 
-            Rectangle {
-                anchors.fill: parent; radius: actionCapsule.radius; color: "#ffffff"
+            HyperionShape.StyleRect {
+                anchors.fill: parent; radius: actionCapsule.radius; color: AuditTheme.Theme.onSurface
                 opacity: actionCapsule.flashOpacity
                 visible: !capsuleGlass.active
                 PropertyAnimation on opacity { id: cardFlashAnim; to: 0; duration: 500; easing.type: Easing.OutExpo }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 color: ThemeBackend.red
                 opacity: actionCapsule.showError ? 0.15 : 0.0

@@ -1,8 +1,9 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 
 // iOS segmented control. model: ["A","B"] or [{label, icon, value}]
-Rectangle {
+Style.StyleRect {
     id: root
     property var model: []
     property int currentIndex: 0
@@ -16,13 +17,13 @@ Rectangle {
     radius: 9
     color: Theme.fill
 
-    Rectangle {
+    Style.StyleRect {
         y: 2
         x: 2 + root.currentIndex * root.segW
         width: root.segW
         height: root.itemHeight
         radius: 7
-        color: Theme.dark ? Qt.rgba(1, 1, 1, 0.20) : "#ffffff"
+        color: Theme.dark ? Qt.rgba(1, 1, 1, 0.20) : Theme.fg
         border.width: Theme.dark ? 0 : 0.5
         border.color: Qt.rgba(0, 0, 0, 0.06)
         Behavior on x { SpringAnimation { spring: 5; damping: 0.4 } }

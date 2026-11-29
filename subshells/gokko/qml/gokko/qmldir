@@ -50,7 +50,6 @@ SRow 1.0 controls/SRow.qml
 SSegmented 1.0 controls/SSegmented.qml
 SSlider 1.0 controls/SSlider.qml
 SSwitch 1.0 controls/SSwitch.qml
-SThemeTile 1.0 controls/SThemeTile.qml
 SettingsWindow 1.0 settings/SettingsWindow.qml
 SpotlightWindow 1.0 launcher/SpotlightWindow.qml
 WGlyph 1.0 widgets/WGlyph.qml

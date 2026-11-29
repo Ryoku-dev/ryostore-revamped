@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Wayland
 import "../../../.."
@@ -201,7 +202,7 @@ Scope {
                 target: panelBackground
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: panelBackground
                 anchors.centerIn: parent
                 width: Math.max(panelWindow.narrowed || panelWindow.hintsShown ? 380 : 260,
@@ -352,7 +353,7 @@ Scope {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: highlight
                             visible: WindowSwitcher.count > 0
                             x: highlightX.value

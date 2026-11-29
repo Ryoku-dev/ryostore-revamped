@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import ".."
 import "."
@@ -21,7 +22,7 @@ GridLayout {
     Repeater {
         model: root.model
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: card
             Layout.fillWidth: true
             Layout.minimumWidth: 210

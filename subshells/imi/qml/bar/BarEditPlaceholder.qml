@@ -1,6 +1,7 @@
 import "../shared/common"
 import "../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 /**
@@ -25,7 +26,7 @@ Item {
     implicitWidth: root.vertical ? 26 : (chip.implicitWidth + 4)
     implicitHeight: root.vertical ? 26 : 26
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: chip
         anchors.centerIn: parent
         implicitWidth: root.vertical ? 26 : (contents.implicitWidth + 18)

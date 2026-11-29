@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -385,7 +386,7 @@ Item {
                                                     color: ClockStyle.colOnSurfaceVariant
                                                 }
 
-                                                Rectangle {
+                                                HyperionShape.StyleRect {
                                                     visible: row.entry?.kind === "routine"
                                                     implicitWidth: kindText.implicitWidth + ClockStyle.gapSmall * 2
                                                     implicitHeight: 20
@@ -425,7 +426,7 @@ Item {
                                             }
                                         }
 
-                                        Rectangle {
+                                        HyperionShape.StyleRect {
                                             visible: row.hasFailed
                                             implicitWidth: failedRow.implicitWidth + ClockStyle.gap + 4
                                             implicitHeight: 28

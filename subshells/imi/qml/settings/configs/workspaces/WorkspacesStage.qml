@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Quickshell.Widgets
 import "../../../shared/services"
@@ -96,7 +98,7 @@ Item {
             height: Appearance.sizes.baseBarHeight
             scale: root.liveZoom
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors {
                     fill: parent
                     topMargin: root.groupInset
@@ -125,7 +127,7 @@ Item {
     }
 
     // Name tag: the page's name over what it currently shows.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: tag
         x: root.edgeMargin
         y: root.height - height - root.edgeMargin
@@ -166,7 +168,7 @@ Item {
     }
 
     // Status: this is the real bar widget, not a drawing of it.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: status
         x: root.edgeMargin
         y: root.edgeMargin
@@ -180,10 +182,10 @@ Item {
             anchors.centerIn: parent
             spacing: 6
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 implicitWidth: 7
                 implicitHeight: 7
-                radius: 3.5
+                radius: HyperionTheme.Theme.designRadius(3.5, HyperionTheme.Theme.cuts.small)
                 color: Appearance.colors.colPrimary
             }
             StyledText {

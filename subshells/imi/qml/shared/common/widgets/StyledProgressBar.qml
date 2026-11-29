@@ -14,8 +14,8 @@ ProgressBar {
     property real valueBarGap: 4
     readonly property real stopPointSize: Math.max(4, Math.round(valueBarHeight * 2 / 3))
     readonly property real stopPointMargin: Math.max(2, Math.round(stopPointSize * 0.4))
-    property color highlightColor: Appearance?.colors.colPrimary ?? "#685496"
-    property color trackColor: Appearance?.m3colors.m3secondaryContainer ?? "#F1D3F9"
+    property color highlightColor: Appearance.m3colors.m3primary
+    property color trackColor: Appearance.m3colors.m3secondaryContainer
     property bool wavy: false // If true, the progress bar will have a wavy fill effect
     property bool animateWave: false
     property real waveAmplitudeMultiplier: wavy ? 0.3 : 0

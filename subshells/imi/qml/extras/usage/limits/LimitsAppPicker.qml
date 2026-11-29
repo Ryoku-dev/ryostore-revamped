@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../shared/services"
@@ -160,7 +161,7 @@ ColumnLayout {
                         colSymbol: ClockStyle.colSecondaryContainer
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.centerIn: parent
                         visible: !row.picked
                         width: 26

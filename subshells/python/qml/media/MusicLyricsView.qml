@@ -28,7 +28,7 @@ Item {
         lineHeight: Math.max(root.s(30), baseActiveFont * 1.4)
         lineSpacing: Math.max(root.s(6), baseActiveFont * 0.25)
         activeLineColor: ThemeBackend.mauve || root.dynamicTextColor
-        inactiveLineColor: ThemeBackend.text || "#cdd6f4"
+        inactiveLineColor: ThemeBackend.text
         fontFamily: ThemeBackend.fontFamily
     }
 
@@ -57,7 +57,7 @@ Item {
             font.family: ThemeBackend.fontFamily
             font.weight: Font.DemiBold
             font.pixelSize: root.s(12)
-            color: ThemeBackend.subtext0 || "#a6adc8"
+            color: ThemeBackend.subtext0
         }
     }
 }

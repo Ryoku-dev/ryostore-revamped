@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -174,7 +175,7 @@ ClockSheet {
     // ── Time ────────────────────────────────────────────────────────────
     // The timetable rail's Starts / Ends tile, grown to be the sheet's headline: the whole
     // tile opens the picker, and it fills with the primary container under the pointer.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: timeTile
         Layout.fillWidth: true
         implicitHeight: 124

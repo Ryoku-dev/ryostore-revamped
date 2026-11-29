@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 
 import shell.services
@@ -225,7 +226,7 @@ Orbit.OrbitPopup {
                     color:
                         Theme.outlineVariant
 
-                    Rectangle {
+                    Style.StyleRect {
                         width:
                             track.width *
                             Math.max(

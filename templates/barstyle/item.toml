@@ -10,9 +10,11 @@ authors = ["Your Name"]
 tags = ["bar"]
 preview = "preview.webp"
 screenshots = []
+listed = false
 
 [shell]
 entry = "qml/Scene.qml"
+standaloneBar = true
 frameHost = "each"
 owns = []
 modules = []

@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../"
@@ -132,7 +134,7 @@ Item {
                 Behavior on color { ColorAnimation { duration: 150 } }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 anchors.margins: -3
                 radius: parent.radius + 3
@@ -140,10 +142,10 @@ Item {
                 visible: root.activeFocus
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: parent.radius
-                color: "#ffffff"
+                color: AuditTheme.Theme.onSurface
                 opacity: root.flashOpacity
                 visible: !trackGlass.active
                 PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }

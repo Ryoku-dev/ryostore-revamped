@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Controls
@@ -227,14 +228,14 @@ Item {
                             scale: mediaInfoMouse.containsMouse ? 1.01 : 1.0
                             Behavior on scale { NumberAnimation { duration: 250; easing.type: Easing.OutExpo } }
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 id: mediaThumbBox
                                 visible: root.showIcon
                                 width: barWindow ? barWindow.cs(root.isCompact ? 26 : 28) : (root.isCompact ? 26 : 28)
                                 height: barWindow ? barWindow.cs(root.isCompact ? 26 : 28) : (root.isCompact ? 26 : 28)
                                 radius: barWindow ? barWindow.cs(root.isCompact ? 9 : 10) : (root.isCompact ? 9 : 10)
                                 color: mediaThumbGlass.active ? "transparent" : (root.isCompact ? Qt.lighter(ThemeBackend.surface1, 1.1) : ThemeBackend.surface1)
-                                clip: !mediaThumbGlass.active
+                                clipContent: !mediaThumbGlass.active
                                 anchors.verticalCenter: parent.verticalCenter
 
                                 GlassFill {
@@ -276,14 +277,14 @@ Item {
                                     layer.enabled: true
                                     visible: false
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         anchors.fill: parent
                                         radius: mediaThumbBox.radius
                                         color: "black"
                                     }
                                 }
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     anchors.fill: parent
                                     radius: parent.radius
                                     color: ThemeBackend.surface0
@@ -409,7 +410,7 @@ Item {
                 anchors.centerIn: parent
                 spacing: barWindow ? barWindow.cs(root.isCompact ? 4 : 5) : (root.isCompact ? 4 : 5)
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: thumbBox
                     visible: root.showIcon
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -417,7 +418,7 @@ Item {
                     height: barWindow ? barWindow.cs(root.isCompact ? 26 : 28) : (root.isCompact ? 26 : 28)
                     radius: barWindow ? barWindow.cs(root.isCompact ? 7 : 8) : (root.isCompact ? 7 : 8)
                     color: sideThumbGlass.active ? "transparent" : (root.isCompact ? Qt.lighter(ThemeBackend.surface1, 1.1) : ThemeBackend.surface1)
-                    clip: !sideThumbGlass.active
+                    clipContent: !sideThumbGlass.active
 
                     GlassFill {
                         id: sideThumbGlass
@@ -458,14 +459,14 @@ Item {
                         layer.enabled: true
                         visible: false
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: thumbBox.radius
                             color: "black"
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         radius: parent.radius
                         color: ThemeBackend.surface0

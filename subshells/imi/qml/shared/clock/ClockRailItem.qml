@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../common"
 import "../common/widgets"
@@ -98,13 +100,13 @@ RippleButton {
                 color: root.colText
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.alignment: Qt.AlignVCenter
                 visible: root.expanded && root.badge.length > 0
                 implicitWidth: Math.max(24, badgeText.implicitWidth + 12)
                 implicitHeight: 24
                 radius: ClockStyle.radiusFull
-                color: root.current ? Qt.rgba(1, 1, 1, 0.18) : ClockStyle.colSecondaryContainer
+                color: root.current ? Qt.alpha(AuditTheme.Theme.onPrimary, 0.18) : ClockStyle.colSecondaryContainer
 
                 StyledText {
                     id: badgeText
@@ -119,11 +121,11 @@ RippleButton {
 
         // Collapsed, the badge shrinks to a dot on the icon's corner: the rail still says
         // "something is running here" without the room to say how much.
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: !root.expanded && root.badge.length > 0
             width: 8
             height: 8
-            radius: 4
+            radius: AuditTheme.Theme.designRadius(4, AuditTheme.Theme.cuts.small)
             x: parent.width / 2 + 10
             y: parent.height / 2 - 14
             color: root.current ? ClockStyle.colOnPrimary : ClockStyle.colPrimary

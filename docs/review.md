@@ -69,3 +69,19 @@ PSS readings move by up to about 15 MB between identical runs, so an item measur
 - A version bump and regenerated files with every update.
 
 A green check is not a security review. Read the source together with what the pull request says it does, and turn down code nobody can understand or maintain.
+
+## Modular Hyperion acceptance
+
+Use [the porting matrix](porting.md#6-run-a-native-acceptance-matrix) for each
+entry and [the media checklist](showcases.md) for every final image. Check source
+modules from the checkout, not an older deployed Ui module; the shared Desktop
+harness stages Ui, Lithic and its relative font directory. Independent parts
+must unload without residual layers or resource claims. Test full-only ownership
+switches after selecting a foreign bar. Inspect ordinary surfaces in all four
+live styles and both light/dark palettes.
+
+Keep native evidence, resource certification and owner acceptance distinct.
+Paused or unlisted candidates do not need a measurement to remain in the source
+catalogue; downloadable releases do. Existing stale measurement records are
+historical, never evidence for a bumped version. No review may rename an old
+record to make a release gate pass.

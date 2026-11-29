@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -59,7 +60,7 @@ PanelWindow {
 
     MouseArea { anchors.fill: parent; onClicked: root.batteryVisible = false }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 300
         height: col.implicitHeight + 24
@@ -123,11 +124,11 @@ PanelWindow {
                     color: batPanel.charging ? root.indigo : root.seal
                     font.family: root.mono; font.pixelSize: 11; font.weight: Font.Medium
                 }
-                Rectangle {
+                Style.StyleRect {
                     anchors.bottom: parent.bottom
                     width: parent.width; height: 8; radius: 4
                     color: root.fillActive
-                    Rectangle {
+                    Style.StyleRect {
                         width: parent.width * batPanel.percent / 100
                         height: parent.height; radius: 4
                         color: batPanel.charging ? root.indigo : root.seal
@@ -182,7 +183,7 @@ PanelWindow {
 
             Rectangle { width: parent.width; height: 1; color: root.sep }
 
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 28; radius: root.panelButtonRadius
                 color: btopMa.containsMouse ? root.fillPrimaryHover : root.seal

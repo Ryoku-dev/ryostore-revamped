@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../.."
@@ -76,7 +77,7 @@ Item {
     implicitWidth: root.baseCellWidth * root.effectiveSizeW + root.cellSpacing * (root.effectiveSizeW - 1)
     implicitHeight: root.baseCellHeight * root.effectiveSizeH + root.cellSpacing * (root.effectiveSizeH - 1)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: visualButton
         width: editableItem.resizing ? editableItem.previewWidth : root.width
         height: editableItem.resizing ? editableItem.previewHeight : root.height
@@ -84,7 +85,7 @@ Item {
         color: Appearance.colors.colLayer1
         scale: root.isDragging ? 1.05 : 1.0
         opacity: root.isDragging ? 0.95 : 1.0
-        clip: true
+        clipContent: true
 
         transform: Translate {
             x: root.isDragging ? root.dragOffsetX : 0
@@ -131,7 +132,7 @@ Item {
                 anchors.centerIn: parent
                 spacing: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     implicitWidth: 36
                     implicitHeight: 36
                     radius: Appearance.rounding.full

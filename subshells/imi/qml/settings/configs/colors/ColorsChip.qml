@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/functions"
@@ -67,7 +68,7 @@ RippleButton {
                 color: root.chosen ? root.colOnChosen : root.colContent
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.count >= 0
                 implicitWidth: Math.max(implicitHeight, countText.implicitWidth + 10)
                 implicitHeight: 20

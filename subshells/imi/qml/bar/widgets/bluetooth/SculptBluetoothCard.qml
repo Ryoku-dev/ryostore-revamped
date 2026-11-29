@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import Quickshell.Widgets
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -42,7 +44,8 @@ Item {
     implicitWidth: root.vertical ? root.thickness : root.horizontalLength
     implicitHeight: root.vertical ? Math.round(root.thickness * 2.2) : root.thickness
 
-    ClippingRectangle {
+    HyperionShape.StyleRect {
+        clipContent: true
         id: card
         anchors.fill: parent
         radius: Appearance.rounding.scale === 0 ? 0 : Math.round(root.thickness * 0.3)
@@ -129,11 +132,11 @@ Item {
 
                     Repeater {
                         model: root.deviceCount
-                        delegate: Rectangle {
+                        delegate: HyperionShape.StyleRect {
                             required property int index
                             width: index === root.deviceIndex ? 8 : 4
                             height: 4
-                            radius: 2
+                            radius: HyperionTheme.Theme.designRadius(2, HyperionTheme.Theme.cuts.token)
                             color: root.tones.colOnBackground
                             opacity: index === root.deviceIndex ? 1 : 0.45
                             Behavior on width {

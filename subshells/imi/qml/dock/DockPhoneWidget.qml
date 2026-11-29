@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 
 import stage.services
@@ -208,7 +209,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: phoneIndicator
         visible: root.isRunning
         width: Math.max(3, Math.round(root.buttonSize * 0.08))

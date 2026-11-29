@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell.Widgets
 import "../common"
 import "../common/widgets"
@@ -40,7 +41,7 @@ Item {
     Repeater {
         model: root.entries
 
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: button
             required property var modelData
             required property int index
@@ -69,7 +70,7 @@ Item {
             // Hover as a state layer, not a step to the next surface tone:
             // with transparency on, those tones land a few levels apart on
             // an opaque card (EditPanelRow's hoverLayer says why).
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: hoverLayer
                 anchors.fill: parent
                 radius: button.radius

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../../../../.."
@@ -34,12 +35,12 @@ AndroidWidgetTileBase {
     readonly property color activeCardBg: root.isCharging ? root.lightGreenCharging : WidgetColorScheme.cardBgColor
     readonly property color activeAccentColor: root.isCharging ? Appearance.colors.colPrimary : WidgetColorScheme.accentColor
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardBg
         anchors.fill: parent
         color: WidgetColorScheme.tintBackground(root.activeCardBg)
         radius: Appearance.rounding.large
-        clip: true
+        clipContent: true
 
         ColumnLayout {
             anchors.fill: parent
@@ -74,7 +75,7 @@ AndroidWidgetTileBase {
             Item { Layout.fillHeight: true }
 
             // Center 5 Vertical Bars Container
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: Math.min(parent.width * 0.85, root.surface.height * 1.2)
                 Layout.preferredHeight: Math.max(26, Math.min(parent.height * 0.44, 80))
@@ -107,14 +108,14 @@ AndroidWidgetTileBase {
                             }
 
                             // Background Track for Bar
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.fill: parent
                                 radius: Appearance.rounding.small
                                 color: ColorUtils.applyAlpha(root.activeAccentColor, 0.15)
                             }
 
                             // Active Fill Bar
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.left: parent.left
                                 anchors.right: parent.right
                                 anchors.bottom: parent.bottom

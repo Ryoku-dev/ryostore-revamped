@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell.Widgets
 
@@ -226,7 +227,7 @@ Orbit.OrbitPopup {
                         }
                     }
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.fill: parent
                         radius: 15
 
@@ -249,7 +250,8 @@ Orbit.OrbitPopup {
                             )
                     }
 
-                    ClippingRectangle {
+                    Style.StyleRect {
+        clipContent: true
                         anchors.fill: parent
                         anchors.margins: 4
                         radius: 11
@@ -454,7 +456,7 @@ Orbit.OrbitPopup {
                         }
                     }
 
-                    Rectangle {
+                    Style.StyleRect {
                         width: seekTrack.width * root.fraction
                         height: parent.height
                         radius: parent.radius

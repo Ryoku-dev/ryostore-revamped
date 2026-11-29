@@ -1,3 +1,5 @@
+import shell.services as Platform
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Shapes
 import QtQuick.Effects
@@ -519,7 +521,7 @@ Item {
 
             scale: thumbSpring.value
 
-            Rectangle {
+            Style.StyleRect {
               anchors.fill: parent
               radius: root.frameConfig.wallpaperThumbRadius
               color: root.frameConfig.wallpaperThumbBg
@@ -529,7 +531,7 @@ Item {
               id: thumbMask
               anchors.fill: parent
               radius: root.frameConfig.wallpaperThumbRadius
-              color: "#ffffff"
+              color: Platform.Theme.onSurface
               visible: false
               layer.enabled: true
             }
@@ -566,7 +568,7 @@ Item {
               }
             }
 
-            Rectangle {
+            Style.StyleRect {
               anchors.fill: parent
               radius: root.frameConfig.wallpaperThumbRadius
               color: root.frameConfig.wallpaperItemHoverBg
@@ -575,7 +577,7 @@ Item {
               Behavior on opacity { NumberAnimation { duration: 150 } }
             }
 
-            Rectangle {
+            Style.StyleRect {
               anchors.fill: parent
               radius: root.frameConfig.wallpaperThumbRadius
               color: "transparent"

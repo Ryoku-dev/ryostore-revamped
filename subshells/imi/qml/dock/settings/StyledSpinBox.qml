@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import "../../shared/common"
 import "../../shared/common/widgets"
@@ -26,7 +27,7 @@ SpinBox {
 
     background: Item {}
 
-    contentItem: Rectangle {
+    contentItem: HyperionShape.StyleRect {
         implicitHeight: root.baseHeight
         implicitWidth: Math.max(labelText.implicitWidth + 20, root.baseHeight)
         radius: root.innerRadius

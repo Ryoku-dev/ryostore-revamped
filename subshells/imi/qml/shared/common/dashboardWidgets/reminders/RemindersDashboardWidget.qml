@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../.."
 import "../../../services"
@@ -134,7 +135,7 @@ Item {
 
                         // The tick: a disc tinted with the category, turning into a rounded
                         // square with its check on hover (shape is state).
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: checkDisc
                             readonly property bool engaged: checkPointer.containsMouse
                             Layout.leftMargin: 4
@@ -236,7 +237,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: addBar
             Layout.fillWidth: true
             implicitHeight: 38

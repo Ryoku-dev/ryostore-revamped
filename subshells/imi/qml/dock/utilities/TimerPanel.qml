@@ -1,5 +1,6 @@
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -26,7 +27,7 @@ ColumnLayout {
     // ── Countdowns ──────────────────────────────────────────────────────
     Repeater {
         model: panel.countdowns
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: row
             required property var modelData
             readonly property bool finished: row.modelData.notified === true
@@ -169,7 +170,7 @@ ColumnLayout {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: 60
         radius: ClockStyle.radiusLarge

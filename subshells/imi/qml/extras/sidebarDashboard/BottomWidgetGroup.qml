@@ -9,15 +9,16 @@ import "../../shared/common/dashboardWidgets/todo"
 import "../../shared/common/dashboardWidgets/timer"
 import "../../shared/common/dashboardWidgets/notes"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "SidebarPerformancePolicy.js" as PerformancePolicy
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     radius: Appearance.rounding.normal
     color: Appearance.colors.colLayer1
-    clip: true
+    clipContent: true
 
     // The expanded group keeps the calendar's natural 38px-cell height. Space
     // pressure is handled by the notification/bottom arbiter, not by shrinking

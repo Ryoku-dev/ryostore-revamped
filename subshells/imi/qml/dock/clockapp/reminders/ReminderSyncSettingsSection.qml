@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Ryoku.Ui.Singletons
@@ -104,7 +105,7 @@ ClockSettingsSection {
         title: Translation.tr("Microsoft application (client) ID")
         description: Translation.tr("Shared with the Outlook calendar. Register an app in Microsoft Entra admin center, enable public client flows, and paste its client ID.")
 
-        Rectangle {
+        HyperionShape.StyleRect {
             implicitWidth: 240
             implicitHeight: 40
             radius: ClockStyle.radiusSmall

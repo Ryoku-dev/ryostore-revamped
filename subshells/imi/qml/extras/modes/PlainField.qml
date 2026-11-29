@@ -2,6 +2,7 @@ import "../../shared/common"
 import "../../shared/common/widgets"
 import "../../shared/clock"
 import QtQuick
+import shell.barkit as HyperionShape
 
 /**
  * A single-line text field on the clock's filled field surface. The value is committed
@@ -11,7 +12,7 @@ import QtQuick
  * `text` is what is typed right now; `clear()` empties it — for "type, then Add" rows
  * whose `value` never changes.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string value: ""

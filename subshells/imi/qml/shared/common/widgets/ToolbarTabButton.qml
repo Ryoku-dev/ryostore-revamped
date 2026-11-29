@@ -3,6 +3,7 @@ import "."
 import "../functions"
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -70,7 +71,7 @@ RippleButton {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: shortcutBadge
                 anchors.centerIn: parent
                 width: 20

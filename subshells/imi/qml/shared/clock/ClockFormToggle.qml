@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../common"
 import "../common/widgets"
@@ -8,7 +9,7 @@ import "../common/widgets"
  * container when on, its shape swaps to the tertiary pair and morphs, and the switch sits
  * on the same hue family as the row it belongs to.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string symbol: ""

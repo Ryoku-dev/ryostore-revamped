@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import ".."
@@ -37,7 +38,7 @@ TextField {
         }
     }
 
-    background: Rectangle {
+    background: HyperionShape.StyleRect {
         id: background
         color: Appearance.colors.colLayer1
         radius: Appearance.rounding.full

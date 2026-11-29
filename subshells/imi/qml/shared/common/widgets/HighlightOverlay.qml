@@ -1,8 +1,9 @@
 import "."
 import ".."
 import QtQuick
+import shell.barkit as HyperionShape
 
-Rectangle {
+HyperionShape.StyleRect {
     id: highlightOverlay
     color: Appearance.colors.colSecondaryContainer
     radius: Appearance.rounding.small

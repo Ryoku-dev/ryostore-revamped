@@ -45,7 +45,7 @@ Scope {
             Python.Runtime.command("close", "", "");
             Python.Runtime.settingsHost.hide();
             if (capture.entries.launcher) capture.entries.launcher.hide();
-            if (name === "network" || name === "volume") Python.Runtime.command("open", name, "");
+            if (name === "calendar" || name === "volume") Python.Runtime.command("open", name, "");
             if (name === "launcher") capture.entries.launcher.show(Quickshell.screens[0].name);
             if (name === "settings") Python.Runtime.openSettings();
             if (name === "quick-actions") Python.FloatingController.showNotes(Quickshell.screens[0]);

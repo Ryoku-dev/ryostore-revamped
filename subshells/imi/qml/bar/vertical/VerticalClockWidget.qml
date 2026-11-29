@@ -2,6 +2,7 @@ import "../../shared/common"
 import "../../shared/common/widgets"
 import "../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import ".." as Bar
 import "../popups/clock"
@@ -42,7 +43,7 @@ Item {
                 }
 
                 // LocalSend files attached chip
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: attachedChip
                     visible: LocalSend.droppedFiles.length > 0
                     Layout.alignment: Qt.AlignHCenter
@@ -173,7 +174,7 @@ Item {
     }
 
     // Drag & Drop visual overlay feedback
-    Rectangle {
+    HyperionShape.StyleRect {
         id: dropOverlay
         anchors.fill: parent
         radius: Appearance.rounding.small

@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "calendar_layout.js" as CalendarLayout
 import "../../../.."
@@ -462,7 +464,7 @@ Item {
                     elide: Text.ElideRight
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: root.currentSelectedEvents.length > 0
                     radius: Appearance.rounding.full
                     color: Appearance.colors.colPrimaryContainer
@@ -491,7 +493,7 @@ Item {
                     flickable: agendaListView
                 }
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     required property var modelData
                     width: agendaListView.width
                     implicitHeight: 28
@@ -504,10 +506,10 @@ Item {
                         anchors.rightMargin: 6
                         spacing: 6
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             width: 3
                             height: 16
-                            radius: 1.5
+                            radius: HyperionTheme.Theme.designRadius(1.5, HyperionTheme.Theme.cuts.token)
                             color: modelData.color || Appearance.colors.colPrimary
                         }
 
@@ -556,7 +558,7 @@ Item {
     }
 
     // Bottom agenda card for tall layout (2x4)
-    Rectangle {
+    HyperionShape.StyleRect {
         id: tallAgendaPanel
         visible: root.isTall
         anchors.top: calendarLeftContainer.bottom
@@ -567,7 +569,7 @@ Item {
         anchors.bottomMargin: 2
         radius: Appearance.rounding.small
         color: Appearance.colors.colSurfaceContainer
-        clip: true
+        clipContent: true
 
         ColumnLayout {
             anchors.fill: parent
@@ -619,10 +621,10 @@ Item {
                     width: ListView.view ? ListView.view.width : 0
                     spacing: 4
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: 2
                         height: 12
-                        radius: 1
+                        radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                         color: modelData.color || Appearance.colors.colPrimary
                     }
 
@@ -647,7 +649,7 @@ Item {
 
         Repeater {
             model: root.weekDaysList
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: dayCell
                 required property var modelData
                 required property int index
@@ -685,11 +687,11 @@ Item {
                         color: dayCell.isToday ? Appearance.colors.colPrimary : Appearance.colors.colSubtext
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.alignment: Qt.AlignHCenter
                         width: 22
                         height: 22
-                        radius: 11
+                        radius: HyperionTheme.Theme.designRadius(11, HyperionTheme.Theme.cuts.small)
                         color: dayCell.isToday ? Appearance.colors.colPrimary
                             : dayCell.isSelected ? Appearance.colors.colLayer2Hover
                             : "transparent"
@@ -709,11 +711,11 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.alignment: Qt.AlignHCenter
                         width: 3
                         height: 3
-                        radius: 1.5
+                        radius: HyperionTheme.Theme.designRadius(1.5, HyperionTheme.Theme.cuts.token)
                         visible: dayCell.dayEvents.length > 0
                         color: dayCell.isToday ? Appearance.colors.colPrimary
                             : (dayCell.dayEvents[0]?.color || Appearance.colors.colPrimary)
@@ -804,12 +806,12 @@ Item {
             }
 
             // Selected Day Agenda / Event Preview card
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: Appearance.rounding.small
                 color: Appearance.colors.colLayer2
-                clip: true
+                clipContent: true
 
                 ListView {
                     id: compactEventsList
@@ -828,10 +830,10 @@ Item {
                         width: compactEventsList.width
                         spacing: 4
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             width: 2.5
                             height: 12
-                            radius: 1
+                            radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                             color: modelData.color || Appearance.colors.colPrimary
                         }
 
@@ -1022,7 +1024,7 @@ Item {
         }
 
         // Right Pane: Rich Agenda List for selected day (guaranteed 50% width)
-        Rectangle {
+        HyperionShape.StyleRect {
             id: rightAgendaPane
             anchors.left: paneDivider.right
             anchors.leftMargin: 4
@@ -1031,7 +1033,7 @@ Item {
             anchors.bottom: parent.bottom
             radius: Appearance.rounding.small
             color: Appearance.colors.colSurfaceContainer
-            clip: true
+            clipContent: true
 
             ColumnLayout {
                 anchors.fill: parent
@@ -1058,7 +1060,7 @@ Item {
                         elide: Text.ElideRight
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         visible: root.currentSelectedEvents.length > 0
                         radius: Appearance.rounding.full
                         color: Appearance.colors.colPrimaryContainer
@@ -1104,7 +1106,7 @@ Item {
                         flickable: wideAgendaList
                     }
 
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property var modelData
                         width: wideAgendaList.width
                         implicitHeight: 24
@@ -1117,10 +1119,10 @@ Item {
                             anchors.rightMargin: 5
                             spacing: 4
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 width: 2.5
                                 height: 13
-                                radius: 1
+                                radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                                 color: modelData.color || Appearance.colors.colPrimary
                             }
 

@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/common"
@@ -219,11 +221,11 @@ Item {
             spacing: 8
 
             // ── LocalSend column ────────────────────────────────────────
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: Appearance.rounding.normal
-                clip: true
+                clipContent: true
                 scale: root.leftHover ? 1.03 : 1.0
                 color: root.leftHover
                     ? Qt.rgba(Appearance.colors.colPrimary.r, Appearance.colors.colPrimary.g, Appearance.colors.colPrimary.b, 0.22)
@@ -291,11 +293,11 @@ Item {
             }
 
             // ── Drop Shelf column ───────────────────────────────────────
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 radius: Appearance.rounding.normal
-                clip: true
+                clipContent: true
                 scale: root.middleHover ? 1.03 : 1.0
                 color: root.middleHover
                     ? Qt.rgba(Appearance.colors.colTertiary.r, Appearance.colors.colTertiary.g, Appearance.colors.colTertiary.b, 0.22)
@@ -364,12 +366,12 @@ Item {
             }
 
             // ── KDE Connect column ──────────────────────────────────────
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 visible: root.kdeEnabled
                 radius: Appearance.rounding.normal
-                clip: true
+                clipContent: true
                 opacity: root.kdeAvailable ? 1.0 : 0.45
                 Behavior on opacity { NumberAnimation { duration: Appearance.animation.elementMoveFast.duration; easing.type: Appearance.animation.elementMoveFast.type; easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve } }
                 scale: root.rightHover && root.kdeAvailable ? 1.03 : 1.0
@@ -475,9 +477,9 @@ Item {
                 Layout.fillWidth: true
                 spacing: 10
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignVCenter
-                    width: 30; height: 30; radius: 8
+                    width: 30; height: 30; radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
                     color: Qt.rgba(Appearance.colors.colPrimary.r, Appearance.colors.colPrimary.g, Appearance.colors.colPrimary.b, 0.15)
                     MaterialSymbol { anchors.centerIn: parent; text: "cloud_download"; iconSize: 17; color: Appearance.colors.colPrimary }
                 }
@@ -502,12 +504,12 @@ Item {
             }
 
             // File preview card
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 48
                 radius: Appearance.rounding.small
                 color: Qt.rgba(Appearance.colors.colPrimary.r, Appearance.colors.colPrimary.g, Appearance.colors.colPrimary.b, 0.08)
-                clip: true
+                clipContent: true
 
                 RowLayout {
                     anchors.fill: parent
@@ -566,8 +568,8 @@ Item {
                     onClicked: LocalSend.denyTransfer()
                     contentItem: RowLayout {
                         anchors.centerIn: parent; spacing: 4
-                        MaterialSymbol { text: "close"; iconSize: 13; color: "#fff" }
-                        StyledText { text: Translation.tr("Decline"); font.pixelSize: Appearance.font.pixelSize.smallest; font.bold: true; color: "#fff" }
+                        MaterialSymbol { text: "close"; iconSize: 13; color: AuditTheme.Theme.onPrimary }
+                        StyledText { text: Translation.tr("Decline"); font.pixelSize: Appearance.font.pixelSize.smallest; font.bold: true; color: AuditTheme.Theme.onPrimary }
                     }
                 }
 
@@ -579,8 +581,8 @@ Item {
                     onClicked: LocalSend.acceptTransfer()
                     contentItem: RowLayout {
                         anchors.centerIn: parent; spacing: 4
-                        MaterialSymbol { text: "download"; iconSize: 13; color: "#fff" }
-                        StyledText { text: Translation.tr("Accept"); font.pixelSize: Appearance.font.pixelSize.smallest; font.bold: true; color: "#fff" }
+                        MaterialSymbol { text: "download"; iconSize: 13; color: AuditTheme.Theme.onPrimary }
+                        StyledText { text: Translation.tr("Accept"); font.pixelSize: Appearance.font.pixelSize.smallest; font.bold: true; color: AuditTheme.Theme.onPrimary }
                     }
                 }
             }
@@ -610,7 +612,7 @@ Item {
                 }
 
                 // File count badge
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: LocalSend.droppedFiles.length > 0
                     height: 18
                     implicitWidth: lsBadge.implicitWidth + 12
@@ -668,7 +670,7 @@ Item {
                 clip: true
                 visible: LocalSend.droppedFiles.length > 0 && !LocalSend.sending
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: lsFileDel
                     required property var modelData
                     required property int index
@@ -770,7 +772,7 @@ Item {
                 visible: !LocalSend.sending
 
                 // Device picker compact
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 32
                     radius: Appearance.rounding.small
@@ -879,9 +881,9 @@ Item {
                     Layout.alignment: Qt.AlignVCenter
                     width: 28; height: 28
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
-                        radius: 7
+                        radius: AuditTheme.Theme.designRadius(7, AuditTheme.Theme.cuts.small)
                         color: Qt.rgba(Appearance.colors.colSecondary.r, Appearance.colors.colSecondary.g, Appearance.colors.colSecondary.b, 0.15)
                         MaterialSymbol {
                             anchors.centerIn: parent
@@ -891,10 +893,10 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.right: parent.right
                         anchors.bottom: parent.bottom
-                        width: 8; height: 8; radius: 4
+                        width: 8; height: 8; radius: AuditTheme.Theme.designRadius(4, AuditTheme.Theme.cuts.small)
                         color: root.kdeAvailable ? Appearance.colors.colSecondary : Appearance.colors.colError
                         Behavior on color { ColorAnimation { duration: 300 } }
                     }
@@ -929,7 +931,7 @@ Item {
                 }
 
                 // File count badge
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: root.queueFiles.length > 0
                     height: 18
                     implicitWidth: kdeBadge.implicitWidth + 12
@@ -1020,7 +1022,7 @@ Item {
                 clip: true
                 visible: root.queueFiles.length > 0 && !root.kdeSent && !root.kdeSending
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: kdeFileDel
                     required property var modelData
                     required property int index
@@ -1227,9 +1229,9 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 spacing: 10
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignVCenter
-                    width: 32; height: 32; radius: 8
+                    width: 32; height: 32; radius: AuditTheme.Theme.designRadius(8, AuditTheme.Theme.cuts.small)
                     color: Qt.rgba(Appearance.colors.colPrimary.r, Appearance.colors.colPrimary.g, Appearance.colors.colPrimary.b, 0.15)
                     MaterialSymbol { anchors.centerIn: parent; text: "share"; iconSize: 18; color: Appearance.colors.colPrimary }
                 }

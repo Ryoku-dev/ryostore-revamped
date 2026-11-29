@@ -4,6 +4,7 @@ import stage.modules.common as PlatformSoundSettings
 import stage.services as PlatformSounds
 import stage.modules.common as PlatformTime
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -101,7 +102,7 @@ Rectangle {
                     title: Translation.tr("Open on")
                     description: Translation.tr("The tab the app starts on")
                 }
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     implicitHeight: startFlow.implicitHeight + ClockStyle.gapLarge * 2
                     color: ClockStyle.colPane
@@ -133,7 +134,7 @@ Rectangle {
                     title: Translation.tr("Clock format")
                     description: Translation.tr("Used everywhere in the shell")
                 }
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     implicitHeight: formatFlow.implicitHeight + ClockStyle.gapLarge * 2
                     color: ClockStyle.colPane

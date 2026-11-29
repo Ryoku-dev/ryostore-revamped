@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -8,7 +9,7 @@ import Quickshell.Services.Pipewire
 import "../"
 import "../reusables"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: slidersBox
     required property var panel
     property alias volumeSlider: volSlider

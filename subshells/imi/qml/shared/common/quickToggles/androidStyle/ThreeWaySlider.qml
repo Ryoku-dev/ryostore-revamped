@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Services.UPower
 import "../../../services"
@@ -147,7 +148,7 @@ Item {
     }
 
     // Capsule pill background
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bgPill
         anchors.fill: parent
         radius: height / 2

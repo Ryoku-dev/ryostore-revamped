@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/functions"
 import "../../../shared/common/widgets"
@@ -37,7 +38,7 @@ Item {
         Repeater {
             model: root.keys
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: readout
                 required property string modelData
                 readonly property var e: root.entryFor(readout.modelData) ?? ({})
@@ -86,7 +87,7 @@ Item {
                             Repeater {
                                 model: (readout.e.cycles ?? 0) > 0 ? readout.e.cycles : 1
 
-                                delegate: Rectangle {
+                                delegate: HyperionShape.StyleRect {
                                     id: segment
                                     required property int index
                                     readonly property bool single: (readout.e.cycles ?? 0) === 0
@@ -102,7 +103,7 @@ Item {
                                         animation: Appearance.animation.elementMoveSmall.numberAnimation.createObject(segment)
                                     }
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         visible: segment.current
                                         width: Math.round(segment.width * Math.max(0, Math.min(1, readout.e.elapsed ?? 0)))
                                         height: parent.height

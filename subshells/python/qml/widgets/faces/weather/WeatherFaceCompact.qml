@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -30,7 +31,7 @@ Item {
     property string currentHex: Weather.currentHex
     property color accentColor: (currentHex && currentHex.length === 7) ? currentHex : ThemeBackend.mauve
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.borderRadius * 2

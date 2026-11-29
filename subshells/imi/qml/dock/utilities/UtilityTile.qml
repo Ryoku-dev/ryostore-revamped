@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../clock"
 import ".."
 
@@ -60,7 +61,7 @@ Item {
 
     default property alias content: body.data
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: surface
         anchors.fill: parent
         radius: tile.radius

@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -169,7 +170,7 @@ PanelWindow {
             visible: pcard.has
             width: parent.width; height: 6; radius: 3
             color: Qt.rgba(aiPanel.root.seal.r, aiPanel.root.seal.g, aiPanel.root.seal.b, 0.15)
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width * Math.max(0, Math.min(100, pcard.pct)) / 100
                 height: parent.height; radius: parent.radius
                 color: pcard.behind ? aiPanel.root.sealRaw : aiPanel.root.seal
@@ -328,7 +329,7 @@ PanelWindow {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 372
         height: Math.min(col.implicitHeight + 24, parent.height - 2 * (barBottom + gap))

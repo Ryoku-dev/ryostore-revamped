@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import ".."
 import "../functions"
 import "../../services"
@@ -88,7 +89,7 @@ Item {
             }
             // A filled locator preserves the finger color while marking the
             // next cap. It remains legible with a monochrome theme as well.
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 2

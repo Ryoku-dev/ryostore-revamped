@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../shared/common/widgets"
@@ -71,7 +72,7 @@ ColumnLayout {
     }
 
     // ── Waiting files ───────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         visible: panel.pending.length > 0
         implicitHeight: 52
@@ -126,7 +127,7 @@ ColumnLayout {
     }
 
     // ── Devices ─────────────────────────────────────────────────────────
-    component DeviceRow: Rectangle {
+    component DeviceRow: HyperionShape.StyleRect {
         id: row
         property string name
         property string detail

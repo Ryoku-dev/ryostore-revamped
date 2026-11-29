@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../common"
 import "../common/functions"
@@ -8,7 +9,7 @@ import "../common/widgets"
  * The timetable rail's quick-choice chip (30m / 1h / Event / Task): dashed and empty
  * until chosen, filled with the secondary container once it is.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string label: ""

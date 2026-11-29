@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -121,7 +122,7 @@ Item {
         height: 24 * tray.s
         anchors.verticalCenter: parent.verticalCenter
 
-        Rectangle {
+        Style.StyleRect {
             anchors.fill: parent
             radius: 6 * tray.s
             color: Theme.frameBg
@@ -193,7 +194,7 @@ Item {
                     Layout.preferredWidth: 24 * tray.s
                     Layout.preferredHeight: 24 * tray.s
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.fill: parent
                         radius: 6 * tray.s
                         color: Theme.frameBg

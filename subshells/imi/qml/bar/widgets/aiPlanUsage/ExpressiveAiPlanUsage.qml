@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../popups/aiPlanUsage"
@@ -43,7 +44,7 @@ MouseArea {
 
     onClicked: AiPlanUsage.cycleProvider()
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: capsule
         anchors.centerIn: parent
         implicitWidth: root.vertical

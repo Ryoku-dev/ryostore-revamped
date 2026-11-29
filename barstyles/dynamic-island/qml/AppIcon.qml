@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell.Widgets
 
@@ -13,7 +14,7 @@ Item {
 
     readonly property bool ok: img.status === Image.Ready
 
-    Rectangle {
+    Style.StyleRect {
         anchors.fill: parent
         radius: root.size * 0.24
         visible: !root.ok
@@ -26,10 +27,11 @@ Item {
             text: root.fallback
             fill: 1
             size: root.size * 0.55
-            color: "#ffffff"
+            color: Theme.fg
         }
     }
-    ClippingRectangle {
+    Style.StyleRect {
+        clipContent: true
         anchors.fill: parent
         radius: root.size * 0.24
         color: "transparent"

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import "../../../../.."
@@ -70,12 +71,12 @@ AndroidWidgetTileBase {
     readonly property color colPrimaryText: WidgetColorScheme.textColorOnBg
     readonly property color colSecondaryCushion: WidgetColorScheme.innerShapeColor
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: cardBg
         anchors.fill: parent
         color: WidgetColorScheme.tintBackground(root.cardBgColor)
         radius: Appearance.rounding.large
-        clip: true
+        clipContent: true
 
         Item {
             anchors.fill: parent

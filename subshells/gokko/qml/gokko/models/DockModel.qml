@@ -73,11 +73,10 @@ Scope {
     property int hPad: 10
     property int topPad: 8
     property int bottomPad: 9 // room under icons (running dots live here)
-    property int cornerRadius: 18
+    readonly property int cornerRadius: Ryoku.Theme.designRadius(18, Ryoku.Theme.cuts.mid)
     property int margin: 6
-    property bool darkMode: true
-    // the dock keeps one fixed look (dark): switching the system between Light and Dark does not change its colours
-    readonly property bool dockDark: true
+    readonly property bool darkMode: Ryoku.Theme.dark
+    readonly property bool dockDark: Ryoku.Theme.dark
     property string appearanceMode: "dark" // light | dark | auto (kept in step with the Menu Bar, see setAppearance)
     property string dockStyle: hub ? "liquid" : "blur" // embedded Ryoku defaults to glass; standalone keeps upstream default
     // Liquid Glass tuning (settings.json): rim = edge highlight, grain = noise, liquid = refraction depth
@@ -105,70 +104,13 @@ Scope {
     property bool showThumbs: true // open windows get a live preview cell next to the Trash
     property bool windowCapture: false // live window capture for those previews (off: the cells show the app icon, nothing is captured). Liquid Glass is not affected
     property int hideDelay: 450 // ms before the dock hides after the pointer leaves
-    readonly property var accentChoices: [{
-        "name": "Blue",
-        "c": "#0a84ff"
-    }, {
-        "name": "Purple",
-        "c": "#bf5af2"
-    }, {
-        "name": "Pink",
-        "c": "#ff375f"
-    }, {
-        "name": "Red",
-        "c": "#ff453a"
-    }, {
-        "name": "Orange",
-        "c": "#ff9f0a"
-    }, {
-        "name": "Yellow",
-        "c": "#ffd60a"
-    }, {
-        "name": "Green",
-        "c": "#30d158"
-    }, {
-        "name": "Graphite",
-        "c": "#8e8e93"
-    }]
-    property color accent: "#0A84FF" // menu highlight (macOS blue)
+
+    readonly property color accent: Ryoku.Theme.primary
     // Dock icon tint: every icon is re-coloured with one colour (works with any icon pack)
     property bool iconTint: false
-    property string iconTintColor: "#0a84ff"
+    readonly property color iconTintColor: Ryoku.Theme.primary
     property real iconTintStrength: 1
-    readonly property var tintChoices: [{
-        "name": "Blue",
-        "c": "#0a84ff"
-    }, {
-        "name": "Purple",
-        "c": "#bf5af2"
-    }, {
-        "name": "Pink",
-        "c": "#ff375f"
-    }, {
-        "name": "Red",
-        "c": "#ff453a"
-    }, {
-        "name": "Orange",
-        "c": "#ff9f0a"
-    }, {
-        "name": "Yellow",
-        "c": "#ffd60a"
-    }, {
-        "name": "Green",
-        "c": "#30d158"
-    }, {
-        "name": "Teal",
-        "c": "#40c8e0"
-    }, {
-        "name": "Graphite",
-        "c": "#8e8e93"
-    }, {
-        "name": "White",
-        "c": "#ffffff"
-    }, {
-        "name": "Black",
-        "c": "#1c1c1e"
-    }]
+
     readonly property var defaultPinned: ["org.gnome.Nautilus", "org.kde.dolphin", "thunar", "firefox", "zen", "chromium", "google-chrome", "kitty", "com.mitchellh.ghostty", "Alacritty", "foot", "code", "discord", "spotify", "steam", "obsidian"] // used until you change pins from the dock; unknown ids are skipped
     property var pinned: defaultPinned
     readonly property real effMag: magnificationEnabled ? magnification : 1
@@ -375,26 +317,7 @@ Scope {
 
     // Appearance: the Menu Bar resolves "auto" (light by day, dark by night) and keeps both windows in step
     function setAppearance(mode) {
-        if (["light", "dark", "auto"].indexOf(mode) < 0)
-            return ;
-
-        appearanceMode = mode;
-        if (mode === "auto") {
-            var h = new Date().getHours();
-            darkMode = bar && bar.autoIsDark ? bar.autoIsDark() : (h < 7 || h >= 19);
-        } else {
-            darkMode = mode === "dark";
-        }
-        Preferences.update({
-            "appearanceMode": appearanceMode,
-            "darkMode": darkMode
-        });
-        // Update this window first so its palette reacts immediately, then keep the Menu Bar in sync.
-        if (bar && bar.setAppearance) {
-            bar.setAppearance(mode);
-            appearanceMode = mode;
-            darkMode = bar.darkMode;
-        }
+        Quickshell.execDetached(["ryoku-shell", "hub", "open", "style"]);
     }
 
     // Open Runde: bold text uses its Semibold face; another selected font keeps its own family (and real bold weight)
@@ -443,7 +366,7 @@ Scope {
             pane = "general";
 
         if (bar) {
-            darkMode = bar.darkMode;
+
             appearanceMode = bar.appearanceMode;
         }
         if (pane !== undefined && pane !== "") {
@@ -504,17 +427,15 @@ Scope {
         magnificationEnabled = true;
         spacing = 6;
         margin = 6;
-        cornerRadius = 18;
-        darkMode = true;
+
         appearanceMode = "dark";
         glassOpacity = 0.42;
         glassBlur = 5;
         glassLiquid = 1;
         dockStyle = root.hub ? "liquid" : "blur";
-        accent = "#0a84ff";
+
         fontFamily = "Open Runde";
         iconTint = false;
-        iconTintColor = "#0a84ff";
         iconTintStrength = 1;
         hideMode = "smart";
         hideDelay = 450;
@@ -528,8 +449,10 @@ Scope {
         glassLive = false;
     }
 
+    property var storedSettings: ({})
+
     function saveSettings() {
-        var o = {
+        var o = Object.assign({}, storedSettings, {
             "dockEnabled": dockEnabled,
             "settingsEnabled": settingsEnabled,
             "iconSize": iconSize,
@@ -537,8 +460,6 @@ Scope {
             "magnificationEnabled": magnificationEnabled,
             "spacing": spacing,
             "margin": margin,
-            "cornerRadius": cornerRadius,
-            "darkMode": darkMode,
             "appearanceMode": appearanceMode,
             "glassOpacity": glassOpacity,
             "dockStyle": dockStyle,
@@ -548,7 +469,6 @@ Scope {
             "glassGrain": glassGrain,
             "glassLiquid": glassLiquid,
             "glassBlur": glassBlur,
-            "accent": String(accent),
             "fontFamily": fontFamily,
             "hideMode": hideMode,
             "hideDelay": hideDelay,
@@ -561,9 +481,8 @@ Scope {
             "windowCapture": windowCapture,
             "glassLive": glassLive,
             "iconTint": iconTint,
-            "iconTintColor": iconTintColor,
             "iconTintStrength": iconTintStrength
-        };
+        });
         settingsStore.setText(JSON.stringify(o, null, 2));
     }
 
@@ -571,7 +490,8 @@ Scope {
         if (!o || typeof o !== "object")
             return ;
 
-        var keys = ["dockEnabled", "settingsEnabled", "iconSize", "magnification", "magnificationEnabled", "spacing", "margin", "cornerRadius", "darkMode", "appearanceMode", "glassOpacity", "dockStyle", "wallpaperPath", "glassDebug", "glassRim", "glassGrain", "glassLiquid", "glassBlur", "accent", "fontFamily", "hideMode", "hideDelay", "monitor", "showTrash", "showLabels", "showIndicators", "bounceOnLaunch", "showThumbs", "windowCapture", "glassLive", "iconTint", "iconTintColor", "iconTintStrength"];
+        storedSettings = Object.assign({}, o);
+        var keys = ["dockEnabled", "settingsEnabled", "iconSize", "magnification", "magnificationEnabled", "spacing", "margin", "appearanceMode", "glassOpacity", "dockStyle", "wallpaperPath", "glassDebug", "glassRim", "glassGrain", "glassLiquid", "glassBlur", "fontFamily", "hideMode", "hideDelay", "monitor", "showTrash", "showLabels", "showIndicators", "bounceOnLaunch", "showThumbs", "windowCapture", "glassLive", "iconTint", "iconTintStrength"];
         for (var i = 0; i < keys.length; i++) {
             if (o[keys[i]] === undefined)
                 continue;
@@ -1430,11 +1350,7 @@ Scope {
     }
 
     Connections {
-        function onDarkModeChanged() {
-            if (root.darkMode !== root.bar.darkMode)
-                root.darkMode = root.bar.darkMode;
 
-        }
 
         function onAppearanceModeChanged() {
             if (root.appearanceMode !== root.bar.appearanceMode)

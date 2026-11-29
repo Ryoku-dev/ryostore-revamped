@@ -3,6 +3,7 @@ import "../functions"
 import "."
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -94,7 +95,7 @@ TabButton {
         }
     }
 
-    background: Rectangle {
+    background: HyperionShape.StyleRect {
         id: buttonBackground
         anchors {
             fill: parent
@@ -105,7 +106,7 @@ TabButton {
         color: (root.hovered ? root.colBackgroundHover : root.colBackground)
         layer.enabled: true
         layer.effect: OpacityMask {
-            maskSource: Rectangle {
+            maskSource: HyperionShape.StyleRect {
                 width: buttonBackground.width
                 height: buttonBackground.height
                 radius: buttonBackground.radius

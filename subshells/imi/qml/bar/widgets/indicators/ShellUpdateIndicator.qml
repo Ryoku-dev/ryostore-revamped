@@ -6,6 +6,7 @@ import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../shared"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -64,7 +65,7 @@ MouseArea {
         ShellUpdates.launchUpdate();
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pill
         anchors.centerIn: parent
         radius: Appearance.rounding.full
@@ -181,7 +182,7 @@ MouseArea {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.minimumWidth: popup.cardWidth
                 implicitWidth: popup.cardWidth
@@ -237,7 +238,7 @@ MouseArea {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: bodyCard
                 Layout.fillWidth: true
                 Layout.minimumWidth: popup.cardWidth

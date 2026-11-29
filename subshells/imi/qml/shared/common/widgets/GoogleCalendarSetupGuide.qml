@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import ".."
 import "."
@@ -77,7 +78,7 @@ ColumnLayout {
             Layout.fillWidth: true
             spacing: 10
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 implicitWidth: 24
                 implicitHeight: 24
                 radius: width / 2

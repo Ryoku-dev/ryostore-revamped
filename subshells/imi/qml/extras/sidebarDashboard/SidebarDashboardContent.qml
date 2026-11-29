@@ -8,6 +8,8 @@ import "../../shared/common/functions"
 import "../../bar" as Bar
 import "../../bar/shared"
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Window
 import QtQuick.Layouts
@@ -380,11 +382,11 @@ Item {
             }
         }
     }
-    Rectangle {
+    HyperionShape.StyleRect {
         id: sidebarRightBackground
 
         anchors.fill: parent
-        clip: true
+        clipContent: true
         implicitHeight: Math.max(0, parent.height - Appearance.sizes.hyprlandGapsOut * 2)
         implicitWidth: sidebarWidth - Appearance.sizes.hyprlandGapsOut * 2
         color: (GlobalStates.connectModeActive && !GlobalStates.connectSidebarsSeparate) ? "transparent" : (Config.options.bar.expressiveColors ? activeTheme.barBackground : Appearance.colors.colLayer0)
@@ -763,10 +765,10 @@ Item {
         }
 
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: bannerBackground
             anchors.fill: parent
-            radius: 15
+            radius: AuditTheme.Theme.designRadius(15, AuditTheme.Theme.cuts.mid)
             color: Appearance.colors.colLayer1
 
             // wallpaper section (top 70%)
@@ -948,7 +950,7 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: bannerEditBadge
                         anchors.centerIn: parent
                         radius: Appearance.rounding.full
@@ -1059,7 +1061,7 @@ Item {
                     borderColor: Appearance.colors.colLayer1
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: pfpEditBadge
                     anchors {
                         right: parent.right
@@ -1154,7 +1156,7 @@ Item {
                 // subtext under greeting
                 Text {
                     id: greetingSubtextText
-                    color: "#888888"
+                    color: AuditTheme.Theme.onSurfaceVariant
                     font.pixelSize: 12
                     font.weight: Font.Normal
                     horizontalAlignment: Text.AlignLeft
@@ -1425,7 +1427,7 @@ Item {
             trigger: systemButtonRowRoot.entranceTrigger
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: uptimeContainer
             anchors {
                 top: parent.top
@@ -1488,7 +1490,7 @@ Item {
                         avatarShape: Config.options.sidebar.dashboardHeader.avatarShape
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: pfpEditBadge
                         anchors {
                             right: parent.right

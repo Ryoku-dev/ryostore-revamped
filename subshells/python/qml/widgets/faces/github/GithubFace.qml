@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -505,11 +507,11 @@ Item {
         text: root.username !== "" ? root.username : I18n.t("widgets.github.set_user")
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.clampedBorderRadius !== undefined ? ThemeBackend.clampedBorderRadius : ThemeBackend.borderRadius
-        clip: true
+        clipContent: true
 
         WallpaperBlur {
             z: -1
@@ -639,7 +641,7 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         radius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(6)) : Scaler.s(6)
                         color: "transparent"
@@ -803,7 +805,7 @@ Item {
                                     Repeater {
                                         model: weekData.days
 
-                                        delegate: Rectangle {
+                                        delegate: HyperionShape.StyleRect {
                                             id: cellBox
                                             readonly property var dayObj: modelData
                                             readonly property bool isHovered: (tileMa.containsMouse || tileHoverHandler.hovered) && cellBox.dayObj !== null
@@ -845,12 +847,12 @@ Item {
                                                 }
                                             }
 
-                                            Rectangle {
+                                            HyperionShape.StyleRect {
                                                 anchors.fill: parent
                                                 radius: cellBox.radius
-                                                color: "#ffffff"
+                                                color: AuditTheme.Theme.onSurface
                                                 opacity: cellBox.flashOpacity
-                                                clip: true
+                                                clipContent: true
 
                                                 PropertyAnimation on opacity {
                                                     id: tileFlashAnim

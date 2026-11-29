@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "Singletons"
 
@@ -5,7 +6,7 @@ import "Singletons"
  * Toggle switch: tile bg off, terracotta fill on, cream knob slides on the
  * fast motion token. Shared by the wifi, bluetooth and hotspot controls.
  */
-Rectangle {
+Style.StyleRect {
     id: toggle
 
     property real s: 1

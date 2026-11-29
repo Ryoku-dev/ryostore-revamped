@@ -3,6 +3,7 @@ import ".."
 import "../functions"
 import "../widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell.Bluetooth
 
@@ -173,7 +174,7 @@ AbstractQuickPanel {
         anchors.right: parent.right
         spacing: root.buttonSpacing
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: usedGroup
             anchors.horizontalCenter: parent.horizontalCenter
             implicitWidth: usedGrid.implicitWidth + root.groupPadding * 2
@@ -211,7 +212,7 @@ AbstractQuickPanel {
             shown: root.editMode && root.unusedToggles.length > 0
             fade: false
             active: shown || opacity > 0
-            sourceComponent: Rectangle {
+            sourceComponent: HyperionShape.StyleRect {
                 implicitWidth: unusedGrid.implicitWidth + root.groupPadding * 2
                 implicitHeight: unusedGrid.implicitHeight + root.groupPadding * 2
                 color: ColorUtils.transparentize(Appearance.colors.colLayer1, 0.5)

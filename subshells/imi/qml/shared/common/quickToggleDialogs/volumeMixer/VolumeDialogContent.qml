@@ -4,6 +4,8 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
@@ -377,7 +379,7 @@ StyledFlickable {
         readonly property real spacingBetween: 8
         readonly property real targetWidth: isActive ? (parent.width - checkmarkCircleWidth - spacingBetween) : parent.width
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: checkmarkCircle
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
@@ -836,11 +838,11 @@ StyledFlickable {
                             color: Appearance.colors.colOnSecondaryContainer
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             color: "#80000000"
                             visible: progEntry.node?.audio?.muted ?? false
-                            radius: 4
+                            radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
 
                             MaterialSymbol {
                                 anchors.centerIn: parent

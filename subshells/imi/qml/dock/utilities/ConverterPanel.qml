@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -121,7 +122,7 @@ ColumnLayout {
         }
     }
 
-    component UnitField: Rectangle {
+    component UnitField: HyperionShape.StyleRect {
         id: field
         property alias text: input.text
         property string unitId

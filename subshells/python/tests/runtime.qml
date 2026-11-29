@@ -128,6 +128,7 @@ Scope {
             }
             if (test.step === 6) {
                 test.check(!Python.Runtime.inUse && !Python.Runtime.panels && !Python.Runtime.dockMenu && !Python.Runtime.settingsHost.open, "Unloading left Python surfaces or runtime users behind");
+                test.check(Python.SysData.subscribers === 0 && Python.Cava.activeConsumers === 0 && Shell.StatsFeed.owners.length === 0 && Shell.AudioBars.activeOwners.length === 0, "Telemetry/spectrum demand survived unload");
                 if (!test.failed) console.log("PYTHON_DONE");
                 Qt.quit();
             }

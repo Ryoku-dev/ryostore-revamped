@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell
 import Quickshell.Wayland
 import "../../shared/common/widgets"
@@ -319,7 +320,7 @@ PopupWindow {
         objectName: "tooltipStage"
         anchors.fill: parent
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bubble
         objectName: "tooltipBubble"
         readonly property real padH: 12
@@ -349,7 +350,7 @@ PopupWindow {
             : host.pos === "left" ? Item.Left
             : host.pos === "right" ? Item.Right
             : Item.Bottom
-        clip: true
+        clipContent: true
 
         // The incoming label.
         StyledText {

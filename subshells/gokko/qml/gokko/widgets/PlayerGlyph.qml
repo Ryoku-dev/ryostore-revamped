@@ -1,12 +1,13 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import gokko as MacParts
 
 Canvas {
     id: g
     property string kind: "play"
-    property color col: "white"
+    property color col: AuditTheme.Theme.onSurface
     onKindChanged: requestPaint()
     onColChanged: requestPaint()
     onWidthChanged: requestPaint()

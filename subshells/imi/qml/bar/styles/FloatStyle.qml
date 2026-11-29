@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 import "../shared"
 import ".."
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell
@@ -26,7 +27,7 @@ Item {
     property int screenRounding: Config.options.appearance.fakeScreenRounding
 
     property color actualColor: root.showBarBackground
-        ? (Config.options.bar.amoledBackground ? "#000000"
+        ? (Config.options.bar.amoledBackground ? Appearance.colors.colLayer0
             : Config.options.bar.expressiveColors
             ? root.activeTheme.barBackground
             : Appearance.colors.colLayer0)
@@ -38,7 +39,7 @@ Item {
 
     readonly property bool isIslandMode: root.backgroundStyle === 3
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: barBackground
         anchors {
             top: parent.top; bottom: parent.bottom
@@ -62,7 +63,7 @@ Item {
     }
 
     // ── Islands (barBackgroundStyle === 3) ────────────────────────────────────
-    property color islandFillColor: Config.options.bar.amoledBackground ? "#000000"
+    property color islandFillColor: Config.options.bar.amoledBackground ? Appearance.colors.colLayer0
         : Config.options.bar.expressiveColors
         ? root.activeTheme.barBackground
         : Appearance.colors.colLayer0
@@ -82,7 +83,7 @@ Item {
     // A hardcoded 6 put both one pixel out — the bar visibly changed its side
     // margins when you switched background style, which is the one thing
     // switching background style should not do.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: leftIsland
         visible: root.isIslandMode && (Config.options.bar.layouts.left || []).length > 0
         anchors {
@@ -106,7 +107,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: middleIsland
         visible: root.isIslandMode && (root.leftList.length > 0 || root.centerList.length > 0 || root.rightList.length > 0)
         anchors {
@@ -130,7 +131,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: rightIsland
         visible: root.isIslandMode && (Config.options.bar.layouts.right || []).length > 0
         anchors {

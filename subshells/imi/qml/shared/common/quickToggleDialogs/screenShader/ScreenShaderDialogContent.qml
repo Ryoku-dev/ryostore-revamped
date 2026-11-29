@@ -4,6 +4,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Qt5Compat.GraphicalEffects
@@ -104,7 +105,7 @@ StyledFlickable {
         }
 
         // Error notice
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             implicitHeight: errorText.implicitHeight + 20
             visible: ScreenShader.errorMessage.length > 0
@@ -152,7 +153,7 @@ StyledFlickable {
                 anchors.fill: parent
                 spacing: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     radius: Appearance.rounding.full

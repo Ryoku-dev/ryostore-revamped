@@ -14,56 +14,56 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "f70ee390865bc9fa48d1e9865c9d2386076cda6ac33d077c434e54cfebfb581c",
-      "size": 252,
+      "sha256": "dbe169ba06291416e2396104df1f470b14a8e1634cdc12092adc9ad4764f80ca",
+      "size": 1145,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "38ff996e0f5509235510aead26cafb6c3074416d4e780012020bd4b9fb63be21",
-      "size": 778,
+      "sha256": "41bcb210218f205c5d18f10c6aad366947df20bc6c52cf0dc2a27b7db280763f",
+      "size": 3868,
       "source": "README.md"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "bf5b434e7a15518e9f4a02267162dc6f18f66a87e600209ed1f988b704209b9f",
-      "size": 548,
+      "sha256": "eec05561184bcae64df6e084b95f5b4476ea9f0b26b26cbf3e7d3acb7f4f9437",
+      "size": 917,
       "source": "item.toml"
     },
     {
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "7054f8f9463eba8d2696a883cf238aacbb7476fd3f9bbff4ec97762b2d0c2210",
-      "size": 107470,
+      "sha256": "d0a74705161c37fe9431d35802a634abac256a3a558bf89fcde49aa785862483",
+      "size": 1439108,
       "source": "preview.webp"
     },
     {
-      "destination": "qml/Scene.qml",
+      "destination": "qml/bar/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5adfea079e084298b51d96612456c17e785a3debd0df016e06e64faee5075f92",
-      "size": 4050,
-      "source": "qml/Scene.qml"
+      "sha256": "38a924baf82c85421760e5139d3214b7d34de2c5fc3ee1b2e5438d618957f6d0",
+      "size": 4019,
+      "source": "qml/bar/Main.qml"
     },
     {
       "destination": "qml/components/ClockModule.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7a2f3ae4b82902c579772511f71a7b4299d58427cae9a69c48d2bd74279ecd06",
-      "size": 1887,
+      "sha256": "42af2e5b5391113f8654619bd80b77c61f6ad28216c957c6a12bbdfbc63cc788",
+      "size": 1922,
       "source": "qml/components/ClockModule.qml"
     },
     {
       "destination": "qml/components/MediaModule.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e60f6a6b28bef1fe8fc00a9b4fa356101a3a0b857979c331ca1cf21cc12ed255",
-      "size": 10492,
+      "sha256": "49eff7c83ad131ae24572bf588691474108c7c49ba37581ad264c95592c5e41c",
+      "size": 7938,
       "source": "qml/components/MediaModule.qml"
     },
     {
@@ -78,31 +78,100 @@
       "destination": "qml/components/StatusCluster.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3f8921f4a3ae376f1a7a180fa41e398981f5a3978d52e92125e81aed5592e6b0",
-      "size": 3276,
+      "sha256": "2fee43eac2fbaba1130e006c5b8986bfc253f9bb833dae401d641864f08edbfe",
+      "size": 3324,
       "source": "qml/components/StatusCluster.qml"
     },
     {
       "destination": "qml/components/UtilityButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a7dabd3a41dcf7d67c44880c3395380936ebf238db43bb34c3dad580923588f1",
-      "size": 1945,
+      "sha256": "b006d84d1a4948b0163617dd72578a6f47b9d135811c8e67dcc0ac4a6502f2ca",
+      "size": 1980,
       "source": "qml/components/UtilityButton.qml"
     },
     {
       "destination": "qml/components/WorkspaceRail.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2fcb5914a0ff6fd320c2bd0c38456c2461060382d3a815db9223f607ba4ac05e",
-      "size": 5472,
+      "sha256": "27d8c50751aa69188a1d7f5c06391741dcb25e3de1f7019b3a876b7af1d209ec",
+      "size": 5519,
       "source": "qml/components/WorkspaceRail.qml"
+    },
+    {
+      "destination": "screenshots/bar.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "965e294819bca80042f16bbb578484e74eef7634ffa1607ea191f3ca18d9a06f",
+      "size": 47212,
+      "source": "screenshots/bar.webp"
+    },
+    {
+      "destination": "screenshots/capture.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d8eb0013d79d94bd515cbfa91ed745345d23edd699fe237878744cfcb359401b",
+      "size": 8433,
+      "source": "screenshots/capture.json"
+    },
+    {
+      "destination": "screenshots/desktop.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d0a74705161c37fe9431d35802a634abac256a3a558bf89fcde49aa785862483",
+      "size": 1439108,
+      "source": "screenshots/desktop.webp"
+    },
+    {
+      "destination": "screenshots/light.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b687f08e7f9e725f38eceff52c8e3806e860ea1b5a71a629e6b180e61bcab21",
+      "size": 45090,
+      "source": "screenshots/light.webp"
+    },
+    {
+      "destination": "screenshots/workspaces.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "767c3be2be949c36b2b24e3826ad444d4a3e08d6c23b9edb7d72e3ffab3645a9",
+      "size": 12998,
+      "source": "screenshots/workspaces.webp"
+    },
+    {
+      "destination": "tests/native.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "db7db8c2099c66c807149557e2b9e3057e1887bf8aa6a70895819805a17a5d68",
+      "size": 127,
+      "source": "tests/native.json"
+    },
+    {
+      "destination": "tests/native.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "afaacd386517095cde50d97fa14fe3d4aca4038df2781a10cca6d37a61651024",
+      "size": 4233,
+      "source": "tests/native.qml"
+    },
+    {
+      "destination": "tests/test_components.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a1d4da0a5313ee6d6362dbdf1270208688010370994c6d9dcb39ecb054683aaf",
+      "size": 2038,
+      "source": "tests/test_components.py"
     }
   ],
   "id": "chroma",
   "schema": 1,
   "shell": {
-    "entry": "qml/Scene.qml",
+    "barScreenshots": [
+      "screenshots/bar.webp",
+      "screenshots/light.webp",
+      "screenshots/workspaces.webp"
+    ],
+    "entry": "qml/bar/Main.qml",
     "env": {},
     "frameHost": "each",
     "lifecycle": {},
@@ -120,7 +189,8 @@
       "call": "",
       "hubEditor": "",
       "ipc": ""
-    }
+    },
+    "standaloneBar": true
   },
-  "version": "1.0.2"
+  "version": "1.1.0"
 }

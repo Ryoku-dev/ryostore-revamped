@@ -4,6 +4,7 @@ import "../../shared/common"
 import "../../shared/common/widgets"
 import "../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
@@ -377,12 +378,12 @@ Scope {
         }
     }
 
-    component DescriptionLabel: Rectangle {
+    component DescriptionLabel: HyperionShape.StyleRect {
         id: descriptionLabel
         property string text
         property color textColor: Appearance.colors.colOnTooltip
         color: Appearance.colors.colTooltip
-        clip: true
+        clipContent: true
         radius: Appearance.rounding.normal
         implicitHeight: descriptionLabelText.implicitHeight + 10 * 2
         implicitWidth: descriptionLabelText.implicitWidth + 15 * 2

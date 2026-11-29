@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Controls
 import QtQuick.Layouts
 import "../.."
@@ -300,13 +302,13 @@ Item {
             spacing: 6
             opacity: 1 - optionChip.hintProgress
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: chipDot
                 visible: optionChip.hasDot
                 anchors.verticalCenter: parent.verticalCenter
                 width: 8
                 height: 8
-                radius: 4
+                radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                 color: optionChip.dotColor
             }
 
@@ -438,7 +440,7 @@ Item {
                     elide: Text.ElideRight
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignVCenter
                     implicitWidth: providerLabel.implicitWidth + 16
                     implicitHeight: 28
@@ -457,7 +459,7 @@ Item {
             }
 
             // Title — the only required field.
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 66
                 radius: root.fieldRadius
@@ -679,7 +681,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 62
                     radius: root.fieldRadius
@@ -798,7 +800,7 @@ Item {
             }
 
             // Notes.
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.fillWidth: true
                 visible: Todo.supportsNotes
                 Layout.preferredHeight: 96

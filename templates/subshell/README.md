@@ -1,5 +1,28 @@
 # Example Subshell
 
-Replace the sample scene with your subshell and describe its upstream and maintenance process here.
+A minimal independent bar, app-strip dock and searchable launcher. The full
+preset selects all three; it has no full-only extras. Start unlisted and replace
+the starter preview with a real native capture before submission.
 
-`preview.webp` must be a real 1920x1080 capture of the item running on Ryoku. Replace the starter image before submitting.
+```text
+qml/
+├── bar/Main.qml          # bar only; requests the user's selected launcher
+├── dock/Main.qml         # app strip, loaded only when its dock is selected
+├── launcher/Main.qml     # show/hide/toggle controller; no bar dependency
+├── launcher/Preview.qml  # visual-only preview
+└── shared/LauncherBody.qml
+```
+
+`item.toml` declares entries and the full preset. `tools/new.py` gives contributed
+IDs the new item prefix so separate scaffolds do not collide. Adapt the actual
+parts rather than keeping a sample feature your design does not have.
+
+Read [the tutorial](../../docs/modular-subshells.md),
+[porting guide](../../docs/porting.md) and [capture guide](../../docs/showcases.md).
+Describe upstream commit/licence, dependencies, settings and migration paths,
+component boundaries, native checks and future maintenance here.
+
+Run `python3 tools/build.py subshells/<id>` and `python3 tools/test.py subshells/<id>`
+from the repo root. Add meaningful item-specific checks; passing schema validation
+alone does not establish runtime compatibility. New-item templates intentionally
+have no current measurements or showcase certification.

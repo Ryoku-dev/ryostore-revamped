@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../shared/common/widgets"
 import stage.services
@@ -31,7 +32,7 @@ GridLayout {
 
     Repeater {
         model: grid.files
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: card
             required property var modelData
             required property int index

@@ -1,5 +1,7 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -7,7 +9,6 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
-import shell.services as Ryoku
 import "../../lib/I18n.js" as I18n
 import "../../lib/Fonts.js" as Fonts
 import gokko as MacParts
@@ -24,7 +25,7 @@ Column {
     spacing: 10
 
     // live preview
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pv
 
         readonly property real base: root.iconSize * 0.5
@@ -34,12 +35,12 @@ Column {
 
         width: parent.width
         height: 150
-        radius: 10
-        clip: true
+        radius: AuditTheme.Theme.designRadius(10, AuditTheme.Theme.cuts.small)
+        clipContent: true
         border.width: 1
         border.color: pal.cardBorder
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: pbar
 
             anchors.horizontalCenter: parent.horizontalCenter
@@ -50,7 +51,7 @@ Column {
             radius: root.cornerRadius * 0.6
             color: root.dockDark ? Qt.rgba(0.1, 0.1, 0.11, root.glassOpacity) : Qt.rgba(1, 1, 1, root.glassOpacity * 0.55)
             border.width: 1
-            border.color: root.dockDark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(1, 1, 1, 0.45)
+            border.color: AuditTheme.Theme.outlineVariant
         }
 
         Row {
@@ -216,7 +217,7 @@ Column {
             controller: prefsWindow.controller
             t: pal
             title: I18n.tr("Tint Dock icons")
-            subtitle: I18n.tr("Re-colours every icon with one colour. Works with any icon pack.")
+            subtitle: I18n.tr("Uses the shared desktop accent. Works with any icon pack.")
 
             SSwitch {
                 controller: prefsWindow.controller
@@ -225,74 +226,6 @@ Column {
                 onToggled: (v) => {
                     return root.iconTint = v;
                 }
-            }
-
-        }
-
-        SRow {
-            controller: prefsWindow.controller
-            t: pal
-            title: I18n.tr("Colour")
-            opacity: root.iconTint ? 1 : 0.45
-
-            Row {
-                spacing: 6
-
-                Repeater {
-                    model: root.tintChoices
-
-                    delegate: Rectangle {
-                        required property var modelData
-
-                        width: 18
-                        height: 18
-                        radius: 9
-                        color: modelData.c
-                        border.width: String(root.iconTintColor).toLowerCase() === modelData.c ? 2 : 1
-                        border.color: String(root.iconTintColor).toLowerCase() === modelData.c ? pal.text : pal.cardBorder
-
-                        MouseArea {
-                            anchors.fill: parent
-                            enabled: root.iconTint
-                            onClicked: root.iconTintColor = parent.modelData.c
-                        }
-
-                    }
-
-                }
-
-                Rectangle {
-                    width: 74
-                    height: 22
-                    radius: 6
-                    color: pal.ctrl
-                    border.width: 1
-                    border.color: pal.cardBorder
-
-                    TextInput {
-                        anchors.fill: parent
-                        anchors.leftMargin: 7
-                        anchors.rightMargin: 7
-                        verticalAlignment: TextInput.AlignVCenter
-                        clip: true
-                        selectByMouse: true
-                        enabled: root.iconTint
-                        maximumLength: 7
-                        color: pal.text
-                        selectionColor: pal.accent
-                        font.family: root.fontForWeight(Font.Normal, pal.fam)
-                        font.pixelSize: 12
-                        text: root.iconTintColor
-                        onEditingFinished: {
-                            if (/^#[0-9a-fA-F]{6}$/.test(text))
-                                root.iconTintColor = text.toLowerCase();
-                            else
-                                text = root.iconTintColor;
-                        }
-                    }
-
-                }
-
             }
 
         }
@@ -369,26 +302,6 @@ Column {
 
         }
 
-        SRow {
-            controller: prefsWindow.controller
-            t: pal
-            title: I18n.tr("Corner radius")
-
-            SSlider {
-                controller: prefsWindow.controller
-                t: pal
-                from: 0
-                to: 32
-                stepSize: 1
-                value: root.cornerRadius
-                leftLabel: I18n.tr("Square")
-                rightLabel: I18n.tr("Round")
-                onMoved: (v) => {
-                    return root.cornerRadius = Math.round(v);
-                }
-            }
-
-        }
 
     }
 

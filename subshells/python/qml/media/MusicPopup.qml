@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Effects
@@ -385,7 +387,7 @@ MusicEqualizerState {
             root: popupRoot
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: innerBg
             anchors.fill: parent
             anchors.margins: ThemeBackend.liquidGlass ? 0 : popupRoot.s(3)
@@ -440,12 +442,12 @@ MusicEqualizerState {
                     }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     Layout.preferredHeight: popupRoot.s(2)
                     Layout.topMargin: popupRoot.s(16)
                     Layout.bottomMargin: popupRoot.s(16)
-                    color: "#1AFFFFFF"
+                    color: AuditTheme.Theme.outlineVariant
                     radius: popupRoot.s(1)
 
                     opacity: popupRoot.introSeparator

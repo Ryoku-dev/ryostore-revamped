@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Effects
 import QtQuick.Layouts
 import "../../.."
@@ -48,7 +50,7 @@ Item {
         anchors.rightMargin: 16
         spacing: 10
 
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignVCenter
             implicitWidth: Math.max(22, Math.min(30, root.height - 10))
             implicitHeight: implicitWidth
@@ -143,20 +145,20 @@ Item {
                 spacing: 10
 
                 // The avatar, in a ring that lights while they talk.
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignVCenter
                     implicitWidth: 28
                     implicitHeight: 28
-                    radius: 14
+                    radius: HyperionTheme.Theme.designRadius(14, HyperionTheme.Theme.cuts.mid)
                     color: "transparent"
                     border.width: 2
                     border.color: row.speaking ? Appearance.colors.colPrimary : "transparent"
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.centerIn: parent
                         width: 24
                         height: 24
-                        radius: 12
+                        radius: HyperionTheme.Theme.designRadius(12, HyperionTheme.Theme.cuts.small)
                         color: Appearance.colors.colLayer2
                         visible: avatarImage.status !== Image.Ready
 

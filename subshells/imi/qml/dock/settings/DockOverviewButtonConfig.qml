@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import Qt.labs.folderlistmodel
@@ -99,7 +100,7 @@ UtilityConfigPage {
     }
 
     // ── The real button ─────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: 132
         radius: Appearance.rounding.verylarge
@@ -113,7 +114,7 @@ UtilityConfigPage {
                 delegate: ColumnLayout {
                     required property bool modelData
                     spacing: 8
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.alignment: Qt.AlignHCenter
                         implicitWidth: 84
                         implicitHeight: 72

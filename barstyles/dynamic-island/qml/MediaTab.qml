@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
@@ -86,7 +87,7 @@ Item {
                 visible: Hub.players.length > 1
                 Repeater {
                     model: Hub.players
-                    Rectangle {
+                    Style.StyleRect {
                         id: chip
                         required property var modelData
                         readonly property bool sel: modelData === Hub.player

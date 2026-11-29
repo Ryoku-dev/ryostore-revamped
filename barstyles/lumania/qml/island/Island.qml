@@ -1,3 +1,5 @@
+import shell.services as Platform
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
@@ -450,7 +452,7 @@ Item {
       visible: opacity > 0.01 && root.hasActualMedia && root.notificationProgress < 0.01
       transformOrigin: Item.Center
 
-      Rectangle {
+      Style.StyleRect {
         id: btnPrev
         visible: root.isSkippable
         width: 38
@@ -495,7 +497,7 @@ Item {
         }
       }
 
-      Rectangle {
+      Style.StyleRect {
         id: btnPlayPause
         width: 44
         height: 44
@@ -550,7 +552,7 @@ Item {
         }
       }
 
-      Rectangle {
+      Style.StyleRect {
         id: btnNext
         visible: root.isSkippable
         width: 38
@@ -653,14 +655,14 @@ Item {
             anchors.fill: parent
             visible: false
             layer.enabled: true
-            Rectangle {
+            Style.StyleRect {
               anchors.fill: parent
               radius: width * 0.5
-              color: "#000000"
+              color: Platform.Theme.surface
             }
           }
 
-          Rectangle {
+          Style.StyleRect {
             anchors.fill: parent
             radius: width * 0.5
             color: Qt.rgba(root.islandTextColor.r, root.islandTextColor.g, root.islandTextColor.b, 0.14)

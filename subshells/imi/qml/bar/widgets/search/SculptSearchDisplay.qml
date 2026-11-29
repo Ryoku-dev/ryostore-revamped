@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -57,7 +58,7 @@ Item {
         onTapped: root.activate()
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: card
         anchors.fill: parent
         radius: root.sharp ? 0 : Math.round(root.thickness * 0.3)

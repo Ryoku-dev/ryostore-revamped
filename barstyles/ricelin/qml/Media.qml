@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Effects
 import Quickshell.Widgets
@@ -150,7 +151,8 @@ PillSurface {
     }
 
     /** Round album swatch that tags a source, falls back to a warm tile. */
-    component ArtDot: ClippingRectangle {
+    component ArtDot: Style.StyleRect {
+        clipContent: true
         id: dot
         property string url: ""
         radius: width / 2
@@ -165,7 +167,8 @@ PillSurface {
         }
     }
 
-    ClippingRectangle {
+    Style.StyleRect {
+        clipContent: true
         anchors.fill: parent
         radius: 22 * root.s
         color: "transparent"
@@ -410,7 +413,7 @@ PillSurface {
 
                 Repeater {
                     model: root.picking ? Players.pickable : []
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         id: bub
                         required property var modelData
                         readonly property bool isActive: modelData === Players.active
@@ -486,7 +489,7 @@ PillSurface {
             onActivated: if (root.player) root.player.previous()
         }
 
-        Rectangle {
+        Style.StyleRect {
             id: seal
             anchors.verticalCenter: parent.verticalCenter
             width: 30 * root.s

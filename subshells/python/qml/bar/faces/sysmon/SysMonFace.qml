@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Controls
@@ -124,7 +125,7 @@ Item {
         Behavior on y { NumberAnimation { duration: 800; easing.type: Easing.OutQuint } }
     }
 
-    component SysMonCircle: Rectangle {
+    component SysMonCircle: HyperionShape.StyleRect {
         id: circleRoot
         property real value: 0
         property string textVal: ""
@@ -185,7 +186,7 @@ Item {
             font.family: circleRoot.showText
                 ? ((ThemeBackend.fontFamily !== undefined && ThemeBackend.fontFamily !== "") ? ThemeBackend.fontFamily : "sans-serif")
                 : ThemeBackend.iconFont
-            color: (ThemeBackend.text !== undefined && ThemeBackend.text !== "") ? ThemeBackend.text : "#ffffff"
+            color: ThemeBackend.text
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }

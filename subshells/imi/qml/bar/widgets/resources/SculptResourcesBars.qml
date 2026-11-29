@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/services"
 import "../../../shared/common"
 import "../../../shared/common/functions"
@@ -48,7 +49,7 @@ Item {
     implicitWidth: row.implicitWidth + root.lead + (root.warned ? 4 : 12)
     implicitHeight: root.thickness
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: pill
         anchors.fill: parent
         radius: Appearance.rounding.scale === 0 ? 0 : height / 2
@@ -84,13 +85,13 @@ Item {
                         width: 7
                         height: root.barHeight
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: width / 2
                             color: ColorUtils.transparentize(root.ink, 0.82)
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: fill
                             anchors.bottom: parent.bottom
                             width: parent.width
@@ -140,7 +141,7 @@ Item {
             implicitWidth: readout.implicitWidth + (root.warned ? 16 : 0)
             implicitHeight: root.warned ? root.thickness - 4 : readout.implicitHeight
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 visible: root.warned
                 radius: Appearance.rounding.scale === 0 ? 0 : height / 2

@@ -1,5 +1,7 @@
 import stage.modules.common as PlatformTime
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -33,7 +35,7 @@ Scope {
         }
 
         // Center card container
-        Rectangle {
+        HyperionShape.StyleRect {
             id: centerCard
 
             ShellRegionTarget {
@@ -67,11 +69,11 @@ Scope {
                 spacing: 16
 
                 // Static Icon Badge Container
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignHCenter
                     width: 76
                     height: 76
-                    radius: 38
+                    radius: HyperionTheme.Theme.designRadius(38, HyperionTheme.Theme.cuts.large)
                     color: Appearance.colors.colErrorContainer
 
                     MaterialSymbol {
@@ -93,10 +95,10 @@ Scope {
                 }
 
                 // Alarm Label Pill
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignHCenter
                     color: Appearance.colors.colLayer3
-                    radius: 12
+                    radius: HyperionTheme.Theme.designRadius(12, HyperionTheme.Theme.cuts.small)
                     implicitWidth: labelText.implicitWidth + 24
                     implicitHeight: labelText.implicitHeight + 8
 

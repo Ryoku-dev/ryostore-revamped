@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -87,18 +88,18 @@ PanelWindow {
             Item {
                 anchors.fill: parent
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     color: ThemeBackend.surface0
                     radius: filePicker.crMedium
-                    clip: true
+                    clipContent: true
 
                     ColumnLayout {
                         anchors.centerIn: parent
                         width: parent.width - Scaler.s(32)
                         spacing: Scaler.s(16)
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             Layout.alignment: Qt.AlignHCenter
                             Layout.preferredWidth: Scaler.s(80)
                             Layout.preferredHeight: Scaler.s(80)

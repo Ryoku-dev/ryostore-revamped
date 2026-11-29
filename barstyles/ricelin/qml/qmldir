@@ -11,7 +11,6 @@ GlyphIcon GlyphIcon.qml
 HFader HFader.qml
 HeatHold HeatHold.qml
 Keybinds Keybinds.qml
-Launcher Launcher.qml
 Link Link.qml
 LinkToggle LinkToggle.qml
 Look Look.qml

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../reusables"
 import "../../../"
@@ -125,7 +126,7 @@ Item {
                         Repeater {
                             model: 15
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 property int dotIndex: index
                                 property bool isLit: charGrid.pattern && charGrid.pattern[dotIndex] === 1
 
@@ -150,7 +151,7 @@ Item {
                 Repeater {
                     model: 5
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: badgeFaceRoot.dotSize
                         height: badgeFaceRoot.dotSize
                         radius: badgeFaceRoot.dotSize / 2
@@ -192,7 +193,7 @@ Item {
                         Repeater {
                             model: 15
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 property int dotIndex: index
                                 property bool isLit: dateCharGrid.pattern && dateCharGrid.pattern[dotIndex] === 1
 
@@ -273,7 +274,7 @@ Item {
                                 Repeater {
                                     model: 15
 
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         property int dotIndex: index
                                         property bool isLit: sideCharGrid.pattern && sideCharGrid.pattern[dotIndex] === 1
 
@@ -298,7 +299,7 @@ Item {
                 Repeater {
                     model: 3
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         width: badgeFaceRoot.dotSize
                         height: badgeFaceRoot.dotSize
                         radius: badgeFaceRoot.dotSize / 2
@@ -337,7 +338,7 @@ Item {
                             Repeater {
                                 model: 15
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     property int dotIndex: index
                                     property bool isLit: dayGrid.pattern && dayGrid.pattern[dotIndex] === 1
 

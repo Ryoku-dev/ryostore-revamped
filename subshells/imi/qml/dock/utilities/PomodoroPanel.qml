@@ -1,6 +1,8 @@
 import stage.modules.common as PlatformTime
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../shared/common/functions"
 import "../../shared/common/widgets"
@@ -32,7 +34,7 @@ ColumnLayout {
     spacing: 8
 
     // The phase on a large wavy ring: time on top, the phase chip under it.
-    Rectangle {
+    HyperionShape.StyleRect {
         Layout.fillWidth: true
         implicitHeight: 232
         radius: ClockStyle.radiusLarge
@@ -64,11 +66,11 @@ ColumnLayout {
                 font.variableAxes: ClockStyle.axesDigitsBold
                 font.pixelSize: 54
             }
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.alignment: Qt.AlignHCenter
                 implicitWidth: phaseLabel.implicitWidth + 24
                 implicitHeight: 28
-                radius: 14
+                radius: HyperionTheme.Theme.designRadius(14, HyperionTheme.Theme.cuts.mid)
                 color: panel.accentContainer
                 StyledText {
                     id: phaseLabel
@@ -88,7 +90,7 @@ ColumnLayout {
         spacing: 4
         Repeater {
             model: panel.cycles
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: segment
                 required property int index
                 readonly property bool current: segment.index === panel.cycle
@@ -96,9 +98,9 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.preferredWidth: segment.current ? 2 : 1
                 implicitHeight: 8
-                radius: 4
+                radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                 color: ColorUtils.applyAlpha(ClockStyle.colPrimary, 0.18)
-                Rectangle {
+                HyperionShape.StyleRect {
                     height: parent.height
                     radius: parent.radius
                     color: ClockStyle.colPrimary
@@ -153,7 +155,7 @@ ColumnLayout {
             { key: "longBreak", label: Translation.tr("Long break"), symbol: "self_improvement", seconds: true, from: 5, to: 90, step: 5 },
             { key: "cyclesBeforeLongBreak", label: Translation.tr("Sessions per set"), symbol: "repeat", seconds: false, from: 2, to: 8, step: 1 }
         ]
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: durationRow
             required property var modelData
             required property int index

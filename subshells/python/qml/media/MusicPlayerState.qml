@@ -212,7 +212,7 @@ Item {
     property string activeDeviceName: (targetPlayer && targetPlayer === MprisController.activePlayer) ? MprisController.deviceName : localDeviceName
 
     property var borderColors: {
-        var defaultColors = [ThemeBackend.mauve || "#cba6f7", ThemeBackend.blue || "#89b4fa", ThemeBackend.red || "#f38ba8", ThemeBackend.mauve || "#cba6f7"];
+        var defaultColors = [ThemeBackend.mauve, ThemeBackend.blue, ThemeBackend.red, ThemeBackend.mauve];
         var gradSource = root.activeGrad || (typeof MprisController !== "undefined" ? MprisController.grad : "");
         if (!gradSource) return defaultColors;
         
@@ -225,10 +225,10 @@ Item {
         return defaultColors;
     }
 
-    property color bc1: borderColors[0] || ThemeBackend.mauve || "#cba6f7"
-    property color bc2: borderColors[1] || ThemeBackend.blue || "#89b4fa"
-    property color bc3: borderColors[2] || ThemeBackend.red || "#f38ba8"
-    property color bc4: borderColors[3] || ThemeBackend.mauve || "#cba6f7"
+    property color bc1: borderColors[0] || ThemeBackend.mauve
+    property color bc2: borderColors[1] || ThemeBackend.blue
+    property color bc3: borderColors[2] || ThemeBackend.red
+    property color bc4: borderColors[3] || ThemeBackend.mauve
 
     property color dynamicTextColor: {
         var rawCol = root.activeTextColor || (typeof MprisController !== "undefined" ? MprisController.textColor : "");
@@ -237,6 +237,6 @@ Item {
             var match = c.match(/^(#[0-9a-fA-F]{6})/);
             if (match) return match[1];
         }
-        return ThemeBackend.text || "#cdd6f4";
+        return ThemeBackend.text;
     }
 }

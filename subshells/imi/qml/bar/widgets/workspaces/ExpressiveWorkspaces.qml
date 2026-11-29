@@ -7,6 +7,7 @@ import "../../../shared/common/models"
 import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell
@@ -73,7 +74,7 @@ Item {
     }
 
     // ── Container Pill ────────────────────────────────────────────────────────
-    Rectangle {
+    HyperionShape.StyleRect {
         id: container
         anchors.centerIn: parent
 
@@ -198,7 +199,7 @@ Item {
                         animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: innerShape
                         anchors.fill: parent
                         radius: root.vertical ? (width / 2) : (height / 2)
@@ -289,7 +290,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: activeOverlay
         z: 10
 

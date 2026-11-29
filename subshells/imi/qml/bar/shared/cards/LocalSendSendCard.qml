@@ -2,6 +2,7 @@ import "../../../shared/common"
 import "../../../shared/common/widgets"
 import "../../../shared/services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 SectionCard {
@@ -27,7 +28,7 @@ SectionCard {
             Repeater {
                 model: LocalSend.droppedFiles
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: fileRect
                     Layout.fillWidth: true
                     implicitHeight: 46
@@ -66,7 +67,7 @@ SectionCard {
                             colBackgroundHover: Appearance.colors.colErrorContainerHover
                             onClicked: LocalSend.removeDroppedFile(index)
                             
-                            background: Rectangle {
+                            background: HyperionShape.StyleRect {
                                 radius: removeBtn.buttonRadius
                                 color: removeBtn.buttonColor
                             }
@@ -141,7 +142,7 @@ SectionCard {
                 onClicked: LocalSend.startScanning()
                 
                 // Outline border instead of solid background
-                background: Rectangle {
+                background: HyperionShape.StyleRect {
                     radius: scanBtn.buttonRadius
                     color: scanBtn.buttonColor
                     border.width: 1
@@ -195,7 +196,7 @@ SectionCard {
             Repeater {
                 model: LocalSend.discoveredDevices
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     implicitHeight: 56
                     radius: Appearance.rounding.normal
@@ -269,7 +270,7 @@ SectionCard {
         }
 
         // Active Sending Status Card
-        Rectangle {
+        HyperionShape.StyleRect {
             visible: LocalSend.sending
             Layout.fillWidth: true
             implicitHeight: 42

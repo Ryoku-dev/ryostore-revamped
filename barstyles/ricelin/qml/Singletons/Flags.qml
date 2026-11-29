@@ -34,6 +34,7 @@ Singleton {
     property alias recordMic: adapter.recordMic
     property alias recordDesktop: adapter.recordDesktop
     property alias recordClearedBefore: adapter.recordClearedBefore
+    property alias weatherMigrated: adapter.weatherMigrated
     property alias weatherCity: adapter.weatherCity
     property alias musicViz: adapter.musicViz
     property alias gameMode: adapter.gameMode
@@ -83,6 +84,7 @@ Singleton {
             property bool recordMic: true
             property bool recordDesktop: true
             property real recordClearedBefore: 0
+            property bool weatherMigrated: false
             property string weatherCity: ""
             property bool musicViz: true
             property bool gameMode: false

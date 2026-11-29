@@ -1,6 +1,7 @@
 import "../../.."
 import "../../popups/sports"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -164,7 +165,7 @@ MouseArea {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: statusPill
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredHeight: Appearance.sizes.baseBarHeight - 14
@@ -240,7 +241,7 @@ MouseArea {
         }
 
         // Status
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.alignment: Qt.AlignHCenter
             implicitWidth: Appearance.sizes.verticalBarWidth - 8
             implicitHeight: 20 // Fixed height is probably okay here for vertical flow

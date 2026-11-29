@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import "Singletons"
 
@@ -105,7 +106,7 @@ PillSurface {
      * age label that cross-fades into a dismiss glyph on hover. Critical
      * entries gain a vermilion left hairline and cream emphasis.
      */
-    component NotifRow: Rectangle {
+    component NotifRow: Style.StyleRect {
         id: nrow
 
         required property var entry
@@ -142,7 +143,7 @@ PillSurface {
             color: Theme.verm
         }
 
-        Rectangle {
+        Style.StyleRect {
             id: nrowTile
             anchors.left: parent.left
             anchors.leftMargin: 8 * root.s
@@ -419,7 +420,7 @@ PillSurface {
                                 }
                             }
 
-                            Rectangle {
+                            Style.StyleRect {
                                 id: groupHead
                                 width: parent.width
                                 height: 32 * root.s
@@ -437,7 +438,7 @@ PillSurface {
                                     onClicked: Notifs.toggleExpanded(group.modelData.app)
                                 }
 
-                                Rectangle {
+                                Style.StyleRect {
                                     id: headTile
                                     anchors.left: parent.left
                                     anchors.leftMargin: 6 * root.s

@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import Quickshell
@@ -193,7 +194,7 @@ PanelWindow {
         onClicked: root.notifVisible = false
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 320
         height: col.implicitHeight + 24
@@ -282,7 +283,7 @@ PanelWindow {
                     Repeater {
                         model: notifPanel.visible ? notifPanel.pending : []
 
-                        delegate: Rectangle {
+                        delegate: Style.StyleRect {
                             required property var modelData
                             width: listCol.width
                             height: entryCol.implicitHeight + 16
@@ -339,7 +340,7 @@ PanelWindow {
                                 onClicked: notifPanel.openNotification(modelData)
                             }
 
-                            Rectangle {
+                            Style.StyleRect {
                                 anchors.top: parent.top; anchors.right: parent.right
                                 anchors.topMargin: 4; anchors.rightMargin: 4
                                 width: 18; height: 18; radius: 9
@@ -374,7 +375,7 @@ PanelWindow {
             }
 
             // ── clear all ──
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 28; radius: root.panelButtonRadius
                 visible: notifPanel.pending.length > 0

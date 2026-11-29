@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import "../../../shared/services"
@@ -21,7 +22,7 @@ import ".."
  * When automatic starts are switched off in Settings, a chip on this tile says so — every
  * surface still works by hand, but nothing starts on its own.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property bool routine: false
@@ -199,7 +200,7 @@ Rectangle {
 
                 // Engine switched off: nothing starts on its own. Said here rather than
                 // discovered.
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: !Modes.enabled
                     implicitWidth: offRow.implicitWidth + ClockStyle.gapLarge
                     implicitHeight: 30

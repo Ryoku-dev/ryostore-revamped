@@ -15,10 +15,13 @@ import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
 
-Item {
+BarKit.StyleRect {
     property var controller
     readonly property var root: controller
 
+    radius: cornerR
+    clipContent: true
+    color: Shell.Theme.surfaceContainerLow
     id: g
     property Item backdrop: null
     property url shaderUrl: ""
@@ -40,13 +43,13 @@ Item {
     property bool debug: false
     signal shaderError()
 
-    Rectangle {
+    BarKit.StyleRect {
         visible: !g.liquid
         anchors.fill: parent
         radius: g.cornerR
-        color: g.dark ? Qt.rgba(0.12, 0.12, 0.13, 0.30 + g.tint * 0.9) : Qt.rgba(1, 1, 1, 0.30 + g.tint * 0.7)
+        color: Shell.Theme.surfaceContainerLow
         border.width: 1
-        border.color: g.dark ? Qt.rgba(1, 1, 1, 0.18) : Qt.rgba(1, 1, 1, 0.55)
+        border.color: Shell.Theme.outlineVariant
     }
     Loader {
         anchors.fill: parent

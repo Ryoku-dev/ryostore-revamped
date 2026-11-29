@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import "../../"
@@ -12,8 +14,8 @@ Item {
     property int size: 44
     property int cornerRadius: 12
 
-    property color accentColor: "#89b4fa"
-    property color textColor: "#11111b"
+    property color accentColor: AuditTheme.Theme.primary
+    property color textColor: AuditTheme.Theme.onSurface
     property color iconColor: textColor
 
     property bool flipped: false
@@ -33,11 +35,11 @@ Item {
     property real bgOpacity: 1.0
     function withBgOpacity(c) { return Qt.rgba(c.r, c.g, c.b, c.a * root.bgOpacity); }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: btnShape
         anchors.fill: parent
         radius: root.cornerRadius
-        clip: !glass.active
+        clipContent: !glass.active
         color: glass.active ? "transparent" : root.withBgOpacity(!root.enabled ? root.accentColor : (btnMa.pressed ? Qt.darker(root.accentColor, 1.12) : (root.isHoveredOrHighlighted ? Qt.lighter(root.accentColor, 1.12) : root.accentColor)))
         opacity: root.enabled ? 1.0 : 0.5
 
@@ -96,7 +98,7 @@ Item {
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     x: 0
                     y: -chevronWrapper.armThickness / 2
                     width: chevronWrapper.armLength
@@ -109,7 +111,7 @@ Item {
                     Behavior on color { ColorAnimation { duration: 150 } }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     x: 0
                     y: -chevronWrapper.armThickness / 2
                     width: chevronWrapper.armLength
@@ -124,10 +126,10 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: root.cornerRadius
-            color: "#ffffff"
+            color: AuditTheme.Theme.onSurface
             opacity: root.flashOpacity
             visible: !glass.active
             PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }

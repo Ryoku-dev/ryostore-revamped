@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import stage.modules.common
 import stage.modules.common.widgets
@@ -80,7 +82,7 @@ ColumnLayout {
 
     // The selected card is the inverted plate, so everything on it reads
     // through the inverse pair, exactly as the design picker's cards do.
-    component TrayCard: Rectangle {
+    component TrayCard: HyperionShape.StyleRect {
         id: card
         property string style: ""
         property string title: ""
@@ -114,13 +116,13 @@ ColumnLayout {
             anchors.margins: Appearance.sizes.space2
             spacing: Appearance.sizes.space2
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: screen
                 Layout.fillWidth: true
                 implicitHeight: 44
                 radius: Appearance.rounding.verysmall
                 color: card.screenFill
-                clip: true
+                clipContent: true
 
                 readonly property bool onEdge: card.style === "hug" || card.style === "dynamic_island"
                     || card.style === "full_width" || card.style === "full_width_concave"
@@ -155,11 +157,11 @@ ColumnLayout {
                                 spacing: 3
                                 Repeater {
                                     model: card.style === "islands" ? (index === 0 ? 4 : index === 1 ? 2 : 1) : 5
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         required property int index
                                         width: 4
                                         height: 4
-                                        radius: 2
+                                        radius: HyperionTheme.Theme.designRadius(2, HyperionTheme.Theme.cuts.token)
                                         color: index === 2 && card.style !== "islands"
                                             ? Appearance.colors.colSecondary : card.dotFill
                                     }
@@ -178,11 +180,11 @@ ColumnLayout {
                     visible: card.style === "transparent"
                     Repeater {
                         model: 5
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             required property int index
                             width: 5
                             height: 5
-                            radius: 2.5
+                            radius: HyperionTheme.Theme.designRadius(2.5, HyperionTheme.Theme.cuts.token)
                             color: index === 2 ? Appearance.colors.colSecondary : card.trayFill
                         }
                     }
@@ -209,7 +211,7 @@ ColumnLayout {
                             anchors.fill: parent
                             color: card.trayFill
                         }
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             width: ear.r * 2
                             height: ear.r * 2
                             radius: ear.r

@@ -3,6 +3,8 @@ import "."
 import "../functions"
 import "../../services"
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 
 /**
  * Material 3 Expressive time picker: typed fields on top, clock dial underneath.
@@ -233,14 +235,14 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: card
         anchors.centerIn: parent
         width: cardColumn.width + 44
         height: Math.min(cardColumn.implicitHeight + 44, root.height - 24)
         radius: Appearance.rounding.large
         color: Appearance.m3colors.m3surfaceContainerHigh
-        clip: true
+        clipContent: true
 
         opacity: progress.value
         scale: 0.9 + 0.1 * progress.value
@@ -279,7 +281,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     spacing: 8
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: hourBox
                         width: 96
                         height: 74
@@ -340,7 +342,7 @@ Item {
                         color: Appearance.colors.colOnSurfaceVariant
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: minuteBox
                         width: 96
                         height: 74
@@ -425,7 +427,7 @@ Item {
                     width: root.dialSize
                     height: root.dialSize
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         radius: width / 2
                         color: Appearance.m3colors.m3surfaceContainerHighest
@@ -450,21 +452,21 @@ Item {
                             color: Appearance.colors.colPrimary
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.horizontalCenter: parent.horizontalCenter
                             y: -20
                             width: 40
                             height: 40
-                            radius: 20
+                            radius: HyperionTheme.Theme.designRadius(20, HyperionTheme.Theme.cuts.mid)
                             color: Appearance.colors.colPrimary
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.centerIn: parent
                         width: 8
                         height: 8
-                        radius: 4
+                        radius: HyperionTheme.Theme.designRadius(4, HyperionTheme.Theme.cuts.small)
                         color: Appearance.colors.colPrimary
                     }
 
@@ -592,7 +594,7 @@ Item {
         }
     }
 
-    component MeridiemButton: Rectangle {
+    component MeridiemButton: HyperionShape.StyleRect {
         id: meridiem
         property string label: ""
         property bool selected: false

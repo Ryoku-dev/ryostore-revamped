@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 
 /*
@@ -18,7 +19,7 @@ Item {
     // Soft shadow: stacked, increasingly wide translucent layers.
     Repeater {
         model: 3
-        Rectangle {
+        Style.StyleRect {
             required property int index
             readonly property real grow: (index + 1) * root.k * 3
             x: -grow
@@ -30,7 +31,7 @@ Item {
         }
     }
 
-    Rectangle {
+    Style.StyleRect {
         anchors.fill: parent
         radius: root.radius
         color: root.pal.paper

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -272,7 +273,7 @@ ColumnLayout {
     }
 
     /// A form row whose value is a count: shape, caption over the value, − n + on the right.
-    component StepperRow: Rectangle {
+    component StepperRow: HyperionShape.StyleRect {
         id: stepperRow
 
         property string symbol: ""

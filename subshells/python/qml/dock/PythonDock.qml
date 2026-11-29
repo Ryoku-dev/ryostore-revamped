@@ -1,4 +1,5 @@
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Shapes
@@ -9,7 +10,6 @@ import Quickshell.Io
 import "../"
 import "../reusables"
 import shell.barkit as BarKit
-import shell.services as Ryoku
 import stage
 import shell.modules.stage.frame
 
@@ -158,9 +158,9 @@ Variants {
                 })
 
                 property var rawDockSettings: {
-                    const design = Ryoku.Dock.cfg("python", {})
-                    const apps = Ryoku.Dock.pinnedOrStarter().map(className => {
-                        const entry = Ryoku.Dock.entryFor(className)
+                    const design = AuditTheme.Dock.cfg("python", {})
+                    const apps = AuditTheme.Dock.pinnedOrStarter().map(className => {
+                        const entry = AuditTheme.Dock.entryFor(className)
                         return {
                             name: entry?.name ?? className,
                             comment: entry?.comment ?? "",
@@ -169,11 +169,11 @@ Variants {
                         }
                     })
                     return Object.assign({}, defaultDockSettings, design, {
-                        enabled: Ryoku.Dock.cfg("enabled", false),
-                        position: Ryoku.Dock.resolvedEdge(),
-                        elementSize: Ryoku.Dock.cfg("size", 44),
-                        autohide: Ryoku.Dock.cfg("autohide", false),
-                        magnify: Ryoku.Dock.cfg("magnify", true),
+                        enabled: AuditTheme.Dock.cfg("enabled", false),
+                        position: AuditTheme.Dock.resolvedEdge(),
+                        elementSize: AuditTheme.Dock.cfg("size", 44),
+                        autohide: AuditTheme.Dock.cfg("autohide", false),
+                        magnify: AuditTheme.Dock.cfg("magnify", true),
                         apps: apps
                     })
                 }
@@ -349,7 +349,7 @@ Variants {
                         const source = windows[i];
                         if (!source) continue;
                         const rawApp = String(source.appId || "");
-                        const desktopId = Ryoku.Dock.canonicalId(rawApp);
+                        const desktopId = AuditTheme.Dock.canonicalId(rawApp);
                         if (desktopId === "") continue;
                         let group = groups[desktopId];
                         if (!group) {
@@ -463,7 +463,7 @@ Variants {
                     if (!desktopId || !runningInfoMap) return null;
                     let raw = String(desktopId).trim();
                     let lower = raw.toLowerCase();
-                    let cid = Ryoku.Dock.canonicalId(raw);
+                    let cid = AuditTheme.Dock.canonicalId(raw);
                     return runningInfoMap[raw] || runningInfoMap[lower]
                         || runningInfoMap[cid] || runningInfoMap["app:" + lower] || null;
                 }
@@ -492,13 +492,13 @@ Variants {
                         dockWindow.checkHideTimer();
                     }
                     function onRequestPin(dId, name, icon) {
-                        const cid = Ryoku.Dock.canonicalId(dId);
+                        const cid = AuditTheme.Dock.canonicalId(dId);
                         for (let r = runningAppsModel.count - 1; r >= 0; r--) {
                             const item = runningAppsModel.get(r);
-                            if (item && Ryoku.Dock.sameApp(item.desktop_id, cid)) runningAppsModel.remove(r);
+                            if (item && AuditTheme.Dock.sameApp(item.desktop_id, cid)) runningAppsModel.remove(r);
                         }
                         if (!dockWindow.isAppInDock(cid)) {
-                            const entry = Ryoku.Dock.entryFor(cid);
+                            const entry = AuditTheme.Dock.entryFor(cid);
                             dockAppsModel.append({
                                 name: name || (entry ? entry.name : cid),
                                 comment: entry ? (entry.comment || "") : "",
@@ -772,7 +772,7 @@ Variants {
                     for (let p = 0; p < dockAppsModel.count; p++) {
                         const item = dockAppsModel.get(p);
                         if (!item || !item.desktop_id) continue;
-                        const cid = Ryoku.Dock.canonicalId(item.desktop_id);
+                        const cid = AuditTheme.Dock.canonicalId(item.desktop_id);
                         if (cid) pinnedSet[cid] = true;
                     }
 
@@ -780,9 +780,9 @@ Variants {
                     for (let key in groups) {
                         const group = groups[key];
                         if (!group || !group.windows || group.windows.length === 0) continue;
-                        const cid = Ryoku.Dock.canonicalId(group.desktopId || group.appId);
+                        const cid = AuditTheme.Dock.canonicalId(group.desktopId || group.appId);
                         if (!cid || pinnedSet[cid]) continue;
-                        const entry = Ryoku.Dock.entryFor(cid);
+                        const entry = AuditTheme.Dock.entryFor(cid);
                         candidates.push({
                             name: entry ? (entry.name || cid) : (group.appId || cid),
                             comment: entry ? (entry.comment || "") : "",
@@ -857,25 +857,25 @@ Variants {
                         if (item?.desktop_id)
                             pins.push(item.desktop_id);
                     }
-                    Ryoku.Dock.setPinned(pins);
+                    AuditTheme.Dock.setPinned(pins);
                 }
 
                 function isAppInDock(desktopId) {
                     if (!desktopId) return false;
                     for (let i = 0; i < dockAppsModel.count; i++) {
                         const item = dockAppsModel.get(i);
-                        if (item && item.desktop_id && Ryoku.Dock.sameApp(item.desktop_id, desktopId)) return true;
+                        if (item && item.desktop_id && AuditTheme.Dock.sameApp(item.desktop_id, desktopId)) return true;
                     }
                     return false;
                 }
 
                 function addApp(entry) {
                     if (!entry) return;
-                    const id = Ryoku.Dock.canonicalId(entry.id || entry.desktop_id || "");
+                    const id = AuditTheme.Dock.canonicalId(entry.id || entry.desktop_id || "");
                     if (!id) return;
                     for (let r = runningAppsModel.count - 1; r >= 0; r--) {
                         const item = runningAppsModel.get(r);
-                        if (item && Ryoku.Dock.sameApp(item.desktop_id, id)) runningAppsModel.remove(r);
+                        if (item && AuditTheme.Dock.sameApp(item.desktop_id, id)) runningAppsModel.remove(r);
                     }
                     if (dockWindow.isAppInDock(id)) {
                         dockWindow._syncRunningApps();
@@ -894,7 +894,7 @@ Variants {
                 function removeAppByDesktopId(desktopId) {
                     for (let i = 0; i < dockAppsModel.count; i++) {
                         const item = dockAppsModel.get(i);
-                        if (item && Ryoku.Dock.sameApp(item.desktop_id, desktopId)) {
+                        if (item && AuditTheme.Dock.sameApp(item.desktop_id, desktopId)) {
                             dockAppsModel.remove(i, 1);
                             saveApps();
                             dockWindow._syncRunningApps();
@@ -1003,9 +1003,9 @@ Variants {
                 }
 
                 function launchApp(desktopId) {
-                    const entry = Ryoku.Dock.entryFor(desktopId);
-                    if (entry) Ryoku.AppLaunch.run(entry, null);
-                    else Ryoku.Dock.activate(desktopId);
+                    const entry = AuditTheme.Dock.entryFor(desktopId);
+                    if (entry) AuditTheme.AppLaunch.run(entry, null);
+                    else AuditTheme.Dock.activate(desktopId);
                 }
 
                 function activateOrLaunch(desktopId, modifiers) {
@@ -1423,7 +1423,7 @@ Variants {
                             }
                         }
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             id: dockBg
                             anchors.fill: parent
                             radius: dockContainer.dynamicCornerRadius
@@ -1434,7 +1434,7 @@ Variants {
                             color: ThemeBackend.liquidGlass ? "transparent" : ThemeBackend.dockLauncherBase
                             border.width: (!ThemeBackend.liquidGlass && (dockWindow.dockFloating || dockWindow.editMode || dockContainer.outerCornerProgress < 0.99)) ? 1 : 0
                             border.color: (dockWindow.dockFloating || dockWindow.editMode || dockContainer.outerCornerProgress < 0.99) ? Qt.alpha(ThemeBackend.dockLauncherSurface1, 0.4 * (1.0 - dockContainer.outerCornerProgress * 0.5)) : "transparent"
-                            clip: true
+                            clipContent: true
 
                         }
                     }
@@ -1665,7 +1665,7 @@ Variants {
                                             NumberAnimation { duration: 220; easing.type: Easing.OutCubic }
                                         }
 
-                                        Rectangle {
+                                        BarKit.StyleRect {
                                             anchors.fill: parent
                                             visible: dockButton.isBeingDragged
                                             radius: dockButton.cornerRadius
@@ -1674,7 +1674,7 @@ Variants {
                                             border.width: 1
                                         }
 
-                                        Rectangle {
+                                        BarKit.StyleRect {
                                             id: dropIndicator
                                             anchors.fill: parent
                                             anchors.margins: -dockWindow.s(3)
@@ -1723,11 +1723,11 @@ Variants {
                                                 }
                                             ]
 
-                                            Rectangle {
+                                            BarKit.StyleRect {
                                                 id: btnShape
                                                 anchors.fill: parent
                                                 radius: dockButton.cornerRadius
-                                                clip: true
+                                                clipContent: true
                                                 color: dockBtnGlass.active ? "transparent" : Qt.alpha(btnMa.pressed ? Qt.darker(dockButton.btnColor, 1.12) : (btnMa.containsMouse ? Qt.lighter(dockButton.btnColor, 1.12) : dockButton.btnColor), ThemeBackend.elementOpacity)
 
                                                 Behavior on color {
@@ -1781,7 +1781,7 @@ Variants {
                                                         let ic = dockButton.icon;
                                                         if (!ic) return "";
                                                         if (ic.startsWith("file://") || ic.startsWith("image://") || ic.startsWith("http://") || ic.startsWith("https://")) return ic;
-                                                        return Ryoku.Icons.path(ic, true);
+                                                        return AuditTheme.Icons.path(ic, true);
                                                     }
 
                                                     onStatusChanged: {
@@ -1799,10 +1799,10 @@ Variants {
                                                     color: ThemeBackend.dockLauncherText
                                                 }
 
-                                                Rectangle {
+                                                BarKit.StyleRect {
                                                     anchors.fill: parent
                                                     radius: dockButton.cornerRadius
-                                                    color: "#ffffff"
+                                                    color: AuditTheme.Theme.onSurface
                                                     opacity: dockButton.flashOpacity
                                                     PropertyAnimation on opacity {
                                                         id: btnFlashAnim
@@ -1850,7 +1850,7 @@ Variants {
                                                     border.color: ThemeBackend.dockLauncherSubtext0
                                                 }
 
-                                                Rectangle {
+                                                BarKit.StyleRect {
                                                     id: singlePill
                                                     visible: !dockButton.isOnlyElsewhere && dockButton.appWindowCount === 1 && dockButton.isAppFocused
                                                     anchors.centerIn: parent
@@ -2089,11 +2089,11 @@ Variants {
                                     Layout.maximumHeight: visible ? -1 : 0
                                     Layout.alignment: Qt.AlignCenter
 
-                                    Rectangle {
+                                    BarKit.StyleRect {
                                         anchors.centerIn: parent
                                         width: dockWindow.isVertical ? Math.round(dockWindow.s(dockWindow.dockElementSize) * 0.5) : 1
                                         height: dockWindow.isVertical ? 1 : Math.round(dockWindow.s(dockWindow.dockElementSize) * 0.5)
-                                        radius: 1
+                                        radius: AuditTheme.Theme.designRadius(1, AuditTheme.Theme.cuts.token)
                                         color: Qt.alpha(ThemeBackend.dockLauncherSurface2, 0.7)
                                     }
                                 }
@@ -2207,11 +2207,11 @@ Variants {
                                                 y: runningDockButton.currentOffsetY
                                             }
 
-                                            Rectangle {
+                                            BarKit.StyleRect {
                                                 id: runningBtnShape
                                                 anchors.fill: parent
                                                 radius: runningDockButton.cornerRadius
-                                                clip: true
+                                                clipContent: true
                                                 color: runningBtnGlass.active ? "transparent" : Qt.alpha(runningBtnMa.pressed ? Qt.darker(runningDockButton.btnColor, 1.12) : (runningBtnMa.containsMouse ? Qt.lighter(runningDockButton.btnColor, 1.12) : runningDockButton.btnColor), ThemeBackend.elementOpacity)
 
                                                 GlassFill {
@@ -2256,7 +2256,7 @@ Variants {
                                                         let ic = model.icon || "";
                                                         if (!ic) return "";
                                                         if (ic.startsWith("file://") || ic.startsWith("image://") || ic.startsWith("http://") || ic.startsWith("https://")) return ic;
-                                                        return Ryoku.Icons.path(ic, true);
+                                                        return AuditTheme.Icons.path(ic, true);
                                                     }
                                                     onStatusChanged: {
                                                         if (status === Image.Error) failedLoad = true;
@@ -2273,10 +2273,10 @@ Variants {
                                                     color: ThemeBackend.dockLauncherText
                                                 }
 
-                                                Rectangle {
+                                                BarKit.StyleRect {
                                                     anchors.fill: parent
                                                     radius: runningDockButton.cornerRadius
-                                                    color: "#ffffff"
+                                                    color: AuditTheme.Theme.onSurface
                                                     opacity: runningDockButton.flashOpacity
                                                     PropertyAnimation on opacity {
                                                         id: runningBtnFlashAnim
@@ -2319,7 +2319,7 @@ Variants {
                                                     border.color: ThemeBackend.dockLauncherSubtext0
                                                 }
 
-                                                Rectangle {
+                                                BarKit.StyleRect {
                                                     id: runningSinglePill
                                                     visible: !runningDockButton.isOnlyElsewhere && runningDockButton.appWindowCount === 1 && runningDockButton.isAppFocused
                                                     anchors.centerIn: parent
@@ -2512,13 +2512,13 @@ Variants {
                         return Math.round((dockWindow.effectiveWindowHeight - height) / 2);
                     }
 
-                    Rectangle {
+                    BarKit.StyleRect {
                         anchors.fill: parent
                         radius: ThemeBackend.borderRadius <= 16 ? ThemeBackend.borderRadius * 1.5 : 24
                         color: Qt.alpha(ThemeBackend.dockLauncherBase, ThemeBackend.elementOpacity)
                         border.width: ThemeBackend.liquidGlass ? 0 : 1
                         border.color: Qt.alpha(ThemeBackend.dockLauncherSurface1, 0.45)
-                        clip: true
+                        clipContent: true
 
                         WallpaperBlur {
                             z: -1
@@ -2633,14 +2633,14 @@ Variants {
                                         active: parent.moving || parent.movingVertically
                                         width: dockWindow.s(4)
                                         policy: ScrollBar.AsNeeded
-                                        contentItem: Rectangle {
+                                        contentItem: BarKit.StyleRect {
                                             implicitWidth: dockWindow.s(4)
                                             radius: dockWindow.s(2)
                                             color: ThemeBackend.dockLauncherSurface2
                                         }
                                     }
 
-                                    delegate: Rectangle {
+                                    delegate: BarKit.StyleRect {
                                         id: pickerDelegate
                                         required property var modelData
                                         required property int index
@@ -2690,13 +2690,13 @@ Variants {
                                             anchors.rightMargin: dockWindow.s(8)
                                             spacing: dockWindow.s(8)
 
-                                            Rectangle {
+                                            BarKit.StyleRect {
                                                 implicitWidth: dockWindow.s(28)
                                                 implicitHeight: dockWindow.s(28)
                                                 Layout.alignment: Qt.AlignVCenter
                                                 radius: Math.round(dockWindow.s(28) * 0.28)
                                                 color: pickerIconGlass.active ? "transparent" : (pickerDelegate.isAdded ? Qt.tint(ThemeBackend.dockLauncherSurface0, Qt.rgba(ThemeBackend.dockLauncherAccent.r, ThemeBackend.dockLauncherAccent.g, ThemeBackend.dockLauncherAccent.b, 0.2)) : ThemeBackend.dockLauncherSurface0)
-                                                clip: true
+                                                clipContent: true
 
                                                 GlassFill {
                                                     id: pickerIconGlass
@@ -2726,7 +2726,7 @@ Variants {
                                                         let ic = pickerDelegate.resolvedItem.icon || "";
                                                         if (!ic) return "";
                                                         if (ic.startsWith("file://") || ic.startsWith("image://") || ic.startsWith("http://") || ic.startsWith("https://")) return ic;
-                                                        return Ryoku.Icons.path(ic, true);
+                                                        return AuditTheme.Icons.path(ic, true);
                                                     }
 
                                                     onStatusChanged: {

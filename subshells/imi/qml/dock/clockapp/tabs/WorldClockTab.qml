@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common/widgets"
 import stage.services
@@ -72,7 +73,7 @@ Item {
     }
 
     // ── Local time ──────────────────────────────────────────────────────
-    component Hero: Rectangle {
+    component Hero: HyperionShape.StyleRect {
         id: hero
         radius: ClockStyle.radiusLarge
         color: ClockStyle.colPane

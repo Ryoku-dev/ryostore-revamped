@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../reusables"
@@ -20,11 +22,11 @@ Item {
     property bool ryokuBare: false
 
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.clampedBorderRadius
-        clip: true
+        clipContent: true
 
         WallpaperBlur {
             z: -1
@@ -115,12 +117,12 @@ Item {
                         { cmd: "poweroff", icon: "", weight: 3.0, color: ThemeBackend.red }
                     ]
 
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         id: actionCapsule
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         radius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(8)) : Scaler.s(8)
-                        clip: true
+                        clipContent: true
 
                         property real fillLevel: 0.0
                         property bool triggered: false
@@ -160,10 +162,10 @@ Item {
                             }
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: actionCapsule.radius
-                            color: "#ffffff"
+                            color: AuditTheme.Theme.onSurface
                             opacity: actionCapsule.flashOpacity
                             PropertyAnimation on opacity {
                                 id: cardFlashAnim

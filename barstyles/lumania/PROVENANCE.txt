@@ -26,3 +26,14 @@ launcher instead, which ships beside this style as the Lumania launcher. Its
 right-click opens this style's own settings panel.
 
 Settings are written to ~/.config/ryoku/barstyle-lumania.json.
+
+2026-11-29 Hyperion v2 migration
+`qml/bar/Main.qml` owns the frame and its notches. `components/`, `island/`, `power/`, `tray/`, `workspaces/`, `control/`, `wallpaper/`, `search/` and `settings/` each implement one frame feature. `GlobalState.qml` preserves frame geometry settings. The unused preview-only dock prototype was removed: it had no runtime host and referenced configuration fields the frame did not supply.
+Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
+route to the platform selection. Existing source licences and credits are kept.
+Native media and runtime provenance: screenshots/capture.json.
+Captured on a private niri/Xvfb output against the existing Python forest
+wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d6235014)
+with a matugen dry-run palette; no fake UI, compositing or retouching. Original
+raw PNGs, real layer snapshots and logs remain at the artifact paths in those
+JSON files. New downloads stay paused pending actual measurements and owner test.

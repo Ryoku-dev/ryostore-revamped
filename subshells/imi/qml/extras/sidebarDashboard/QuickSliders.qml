@@ -3,12 +3,13 @@ import "../../shared/services"
 import "../../shared/common"
 import "../../shared/common/widgets"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.UPower
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property var screen: Brightness.targetScreen

@@ -2,6 +2,7 @@
 // it rests for a moment, scrolls left in a loop, and fades out at both ends. Text that fits just sits still.
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import gokko as MacParts
 
@@ -9,7 +10,7 @@ Item {
     id: m
 
     property string text: ""
-    property color color: "white"
+    property color color: AuditTheme.Theme.onSurface
     property string fam: "Open Runde"
     property real pixelSize: 16
     property int weight: Font.Medium

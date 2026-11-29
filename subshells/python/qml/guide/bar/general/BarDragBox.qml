@@ -1,9 +1,10 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../"
 import "../../../reusables"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: dragBoxRoot
     required property var tab
     readonly property var rootObj: tab.rootObj
@@ -13,7 +14,7 @@ Rectangle {
     implicitHeight: Math.max(rootObj.s(lName === "available" ? 68 : 90), titleText.implicitHeight + (flowList.childrenRect.height > 0 ? flowList.childrenRect.height : flowList.implicitHeight) + rootObj.s(30))
     color: dragGlass.active ? "transparent" : Qt.alpha(ThemeBackend.base, 0.7)
     radius: dragBoxRoot.tab.cardRadius
-    clip: true
+    clipContent: true
 
     GlassFill {
         id: dragGlass
@@ -147,12 +148,12 @@ Rectangle {
                     NumberAnimation { duration: 150; easing.type: Easing.OutQuint }
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     anchors.fill: parent
                     visible: delegateRoot.isPlaceholder
                     color: "transparent"
                     radius: ThemeBackend.borderRadius
-                    Rectangle { anchors.fill: parent; color: ThemeBackend.subtext0; opacity: 0.15; radius: ThemeBackend.borderRadius }
+                    HyperionShape.StyleRect { anchors.fill: parent; color: ThemeBackend.subtext0; opacity: 0.15; radius: ThemeBackend.borderRadius }
                 }
 
                 Item {
@@ -237,7 +238,7 @@ Rectangle {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         color: ThemeBackend.red
                         opacity: delegateRoot.showError ? 0.15 : 0.0
@@ -246,7 +247,7 @@ Rectangle {
                         z: 4
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         anchors.fill: parent
                         color: ThemeBackend.mauve
                         opacity: dragBoxRoot.tab.pendingGroupModuleId === delegateRoot.moduleId ? 0.2 : 0.0

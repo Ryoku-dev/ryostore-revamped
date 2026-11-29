@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import QtQuick.Controls
 import Qt5Compat.GraphicalEffects
@@ -9,7 +11,7 @@ import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
 import "../../../shared/services"
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     color: Appearance.colors.colLayer2
     radius: Appearance.rounding.normal
@@ -124,7 +126,7 @@ Rectangle {
         }
 
         // ─── Search Field ─────────────────────────────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.preferredHeight: 42
             radius: Appearance.rounding.full
@@ -264,13 +266,13 @@ Rectangle {
                                     spacing: 8
 
                                     // Circular Avatar
-                                    Rectangle {
+                                    HyperionShape.StyleRect {
                                         id: favAvatarBox
                                         Layout.preferredWidth: 36
                                         Layout.preferredHeight: 36
-                                        radius: 18
+                                        radius: HyperionTheme.Theme.designRadius(18, HyperionTheme.Theme.cuts.mid)
                                         color: Appearance.colors.colPrimary
-                                        clip: true
+                                        clipContent: true
 
                                         Image {
                                             anchors.fill: parent
@@ -280,7 +282,7 @@ Rectangle {
 
                                             layer.enabled: visible
                                             layer.effect: OpacityMask {
-                                                maskSource: Rectangle {
+                                                maskSource: HyperionShape.StyleRect {
                                                     width: favAvatarBox.width
                                                     height: favAvatarBox.height
                                                     radius: favAvatarBox.width / 2
@@ -355,7 +357,7 @@ Rectangle {
                 spacing: 6
                 animateAppearance: false // Model is search-filtered: no pop-in on every keystroke
 
-                delegate: Rectangle {
+                delegate: HyperionShape.StyleRect {
                     id: contactItem
                     required property var modelData
                     required property int index
@@ -403,13 +405,13 @@ Rectangle {
                                 spacing: 10
 
                                 // Circular Avatar
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     id: listAvatarBox
                                     Layout.preferredWidth: 38
                                     Layout.preferredHeight: 38
-                                    radius: 19
+                                    radius: HyperionTheme.Theme.designRadius(19, HyperionTheme.Theme.cuts.mid)
                                     color: Appearance.colors.colPrimaryContainer
-                                    clip: true
+                                    clipContent: true
 
                                     Image {
                                         anchors.fill: parent
@@ -419,7 +421,7 @@ Rectangle {
 
                                         layer.enabled: visible
                                         layer.effect: OpacityMask {
-                                            maskSource: Rectangle {
+                                            maskSource: HyperionShape.StyleRect {
                                                 width: listAvatarBox.width
                                                 height: listAvatarBox.height
                                                 radius: listAvatarBox.width / 2

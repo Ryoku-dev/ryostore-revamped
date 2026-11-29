@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 
+import Ryoku.Ui.Singletons
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
@@ -63,7 +65,7 @@ PillSurface {
         if (a.session)
             Ryoku.SessionActions.run(a.session);
         else
-            Quickshell.execDetached(a.argv);
+            Spawn.run(a.argv);
         root.requestClose();
     }
 
@@ -216,7 +218,7 @@ PillSurface {
                         }
                     }
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.fill: parent
                         radius: Motion.rTile * root.s
                         color: tile.isHover ? Theme.frameBg : "transparent"
@@ -232,7 +234,8 @@ PillSurface {
                      * so corners poked outside the tile outline on the first beat
                      * of every hold.
                      */
-                    ClippingRectangle {
+                    Style.StyleRect {
+        clipContent: true
                         anchors.fill: parent
                         anchors.margins: 1
                         radius: (Motion.rTile - 1) * root.s

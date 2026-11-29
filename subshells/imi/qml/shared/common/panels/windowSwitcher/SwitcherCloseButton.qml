@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../.."
 import "../../widgets"
 
@@ -37,7 +38,7 @@ MouseArea {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: width / 2
         color: button.containsMouse ? Appearance.colors.colErrorContainer : Appearance.colors.colLayer2

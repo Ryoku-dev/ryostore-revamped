@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Effects
 import QtQuick.Layouts
@@ -401,7 +402,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: sidebarPanel
         anchors.fill: parent
         color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
@@ -410,7 +411,7 @@ Item {
         bottomLeftRadius: root.isLeftAnchored ? 0 : radius
         topRightRadius: root.isLeftAnchored ? radius : 0
         bottomRightRadius: root.isLeftAnchored ? radius : 0
-        clip: true
+        clipContent: true
         opacity: root.introContent
 
         WallpaperBlur {
@@ -431,7 +432,7 @@ Item {
                 anchors.margins: root.s(8)
                 spacing: root.s(5)
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: userBox
                     Layout.fillWidth: true
                     Layout.preferredHeight: root.s(54)
@@ -555,14 +556,14 @@ Item {
                     panel: root
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: batteryBox
                     Layout.fillWidth: true
                     Layout.preferredHeight: root.isDesktop ? root.s(52) : root.s(72)
                     Layout.maximumHeight: Layout.preferredHeight
                     radius: root.isDesktop ? root.s(15) : root.boxRadius
                     color: (root.isDesktop || batteryGlass.active) ? "transparent" : ThemeBackend.faded(Qt.darker(ThemeBackend.surface0, 1.04))
-                    clip: true
+                    clipContent: true
                     opacity: root.introCore
                     transform: Translate { x: (root.isLeftAnchored ? -root.rowSlideDistance : root.rowSlideDistance) * (1.0 - root.introCore) }
 
@@ -650,7 +651,7 @@ Item {
                         implicitWidth: root.isDesktop ? parent.width : profileSwitch.implicitWidth
                         implicitHeight: profileSwitch.implicitHeight
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: profileSwitchShadow
                             visible: !root.isDesktop && !profileSwitch.glassActive
                             anchors.fill: parent

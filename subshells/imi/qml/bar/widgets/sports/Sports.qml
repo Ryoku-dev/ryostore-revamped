@@ -1,6 +1,7 @@
 import "../../.."
 import "../../popups/sports"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -200,7 +201,7 @@ MouseArea {
             }
 
             // Status (Time, Period, etc)
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.preferredHeight: 20
                 Layout.preferredWidth: statusText.implicitWidth + 12
                 Layout.alignment: Qt.AlignVCenter
@@ -307,7 +308,7 @@ MouseArea {
             }
 
             // Status (Time, Period, etc)
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.preferredHeight: 18
                 Layout.preferredWidth: Appearance.sizes.verticalBarWidth - 8
                 Layout.alignment: Qt.AlignHCenter

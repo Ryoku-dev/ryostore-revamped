@@ -4,6 +4,7 @@ import "../../functions"
 import "../../widgets"
 import "../../../services"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -217,7 +218,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: todoItemRectangle
                 anchors.left: parent.left
                 anchors.right: parent.right
@@ -301,14 +302,14 @@ Item {
                                 text: todoContentText.text
                             }
                         }
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: dateChip
                             visible: todoItem.modelData.hasDate && !!todoItem.modelData.date
                             anchors.right: actionSlot.left
                             anchors.verticalCenter: parent.verticalCenter
                             width: Math.max(0, Math.min(dateContent.implicitWidth + 16,
                                 actionSlot.x - completeButton.width - 2 - Appearance.font.pixelSize.normal * 2))
-                            clip: true
+                            clipContent: true
                             height: dateContent.implicitHeight + 8
                             radius: Appearance.rounding.full
                             readonly property bool overdue: {
@@ -484,7 +485,7 @@ Item {
                             id: tagRepeater
                             model: taskListRoot.dense ? [] : todoItemRectangle.tags
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 required property var modelData
                                 width: Math.min(metadataFlow.width, tagText.implicitWidth + 16)
                                 height: dateContent.implicitHeight + 8

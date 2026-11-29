@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -443,7 +444,7 @@ PanelWindow {
                 // hairline frame; the photo is clipped to the rounded INNER shape
                 // (ClippingRectangle = AA shader mask) so corners round to match the
                 // frame. radius 5 = concentric (8 - 3px inset).
-                Rectangle {
+                Style.StyleRect {
                     id: frame
                     anchors.fill: parent
                     radius: 8
@@ -452,7 +453,8 @@ PanelWindow {
                     border.color: item.focused ? root.seal : root.sep
                     Behavior on border.color { ColorAnimation { duration: 180 } }
 
-                    ClippingRectangle {
+                    Style.StyleRect {
+        clipContent: true
                         anchors.fill: parent
                         anchors.margins: 3
                         radius: 5

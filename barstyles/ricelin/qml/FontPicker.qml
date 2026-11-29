@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls
 import "Singletons"
@@ -222,7 +223,7 @@ SettingsSurface {
                         onClicked: root.pick(frow.modelData.family)
                     }
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.fill: parent
                         anchors.topMargin: 2 * root.s
                         anchors.bottomMargin: 2 * root.s

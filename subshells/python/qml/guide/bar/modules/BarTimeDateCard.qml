@@ -1,4 +1,6 @@
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../"
 import "../../../reusables"
@@ -74,11 +76,11 @@ BarModuleCard {
                     color: ThemeBackend.sapphire
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     Layout.alignment: Qt.AlignHCenter
                     width: rootObj.s(14)
                     height: 2
-                    radius: 1
+                    radius: HyperionTheme.Theme.designRadius(1, HyperionTheme.Theme.cuts.token)
                     color: ThemeBackend.surface1
                 }
 

@@ -1,3 +1,5 @@
+import shell.services as Platform
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Shapes
@@ -9,9 +11,9 @@ Item {
 
   required property var frameConfig
   property int borderThickness: frameConfig ? frameConfig.borderThickness : 5
-  property color notchColor: frameConfig ? frameConfig.activeBorderColor : "#ba5f58"
-  property color textColor: frameConfig ? frameConfig.activeTextColor : "#ffffff"
-  property color mutedColor: frameConfig ? frameConfig.mutedColor : Qt.rgba(1, 1, 1, 0.6)
+  property color notchColor: frameConfig ? frameConfig.activeBorderColor : Platform.Theme.surface
+  property color textColor: frameConfig ? frameConfig.activeTextColor : Platform.Theme.onSurface
+  property color mutedColor: frameConfig ? frameConfig.mutedColor : Qt.alpha(Platform.Theme.onSurface, 0.6)
   property string fontFamily: "Adwaita Sans, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
   property bool hasOpenApps: false
   property string screenName: ""
@@ -353,7 +355,7 @@ Item {
               }
             }
 
-            Rectangle {
+            Style.StyleRect {
               anchors.fill: parent
               radius: root.itemRadius
 

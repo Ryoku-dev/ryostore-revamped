@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -18,7 +19,7 @@ import "../../../shared/clock"
  * the warning window, error once it is spent, the plain pane while paused — and every
  * control on it is tinted with the pane's own content colour.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     /// Ring beside the status instead of above it, for the stacked narrow page where
@@ -225,7 +226,7 @@ Rectangle {
                     { symbol: "close", label: Translation.tr("Closed"), value: ScreenTimeLimits.dayState.closes ?? 0 }
                 ]
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: statTile
                     required property var modelData
                     Layout.fillWidth: true

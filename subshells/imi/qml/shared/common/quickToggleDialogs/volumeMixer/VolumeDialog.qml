@@ -5,6 +5,7 @@ import "../.."
 import "../../widgets"
 import "../../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Pipewire
@@ -40,7 +41,7 @@ WindowDialog {
             implicitHeight: 36
             implicitWidth: detailsText.implicitWidth + 48
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 color: "transparent"
                 border.width: 1

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Window
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -153,11 +154,11 @@ Item {
         onStopped: root.showError = false
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.clampedBorderRadius
-        clip: true
+        clipContent: true
 
         WallpaperBlur {
             z: -1
@@ -215,7 +216,7 @@ Item {
                             onClicked: root.openNotes()
                         }
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             radius: Scaler.s(8)
                             color: ThemeBackend.red
@@ -270,7 +271,7 @@ Item {
                     active: listHover.hovered
                     width: Scaler.s(4)
                     policy: listHover.hovered ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
-                    contentItem: Rectangle {
+                    contentItem: HyperionShape.StyleRect {
                         implicitWidth: Scaler.s(4)
                         radius: Scaler.s(2)
                         color: ThemeBackend.surface2
@@ -289,12 +290,12 @@ Item {
                     scale: itemMouseArea.pressed ? 0.98 : 1.0
                     Behavior on scale { NumberAnimation { duration: 150; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         id: noteItemCard
                         anchors.fill: parent
                         radius: ThemeBackend.borderRadius
                         color: noteGlass.active ? "transparent" : Qt.alpha(itemMouseArea.containsMouse ? Qt.lighter(ThemeBackend.surface1, 1.04) : ThemeBackend.surface1, ThemeBackend.elementOpacity)
-                        clip: true
+                        clipContent: true
 
                         GlassFill {
                             id: noteGlass
@@ -319,7 +320,7 @@ Item {
                                 Layout.preferredHeight: Scaler.s(30)
                                 Layout.alignment: Qt.AlignVCenter
 
-                                Rectangle {
+                                HyperionShape.StyleRect {
                                     anchors.fill: parent
                                     radius: Scaler.s(8)
                                     color: Qt.alpha(ThemeBackend.surface2, ThemeBackend.elementOpacity)
@@ -485,13 +486,13 @@ Item {
             scale: 0.96 + 0.04 * root.expandProgress
             transform: Translate { y: Scaler.s(25) * (1.0 - root.expandProgress) }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: viewerCard
                 anchors.fill: parent
                 anchors.margins: Scaler.s(8)
                 color: viewerGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity)
                 radius: ThemeBackend.borderRadius
-                clip: true
+                clipContent: true
 
                 GlassFill {
                     id: viewerGlass
@@ -590,7 +591,7 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Scaler.s(34)
                         radius: Scaler.s(8)
@@ -610,7 +611,7 @@ Item {
                         }
                     }
 
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
@@ -633,7 +634,7 @@ Item {
                                 active: previewHover.hovered
                                 width: Scaler.s(4)
                                 policy: previewHover.hovered ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
-                                contentItem: Rectangle {
+                                contentItem: HyperionShape.StyleRect {
                                     implicitWidth: Scaler.s(4)
                                     radius: Scaler.s(2)
                                     color: ThemeBackend.surface2

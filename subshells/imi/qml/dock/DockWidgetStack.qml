@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "."
 
 /**
@@ -264,7 +265,7 @@ Item {
                 Repeater {
                     model: root.pageCount
 
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property int index
                         readonly property bool current: index === root.currentIndex
                         readonly property real dot: Math.max(3, Math.round(Math.min(root.dotMargin, root.dotMarginV) * 0.42))

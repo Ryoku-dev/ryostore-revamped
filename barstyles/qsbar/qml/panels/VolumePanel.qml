@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -95,7 +96,7 @@ PanelWindow {
         onClicked: root.volVisible = false
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: card
         width: 280
         height: col.implicitHeight + 24
@@ -218,14 +219,14 @@ PanelWindow {
                     color: root.fillActive
 
                     // up to 100%
-                    Rectangle {
+                    Style.StyleRect {
                         width: Math.min(volSlider.shownPct, 100) * volSlider.unitX
                         height: parent.height; radius: parent.radius
                         color: root.seal
                         Behavior on width { NumberAnimation { duration: 90 } }
                     }
                     // past 100%, in red, growing out of the mark
-                    Rectangle {
+                    Style.StyleRect {
                         x: volSlider.markX
                         width: Math.max(0, volSlider.shownPct - 100) * volSlider.unitX
                         height: parent.height; radius: parent.radius
@@ -260,7 +261,7 @@ PanelWindow {
             }
 
             // ── boost toggle: lift the safe 100% cap to 150% for quiet hardware ──
-            Rectangle {
+            Style.StyleRect {
                 id: boostTile
                 width: parent.width
                 height: 26; radius: root.panelButtonRadius
@@ -309,7 +310,7 @@ PanelWindow {
                 spacing: 4
                 Repeater {
                     model: Ryoku.Audio.outputs.filter(Ryoku.Audio.alive)
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         id: devTile
                         required property var modelData
                         readonly property bool isDef:   Ryoku.Audio.sink && devTile.modelData.name === Ryoku.Audio.sink.name
@@ -356,7 +357,7 @@ PanelWindow {
             Rectangle { width: parent.width; height: 1; color: root.sep }
 
             // ── mute toggle ──
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 28; radius: root.panelButtonRadius
                 color: volPanel.muted ? root.fillActive
@@ -483,12 +484,12 @@ PanelWindow {
                             readonly property real unitX: appTrack.width / Math.max(1, appRow.maxPct)
                             readonly property real markX: Math.round(100 * appTrack.unitX)
 
-                            Rectangle {
+                            Style.StyleRect {
                                 width: Math.min(appRow.liveVol, 100) * appTrack.unitX
                                 height: parent.height; radius: parent.radius
                                 color: appRow.appMuted ? Qt.rgba(root.seal.r, root.seal.g, root.seal.b, 0.4) : root.seal
                             }
-                            Rectangle {
+                            Style.StyleRect {
                                 x: appTrack.markX
                                 width: Math.max(0, appRow.liveVol - 100) * appTrack.unitX
                                 height: parent.height; radius: parent.radius
@@ -533,7 +534,7 @@ PanelWindow {
                 spacing: 4
                 Repeater {
                     model: Ryoku.Audio.inputs.filter(Ryoku.Audio.alive)
-                    delegate: Rectangle {
+                    delegate: Style.StyleRect {
                         id: inTile
                         required property var modelData
                         readonly property bool isDef:   Ryoku.Audio.source && inTile.modelData.name === Ryoku.Audio.source.name
@@ -609,7 +610,7 @@ PanelWindow {
                     border.color: root.sep
                     border.width: 1
 
-                    Rectangle {
+                    Style.StyleRect {
                         anchors.left: parent.left
                         anchors.top: parent.top
                         anchors.bottom: parent.bottom
@@ -622,7 +623,7 @@ PanelWindow {
                 }
             }
 
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 28; radius: root.panelButtonRadius
                 color: volPanel.micMuted ? root.fillActive
@@ -651,7 +652,7 @@ PanelWindow {
             Rectangle { width: parent.width; height: 1; color: root.sep }
 
             // ── open audio ──
-            Rectangle {
+            Style.StyleRect {
                 width: parent.width
                 height: 28; radius: root.panelButtonRadius
                 color: audioBtnMa.containsMouse ? root.fillPrimaryHover : root.seal

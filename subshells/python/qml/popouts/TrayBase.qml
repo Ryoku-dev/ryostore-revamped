@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Shapes
@@ -411,7 +412,7 @@ PanelWindow {
                 fragmentShader: "file://" + Caching.assetsPath + "/shaders/ui/corner_cutout.frag.qsb"
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: menuBox
                 anchors.fill: parent
                 color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
@@ -421,7 +422,7 @@ PanelWindow {
                 topRightRadius: (flatCorners && (trayMenuWindow.isSideBar ? trayMenuWindow.alignRight : !trayMenuWindow.alignBottom)) ? 0 : trayMenuWindow.cornerRadius
                 bottomLeftRadius: (flatCorners && (trayMenuWindow.isSideBar ? !trayMenuWindow.alignRight : trayMenuWindow.alignBottom)) ? 0 : trayMenuWindow.cornerRadius
                 bottomRightRadius: (flatCorners && (trayMenuWindow.isSideBar ? trayMenuWindow.alignRight : trayMenuWindow.alignBottom)) ? 0 : trayMenuWindow.cornerRadius
-                clip: true
+                clipContent: true
 
                 WallpaperBlur {
                     z: -1
@@ -496,7 +497,7 @@ PanelWindow {
                         property bool isSep: modelData ? modelData.type === "separator" : false
                         property bool hasChildren: modelData ? (modelData.hasChildren === true) : false
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             anchors.fill: parent
                             visible: !rootItemDelegate.isSep
                             radius: trayMenuWindow.s(4)
@@ -702,7 +703,7 @@ PanelWindow {
                     fragmentShader: "file://" + Caching.assetsPath + "/shaders/ui/corner_cutout.frag.qsb"
                 }
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: subMenuBox
                     anchors.fill: parent
                     color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
@@ -711,7 +712,7 @@ PanelWindow {
                     bottomLeftRadius: submenuPopout.expandRight ? 0 : trayMenuWindow.cornerRadius
                     topRightRadius: !submenuPopout.expandRight ? 0 : trayMenuWindow.cornerRadius
                     bottomRightRadius: !submenuPopout.expandRight ? 0 : trayMenuWindow.cornerRadius
-                    clip: true
+                    clipContent: true
 
                     WallpaperBlur {
                         z: -1
@@ -786,7 +787,7 @@ PanelWindow {
                             property bool isSep: modelData ? modelData.type === "separator" : false
                             property bool hasChildren: modelData ? (modelData.hasChildren === true) : false
 
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 anchors.fill: parent
                                 visible: !subItemDelegate.isSep
                                 radius: trayMenuWindow.s(4)

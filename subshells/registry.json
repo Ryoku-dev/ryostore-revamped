@@ -37,11 +37,11 @@
       "accent": "#9db4fd",
       "author": "aethctl",
       "description": "macOS-inspired Ryoku subshell with Control Center, Dock and desktop widgets.",
-      "downloadPauseReason": "Gokko component migration is awaiting runtime measurements and owner testing.",
+      "downloadPauseReason": "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance.",
       "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "52ccee2cbeb0d07ffb9794223c18924993ac48542e3ebfd5d6ac11587d73ff0d",
+      "manifestSha256": "a73c06212a9f446a2324dbbf038c46092880d068356e5a5ee0aee88d8115df34",
       "metadata": {
         "standaloneBar": true
       },
@@ -72,17 +72,17 @@
         "widgets"
       ],
       "upstream": "https://github.com/0-ss/MacShell",
-      "version": "0.4.0"
+      "version": "0.4.1"
     },
     {
       "accent": "#9ecaff",
       "author": "dodo986",
       "description": "A full-desktop Material 3 shell: island bar with edit mode, dynamic island, sidebars, on-screen display, notification banners, session screen and vertical bar. Colors from the shell matugen palette, compositor state through the host facade.",
-      "downloadPauseReason": "Imi component migration awaits fresh resource measurements and owner acceptance after isolated native testing.",
+      "downloadPauseReason": "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance.",
       "downloadPaused": true,
       "id": "imi",
       "manifest": "manifest.json",
-      "manifestSha256": "d5ce5a36049384fb2d0855c73496423a2ec2fd620f2b4419a2c1fd8180f2ed6b",
+      "manifestSha256": "363a291d91af7478cd25faf2baca090f7ff643d8e1eefc481dc4342503b3bece",
       "metadata": {
         "standaloneBar": true
       },
@@ -115,19 +115,113 @@
         "vertical"
       ],
       "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/barstyles/imi",
-      "version": "2.1.0",
+      "version": "2.1.1",
       "windowManager": "hyprland",
       "windowManagerReason": "Imi drives Hyprland directly (hyprctl and Quickshell.Hyprland) for keyboard layouts, popups, workspaces and settings."
+    },
+    {
+      "accent": "#c75a2b",
+      "author": "snowarch and iNiR contributors, Ryoku Team",
+      "description": "Shima adapts iNiR's island panels as a modular subshell, with independently selectable bar, dock, Spotlight and desktop widgets.",
+      "downloadPauseReason": "Updated modular subshell awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
+      "id": "iris",
+      "manifest": "manifest.json",
+      "manifestSha256": "0f8fdcae4039198fb67c13b7d74272d5d7ef5b696cc0bbb9522361a255f8415e",
+      "metadata": {
+        "standaloneBar": true
+      },
+      "name": "Shima",
+      "path": "subshells/iris",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "inir"
+        ],
+        "dock": [
+          "shima"
+        ],
+        "launcher": [
+          "spotlight"
+        ]
+      },
+      "requiresQmlModules": [
+        "QtCore",
+        "QtMultimedia",
+        "QtQml",
+        "Qt.labs.folderlistmodel",
+        "Qt5Compat.GraphicalEffects"
+      ],
+      "screenshots": [
+        "screenshots/subshell/desktop.png",
+        "screenshots/subshell/launcher.png",
+        "screenshots/subshell/settings.png",
+        "screenshots/subshell/widgets.png",
+        "screenshots/widgets/clocks.png",
+        "screenshots/widgets/tools.png",
+        "screenshots/widgets/typography.png",
+        "screenshots/extras/notification.png",
+        "screenshots/extras/cheatsheet.png"
+      ],
+      "summary": "Island bar, Shima dock, Spotlight and widgets for Ryoku",
+      "surface": "#000000",
+      "tags": [
+        "panels",
+        "widgets",
+        "music",
+        "visualizer"
+      ],
+      "upstream": "https://github.com/snowarch/iNiR",
+      "version": "2.34.0"
+    },
+    {
+      "accent": "#c75a2b",
+      "author": "37signals LLC and Omarchy contributors, Noctalia contributors, Ryoku Team",
+      "description": "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform.",
+      "downloadPauseReason": "Updated modular subshell awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
+      "id": "nomarchy",
+      "manifest": "manifest.json",
+      "manifestSha256": "553ae5917d15261cc22767f5a7e43edb4bb5df89350bb9f8b55b22439ef92458",
+      "metadata": {
+        "standaloneBar": true
+      },
+      "name": "Nomarchy",
+      "official": true,
+      "path": "subshells/nomarchy",
+      "preview": "preview.webp",
+      "provides": {
+        "launcher": [
+          "nomarchy"
+        ]
+      },
+      "screenshots": [
+        "screenshots/subshell/desktop.png",
+        "screenshots/subshell/launcher.png",
+        "screenshots/subshell/settings.png",
+        "screenshots/extras/notification.png",
+        "screenshots/extras/osd.png"
+      ],
+      "summary": "Omarchy's plugin-driven bar and panels adapted to Ryoku",
+      "surface": "#000000",
+      "tags": [
+        "bar",
+        "panels",
+        "plugins",
+        "notifications"
+      ],
+      "upstream": "https://github.com/basecamp/omarchy",
+      "version": "1.1.0"
     },
     {
       "accent": "#cba6f7",
       "author": "ilyamiro, Ryoku Team",
       "description": "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services.",
-      "downloadPauseReason": "Python component migration awaits fresh resource measurements and owner testing.",
+      "downloadPauseReason": "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance.",
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "4ae2bd1ba83aafb831c429d1bb5e84610ca9e9ae51b6c16dd49444ca43be7966",
+      "manifestSha256": "f5becad1dd54cbe525d94b6cca4ddebfd9449d128e42ec24c6f95b0b90f636af",
       "metadata": {
         "standaloneBar": true
       },
@@ -161,30 +255,39 @@
         "desktop-widgets"
       ],
       "upstream": "https://github.com/ilyamiro/serpantinum",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "accent": "#a2c9fd",
       "author": "dodo986",
-      "description": "A colorful shell with a cool phone, along with its own design and settings, and much more.",
+      "description": "Tansu's colorful bar, phone app drawer and complete phone panel with quick controls, notifications, media, wallpapers and settings. Install once and mix its bar and launcher with other desktop designs.",
+      "downloadPauseReason": "Tansu modular migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
       "id": "tansu",
       "manifest": "manifest.json",
-      "manifestSha256": "a0d74c41fbfb1dfefa7955e052e39b8fd5ae6228c6c1789dd79744e0ae7a0a56",
+      "manifestSha256": "74f7bf8fc0d1ac25efdc1514fd595eb500f6f0df5f2e5044e835352c8d00df30",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.22,
-          "gpuMB": 40.6,
-          "launchesPerMin": 0.0,
-          "pssMB": 93.4,
-          "wakeupsPerSec": 8.7
-        },
-        "resourceTier": "heavy"
+        "standaloneBar": true
       },
       "name": "Tansu",
       "path": "subshells/tansu",
       "preview": "preview.webp",
-      "screenshots": [],
-      "summary": "Bar and phone",
+      "provides": {
+        "launcher": [
+          "tansu-phone"
+        ]
+      },
+      "screenshots": [
+        "screenshots/subshell/quick-panel.webp",
+        "screenshots/subshell/settings.webp",
+        "screenshots/subshell/wallpapers.webp",
+        "screenshots/subshell/applications.webp",
+        "screenshots/subshell/quick-panel-detail.webp",
+        "screenshots/subshell/settings-detail.webp",
+        "screenshots/subshell/wallpapers-detail.webp",
+        "screenshots/subshell/desktop.webp"
+      ],
+      "summary": "An independent bar and phone launcher, with a complete phone panel",
       "surface": "#111418",
       "tags": [
         "subshell",
@@ -196,10 +299,10 @@
         "matugen",
         "customizable"
       ],
-      "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/barstyles/tansu",
-      "version": "1.4.67",
+      "upstream": "https://github.com/Blapples/SekaiPop",
+      "version": "2.0.0",
       "windowManager": "hyprland",
-      "windowManagerReason": "Tansu drives Hyprland directly (hyprctl, Hyprland.dispatch and Quickshell.Hyprland) for keybinds, settings, popups and the scroll overview."
+      "windowManagerReason": "Tansu uses Quickshell.Hyprland focus grabs for its phone and popups, and Hyprland window handles for media and voice-call actions."
     }
   ]
 }

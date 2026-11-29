@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../.."
@@ -268,7 +269,7 @@ Item {
                         opacity: GlobalStates.osdProtectionMessage !== "" ? 1 : 0
                         visible: height > 0
 
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             id: protectionMessageBackground
                             anchors.horizontalCenter: parent.horizontalCenter
                             color: Appearance.m3colors.m3error

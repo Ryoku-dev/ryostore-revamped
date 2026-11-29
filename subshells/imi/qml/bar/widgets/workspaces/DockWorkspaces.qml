@@ -5,6 +5,7 @@ import "../../../shared/common/widgets"
 import "../../../shared/common/models"
 import "../../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
@@ -88,7 +89,7 @@ Item {
         }
 
         // ── Container pill (transparent, like DocktoPanel) ────────────────
-        Rectangle {
+        HyperionShape.StyleRect {
             id: pill
             anchors.centerIn: parent
             color: "transparent"
@@ -126,7 +127,7 @@ Item {
 
                 Component {
                     id: rectangleComp
-                    Rectangle {
+                    HyperionShape.StyleRect {
                         radius: Appearance.rounding.full
                         color: widgetPalette.colBackground
                         opacity: Config.options.bar.workspaces.activeIndicatorOpacity / 100
@@ -311,7 +312,7 @@ Item {
                                     Repeater {
                                         model: wsItem.wsWindows.length
 
-                                        delegate: Rectangle {
+                                        delegate: HyperionShape.StyleRect {
                                             required property int index
                                             radius: Appearance.rounding.full
                                             implicitWidth:  root.vertical

@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import "../../modules"
 import Ryoku.Ui.Singletons
@@ -27,7 +28,7 @@ Item {
         return list
     }
 
-    Rectangle {
+    Style.StyleRect {
         anchors.left: parent.left
         anchors.leftMargin: prev.tk ? prev.tk.gap : 12
         anchors.verticalCenter: parent.verticalCenter
@@ -68,7 +69,7 @@ Item {
                     Behavior on implicitWidth { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
 
                     // DEFAULT - glow + dot
-                    Rectangle {
+                    Style.StyleRect {
                         visible: cell.style === "default"
                         anchors.centerIn: parent
                         width: cell.isFocused ? 34 : 16
@@ -80,7 +81,7 @@ Item {
                         Behavior on width { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
                         Behavior on color { ColorAnimation { duration: 200 } }
                     }
-                    Rectangle {
+                    Style.StyleRect {
                         visible: cell.style === "default"
                         anchors.centerIn: parent
                         width: cell.isFocused ? 26 : 8
@@ -145,7 +146,7 @@ Item {
                     }
 
                     // RINGS - numerals with an outline behind the focused cell
-                    Rectangle {
+                    Style.StyleRect {
                         visible: cell.style === "rings"
                         anchors.centerIn: parent
                         width: 20

@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../services"
 import "../.."
@@ -197,7 +198,7 @@ Item {
     implicitHeight: baseHeight
     
     // Ghost block visibility when dragging
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: root.isSquare ? visualButton.buttonRadius : Appearance.rounding.normal
         color: Appearance.colors.colSurfaceContainer

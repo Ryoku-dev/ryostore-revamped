@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../.."
 import "../common"
@@ -181,7 +182,7 @@ Item {
         // A rotated square straddling the card's top edge: half of it shows as
         // a triangle, the other half is hidden behind the body, and it needs no
         // repaint when the palette changes.
-        Rectangle {
+        HyperionShape.StyleRect {
             id: pointer
 
             readonly property real reach: Appearance.rounding.verysmall
@@ -202,7 +203,7 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.top: parent.top
             anchors.topMargin: pointer.reach
             anchors.left: parent.left

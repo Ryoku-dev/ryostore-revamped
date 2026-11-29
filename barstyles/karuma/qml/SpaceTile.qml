@@ -1,7 +1,8 @@
+import shell.barkit as Style
 import QtQuick
 
 // One workspace in the Spaces overview: its mark, its name and its window count.
-Rectangle {
+Style.StyleRect {
     id: root
 
     required property var pal

@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import Ryoku.Ui.Singletons
 
 // The row keeps its trailing state readable without letting translated labels
@@ -42,9 +44,9 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
-        radius: 6
+        radius: HyperionTheme.Theme.designRadius(6, HyperionTheme.Theme.cuts.small)
         color: row.on || row.accent ? Theme.bone
             : ma.pressed ? Theme.tilePress
             : ma.containsMouse ? Theme.tileHover : "transparent"

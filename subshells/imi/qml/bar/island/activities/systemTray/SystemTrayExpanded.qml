@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
@@ -148,7 +149,7 @@ Item {
                 values: root.items
             }
 
-            delegate: Rectangle {
+            delegate: HyperionShape.StyleRect {
                 id: cell
                 required property SystemTrayItem modelData
 

@@ -1,5 +1,6 @@
 import ".."
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 
 /**
@@ -12,8 +13,8 @@ Switch {
     property real sizeScale: PanelFamily.touchFirst ? 1.0 : 0.75
     implicitHeight: 32 * root.sizeScale
     implicitWidth: 52 * root.sizeScale
-    property color activeColor: Appearance?.colors.colPrimary ?? "#685496"
-    property color inactiveColor: Appearance?.colors.colSurfaceContainerHighest ?? "#45464F"
+    property color activeColor: Appearance.m3colors.m3primary
+    property color inactiveColor: Appearance.m3colors.m3surfaceContainerHighest
     property color activeThumbColor: Appearance.m3colors.m3onPrimary
     property color inactiveThumbColor: Appearance.m3colors.m3outline
 
@@ -29,7 +30,7 @@ Switch {
     PointingHandInteraction {}
 
     // Custom track styling
-    background: Rectangle {
+    background: HyperionShape.StyleRect {
         width: parent.width
         height: parent.height
         radius: Appearance?.rounding.full ?? 9999
@@ -41,7 +42,7 @@ Switch {
     }
 
     // Custom thumb styling
-    indicator: Rectangle {
+    indicator: HyperionShape.StyleRect {
         width: (root.pressed || root.down) ? (28 * root.sizeScale) : (24 * root.sizeScale)
         height: (root.pressed || root.down) ? (28 * root.sizeScale) : (24 * root.sizeScale)
         radius: Appearance.rounding.full

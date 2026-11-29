@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -195,7 +196,7 @@ Item {
             }
 
             // Nothing limited yet: say what a limit does and offer the first one.
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.appLimits.length === 0
                 Layout.fillWidth: true
                 implicitHeight: emptyRow.implicitHeight + ClockStyle.cardPadding * 2
@@ -383,7 +384,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 visible: root.schedules.length === 0
                 Layout.fillWidth: true
                 implicitHeight: 76

@@ -1,4 +1,5 @@
 pragma ComponentBehavior: Bound
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Controls
 import Quickshell.Bluetooth
@@ -35,7 +36,7 @@ Item {
         Timer { id: scanLater; interval: 1200; onTriggered: Hub.btScan(Hub.btMenuOpen) }
     }
 
-    Rectangle {
+    Style.StyleRect {
         id: errBox
         visible: Hub.btError !== ""
         anchors.top: header.bottom
@@ -104,7 +105,7 @@ Item {
                         showSep: index > 0
                         icon: Hub.btIcon(modelData.icon)
                         iconBg: connected ? Theme.ccTint(Theme.blue) : Theme.fill2
-                        iconColor: connected ? (Theme.lum(iconBg) > 0.62 ? "#000000" : "#ffffff") : Theme.fg
+                        iconColor: connected ? (Theme.lum(iconBg) > 0.62 ? Theme.accentText : Theme.fg) : Theme.fg
                         label: modelData.name || modelData.deviceName
                         sub: Hub.btState(modelData)
                         subColor: connected ? Theme.accent : Theme.fg2

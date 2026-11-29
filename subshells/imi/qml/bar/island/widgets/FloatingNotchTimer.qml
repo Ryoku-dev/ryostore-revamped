@@ -1,5 +1,6 @@
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/common"
@@ -110,7 +111,7 @@ Item {
         visible: !root.isExpanded
 
         // Left side: Rounded Pill with the Timer
-        Rectangle {
+        HyperionShape.StyleRect {
             Layout.fillWidth: true
             Layout.preferredHeight: root.height - 8
             Layout.alignment: Qt.AlignVCenter
@@ -222,7 +223,7 @@ Item {
             spacing: 8
 
             // Toggle play/pause button
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: playPauseBtn
                 Layout.fillWidth: true
                 Layout.preferredHeight: 26
@@ -294,7 +295,7 @@ Item {
             }
 
             // Secondary action button (Reset / Lap)
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: actionBtn
                 Layout.fillWidth: true
                 Layout.preferredHeight: 26

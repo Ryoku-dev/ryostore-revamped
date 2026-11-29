@@ -6,7 +6,6 @@ import shell.services as Ryoku
 import Ryoku.Ui
 import Ryoku.Ui.Singletons
 import "core"
-import "Palette.js" as Palette
 
 Item {
     id: theme
@@ -16,19 +15,6 @@ Item {
     property string omarchyInstallRoot: Quickshell.env("HOME") + "/.local/share/ryoku"
     property bool omarchyCurrentRootResolved: false
     readonly property string themeNamePath: omarchyCurrentRoot + "/theme.name"
-    readonly property string colorsPath: (Quickshell.env("XDG_CACHE_HOME") || (Quickshell.env("HOME") + "/.cache")) + "/ryoku/colors.json"
-    readonly property string previewColorsPath: (Quickshell.env("XDG_RUNTIME_DIR") || "/dev/null") + "/ryoku-wall-preview.json"
-    readonly property string shellConfigPath: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/ryoku/shell.json"
-    readonly property string themeJsonPath: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/ryoku/theme.json"
-    // Palette resolution state (the desktop Scheme's chain): the live wallpaper
-    // roles, the fixed named scheme, the follow-the-wallpaper master, and the
-    // compiled base captured before the daemon's first write so turning the
-    // wallpaper off reverts to the shipped look.
-    property var _wallColors: ({})
-    property var _previewColors: ({})
-    property var _namedPalette: null
-    property bool _followWallpaper: true
-    property var _basePalette: null
     readonly property string currentBackgroundPath: omarchyCurrentRoot + "/background"
     property string currentThemeName: ""
     readonly property var wallpaperSourcePaths: [
@@ -48,22 +34,22 @@ Item {
         themeReloadDebounce.restart()
     }
 
-    property color paper:   "#181616"
-    property color ink:     "#c5c9c5"
-    property color sumi:    "#a6a69c"
-    property color color01: "#c4746e"
-    property color color02: "#8a9a73"
-    property color color03: "#c8b36a"
-    property color color04: "#658594"
-    property color color05: "#957fb8"
-    property color color06: "#7aa89f"
-    property color color07: "#c8c093"
+    property color paper: Ryoku.Theme.surface
+    property color ink: Ryoku.Theme.onSurface
+    property color sumi: Ryoku.Theme.onSurfaceVariant
+    property color color01: Ryoku.Theme.primary
+    property color color02: Ryoku.Theme.secondary
+    property color color03: Ryoku.Theme.tertiary
+    property color color04: Ryoku.Theme.primaryContainer
+    property color color05: Ryoku.Theme.secondaryContainer
+    property color color06: Ryoku.Theme.tertiaryContainer
+    property color color07: Ryoku.Theme.inverseSurface
     readonly property color inkDeep: color07
     readonly property color indigo:  color04
     readonly property color sealRaw: color01
     readonly property color sumiHi:  Qt.rgba(sumi.r*0.45 + ink.r*0.55, sumi.g*0.45 + ink.g*0.55, sumi.b*0.45 + ink.b*0.55, 1.0)  // lifted section-header text
-    property color green:   "#8a9a73"   // gate "OK" verdict
-    property color accentHint: sealRaw    // filled by palette; default = same as red
+    property color green: Ryoku.Theme.secondary
+    property color accentHint: Ryoku.Theme.primary
     readonly property color foregroundSoft: Qt.rgba(
         ink.r * 0.88 + paper.r * 0.12,
         ink.g * 0.88 + paper.g * 0.12,
@@ -136,11 +122,8 @@ Item {
     readonly property color muted:  sumi
     readonly property color accent: seal
     readonly property color warn:   seal
-    // A genuine danger red. The palette is generated from the wallpaper, so no slot
-    // in it can be relied on to read as danger: under a blue scheme every slot is
-    // blue. The hue is fixed and only the lightness follows the theme, so boosted
-    // volume looks risky whatever the wallpaper is.
-    readonly property color danger: Qt.hsla(0.995, 0.68, paper.hslLightness > 0.5 ? 0.46 : 0.60, 1)
+    // Semantic errors follow the shared palette rather than a decorative slot.
+    readonly property color danger: Ryoku.Theme.error
     readonly property color sep:    Qt.rgba(ink.r, ink.g, ink.b, 0.18)
 
     // ── interactive fill tokens (button/tile backgrounds) ──
@@ -432,7 +415,7 @@ Item {
                 var migrated = t.length > 0 ? theme._cacheToLayout(t) : null
                 theme._commitLayout(migrated ? migrated : theme._shippedLayout(), true)
                 theme._applyLayoutToBars("")
-                Quickshell.execDetached(["rm", "-f", theme._barOrderCachePath])
+                Spawn.run(["rm", "-f", theme._barOrderCachePath])
             }
         }
     }
@@ -634,7 +617,7 @@ Item {
     readonly property string _pluginPlaceTool: (_pluginShellDir && _pluginShellDir.length > 0)
         ? _pluginShellDir + "/quickshell/plugins/ryoku-plugins-place"
         : "ryoku-plugins-place"
-    function _placePlugin(args) { Quickshell.execDetached([_pluginPlaceTool].concat(args)) }
+    function _placePlugin(args) { Spawn.run([_pluginPlaceTool].concat(args)) }
 
     function activatePopupScreen(screen) {
         if (!screen || screen.name === "") return
@@ -3409,8 +3392,7 @@ Item {
         interval: 40
         repeat: false
         onTriggered: {
-            paletteReader.running = false
-            paletteReader.running = true
+            theme._applyPalette()
         }
     }
 
@@ -3433,91 +3415,32 @@ Item {
         }
     }
 
-    // Snapshot the compiled palette once, before any daemon write, so the base
-    // layer can revert slots the wallpaper/named scheme does not supply.
-    function _captureBase() {
-        if (theme._basePalette)
-            return;
-        theme._basePalette = {
-            paper: theme.paper.toString(), ink: theme.ink.toString(), sumi: theme.sumi.toString(),
-            color01: theme.color01.toString(), color02: theme.color02.toString(),
-            color03: theme.color03.toString(), color04: theme.color04.toString(),
-            color05: theme.color05.toString(), color06: theme.color06.toString(),
-            color07: theme.color07.toString(), accentHint: theme.accentHint.toString()
-        };
-    }
-
     function _applyPalette() {
-        theme._captureBase();
-        Palette.applyResolved(theme, theme._basePalette,
-            Object.keys(theme._previewColors).length ? null : theme._namedPalette,
-            Object.keys(theme._previewColors).length ? theme._previewColors : theme._wallColors,
-            Object.keys(theme._previewColors).length ? true : theme._followWallpaper);
+        theme.paper = Ryoku.Theme.surface;
+        theme.ink = Ryoku.Theme.onSurface;
+        theme.sumi = Ryoku.Theme.onSurfaceVariant;
+        theme.color01 = Ryoku.Theme.primary;
+        theme.color02 = Ryoku.Theme.secondary;
+        theme.color03 = Ryoku.Theme.tertiary;
+        theme.color04 = Ryoku.Theme.primaryContainer;
+        theme.color05 = Ryoku.Theme.secondaryContainer;
+        theme.color06 = Ryoku.Theme.tertiaryContainer;
+        theme.color07 = Ryoku.Theme.inverseSurface;
+        theme.accentHint = Ryoku.Theme.primary;
+        theme.green = Ryoku.Theme.secondary;
     }
-
-    Process {
-        id: paletteReader
-        command: ["cat", theme.colorsPath]
-        running: true
-        stdout: StdioCollector {
-            onStreamFinished: {
-                theme._wallColors = Palette.parseAll(this.text);
-                theme._applyPalette();
-            }
-        }
-    }
-
-    // retint live on a palette-file change (a wallpaper swap never touches theme.name)
-    FileView {
-        id: paletteWatcher
-        path: theme.colorsPath
-        watchChanges: true
-        printErrors: false
-        onFileChanged: { paletteWatcher.reload(); theme.reloadCurrentThemeFiles() }
-    }
-
-    DeferredFileView {
-        id: previewWatcher
-        path: theme.previewColorsPath
-        blockLoading: true
-        watchChanges: true
-        printErrors: false
-        readLabel: "wallpaper preview palette"
-        onFileChanged: previewWatcher.reload()
-        onTextReady: content => {
-            theme._previewColors = Palette.parseAll(content) || {};
-            theme._applyPalette();
-        }
-    }
-
-    // A fixed named theme publishes its palette here; retint when it changes.
-    DeferredFileView {
-        id: namedPaletteWatcher
-        path: theme.shellConfigPath
-        blockLoading: true
-        watchChanges: true
-        printErrors: false
-        readLabel: "shell theme palette"
-        onFileChanged: namedPaletteWatcher.reload()
-        onTextReady: content => {
-            theme._namedPalette = Palette.parseNamed(content)
-            theme._applyPalette()
-        }
-    }
-
-    // The follow-the-wallpaper master gates whether the live palette applies.
-    DeferredFileView {
-        id: followWallpaperWatcher
-        path: theme.themeJsonPath
-        blockLoading: true
-        watchChanges: true
-        printErrors: false
-        readLabel: "theme settings"
-        onFileChanged: followWallpaperWatcher.reload()
-        onTextReady: content => {
-            theme._followWallpaper = Palette.parseFollow(content)
-            theme._applyPalette()
-        }
+    Connections {
+        target: Ryoku.Theme
+        function onSurfaceChanged() { theme._applyPalette(); }
+        function onOnSurfaceChanged() { theme._applyPalette(); }
+        function onOnSurfaceVariantChanged() { theme._applyPalette(); }
+        function onPrimaryChanged() { theme._applyPalette(); }
+        function onSecondaryChanged() { theme._applyPalette(); }
+        function onTertiaryChanged() { theme._applyPalette(); }
+        function onPrimaryContainerChanged() { theme._applyPalette(); }
+        function onSecondaryContainerChanged() { theme._applyPalette(); }
+        function onTertiaryContainerChanged() { theme._applyPalette(); }
+        function onInverseSurfaceChanged() { theme._applyPalette(); }
     }
 
     function ipcApplyTheme(payload) {
@@ -3525,7 +3448,7 @@ Item {
         try { p = JSON.parse(payload); }
         catch (e) { console.warn("theme.apply: bad payload -", e); return; }
         if (!p || !p.colors) return;
-        Palette.apply(theme, Palette.mapKeys(p.colors));
+        theme._applyPalette();
         theme.lastAppliedName = p.name || "";
     }
 
@@ -3537,8 +3460,7 @@ Item {
     }
 
     function ipcReloadTheme() {
-        paletteReader.running = false;
-        paletteReader.running = true;
+        theme._applyPalette();
     }
 
     function ipcOpenPicker(mode) {

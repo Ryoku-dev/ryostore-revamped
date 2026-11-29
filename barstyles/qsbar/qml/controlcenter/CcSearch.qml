@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import "../modules"
 import "SearchEngine.js" as SearchEngine
@@ -66,15 +68,15 @@ Item {
     }
 
     // ── the input field (fixed height, pinned to the top of the reserved area) ──
-    Rectangle {
+    Style.StyleRect {
         id: field
         anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top
         height: search.inputH
         radius: search.tk ? Tokens.radius : 6
         color: "transparent"
         border.width: 1
-        border.color: input.activeFocus ? (search.tk ? Tokens.ink : "#cdc4ba")
-                                        : (search.tk ? Tokens.line : "#333333")
+        border.color: input.activeFocus ? (search.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba")
+                                        : (search.tk ? PlatformStyle.Theme.outlineVariant : "#333333")
         Behavior on border.color { ColorAnimation { duration: 120 } }
 
         IconText {
@@ -82,7 +84,7 @@ Item {
             anchors.left: parent.left; anchors.leftMargin: 12
             anchors.verticalCenter: parent.verticalCenter
             text: "search"
-            color: search.tk ? Tokens.inkFaint : "#7a756e"
+            color: search.tk ? PlatformStyle.Theme.outline : "#7a756e"
             opacity: input.activeFocus ? 0.9 : 0.55
             font.pixelSize: 16
         }
@@ -98,7 +100,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === ""
             text: I18n.tr("Search QS Bar Settings\u2026")
-            color: search.tk ? Tokens.inkFaint : "#7a756e"
+            color: search.tk ? PlatformStyle.Theme.onSurfaceVariant : "#7a756e"
             opacity: 0.7
             elide: Text.ElideRight
             font.family: search.tk ? Tokens.mono : "monospace"
@@ -110,7 +112,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text !== "" && search.ghost !== ""
             text: search.ghost
-            color: search.tk ? Tokens.inkFaint : "#7a756e"
+            color: search.tk ? PlatformStyle.Theme.onSurfaceVariant : "#7a756e"
             opacity: 0.45
             elide: Text.ElideRight
             font.family: search.tk ? Tokens.mono : "monospace"
@@ -121,9 +123,9 @@ Item {
             anchors.left: glass.right; anchors.leftMargin: 8
             anchors.right: trailing.left; anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
-            color: search.tk ? Tokens.ink : "#cdc4ba"
-            selectionColor: search.tk ? Tokens.tint10 : "#222222"
-            selectedTextColor: search.tk ? Tokens.ink : "#cdc4ba"
+            color: search.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba"
+            selectionColor: search.tk ? PlatformStyle.Theme.threadBg : "#222222"
+            selectedTextColor: search.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba"
             selectByMouse: true
             clip: true
             font.family: search.tk ? Tokens.mono : "monospace"
@@ -164,12 +166,12 @@ Item {
                 radius: 3
                 color: "transparent"
                 border.width: 1
-                border.color: search.tk ? Tokens.line : "#333333"
+                border.color: search.tk ? PlatformStyle.Theme.outlineVariant : "#333333"
                 UiText {
                     id: kb
                     anchors.centerIn: parent
                     text: I18n.tr("CTRL K")
-                    color: search.tk ? Tokens.inkFaint : "#7a756e"
+                    color: search.tk ? PlatformStyle.Theme.onSurfaceVariant : "#7a756e"
                     font.family: search.tk ? Tokens.mono : "monospace"
                     font.pixelSize: 10
                     font.letterSpacing: 1
@@ -180,7 +182,7 @@ Item {
                 anchors.centerIn: parent
                 visible: input.text !== ""
                 text: "close"
-                color: search.tk ? Tokens.inkFaint : "#7a756e"
+                color: search.tk ? PlatformStyle.Theme.outline : "#7a756e"
                 opacity: clearHover.containsMouse ? 0.9 : 0.5
                 font.pixelSize: 15
                 MouseArea {
@@ -195,7 +197,7 @@ Item {
     }
 
     // ── suggestions popup - lives inside the reserved area, never overlaps below ──
-    Rectangle {
+    Style.StyleRect {
         id: popup
         visible: search.suggestionsVisible
         anchors.left: parent.left; anchors.right: parent.right
@@ -203,9 +205,9 @@ Item {
         height: search.popupBodyH
         radius: search.tk ? Tokens.radius : 6
         // opaque surface: the card bg is translucent, so force full alpha here
-        color: search.tk ? Tokens.paperLift : "#0a0a0a"
+        color: search.tk ? PlatformStyle.Theme.surfaceContainerLow : "#0a0a0a"
         border.width: 1
-        border.color: search.tk ? Tokens.line : "#333333"
+        border.color: search.tk ? PlatformStyle.Theme.outlineVariant : "#333333"
         clip: true
 
         Column {
@@ -223,13 +225,13 @@ Item {
                     width: parent ? parent.width : 0
                     height: search.suggestRowH
                     readonly property bool active: row.index === search.effectiveIndex || pointer.containsMouse
-                    color: row.active ? (search.tk ? Tokens.tint5 : "transparent") : "transparent"
+                    color: row.active ? (search.tk ? PlatformStyle.Theme.frameBg : "transparent") : "transparent"
 
                     Rectangle {
                         anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom
                         height: 1
                         visible: row.index < rep.count - 1
-                        color: search.tk ? Tokens.line : "#333333"
+                        color: search.tk ? PlatformStyle.Theme.outlineVariant : "#333333"
                     }
 
                     Row {
@@ -241,8 +243,8 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             width: parent.width - meta.implicitWidth - parent.spacing
                             text: String(row.modelData.name || row.modelData.id || "")
-                            color: row.active ? (search.tk ? Tokens.ink : "#cdc4ba")
-                                              : (search.tk ? Tokens.inkMuted : "#958f87")
+                            color: row.active ? (search.tk ? PlatformStyle.Theme.onSurface : "#cdc4ba")
+                                              : (search.tk ? PlatformStyle.Theme.onSurfaceVariant : "#958f87")
                             elide: Text.ElideRight
                             font.family: search.tk ? Tokens.mono : "monospace"
                             font.pixelSize: 12
@@ -252,7 +254,7 @@ Item {
                             id: meta
                             anchors.verticalCenter: parent.verticalCenter
                             text: String(row.modelData.category || "").toUpperCase() + I18n.tr(" \u00b7 TAB")
-                            color: search.tk ? Tokens.inkFaint : "#7a756e"
+                            color: search.tk ? PlatformStyle.Theme.onSurfaceVariant : "#7a756e"
                             opacity: 0.6
                             font.family: search.tk ? Tokens.mono : "monospace"
                             font.pixelSize: 10

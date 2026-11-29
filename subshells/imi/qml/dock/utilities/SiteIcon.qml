@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../shared/common/functions"
 import "../clock"
 import ".."
@@ -39,7 +40,7 @@ Item {
     readonly property string initial: (icon.title || icon.host || "?").trim().charAt(0).toUpperCase()
     readonly property color tint: ColorUtils.mix(ColorUtils.stringToColor(icon.host), ClockStyle.colPrimaryContainer, 0.45)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         anchors.fill: parent
         radius: icon.radius
         color: faviconImage.status === Image.Ready ? ClockStyle.colSurfaceHighest : icon.tint

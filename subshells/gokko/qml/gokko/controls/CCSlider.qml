@@ -64,15 +64,15 @@ Item {
         kind: s.leftKind; level: s.leftLevel
         color: s.t.fg
     }
-    Rectangle {
-        x: s.trackX; width: s.trackW; height: 4; radius: 2
+    BarKit.StyleRect {
+        x: s.trackX; width: s.trackW; height: 4; radius: Shell.Theme.designRadius(2, Shell.Theme.cuts.token)
         anchors.verticalCenter: parent.verticalCenter
         color: s.t.track
     }
-    Rectangle {
+    BarKit.StyleRect {
         x: s.trackX
         width: Math.max(0, Math.min(1, s.value)) * s.trackW
-        height: 4; radius: 2
+        height: 4; radius: Shell.Theme.designRadius(2, Shell.Theme.cuts.token)
         anchors.verticalCenter: parent.verticalCenter
         color: s.t.fg
     }
@@ -101,7 +101,7 @@ Item {
         }
         readonly property real rad: Math.max(2, Math.min(height / 2, 8 + 3 * s.pressT))
         // solid white-ish square (fades out while the glass takes over)
-        Rectangle {
+        BarKit.StyleRect {
             anchors.fill: parent
             radius: knob.rad
             color: s.t.fg
@@ -117,15 +117,15 @@ Item {
                 Item {
                     anchors.fill: parent
                     clip: true
-                    Rectangle {
-                        x: s.trackX - knob.x; width: s.trackW; height: 4; radius: 2
+                    BarKit.StyleRect {
+                        x: s.trackX - knob.x; width: s.trackW; height: 4; radius: Shell.Theme.designRadius(2, Shell.Theme.cuts.token)
                         anchors.verticalCenter: parent.verticalCenter
                         color: Qt.rgba(s.t.fg.r, s.t.fg.g, s.t.fg.b, 0.35)
                     }
-                    Rectangle {
+                    BarKit.StyleRect {
                         x: s.trackX - knob.x
                         width: Math.max(0, Math.min(1, s.value)) * s.trackW
-                        height: 4; radius: 2
+                        height: 4; radius: Shell.Theme.designRadius(2, Shell.Theme.cuts.token)
                         anchors.verticalCenter: parent.verticalCenter
                         color: Qt.rgba(s.t.fg.r, s.t.fg.g, s.t.fg.b, 0.9)
                     }
@@ -133,7 +133,7 @@ Item {
                 // edge: the same border as the Control Center buttons (thin, brighter shade of the background, fading out at the top-right and bottom-left corners, a bit translucent)
                 MacParts.CornerBorder { z: 2; anchors.fill: parent; cornerR: knob.rad; dark: s.gx.dark; tint: s.gx.borderTint; amount: s.gx.borderAmount; lineW: 0.8 }
                 // glassy sheen: a soft specular highlight along the top, fading out towards the middle
-                Rectangle {
+                BarKit.StyleRect {
                     anchors.fill: parent
                     radius: knob.rad
                     gradient: Gradient {

@@ -2,6 +2,7 @@ import "../../shared/common/widgets"
 import stage.services
 import "../common"
 import QtQuick
+import shell.barkit as HyperionShape
 import ".."
 
 Item {
@@ -36,7 +37,7 @@ Item {
     readonly property real _badgeSize: Math.round(root.buttonSize * 0.38)
     readonly property real _fontSize: Math.round(_badgeSize * 0.58)
 
-    Rectangle {
+    HyperionShape.StyleRect {
         visible: badgeRoot._notifCount > 0
         width: badgeRoot._notifCount >= 10 ? badgeRoot._badgeSize * 1.25 : badgeRoot._badgeSize
         height: badgeRoot._badgeSize

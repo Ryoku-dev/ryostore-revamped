@@ -4,6 +4,7 @@ import "../../services"
 import "../functions"
 import Qt5Compat.GraphicalEffects
 import QtQuick
+import shell.barkit as HyperionShape
 import Quickshell.Io
 import Quickshell.Widgets
 
@@ -39,7 +40,7 @@ IconImage {
 
     layer.enabled: true
     layer.effect: OpacityMask {
-        maskSource: Rectangle {
+        maskSource: HyperionShape.StyleRect {
             width: root.implicitSize
             height: root.implicitSize
             radius: Appearance.rounding.full

@@ -5,12 +5,13 @@ import "../../../shared/common/widgets"
 import "../../../shared/common/functions"
 import ".."
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import Qt5Compat.GraphicalEffects
 
-Rectangle {
+HyperionShape.StyleRect {
     id: root
     property var responseData
     property var tagInputField
@@ -61,7 +62,7 @@ Rectangle {
         spacing: root.imageSpacing
 
         RowLayout { // Header
-            Rectangle { // Provider name
+            HyperionShape.StyleRect { // Provider name
                 id: providerNameWrapper
                 color: Appearance.colors.colSecondaryContainer
                 radius: Appearance.rounding.small
@@ -106,7 +107,7 @@ Rectangle {
             clip: true
             layer.enabled: true
             layer.effect: OpacityMask {
-                maskSource: Rectangle {
+                maskSource: HyperionShape.StyleRect {
                     width: tagsFlickable.width
                     height: tagsFlickable.height
                     radius: Appearance.rounding.small

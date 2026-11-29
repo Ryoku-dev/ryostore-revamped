@@ -15,11 +15,16 @@
 // sits behind it (it follows the widget while it is dragged).
 import gokko
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import "../lib/Fonts.js" as Fonts
 import gokko as MacParts
 
-Item {
+HyperionShape.StyleRect {
+    radius: AuditTheme.Theme.designRadius(w.radiusPx, AuditTheme.Theme.cuts.large)
+    clipContent: true
+    color: AuditTheme.Theme.surfaceContainerLow
     id: w
 
     // ── look ──
@@ -44,7 +49,7 @@ Item {
     property real glassBlur: 5          // Blur
     property real glassLiquid: 1.0      // Liquid strength
     property real glassRim: 0.45
-    property color borderTint: "#8A9AB5"      // Control Center border colour
+    property color borderTint: AuditTheme.Theme.outlineVariant
     property real glassGrain: 0.03
     property bool darkGlass: true       // the shell's Dark / Light setting (used by mode "auto")
     property bool preview: false        // inside the Settings gallery: no wallpaper, simplified glass
@@ -65,11 +70,11 @@ Item {
     height: (isLarge ? 354 : 168) * scaleF
 
     // ── light / dark ──
-    readonly property bool dark: mode === "dark" || (mode !== "light" && darkGlass)
-    readonly property color fg: dark ? Qt.rgba(1, 1, 1, 0.96) : Qt.rgba(0, 0, 0, 0.86)
-    readonly property color fgSub: dark ? Qt.rgba(1, 1, 1, 0.55) : Qt.rgba(0, 0, 0, 0.45)
-    readonly property color red: dark ? "#FF453A" : "#FF3B30"
-    readonly property color line: dark ? Qt.rgba(1, 1, 1, 0.16) : Qt.rgba(0, 0, 0, 0.12)
+    readonly property bool dark: AuditTheme.Theme.dark
+    readonly property color fg: AuditTheme.Theme.onSurface
+    readonly property color fgSub: AuditTheme.Theme.onSurfaceVariant
+    readonly property color red: AuditTheme.Theme.error
+    readonly property color line: AuditTheme.Theme.outlineVariant
     // glass tint: stronger than the Weather widget's, so black (light mode) / white (dark mode) text stays readable on any wallpaper
     readonly property real tint: Math.min(0.92, dark ? 0.25 + glassOpacity * 0.8 : 0.45 + glassOpacity * 0.9)
 
@@ -89,37 +94,6 @@ Item {
         var first = new Date(y, m, 1).getDay();
         return { year: y, month: m, today: d.getDate(), weekday: d.getDay(),
                  lead: (first - w.weekStart + 7) % 7, days: new Date(y, m + 1, 0).getDate() };
-    }
-
-    // ───────────────────────── background ─────────────────────────
-    // Normal: solid card
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "normal"
-        radius: w.radiusPx
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: w.dark ? "#3A3A3D" : "#FFFFFF" }
-            GradientStop { position: 1.0; color: w.dark ? "#2A2A2D" : "#EFEFF3" }
-        }
-    }
-
-    // Liquid fallback / gallery preview: frosted card (while the shader builds, if it fails, and in Settings)
-    Rectangle {
-        anchors.fill: parent
-        visible: w.style === "liquid" && !w.glassOn
-        radius: w.radiusPx
-        gradient: Gradient {
-            GradientStop { position: 0.0; color: w.dark ? Qt.rgba(0.22, 0.22, 0.25, 0.82) : Qt.rgba(1.0, 1.0, 1.0, 0.88) }
-            GradientStop { position: 1.0; color: w.dark ? Qt.rgba(0.13, 0.13, 0.15, 0.82) : Qt.rgba(0.92, 0.92, 0.95, 0.88) }
-        }
-        Rectangle {
-            anchors.fill: parent
-            radius: parent.radius
-            gradient: Gradient {
-                GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, w.dark ? 0.10 : 0.35) }
-                GradientStop { position: 0.6; color: Qt.rgba(1, 1, 1, 0.0) }
-            }
-        }
     }
 
     // Liquid Glass: wallpaper crop → blur → refraction shader (the same maths as the Dock and the Weather widget)
@@ -291,7 +265,7 @@ Item {
                 y: grid.wdH + Math.floor(index / 7) * grid.rowH + Math.round((grid.rowH - grid.circ) / 2)
                 width: grid.circ
                 height: grid.circ
-                Rectangle {
+                HyperionShape.StyleRect {
                     visible: cell.isToday
                     anchors.fill: parent
                     radius: width / 2
@@ -302,7 +276,7 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
                     text: cell.day
-                    color: cell.isToday ? "white" : w.fg
+                    color: cell.isToday ? AuditTheme.Theme.onError : w.fg
                     font.family: Fonts.forWeight(cell.isToday ? Font.Bold : Font.DemiBold, w.fam)
                     font.pixelSize: grid.dayPx
                     font.weight: cell.isToday ? Font.Bold : Font.DemiBold

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -172,7 +173,7 @@ ClockSheet {
                 { key: "end", caption: Translation.tr("Ends"), symbol: "stop_circle" }
             ]
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: timeTile
                 required property var modelData
                 Layout.fillWidth: true

@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Controls
 import Quickshell
@@ -99,11 +100,11 @@ Column {
     }
     // keep / revert sheet (macOS: "Keep these display settings?")
 
-    Rectangle {
+    HyperionShape.StyleRect {
         visible: root.pendingOut !== ""
         width: parent.width
         height: 64
-        radius: 10
+        radius: Ryoku.Theme.designRadius(10, Ryoku.Theme.cuts.small)
         color: Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.22)
         border.width: 1
         border.color: Qt.rgba(root.accent.r, root.accent.g, root.accent.b, 0.6)

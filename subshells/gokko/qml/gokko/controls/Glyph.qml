@@ -1,5 +1,6 @@
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
@@ -8,8 +9,6 @@ import Quickshell.Services.UPower
 import Quickshell.Services.Pipewire
 import Quickshell.Services.Mpris
 import Quickshell.Services.Notifications
-import shell.services as Shell
-import shell.barkit as BarKit
 import "../lib/EmojiData.js" as EmojiData
 import "../lib/I18n.js" as I18n
 import "../lib/Fonts.js" as Fonts
@@ -21,7 +20,7 @@ Canvas {
 
     id: gl
     property string kind: ""
-    property color color: "white"
+    property color color: AuditTheme.Theme.onSurface
     property real level: 3          // speaker / sun intensity 0..3, wifi bars 0..3, battery 0..100
     property bool flag: false       // "disabled" slash for wifi / bluetooth
     width: 18; height: 18

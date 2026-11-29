@@ -1,3 +1,5 @@
+import shell.services as PlatformStyle
+import shell.barkit as Style
 import QtQuick
 import "Widgets.js" as Widgets
 import "../../modules"
@@ -82,7 +84,7 @@ SettingCard {
 
         UiText {
             text: I18n.tr(ws.setting ? ws.setting.label : "")
-            color: Tokens.inkMuted
+            color: PlatformStyle.Theme.onSurfaceVariant
             font.family: Tokens.mono
             font.pixelSize: Tokens.fTiny
             font.letterSpacing: Tokens.trackLabel
@@ -137,7 +139,7 @@ SettingCard {
                 UiText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: String(stepCtl.value)
-                    color: Tokens.ink
+                    color: PlatformStyle.Theme.onSurface
                     font.family: Tokens.ui
                     font.pixelSize: Tokens.fBody
                     font.weight: Font.Light
@@ -203,7 +205,7 @@ SettingCard {
             Rectangle {
                 width: parent.width
                 height: list.tk ? list.tk.rowH : 40
-                color: (headMa.containsMouse || wr.expanded) ? Tokens.tint5 : "transparent"
+                color: (headMa.containsMouse || wr.expanded) ? PlatformStyle.Theme.frameBg : "transparent"
                 Behavior on color { ColorAnimation { duration: Tokens.snap } }
 
                 Rectangle {
@@ -212,7 +214,7 @@ SettingCard {
                     anchors.leftMargin: list.tk ? list.tk.pad : 24
                     anchors.rightMargin: list.tk ? list.tk.pad : 24
                     height: 1
-                    color: Tokens.lineSoft
+                    color: PlatformStyle.Theme.outlineVariant
                 }
 
                 IconText {
@@ -222,7 +224,7 @@ SettingCard {
                     anchors.leftMargin: list.tk ? list.tk.pad : 24
                     anchors.verticalCenter: parent.verticalCenter
                     text: wr.glyph
-                    color: wr.modelData.shown ? Tokens.inkDim : Tokens.inkFaint
+                    color: wr.modelData.shown ? PlatformStyle.Theme.onSurfaceVariant : PlatformStyle.Theme.outline
                     font.pixelSize: Tokens.fRow
                 }
                 UiText {
@@ -232,7 +234,7 @@ SettingCard {
                     anchors.leftMargin: list.tk ? list.tk.pad : 24
                     anchors.verticalCenter: parent.verticalCenter
                     text: Widgets.initialFor(wr.modelData.label)
-                    color: wr.modelData.shown ? Tokens.inkDim : Tokens.inkFaint
+                    color: wr.modelData.shown ? PlatformStyle.Theme.onSurfaceVariant : PlatformStyle.Theme.onSurfaceVariant
                     font.family: Tokens.mono
                     font.pixelSize: Tokens.fBody
                     font.weight: Font.DemiBold
@@ -247,7 +249,7 @@ SettingCard {
                     UiText {
                         anchors.verticalCenter: parent.verticalCenter
                         text: I18n.tr(wr.modelData.label)
-                        color: Tokens.ink
+                        color: PlatformStyle.Theme.onSurface
                         font.family: Tokens.ui
                         font.pixelSize: Tokens.fRow
                         font.weight: Font.Medium
@@ -255,7 +257,7 @@ SettingCard {
                     UiText {
                         anchors.verticalCenter: parent.verticalCenter
                         text: UiPreferences.text(wr.modelData.gloss || "", "")
-                        color: Tokens.inkFaint
+                        color: PlatformStyle.Theme.onSurfaceVariant
                         font.family: Tokens.jp
                         font.pixelSize: Tokens.fSmall
                     }
@@ -267,7 +269,7 @@ SettingCard {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: wr.isPlugin
                     text: I18n.tr("PLUGIN")
-                    color: Tokens.inkFaint
+                    color: PlatformStyle.Theme.onSurfaceVariant
                     font.family: Tokens.mono
                     font.pixelSize: Tokens.fTiny
                     font.letterSpacing: Tokens.trackLabel
@@ -279,7 +281,7 @@ SettingCard {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "\u276f"
                     rotation: wr.expanded ? 90 : 0
-                    color: Tokens.inkFaint
+                    color: PlatformStyle.Theme.onSurfaceVariant
                     font.family: Tokens.mono
                     font.pixelSize: Tokens.fTiny
                     Behavior on rotation { NumberAnimation { duration: Tokens.snap; easing.type: Tokens.easeSnap } }
@@ -331,7 +333,7 @@ SettingCard {
                         spacing: list.tk ? list.tk.gap / 2 : 6
                         UiText {
                             text: I18n.tr("DENSITY")
-                            color: Tokens.inkMuted
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.mono
                             font.pixelSize: Tokens.fTiny
                             font.letterSpacing: Tokens.trackLabel
@@ -350,14 +352,14 @@ SettingCard {
                         spacing: list.tk ? list.tk.gap / 2 : 6
                         UiText {
                             text: I18n.tr("COLOUR")
-                            color: Tokens.inkMuted
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.mono
                             font.pixelSize: Tokens.fTiny
                             font.letterSpacing: Tokens.trackLabel
                         }
                         Row {
                             spacing: list.tk ? list.tk.gap : 12
-                            Rectangle {
+                            Style.StyleRect {
                                 id: swatch
                                 readonly property bool assigned: list.colorSupported && list.root.widgetHasFill(wr.gid)
                                 readonly property bool menuOpen: list.colorGid === wr.gid   // set by the route while its popover is open
@@ -365,17 +367,17 @@ SettingCard {
                                 height: Tokens.ctlH
                                 radius: Tokens.radius
                                 color: swatch.assigned ? list.root.widgetAssignedColor(wr.gid)
-                                    : (swatchMa.containsMouse ? Tokens.tint5 : "transparent")
+                                    : (swatchMa.containsMouse ? PlatformStyle.Theme.frameBg : "transparent")
                                 border.width: (swatch.menuOpen || swatch.assigned) ? 2 : 1
-                                border.color: (swatch.menuOpen || swatch.assigned) ? Tokens.bone
-                                    : (swatchMa.containsMouse ? Tokens.ink : Tokens.line)
+                                border.color: (swatch.menuOpen || swatch.assigned) ? PlatformStyle.Theme.inverseSurface
+                                    : (swatchMa.containsMouse ? PlatformStyle.Theme.onSurface : PlatformStyle.Theme.outlineVariant)
                                 Behavior on color { ColorAnimation { duration: Tokens.snap } }
                                 Behavior on border.color { ColorAnimation { duration: Tokens.snap } }
                                 IconText {
                                     anchors.centerIn: parent
                                     visible: !swatch.assigned
                                     text: "palette"
-                                    color: swatchMa.containsMouse ? Tokens.inkMuted : Tokens.inkFaint
+                                    color: swatchMa.containsMouse ? PlatformStyle.Theme.onSurfaceVariant : PlatformStyle.Theme.outline
                                     font.pixelSize: Tokens.fSmall
                                 }
                                 MouseArea {
@@ -389,7 +391,7 @@ SettingCard {
                             UiText {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: swatch.assigned ? I18n.tr("Tinted. Tap to change.") : I18n.tr("Give this widget its own accent.")
-                                color: Tokens.inkFaint
+                                color: PlatformStyle.Theme.onSurfaceVariant
                                 font.family: Tokens.ui
                                 font.pixelSize: Tokens.fSmall
                             }
@@ -416,7 +418,7 @@ SettingCard {
                             width: parent.width
                             text: (wr.modelData.author ? wr.modelData.author : I18n.tr("Unknown author"))
                                 + (wr.modelData.version ? "  v" + wr.modelData.version : "")
-                            color: Tokens.inkFaint
+                            color: PlatformStyle.Theme.onSurfaceVariant
                             font.family: Tokens.mono
                             font.pixelSize: Tokens.fTiny
                             elide: Text.ElideRight

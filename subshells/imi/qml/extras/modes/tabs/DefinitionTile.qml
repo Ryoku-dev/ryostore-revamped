@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -21,7 +23,7 @@ import ".."
  * (priority among automatic starts). The board does the moving: the tile reports the
  * grip's pointer and draws itself lifted and shifted where the board says.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     required property var def
@@ -401,7 +403,7 @@ Rectangle {
             Layout.preferredHeight: 44
             spacing: ClockStyle.gapSmall
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: stateChip
                 Layout.maximumWidth: Math.max(0, parent.width - 120)
                 implicitWidth: chipRow.implicitWidth + ClockStyle.gap + 4
@@ -409,7 +411,7 @@ Rectangle {
                 radius: ClockStyle.radiusSmall
                 color: root.active ? ColorUtils.applyAlpha(root.colContent, 0.16)
                     : root.chip.strong ? ClockStyle.colPrimaryContainer : ClockStyle.colSurfaceHigh
-                clip: true
+                clipContent: true
 
                 readonly property color colInk: root.active ? root.colContent
                     : root.chip.strong ? ClockStyle.colOnPrimaryContainer : ClockStyle.colOnSurfaceVariant
@@ -514,7 +516,7 @@ Rectangle {
         onReleased: root.dragEnded()
         onCanceled: root.dragEnded()
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             radius: height / 2
             color: root.colContent
@@ -534,10 +536,10 @@ Rectangle {
             Repeater {
                 model: 8
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     width: 4
                     height: 4
-                    radius: 2
+                    radius: HyperionTheme.Theme.designRadius(2, HyperionTheme.Theme.cuts.token)
                     color: root.colContentSoft
                 }
             }

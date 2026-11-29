@@ -2,6 +2,8 @@ pragma ComponentBehavior: Bound
 
 import stage.services as PlatformTimers
 import QtQuick
+import shell.barkit as HyperionShape
+import shell.services as HyperionTheme
 import QtQuick.Effects
 import QtQuick.Layouts
 import "../../.."
@@ -108,7 +110,7 @@ Item {
      * number. This one is placed on the circle instead: its outer end cap rests just
      * inside the rim on the diagonal, and a wider count grows inwards from there.
      */
-    component CountBadge: Rectangle {
+    component CountBadge: HyperionShape.StyleRect {
         id: badge
         required property real diameter
         property string label: ""
@@ -440,12 +442,12 @@ Item {
                 spacing: 7
 
                 // Still on purpose: the digits are what move.
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: recordingDot
                     anchors.verticalCenter: parent.verticalCenter
                     width: 9
                     height: 9
-                    radius: 4.5
+                    radius: HyperionTheme.Theme.designRadius(4.5, HyperionTheme.Theme.cuts.small)
                     // The saturated red; plain `colError` is the pale tone meant for text.
                     color: Appearance.colors.colErrorContainer
                 }

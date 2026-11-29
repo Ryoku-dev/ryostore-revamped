@@ -1,6 +1,7 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
 
+import Ryoku.Ui.Singletons
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -66,7 +67,7 @@ Singleton {
             const h = n.hints || {};
             if (!h["suppress-sound"]) {
                 const f = h["sound-file"] || Config.s.soundFile;
-                if (f) Quickshell.execDetached(["paplay", f]);
+                if (f) Spawn.run(["paplay", f]);
             }
         }
     }
@@ -225,7 +226,7 @@ Singleton {
         for (let i = 0; i < it.length; i++) it[i].dismiss();
     }
     function test() {
-        Quickshell.execDetached(["notify-send", "-a", "Island", "-i", "preferences-desktop-notification",
+        Spawn.run(["notify-send", "-a", "Island", "-i", "preferences-desktop-notification",
                                  "Hello from Island", "This is what your notifications look like now."]);
     }
 }

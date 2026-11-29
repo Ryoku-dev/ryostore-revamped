@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import "../../../shared/common"
 import "../../../shared/common/widgets"
 
@@ -40,7 +41,7 @@ Item {
     implicitWidth: root.vertical ? root.thickness : root.cardLength + root.stampSize - root.overlap
     implicitHeight: root.vertical ? root.cardLength + root.stampSize - root.overlap : root.thickness
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: card
         width: root.vertical ? root.thickness : root.cardLength
         height: root.vertical ? root.cardLength : root.thickness

@@ -167,14 +167,14 @@ PanelWindow {
                     font.weight: Font.DemiBold
                 }
 
-                Rectangle {
+                BarKit.StyleRect {
                     id: wpChoose
 
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     width: 84
                     height: 30
-                    radius: 10
+                    radius: Shell.Theme.designRadius(10, Shell.Theme.cuts.small)
                     color: wpChooseMa.containsMouse ? pal.btnHover : pal.btnOff
 
                     Text {
@@ -196,14 +196,14 @@ PanelWindow {
 
                 }
 
-                Rectangle {
+                BarKit.StyleRect {
                     anchors.left: wpTitle.right
                     anchors.leftMargin: 18
                     anchors.right: wpChoose.left
                     anchors.rightMargin: 10
                     anchors.verticalCenter: parent.verticalCenter
                     height: 30
-                    radius: 10
+                    radius: Shell.Theme.designRadius(10, Shell.Theme.cuts.small)
                     color: pal.tile
                     border.width: 1
                     border.color: dirInput.activeFocus ? pal.accent : pal.tileBorder
@@ -242,14 +242,14 @@ PanelWindow {
             }
 
             // ── search + status ──
-            Rectangle {
+            BarKit.StyleRect {
                 id: wpSearchBox
 
                 x: 22
                 y: 54
                 width: Math.min(260, parent.width * 0.4)
                 height: 28
-                radius: 10
+                radius: Shell.Theme.designRadius(10, Shell.Theme.cuts.small)
                 color: pal.tile
                 border.width: 1
                 border.color: wpSearch.activeFocus ? pal.accent : pal.tileBorder
@@ -301,14 +301,14 @@ PanelWindow {
 
                 }
 
-                Rectangle {
+                BarKit.StyleRect {
                     visible: root.wpQuery !== ""
                     anchors.right: parent.right
                     anchors.rightMargin: 6
                     anchors.verticalCenter: parent.verticalCenter
                     width: 16
                     height: 16
-                    radius: 8
+                    radius: Shell.Theme.designRadius(8, Shell.Theme.cuts.small)
                     color: pal.btnOff
 
                     Text {
@@ -410,9 +410,9 @@ PanelWindow {
                             layer.enabled: true
                             layer.smooth: true
 
-                            Rectangle {
+                            BarKit.StyleRect {
                                 anchors.fill: parent
-                                radius: 12
+                                radius: Shell.Theme.designRadius(12, Shell.Theme.cuts.small)
                                 color: "black"
                             }
 
@@ -482,13 +482,13 @@ PanelWindow {
 
                             }
 
-                            Rectangle {
+                            BarKit.StyleRect {
                                 visible: wc.modelData.video
                                 x: 8
                                 y: 8
                                 width: wcBadge.implicitWidth + 14
                                 height: 20
-                                radius: 10
+                                radius: Shell.Theme.designRadius(10, Shell.Theme.cuts.small)
                                 color: Qt.rgba(0, 0, 0, 0.5)
 
                                 Text {
@@ -514,9 +514,9 @@ PanelWindow {
                         }
                         // selection / current-wallpaper ring
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             anchors.fill: parent
-                            radius: 12
+                            radius: Shell.Theme.designRadius(12, Shell.Theme.cuts.small)
                             color: "transparent"
                             border.width: wc.sel ? 3 : (wc.cur ? 2 : 0)
                             border.color: wc.sel ? pal.accent : "white"
@@ -535,13 +535,13 @@ PanelWindow {
                         }
                         // favourite star
 
-                        Rectangle {
+                        BarKit.StyleRect {
                             anchors.right: parent.right
                             anchors.top: parent.top
                             anchors.margins: 7
                             width: 26
                             height: 26
-                            radius: 13
+                            radius: Shell.Theme.designRadius(13, Shell.Theme.cuts.mid)
                             visible: wc.modelData.fav || wcMa.containsMouse || wcStarMa.containsMouse
                             color: Qt.rgba(0, 0, 0, wcStarMa.containsMouse ? 0.62 : 0.45)
 
@@ -588,11 +588,11 @@ PanelWindow {
                 width: 10
                 height: wpGrid.height - 4
 
-                Rectangle {
+                BarKit.StyleRect {
                     anchors.horizontalCenter: parent.horizontalCenter
                     width: 4
                     height: parent.height
-                    radius: 2
+                    radius: Shell.Theme.designRadius(2, Shell.Theme.cuts.token)
                     color: pal.track
                     opacity: 0.6
                 }
@@ -605,7 +605,7 @@ PanelWindow {
                     }
                 }
 
-                Rectangle {
+                BarKit.StyleRect {
                     id: wpThumb
 
                     anchors.horizontalCenter: parent.horizontalCenter

@@ -1,7 +1,8 @@
+import shell.barkit as Style
 import QtQuick
 
 // iOS widget card.
-Rectangle {
+Style.StyleRect {
     id: root
     default property alias content: inner.data
     property real pad: 14

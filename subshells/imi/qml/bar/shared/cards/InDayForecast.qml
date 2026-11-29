@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 
 import "../../../shared/services"
@@ -67,7 +68,7 @@ SectionCard {
                 id: dayRepeater
                 model: root.forecastData
 
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: dayCard
                     width: 85
                     height: inDayForecastCard.forecastCardHeight

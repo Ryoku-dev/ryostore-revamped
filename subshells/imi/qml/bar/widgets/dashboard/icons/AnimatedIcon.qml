@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.services as AuditTheme
 import "../../../../shared/services"
 
 /**
@@ -19,7 +20,7 @@ Item {
     id: root
 
     property real iconSize: 22
-    property color color: "white"
+    property color color: AuditTheme.Theme.onSurface
     /** Which cue channel this icon answers to. Empty = not driven by the bus. */
     property string cueChannel: ""
     /** Stroke weight in design-grid units, matched to Material Symbols' 200wt. */

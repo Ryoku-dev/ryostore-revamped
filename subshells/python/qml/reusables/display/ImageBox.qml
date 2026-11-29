@@ -1,4 +1,6 @@
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
@@ -37,12 +39,12 @@ Item {
     property bool isHoveredOrHighlighted: (btnMa.containsMouse || root.action_highlight) && root.interactive
     property bool isPressed: btnMa.pressed && root.interactive
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: container
         anchors.fill: parent
         radius: root.cornerRadius
         color: glass.active ? "transparent" : root.backgroundColor
-        clip: true
+        clipContent: true
 
         GlassFill {
             id: glass
@@ -111,11 +113,11 @@ Item {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             anchors.fill: parent
             anchors.margins: root.borderWidth
             radius: root.imageRadius >= 0 ? root.imageRadius : Math.max(0, root.cornerRadius - root.borderWidth)
-            color: "#ffffff"
+            color: AuditTheme.Theme.onSurface
             opacity: root.flashOpacity
             visible: !glass.active
             PropertyAnimation on opacity { id: btnFlashAnim; to: 0; duration: 400; easing.type: Easing.OutExpo }

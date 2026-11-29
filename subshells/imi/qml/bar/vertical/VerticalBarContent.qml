@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell
@@ -93,7 +94,7 @@ Item { // Bar content region
     // publishes it for the dock (GlobalStates.barIslands).
     readonly property real islandExtent: root.isDynamicIsland ? barBackground.height + 2 * barBackground.islandRadius : 0
 
-    property color islandFillColor: Config.options.bar.amoledBackground ? "#000000" : Config.options.bar.expressiveColors ? root.activeTheme.barBackground : Appearance.colors.colLayer0
+    property color islandFillColor: Config.options.bar.amoledBackground ? Appearance.colors.colLayer0 : Config.options.bar.expressiveColors ? root.activeTheme.barBackground : Appearance.colors.colLayer0
 
     // Background
     Rectangle {
@@ -110,7 +111,7 @@ Item { // Bar content region
             bottomMargin: (BarInteraction.cornerStyle === 1) ? Appearance.sizes.hyprlandGapsOut : 0
         }
 
-        property color actualColor: root.showBarBackground ? (Config.options.bar.amoledBackground ? "#000000" : Config.options.bar.expressiveColors ? activeTheme.barBackground : Appearance.colors.colLayer0) : "transparent"
+        property color actualColor: root.showBarBackground ? (Config.options.bar.amoledBackground ? Appearance.colors.colLayer0 : Config.options.bar.expressiveColors ? activeTheme.barBackground : Appearance.colors.colLayer0) : "transparent"
         Behavior on actualColor {
             animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(barBackground)
         }
@@ -201,7 +202,7 @@ Item { // Bar content region
 
     // ── Islands (barBackgroundStyle === 3) ────────────────────────────────────
     // Pill islands for Float/Rect styles.
-    Rectangle {
+    HyperionShape.StyleRect {
         id: topIsland
         z: -9
         visible: root.isIslandMode && !root.isHugIslandMode && (Config.options.bar.layouts.left || []).length > 0
@@ -232,7 +233,7 @@ Item { // Bar content region
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: middleIsland
         z: -9
         visible: root.isIslandMode && !root.isHugIslandMode && (root.leftList.length > 0 || root.centerList.length > 0 || root.rightList.length > 0)
@@ -263,7 +264,7 @@ Item { // Bar content region
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: bottomIsland
         z: -9
         visible: root.isIslandMode && !root.isHugIslandMode && (Config.options.bar.layouts.right || []).length > 0

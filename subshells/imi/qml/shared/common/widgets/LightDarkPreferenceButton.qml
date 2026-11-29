@@ -3,6 +3,7 @@ import ".."
 import "."
 import "../functions"
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 
@@ -44,7 +45,7 @@ RippleButton {
         ColumnLayout {
             id: buttonContentLayout
             anchors.centerIn: parent
-            Rectangle {
+            HyperionShape.StyleRect {
                 Layout.alignment: Qt.AlignHCenter
                 implicitWidth: 250
                 implicitHeight: skeletonColumnLayout.implicitHeight + 10 * 2
@@ -62,7 +63,7 @@ RippleButton {
                     anchors.margins: 10
                     spacing: 10
                     RowLayout {
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             radius: Appearance.rounding.full
                             color: lightDarkButtonRoot.previewFg
                             implicitWidth: 50
@@ -70,13 +71,13 @@ RippleButton {
                         }
                         ColumnLayout {
                             spacing: 4
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 radius: Appearance.rounding.unsharpenmore
                                 color: lightDarkButtonRoot.previewFg
                                 Layout.fillWidth: true
                                 implicitHeight: 22
                             }
-                            Rectangle {
+                            HyperionShape.StyleRect {
                                 radius: Appearance.rounding.unsharpenmore
                                 color: lightDarkButtonRoot.previewFg
                                 Layout.fillWidth: true
@@ -97,7 +98,7 @@ RippleButton {
                     }
                     RowLayout {
                         spacing: 2
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             radius: Appearance.rounding.full
                             color: lightDarkButtonRoot.toggled ? Appearance.m3colors.m3primary : lightDarkButtonRoot.previewFg
                             Layout.fillWidth: true
@@ -111,7 +112,7 @@ RippleButton {
                                 color: lightDarkButtonRoot.toggled ? Appearance.m3colors.m3onPrimary : lightDarkButtonRoot.previewBg
                             }
                         }
-                        Rectangle {
+                        HyperionShape.StyleRect {
                             radius: Appearance.rounding.unsharpenmore
                             color: lightDarkButtonRoot.toggled ? Appearance.m3colors.m3secondaryContainer : lightDarkButtonRoot.previewFg
                             Layout.fillWidth: true

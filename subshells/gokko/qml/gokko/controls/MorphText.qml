@@ -5,6 +5,7 @@
 //                    result yourself — needed when this item is the hidden source of another effect (the glass clock).
 import gokko
 import QtQuick
+import shell.services as AuditTheme
 import QtQuick.Effects
 import gokko as MacParts
 
@@ -12,7 +13,7 @@ Item {
     id: mt
     property string text: ""
     property font font
-    property color color: "white"
+    property color color: AuditTheme.Theme.onSurface
     property int horizontalAlignment: Text.AlignLeft
     property int elide: Text.ElideNone
     property int renderType: Text.QtRendering

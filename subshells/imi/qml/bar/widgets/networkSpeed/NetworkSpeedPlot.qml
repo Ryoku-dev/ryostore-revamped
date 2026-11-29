@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import "../../../shared/common"
 import "../../../shared/common/functions"
 import QtQuick
+import shell.barkit as HyperionShape
 
 /**
  * The last few seconds of traffic as bars.
@@ -52,7 +53,7 @@ Item {
             width: root.slotWidth
             height: root.height
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: downBar
 
                 readonly property real value: root.downWindow[slot.index] ?? 0
@@ -74,7 +75,7 @@ Item {
                 }
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 id: upBar
 
                 readonly property real value: root.upWindow[slot.index] ?? 0

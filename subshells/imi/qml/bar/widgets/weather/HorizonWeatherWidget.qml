@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/common"
 import "../../../shared/common/widgets"
@@ -111,7 +112,7 @@ MouseArea {
             }
         }
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: horizonRail
 
             Layout.alignment: Qt.AlignCenter

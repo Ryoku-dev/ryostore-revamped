@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import QtQuick.Effects
 import Quickshell.Io
@@ -182,7 +183,7 @@ PillSurface {
         objects: [root.sink, root.source].concat(root.outputSinks).concat(root.inputSources).filter(Boolean)
     }
 
-    component IconChip: Rectangle {
+    component IconChip: Style.StyleRect {
         id: chip
         property string glyph: ""
         property bool on: false
@@ -228,7 +229,7 @@ PillSurface {
      * reads as an open field (onGlow tint and border) while its list is showing,
      * the same affordance the display surface uses, so no chevron is needed.
      */
-    component DevicePickerChip: Rectangle {
+    component DevicePickerChip: Style.StyleRect {
         id: dchip
         property string glyph: ""
         property bool open: false
@@ -373,7 +374,7 @@ PillSurface {
          * would rasterise the glyphs and soften them, so the halo lives on this
          * textless backing rect and the panel above stays unlayered and crisp.
          */
-        Rectangle {
+        Style.StyleRect {
             anchors.fill: panel
             visible: menu.open
             radius: panel.radius
@@ -387,7 +388,7 @@ PillSurface {
             }
         }
 
-        Rectangle {
+        Style.StyleRect {
             id: panel
             anchors.top: parent.top
             anchors.left: parent.left
@@ -409,7 +410,7 @@ PillSurface {
                 boundsBehavior: Flickable.StopAtBounds
                 model: menu.model
 
-                delegate: Rectangle {
+                delegate: Style.StyleRect {
                     id: devRow
                     required property var modelData
                     readonly property bool current: menu.current === modelData

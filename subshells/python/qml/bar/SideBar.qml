@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Controls
@@ -510,7 +511,7 @@ Item {
         NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: solidBackground
         x: barWindow && barWindow.barPosition === "right" ? (parent.width - width) : 0
         y: Math.round(contentWrapper.dynamicMinY)
@@ -642,7 +643,7 @@ Item {
         }
     }
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: outerCornerCard
         visible: false
         readonly property real overshoot: contentWrapper.cornerRadius * 2 + 8
@@ -695,7 +696,7 @@ Item {
         model: contentWrapper.groupDefs
         onItemAdded: contentWrapper.groupRev++
         onItemRemoved: contentWrapper.groupRev++
-        delegate: Rectangle {
+        delegate: HyperionShape.StyleRect {
             id: groupBgRect
             z: 0
             property var groupIds: modelData

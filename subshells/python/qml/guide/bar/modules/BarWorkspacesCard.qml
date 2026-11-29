@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../"
 import "../../../reusables"
@@ -41,7 +42,7 @@ BarModuleCard {
 
                 Repeater {
                     model: 5
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property int index
                         readonly property bool isActive: index === 1
                         width: variantId === "pills"
@@ -83,7 +84,7 @@ BarModuleCard {
 
                 Repeater {
                     model: 5
-                    delegate: Rectangle {
+                    delegate: HyperionShape.StyleRect {
                         required property int index
                         readonly property bool isActive: index === 1
                         width: rootObj.s(18)

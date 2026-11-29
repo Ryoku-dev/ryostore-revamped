@@ -1,3 +1,4 @@
+import shell.barkit as Style
 import QtQuick
 import shell.services
 import "."
@@ -25,7 +26,7 @@ Item {
 
   property alias cardItem: card
 
-  Rectangle {
+  Style.StyleRect {
     id: card
     anchors.fill: parent
     radius: 18
@@ -66,7 +67,7 @@ Item {
           font.pixelSize: 11
         }
 
-        Rectangle {
+        Style.StyleRect {
           id: closeButton
           anchors.right: parent.right
           anchors.verticalCenter: parent.verticalCenter
@@ -178,7 +179,7 @@ Item {
         width: parent.width
         height: 36
 
-        Rectangle {
+        Style.StyleRect {
           anchors.left: parent.left
           anchors.verticalCenter: parent.verticalCenter
           width: 66

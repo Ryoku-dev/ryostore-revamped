@@ -1,6 +1,8 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.services as AuditTheme
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../.."
 import "../../../shared/services"
@@ -30,7 +32,7 @@ Item {
     readonly property bool matched: root.phase === "match"
     readonly property bool retrying: root.phase === "retry"
 
-    readonly property color tint: root.matched ? "#34C759"
+    readonly property color tint: root.matched ? AuditTheme.Theme.primary
         : (root.retrying ? Appearance.colors.colError : Appearance.colors.colPrimary)
 
     onPhaseChanged: {
@@ -44,7 +46,7 @@ Item {
         anchors.rightMargin: 16
         spacing: 10
 
-        Rectangle {
+        HyperionShape.StyleRect {
             id: badge
             Layout.alignment: Qt.AlignVCenter
             implicitWidth: Math.max(26, Math.min(34, root.height - 10))
@@ -61,7 +63,7 @@ Item {
                 text: root.matched ? "check" : "fingerprint"
                 fill: 1
                 iconSize: Math.round(parent.width * 0.62)
-                color: root.matched ? "#000000" : Appearance.colors.colOnPrimary
+                color: root.matched ? AuditTheme.Theme.onPrimary : Appearance.colors.colOnPrimary
             }
 
             transform: Translate {

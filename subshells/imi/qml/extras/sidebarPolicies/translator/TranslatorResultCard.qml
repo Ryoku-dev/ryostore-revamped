@@ -1,4 +1,5 @@
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
@@ -18,7 +19,7 @@ import "../../usage/limits"
  * content colour. The header shape becomes the loading indicator while `trans` runs; a
  * scalloped ornament parked off the top-right corner turns with every swap.
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     property string text: ""
@@ -233,7 +234,7 @@ Rectangle {
                 }
 
                 // Transliteration: the same words in the reader's script.
-                Rectangle {
+                HyperionShape.StyleRect {
                     id: transliterationBlock
                     Layout.fillWidth: true
                     visible: root.transliteration.length > 0

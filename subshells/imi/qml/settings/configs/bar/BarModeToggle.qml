@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import "../../../shared/services"
 import "../../../shared/common"
@@ -13,7 +14,7 @@ import "../../../shared/common/widgets"
  *
  * options: [{ value, label, caption, icon, shape, enabled }]
  */
-Rectangle {
+HyperionShape.StyleRect {
     id: root
 
     readonly property real pad: 4
@@ -32,7 +33,7 @@ Rectangle {
     radius: Math.min(height / 2, Appearance.rounding.full)
     color: Appearance.colors.colLayer1
 
-    Rectangle {
+    HyperionShape.StyleRect {
         id: indicator
         x: root.pad + root.halfWidth * root.currentIndex
         y: root.pad
@@ -72,7 +73,7 @@ Rectangle {
                 onClicked: root.selected(side.modelData.value)
             }
 
-            Rectangle {
+            HyperionShape.StyleRect {
                 anchors.fill: parent
                 radius: Math.min(height / 2, Appearance.rounding.full)
                 color: Appearance.colors.colOnLayer1
