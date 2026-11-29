@@ -22,8 +22,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "20bc443d3ed62d7e50800eaad8fc0d033a34f9d00b3574b6305cc713258904fb",
-      "size": 1644,
+      "sha256": "f32b144bbf630291d130c1116b5bd8eade6032bd9687b298aa11b5133186472b",
+      "size": 2127,
       "source": "PROVENANCE.txt"
     },
     {
@@ -62,7 +62,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "aaeadff68b90f7403f69a2ccd12a48c6be7d2bb71ef7a28d8318d21ed2cd445f",
+      "sha256": "ea4686b8b8535505ca16b4297b49df3fa7bb757cc438f7af99bbda5a4161d530",
       "size": 1583,
       "source": "item.toml"
     },
@@ -86,7 +86,7 @@
       "destination": "qml/VERSION",
       "install": true,
       "mode": "0644",
-      "sha256": "40b8eb4000a913a7791090535f291d3d369874162a89ef3c9e3d4e887a1b9e79",
+      "sha256": "e2f7bb608ebc9e24092ffcb796ad0aa83f0015afe23635f017df52273150f00d",
       "size": 6,
       "source": "qml/VERSION"
     },
@@ -230,8 +230,8 @@
       "destination": "qml/gokko/bar/BarSurface.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "15b049c5578575289a7bc74228b0d314b127a5c7fd46566f43d463cee21d5de5",
-      "size": 219144,
+      "sha256": "5aaee6af3bc65d348e4d932aa1f071623c4cf6da7196a6fde1a003d2bb32fd0b",
+      "size": 218309,
       "source": "qml/gokko/bar/BarSurface.qml"
     },
     {
@@ -286,8 +286,8 @@
       "destination": "qml/gokko/controls/Backdrop.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4527ff67866551a5af944f4e6ba304b50fc71d182cf7c08ebbe3f27ea4ac0710",
-      "size": 11038,
+      "sha256": "a801536db4115b76d92037a877532a6ece0a3094e5625229a0a25989a599dcd9",
+      "size": 11459,
       "source": "qml/gokko/controls/Backdrop.qml"
     },
     {
@@ -486,8 +486,8 @@
       "destination": "qml/gokko/controls/SButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a616a692796abed9933f54359bab454f215172643083559b9005c6ccd0021732",
-      "size": 1112,
+      "sha256": "fb87bf952fd7fa4d91aadaa8ecab93cecb11bba7b9016bb3859c69fc100b2800",
+      "size": 1423,
       "source": "qml/gokko/controls/SButton.qml"
     },
     {
@@ -555,6 +555,14 @@
       "source": "qml/gokko/controls/SSwitch.qml"
     },
     {
+      "destination": "qml/gokko/controls/ScreenGeom.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0db5dfbe79752427e02a0a1da1480ddaacdf421340191a4e830fee838ba7eca5",
+      "size": 2024,
+      "source": "qml/gokko/controls/ScreenGeom.qml"
+    },
+    {
       "destination": "qml/gokko/controls/SearchPalette.qml",
       "install": true,
       "mode": "0644",
@@ -574,8 +582,8 @@
       "destination": "qml/gokko/dock/DockSurface.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1beb5916474d05f60751a189b40565206e335445932d6f98a5b92896cac7a249",
-      "size": 63100,
+      "sha256": "16dd22fc97e3792d4da0592ba63841b2fe9879d720c8aa34a1a151f4a7e20e6c",
+      "size": 63160,
       "source": "qml/gokko/dock/DockSurface.qml"
     },
     {
@@ -622,8 +630,8 @@
       "destination": "qml/gokko/models/BarModel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0c901c6a252fab7e81aa71afe117918e3785caecdef9900c89a05e174582a8b5",
-      "size": 153627,
+      "sha256": "6a332c3d71a2b6d29cec8db2509c757bdff5cd60d755e51c5969b777a8c9333d",
+      "size": 159673,
       "source": "qml/gokko/models/BarModel.qml"
     },
     {
@@ -646,8 +654,8 @@
       "destination": "qml/gokko/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "0f73b9d8ae7f1faf105dc0600332ca85100ab6a9ad2419bafd27b30d3c5c2f42",
-      "size": 3649,
+      "sha256": "ade856e124fadd235ee0bed29dc114797cf7a1a47b79f0a5a3f5973e50bbc9a2",
+      "size": 3688,
       "source": "qml/gokko/qmldir"
     },
     {
@@ -750,8 +758,8 @@
       "destination": "qml/gokko/settings/pages/BtPage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c041d6677872636ccead709e1b09b1ecbd0a5d1bd281221d4db843c9bea5a756",
-      "size": 5342,
+      "sha256": "d4310cc24abb9de2d597c4cf0b8f5d083bb2ecaffffa575e18793716178d4d20",
+      "size": 7657,
       "source": "qml/gokko/settings/pages/BtPage.qml"
     },
     {
@@ -870,8 +878,8 @@
       "destination": "qml/gokko/settings/pages/WifiPage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2b27acff17fe1ed691645357a8037e8f55af429ec4ce20ebbd81198406519fb0",
-      "size": 5778,
+      "sha256": "159aa6ccc95e4a082221faeff22f513569ebc7b5e315cd4208e7acc72e7f1e9a",
+      "size": 10695,
       "source": "qml/gokko/settings/pages/WifiPage.qml"
     },
     {
@@ -958,8 +966,8 @@
       "destination": "qml/gokko/widgets/DesktopWidgets.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "472429a0f36a310f3445b87955386c97aeeddb75748f64e6439ce8bd96928977",
-      "size": 43533,
+      "sha256": "06806350f3619b8854a1334ef9fc83023203242cb061cdb8e608409bea697057",
+      "size": 43677,
       "source": "qml/gokko/widgets/DesktopWidgets.qml"
     },
     {
@@ -1332,5 +1340,5 @@
       "widgets"
     ]
   },
-  "version": "0.4.1"
+  "version": "0.4.2"
 }

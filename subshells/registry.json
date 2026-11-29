@@ -116,7 +116,7 @@
       "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "a73c06212a9f446a2324dbbf038c46092880d068356e5a5ee0aee88d8115df34",
+      "manifestSha256": "97a51e0aed018a7413d370048210e6b2cb466e9a771b62dd1aee7e06f7e2b5de",
       "metadata": {
         "standaloneBar": true
       },
@@ -147,7 +147,7 @@
         "widgets"
       ],
       "upstream": "https://github.com/0-ss/MacShell",
-      "version": "0.4.1"
+      "version": "0.4.2"
     },
     {
       "accent": "#9ecaff",
