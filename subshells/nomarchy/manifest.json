@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "95a4263a2fb14a4d0171e14b2775698f95d9e610536371197cf104e1e0c20a6f",
-      "size": 6398,
+      "sha256": "b8e6e88798cfc97b74bd746feb920d12b3c95b582666a5ec0bc66965cbe7e988",
+      "size": 6843,
       "source": "README.md"
     },
     {
@@ -1123,6 +1123,14 @@
       "source": "bin/run-local"
     },
     {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8d852a6566613313f05ddc1e364f0b98d46f8d02ccd556faad6ef61e8164f75b",
+      "size": 119037,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
       "destination": "data/config/omarchy/shell.json",
       "install": true,
       "mode": "0644",
@@ -1153,6 +1161,14 @@
       "sha256": "8f3e5cf8dbfb62374fb1588b1aff6ec67d38edfbbbaebe3f90ad9bb7e1e920ce",
       "size": 9302,
       "source": "data/default/themed/shell.toml.tpl"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30331dbf47dd6c9bff7a489f3aa5ab6ccabda4c971ae2f603014fdb5bed8c1a5",
+      "size": 230134,
+      "source": "data/keybindings.json"
     },
     {
       "destination": "data/themes/catppuccin-latte/colors.toml",
@@ -1515,10 +1531,18 @@
       "source": "data/themes/white/preview.png"
     },
     {
+      "destination": "data/upstream/integration.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "161950bb623fd4f92982119ff88747d3c59e1d230a30fef098a1a94220dfadd1",
+      "size": 32798,
+      "source": "data/upstream/integration.json"
+    },
+    {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "93326718347dda87aa1bdf032d5a675c3a93b7f4db8339c392caaf10e298567d",
+      "sha256": "2013017d32f67999375604bcdea55655f8f70f33ecefaee709c0fcedca2db43e",
       "size": 1830,
       "source": "item.toml"
     },
@@ -3360,5 +3384,5 @@
       "osd"
     ]
   },
-  "version": "1.1.0"
+  "version": "1.1.1"
 }

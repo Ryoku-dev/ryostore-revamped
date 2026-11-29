@@ -30,8 +30,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "29a167687eb872b1eb2f56f8c5ce251cb3d9f87a147b993adac13824f81901ef",
-      "size": 7012,
+      "sha256": "2436adc0f47032c54cdba28213f57b2d115a116130ff856e42a8dd419c4e2f7f",
+      "size": 7457,
       "source": "README.md"
     },
     {
@@ -75,6 +75,22 @@
       "source": "bin/ryoku-shima-wallpaper"
     },
     {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2da07415ebb8601043e06dacbf569c60c6c84b8f4c2e9deac66c60cf789e6d0b",
+      "size": 108153,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74489b32b51c4798404cf610b9cea98b7a14c4217f4eaa84f5d47d4151dfbc8f",
+      "size": 228330,
+      "source": "data/keybindings.json"
+    },
+    {
       "destination": "data/runtime/runtime-files.txt",
       "install": true,
       "mode": "0644",
@@ -107,10 +123,18 @@
       "source": "data/runtime/upstream.json"
     },
     {
+      "destination": "data/upstream/integration.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a774e064e20691dea6796f66f5e5e6e71d31e467d1658ab876a218bbd14ffa2d",
+      "size": 158651,
+      "source": "data/upstream/integration.json"
+    },
+    {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "7dfbfb0f682e716863cab109c967dd60e21e658fec69a0127dbcfea70ad4c7db",
+      "sha256": "931944aed2d3aa21576674dedadf5460d539334be4c86b5e956482a3f9547db6",
       "size": 2455,
       "source": "item.toml"
     },
@@ -9275,5 +9299,5 @@
       "windowClose"
     ]
   },
-  "version": "2.34.0"
+  "version": "2.34.1"
 }

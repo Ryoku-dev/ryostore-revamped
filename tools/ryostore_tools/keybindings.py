@@ -1,0 +1,145 @@
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import re
+
+from .security import safe_relative
+
+
+RESERVED = {
+    "SUPER+W": {"id": "shell.wallpaper", "command": ["ryogami", "wallpaper", "ui"]},
+    "SUPER+V": {"id": "shell.clipboard", "command": ["ryoku-shell", "clipboard"]},
+    "SUPER+ESCAPE": {"id": "shell.quicksettings", "command": ["ryoku-shell", "quicksettings"]},
+    "SUPER+COMMA": {"id": "shell.settings", "command": ["ryoku-shell", "hub", "open"]},
+}
+
+
+def normalize_chord(chord: str) -> str:
+    aliases = {"MOD": "SUPER", "MOD4": "SUPER", "META": "SUPER", "WIN": "SUPER", "ESC": "ESCAPE", ",": "COMMA", "CONTROL": "CTRL"}
+    parts = [aliases.get(p.strip().upper(), p.strip().upper()) for p in chord.split("+") if p.strip()]
+    modifiers = [p for p in ("SUPER", "CTRL", "ALT", "SHIFT") if p in parts]
+    return "+".join(modifiers + [p for p in parts if p not in modifiers])
+
+
+def binding_inventory(path: str, data: bytes) -> list[dict]:
+    if b"\0" in data:
+        return []
+    text = data.decode("utf-8", errors="replace")
+    rows = []
+    occurrences = {}
+    has_shortcuts = bool(re.search(r"\b(?:GlobalShortcut|CustomShortcut|Shortcut)\s*\{", text))
+    variables = dict(re.findall(r"(?m)^\s*set\s+(\$\w+)\s+(\S+)\s*$", text))
+    sequence_chords = {}
+    for match in re.finditer(r'''\bsequences?\s*:\s*(\[[^\]]*\]|"[^"\n]*"|'[^'\n]*')''', text):
+        line = text.count("\n", 0, match.start()) + 1
+        sequence_chords[line] = [normalize_chord(value) for value in re.findall(r'''["']([^"']+)["']''', match[1])]
+    for number, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("//", "#", "--")):
+            continue
+        qml_binding = re.search(r"\b(?:GlobalShortcut|CustomShortcut|Shortcut)\s*\{", stripped) or (has_shortcuts and re.search(r"\bsequences?\s*:", stripped))
+        sway = re.match(r"bind(?:sym|code)\s+((?:--\S+\s+)*)(\S+)", stripped)
+        mango = re.match(r"bind\w*\s*=\s*([^,]*),\s*([^,]*),", stripped)
+        is_binding = bool(sway or mango) or any(term in stripped for term in ("hl.bind(", "o.bind(")) or bool(qml_binding) or bool(re.match(r"[\w+.,:-]+(?:\s+[^{}]*)?\s*\{", stripped) and ("+" in stripped.split("{")[0] or stripped.startswith(("Print", "XF86"))))
+        if not is_binding:
+            continue
+        chord = ""
+        lua = re.search(r'(?:mainMod\s*\.\.\s*)?["\']([^"\']+)["\']', stripped)
+        if sway:
+            value = sway[2]
+            for _ in range(len(variables)):
+                replaced = re.sub(r"\$\w+", lambda m: variables.get(m[0], m[0]), value)
+                if replaced == value:
+                    break
+                value = replaced
+            if "$" not in value and stripped.startswith("bindsym"):
+                chord = normalize_chord(value)
+        elif mango:
+            modifiers = mango[1].strip()
+            value = ("" if modifiers.upper() == "NONE" else modifiers + "+") + mango[2].strip()
+            if "$" not in value:
+                chord = normalize_chord(value)
+        elif any(call in stripped for call in ("hl.bind(", "o.bind(")) and lua:
+            chord = normalize_chord(("SUPER" if "mainMod" in stripped else "") + lua[1])
+        elif "{" in stripped and "+" in stripped.split("{")[0]:
+            chord = normalize_chord(stripped.split()[0])
+        chords = sequence_chords.get(number, [])
+        if chords:
+            chord = chords[0]
+        occurrence = occurrences.get(stripped, 0)
+        occurrences[stripped] = occurrence + 1
+        record = {"id": hashlib.sha256((path + "\0" + stripped + "\0" + str(occurrence)).encode()).hexdigest()[:16], "source": path, "line": number, "chord": chord, "definition": stripped}
+        if len(chords) > 1:
+            record["chords"] = chords
+        rows.append(record)
+    return rows
+
+
+def ledger_problems(value: dict, *, acceptance: bool = False) -> list[str]:
+    errors = []
+    if not isinstance(value, dict) or set(value) != {"schema", "sources", "bindings"} or type(value.get("schema")) is not int or value.get("schema") != 1:
+        return ["Invalid keybinding ledger schema"]
+    if not isinstance(value["sources"], list) or not isinstance(value["bindings"], list):
+        return ["Expected keybinding sources and bindings arrays"]
+    seen = set()
+    for row in value["bindings"]:
+        if not isinstance(row, dict) or not all(k in row for k in ("id", "chord", "command", "status", "reason")):
+            errors.append("Every keybinding needs id, chord, command, status and reason")
+            continue
+        if not isinstance(row["id"], str) or not row["id"] or row["id"] in seen:
+            errors.append("Keybinding ids must be unique")
+            continue
+        seen.add(row["id"])
+        if "sourceId" in row and (not isinstance(row["sourceId"], str) or not row["sourceId"]):
+            errors.append(f"{row['id']}: invalid source definition id")
+        if not isinstance(row["chord"], str) or not isinstance(row["command"], list) or any(not isinstance(s, str) or not s for s in row["command"]):
+            errors.append(f"{row['id']}: invalid chord/command")
+            continue
+        chord = normalize_chord(row["chord"])
+        if chord in RESERVED and (row["command"] != RESERVED[chord]["command"] or row["status"] != "platform"):
+            errors.append(f"{row['id']}: {chord} is reserved for Ryoku")
+        if row["status"] not in ("platform", "ported", "excluded", "unported") or not isinstance(row["reason"], str) or not row["reason"].strip():
+            errors.append(f"{row['id']}: disposition and reason required")
+        if row["status"] in ("platform", "ported") and not row["command"]:
+            errors.append(f"{row['id']}: ported binding needs its real command")
+        if acceptance and row["status"] == "unported":
+            errors.append(f"{row['id']}: upstream binding remains unported")
+    for source in value["sources"]:
+        if not isinstance(source, dict) or set(source) != {"path", "sha256", "inventory"} or not isinstance(source.get("inventory"), list) or not re.fullmatch(r"[0-9a-f]{64}", str(source.get("sha256", ""))):
+            errors.append("Every binding source needs its digest and complete inventory")
+            continue
+        if not isinstance(source["path"], str) or not safe_relative(source["path"]):
+            errors.append("Binding source paths must be relative and safe")
+        for row in source["inventory"]:
+            if not isinstance(row, dict) or not all(k in row for k in ("id", "source", "line", "chord", "definition")) or row["source"] != source["path"]:
+                errors.append("Invalid binding inventory record")
+    for chord, action in RESERVED.items():
+        if not any(r.get("id") == action["id"] and r.get("chord") and normalize_chord(r["chord"]) == chord and r.get("command") == action["command"] and r.get("status") == "platform" for r in value["bindings"] if isinstance(r, dict)):
+            errors.append(f"Document the reserved Ryoku action {action['id']} on {chord}")
+    return errors
+
+
+def reviewed_source(ledger: dict, path: str, content: bytes) -> bool:
+    if ledger_problems(ledger):
+        return False
+    source = next((s for s in ledger["sources"] if s["path"] == path), None)
+    if not source or source["sha256"] != hashlib.sha256(content).hexdigest() or source["inventory"] != binding_inventory(path, content):
+        return False
+    ports = {r.get("sourceId"): r for r in ledger["bindings"] if r.get("sourceId")}
+    return all(row["id"] in ports and ports[row["id"]]["status"] != "unported" for row in source["inventory"])
+
+
+def reserved_registrations(path: str, content: bytes) -> list[str]:
+    return sorted({chord for row in binding_inventory(path, content) for chord in row.get("chords", [row["chord"]]) if chord in RESERVED})
+
+
+def item_keybinding_problems(item: Path, *, acceptance: bool = False) -> list[str]:
+    path = item / "data/keybindings.json"
+    if not path.exists():
+        return []
+    try:
+        return ledger_problems(json.loads(path.read_text()), acceptance=acceptance)
+    except (OSError, ValueError) as error:
+        return [f"Cannot read keybinding ledger: {error}"]

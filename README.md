@@ -17,6 +17,8 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/ite
 | `tools/build.py` | validates items, writes manifests and registries; `--check` fails when stale or when a measurement is missing |
 | `tools/new.py` | scaffolds an item from a template |
 | `tools/test.py` | runs every item's own tests |
+| `tools/upstream.py` | inspects and prepares protected upstream update PRs |
+| `tools/keybindings.py` | inventories shortcuts and checks porting announcements |
 | `tools/measure.py` | measures each installed item against Orpheus inside a Ryoku desktop and writes `measurements/<id>.json` |
 | `tools/behaviour-allowlist.json` | reviewed exceptions to the compositor, Timer and Process checks ([review.md](docs/review.md#behaviour-checks)) |
 | `tools/platform.json` | the QML modules and `shell.services` names Ryoku provides to items |

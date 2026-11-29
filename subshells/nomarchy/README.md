@@ -56,3 +56,11 @@ These checks run stock Quickshell with real compositor surfaces and keyboard inp
 The port tracks Omarchy commit `d9b970dd`, created by 37signals LLC and Omarchy contributors. Its shared component lineage also credits the [Noctalia Shell](https://github.com/noctalia-dev/noctalia) contributors. [NOTICE](NOTICE) and [LICENSE](LICENSE) preserve their attribution and MIT terms. Nomarchy is Ryoku's adapted work and claims no upstream endorsement. Wallpaper authorship is recorded separately in the capture ledger.
 
 When updating, retain source-relative data paths, the window-manager/service seams, canonical private-file migration, public IDs and separate entries. Upstream `shell/Commons` and `shell/Ui` belong under `qml/nomarchy/`, configs/templates/themes under `data/`, and `qs.Commons` / `qs.Ui` imports become `nomarchy.*`. Qualify `shell.services` imports as `Ryoku`. Keep QtQuick imports at 6.11 where the item owns a `Color` singleton, avoiding the newer QtQuick name collision.
+
+## Protected upstream maintenance
+
+The original source revision described above is historical. Current tracking is
+recorded in [data/upstream/integration.json](data/upstream/integration.json).
+The [shortcut audit and announcements](data/KEYBINDINGS.md) distinguish working
+ports from unported legacy definitions. Daily update PRs preserve local adapters
+and contributor history; see the [maintenance guide](../../docs/upstream-maintenance.md).

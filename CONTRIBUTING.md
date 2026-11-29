@@ -15,6 +15,8 @@ Ryoku v2 Hyperion checkout and its packaged QML dependencies.
    with another package before calling it modular.
    Preserve authored shapes and typography for the optional Subshell design
    mode; both that mode and the four Ryoku styles keep the Settings palette.
+   Include the [shortcut ledger and announcement](docs/upstream-maintenance.md#shortcut-ownership-and-contribution-gates).
+   Preserve Ryoku's wallpaper, clipboard, control-menu and Hub actions.
 4. Capture real, readable previews using [the showcase guide](docs/showcases.md).
    Every supplied component needs its own images; a wallpaper alone is not a preview.
 5. Bump `version`, run `python3 tools/build.py <category>/<id>`, then

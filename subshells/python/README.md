@@ -122,3 +122,11 @@ Keep these Ryoku seams during the merge:
 For recurring conflicts, keep Ryoku's wallpaper source in `WallpaperBlur.qml`, keep the Ryoku-backed `ThemeBackend.qml` and graft new upstream members into it, keep `guide/DockTab.qml` handing off to the Stage Editor, and take upstream's `BarModulesTab.qml` while preserving the per-card mouse ids.
 
 After merging, replace `Caching.serpantinumDir` with `Caching.payloadDir`, route icon and text fonts through `ThemeBackend`, and remove any direct compositor API or command use. Check for `NiriState`, `MangoState`, `WindowTracker`, `Quickshell.Hyprland`, `hyprctl` and `niri msg`. New relative imports must stay inside this item; platform dependencies use the qualified modules allowed by the catalogue shell contract.
+
+## Protected upstream maintenance
+
+The original source revision described above is historical. Current tracking is
+recorded in [data/upstream/integration.json](data/upstream/integration.json).
+The [shortcut audit and announcements](data/KEYBINDINGS.md) distinguish working
+ports from unported legacy definitions. Daily update PRs preserve local adapters
+and contributor history; see the [maintenance guide](../../docs/upstream-maintenance.md).

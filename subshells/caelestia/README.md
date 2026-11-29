@@ -41,3 +41,13 @@ Defaults are generated from the pinned plugin headers. Removing a stored key res
 - Colours follow Ryoku's active `Theme` palette.
 
 See `PROVENANCE.txt` for excluded desktop-owner directories and deliberate native-plugin degradations.
+## Protected upstream maintenance
+
+The original source revision described above is historical. Current tracking is
+recorded in [data/upstream/integration.json](data/upstream/integration.json).
+The [shortcut audit and announcements](data/KEYBINDINGS.md) distinguish working
+ports from unported legacy definitions. Daily update PRs preserve local adapters
+and contributor history; see the [maintenance guide](../../docs/upstream-maintenance.md).
+
+Automatic updates remain disabled until this shell is repaired and accepted.
+The maintenance metadata version does not indicate a runtime repair.

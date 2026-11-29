@@ -1,0 +1,73 @@
+name: Upstream subshell updates
+
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+    inputs:
+      item:
+        description: Subshell to inspect
+        type: choice
+        default: all
+        options: [all, python, iris, nomarchy, caelestia]
+      base:
+        description: Target branch (blank uses repository default)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-updates-${{ inputs.base || github.event.repository.default_branch }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'workflow_dispatch' || inputs.item != ''
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        item: [python, iris, nomarchy, caelestia]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      ITEM: ${{ matrix.item }}
+      BASE: ${{ inputs.base || github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@v4
+        if: inputs.item == 'all' || inputs.item == matrix.item || github.event_name == 'schedule'
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: trusted
+      - uses: actions/checkout@v4
+        if: inputs.item == 'all' || inputs.item == matrix.item || github.event_name == 'schedule'
+        with:
+          ref: ${{ env.BASE }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: candidate
+      - uses: actions/setup-python@v5
+        if: inputs.item == 'all' || inputs.item == matrix.item || github.event_name == 'schedule'
+        with:
+          python-version: '3.11'
+      - name: Prepare mapped three-way update and analysis
+        id: prepare
+        if: inputs.item == 'all' || inputs.item == matrix.item || github.event_name == 'schedule'
+        run: |
+          git -C candidate config user.name 'github-actions[bot]'
+          git -C candidate config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 trusted/tools/upstream.py prepare "$ITEM" --root "$GITHUB_WORKSPACE/candidate" --base "$BASE" --cache "$RUNNER_TEMP/upstream-cache"
+      - name: Publish rolling draft PR and dispatch read-only checks
+        if: steps.prepare.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.UPSTREAM_BOT_TOKEN || github.token }}
+        run: python3 trusted/tools/upstream.py publish "$ITEM" --root "$GITHUB_WORKSPACE/candidate" --base "$BASE"

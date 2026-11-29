@@ -129,3 +129,13 @@ A native test is distinct from hardware integration and resource measurement.
 Keep unfinished candidates paused. Run the lab measurement against the final
 version and `python3 tools/build.py --check` before release. The maintainer and
 owner decide acceptance; an image never stands in for that decision.
+
+## 8. Maintain upstream and shortcuts
+
+Follow [upstream maintenance](upstream-maintenance.md) for explicit source maps,
+protected Ryoku adapters, contributor credit and rolling update PRs. Inventory
+every upstream/local shortcut, port its real command or explain its exclusion,
+and generate `data/KEYBINDINGS.md`. Preserve the Ryoku-owned wallpaper, clipboard,
+control-menu and Hub actions and all user remaps. A new or changed binding needs
+an announcement and native verification; do not call an unported definition a
+working shortcut just because it is present in an inventory.
