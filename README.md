@@ -13,7 +13,7 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/ite
 | `customization/` | reserved categories for future customization content; empty apart from Git placeholders |
 | `templates/subshell/` | the one starter; `--bar-only` keeps only its independent bar |
 | `schema/item.schema.json` | schema for item metadata |
-| `tools/build.py` | validates items, writes manifests and registries; `--check` fails when stale or when a measurement is missing |
+| `tools/build.py` | validates items, writes manifests and registries; `--check` requires current generated files and measurements for downloadable items |
 | `tools/new.py` | scaffolds an item from a template |
 | `tools/test.py` | runs every item's own tests |
 | `tools/upstream.py` | inspects and prepares protected upstream update PRs |

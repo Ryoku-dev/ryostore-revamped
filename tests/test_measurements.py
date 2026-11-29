@@ -240,6 +240,73 @@ class RegistryTests(unittest.TestCase):
         build(self.root, [], check=False)
         self.assertEqual(build(self.root, [], check=True), [])
 
+    def test_paused_candidate_keeps_historical_measurement_without_resource_metadata(self) -> None:
+        toml = self.item / "item.toml"
+        toml.write_text(toml.read_text().replace("\npreview =", '\ndownloadPaused = true\ndownloadPauseReason = "Awaiting measurements."\npreview =', 1))
+        path = write_measurement(self.root, "thin-bar", "0.0.9")
+        original = path.read_bytes()
+        build(self.root, [], check=False)
+        notes: list[str] = []
+        self.assertEqual(build(self.root, [], check=True, notes=notes), [])
+        row = json.loads((self.root / "subshells/registry.json").read_text())["subshells"][0]
+        self.assertTrue(row["downloadPaused"])
+        self.assertNotIn("resourceTier", row.get("metadata", {}))
+        self.assertNotIn("resourceDelta", row.get("metadata", {}))
+        self.assertEqual(len(notes), 1)
+        self.assertRegex(notes[0], "older than its version 0.1.0.*historical")
+        self.assertEqual(path.read_bytes(), original)
+
+    def test_unlisted_candidate_keeps_historical_measurement(self) -> None:
+        toml = self.item / "item.toml"
+        toml.write_text(toml.read_text().replace("\npreview =", "\nlisted = false\npreview =", 1))
+        path = write_measurement(self.root, "thin-bar", "0.0.9")
+        original = path.read_bytes()
+        build(self.root, [], check=False)
+        notes: list[str] = []
+        self.assertEqual(build(self.root, [], check=True, notes=notes), [])
+        self.assertEqual(json.loads((self.root / "subshells/registry.json").read_text())["subshells"], [])
+        self.assertEqual(len(notes), 1)
+        self.assertRegex(notes[0], "older than its version 0.1.0.*historical")
+        self.assertEqual(path.read_bytes(), original)
+
+    def test_unpausing_requires_a_current_measurement(self) -> None:
+        toml = self.item / "item.toml"
+        original = toml.read_text()
+        toml.write_text(original.replace("\npreview =", '\ndownloadPaused = true\ndownloadPauseReason = "Awaiting measurements."\npreview =', 1))
+        write_measurement(self.root, "thin-bar", "0.0.9")
+        build(self.root, [], check=False)
+        toml.write_text(original)
+        build(self.root, [], check=False)
+        with self.assertRaisesRegex(CatalogueError, "older than its version 0.1.0"):
+            build(self.root, [], check=True)
+        write_measurement(self.root, "thin-bar", "0.1.0")
+        build(self.root, [], check=False)
+        self.assertEqual(build(self.root, [], check=True), [])
+
+    def test_optional_measurements_still_reject_future_versions_and_leftovers(self) -> None:
+        toml = self.item / "item.toml"
+        original = toml.read_text()
+        for state in ('listed = false', 'downloadPaused = true\ndownloadPauseReason = "Later."'):
+            toml.write_text(original.replace("\npreview =", f"\n{state}\npreview =", 1))
+            for version, leftovers, pattern in (
+                ("0.2.0", [], "newer than its version 0.1.0"),
+                ("0.0.9", ["sleep 60"], "left processes running.*sleep 60"),
+            ):
+                with self.subTest(state=state, version=version):
+                    write_measurement(self.root, "thin-bar", version, leftovers=leftovers)
+                    build(self.root, [], check=False)
+                    with self.assertRaisesRegex(CatalogueError, pattern):
+                        build(self.root, [], check=True)
+
+    def test_paused_candidate_still_rejects_stale_generated_files(self) -> None:
+        toml = self.item / "item.toml"
+        toml.write_text(toml.read_text().replace("\npreview =", '\ndownloadPaused = true\ndownloadPauseReason = "Later."\npreview =', 1))
+        write_measurement(self.root, "thin-bar", "0.0.9")
+        build(self.root, [], check=False)
+        (self.item / "manifest.json").write_text("{}\n")
+        with self.assertRaisesRegex(CatalogueError, "manifest.json: generated file is stale"):
+            build(self.root, [], check=True)
+
     def test_orphan_and_leaking_records_fail(self) -> None:
         write_measurement(self.root, "thin-bar", "0.1.0")
         write_measurement(self.root, "gone-bar", "1.0.0")

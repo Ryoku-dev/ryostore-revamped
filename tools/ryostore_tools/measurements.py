@@ -3,7 +3,7 @@
 A record is `measurements/<id>.json`, written by `tools/measure.py` in a Ryoku desktop. Its
 `delta` is the item's cost over the Orpheus baseline; `tier` follows from the delta by
 `tier_for`. `tools/build.py` copies tier and delta into the registry and fails `--check` when a
-listed item has no current record.
+downloadable listed item has no current record.
 """
 
 from __future__ import annotations
@@ -148,9 +148,12 @@ def load(repo_root: Path, item_id: str) -> dict[str, Any] | None:
     return value
 
 
-def problems(label: str, version: str, value: dict[str, Any] | None, *, required: bool) -> list[str]:
-    """Problems with an item's record; `label` is `<category>/<id>`. A missing record is a problem
-    only when `required` (listed shell items whose downloads are not paused)."""
+def problems(
+    label: str, version: str, value: dict[str, Any] | None, *, required: bool,
+    warnings: list[str] | None = None,
+) -> list[str]:
+    """Missing or older records block downloadable listed items. Older optional records are
+    historical warnings; future versions and leftover processes always remain problems."""
     item_id = label.rsplit("/", 1)[-1]
     path = f"{DIRECTORY}/{item_id}.json"
     rerun = "run python3 tools/measure.py in a Ryoku desktop and commit the record"
@@ -160,7 +163,11 @@ def problems(label: str, version: str, value: dict[str, Any] | None, *, required
     measured = _version_key(value["version"])
     current = _version_key(version)
     if measured < current:
-        found.append(f"{path}: measured {label} {value['version']}, older than its version {version}; {rerun}")
+        message = f"{path}: measured {label} {value['version']}, older than its version {version}; {rerun}"
+        if required:
+            found.append(message)
+        elif warnings is not None:
+            warnings.append(f"{message}; historical record retained for a paused or unlisted candidate, not used for resource metadata")
     elif measured > current:
         found.append(f"{path}: measured {label} {value['version']}, newer than its version {version}")
     if value["leftoverProcesses"]:

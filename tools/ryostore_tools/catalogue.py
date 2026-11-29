@@ -57,6 +57,7 @@ class BuiltItem:
     registry_entry: dict[str, Any]
     # warnings for a plain build, errors with --check
     measurement_notes: tuple[str, ...] = ()
+    measurement_warnings: tuple[str, ...] = ()
 
 
 def json_bytes(value: object) -> bytes:
@@ -495,16 +496,17 @@ class _Item:
             if provided:
                 entry["provides"] = provided
         notes: list[str] = []
+        warnings: list[str] = []
         if shell_block is not None:
             measured = measurements.load(self.repo_root, item_id)
-            notes = measurements.problems(self.label, version, measured, required=listed and not paused)
+            notes = measurements.problems(self.label, version, measured, required=listed and not paused, warnings=warnings)
             if measured is not None and measured["version"] == version and listed:
                 entry["metadata"] = measurements.registry_metadata(measured)
             if shell_block.get("standaloneBar"):
                 entry.setdefault("metadata", {})["standaloneBar"] = True
             if shell_block.get("componentsOnly"):
                 entry.setdefault("metadata", {})["componentsOnly"] = True
-        return BuiltItem(self.category, item_id, self.directory, listed, manifest_raw, entry, tuple(notes)), problems
+        return BuiltItem(self.category, item_id, self.directory, listed, manifest_raw, entry, tuple(notes), tuple(warnings)), problems
 
 
 def load_item(repo_root: Path, category: str, item_dir: Path) -> BuiltItem:
@@ -523,8 +525,10 @@ def item_directories(repo_root: Path, category: str) -> list[Path]:
     )
 
 
-def generate_category(repo_root: Path, category: str, notes: list[str] | None = None) -> dict[Path, bytes]:
-    """Generated files for one category. Measurement problems go to `notes` when given."""
+def generate_category(
+    repo_root: Path, category: str, notes: list[str] | None = None, *, warnings: list[str] | None = None,
+) -> dict[Path, bytes]:
+    """Generated files for one category, with measurement problems and historical warnings."""
     if category not in CATEGORIES:
         raise CatalogueError(f"unknown category {category!r}")
     built: list[BuiltItem] = []
@@ -538,6 +542,8 @@ def generate_category(repo_root: Path, category: str, notes: list[str] | None = 
         raise CatalogueError("\n".join(errors))
     if notes is not None:
         notes.extend(note for item in built for note in item.measurement_notes)
+    if warnings is not None:
+        warnings.extend(note for item in built for note in item.measurement_warnings)
     outputs = {item.directory / "manifest.json": item.manifest_bytes for item in built}
     registry = {"schema": 1, category: [item.registry_entry for item in built if item.listed]}
     outputs[repo_root / category / "registry.json"] = json_bytes(registry)
@@ -559,17 +565,18 @@ def selected_categories(repo_root: Path, selectors: list[str]) -> list[str]:
 
 
 def build(repo_root: Path, selectors: list[str], *, check: bool, notes: list[str] | None = None) -> list[Path]:
-    """Validate and write generated files. Missing or stale measurements fail `check`; otherwise they
-    are appended to `notes` and the registry row goes without resource metadata."""
+    """Validate generated files and release measurements. Historical records for paused or
+    unlisted items remain warnings and supply no resource metadata."""
     for retired in ("barstyles", "profiles"):
         if (repo_root / retired).exists():
             raise CatalogueError(f"{retired}/ is retired; keep shell content in subshells/")
     outputs: dict[Path, bytes] = {}
     errors: list[str] = []
     measurement_notes: list[str] = []
+    measurement_warnings: list[str] = []
     for category in selected_categories(repo_root, selectors):
         try:
-            outputs.update(generate_category(repo_root, category, measurement_notes))
+            outputs.update(generate_category(repo_root, category, measurement_notes, warnings=measurement_warnings))
         except CatalogueError as error:
             errors.append(str(error))
     if not selectors:
@@ -582,6 +589,8 @@ def build(repo_root: Path, selectors: list[str], *, check: bool, notes: list[str
     if errors:
         raise CatalogueError("\n".join(errors))
     stale = sorted(path for path, expected in outputs.items() if not path.is_file() or path.read_bytes() != expected)
+    if notes is not None:
+        notes.extend(measurement_warnings)
     if check:
         problems = [
             f"{path.relative_to(repo_root)}: generated file is stale; run python3 tools/build.py" for path in stale

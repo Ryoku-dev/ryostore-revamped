@@ -156,7 +156,9 @@ palette = "bin/palette"
 
 ## Resource measurements
 
-Every listed subshell whose downloads are not paused has a committed record `measurements/<id>.json`, measured for its current `version`. `tools/build.py --check` fails when a record is missing, was measured for an older version, names an item that does not exist, or lists processes the item left running; a plain build prints the same as warnings and leaves `metadata` out of the row until the record is current. Unlisted items need none.
+Every listed subshell whose downloads are not paused has a committed record `measurements/<id>.json`, measured for its current `version`. `tools/build.py --check` fails when a downloadable listed item's record is missing or was measured for an older version. Paused or unlisted candidates may retain older records as historical evidence: the check reports a warning and publishes no resource tier or delta from those records. Removing a pause requires a current measurement.
+
+Malformed records, records for nonexistent items, records newer than their item's version, and leftover processes still fail the check. A plain build reports version and leftover-process problems as warnings. Unlisted items need no record.
 
 Records come from `tools/measure.py`, run inside a Ryoku desktop (a lab container, never a desktop someone is using) as the desktop user; [review.md](review.md#measuring-items) has the command. It selects Orpheus, then each installed item, with `ryoku-shell barstyle <id>`, waits until `shells.json` reports it active and in use, settles (90 s), and samples the `qs -c shell` process and its helper processes for a window (60 s): PSS from `smaps_rollup`, GPU memory (VRAM + GTT) from the DRM fdinfo, CPU from utime + stime, wakeups from context switches, and launches, the processes that appear under the shell or the daemon. Ten seconds after switching to the next item it lists every process the previous one started that is still running.
 
