@@ -403,7 +403,7 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "47a476850acfe2f28740877d98a489d52dbc2d04e72360fafc409bef62f0306f",
+      "manifestSha256": "8701a4bff0ffc6b7219c112ca0db8512a363bb4a815e11e85acef7890cfae972",
       "metadata": {
         "standaloneBar": true
       },
@@ -437,7 +437,7 @@
         "desktop-widgets"
       ],
       "upstream": "https://github.com/ilyamiro/serpantinum",
-      "version": "1.1.2"
+      "version": "1.1.3"
     },
     {
       "accent": "#c4746e",
@@ -447,7 +447,7 @@
       "downloadPaused": true,
       "id": "qsbar",
       "manifest": "manifest.json",
-      "manifestSha256": "9d869fc51cc24bf7146408a8d8526eb1349c1facd45da62118e74da7dd93ff0f",
+      "manifestSha256": "4707183f2e7be1c8de2216bb1234f80d714a7afe8a83ebff8441e4ce974b0070",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
@@ -471,7 +471,7 @@
         "panels"
       ],
       "upstream": "https://github.com/HANCORE-linux/quickshell-dots",
-      "version": "1.1.1"
+      "version": "1.1.2"
     },
     {
       "accent": "#5b9bff",

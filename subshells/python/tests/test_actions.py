@@ -9,7 +9,7 @@ QML = Path(__file__).resolve().parents[1] / "qml"
 
 class ActionRouting(unittest.TestCase):
     def test_visual_controls_use_valid_in_process_commands(self):
-        targets = {"", "guide", "settings", "network", "volume", "calendar", "music", "system", "notifications", "launcher", "clipboard", "applauncher"}
+        targets = {"", "guide", "settings", "network", "volume", "calendar", "music", "system", "notifications", "launcher", "clipboard", "applauncher", "agents"}
         checked = 0
         for path in QML.rglob("*.qml"):
             source = path.read_text()

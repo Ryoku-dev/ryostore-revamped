@@ -30,7 +30,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "9c59c422c0f0145c3513e4d35db33bcd16dddba60164ff2ed3f54a79fcd8a8e9",
+      "sha256": "ab1ad731e19110025ed64a11041537966c91b30546749d91e69dc095f9eaa74a",
       "size": 1059,
       "source": "item.toml"
     },
@@ -78,8 +78,8 @@
       "destination": "qml/Theme.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "611a39b25cbf4c3f76d477a4943f76b5965d53e1e1fbe7cc6345218a9281ad63",
-      "size": 161718,
+      "sha256": "3eea3889d0d0c5e7a3eb27e0b0df74f57b2bc79cca89eb7eb2c8812b9bbfc228",
+      "size": 163865,
       "source": "qml/Theme.qml"
     },
     {
@@ -230,8 +230,8 @@
       "destination": "qml/controlcenter/ControlCenter.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "423e80ffc12a28cfff74b5b76139f71f0302cbf2d6bc80d6d69f9595a7baa2ba",
-      "size": 17388,
+      "sha256": "a8cb49cd26f78ca872a4ef7176ec595af669c8d98a3a390d268e074c59c60a2b",
+      "size": 17405,
       "source": "qml/controlcenter/ControlCenter.qml"
     },
     {
@@ -257,6 +257,14 @@
       "sha256": "f14c63c7122842a8c751a75b5c86a34b644a5a8eb06a5cc899d73901090a0345",
       "size": 4174,
       "source": "qml/controlcenter/kit/BarSilhouette.qml"
+    },
+    {
+      "destination": "qml/controlcenter/kit/CcGlyphTile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2f2b03f5b1a8fcd6b1483177c081feb2a75949d86f91c6208395e3156b6a7d13",
+      "size": 1360,
+      "source": "qml/controlcenter/kit/CcGlyphTile.qml"
     },
     {
       "destination": "qml/controlcenter/kit/CcScrollRail.qml",
@@ -294,16 +302,24 @@
       "destination": "qml/controlcenter/kit/CcWidgetList.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8993bc92e121941d3ed76cf50d7bfea2fbc5e485f179fd4501ca7fa654007d50",
-      "size": 21164,
+      "sha256": "818f12155a0a5fdef56877fec952103b2336d0d7e4b0922599979f1293ef8eeb",
+      "size": 22298,
       "source": "qml/controlcenter/kit/CcWidgetList.qml"
+    },
+    {
+      "destination": "qml/controlcenter/kit/CcWorkspaceIconPicker.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e88185ff2e3680fd7392b6b2590ad0ad5ddb1f6dcb471d57c4f93ec1e2f74cdf",
+      "size": 4643,
+      "source": "qml/controlcenter/kit/CcWorkspaceIconPicker.qml"
     },
     {
       "destination": "qml/controlcenter/kit/CcWorkspacePreview.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fb78919e54598ef8866bf275cd1f9c75e066ba8d1f60b038f2155bafb60f0998",
-      "size": 9732,
+      "sha256": "f737c256afd60a07a5b9af4347b4bff674533ddf7f16da38746d8be9c8ca3a6f",
+      "size": 10875,
       "source": "qml/controlcenter/kit/CcWorkspacePreview.qml"
     },
     {
@@ -326,8 +342,8 @@
       "destination": "qml/controlcenter/kit/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "1fc034527aa2403186be01cbd794078fc8e6d575d22eb6cdbbb6683128cc8c9d",
-      "size": 232,
+      "sha256": "24e7d0d24e93b08723e509835af64907a1bc7108864bfd91962c99ea0ecee1c3",
+      "size": 308,
       "source": "qml/controlcenter/kit/qmldir"
     },
     {
@@ -438,8 +454,8 @@
       "destination": "qml/core/widgets.json",
       "install": true,
       "mode": "0644",
-      "sha256": "d39e58d3a950beb7126b46b7d8156d8fb138e81424435d9cc52d43e2bbe48042",
-      "size": 3223,
+      "sha256": "9ae8328656f8f0c1a77c92c5d39a46c2d94038abada57bfe0efff2190c69eabc",
+      "size": 3232,
       "source": "qml/core/widgets.json"
     },
     {
@@ -630,8 +646,8 @@
       "destination": "qml/modules/MprisSelect.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "acb2731fb2550ce15dd65ed1a32030caac0493f9914ec188f6c120605ace805b",
-      "size": 1713,
+      "sha256": "15b350710bfd821ffb62118b1640810ca9711b9f6a45fa72b5be1aacf340e102",
+      "size": 2696,
       "source": "qml/modules/MprisSelect.qml"
     },
     {
@@ -686,8 +702,8 @@
       "destination": "qml/modules/ParticleStream.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5256c97feb303d7c1db2235e4beae53b1c8536533074c136af7cef673367574d",
-      "size": 121464,
+      "sha256": "9bf18bbcbb53a28695ec12f7417c0331680c462b473f8b1d1134cc76b50f3c62",
+      "size": 121484,
       "source": "qml/modules/ParticleStream.qml"
     },
     {
@@ -822,8 +838,8 @@
       "destination": "qml/modules/WorkspaceWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "df0bbc284fa7442934efcd40bcd368204fd57505f0830e9406326d01380f4b0a",
-      "size": 28199,
+      "sha256": "ec8524b2ea1eb980bc069fb0a0e921e59691d5cfb74215ede376c98983a02569",
+      "size": 29469,
       "source": "qml/modules/WorkspaceWidget.qml"
     },
     {
@@ -990,8 +1006,8 @@
       "destination": "qml/panels/NotificationPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "895384da6d9bdc475b786cce34bd6f50dc4be88bb5912bcc7338b0f620424af6",
-      "size": 16545,
+      "sha256": "473989455764874fea8f50205f03bf12457df4c71389fce60988381fbc1c0321",
+      "size": 17368,
       "source": "qml/panels/NotificationPanel.qml"
     },
     {
@@ -1259,5 +1275,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.1.1"
+  "version": "1.1.2"
 }
