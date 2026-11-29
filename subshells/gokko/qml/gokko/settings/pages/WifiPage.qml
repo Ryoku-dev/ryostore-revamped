@@ -24,6 +24,23 @@ Column {
     readonly property var prefsWindow: navigation
     readonly property var macWm: controller.refMacWm
     property string ethInfo: ""
+    property string confirmForgetUuid: ""
+    readonly property var savedNets: root.bar ? root.bar.wifiSaved : []
+    function liveNetFor(saved) {
+        var nets = root.bar ? root.bar.wifiNets : [];
+        for (var i = 0; i < nets.length; i++) {
+            if (nets[i].ssid === saved.ssid)
+                return nets[i];
+        }
+        return null;
+    }
+    function isSavedSsid(ssid) {
+        for (var i = 0; i < savedNets.length; i++) {
+            if (savedNets[i].ssid === ssid)
+                return true;
+        }
+        return false;
+    }
     readonly property var eth: {
         var f = ethInfo.split("\t");
         return f.length >= 2 ? {
@@ -41,6 +58,12 @@ Column {
             root.bar.scanWifi();
 
         ethProc.running = true;
+    }
+
+    Timer {
+        id: wifiConfirmReset
+        interval: 4000
+        onTriggered: wifiPane.confirmForgetUuid = ""
     }
 
     Timer {
@@ -131,7 +154,7 @@ Column {
         controller: prefsWindow.controller
         t: pal
         header: true
-        text: I18n.tr("Known Networks & Other Networks")
+        text: I18n.tr("Nearby Networks")
         visible: root.bar && root.bar.wifiOn
     }
 
@@ -145,21 +168,23 @@ Column {
 
             delegate: SRow {
                 required property var modelData
+                readonly property bool saved: modelData.saved || wifiPane.isSavedSsid(modelData.ssid)
 
                 controller: prefsWindow.controller
                 t: pal
                 title: modelData.ssid + (modelData.inUse ? "  ✓" : "")
-                subtitle: (modelData.secure ? I18n.tr("Secured") : I18n.tr("Open")) + (modelData.saved ? I18n.tr(" · Saved") : "") + " · " + modelData.signal + "%"
+                subtitle: (modelData.secure ? I18n.tr("Secured") : I18n.tr("Open")) + (saved ? I18n.tr(" · Saved") : "") + " · " + modelData.signal + "%"
 
                 SButton {
                     controller: prefsWindow.controller
                     t: pal
-                    text: modelData.inUse ? I18n.tr("Connected") : (modelData.saved || !modelData.secure ? I18n.tr("Connect") : I18n.tr("Join…"))
+                    text: modelData.inUse ? I18n.tr("Connected") : (saved || !modelData.secure ? I18n.tr("Connect") : I18n.tr("Join…"))
+                    enabled: !(root.bar && root.bar.wifiBusy !== "")
                     onClicked: {
                         if (modelData.inUse)
                             return ;
 
-                        if (modelData.saved || !modelData.secure) {
+                        if (saved || !modelData.secure) {
                             root.bar.connectWifi(modelData.ssid, "");
                         } else {
                             prefsWindow.visible = false;
@@ -186,6 +211,112 @@ Column {
                     root.bar.scanWifi();
                 }
             }
+        }
+
+    }
+
+    SLabel {
+        controller: prefsWindow.controller
+        t: pal
+        color: pal.danger
+        text: root.bar ? root.bar.wifiError : ""
+        visible: root.bar && root.bar.wifiError !== ""
+    }
+
+    SLabel {
+        controller: prefsWindow.controller
+        t: pal
+        header: true
+        text: I18n.tr("Known Networks")
+        visible: wifiPane.savedNets.length > 0
+    }
+
+    SCard {
+        controller: prefsWindow.controller
+        t: pal
+        visible: wifiPane.savedNets.length > 0
+
+        Repeater {
+            model: wifiPane.savedNets
+
+            delegate: SRow {
+                required property var modelData
+                readonly property var liveNet: wifiPane.liveNetFor(modelData)
+                readonly property bool forgetting: root.bar && root.bar.wifiForgetBusy === modelData.uuid
+                readonly property bool confirming: !forgetting && wifiPane.confirmForgetUuid === modelData.uuid
+
+                controller: prefsWindow.controller
+                t: pal
+                title: modelData.name + (modelData.active ? "  ✓" : "")
+                subtitle: forgetting ? I18n.tr("Forgetting\u2026")
+                          : (confirming ? I18n.tr("Remove saved network and password?")
+                             : ((modelData.ssid && modelData.ssid !== modelData.name ? modelData.ssid + " · " : "")
+                                + (modelData.active ? I18n.tr("Connected")
+                                   : (liveNet ? I18n.tr("In range · ") + liveNet.signal + "%" : I18n.tr("Out of range")))))
+
+                Row {
+                    spacing: 6
+
+                    SButton {
+                        controller: prefsWindow.controller
+                        t: pal
+                        visible: !confirming && modelData.active
+                        text: I18n.tr("Disconnect")
+                        onClicked: if (root.bar) root.bar.disconnectWifi(modelData.uuid)
+                    }
+
+                    SButton {
+                        controller: prefsWindow.controller
+                        t: pal
+                        visible: !confirming && !modelData.active && liveNet !== null
+                        text: I18n.tr("Connect")
+                        enabled: !(root.bar && root.bar.wifiBusy !== "")
+                        onClicked: if (root.bar) root.bar.connectSavedWifi(modelData.uuid, modelData.ssid || modelData.name)
+                    }
+
+                    SButton {
+                        controller: prefsWindow.controller
+                        t: pal
+                        visible: !confirming
+                        destructive: true
+                        text: I18n.tr("Forget")
+                        enabled: !(root.bar && root.bar.wifiForgetBusy !== "")
+                        onClicked: {
+                            wifiPane.confirmForgetUuid = modelData.uuid;
+                            wifiConfirmReset.restart();
+                        }
+                    }
+
+                    SButton {
+                        controller: prefsWindow.controller
+                        t: pal
+                        visible: confirming
+                        text: I18n.tr("Cancel")
+                        onClicked: {
+                            wifiPane.confirmForgetUuid = "";
+                            wifiConfirmReset.stop();
+                        }
+                    }
+
+                    SButton {
+                        controller: prefsWindow.controller
+                        t: pal
+                        visible: confirming
+                        filledDestructive: true
+                        text: I18n.tr("Confirm")
+                        enabled: !(root.bar && root.bar.wifiForgetBusy !== "")
+                        onClicked: {
+                            wifiPane.confirmForgetUuid = "";
+                            wifiConfirmReset.stop();
+                            if (root.bar)
+                                root.bar.forgetWifi(modelData.uuid);
+                        }
+                    }
+
+                }
+
+            }
+
         }
 
     }

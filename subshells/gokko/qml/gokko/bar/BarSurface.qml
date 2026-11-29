@@ -4178,7 +4178,12 @@ PanelWindow {
                     controller: view.controller
                     clickable: true
                     on: root.wifiOn
-                    onClicked: root.toggleWifi()
+                    onClicked: {
+                        root.wifiError = "";
+                        root.scanWifi();
+                        root.refreshConnections();
+                        ui.ccPage = "wifi";
+                    }
                     t: ccPal
                     gx: ccg
 
@@ -4192,19 +4197,6 @@ PanelWindow {
                         kind: "wifi"
                         level: root.wifiOn ? (root.wifiLevel || 3) : 3
                         on: root.wifiOn
-                    }
-
-                    MouseArea {
-                        // only the arrow end opens the Wi-Fi page inside the Control Center; the rest of the tile switches Wi-Fi on / off
-                        x: parent.width - 48
-                        width: 48
-                        height: parent.height
-                        onClicked: {
-                            root.wifiError = "";
-                            root.scanWifi();
-                            root.refreshConnections();
-                            ui.ccPage = "wifi";
-                        }
                     }
 
                     Column {
@@ -4251,7 +4243,12 @@ PanelWindow {
                     controller: view.controller
                     clickable: true
                     on: root.btOn
-                    onClicked: root.toggleBt()
+                    onClicked: {
+                        root.btError = "";
+                        root.scanBt();
+                        root.refreshBt();
+                        ui.ccPage = "bt";
+                    }
                     t: ccPal
                     gx: ccg
 
@@ -4264,20 +4261,6 @@ PanelWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         kind: "bluetooth"
                         on: root.btOn
-                    }
-
-                    MouseArea {
-                        visible: btTile.wide
-                        // only the arrow end opens the Bluetooth page inside the Control Center; the rest of the tile switches Bluetooth on / off
-                        x: parent.width - 48
-                        width: 48
-                        height: parent.height
-                        onClicked: {
-                            root.btError = "";
-                            root.scanBt();
-                            root.refreshBt();
-                            ui.ccPage = "bt";
-                        }
                     }
 
                     Column {
