@@ -59,6 +59,22 @@
       "source": "bin/resolve-wallpaper.sh"
     },
     {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a76841d0b2671e641cff525d610d3c7b671188b7a5a05d2a1e60d84b488fb28a",
+      "size": 3465,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "70221b1e162750392de44193c92803df125098b8c15d481e01bb973f0a621619",
+      "size": 5632,
+      "source": "data/keybindings.json"
+    },
+    {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",

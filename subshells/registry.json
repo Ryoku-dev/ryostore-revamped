@@ -116,7 +116,7 @@
       "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "97a51e0aed018a7413d370048210e6b2cb466e9a771b62dd1aee7e06f7e2b5de",
+      "manifestSha256": "d7b3f07ba75ca986d9dd4250db876a24a392fb758f7ca10235b74e40fe49ca1c",
       "metadata": {
         "standaloneBar": true
       },
@@ -447,7 +447,7 @@
       "downloadPaused": true,
       "id": "qsbar",
       "manifest": "manifest.json",
-      "manifestSha256": "4707183f2e7be1c8de2216bb1234f80d714a7afe8a83ebff8441e4ce974b0070",
+      "manifestSha256": "e6d2250412f428a73e6594c8f9df7612c9a67009d4a93ffdc05c3fd0bd1d8fbd",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
