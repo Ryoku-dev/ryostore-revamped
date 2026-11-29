@@ -10,6 +10,7 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/ite
 |---|---|
 | `subshells/<id>/` | one folder per item, with its real bar, dock, launcher, widgets and extras |
 | `subshells/registry.json` | the single generated catalogue |
+| `rices/`, `notifications/`, `clipboard/`, `quick-settings/`, `ryogami/` | reserved for future content; empty apart from Git placeholders |
 | `templates/subshell/` | the one starter; `--bar-only` keeps only its independent bar |
 | `schema/item.schema.json` | schema for item metadata |
 | `tools/build.py` | validates items, writes manifests and registries; `--check` fails when stale or when a measurement is missing |
