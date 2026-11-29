@@ -10,8 +10,7 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/ite
 |---|---|
 | `subshells/<id>/` | one folder per item, with its real bar, dock, launcher, widgets and extras |
 | `subshells/registry.json` | the single generated catalogue |
-| `rices/`, `notifications/`, `clipboard/`, `quick-settings/`, `ryogami/` | reserved for future content; empty apart from Git placeholders |
-| `desktop-widgets/` | reserved for standalone desktop widgets, separate from subshell widget sets; empty apart from its Git placeholder |
+| `customization/` | reserved categories for future customization content; empty apart from Git placeholders |
 | `templates/subshell/` | the one starter; `--bar-only` keeps only its independent bar |
 | `schema/item.schema.json` | schema for item metadata |
 | `tools/build.py` | validates items, writes manifests and registries; `--check` fails when stale or when a measurement is missing |
@@ -26,6 +25,21 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/ite
 | `tests/` | tests for the tooling |
 | `docs/` | [items.md](docs/items.md) (`item.toml` and folder layout), [shells.md](docs/shells.md) (component contracts), [paths.md](docs/paths.md), [review.md](docs/review.md), [host-a-store.md](docs/host-a-store.md) (hosting a store users can add) |
 | `.github/workflows/check.yml` | the one CI check; item-owned workflows are named `<id>-*.yml` |
+
+The reserved customization categories share one parent:
+
+```text
+customization/
+├── clipboard/
+├── desktop-widgets/
+├── notifications/
+├── quick-settings/
+├── rices/
+└── ryogami/
+```
+
+`customization/desktop-widgets/` is for standalone desktop widgets. Widgets
+provided by a subshell stay inside that subshell's item folder.
 
 ## One item, independent parts
 
