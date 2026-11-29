@@ -5,7 +5,7 @@ import Quickshell.Io
 import shell.services as Ryoku
 
 // Python's settings live in the `python` key of ~/.config/ryoku/shell.json,
-// the same namespaced per-style store every Ryoku bar style uses. The shell
+// shared by the subshell and each independent component. The shell
 // daemon is the one writer of shell.json, so every write here goes over its
 // control socket as `settings.patch`; reads come from the shell's live Config
 // singleton and retune on every frame it publishes. The serpantinum section

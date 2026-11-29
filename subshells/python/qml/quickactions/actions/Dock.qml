@@ -124,7 +124,7 @@ Item {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             Ryoku.Dock.activate(modelData);
-                            Quickshell.execDetached(["bash", Caching.scriptsPath + "/qs_manager.sh", "close"]);
+                            Runtime.command("close", "", "");
                         }
                     }
                 }

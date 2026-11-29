@@ -1,39 +1,28 @@
 pragma ComponentBehavior: Bound
 
+import stage.modules.common as PlatformTime
 import QtQuick
 import Quickshell
 import shell.services as HostServices
-import Quickshell.Io
-import "modules/common"
-import "modules/ii/bar"
-import "modules/ii/dynamicIsland"
-import "modules/ii/dynamicIsland/core"
-import "modules/ii/sidebarPolicies"
-import "modules/ii/sidebarDashboard"
-import "modules/ii/onScreenDisplay"
-import "modules/ii/onScreenDisplay/minimalist"
-import "modules/ii/notificationPopup"
-import "modules/ii/sessionScreen"
-import "modules/ii/mediaControls"
-import "modules/ii/bluetoothConnectionPopup"
-import "modules/ii/bluetoothPairing"
-import "modules/ii/modeFlashPopup"
-import "modules/ii/alarmRingingPopup"
-import "modules/ii/timerAlertPopup"
-import "modules/ii/reminderAlertPopup"
-import "modules/ii/polkit"
-import "modules/ii/screenCorners"
-import "modules/ii/wrappedFrame"
-import "modules/ii/modes"
-import "modules/ii/verticalBar"
-import "modules/ii/phoneControls"
-import "modules/common/panels/windowSwitcher"
-import "modules/settings"
-import "services"
+import "shared/common"
+import "bar/island/core"
+import "extras/sidebarPolicies"
+import "extras/sidebarDashboard"
+import "extras/sessionScreen"
+import "extras/mediaControls"
+import "extras/bluetoothConnectionPopup"
+import "extras/bluetoothPairing"
+import "extras/modeFlashPopup"
+import "extras/alarmRingingPopup"
+import "extras/timerAlertPopup"
+import "extras/polkit"
+import "extras/screenCorners"
+import "extras/wrappedFrame"
+import "extras/modes"
+import "shared/common/panels/windowSwitcher"
+import "shared/services"
+import "shared"
 
-// Entry point, loaded by Ryoku Frame.qml once per monitor with modelData set
-// to the screen. Surfaces that resolve their own screen (island, sidebars,
-// OSD, toasts, session) are instantiated here per screen// family did per screen.
 Scope {
     id: scene
 
@@ -41,37 +30,14 @@ Scope {
 
     readonly property bool usingWrappedFrame: Config.options.appearance.fakeScreenRounding === 3
 
-    Loader {
-        active: !BarPlacement.vertical
-        sourceComponent: Bar { screen: scene.modelData }
+    Component.onCompleted: {
+        Runtime.subshellUsers++;
+        Qt.callLater(scene.syncWallpaperPath);
     }
-
-    Loader {
-        active: BarPlacement.vertical
-        sourceComponent: VerticalBar {}
-    }
-
-    Loader {
-        active: IslandPolicy.enabled
-        sourceComponent: DynamicIsland {}
-    }
+    Component.onDestruction: Qt.callLater(() => Runtime.subshellUsers--)
 
     SidebarPolicies {}
     SidebarDashboard {}
-
-    Loader {
-        active: !(Config.options.osd.style === "minimalist" || Config.options.osd.style === "material")
-        sourceComponent: OnScreenDisplay {}
-    }
-    Loader {
-        active: Config.options.osd.style === "minimalist" || Config.options.osd.style === "material"
-        sourceComponent: MinimalistOsd {}
-    }
-
-    Loader {
-        active: !IslandPolicy.ownsNotifications
-        sourceComponent: NotificationPopup {}
-    }
 
     SessionScreen {}
     MediaControls {}
@@ -86,15 +52,12 @@ Scope {
         sourceComponent: ModeFlashPopup {}
     }
     Loader {
-        active: AlarmService.ringingAlarmIndex !== -1 && Config.options.time.alarms.useFullscreenPopup
+        active: AlarmService.ringingAlarmIndex !== -1 && PlatformTime.Config.options.time.alarms.useFullscreenPopup
         sourceComponent: AlarmRingingPopup {}
     }
     Loader {
-        active: TimerService.alert !== null
+        active: TimerAlerts.alert !== null
         sourceComponent: TimerAlertPopup {}
-    }
-    Loader {
-        active: false // ReminderAlertPopup: reminders service is not part of this port yet
     }
     ScreenCorners {}
 
@@ -109,17 +72,6 @@ Scope {
     }
     WindowSwitcherPanel {}
     WindowSwitcherPeek {}
-    // Phone floating-window controls return with the phone suite (KDE Connect
-    // based) in a later wave.
-
-    // Settings is a single FloatingWindow on the primary screen.
-    Loader {
-        active: scene.modelData !== null && scene.modelData.name !== undefined
-            && scene.modelData.name === (Quickshell.screens[0]?.name ?? "")
-            && (GlobalStates.settingsOpen || GlobalStates.settingsPendingPageName !== "")
-        sourceComponent: SettingsWindow {}
-    }
-
     // background.wallpaperPath follows the host Session wallpaper (used by
     // the sidebar banner and search previews).
     function syncWallpaperPath() {
@@ -127,19 +79,9 @@ Scope {
         if (live !== "" && Config.ready && Config.options.background.wallpaperPath !== live)
             Config.options.background.wallpaperPath = live;
     }
-    Component.onCompleted: Qt.callLater(scene.syncWallpaperPath)
     Connections {
         target: HostServices.Session
         function onWallpaperChanged() { scene.syncWallpaperPath(); }
     }
 
-    // Handoff for Ryoku Hub > Bar Studio.
-    IpcHandler {
-        target: "imi"
-        function open(): void { GlobalStates.openSettings(); }
-        function toggle(): void { GlobalStates.editMode = !GlobalStates.editMode; }
-        function openSettings(): void {
-            GlobalStates.openSettings();
-        }
-    }
 }

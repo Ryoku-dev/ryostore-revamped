@@ -37,23 +37,30 @@
       "accent": "#9db4fd",
       "author": "aethctl",
       "description": "macOS-inspired Ryoku subshell with Control Center, Dock and desktop widgets.",
+      "downloadPauseReason": "Gokko component migration is awaiting runtime measurements and owner testing.",
+      "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "560dade43de980f8bf7c2b551c96557b490de4010ebec658310bf3e7ddb76d1f",
+      "manifestSha256": "52ccee2cbeb0d07ffb9794223c18924993ac48542e3ebfd5d6ac11587d73ff0d",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.33,
-          "gpuMB": 112.3,
-          "launchesPerMin": 556.0,
-          "pssMB": 46.2,
-          "wakeupsPerSec": 15.3
-        },
-        "resourceTier": "heavy"
+        "standaloneBar": true
       },
       "name": "Gokko",
       "path": "subshells/gokko",
       "preview": "preview.webp",
-      "screenshots": [],
+      "provides": {
+        "dock": [
+          "gokko-dock"
+        ],
+        "launcher": [
+          "gokko-spotlight"
+        ]
+      },
+      "screenshots": [
+        "screenshots/subshell/desktop.png",
+        "screenshots/subshell/control-center.png",
+        "screenshots/subshell/widgets.png"
+      ],
       "summary": "macOS-inspired Liquid Glass subshell",
       "surface": "#19171f",
       "tags": [
@@ -65,33 +72,38 @@
         "widgets"
       ],
       "upstream": "https://github.com/0-ss/MacShell",
-      "version": "0.3.5"
+      "version": "0.4.0"
     },
     {
       "accent": "#9ecaff",
       "author": "dodo986",
       "description": "A full-desktop Material 3 shell: island bar with edit mode, dynamic island, sidebars, on-screen display, notification banners, session screen and vertical bar. Colors from the shell matugen palette, compositor state through the host facade.",
+      "downloadPauseReason": "Imi component migration awaits fresh resource measurements and owner acceptance after isolated native testing.",
+      "downloadPaused": true,
       "id": "imi",
       "manifest": "manifest.json",
-      "manifestSha256": "8a87be55473272d19642bc50c645dbe8750ce97c5ed933156eb3e7e45e82ebcc",
+      "manifestSha256": "d5ce5a36049384fb2d0855c73496423a2ec2fd620f2b4419a2c1fd8180f2ed6b",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 0.07,
-          "gpuMB": 5.8,
-          "launchesPerMin": 22.0,
-          "pssMB": 175.1,
-          "wakeupsPerSec": 6.6
-        },
-        "resourceTier": "heavy"
+        "standaloneBar": true
       },
       "name": "Imi",
       "path": "subshells/imi",
       "preview": "preview.webp",
+      "provides": {
+        "dock": [
+          "ii"
+        ]
+      },
       "requiresQmlModules": [
         "org.kde.syntaxhighlighting"
       ],
-      "screenshots": [],
-      "summary": "Imi: full-desktop shell style",
+      "screenshots": [
+        "screenshots/subshell/desktop.webp",
+        "screenshots/subshell/dashboard.webp",
+        "screenshots/subshell/session.webp",
+        "screenshots/subshell/settings.webp"
+      ],
+      "summary": "Imi's complete desktop, with an independent bar and dock",
       "surface": "#141318",
       "tags": [
         "top",
@@ -103,7 +115,7 @@
         "vertical"
       ],
       "upstream": "https://github.com/ryoku-dev/ryostore/tree/main/barstyles/imi",
-      "version": "2.0.2",
+      "version": "2.1.0",
       "windowManager": "hyprland",
       "windowManagerReason": "Imi drives Hyprland directly (hyprctl and Quickshell.Hyprland) for keyboard layouts, popups, workspaces and settings."
     },
@@ -111,18 +123,13 @@
       "accent": "#cba6f7",
       "author": "ilyamiro, Ryoku Team",
       "description": "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services.",
+      "downloadPauseReason": "Python component migration awaits fresh resource measurements and owner testing.",
+      "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "a2c06369df50fd3e59e07ca916c51936707073e220667845cc6c8be44384f154",
+      "manifestSha256": "4ae2bd1ba83aafb831c429d1bb5e84610ca9e9ae51b6c16dd49444ca43be7966",
       "metadata": {
-        "resourceDelta": {
-          "cpuPct": 2.1,
-          "gpuMB": -3.2,
-          "launchesPerMin": -3.0,
-          "pssMB": 66.4,
-          "wakeupsPerSec": 312.8
-        },
-        "resourceTier": "heavy"
+        "standaloneBar": true
       },
       "name": "Python",
       "path": "subshells/python",
@@ -138,7 +145,12 @@
           "python"
         ]
       },
-      "screenshots": [],
+      "screenshots": [
+        "screenshots/subshell/desktop.png",
+        "screenshots/subshell/quick-actions.png",
+        "screenshots/subshell/launcher.png",
+        "screenshots/subshell/settings.png"
+      ],
       "summary": "Serpantinum's complete shell look, adapted for Ryoku",
       "surface": "#1e1e2e",
       "tags": [
@@ -149,7 +161,7 @@
         "desktop-widgets"
       ],
       "upstream": "https://github.com/ilyamiro/serpantinum",
-      "version": "1.0.5"
+      "version": "1.1.0"
     },
     {
       "accent": "#a2c9fd",

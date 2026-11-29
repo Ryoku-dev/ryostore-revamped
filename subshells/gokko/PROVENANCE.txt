@@ -2,7 +2,9 @@ Ryoku Gokko integration: aethctl
 Based on: https://github.com/0-ss/MacShell
 Pinned starting revision: d4f8500c41577ab7d056470a7931392786ed0300
 Upstream work, shaders and assets retain their original attribution.
-Ryoku core integration is maintained separately from this Store barstyle.
+Ryoku core integration is maintained separately from this Store subshell.
+Screenshots: captured from this organized Gokko candidate on a private 1920x1080 desktop. Standalone images load only their matching entry and use direct grim region capture. Original neutral backdrop: tests/capture-wallpaper.svg. No mockups or compositing. Cover preview.webp is an encoded copy of the full desktop capture. See tests/README.md for reproduction and capture-runtime compatibility.
+0.4.0: separates full-bundle extras, bar, dock and Spotlight entrypoints; organizes models, views, settings pages, helpers and assets within one Store package. Shared settings have one writer. Optional icon activation never installs dependencies. Awaiting owner acceptance and fresh resource measurements.
 Niri output snapshot reference: MacShell 1.0.5 (bef9fc4d20cedd570c1a9a9fb72f548fe4571936)
 0.3.3: the menu-bar magnifier delegates to Ryoku's selected launcher; the old Spotlight UI now ships separately as a launcher.
 0.3.2: the bar's system tray now renders the daemon-owned shell.services Tray frame and the native BarKit tray menu (same lifecycle as Ricelin/Obi/Nacre) instead of Quickshell's SystemTray. Closed apps disappear from the bar instead of piling up as duplicates, and a restarted app can reappear. Native left/right click and scroll are kept; the custom glass tray popover and the unsupported middle-click secondary activation were removed.

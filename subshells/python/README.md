@@ -8,20 +8,93 @@ The port tracks Serpantinum 2.3.1 at commit `3619689`, plus the media module's h
 
 The media module carries Serpantinum's later **Hide when nothing is playing** option (`python.bar.mediaHideWhenIdle`, upstream `b4e470a`). Ryoku adds two more under the same guide cards: **Fit to the track** (`mediaFitWidth`) sizes the title area to the longer of the title and second line, capped at the module's width, and the visualizer's **Hide when nothing is playing** (`visHideWhenIdle`) removes it from the bar and stops its audio feed while no player is active. All three default off. Album art for a player other than the active one comes only from a local file (`Music.coverFor`), never a web URL.
 
-## Layout
+## Component boundaries
 
-- `qml/Scene.qml` is the subshell entry point; `qml/Main.qml` is the full-screen window its panels open in.
-- `qml/launcher/` is the Python launcher contribution (`Main.qml`, `Preview.qml`).
-- `qml/dock/Dock.qml` is the Python dock contribution; `PythonDock.qml` is the dock itself. Its behaviour options (floating, on top, exclusive, smart auto-hide, scaling, scrolling) are in the guide's Dock tab and live in `shell.json` under `dock.python`.
-- `qml/desktop/` holds the desktop faces: `roster.json` lists them, `Widget.qml` is the component the desktop host creates per face, and `options/<Prefix>Options.qml` is each face's options page.
-- `qml/desktop/components/` are copies of Ryoku's desktop menu controls, used by the option pages.
-- `qml/assets/`, `qml/scripts/`, `qml/watchers/` and the remaining QML folders belong to the unpacked item and are resolved from its own location.
+The full subshell is recorded as `subshell = "python"`; its independently
+selected bar is `barStyle = "python"`. Applying the full preset chooses the
+Python dock and launcher too. Their existing ids remain `python`, so existing
+independent selections survive this reorganization.
+
+`Scene.qml` owns only full-subshell extras: the policy prompt and optional quick
+action rail. `bar/Main.qml` owns the bars, notifications, OSD and bar popouts.
+The dock and launcher start independently and acquire only their own runtime
+role. `singletons/system/Runtime.qml` manages those roles, one dock menu across
+all dock hosts, lazy panel actions and settings accessible from every part.
+The panel host does not load at startup for a standalone dock or launcher.
+Settings keeps Python's theme radius for its surface, clipped content and input
+region, including when it opens as a standalone window.
+
+The bar's panels, launcher and dock share settings and services, not one
+another's surfaces. The panel-to-bar state is a direct reactive binding;
+no shell subprocess or temporary-file watcher is needed. The public IPC target
+is `python` (`settings`, `command`); the internal panel host uses
+`python-panels`. The bar's launcher action still opens Ryoku's selected launcher.
+
+## Folder tree
+
+```text
+python/
+├── item.toml                 # public entries, preset, ownership, previews
+├── manifest.json             # generated file hashes
+├── README.md, NOTICE, LICENSE
+├── preview.webp
+├── qml/
+│   ├── Scene.qml             # full-subshell extras only
+│   ├── qmldir                # shared component and service exports
+│   ├── bar/
+│   │   ├── Main.qml          # independent bar entry
+│   │   ├── Bar.qml, TopBar.qml, SideBar.qml
+│   │   ├── Popouts.qml       # bar-only OSD, tray and music popouts
+│   │   └── faces/            # bar module designs
+│   ├── dock/
+│   │   ├── Main.qml          # independent dock entry
+│   │   ├── PythonDock.qml    # dock rendering and interactions
+│   │   └── AppMenu.qml       # dock's own application menu
+│   ├── launcher/
+│   │   ├── Main.qml          # independent show/hide/toggle contract
+│   │   ├── LauncherSurface.qml, Preview.qml
+│   │   ├── actions.js        # launcher action descriptions
+│   │   └── …                 # search, results and emoji controls
+│   ├── panels/
+│   │   ├── Host.qml          # lazy morphing panel host
+│   │   └── layouts.js        # panel geometry and payload paths
+│   ├── guide/                # settings window, tabs and focused sections
+│   ├── polkit/               # full-subshell policy prompt
+│   ├── quickactions/         # full-subshell quick-action rail and modules
+│   ├── desktop/              # independent widget adapter, roster, options
+│   ├── singletons/           # shared services, organized by concern
+│   │   ├── system/           # Runtime.qml, settings, paths, time, app matching
+│   │   ├── audio/, environment/, info/, theme/
+│   │   └── widgetcontrols/   # scoped UI controllers
+│   ├── reusables/            # shared visual controls
+│   ├── widgets/faces/        # shared widget-face library
+│   ├── popouts/              # bar popout implementations
+│   ├── calendar/, media/, network/, volume/
+│   ├── notifications/, syspanel/
+│   ├── assets/               # licensed translations, themes, sounds, shaders
+│   └── scripts/, watchers/   # focused helpers and gated hardware readers
+├── screenshots/              # real captures grouped by selected component
+└── tests/                    # package contracts, native runtime and capture
+```
+
+Folders are kept by feature so an upstream change has one obvious home. The
+root contains no second launcher implementation or bar-panel host. Desktop
+widget options retain their separately credited Ryoku controls.
+
+## Validation
+
+The 1.1.0 reorganization is a review candidate. Downloads remain paused until
+fresh resource measurements and owner testing; the 1.0.5 measurement is not
+reused as evidence for this version. See [tests/README.md](tests/README.md) for
+private install/runtime checks and [screenshots/README.md](screenshots/README.md)
+for capture provenance. Other subshells require a separate owner go-ahead.
 
 ## Syncing Serpantinum
 
 Work from a clone of https://github.com/ilyamiro/serpantinum and read revisions with `git show`. Record the new commit and release in this README and `NOTICE`.
 
-Three-way merge each changed upstream file from `3619689` to the new revision. Map `src/quickshell/` to `qml/`, `src/scripts/` to `qml/scripts/` and `src/assets/` to `qml/assets/`. Skip upstream files listed as excluded in `NOTICE`, but port any reusable part needed by a file that remains.
+Three-way merge each changed upstream file from `3619689` to the new revision. Map `src/quickshell/` to the matching feature folder under `qml/`, and upstream
+`Main.qml` to `qml/panels/Host.qml`, `src/scripts/` to `qml/scripts/` and `src/assets/` to `qml/assets/`. Skip upstream files listed as excluded in `NOTICE`, but port any reusable part needed by a file that remains.
 
 Keep these Ryoku seams during the merge:
 

@@ -8,7 +8,7 @@ through Ryoku's window-manager seam, settings daemon, palette and services.
 This port tracks Serpantinum at commit 3619689, release 2.3.1, plus the media
 module's hide-when-idle option from commit b4e470a. It includes the
 upstream bars, faces, media surfaces, guide and standalone settings window,
-launcher, clipboard presentation, policy prompt presentation, quick actions,
+launcher, policy prompt presentation, quick actions,
 wellbeing views and widget-face library. Ryoku supplies the application
 catalogue, clipboard history, policy agent, recorder, notifications, wallpaper,
 window-manager state, configuration storage, dock host and widget host.
@@ -16,7 +16,8 @@ window-manager state, configuration storage, dock host and widget host.
 The port intentionally leaves out Ski and its file picker and pins, the lock
 editor, fingerprint and PAM code, Serpantinum's screenshot and OCR stack,
 Tesseract integration, installers and AUR or Nix packaging, telemetry, updater
-and first-run flow. Wallpaper, capture, qylock, idle, updates, Super+Escape,
+and first-run flow, plus the unused private launcher and clipboard hosts.
+Wallpaper, capture, qylock, idle, updates, Super+Escape,
 desktop widgets and the universal dock remain Ryoku surfaces.
 
 Serpantinum is released under the GNU Affero General Public License, version 3
@@ -42,3 +43,9 @@ The names "Serpantinum" and its logo belong to ilyamiro. Python is not
 Serpantinum and does not carry its identity; saying truthfully that Python is
 "based on Serpantinum by ilyamiro" is the attribution this port keeps, shown
 here, in the subshell's About page and in the Ryoku catalogue.
+
+Ryoku 1.1.0 organization: full-subshell extras, bar, dock and launcher have
+separate public entrypoints. Shared runtime owns lifecycles, lazy panels and
+settings. The dock owns its app menu. The previous Main.qml panel host is now
+qml/panels/Host.qml; panel geometry and launcher action metadata are separated.
+No upstream version change is implied. Existing attribution and licenses apply.

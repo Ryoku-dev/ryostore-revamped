@@ -25,7 +25,7 @@ Notification {
             }
         }
         Quickshell.execDetached(["bash", "-c", "echo 'about' > '" + Caching.getCacheDir("guide") + "/last_tab.txt'"]);
-        Quickshell.execDetached(["bash", Caching.scriptsPath + "/qs_manager.sh", "guide"]);
+        Runtime.command("open", "settings", "");
         doClose();
     }
 

@@ -1,35 +1,51 @@
 import QtQuick
 import Quickshell
-import "upstream" as Mac
+import Quickshell.Io
+import shell.services as Ryoku
+import gokko
 
 Item {
     id: scene
+
     property var modelData: null
+    readonly property string iconHook: decodeURIComponent(String(Qt.resolvedUrl("../bin/gokko-icons.py")).replace(/^file:\/\//, ""))
 
     width: 0
     height: 0
+    Component.onCompleted: {
+        Runtime.fullUsers++;
+        Runtime.widgets = widgets;
+        Ryoku.Shells.desktopCanvas = widgets;
+        icons.running = true;
+    }
+    Component.onDestruction: {
+        if (Ryoku.Shells.desktopCanvas === widgets)
+            Ryoku.Shells.desktopCanvas = null;
 
-    readonly property bool isPrimary: {
-        // The Store installs this Scene in a versioned path, not the shell tree.
-        // Determine the primary physical monitor without importing a relative
-        // shell-internal JavaScript file.
-        const screens = Quickshell.screens;
-        const first = screens.length > 0 ? screens[0] : null;
-        return !!first && !!scene.modelData && first.name === scene.modelData.name
+        if (Runtime.widgets === widgets)
+            Runtime.widgets = null;
+
+        Qt.callLater(function() {
+            Runtime.fullUsers--;
+        });
+        Quickshell.execDetached(["python3", scene.iconHook, "restore"]);
     }
 
-    Loader {
-        active: scene.isPrimary
-        onLoaded: {
-            if (Quickshell.env("RYOKU_MACSHELL_PROBE"))
-                console.log("MACSHELL_NESTED_READY " + Quickshell.env("RYOKU_MACSHELL_PROBE"));
-        }
-        sourceComponent: Component {
-            Item {
-                width: 0
-                height: 0
-                Mac.MacRoot {}
-            }
+    DesktopWidgets {
+        id: widgets
+
+        hub: Runtime
+    }
+
+    Process {
+        id: icons
+
+        command: ["python3", scene.iconHook, "activate"]
+        onExited: (code, status) => {
+            if (code === 0)
+                Runtime.dock.rebuild();
+
         }
     }
+
 }

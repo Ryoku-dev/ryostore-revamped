@@ -8,7 +8,7 @@ import Quickshell.Wayland
 import "../reusables"
 import "../"
 import "."
-import "../WindowRegistry.js" as WindowRegistry
+import "../panels/layouts.js" as Layouts
 
 Item {
     id: contentWrapper
@@ -353,12 +353,12 @@ Item {
 
     property real sysPanelWidth: {
         let fallback = (barWindow && typeof barWindow.s === "function") ? barWindow.s(500) : 500;
-        if (typeof WindowRegistry !== "undefined" && typeof WindowRegistry.getLayout === "function") {
+        if (typeof Layouts !== "undefined" && typeof Layouts.getLayout === "function") {
             let scrW = (barWindow && barWindow.screen) ? barWindow.screen.width : (contentWrapper.width || 1920);
             let scrH = (barWindow && barWindow.screen) ? barWindow.screen.height : 1080;
             let scale = (typeof Scaler !== "undefined" && Scaler.uiScale !== undefined) ? Scaler.uiScale : 1.0;
             let bp = (barWindow && barWindow.barPosition) ? barWindow.barPosition : "top";
-            let layout = WindowRegistry.getLayout("system", 0, 0, scrW, scrH, scale, bp);
+            let layout = Layouts.getLayout("system", 0, 0, scrW, scrH, scale, bp);
             if (layout && layout.w) return layout.w;
         }
         return fallback;

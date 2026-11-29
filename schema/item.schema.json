@@ -106,7 +106,11 @@
         "windowManager": {
           "type": "string",
           "description": "The Ryoku window-manager provider the item is written for (`ryoku wm use <name>`: hyprland, niri, wayfire). Required when the item calls that compositor directly (hyprctl, Quickshell.Hyprland, niri msg, Wayfire IPC), unless tools/behaviour-allowlist.json lists the call as gated.",
-          "examples": ["hyprland", "niri", "wayfire"]
+          "examples": [
+            "hyprland",
+            "niri",
+            "wayfire"
+          ]
         },
         "reason": {
           "type": "string"
@@ -136,6 +140,44 @@
       "properties": {
         "entry": {
           "$ref": "#/$defs/qmlPath"
+        },
+        "standaloneBar": {
+          "type": "boolean",
+          "description": "Offer shell.entry independently in Appearance > Bar."
+        },
+        "barEntry": {
+          "$ref": "#/$defs/qmlPath",
+          "description": "Independent bar entry; shell.entry then hosts only the complete subshell's extra services and surfaces."
+        },
+        "subshellOwns": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "notifications",
+              "notificationSound",
+              "osd",
+              "polkit",
+              "dock",
+              "widgets",
+              "cheatsheet",
+              "windowClose",
+              "recording"
+            ]
+          }
+        },
+        "preset": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "launcher": {
+              "type": "string"
+            },
+            "dock": {
+              "type": "string"
+            }
+          },
+          "description": "Parts from this package selected together when applying the complete subshell."
         },
         "frameHost": {
           "enum": [
@@ -234,6 +276,14 @@
               ]
             }
           }
+        },
+        "barScreenshots": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
+          }
         }
       }
     },
@@ -331,6 +381,17 @@
         },
         "entry": {
           "$ref": "#/$defs/qmlPath"
+        },
+        "options": {
+          "$ref": "#/$defs/qmlPath"
+        },
+        "screenshots": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
+          }
         }
       }
     },
@@ -357,6 +418,14 @@
         },
         "preview": {
           "$ref": "#/$defs/qmlPath"
+        },
+        "screenshots": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
+          }
         }
       }
     },

@@ -81,7 +81,7 @@ Item {
                     root.exitCallback = null;
                     cb();
                 } else {
-                    Quickshell.execDetached(["bash", Caching.scriptsPath + "/qs_manager.sh", "close"]);
+                    Runtime.command("close", "", "");
                 }
             } 
         }    

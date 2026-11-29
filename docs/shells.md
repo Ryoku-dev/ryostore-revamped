@@ -1,10 +1,22 @@
 # Subshells and bar styles
 
-A subshell is a complete shell look: its bar plus its own panels, quick settings and settings window. A bar style is a bar design. Both are chosen by `barStyle` in `~/.config/ryoku/shell.json` and only one is active at a time. The category folder (`subshells/` or `barstyles/`) decides which one an item is; Ryoku never keeps a list of ids. New installs and every fallback use Orpheus, which ships with Ryoku together with Kairos.
+A subshell is a complete desktop bundle; a bar style is an independent bar design.
+`shell.json` `subshell` records the full bundle and `barStyle` records the bar.
+Appearance contains the separate Bar, Dock and App launcher choices; Desktop
+contains Subshells. Applying a subshell selects its bar and declared preset;
+choosing a part preserves the other selections. See
+[modular-subshells.md](modular-subshells.md) for the developer contract. Kairos and
+Orpheus remain shipped with Ryoku. Other implementations come from this store.
 
 The folder layout is fixed (see [items.md](items.md#folder-layout)): everything the shell loads lives under `qml/`, scripts Ryoku runs live under `bin/`, other payload lives under `data/`.
 
 ## Scene
+
+For a modular subshell, `[shell] barEntry` is the independent bar and `entry` is
+the full bundle's extras. `subshellOwns` lists surfaces those extras own. Ryoku
+keeps that Scene alive while its `subshell` is selected, including when another
+bar is chosen. The legacy contract below still applies to items without
+`barEntry`; they wait for their own individual migration and owner test.
 
 `[shell] entry` (normally `qml/Scene.qml`) is the Scene. With `frameHost = "each"` Ryoku creates one Scene per monitor; with `"primary"` one Scene on the primary output. The host sets `modelData` to the screen, so the root declares `required property var modelData`. A Scene that draws a bar on another edge sets `Ryoku.Shells.activeBarEdge` to `"top"`, `"bottom"`, `"left"` or `"right"` so Ryoku's own surfaces keep clear of it. Nothing in a Scene may assume a compositor; Ryoku supports Hyprland, niri and Wayfire.
 
@@ -77,7 +89,7 @@ Command-line control follows the same rule. `ryoku-shell bar ...` is gone: QS Ba
 
 A contribution is a part Ryoku can use while the item is installed, even when another item is active. Selecting it puts the item in use (see the resource rule below). Its QML lives under `qml/`.
 
-**Dock** (`[[provides.dock]]`, selected by `shell.json` `dock.design`). The entry root receives `screen`, `surfaceVisible` and `stageEditing`, and exposes `surface` (its `PanelWindow`).
+**Dock** (`[[provides.dock]]`, selected by `shell.json` `dock.design`). The entry root receives `screen`, `surfaceVisible` and `stageEditing`, and exposes `surface` (its `PanelWindow`). An optional `options` path under `qml/` supplies the design settings. Ryoku loads it only for the selected installed design; it receives a `page` string and emits `pageRequested(string)` for nested pages. Omit `options` for shared placement/size controls alone.
 
 **Launcher** (`[[provides.launcher]]`, selected by `launcher.json` `variant`). The entry receives no injected properties. Its root exposes readonly `bool shown` and functions `show(mon)`, `hide()`, `toggle(mon)` and `stateDump()`; `mon` is the selected monitor name and may be empty. The preview is visual only, sized `implicitWidth: 720`, `implicitHeight: 250`. It receives `settings` when it declares `property var settings`, and the Hub connects `signal editRequested(string key, var value)` when it is declared. Until the item is unpacked the Hub and launcher show the default variant.
 
@@ -117,7 +129,10 @@ Wrap user-facing strings in `I18n.tr("...")` from `Ryoku.Ui.Singletons`. Strings
 
 ## The resource rule
 
-An installed item costs nothing until it is in use: it is the active `barStyle` or one of its contributions is selected. Until then it stays packed as `bundle.tar.gz`, no Ryoku file imports it, and its modules are not on the QML import path.
+An installed item costs nothing until it is in use: its bar is selected, its
+modular full subshell is selected, or one of its contributions is selected.
+Until then it stays packed as `bundle.tar.gz`, no Ryoku file imports it, and its
+modules are not on the QML import path.
 
 When a selection changes, `ryostore internal shells-sync` unpacks the items now in use, links their modules and rewrites `shells.json`. Committing a switch restarts the shell under the reload cover, so the previous item's singletons, timers and processes are gone, and then prunes unpacked folders and module links that are no longer in use. The full path from repo folder to Loader is in the [README](../README.md#from-repo-folder-to-loader).
 

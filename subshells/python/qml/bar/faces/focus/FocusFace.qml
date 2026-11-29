@@ -60,7 +60,7 @@ Item {
             textColor: isHoveredOrHighlighted ? ThemeBackend.text : (root.isCompact ? ThemeBackend.subtext0 : ThemeBackend.overlay2)
             onClicked: {
                 if (Caching.payloadDir) {
-                    Quickshell.execDetached(["bash", "-c", Caching.payloadDir + "/scripts/qs_manager.sh toggle applauncher"])
+                    Runtime.command("toggle", "applauncher", "")
                 }
             }
         }
@@ -124,7 +124,7 @@ Item {
         z: -1
         onClicked: {
             if (Caching.payloadDir) {
-                Quickshell.execDetached(["bash", "-c", Caching.payloadDir + "/scripts/qs_manager.sh toggle applauncher"])
+                Runtime.command("toggle", "applauncher", "")
             }
         }
     }

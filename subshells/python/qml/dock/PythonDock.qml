@@ -102,12 +102,8 @@ Variants {
                 screen: dockScope.modelData
 
                 WlrLayershell.namespace: "qs-dock"
-                // Shima's full-output chassis occupies Top and owns its frame.
-                // Its transparent edge mask otherwise receives clicks before
-                // this dock when the chassis loads later.
-                WlrLayershell.layer: universalDock.stageEditing || Ryoku.Config.barStyle === "iris"
-                    ? WlrLayer.Overlay
-                    : (dockWindow.dockOnTop || dockWindow.editMode) ? WlrLayer.Top : WlrLayer.Bottom
+                WlrLayershell.layer: universalDock.stageEditing || dockWindow.dockOnTop || dockWindow.editMode
+                    ? WlrLayer.Overlay : WlrLayer.Bottom
                 focusable: dockWindow.editMode
                 color: "transparent"
                 exclusionMode: ExclusionMode.Ignore
@@ -720,7 +716,8 @@ Variants {
                         dockWindow.modelData ? dockWindow.modelData.name : "", "", 0);
                     if (typeof DockAppMenuController !== "undefined"
                             && DockAppMenuController.isVisible
-                            && (!DockAppMenuController.screen || DockAppMenuController.screen === dockWindow.screen)) {
+                            && (DockAppMenuController.owner === dockWindow
+                                || (!DockAppMenuController.owner && Runtime.dockUsers <= 1))) {
                         DockAppMenuController.hide();
                     }
                 }
@@ -2038,7 +2035,8 @@ Variants {
                                                             dockButton.icon || "",
                                                             true,
                                                             winList,
-                                                            dockButton.width
+                                                            dockButton.width,
+                                                            dockWindow
                                                         );
                                                         return;
                                                     }
@@ -2060,7 +2058,8 @@ Variants {
                                                                 dockButton.icon || "",
                                                                 true,
                                                                 winList,
-                                                                dockButton.width
+                                                                dockButton.width,
+                                                                dockWindow
                                                             );
                                                             return;
                                                         }
@@ -2407,7 +2406,8 @@ Variants {
                                                             model.icon || "",
                                                             false,
                                                             winList,
-                                                            runningDockButton.width
+                                                            runningDockButton.width,
+                                                            dockWindow
                                                         );
                                                         return;
                                                     }
@@ -2428,7 +2428,8 @@ Variants {
                                                                 model.icon || "",
                                                                 false,
                                                                 winList,
-                                                                runningDockButton.width
+                                                                runningDockButton.width,
+                                                                dockWindow
                                                             );
                                                             return;
                                                         }

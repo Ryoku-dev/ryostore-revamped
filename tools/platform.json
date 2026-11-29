@@ -13,8 +13,17 @@
     "Ryoku.Ui",
     "Ryoku.Ui.Singletons",
     "Ryoku.Blobs",
+    "Ryoku.Bus",
+    "Ryoku.Text",
     "Ryoku.PluginKit",
-    "Ryoku.FrameBars"
+    "Ryoku.FrameBars",
+    "shell.modules.phone",
+    "shell.modules.stage.Singletons",
+    "stage.modules.common.draw",
+    "stage.modules.common",
+    "stage.modules.common.widgets",
+    "stage.services",
+    "stage.modules.ii.editMode"
   ],
   "reserved": "qs",
   "exports": {
@@ -25,6 +34,7 @@
       "AudioBars",
       "Battery",
       "BatteryAlerts",
+      "BluetoothDeviceImages",
       "BluetoothDiscovery",
       "BluetoothPower",
       "BtLink",

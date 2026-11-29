@@ -406,7 +406,7 @@ PanelWindow {
                     Layout.preferredHeight: titleSection.implicitHeight
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
-                        Quickshell.execDetached(["bash", Caching.scriptsPath + "/qs_manager.sh", "toggle", "music"]);
+                        Runtime.command("toggle", "music", "");
                     }
 
                     ColumnLayout {

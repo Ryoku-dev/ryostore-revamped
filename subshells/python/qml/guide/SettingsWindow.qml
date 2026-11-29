@@ -22,10 +22,12 @@ Scope {
             implicitWidth: Math.round(1200 * Scaler.uiScale)
             implicitHeight: Math.round(750 * Scaler.uiScale)
             minimumSize: Qt.size(Math.round(480 * Scaler.uiScale), Math.round(400 * Scaler.uiScale))
+            mask: Region { item: guide; radius: ThemeBackend.clampedBorderRadius }
             visible: true
             onVisibleChanged: if (!visible) root.hide()
 
             GuidePopup {
+                id: guide
                 anchors.fill: parent
                 standalone: true
                 visible: true

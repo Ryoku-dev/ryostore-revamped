@@ -8,7 +8,7 @@ import stat
 from .imports import ImportGate
 
 
-MAX_FILES = 2048
+MAX_FILES = 4096
 MAX_FILE_SIZE = 256 * 1024 * 1024
 MAX_PRODUCT_SIZE = 512 * 1024 * 1024
 

@@ -216,7 +216,7 @@ Item {
                         height: mediaLayoutContainer.height
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: Quickshell.execDetached(["bash", "-c", Caching.payloadDir + "/scripts/qs_manager.sh toggle music"])
+                        onClicked: Runtime.command("toggle", "music", "")
 
                         Row {
                             id: infoLayout
@@ -478,7 +478,7 @@ Item {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             if (Caching.payloadDir) {
-                                Quickshell.execDetached(["bash", "-c", Caching.payloadDir + "/scripts/qs_manager.sh toggle music"]);
+                                Runtime.command("toggle", "music", "");
                             }
                         }
                     }

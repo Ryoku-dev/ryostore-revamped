@@ -350,7 +350,7 @@ GuideTab {
                     textColor: ThemeBackend.crust
                     cornerRadius: ThemeBackend.borderRadius
                     onClicked: {
-                        Quickshell.execDetached(["bash", Caching.payloadDir + "/scripts/qs_manager.sh", "toggle", "launcher"]);
+                        Runtime.command("toggle", "launcher", "");
                     }
                 }
             }

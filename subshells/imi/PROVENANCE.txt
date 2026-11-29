@@ -1,13 +1,25 @@
-Imi 2.0.0 for the Ryoku desktop.
+Imi 2.1.0 for Ryoku.
 
-Derived from the ii desktop shell family (pedrovfx's fork of end-4's
-dots-hyprland, GPL-3.0). Adapted to the Ryoku desktop: services run on
-the shell's own service facade, compositor state goes through the host
-Wm interface, and features the shell already provides (wallpapers, dock,
-launcher hosting, lockscreen, polkit dialogs) are left to the shell.
+The Imi 2.x desktop is derived from P3DROVFX's fork of end-4's
+illogical-impulse/dots-hyprland, GPL-3.0. Original Store adaptation and
+maintenance: dodo98 (https://github.com/dodo98).
 
-Version 1.x of this barstyle was a stripped version of immaterial
-impulse; the 2.0.0 line is a fresh derivation and shares no code with it.
-Maintainer: dodo98 (https://github.com/dodo98).
+The dock is moved from Ryoku's ii dock implementation at core commit
+06bea4e74. Its upstream is ii-p3drovfx by P3DROVFX, Scrimas and contributors
+(https://github.com/P3DROVFX/ii-p3drovfx), itself descended from end-4's
+illogical-impulse (https://github.com/end-4/dots-hyprland). Ryoku's modified
+version reads the shared dock store and platform configuration, and uses
+the platform's theme, window-manager interface, phone and media services.
+The moved dock, settings controls and Imi port retain GPL-3.0-only.
 
-DockInputShield.qml is adapted from Ryoku's GPL-3.0 ii dock implementation.
+The 2.1 migration separates bar, dock and full-bundle extras. Shared helper
+implementations are reused through local QML aliases. Generic platform
+phone/device images, calendar sync and LocalSend helpers remain in Ryoku;
+they are not installed from this optional item.
+
+Imi 1.x was derived from immaterial impulse. The 2.x line is a fresh
+derivation and shares no code with that version.
+
+Fonts and other asset-specific licences remain beside the assets. Preview
+images are actual isolated native captures; screenshots/README.md records
+the test background and capture method. They are not upstream screenshots.

@@ -221,7 +221,7 @@ GuideTab {
                             // one update path, and the Hub's Updates page runs
                             // it with progress, so the button hands over there.
                             onTriggered: {
-                                Quickshell.execDetached(["bash", Caching.scriptsPath + "/qs_manager.sh", "close"]);
+                                Runtime.command("close", "", "");
                                 Quickshell.execDetached(["ryoku-shell", "hub", "open", "updates"]);
                             }
                         }

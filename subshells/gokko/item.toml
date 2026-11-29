@@ -1,6 +1,6 @@
 id = "gokko"
 name = "Gokko"
-version = "0.3.5"
+version = "0.4.0"
 summary = "macOS-inspired Liquid Glass subshell"
 description = """macOS-inspired Ryoku subshell with Control Center, Dock and desktop widgets."""
 license = "MIT"
@@ -10,15 +10,38 @@ upstream = "https://github.com/0-ss/MacShell"
 accent = "#9db4fd"
 surface = "#19171f"
 preview = "preview.webp"
-screenshots = []
+screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/control-center.png", "screenshots/subshell/widgets.png"]
+downloadPaused = true
+downloadPauseReason = "Gokko component migration is awaiting runtime measurements and owner testing."
 
 [shell]
 entry = "qml/Scene.qml"
+barEntry = "qml/bar/Main.qml"
+barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/control-center.png", "screenshots/bar/calendar.png"]
+subshellOwns = ["widgets"]
+standaloneBar = true
 frameHost = "primary"
-owns = ["notifications", "notificationSound", "dock", "widgets"]
-modules = []
+owns = ["notifications", "notificationSound"]
+modules = ["gokko"]
+
+[shell.preset]
+dock = "gokko-dock"
+launcher = "gokko-spotlight"
 
 [shell.settings]
 ipc = "macshell-settings"
 call = "open"
 args = []
+
+[[provides.dock]]
+id = "gokko-dock"
+name = "Gokko Dock"
+screenshots = ["screenshots/dock/desktop.png", "screenshots/dock/hover.png", "screenshots/dock/compact.png"]
+entry = "qml/dock/Main.qml"
+
+[[provides.launcher]]
+id = "gokko-spotlight"
+name = "Gokko Spotlight"
+screenshots = ["screenshots/launcher/home.png", "screenshots/launcher/apps.png", "screenshots/launcher/emoji.png"]
+entry = "qml/launcher/Main.qml"
+preview = "qml/launcher/Preview.qml"

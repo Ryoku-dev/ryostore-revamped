@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
+import Quickshell.Widgets as Widgets
 import "../"
 import "../reusables"
 import "../reusables/buttons"
@@ -621,7 +622,7 @@ Item {
         } else if (typeof masterWindow !== "undefined" && masterWindow.switchWidget) {
             masterWindow.switchWidget("hidden", "");
         } else {
-            Quickshell.execDetached(["bash", Caching.payloadDir + "/scripts/qs_manager.sh", "close"]);
+            Runtime.command("close", "", "");
         }
     }
 
@@ -1132,7 +1133,7 @@ Item {
                     root.exitCallback = null;
                     cb();
                 } else {
-                    Quickshell.execDetached(["bash", Caching.scriptsPath + "/qs_manager.sh", "close"]);
+                    Runtime.command("close", "", "");
                 }
             }
         }
@@ -1143,18 +1144,19 @@ Item {
         opacity: introBase
         scale: root.standalone ? 1.0 : 0.95 + (0.05 * introBase)
 
-        Rectangle {
+        Widgets.ClippingRectangle {
+            id: guideSurface
             anchors.fill: parent
-            radius: root.standalone ? 0 : ThemeBackend.clampedBorderRadius
+            radius: ThemeBackend.clampedBorderRadius
             color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
 
             WallpaperBlur {
                 z: -1
                 anchors.fill: parent
-                topLeftRadius: parent.topLeftRadius
-                topRightRadius: parent.topRightRadius
-                bottomLeftRadius: parent.bottomLeftRadius
-                bottomRightRadius: parent.bottomRightRadius
+                topLeftRadius: guideSurface.topLeftRadius
+                topRightRadius: guideSurface.topRightRadius
+                bottomLeftRadius: guideSurface.bottomLeftRadius
+                bottomRightRadius: guideSurface.bottomRightRadius
             }
 
             GuideSidebar {

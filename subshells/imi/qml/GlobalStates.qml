@@ -1,9 +1,9 @@
 pragma Singleton
 pragma ComponentBehavior: Bound
-import "modules/common"
-import "modules/common/functions"
-import "services"
-import shell.services as ShellState
+import "shared/common"
+import "shared/common/functions"
+import "shared/services"
+import "shared"
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -2639,14 +2639,14 @@ Singleton {
             PhoneScrcpyService.openMirrorWindow();
             return;
         }
-        root.phoneRequestSubPage = Qt.resolvedUrl("modules/ii/sidebarPolicies/phone/PhoneMirrorPage.qml");
+        root.phoneRequestSubPage = Qt.resolvedUrl("extras/sidebarPolicies/phone/PhoneMirrorPage.qml");
         root.policiesRequestTabIcon = "smartphone";
         root.openLeftSidebar();
     }
 
     /** The Phone tab's "Type on phone" pad: the PC keyboard typing into the phone. */
     function openPhoneKeyboard(): void {
-        root.phoneRequestSubPage = Qt.resolvedUrl("modules/ii/sidebarPolicies/phone/PhoneKeyboardPage.qml");
+        root.phoneRequestSubPage = Qt.resolvedUrl("extras/sidebarPolicies/phone/PhoneKeyboardPage.qml");
         root.policiesRequestTabIcon = "smartphone";
         root.openLeftSidebar();
     }
@@ -3034,99 +3034,40 @@ Singleton {
         root.dashboardPanelOpen = true;
     }
 
-    // ── Primary Overview routing (ii family) ───────────────────────────────
-    // Callers asking for the Overview should not know which implementation is
-    // selected. Dedicated tool/search requests are routed below as well, so the
-    // experimental drawer remains a complete keyboard-first replacement.
     function toggleOverview(monitorName) {
-        if (root.overviewUsesAppDrawer) {
-            root.toggleAppDrawer(monitorName);
-            return;
-        }
-        root.toggleClassicOverview(monitorName);
+        Routes.toggle("overview", monitorName);
     }
 
     function openOverview(monitorName) {
-        if (root.overviewUsesAppDrawer) {
-            root.openAppDrawer(monitorName);
-            return;
-        }
-        root.openClassicOverview(monitorName);
+        Routes.show("overview", monitorName);
     }
 
     function closeOverview() {
-        if (root.overviewUsesAppDrawer) {
-            root.overviewOpen = false;
-            root.appDrawerOpen = false;
-        } else {
-            root.overviewOpen = false;
-        }
+        Routes.hide("overview", "");
     }
 
-    /**
-     * Close whichever launcher a Search panel is hosted in.
-     *
-     * The panels are shared: the ii overview hosts them, and so does the app drawer — in
-     * the ii family when it replaces the overview, and in the tablet family always. They
-     * used to close with `overviewOpen = false`, which leaves the tablet drawer open, so
-     * "open this file" or "paste this" happened behind the drawer that was still covering
-     * the screen — and a paste typed Ctrl+V into the drawer's own search field.
-     */
     function closeSearchSurfaces() {
-        root.overviewOpen = false;
-        if (root.appDrawerOpen)
-            root.appDrawerOpen = false;
+        Routes.hide("launcher", root.activeSearchMonitor);
     }
 
     function toggleClassicOverview(monitorName) {
-        if (root.overviewOpen) {
-            root.overviewOpen = false;
-        } else {
-            root.openClassicOverview(monitorName);
-        }
+        toggleOverview(monitorName);
     }
 
     function openClassicOverview(monitorName) {
-        // A panel can be requested from a row after Search is already open.
-        // Keep the opening snapshot in that case: the active surface is now
-        // the Overview, not the application the action must operate on.
-        if (!root.overviewOpen)
-            root.captureSearchTargetWindow();
-        root.activeSearchMonitor = monitorName || HyprlandData.focusedMonitor?.name || "";
-        root.overviewOpen = true;
+        openOverview(monitorName);
     }
 
-    // Compatibility names used by launcher-only callers. Under the replacement
-    // they preserve an already prepared query instead of opening a blank drawer.
     function toggleSearch(monitorName) {
-        root.toggleOverview(monitorName);
+        Routes.toggle("launcher", monitorName);
     }
 
     function openSearch(monitorName) {
-        // The launcher is the host's product (launchers/imi); opening search
-        // means toggling the host's launcher on the requested monitor.
-        const slice = ShellState.sliceForMonitor(monitorName || "");
-        if (slice)
-            slice.launcherOpen = !slice.launcherOpen;
+        Routes.show("launcher", monitorName);
     }
 
     function toggleSearchOnly(monitorName) {
-        if (root.overviewUsesAppDrawer) {
-            root.toggleAppDrawer(monitorName);
-            return;
-        }
-        const requestedMonitor = monitorName || "";
-        const sameMonitor = requestedMonitor === ""
-            || root.activeSearchMonitor === ""
-            || root.activeSearchMonitor === requestedMonitor;
-
-        if (root.overviewOpen && root.searchOnlyMode && sameMonitor) {
-            root.overviewOpen = false;
-            return;
-        }
-
-        root.searchOnlyMode = true;
-        root.openSearch(monitorName);
+        toggleSearch(monitorName);
     }
 
     function openSearchPanel(panelId, monitorName, initialQuery) {

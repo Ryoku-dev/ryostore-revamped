@@ -21,7 +21,6 @@ Variants {
             readonly property var barWindowRoot: barWindow
 
             property bool pendingReload: false
-            property bool startupFilesReady: false
 
             property bool isFullscreenActive: Wm.outputHasFullscreen(
                 barWindow.screen ? barWindow.screen.name : "")
@@ -134,12 +133,6 @@ Variants {
                 if (barHover.hovered) return true;
                 if (hideTimer.running) return true;
                 return false;
-            }
-
-            Timer {
-                interval: 50
-                running: true
-                onTriggered: barWindowRoot.startupFilesReady = true
             }
 
             IpcHandler {
@@ -302,49 +295,20 @@ Variants {
                 }
             }
 
-            property string activeWidget: ""
+            readonly property string activeWidget: {
+                const host = Runtime.panels;
+                if (!host || !host.isVisible) return "";
+                const current = host.currentActive;
+                const target = host.screen ? host.screen.name : "";
+                const mine = barWindowRoot.screen ? barWindowRoot.screen.name : "";
+                return (!target || target === mine) && ["notifications", "system"].indexOf(current) >= 0 ? current : "";
+            }
             property bool isNotifOpen: activeWidget === "notifications"
             property bool isSysOpen: activeWidget === "system"
 
             onActiveWidgetChanged: {
                 if (!barWindow.isNotifOpen && !barWindow.isSysOpen && barWindow.pendingReload) {
                     barWindow.pendingReload = false;
-                }
-            }
-
-            FileView {
-                id: widgetWatcher
-                path: (barWindowRoot.startupFilesReady && Caching.runDir) ? (Caching.runDir + "/current_widget") : ""
-                watchChanges: true
-                onFileChanged: reload()
-                onLoaded: {
-                    let txt = text().trim();
-                    let widget = "";
-                    let targetScreen = "";
-
-                    try {
-                        let parsed = JSON.parse(txt);
-                        if (parsed && typeof parsed === "object") {
-                            widget = parsed.widget || "";
-                            targetScreen = parsed.screen || "";
-                        } else if (typeof parsed === "string") {
-                            widget = parsed;
-                        }
-                    } catch (e) {
-                        widget = txt;
-                    }
-
-                    let myScreenName = (barWindowRoot.screen && barWindowRoot.screen.name) ? barWindowRoot.screen.name : "";
-                    let effectiveWidget = "";
-                    if (widget === "notifications" || widget === "system") {
-                        if (!targetScreen || targetScreen === myScreenName) {
-                            effectiveWidget = widget;
-                        }
-                    }
-
-                    if (barWindowRoot.activeWidget !== effectiveWidget) {
-                        barWindowRoot.activeWidget = effectiveWidget;
-                    }
                 }
             }
 

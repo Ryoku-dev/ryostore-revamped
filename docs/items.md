@@ -23,7 +23,7 @@ The top level of a subshell or bar style may contain only:
 
 A profile may contain `item.toml`, `profile.json`, `README.md`, `LICENSE`, `NOTICE`, `PROVENANCE.txt`, `preview.webp`, `screenshots/`, `home/`, the generated `manifest.json`, and `assets/` only when a string in `profile.json` starts with `assets/`.
 
-Anything else fails the build. So do symlinks, special files, compiled executables, private keys and tokens, `sudo`/`doas`/`su`/`pkexec` in shell scripts, more than 2048 files, a file over 256 MiB, or an item over 512 MiB.
+Anything else fails the build. So do symlinks, special files, compiled executables, private keys and tokens, `sudo`/`doas`/`su`/`pkexec` in shell scripts, more than 4096 files, a file over 256 MiB, or an item over 512 MiB.
 
 ## Common fields
 
@@ -62,6 +62,10 @@ Subshells and bar styles require `[shell]`:
 | Field | Meaning |
 |---|---|
 | `entry` | the Scene, under `qml/` (normally `qml/Scene.qml`) |
+| `barEntry` | optional separate bar entry under `qml/`; then `entry` contains only full-subshell extras |
+| `subshellOwns` | optional owned surfaces belonging to full-subshell extras; requires `barEntry` |
+| `standaloneBar` | opt into Appearance > Bar after the bar works independently |
+| `preset` | optional table selecting this item's declared `dock` and `launcher` contribution ids when the full subshell is applied |
 | `frameHost` | `each`: one Scene per monitor; `primary`: one Scene on the primary output |
 | `owns` | surfaces the item draws itself while active: `notifications` (banners), `notificationSound`, `osd`, `polkit`, `dock`, `widgets`, `cheatsheet` (shortcuts sheet), `windowClose` ([shells.md](shells.md#surfaces-an-item-owns) explains each) |
 | `modules` | module roots under `qml/` exposed while in use; each needs `qml/<module>/qmldir`; never `qs` |
@@ -76,7 +80,7 @@ Contributions are optional arrays of tables:
 
 | Table | Fields |
 |---|---|
-| `[[provides.dock]]` | `id` (the `dock.design` value), `name`, `entry` |
+| `[[provides.dock]]` | `id` (the `dock.design` value), `name`, `entry`, optional `options` (design settings QML under `qml/`) |
 | `[[provides.launcher]]` | `id` (the launcher `variant` value), `name`, `entry`, optional `description`, `preview` |
 | `[[provides.desktopWidgets]]` | `id` (the set id), `roster` (JSON array of widget records), `widget`, optional `options` folder |
 

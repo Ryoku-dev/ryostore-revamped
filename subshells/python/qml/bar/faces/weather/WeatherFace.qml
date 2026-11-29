@@ -44,7 +44,7 @@ Item {
         cursorShape: Qt.PointingHandCursor
         onClicked: {
             if (Caching.payloadDir) {
-                Quickshell.execDetached(["bash", Caching.payloadDir + "/scripts/qs_manager.sh", "toggle", "calendar"]);
+                Runtime.command("toggle", "calendar", "");
             }
         }
     }

@@ -11,11 +11,7 @@ import shell.services as Ryoku
 Item {
     id: controller
 
-    // The style's singletons outlive a hot style switch: the scene Loader
-    // unloads, the singleton does not. Every long-lived helper this file
-    // spawns follows the active style, so a box that left python behind
-    // stops watching LEDs and brightness for a bar that is gone.
-    readonly property bool styleActive: Ryoku.Config.barStyle === "python"
+    readonly property bool barActive: Runtime.barActive
 
     property bool isVisible: false
     property string kind: "volume"
@@ -128,7 +124,7 @@ Item {
 
     Process {
         id: kbWatcher
-        running: controller.styleActive
+        running: controller.barActive
         command: ["bash", Caching.watchersPath + "/kb_locks.sh", "watch"]
         stdout: SplitParser {
             onRead: data => {
@@ -154,7 +150,7 @@ Item {
 
     Process {
         id: kbFetcher
-        running: controller.styleActive
+        running: controller.barActive
         command: ["bash", Caching.watchersPath + "/kb_locks.sh", "get"]
         stdout: StdioCollector {
             onStreamFinished: {
@@ -172,7 +168,7 @@ Item {
 
     Process {
         id: briWatcher
-        running: controller.styleActive
+        running: controller.barActive
         command: ["bash", Caching.scriptsPath + "/brightness.sh", "watch"]
         stdout: SplitParser {
             onRead: data => {
@@ -193,7 +189,7 @@ Item {
 
     Process {
         id: briFetcher
-        running: controller.styleActive
+        running: controller.barActive
         command: ["bash", Caching.scriptsPath + "/brightness.sh", "get"]
         stdout: StdioCollector {
             onStreamFinished: {

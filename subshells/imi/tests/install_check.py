@@ -1,0 +1,112 @@
+"""Verify Imi's actual Store bundle using an isolated home and catalogue."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ryostore", type=Path, required=True)
+    parser.add_argument("--ryoku-root", type=Path, required=True)
+    args = parser.parse_args()
+    item = Path(__file__).resolve().parents[1]
+    store = item.parents[1]
+    base = Path(tempfile.mkdtemp(prefix="imi-install-"))
+    print("Artifacts:", base, flush=True)
+    catalogue = base / "catalogue"
+    (catalogue / "subshells").mkdir(parents=True)
+    shutil.copytree(item, catalogue / "subshells/imi")
+    registry = json.loads((store / "subshells/registry.json").read_text())
+    registry["subshells"] = [row for row in registry["subshells"] if row["id"] == "imi"]
+    registry_path = catalogue / "subshells/registry.json"
+    registry_path.write_text(json.dumps(registry))
+    home = base / "home"
+    home.mkdir()
+    runtime = base / "run"
+    runtime.mkdir(mode=0o700)
+    env = {k:v for k,v in os.environ.items() if not k.startswith(("RYOKU_", "RYOSTORE_", "QS_", "__QUICKSHELL_"))}
+    fixture_bin = base / "bin"
+    fixture_bin.mkdir()
+    provider = fixture_bin / "ryoku"
+    provider.write_text('#!/bin/sh\n[ "$*" = "wm status" ] || exit 64\nprintf "Provider: hyprland\\n"\n')
+    provider.chmod(0o755)
+    env["PATH"] = str(fixture_bin) + ":" + env["PATH"]
+    env.update(HOME=str(home), XDG_CONFIG_HOME=str(home / ".config"), XDG_DATA_HOME=str(home / ".local/share"),
+        XDG_STATE_HOME=str(home / ".local/state"), XDG_CACHE_HOME=str(home / ".cache"), XDG_RUNTIME_DIR=str(runtime),
+        RYOSTORE_REVAMPED_BASE=str(catalogue), RYOSTORE_BASE=str(catalogue),
+        RYOSTORE_SHIPPED_ROOT=str(args.ryoku_root.resolve() / "ryoku/shell/quickshell/shell"))
+    step = 0
+
+    def run(*command, success=True):
+        nonlocal step
+        step += 1
+        result = subprocess.run([str(args.ryostore.resolve()), *command], env=env, text=True, capture_output=True, timeout=60)
+        (base / f"{step:02d}.log").write_text(result.stdout + result.stderr)
+        if success and result.returncode:
+            raise RuntimeError(result.stdout + result.stderr)
+        return result
+
+    paused = run("install", "subshells", "imi", success=False)
+    assert paused.returncode and "paused" in (paused.stdout + paused.stderr).lower()
+    registry["subshells"][0]["downloadPaused"] = False
+    registry["subshells"][0].pop("downloadPauseReason", None)
+    registry_path.write_text(json.dumps(registry))
+    run("install", "subshells", "imi")
+    configs = home / ".config/ryoku"
+    configs.mkdir(parents=True, exist_ok=True)
+    shell = configs / "shell.json"
+    launcher = configs / "launcher.json"
+    shell.write_text(json.dumps({"barStyle":"orpheus", "subshell":"", "dock":{"design":"ryoku","enabled":True,"ii":{"dockRadius":27}}, "unrelated":42}))
+    launcher.write_text(json.dumps({"variant":"kairos", "hiddenApps":["preserved.desktop"]}))
+    index = home / ".local/state/ryoku/store/shells.json"
+
+    def record():
+        return next(row for row in json.loads(index.read_text())["items"] if row["id"] == "imi")
+
+    run("internal", "shells-sync")
+    assert not record()["inUse"] and not record()["prepared"]
+    state = json.loads(shell.read_text())
+    state["dock"]["design"] = "ii"
+    shell.write_text(json.dumps(state))
+    run("internal", "shells-sync")
+    assert record()["inUse"] and record()["prepared"]
+    assert record()["subshellEntry"] != record()["entry"]
+    unpacked = Path(record()["dir"])
+    assert Path(record()["entry"]).is_file() and Path(record()["subshellEntry"]).is_file()
+    assert (unpacked / "qml/dock/Main.qml").is_file()
+    options = record()["provides"]["dock"][0]["options"]
+    assert Path(options).is_absolute() and Path(options).is_file()
+    payload = base / "payload"
+    shutil.copytree(unpacked, payload)
+    state = json.loads(shell.read_text())
+    state["barStyle"] = "imi"
+    shell.write_text(json.dumps(state))
+    run("internal", "shells-sync")
+    assert "polkit" not in json.loads(index.read_text())["activeOwns"]
+    run("internal", "shells-apply", "imi")
+    state, launch = json.loads(shell.read_text()), json.loads(launcher.read_text())
+    assert state["subshell"] == "imi" and state["barStyle"] == "imi"
+    assert state["dock"]["design"] == "ii" and launch["variant"] == "kairos"
+    assert state["dock"]["ii"]["dockRadius"] == 27
+    assert state["unrelated"] == 42 and launch["hiddenApps"] == ["preserved.desktop"]
+    state["barStyle"] = "orpheus"
+    shell.write_text(json.dumps(state))
+    run("internal", "shells-sync")
+    assert record()["inUse"] and "polkit" in json.loads(index.read_text())["activeOwns"]
+    run("remove", "subshells", "imi")
+    state, launch = json.loads(shell.read_text()), json.loads(launcher.read_text())
+    assert state["subshell"] == "" and state["barStyle"] == "orpheus"
+    assert state["dock"]["design"] == "ryoku" and launch["variant"] == "kairos"
+    assert state["dock"]["ii"]["dockRadius"] == 27
+    assert state["unrelated"] == 42 and launch["hiddenApps"] == ["preserved.desktop"]
+    assert not unpacked.exists()
+    (base / "result.json").write_text(json.dumps({"pausedInstallRejected":True,"inactiveStaysPacked":True,"dockOnlyPrepared":True,"barDoesNotOwnFullPolicy":True,"fullPresetApplied":True,"mixedBarKeepsFullPolicy":True,"removalPreservesUnrelatedSettings":True,"payloadRoot":str(payload)}, indent=2) + "\n")
+    print("PASS: packing, components, full preset, mixing and removal; payload:", payload)
+
+
+if __name__ == "__main__":
+    main()

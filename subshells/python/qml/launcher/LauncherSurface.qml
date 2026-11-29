@@ -10,7 +10,7 @@ import Ryoku.Ui.Singletons
 import shell.services as Ryoku
 import ".."
 import "../reusables"
-import "../WindowRegistry.js" as WindowRegistry
+import "actions.js" as LauncherActions
 
 PanelWindow {
     id: launcherWindow
@@ -27,7 +27,8 @@ PanelWindow {
 
     WlrLayershell.namespace: "qs-applauncher"
     WlrLayershell.layer: WlrLayer.Overlay
-    focusable: launcherWindow.isVisible
+    WlrLayershell.keyboardFocus: launcherWindow.isVisible
+        ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     exclusionMode: ExclusionMode.Ignore
     color: "transparent"
 
@@ -202,16 +203,7 @@ PanelWindow {
                 launcherWindow.appsLoaded = false;
             }
         }
-        function onCountChanged() {
-            if (launcherWindow.isVisible) {
-                launcherWindow.loadApps();
-                if (launcherWindow.currentTabIndex === 0) {
-                    launcherWindow.executeFilter(searchInput.text);
-                }
-            } else {
-                launcherWindow.appsLoaded = false;
-            }
-        }
+
     }
 
     property var defaultLauncherSettings: ({
@@ -644,8 +636,8 @@ PanelWindow {
             }
         }
 
-        let widgetList = (typeof WindowRegistry !== "undefined" && WindowRegistry.getWidgetLauncherEntries)
-            ? WindowRegistry.getWidgetLauncherEntries(typeof I18n !== "undefined" ? I18n : null)
+        let widgetList = (typeof LauncherActions !== "undefined" && LauncherActions.panelActions)
+            ? LauncherActions.panelActions(typeof I18n !== "undefined" ? I18n : null)
             : [];
 
         for (let j = 0; j < widgetList.length; j++) {
@@ -958,7 +950,7 @@ PanelWindow {
 
     function launchWidget(widgetName, widgetTarget) {
         // The python stage router (also handles wallpaper/launcher hand-offs).
-        Spawn.run(["bash", Caching.scriptsPath + "/qs_manager.sh", "open", widgetTarget]);
+        Runtime.command("open", widgetTarget, "");
         closeLauncher();
     }
 

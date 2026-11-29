@@ -14,7 +14,7 @@ TARGET="$2"
 SUBTARGET="$3"
 
 send_qs_ipc() {
-    qs -c shell ipc call main handleCommand "$@" >/dev/null 2>&1
+    qs -c shell ipc call python command "$@" >/dev/null 2>&1
 }
 
 

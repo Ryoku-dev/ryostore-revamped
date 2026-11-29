@@ -1,0 +1,192 @@
+import gokko
+import QtQuick
+import QtQuick.Effects
+import QtQuick.Controls
+import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
+import Quickshell.Services.Pipewire
+import Quickshell.Services.UPower
+import shell.services as Ryoku
+import "../../lib/I18n.js" as I18n
+import "../../lib/Fonts.js" as Fonts
+import gokko as MacParts
+
+Column {
+    id: wifiPane
+
+    required property var controller
+    required property var palette
+    required property var navigation
+    readonly property var root: controller
+    readonly property var pal: palette
+    readonly property var prefsWindow: navigation
+    readonly property var macWm: controller.refMacWm
+    property string ethInfo: ""
+    readonly property var eth: {
+        var f = ethInfo.split("\t");
+        return f.length >= 2 ? {
+            "dev": f[0],
+            "up": f[1].indexOf("connected") === 0,
+            "con": f[2] || "",
+            "ip": f[3] || "",
+            "speed": f[4] || ""
+        } : null;
+    }
+
+    spacing: 10
+    Component.onCompleted: {
+        if (root.bar)
+            root.bar.scanWifi();
+
+        ethProc.running = true;
+    }
+
+    Timer {
+        interval: 4000
+        repeat: true
+        running: prefsWindow.visible
+        onTriggered: {
+            if (!ethProc.running) {
+                ethProc.running = true;
+            }
+        }
+    }
+
+    Process {
+        id: ethProc
+
+        command: ["sh", "-c", "nmcli -t -f DEVICE,TYPE,STATE,CONNECTION dev 2>/dev/null | awk -F: '$2==\"ethernet\"' | head -1 | while IFS=: read -r d t st c; do ip=$(ip -4 -o addr show \"$d\" 2>/dev/null | awk '{print $4}' | head -1); sp=$(cat /sys/class/net/$d/speed 2>/dev/null); printf '%s\t%s\t%s\t%s\t%s' \"$d\" \"$st\" \"$c\" \"$ip\" \"$sp\"; done"]
+
+        stdout: StdioCollector {
+            onStreamFinished: wifiPane.ethInfo = text.trim()
+        }
+
+    }
+
+    // Ethernet first: it's what you're actually online through when it's plugged in
+    SCard {
+        controller: prefsWindow.controller
+        t: pal
+        visible: wifiPane.eth !== null
+
+        SRow {
+            controller: prefsWindow.controller
+            t: pal
+            title: I18n.tr("Ethernet")
+            subtitle: !wifiPane.eth ? "" : (wifiPane.eth.up ? I18n.tr("Connected") + (wifiPane.eth.ip !== "" ? " · " + wifiPane.eth.ip : "") + (parseInt(wifiPane.eth.speed) > 0 ? " · " + wifiPane.eth.speed + I18n.tr(" Mb/s") : "") : I18n.tr("Cable unplugged"))
+
+            Row {
+                spacing: 8
+
+                MacParts.WGlyph {
+                    width: 18
+                    height: 18
+                    kind: "ethernet"
+                    color: pal.text
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+
+                Rectangle {
+                    width: 10
+                    height: 10
+                    radius: 5
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: wifiPane.eth && wifiPane.eth.up ? "#30D158" : pal.text3
+                }
+
+            }
+
+        }
+
+    }
+
+    SCard {
+        controller: prefsWindow.controller
+        t: pal
+
+        SRow {
+            controller: prefsWindow.controller
+            t: pal
+            title: I18n.tr("Wi-Fi")
+            subtitle: !root.bar ? "" : (!root.bar.wifiOn ? I18n.tr("Off") : (root.bar.wifiSsid !== "" ? I18n.tr("Connected to ") + root.bar.wifiSsid : I18n.tr("Not connected")))
+
+            SSwitch {
+                controller: prefsWindow.controller
+                t: pal
+                checked: root.bar ? root.bar.wifiOn : false
+                onToggled: (v) => {
+                    if (root.bar && root.bar.wifiOn !== v)
+                        root.bar.toggleWifi();
+
+                }
+            }
+
+        }
+
+    }
+
+    SLabel {
+        controller: prefsWindow.controller
+        t: pal
+        header: true
+        text: I18n.tr("Known Networks & Other Networks")
+        visible: root.bar && root.bar.wifiOn
+    }
+
+    SCard {
+        controller: prefsWindow.controller
+        t: pal
+        visible: root.bar && root.bar.wifiOn
+
+        Repeater {
+            model: root.bar ? root.bar.wifiNets : []
+
+            delegate: SRow {
+                required property var modelData
+
+                controller: prefsWindow.controller
+                t: pal
+                title: modelData.ssid + (modelData.inUse ? "  ✓" : "")
+                subtitle: (modelData.secure ? I18n.tr("Secured") : I18n.tr("Open")) + (modelData.saved ? I18n.tr(" · Saved") : "") + " · " + modelData.signal + "%"
+
+                SButton {
+                    controller: prefsWindow.controller
+                    t: pal
+                    text: modelData.inUse ? I18n.tr("Connected") : (modelData.saved || !modelData.secure ? I18n.tr("Connect") : I18n.tr("Join…"))
+                    onClicked: {
+                        if (modelData.inUse)
+                            return ;
+
+                        if (modelData.saved || !modelData.secure) {
+                            root.bar.connectWifi(modelData.ssid, "");
+                        } else {
+                            prefsWindow.visible = false;
+                            root.bar.wifiJoin ? root.bar.wifiJoin(modelData.ssid) : null;
+                        }
+                    }
+                }
+
+            }
+
+        }
+
+    }
+
+    Row {
+        spacing: 8
+
+        SButton {
+            controller: prefsWindow.controller
+            t: pal
+            text: I18n.tr("Scan Again")
+            onClicked: {
+                if (root.bar) {
+                    root.bar.scanWifi();
+                }
+            }
+        }
+
+    }
+
+}

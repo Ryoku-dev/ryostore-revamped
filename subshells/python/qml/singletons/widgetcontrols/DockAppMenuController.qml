@@ -12,6 +12,7 @@ Item {
 
     property bool isVisible: false
     property var screen: null
+    property var owner: null
     property real targetX: 0
     property real targetY: 0
     property string dockPosition: "bottom"
@@ -33,7 +34,8 @@ Item {
         return a === b;
     }
 
-    function show(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize) {
+    function show(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize, source) {
+        controller.owner = source || null;
         controller.screen = scr;
         controller.targetX = posX;
         controller.targetY = posY;
@@ -51,13 +53,14 @@ Item {
     function hide() {
         controller.isVisible = false;
         controller.windows = [];
+        controller.owner = null;
     }
 
-    function toggle(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize) {
-        if (controller.isVisible && isSameApp(controller.desktopId, dId)) {
+    function toggle(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize, source) {
+        if (controller.isVisible && controller.owner === (source || null) && controller.screen === scr && isSameApp(controller.desktopId, dId)) {
             controller.hide();
         } else {
-            controller.show(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize);
+            controller.show(scr, posX, posY, dockPos, dId, name, icon, pinned, winList, btnSize, source);
         }
     }
 

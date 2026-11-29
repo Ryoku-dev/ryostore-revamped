@@ -1,0 +1,56 @@
+{
+  "capture": "real native output or direct grim region; no compositing",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "wallpaper": "subshells/python/tests/capture-wallpaper.png (generated isolated test fixture; not an installed wallpaper dependency)",
+  "quickshell": "qs",
+  "artifacts": {
+    "subshell": "/tmp/imi-desktop-t87eqtrv",
+    "bar": "/tmp/imi-desktop-ku9ajude",
+    "dock": "/tmp/imi-desktop-dn51yabi"
+  },
+  "images": {
+    "bar/horizontal.webp": {
+      "sha256": "be60bb0ac96bf245896a11a20e1c04d3b057792cf9d676003500bad1b002e536",
+      "bytes": 78204
+    },
+    "bar/notification.webp": {
+      "sha256": "f7e8a0d4788316bcfd7d3faed16c24330a138083d1fa48fb4d2769099e535ade",
+      "bytes": 26012
+    },
+    "bar/vertical.webp": {
+      "sha256": "07c49fba116c4732814602645d1f3d96b80e956371a49f47c52651dc6e952bb8",
+      "bytes": 97298
+    },
+    "dock/app-menu.webp": {
+      "sha256": "24a310d236d6211a67f4d8473d4ce222d210a56790c36f225bf47e864ff7e994",
+      "bytes": 296130
+    },
+    "dock/desktop.webp": {
+      "sha256": "f1fc5fca89af6839fa18b61eae93d55b32c82c00e1cb6f008670354e4e81a400",
+      "bytes": 151300
+    },
+    "dock/islands.webp": {
+      "sha256": "68629930b04aeb2fc06700bcb404797e33acdac021f29994b435668710ccb554",
+      "bytes": 154904
+    },
+    "subshell/dashboard.webp": {
+      "sha256": "bb17c83f7a7347d085040dc980011033d5ad144edd7bf7e8477d8c1438400142",
+      "bytes": 1265606
+    },
+    "subshell/desktop.webp": {
+      "sha256": "5c4ef8649bbd851f4134fe2c8525b026ed2e7c5acf8c3982fe523698ea2a4766",
+      "bytes": 1559640
+    },
+    "subshell/session.webp": {
+      "sha256": "305c1f1549068b031ee20a0473de7524e2dd3d7b3fc52a95482e0f3cb415159a",
+      "bytes": 310448
+    },
+    "subshell/settings.webp": {
+      "sha256": "c4e8d8d49c9a68c868a70e095e15c9bfd42731403c30c98a19d55ac1aeb66bce",
+      "bytes": 705402
+    }
+  }
+}

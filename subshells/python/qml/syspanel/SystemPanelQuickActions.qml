@@ -180,8 +180,8 @@ Item {
             }
 
             onRightClicked: {
-                view.panel.closeAnim.start();
-                Quickshell.execDetached(["bash", Caching.scriptsPath + "/qs_manager.sh", "toggle", "guide", "display"]);
+                Runtime.command("close", "", "");
+                Runtime.command("open", "guide", "display");
             }
         }
 
@@ -328,7 +328,7 @@ Item {
             }
             onRightClicked: {
                 view.panel.closeAnim.start();
-                Quickshell.execDetached(["bash", Caching.scriptsPath + "/qs_manager.sh", "toggle", "network", "wifi"]);
+                Runtime.command("toggle", "network", "wifi");
             }
         }
 
@@ -342,7 +342,7 @@ Item {
             }
             onRightClicked: {
                 view.panel.closeAnim.start();
-                Quickshell.execDetached(["bash", Caching.scriptsPath + "/qs_manager.sh", "toggle", "network", "bt"]);
+                Runtime.command("toggle", "network", "bt");
             }
         }
 

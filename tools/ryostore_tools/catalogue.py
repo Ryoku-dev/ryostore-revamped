@@ -165,8 +165,8 @@ class _Item:
         self.known_keys(provides, {"dock", "launcher", "desktopWidgets"}, "provides")
         result: dict[str, list[dict[str, Any]]] = {"dock": [], "launcher": [], "desktopWidgets": []}
         specifications = {
-            "dock": ({"id", "name", "entry"}, {"id", "name", "entry"}),
-            "launcher": ({"id", "name", "description", "entry", "preview"}, {"id", "name", "entry"}),
+            "dock": ({"id", "name", "entry", "options", "screenshots"}, {"id", "name", "entry"}),
+            "launcher": ({"id", "name", "description", "entry", "preview", "screenshots"}, {"id", "name", "entry"}),
             "desktopWidgets": ({"id", "roster", "widget", "options"}, {"id", "roster", "widget"}),
         }
         for kind, (allowed, required) in specifications.items():
@@ -182,7 +182,7 @@ class _Item:
                 missing = sorted(required - set(row))
                 if missing:
                     raise _error(self.toml, f"{field}.{missing[0]}", "missing required field")
-                for key in allowed - {"options"}:
+                for key in allowed - {"options", "screenshots"}:
                     if key in row:
                         self.string(row, key, label=field)
                 contribution_id = row["id"]
@@ -192,13 +192,19 @@ class _Item:
                     raise _error(self.toml, f"{field}.id", "duplicate contribution id")
                 seen.add(contribution_id)
                 normalized = dict(row)
+                if "screenshots" in row:
+                    for screenshot in self.strings(row, "screenshots", label=field):
+                        self.path(f"{field}.screenshots", screenshot, under="screenshots")
                 for key in ("entry", "preview", "widget"):
                     if key in row:
                         self.path(f"{field}.{key}", row[key], under="qml")
                 if "roster" in row:
                     self.path(f"{field}.roster", row["roster"])
                 if "options" in row:
-                    self.path(f"{field}.options", self.string(row, "options", label=field), directory=True, under="qml")
+                    options = self.string(row, "options", label=field)
+                    self.path(f"{field}.options", options, directory=kind == "desktopWidgets", under="qml")
+                    if kind == "dock" and not options.endswith(".qml"):
+                        raise _error(self.toml, f"{field}.options", "expected a QML file")
                 if kind == "desktopWidgets":
                     normalized["rosterRecords"] = self.roster(f"{field}.roster", row["roster"])
                 result[kind].append(normalized)
@@ -219,9 +225,33 @@ class _Item:
 
     def shell(self, metadata: dict[str, Any]) -> dict[str, Any]:
         shell = self.table(metadata, "shell")
-        self.known_keys(shell, {"entry", "frameHost", "owns", "ownsSetting", "env", "modules", "settings"}, "shell")
+        self.known_keys(shell, {"entry", "barEntry", "barScreenshots", "subshellOwns", "frameHost", "owns", "ownsSetting", "env", "modules", "settings", "standaloneBar", "preset"}, "shell")
+        bar_screenshots = self.strings(shell, "barScreenshots", optional=True, label="shell")
+        for screenshot in bar_screenshots:
+            self.path("shell.barScreenshots", screenshot, under="screenshots")
+        bar_entry = self.string(shell, "barEntry", optional=True, label="shell")
+        if bar_entry:
+            self.path("shell.barEntry", bar_entry, under="qml")
+        subshell_owns = shell.get("subshellOwns", [])
+        if not isinstance(subshell_owns, list) or any(not isinstance(s, str) or s not in OWNED_SURFACES for s in subshell_owns):
+            raise _error(self.toml, "shell.subshellOwns", "expected supported surface names")
+        if subshell_owns and not bar_entry:
+            raise _error(self.toml, "shell.subshellOwns", "requires a separate shell.barEntry")
+        standalone_bar = shell.get("standaloneBar", False)
+        if not isinstance(standalone_bar, bool):
+            raise _error(self.toml, "shell.standaloneBar", "expected a boolean")
+        preset = self.table(shell, "preset", optional=True)
+        self.known_keys(preset, {"launcher", "dock"}, "shell.preset")
+        provided = self.contributions(metadata)
+        for kind, value in preset.items():
+            if not isinstance(value, str) or value not in {row["id"] for row in provided[kind]}:
+                raise _error(self.toml, f"shell.preset.{kind}", "selection is not provided by this item")
+        if preset and self.category != "subshells":
+            raise _error(self.toml, "shell.preset", "only subshells declare a complete preset")
         entry = self.string(shell, "entry", label="shell")
         self.path("shell.entry", entry, under="qml")
+        if bar_entry == entry:
+            raise _error(self.toml, "shell.barEntry", "must be separate from the full subshell entry")
         frame_host = self.string(shell, "frameHost", label="shell")
         if frame_host not in {"each", "primary"}:
             raise _error(self.toml, "shell.frameHost", "expected 'each' or 'primary'")
@@ -272,7 +302,7 @@ class _Item:
             raise _error(self.toml, "shell.settings", "set ipc and call together")
         if normalized_settings["hubEditor"] not in HUB_EDITORS:
             raise _error(self.toml, "shell.settings.hubEditor", f"allowed: {', '.join(sorted(HUB_EDITORS - {''}))}")
-        return {
+        result = {
             "entry": entry,
             "frameHost": frame_host,
             "owns": owns,
@@ -280,10 +310,21 @@ class _Item:
             "env": dict(env),
             "modules": modules,
             "settings": normalized_settings,
-            "provides": self.contributions(metadata),
+            "provides": provided,
             "lifecycle": self.scripts(metadata, "lifecycle", {"activate", "deactivate", "palette"}),
             "runtime": self.scripts(metadata, "runtime", {"check", "install", "start"}),
         }
+        if standalone_bar:
+            result["standaloneBar"] = True
+        if bar_entry:
+            result["barEntry"] = bar_entry
+        if bar_screenshots:
+            result["barScreenshots"] = bar_screenshots
+        if subshell_owns:
+            result["subshellOwns"] = subshell_owns
+        if preset:
+            result["preset"] = dict(preset)
+        return result
 
     def profile(self, metadata: dict[str, Any]) -> list[str]:
         self.path("profile", "profile.json")
@@ -472,6 +513,8 @@ class _Item:
             notes = measurements.problems(self.label, version, measured, required=listed and not paused)
             if measured is not None and measured["version"] == version and listed:
                 entry["metadata"] = measurements.registry_metadata(measured)
+            if shell_block.get("standaloneBar"):
+                entry.setdefault("metadata", {})["standaloneBar"] = True
         return BuiltItem(self.category, item_id, self.directory, listed, manifest_raw, entry, tuple(notes)), problems
 
 
