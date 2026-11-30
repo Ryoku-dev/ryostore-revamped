@@ -38,8 +38,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "3b5845767f199e01a31771a5e1d7e033f3515b5541ee77dce3fc140e7f855176",
-      "size": 1793,
+      "sha256": "b0d52612d96049e0e02be6df084cc2a13fd360a29625fdb7bcdb34ee8dae8c5a",
+      "size": 1809,
       "source": "item.toml"
     },
     {
@@ -62,8 +62,8 @@
       "destination": "qml/GlobalStates.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9e114c78a9a43558a8d0da988bcd944f0ebf279e98b466d4f61afef983308422",
-      "size": 150538,
+      "sha256": "3057f83b5849a192388f7d922c13e7f6af317525d3ecfd688b4b4c99f3dabb7d",
+      "size": 150542,
       "source": "qml/GlobalStates.qml"
     },
     {
@@ -17466,7 +17466,6 @@
       "dock": "ii"
     },
     "provides": {
-      "desktopWidgets": [],
       "dock": [
         {
           "entry": "qml/dock/Main.qml",
@@ -17479,8 +17478,7 @@
             "screenshots/dock/islands.webp"
           ]
         }
-      ],
-      "launcher": []
+      ]
     },
     "runtime": {},
     "settings": {

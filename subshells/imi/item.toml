@@ -10,6 +10,7 @@ upstream = "https://github.com/Ryoku-dev/ryostore-revamped/tree/main/subshells/i
 accent = "#9ecaff"
 surface = "#141318"
 preview = "preview.webp"
+official = true
 screenshots = ["screenshots/subshell/desktop.webp", "screenshots/subshell/dashboard.webp", "screenshots/subshell/session.webp", "screenshots/subshell/settings.webp"]
 downloadPaused = true
 downloadPauseReason = "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance."

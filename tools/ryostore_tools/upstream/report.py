@@ -1,17 +1,12 @@
 from __future__ import annotations
 
-from dataclasses import asdict
 import html
-import json
 from pathlib import Path
 import subprocess
 
+from ..keybindings import PLATFORM
 from .merge import UpdatePlan
 from .model import Integration
-
-
-def json_bytes(value) -> bytes:
-    return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
 
 
 def local_commits(root: Path, item: Path) -> list[dict]:
@@ -28,9 +23,12 @@ def local_commits(root: Path, item: Path) -> list[dict]:
 
 
 def record(plan: UpdatePlan, integration: Integration, contributors: list[dict]) -> dict:
-    return {"schema": 1, "repository": integration.repository, "previous": plan.previous,
+    return {"schema": 2, "repository": integration.repository, "previous": plan.previous,
             "candidate": plan.candidate, "acceptedRevision": plan.revision,
-            "disabled": plan.disabled, "blockers": plan.blockers, "changes": plan.changes,
+            "upstreams": [{"repo": u.repo, "previous": u.revision, "candidate": plan.heads.get(u.repo, u.revision),
+                           "accepted": plan.revisions.get(u.repo, u.revision)} for u in integration.upstreams],
+            "disabled": plan.disabled, "blockers": plan.blockers, "conflicts": plan.conflicts,
+            "warnings": plan.warnings, "adopted": plan.adopted, "new": plan.new, "changes": plan.changes,
             "upstreamCommits": plan.commits, "localCommits": contributors,
             "keybindingChanges": plan.binding_changes, "automaticMerge": False,
             "acceptance": {"native": "not run by updater", "measurements": "requires current record", "owner": "required"}}
@@ -41,26 +39,54 @@ def inline(value: str) -> str:
     return html.escape(value.replace("`", "'").replace("\n", " ").replace("|", "\\|")).replace("@", "@\u200b")
 
 
+def _capped(lines: list[str], rows: list, limit: int, render, what: str) -> None:
+    lines += [render(row) for row in rows[:limit]]
+    if len(rows) > limit:
+        lines.append(f"- All {len(rows)} {what} are retained in `data/upstream/report.json`.")
+
+
 def markdown(item_id: str, report: dict) -> str:
-    lines = [f"## Upstream update: {item_id}", "",
-             f"Source: [{report['repository']}](https://github.com/{report['repository']}).",
-             f"[{report['previous'][:12]} → {report['candidate'][:12]}](https://github.com/{report['repository']}/compare/{report['previous']}...{report['candidate']})", "",
-             "Ryoku adapters and contributor edits are preserved by a mapped three-way merge. "
-             "No automatic merge or installation is enabled.", "",
-             "### Review and acceptance", ""]
-    lines += [f"- {inline(problem)}" for problem in report["blockers"][:30]] or ["- Text merges are clean; native behavior still requires verification."]
-    if len(report["blockers"]) > 30:
-        lines.append(f"- All {len(report['blockers'])} blockers are retained in `data/upstream/report.json`.")
-    lines += ["- [ ] Verify independent/full/mixed entry loading and complete unload.",
+    lines = [f"## Upstream update: {item_id}", ""]
+    for row in report["upstreams"]:
+        lines.append(f"- [{row['repo']}](https://github.com/{row['repo']}): "
+                     f"[{row['previous'][:12]} → {row['candidate'][:12]}](https://github.com/{row['repo']}/compare/{row['previous']}...{row['candidate']})"
+                     + ("" if row["accepted"] == row["candidate"] else " (pin kept)"))
+    lines += ["", "Upstream is merged per file after the item's import transforms. A conflicting file keeps its "
+              "previous local content and is listed below; the pin advances regardless. `build.py --check` fails "
+              "until every conflict is resolved. No automatic merge or installation is enabled.", ""]
+    if report["new"]:
+        lines += ["### New upstream contributions", ""]
+        _capped(lines, report["new"], 60, lambda entry: f"- New: {inline(entry)}", "new entries")
+        lines.append("")
+    if report["conflicts"]:
+        lines += ["### Conflicts to resolve", "",
+                  "Resolve each file by hand, then run `tools/upstream.py resolve " + item_id + " <file>`.", ""]
+        _capped(lines, report["conflicts"], 60, lambda c: f"- [ ] {inline(c.get('target') or c['path'])} ({inline(c['path'])}): {inline(c['reason'])}", "conflicts")
+        lines.append("")
+    if report["blockers"]:
+        lines += ["### Blockers", ""]
+        _capped(lines, report["blockers"], 30, lambda b: f"- {inline(b)}", "blockers")
+        lines.append("")
+    if report["warnings"]:
+        lines += ["### Warnings", ""]
+        _capped(lines, report["warnings"], 40, lambda w: f"- {inline(w)}", "warnings")
+        lines.append("")
+    if report["adopted"]:
+        lines += ["### Adopted upstream files", ""]
+        _capped(lines, report["adopted"], 40, lambda a: f"- {inline(a)}", "adopted files")
+        lines.append("")
+    lines += ["### Review and acceptance", "",
+              "- [ ] Verify independent/full/mixed entry loading and complete unload.",
               "- [ ] Verify Settings palette and Ryoku/authored design modes.",
               "- [ ] Review keybinding ports and announce remaps/exclusions.",
               "- [ ] Capture changed UI and run version-matched resource measurements.",
               "- [ ] Owner review; downloads stay paused until accepted.", "",
-              "### Ryoku-owned shortcuts", "",
-              "| Shortcut | Owner/action |", "| --- | --- |",
-              "| Super+W | Ryogami wallpaper picker |", "| Super+V | Ryoku clipboard |",
-              "| Super+Escape | Ryoku control menu |", "| Super+, | Ryoku Hub |", "",
-              "The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outstanding definition.", "",
+              "### Ryoku platform shortcuts", "",
+              "Items never bind these chords; Ryoku routes them to the selected component.", "",
+              "| Shortcut | Ryoku command |", "| --- | --- |"]
+    lines += [f"| {chord} | `{' '.join(action['command'])}` |" for chord, action in PLATFORM.items()]
+    lines += ["", "The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outstanding definition. "
+              "Compositor keymaps are excluded automatically; only global shortcut and IPC definitions need a decision.", "",
               "### Affected files and components", "", "| Source | Port | Components | Result |", "| --- | --- | --- | --- |"]
     for row in report["changes"][:45]:
         lines.append(f"| {inline(row['new'])} | {inline(row.get('local') or 'outside port')} | {inline(', '.join(row['components']))} | {inline(row['disposition'])} |")
@@ -68,7 +94,7 @@ def markdown(item_id: str, report: dict) -> str:
         lines.append(f"\nAll {len(report['changes'])} file changes are retained in `data/upstream/report.json`.")
     if report["keybindingChanges"]:
         lines += ["", "### Changed shortcut definitions", ""]
-        for row in report["keybindingChanges"]:
+        for row in report["keybindingChanges"][:60]:
             old = {r["definition"] for r in row.get("previousInventory", [])}
             new = {r["definition"] for r in row.get("incomingInventory", [])}
             lines.append(f"- {inline(row['new'])}: {len(new - old)} added/changed, {len(old - new)} removed/changed definitions. Full old/new inventories are in the report.")

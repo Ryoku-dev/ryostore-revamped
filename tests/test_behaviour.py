@@ -14,6 +14,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 from ryostore_tools.behaviour import _mask_c_like, _strip_hash_comments, compositor_findings, timer_process_findings
 from ryostore_tools.catalogue import CatalogueError, build, generate_category
 from measurement_fixture import write_measurement
+from scaffold_fixture import scaffold
 
 
 def qml(text: str) -> list[tuple[str, str, str, str]]:
@@ -125,10 +126,9 @@ class GateTests(unittest.TestCase):
         shutil.copytree(REPO_ROOT / "schema", self.root / "schema")
         for category in ("subshells",):
             (self.root / category).mkdir()
-        self.item = self.root / "subshells/hypr-bar"
-        shutil.copytree(REPO_ROOT / "templates/subshell", self.item)
+        self.item = scaffold(self.root, "hypr-bar")
         self.toml = self.item / "item.toml"
-        self.toml.write_text(self.toml.read_text().replace('listed = false\n', '').replace('id = "example-subshell"', 'id = "hypr-bar"'))
+        self.toml.write_text(self.toml.read_text().replace('listed = false\n', ''))
         self.scene = self.item / "qml/bar/Main.qml"
         self.scene.write_text(self.scene.read_text().replace(
             'color: "transparent"', 'color: "transparent"\n    Process { id: probe; command: ["hyprctl", "-j", "monitors"] }', 1))

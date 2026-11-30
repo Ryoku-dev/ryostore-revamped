@@ -1,17 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-import json
 from pathlib import Path
 import re
 
+from .platform import PLATFORM_EXPORTS, PLATFORM_MODULES, PLATFORM_PREFIXES, RESERVED_MODULE
 
-PLATFORM_FILE = Path(__file__).resolve().parent.parent / "platform.json"
-_PLATFORM = json.loads(PLATFORM_FILE.read_text(encoding="utf-8"))
-PLATFORM_MODULES = frozenset(_PLATFORM["modules"])
-PLATFORM_PREFIXES = tuple(_PLATFORM["prefixes"])
-PLATFORM_EXPORTS = {uri: frozenset(names) for uri, names in _PLATFORM["exports"].items()}
-RESERVED_MODULE = _PLATFORM["reserved"]
 
 _URI = r"[A-Za-z_][A-Za-z0-9_.]*"
 _QML_IMPORT = re.compile(rf"^\s*import\s+(?:(?P<quote>[\"'])(?P<path>[^\"']*)(?P=quote)|(?P<uri>{_URI}))(?P<rest>.*)$")

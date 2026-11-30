@@ -7,7 +7,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.keybinding_review import contribution_problems
-from ryostore_tools.keybindings import RESERVED, normalize_chord, ledger_problems, binding_inventory, reviewed_source
+from ryostore_tools.keybindings import (KEYMAP_REASON, PLATFORM, RESERVED, classify, ledger_problems, binding_inventory, normalize_chord,
+                                        reviewed_source)
 
 
 class KeybindingTests(unittest.TestCase):
@@ -84,6 +85,42 @@ class KeybindingTests(unittest.TestCase):
             with self.subTest(path=path):
                 ledger = {"schema": 1, "sources": [{"path": path, "sha256": hashlib.sha256(data).hexdigest(), "inventory": []}], "bindings": defaults}
                 self.assertFalse(reviewed_source(ledger, path, data))
+
+    def ledger(self, path: str, data: bytes, status: str = "unported") -> dict:
+        import hashlib
+        inventory = binding_inventory(path, data)
+        bindings = [dict(id=v["id"], chord=k, command=v["command"], status="platform", reason="Ryoku action") for k, v in RESERVED.items()]
+        bindings += [{"id": "upstream-" + row["id"], "sourceId": row["id"], "chord": row["chord"], "command": [], "status": status, "reason": "Legacy definition"} for row in inventory]
+        return {"schema": 1, "sources": [{"path": path, "sha256": hashlib.sha256(data).hexdigest(), "inventory": inventory}], "bindings": bindings}
+
+    def test_compositor_keymaps_are_excluded_automatically(self):
+        for path, data in [("compositors/niri/keybinds.kdl", b'Mod+T { spawn "term"; }\n'), ("hypr/binds.lua", b'hl.bind("SUPER + U", "action")\n'),
+                           ("sway/keybinds", b"bindsym $mod+U exec files\nset $mod Mod4\n")]:
+            with self.subTest(path=path):
+                ledger = self.ledger(path, data)
+                self.assertEqual(ledger_problems(ledger, acceptance=True), [])
+                classed = [row for row in classify(ledger)["bindings"] if row.get("sourceId")]
+                self.assertEqual({(row["status"], row["reason"]) for row in classed}, {("excluded", KEYMAP_REASON)})
+                self.assertTrue(reviewed_source(ledger, path, data))
+
+    def test_in_window_qml_shortcut_needs_no_decision_but_a_global_one_does(self):
+        local = b'Item {\n Shortcut { sequence: "Ctrl+U" }\n}\n'
+        self.assertEqual(ledger_problems(self.ledger("Panel.qml", local), acceptance=True), [])
+        self.assertTrue(reviewed_source(self.ledger("Panel.qml", local), "Panel.qml", local))
+        glob = b'Item {\n GlobalShortcut { name: "toggle" }\n}\n'
+        self.assertIn("remains unported", " ".join(ledger_problems(self.ledger("Panel.qml", glob), acceptance=True)))
+        self.assertFalse(reviewed_source(self.ledger("Panel.qml", glob), "Panel.qml", glob))
+        self.assertEqual(ledger_problems(self.ledger("Panel.qml", glob, "excluded"), acceptance=True), [])
+
+    def test_platform_chords_cannot_be_bound_by_items(self):
+        self.assertEqual(RESERVED["SUPER+COMMA"]["command"], ["ryoku-shell", "hub", "open"])
+        for chord in ("SUPER+SPACE", "SUPER+V", "SUPER+W", "SUPER+ESCAPE", "SUPER+K", "SUPER+TAB", "SUPER+L", "SUPER+COMMA"):
+            self.assertIn(chord, PLATFORM)
+        ledger = {"schema": 1, "sources": [], "bindings": [dict(id=v["id"], chord=k, command=v["command"], status="platform", reason="Ryoku action") for k, v in RESERVED.items()]}
+        ledger["bindings"].append({"id": "launcher", "chord": "Mod+Space", "command": ["fuzzel"], "status": "ported", "reason": "Upstream launcher"})
+        self.assertIn("platform chord", " ".join(ledger_problems(ledger)))
+        ledger["bindings"][-1].update(status="excluded", command=[])
+        self.assertEqual(ledger_problems(ledger), [])
 
 
 class CategoryMoveShortcutTests(unittest.TestCase):

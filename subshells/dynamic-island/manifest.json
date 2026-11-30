@@ -477,8 +477,6 @@
     "owns": [],
     "ownsSetting": {},
     "provides": {
-      "desktopWidgets": [],
-      "dock": [],
       "launcher": [
         {
           "entry": "qml/launcher/Main.qml",

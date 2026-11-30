@@ -14,6 +14,44 @@ RESERVED = {
     "SUPER+ESCAPE": {"id": "shell.quicksettings", "command": ["ryoku-shell", "quicksettings"]},
     "SUPER+COMMA": {"id": "shell.settings", "command": ["ryoku-shell", "hub", "open"]},
 }
+# Every platform chord; an item may record but never bind one. Component kinds reach these routes through Ryoku.
+PLATFORM = RESERVED | {
+    "SUPER+SPACE": {"id": "shell.launcher", "command": ["ryoku-shell", "launcher"]},
+    "SUPER+K": {"id": "shell.cheatsheet", "command": ["ryoku-shell", "cheatsheet"]},
+    "SUPER+TAB": {"id": "workspace.overview", "command": ["ryoku-shell", "overview"]},
+    "SUPER+L": {"id": "shell.lock", "command": ["ryoku-shell", "lock"]},
+}
+KEYMAP_REASON = "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue."
+LOCAL_REASON = "In-window shortcut or script line; it registers no global chord and ships with its file."
+SCRIPT_SOURCES = (".qml", ".js", ".mjs")
+GLOBAL_DEFINITION = re.compile(r"\b(?:GlobalShortcut|CustomShortcut|IpcHandler)\b")
+
+
+def compositor_keymap(path: str) -> bool:
+    return not path.endswith(SCRIPT_SOURCES)
+
+
+def needs_decision(path: str, definition: str) -> bool:
+    """Only QML global shortcut and IPC definitions need a ported or excluded decision."""
+    return not compositor_keymap(path) and bool(GLOBAL_DEFINITION.search(definition))
+
+
+def auto_disposition(path: str, definition: str) -> tuple[str, str] | None:
+    if compositor_keymap(path):
+        return "excluded", KEYMAP_REASON
+    if not needs_decision(path, definition):
+        return "excluded", LOCAL_REASON
+    return None
+
+
+def classify(ledger: dict) -> dict:
+    """The ledger with every `unported` row that needs no decision moved to its standing exclusion."""
+    definitions = {row["id"]: (source["path"], row["definition"]) for source in ledger["sources"] for row in source["inventory"]}
+    bindings = []
+    for row in ledger["bindings"]:
+        automatic = auto_disposition(*definitions[row["sourceId"]]) if row.get("status") == "unported" and row.get("sourceId") in definitions else None
+        bindings.append(dict(row, status=automatic[0], reason=automatic[1]) if automatic else row)
+    return dict(ledger, bindings=bindings)
 
 
 def normalize_chord(chord: str) -> str:
@@ -83,6 +121,12 @@ def ledger_problems(value: dict, *, acceptance: bool = False) -> list[str]:
         return ["Invalid keybinding ledger schema"]
     if not isinstance(value["sources"], list) or not isinstance(value["bindings"], list):
         return ["Expected keybinding sources and bindings arrays"]
+    automatic = set()
+    if acceptance:
+        try:
+            automatic = {row["id"] for row, classed in zip(value["bindings"], classify(value)["bindings"]) if classed is not row}
+        except (KeyError, TypeError, AttributeError):
+            pass
     seen = set()
     for row in value["bindings"]:
         if not isinstance(row, dict) or not all(k in row for k in ("id", "chord", "command", "status", "reason")):
@@ -100,11 +144,13 @@ def ledger_problems(value: dict, *, acceptance: bool = False) -> list[str]:
         chord = normalize_chord(row["chord"])
         if chord in RESERVED and (row["command"] != RESERVED[chord]["command"] or row["status"] != "platform"):
             errors.append(f"{row['id']}: {chord} is reserved for Ryoku")
+        elif chord in PLATFORM and row["status"] == "ported":
+            errors.append(f"{row['id']}: {chord} is a Ryoku platform chord; items must not bind it")
         if row["status"] not in ("platform", "ported", "excluded", "unported") or not isinstance(row["reason"], str) or not row["reason"].strip():
             errors.append(f"{row['id']}: disposition and reason required")
         if row["status"] in ("platform", "ported") and not row["command"]:
             errors.append(f"{row['id']}: ported binding needs its real command")
-        if acceptance and row["status"] == "unported":
+        if acceptance and row["status"] == "unported" and row["id"] not in automatic:
             errors.append(f"{row['id']}: upstream binding remains unported")
     for source in value["sources"]:
         if not isinstance(source, dict) or set(source) != {"path", "sha256", "inventory"} or not isinstance(source.get("inventory"), list) or not re.fullmatch(r"[0-9a-f]{64}", str(source.get("sha256", ""))):
@@ -128,11 +174,12 @@ def reviewed_source(ledger: dict, path: str, content: bytes) -> bool:
     if not source or source["sha256"] != hashlib.sha256(content).hexdigest() or source["inventory"] != binding_inventory(path, content):
         return False
     ports = {r.get("sourceId"): r for r in ledger["bindings"] if r.get("sourceId")}
-    return all(row["id"] in ports and ports[row["id"]]["status"] != "unported" for row in source["inventory"])
+    return all(not needs_decision(path, row["definition"]) or (row["id"] in ports and ports[row["id"]]["status"] != "unported")
+               for row in source["inventory"])
 
 
 def reserved_registrations(path: str, content: bytes) -> list[str]:
-    return sorted({chord for row in binding_inventory(path, content) for chord in row.get("chords", [row["chord"]]) if chord in RESERVED})
+    return sorted({chord for row in binding_inventory(path, content) for chord in row.get("chords", [row["chord"]]) if chord in PLATFORM})
 
 
 def item_keybinding_problems(item: Path, *, acceptance: bool = False) -> list[str]:

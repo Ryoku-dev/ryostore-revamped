@@ -53,6 +53,13 @@
       "type": "string",
       "pattern": "^https://"
     },
+    "origin": {
+      "enum": [
+        "upstream",
+        "ryoku-original"
+      ],
+      "description": "ryoku-original: written for Ryoku, with no upstream URL; upstream: requires upstream"
+    },
     "accent": {
       "$ref": "#/$defs/colour"
     },
@@ -71,7 +78,9 @@
       }
     },
     "official": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false,
+      "description": "true when members of the Ryoku-dev GitHub org made the item's Ryoku-side content (Official); false marks it Community. Setting it needs maintainer authorization"
     },
     "listed": {
       "type": "boolean",
@@ -197,7 +206,8 @@
               "dock",
               "widgets",
               "cheatsheet",
-              "windowClose"
+              "windowClose",
+              "recording"
             ]
           }
         },
@@ -213,6 +223,7 @@
               "dock",
               "widgets",
               "cheatsheet",
+              "recording",
               "windowClose"
             ]
           },
@@ -296,23 +307,75 @@
     "provides": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Contributions by component kind (the kinds in tools/platform.json, except bar). Folders qml/components/<kind>/<id>/Main.qml are added automatically.",
       "properties": {
         "dock": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/dock"
-          }
+          "$ref": "#/$defs/components"
         },
         "launcher": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/launcher"
-          }
+          "$ref": "#/$defs/components"
         },
         "desktopWidgets": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/desktopWidgets"
+          }
+        },
+        "osd": {
+          "$ref": "#/$defs/components"
+        },
+        "notification": {
+          "$ref": "#/$defs/components"
+        },
+        "sidebar": {
+          "$ref": "#/$defs/components"
+        },
+        "clipboard": {
+          "$ref": "#/$defs/components"
+        },
+        "wallpaperPicker": {
+          "$ref": "#/$defs/components"
+        },
+        "cheatsheet": {
+          "$ref": "#/$defs/components"
+        },
+        "overview": {
+          "$ref": "#/$defs/components"
+        },
+        "powerMenu": {
+          "$ref": "#/$defs/components"
+        },
+        "recording": {
+          "$ref": "#/$defs/components"
+        },
+        "polkit": {
+          "$ref": "#/$defs/components"
+        },
+        "lockscreen": {
+          "$ref": "#/$defs/components"
+        },
+        "preset": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataFile",
+            "required": ["file"]
+          }
+        },
+        "colorscheme": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataFile",
+            "required": ["file"]
+          }
+        },
+        "settings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataFile",
+            "oneOf": [
+              {"required": ["file"]},
+              {"required": ["entry"]}
+            ]
           }
         }
       }
@@ -370,38 +433,21 @@
       "type": "string",
       "pattern": "^#[0-9A-Fa-f]{6}$"
     },
-    "dock": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "name",
-        "entry"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "$ref": "#/$defs/nonEmpty"
-        },
-        "entry": {
-          "$ref": "#/$defs/qmlPath"
-        },
-        "options": {
-          "$ref": "#/$defs/qmlPath"
-        },
-        "screenshots": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
-          }
-        }
+    "screenshotList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
       }
     },
-    "launcher": {
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "component": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -411,7 +457,8 @@
       ],
       "properties": {
         "id": {
-          "$ref": "#/$defs/id"
+          "$ref": "#/$defs/id",
+          "description": "the selection value; unique per kind across the store"
         },
         "name": {
           "$ref": "#/$defs/nonEmpty"
@@ -425,13 +472,46 @@
         "preview": {
           "$ref": "#/$defs/qmlPath"
         },
+        "options": {
+          "$ref": "#/$defs/qmlPath",
+          "description": "a QML settings page (property string page, signal pageRequested(string), property var config)"
+        },
         "screenshots": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
-          }
+          "$ref": "#/$defs/screenshotList"
+        },
+        "requiresRuntime": {
+          "type": "boolean",
+          "description": "the item's [lifecycle], [runtime] and [shell.env] apply while this contribution is selected"
+        }
+      }
+    },
+    "dataFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "description": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^data/(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\\\\\u0000\\r\\n]+\\.json$"
+        },
+        "entry": {
+          "$ref": "#/$defs/qmlPath",
+          "description": "settings only: an embedded Hub page instead of a descriptor file"
+        },
+        "screenshots": {
+          "$ref": "#/$defs/screenshotList"
         }
       }
     },
@@ -447,6 +527,12 @@
         "id": {
           "$ref": "#/$defs/id"
         },
+        "name": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "description": {
+          "type": "string"
+        },
         "roster": {
           "$ref": "#/$defs/path"
         },
@@ -455,6 +541,12 @@
         },
         "options": {
           "$ref": "#/$defs/qmlPath"
+        },
+        "screenshots": {
+          "$ref": "#/$defs/screenshotList"
+        },
+        "requiresRuntime": {
+          "type": "boolean"
         }
       }
     },

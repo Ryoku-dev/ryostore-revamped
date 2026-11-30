@@ -15,9 +15,10 @@ The top level of a subshell may contain only:
 | `LICENSE`, `NOTICE`, `PROVENANCE.txt` | licence and upstream credit |
 | `preview.webp` | the Store image, a real 1920x1080 WebP capture |
 | `screenshots/` | extra images listed in `screenshots` |
-| `qml/` | everything the shell loads; the Scene and contribution entries |
+| `qml/` | everything the shell loads; the Scene and contribution entries, including `qml/components/<kind>/<id>/` folders |
 | `bin/` | scripts Ryoku runs (`[lifecycle]`, `[runtime]`) |
-| `data/` | every other payload the item's scripts or QML read: configs, themes, patches, fonts |
+| `data/` | every other payload the item's scripts or QML read: configs, themes, patches, fonts, and the `preset`, `colorscheme` and `settings` files |
+| `adapters/` | Ryoku adapters the upstream bot lays over generated files ([upstream-maintenance.md](upstream-maintenance.md)) |
 | `tests/` | item tests |
 | `manifest.json` | generated |
 
@@ -36,10 +37,11 @@ Anything else fails the build. So do symlinks, special files, compiled executabl
 | `authors` | yes | at least one; the registry joins them with `, ` |
 | `tags` | yes | search and grouping labels (may be empty) |
 | `upstream` | no | `https://` URL of the project the item came from |
+| `origin` | no | `ryoku-original` for an item written for Ryoku, which then has no `upstream`; `upstream` requires `upstream`. Omit it for ports |
 | `accent`, `surface` | no | `#rrggbb` Store colours; default `#7aa2f7` and `#101010` |
 | `preview` | no | default `preview.webp`; must be a 1920x1080 WebP |
 | `screenshots` | no | paths under `screenshots/` |
-| `official` | no | Ryoku-maintained item |
+| `official` | no | default `false`. `true` marks the item Official; see [Provenance](#provenance) |
 | `listed` | no | default `true`. `false` keeps the item in the repo while it waits for review: it is validated and gets a manifest, but is left out of `registry.json`, so the Store cannot list or install it. |
 | `downloadPaused` | no | default `false`. `true` pauses downloads: the item stays visible in the Store but cannot be installed, and existing installs stay removable. |
 | `downloadPauseReason` | with `downloadPaused` | non-empty text the Store shows while paused |
@@ -64,9 +66,9 @@ All items require `[shell]`:
 | `subshellOwns` | optional owned surfaces belonging to full-subshell extras; requires `barEntry` |
 | `componentsOnly` | `true` when the package supplies independent components without a full desktop preset; requires `standaloneBar`, excludes `barEntry`, `subshellOwns`, `preset` and subshell-only settings |
 | `standaloneBar` | opt into Appearance > Bar after the bar works independently |
-| `preset` | optional table selecting this item's declared `dock` and `launcher` contribution ids when the full subshell is applied |
+| `preset` | optional legacy table selecting this item's declared `dock` and `launcher` contribution ids when the full subshell is applied. New items use a `default` preset instead (below); Ryoku still reads this table |
 | `frameHost` | `each`: one Scene per monitor; `primary`: one Scene on the primary output |
-| `owns` | surfaces the item draws itself while active: `notifications` (banners), `notificationSound`, `osd`, `polkit`, `dock`, `widgets`, `cheatsheet` (shortcuts sheet), `windowClose` ([shells.md](shells.md#surfaces-an-item-owns) explains each) |
+| `owns` | surfaces the item draws itself while active: `notifications` (banners), `notificationSound`, `osd`, `polkit`, `dock`, `widgets`, `cheatsheet` (shortcuts sheet), `windowClose`, `recording` (the recording indicator) ([shells.md](shells.md#surfaces-an-item-owns) explains each) |
 | `modules` | module roots under `qml/` exposed while in use; each needs `qml/<module>/qmldir`; never `qs` |
 
 `[shell.ownsSetting]` is optional: it maps an owned surface to a dotted `shell.json` key (`notifications = "python.general.notifications"`), and the ownership lapses while that key is `false`. Every surface in it must be in `owns` or `subshellOwns`; every key matches `^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$`. The manifest carries it as `shell.ownsSetting`.
@@ -75,17 +77,80 @@ All items require `[shell]`:
 
 `[shell.settings]` is optional: `ipc` and `call` (set together), `args`, optional boolean `requiresSubshell`, and the empty legacy `hubEditor` compatibility field. Set `requiresSubshell = true` when the handler belongs to the full extras entry, so Hub offers it only while that subshell is selected. See [shells.md](shells.md#settings).
 
-Contributions are optional arrays of tables:
-
-| Table | Fields |
-|---|---|
-| `[[provides.dock]]` | `id` (the `dock.design` value), `name`, `entry`, optional `options` (design settings QML under `qml/`) |
-| `[[provides.launcher]]` | `id` (the launcher `variant` value), `name`, `entry`, optional `description`, `preview` |
-| `[[provides.desktopWidgets]]` | `id` (the set id), `roster` (JSON array of widget records), `widget`, optional `options` folder |
-
-Contribution `entry`, `preview`, `widget` and `options` live under `qml/`. Contribution ids use the item id pattern and are unique per kind. Roster records need `id` (`^[A-Za-z][A-Za-z0-9_-]*$`), `prefix`, `label`, `kind` and `sizes`.
-
 `[lifecycle]` (`activate`, `deactivate`, `palette`) and `[runtime]` (`check`, `install`, `start`) name executable scripts under `bin/`.
+
+## Contributions
+
+A contribution is one part Ryoku can select on its own. Its kind is one of the
+ids in [`tools/platform.json`](../tools/platform.json) `kinds`, which mirrors
+Ryoku's `components.json`; a test in each repo keeps the two equal. The
+contracts for each kind are in [shells.md](shells.md#contributions).
+
+| Kind | Family | Ryoku selects it with |
+|---|---|---|
+| `dock` | surface | `shell.json` `dock.design` |
+| `launcher` | controller | `launcher.json` `variant` |
+| `desktopWidgets` | widgets | `shell.json` `<prefix>Enabled` per widget |
+| `osd`, `notification`, `sidebar`, `recording`, `polkit` | surface | `shell.json` `designs.<kind>` |
+| `clipboard`, `wallpaperPicker`, `cheatsheet`, `overview`, `powerMenu` | controller | `shell.json` `designs.<kind>` |
+| `lockscreen` | lock | `shell.json` `designs.lockscreen` |
+| `preset`, `colorscheme`, `settings` | data | nothing; Hub applies, installs or renders them |
+
+The bar is not a contribution: it is `[shell] entry` or `barEntry` with
+`standaloneBar = true`, selected by the item id.
+
+Declare a contribution as an array of tables, `[[provides.<kind>]]`:
+
+| Field | Kinds | Meaning |
+|---|---|---|
+| `id` | all | the selection value; the item id pattern, unique per kind across the whole store |
+| `name` | all except `desktopWidgets` (optional there) | display name |
+| `entry` | surface, controller, lock; `settings` as an embedded page | QML root under `qml/` |
+| `file` | data | JSON file under `data/` |
+| `description` | all | optional text |
+| `preview` | surface, controller, lock | optional visual-only QML under `qml/` |
+| `screenshots` | all | optional paths under `screenshots/` |
+| `options` | surface, controller, lock: a QML settings page; `desktopWidgets`: a folder | optional, under `qml/` |
+| `requiresRuntime` | surface, controller, lock, `desktopWidgets` | optional `true` when the item's `[lifecycle]`, `[runtime]` and `[shell.env]` must run while this contribution is selected |
+| `roster`, `widget` | `desktopWidgets` | the JSON array of widget records and the widget root under `qml/` |
+
+Roster records need `id` (`^[A-Za-z][A-Za-z0-9_-]*$`), `prefix`, `label`, `kind` and `sizes`.
+
+### Component folders
+
+A folder `qml/components/<kind>/<id>/` holding `Main.qml` is a contribution of
+that kind without any `item.toml` row, for every kind except the bar,
+`desktopWidgets` and the data kinds. The folder name is the id and `Main.qml` is
+the entry. An optional `component.toml` beside it sets `name` (default: the id
+in title case), `description`, `preview`, `screenshots`, `options` and
+`requiresRuntime`, with item-relative paths like `item.toml`. Start it with
+`#:schema ../../../../../../schema/component.schema.json`. A hand-written
+`[[provides.<kind>]]` row with the same id wins. Other folders under
+`qml/components/` are ordinary item code.
+
+### Data kinds
+
+A data contribution names a JSON `file` under `data/`. The build checks its shape
+and the manifest carries the parsed content inline as `data`.
+
+- **`preset`** (`data/presets/<id>.json`): `{"components": {"<kind>": "<id>"}, "settings": {"<dotted key>": value}}`. A component selection names one of this item's own contributions, this item's id for `bar` (with `standaloneBar = true`), or `""` for Ryoku's own. Settings keys are dotted `shell.json` keys. Palette, light/dark and design keys (`theme.*`, `themePalette`) and selection keys (`designs.*`, `barStyle`, `subshell`, `dock.design`) are rejected; selections go under `components`. The preset with id `<item>-default` is the complete subshell: applying the subshell applies it. Only that id may end in `-default`, and component-only items have none.
+- **`colorscheme`** (`data/colorschemes/<id>.json`): a Noctalia scheme, `{"dark": {...}, "light": {...}}` with at least one block. Each block needs `mPrimary`, `mSurface` and `mOnSurface`, may set `mOnPrimary`, `mSecondary`, `mOnSecondary`, `mTertiary`, `mOnTertiary`, `mError`, `mOnError`, `mSurfaceVariant`, `mOnSurfaceVariant`, `mOutline` and `mShadow` as `#rrggbb`, and may carry an ignored `terminal` object. Installing the item copies it into the colour-scheme library.
+- **`settings`** (`data/settings/<id>.json`, or an embedded `entry` page instead of `file`): `{"schema": 1, "store": "item" | "shell", "prefix": "...", "pages": [...]}`. `store = "item"` keeps values in `~/.config/ryoku/subshells/<item>/settings.json`; `store = "shell"` needs a dotted `prefix` and writes `shell.json` `<prefix>.<key>` through the daemon. Each page has `id`, `title`, optional `icon`, optional `sections` (names or `{id, title}` objects) and `rows`. Each row has `id`, `label`, `control`, `key`, optional `section` and `default`. `control` is one of `toggle`, `segmented`, `slider`, `stepper`, `picker`, `text`, `path` or `chord`; `color` is refused, because colours come from the Settings palette. `segmented` and `picker` need `options` (values or `{value, label}`), `slider` and `stepper` need `min` < `max`, and a `default` must fit its control.
+
+Rows the upstream derive step writes to `data/upstream/contributions.json`
+(`colorscheme`, `preset` and `settings` arrays of `{id, name, file}`) are added
+too. A hand-written row or a component folder with the same id wins. When an
+item has `data/upstream/integration.json`, the build also fails when a derived
+file is stale; regenerate it with `tools/upstream.py`.
+
+### Names Ryoku keeps
+
+An item runs inside Ryoku's shell process, so it may not register an
+`IpcHandler` or `BusIpcHandler` target that Ryoku answers (`shell`, `desktop`,
+`visualizer`, `stage-settings`, `keypresses`, `camera`, `phone`, `hub`, `kit`),
+including either branch of a conditional target. Prefix targets with the item
+id. A `GlobalShortcut` keeps Quickshell's default appid: the `ryoku` appid holds
+Ryoku's own shortcuts. Both lists live in `tools/platform.json`.
 
 ## Subshell example
 
@@ -102,6 +167,7 @@ tags = ["panels", "paper"]
 
 [shell]
 entry = "qml/Scene.qml"
+standaloneBar = true
 frameHost = "each"
 owns = ["notifications", "osd"]
 modules = ["paper"]
@@ -111,12 +177,26 @@ ipc = "paper"
 call = "settings"
 args = []
 
-[[provides.launcher]]
-id = "paper-search"
-name = "Paper Search"
-description = "A launcher in the same look."
-entry = "qml/launcher/Main.qml"
-preview = "qml/launcher/Preview.qml"
+# qml/components/launcher/paper-search/Main.qml is found without a row.
+
+[[provides.settings]]
+id = "paper-settings"
+name = "Paper Shell"
+file = "data/settings/paper-settings.json"
+
+[[provides.preset]]
+id = "paper-shell-default"
+name = "Paper Shell"
+file = "data/presets/paper-shell-default.json"
+```
+
+`data/presets/paper-shell-default.json` selects the bar and launcher together:
+
+```json
+{
+  "components": { "bar": "paper-shell", "launcher": "paper-search" },
+  "settings": { "paper.general.compact": true }
+}
 ```
 
 ## Independent bar example
@@ -150,9 +230,19 @@ palette = "bin/palette"
 
 ## Generated output
 
-`manifest.json` lists every file in the item except itself, with the same item-relative `source` and `destination`, `sha256`, `mode` (`0755` when executable, else `0644`), `size` and `install: true`, under destination `ryoku/subshells/<id>`. Shell manifests add a `shell` object with the `[shell]`, `[provides]`, `[lifecycle]` and `[runtime]` tables, every roster embedded as `rosterRecords`.
+`manifest.json` lists every file in the item except itself, with the same item-relative `source` and `destination`, `sha256`, `mode` (`0755` when executable, else `0644`), `size` and `install: true`, under destination `ryoku/subshells/<id>`. Shell manifests add a `shell` object with the `[shell]`, `[lifecycle]` and `[runtime]` tables and `provides`: every contribution by kind (hand-written, discovered and derived rows; kinds without rows are left out), every roster embedded as `rosterRecords` and every data file embedded as `data`.
 
-`subshells/registry.json` is `{"schema": 1, "subshells": [...]}` with one row per listed item, sorted by id. A row carries the Store fields above, `path` (`subshells/<id>`), `manifestSha256`, `requiresQmlModules` when set, and for shell items `provides`, the ids of its contributions by kind, and `metadata` with `resourceTier` and `resourceDelta` copied from the item's current measurement (below). JSON is written with sorted keys, two-space indent and a final newline.
+`subshells/registry.json` is `{"schema": 1, "subshells": [...]}` with one row per listed item, sorted by id. A row carries the Store fields above, `path` (`subshells/<id>`), `manifestSha256`, `official` (always, `true` or `false`), `origin` and `requiresQmlModules` when set, `upstreamTracked: true` for items the upstream bot tracks, and for shell items `provides`, the ids of its contributions by kind, and `metadata` with `resourceTier` and `resourceDelta` copied from the item's current measurement (below). JSON is written with sorted keys, two-space indent and a final newline. The build fails when two items provide the same id for one kind.
+
+## Provenance
+
+Ryoku Hub tags every Store item with where it comes from:
+
+- **Official**: members of the Ryoku-dev GitHub org made the item's Ryoku-side content. Set with `official = true`.
+- **Community**: someone outside the org made it. This is `official = false`, the default.
+- **Upstream**: the store's upstream bot keeps the item in sync with the project it came from. Never set by hand: the build adds `upstreamTracked: true` when the item has `data/upstream/integration.json` with `origin` `upstream`, even while that integration is disabled for repair.
+
+Official and Community exclude each other; Upstream can come with either. Turning `official` on needs maintainer authorization: the submission check rejects a new `official = true` unless a maintainer with write, maintain or admin access opened the pull request or approved it ([submissions.md](submissions.md)).
 
 ## Resource measurements
 

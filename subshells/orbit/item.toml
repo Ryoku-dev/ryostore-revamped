@@ -1,16 +1,16 @@
 id = "orbit"
 name = "Orbit"
-version = "1.1.1"
+version = "1.1.2"
 summary = "Animated trajectory bar"
 description = "A motion-led top bar built around a live trajectory, adaptive media core, workspace satellites, native tray, and docked system popouts."
 license = "GPL-3.0-only"
 authors = ["aethctl"]
 tags = ["top", "trajectory", "animated", "media", "popouts", "minimal"]
-upstream = "https://github.com/Ryoku-dev/ryostore-revamped/tree/main/subshells/orbit"
+origin = "ryoku-original"
 accent = "#9aa7e8"
 surface = "#11131b"
 preview = "preview.webp"
-official = false
+official = true
 
 downloadPaused = true
 downloadPauseReason = "orbit v2 migration awaits fresh resource measurements and owner testing."

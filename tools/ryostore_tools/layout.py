@@ -5,7 +5,7 @@ from pathlib import Path
 
 CREDIT_FILES = {"LICENSE", "NOTICE", "PROVENANCE.txt"}
 SHELL_FILES = {"item.toml", "README.md", "preview.webp", "manifest.json"} | CREDIT_FILES
-SHELL_DIRS = {"screenshots", "qml", "bin", "data", "tests"}
+SHELL_DIRS = {"screenshots", "qml", "bin", "data", "tests", "adapters"}
 
 def layout_problems(category: str, item_dir: Path, label: str) -> list[str]:
     files, dirs = SHELL_FILES, SHELL_DIRS

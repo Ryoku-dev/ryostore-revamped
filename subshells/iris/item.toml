@@ -12,6 +12,7 @@ upstream = "https://github.com/snowarch/iNiR"
 accent = "#c75a2b"
 surface = "#000000"
 preview = "preview.webp"
+official = true
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png", "screenshots/subshell/widgets.png", "screenshots/widgets/clocks.png", "screenshots/widgets/tools.png", "screenshots/widgets/typography.png", "screenshots/extras/notification.png", "screenshots/extras/cheatsheet.png"]
 
 [requires]

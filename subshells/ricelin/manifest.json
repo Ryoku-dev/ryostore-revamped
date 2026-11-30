@@ -30,8 +30,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "3f96816ce2ae6625ef0634f3f009a9b32c8bc450c352e51ebcf23f4ac29bb6fd",
-      "size": 1379,
+      "sha256": "70086dd7226019898cb411ec626b631c4c76cbcf2480a328f845d5723c45357c",
+      "size": 1316,
       "source": "item.toml"
     },
     {
@@ -757,8 +757,6 @@
     "owns": [],
     "ownsSetting": {},
     "provides": {
-      "desktopWidgets": [],
-      "dock": [],
       "launcher": [
         {
           "entry": "qml/launcher/Main.qml",
@@ -783,5 +781,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.3.1"
+  "version": "1.3.2"
 }

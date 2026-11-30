@@ -2652,7 +2652,7 @@ Singleton {
     }
 
     IpcHandler {
-        target: "phone"
+        target: "imi-phone"
 
         /** Opens the pad that types on the phone from the PC keyboard. */
         function keyboard(): void {

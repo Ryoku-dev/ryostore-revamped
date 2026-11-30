@@ -30,8 +30,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "660144b437d7ae69176c069632f66ef6114a7bb1be07028ff4a0cc90c99795f5",
-      "size": 939,
+      "sha256": "1c456467c50616785e5678cc6d287d4a1c50782e3cbd7df52dc6d059301f4deb",
+      "size": 938,
       "source": "item.toml"
     },
     {
@@ -179,11 +179,7 @@
     "modules": [],
     "owns": [],
     "ownsSetting": {},
-    "provides": {
-      "desktopWidgets": [],
-      "dock": [],
-      "launcher": []
-    },
+    "provides": {},
     "runtime": {},
     "settings": {
       "args": [],

@@ -63,11 +63,11 @@ def advance_branch(root: Path, base: str, item_id: str) -> str:
 def check_policy(root: Path, base: str, item_id: str, current: Integration) -> None:
     import json
     baseline = Integration.parse(json.loads(git(root, "show", f"{base}:subshells/{item_id}/{CONFIG}").stdout))
-    original = dict(baseline.raw)
-    actual = dict(current.raw)
-    original.pop("revision")
-    actual.pop("revision")
-    if original != actual:
+
+    def policy(integration: Integration) -> dict:
+        return integration.with_revisions({u.repo: "" for u in integration.upstreams})
+
+    if policy(baseline) != policy(current):
         raise UpstreamError("Integration policy changed on the rolling branch; review it in the base branch first")
 
 

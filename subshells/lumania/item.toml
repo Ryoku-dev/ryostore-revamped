@@ -8,7 +8,7 @@ authors = ["rover", "dodo986"]
 tags = ["frame", "notches", "workspaces", "media", "wallpaper"]
 upstream = "https://github.com/rover-001/lumania-shell"
 preview = "preview.webp"
-official = false
+official = true
 
 downloadPaused = true
 downloadPauseReason = "lumania v2 migration awaits fresh resource measurements and owner testing."

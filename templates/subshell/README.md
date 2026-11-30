@@ -1,22 +1,30 @@
 # Example Subshell
 
 The full starter supplies an independent bar, app-strip dock and searchable
-launcher; its preset selects all three. With `--bar-only`, only the bar and
-its shared dependencies remain, `componentsOnly = true`, and no full preset
-is declared. Keep folders only for parts this item actually implements.
-Start unlisted and replace
-the starter preview with a real native capture before submission.
+launcher, a settings page for the bar and a default preset that selects all
+three. With `--bar-only`, only the bar, its settings page and its shared
+dependencies remain, `componentsOnly = true`, and no preset is declared. Keep
+folders only for parts this item actually implements. Start unlisted and
+replace the starter preview with a real native capture before submission.
 
 ```text
 qml/
-├── bar/Main.qml          # bar only; requests the user's selected launcher
-├── dock/Main.qml         # app strip, loaded only when its dock is selected
-├── launcher/Main.qml     # show/hide/toggle controller; no bar dependency
-├── launcher/Preview.qml  # visual-only preview
+├── bar/Main.qml                       # bar only; requests the user's selected launcher
+├── components/
+│   ├── dock/<id>-dock/Main.qml        # app strip, loaded only when its dock is selected
+│   └── launcher/<id>-launcher/
+│       ├── Main.qml                   # show/hide/toggle controller; no bar dependency
+│       ├── Preview.qml                # visual-only preview
+│       └── component.toml             # name and preview
 └── shared/LauncherBody.qml
+data/
+├── presets/<id>-default.json          # the complete subshell
+└── settings/<id>-settings.json        # the Hub page for the bar's own settings
 ```
 
-`item.toml` declares entries and the full preset. `tools/new.py` gives contributed
+Every folder under `qml/components/<kind>/` with a `Main.qml` becomes a
+contribution of that kind; the folder name is its id. `item.toml` declares the
+bar, the settings page and the default preset. `tools/new.py` gives contributed
 IDs the new item prefix so separate scaffolds do not collide. Adapt the actual
 parts rather than keeping a sample feature your design does not have.
 

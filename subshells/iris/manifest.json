@@ -123,19 +123,27 @@
       "source": "data/runtime/upstream.json"
     },
     {
+      "destination": "data/upstream/contrib-overrides.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a50783d1916fd9dad0eddbc97ae1e83ac2e4fef674d9c74616504d0df4eb678b",
+      "size": 3125,
+      "source": "data/upstream/contrib-overrides.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a774e064e20691dea6796f66f5e5e6e71d31e467d1658ab876a218bbd14ffa2d",
-      "size": 158651,
+      "sha256": "ae4ff2540ef53ee8ece2965ba69c13dc7613e9d673e779df2c47f2b25b678b81",
+      "size": 110176,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "33d01260ffc012ec4b6b4c61606838c4e5b14ffcf667b4dffea9f1fdf6564683",
-      "size": 2455,
+      "sha256": "cf94d341837016ac5677283888041604a2acad1df74ba7bb28db1efc390de586",
+      "size": 2471,
       "source": "item.toml"
     },
     {

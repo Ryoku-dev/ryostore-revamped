@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import shell.services as Ryoku
-import "../shared"
+import "../../../shared"
 
 Item {
     id: root

@@ -166,7 +166,7 @@ class MetadataTests(TreeTest):
     def test_owns_accepts_every_surface(self) -> None:
         item = self.tree.add("subshells", "close-bar")
         path = item / "item.toml"
-        surfaces = '"notifications", "notificationSound", "osd", "polkit", "dock", "widgets", "cheatsheet", "windowClose"'
+        surfaces = '"notifications", "notificationSound", "osd", "polkit", "dock", "widgets", "cheatsheet", "recording", "windowClose"'
         path.write_text(path.read_text().replace("owns = []", f"owns = [{surfaces}]"))
         self.assertEqual(len(self.registry("subshells")["subshells"]), 1)
         path.write_text(path.read_text().replace('"windowClose"', '"launcher"'))

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import os
@@ -10,11 +10,14 @@ import tomllib
 from typing import Any
 
 from .behaviour import BehaviourError, behaviour_problems, compositor_findings, load_allowlist, scanned_files, timer_process_findings, unknown_allowlist_items
+from .collisions import platform_name_problems
+from .datakinds import CHECKS as DATA_CHECKS
 from .images import preview_problem
 from .imports import reserved
 from .layout import layout_problems
 from . import measurements
 from .measurements import MeasurementError
+from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES
 from .security import SecurityError, payload_files, safe_relative, screen_item
 from .keybindings import item_keybinding_problems
 
@@ -29,10 +32,18 @@ COLOR_PATTERN = re.compile(r"^#[0-9A-Fa-f]{6}$")
 URI_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_.]*$")
 TOP_LEVEL_KEYS = {
     "id", "name", "version", "summary", "description", "license", "authors", "tags",
-    "upstream", "accent", "surface", "preview", "screenshots", "official", "listed", "requires",
+    "upstream", "origin", "accent", "surface", "preview", "screenshots", "official", "listed", "requires",
     "downloadPaused", "downloadPauseReason", "shell", "provides", "lifecycle", "runtime",
 }
-OWNED_SURFACES = {"notifications", "notificationSound", "osd", "polkit", "dock", "widgets", "cheatsheet", "windowClose"}
+ORIGINS = {"upstream", "ryoku-original"}
+# provides row fields by family; data kinds name a JSON `file` (settings may embed a page `entry` instead)
+COMMON_FIELDS = frozenset({"id", "name", "description", "entry", "preview", "screenshots", "options", "requiresRuntime"})
+WIDGET_FIELDS = frozenset({"id", "name", "description", "roster", "widget", "options", "screenshots", "requiresRuntime"})
+DATA_FIELDS = frozenset({"id", "name", "description", "file", "entry", "screenshots"})
+COMPONENT_FIELDS = frozenset({"name", "description", "preview", "screenshots", "options", "requiresRuntime"})
+COMPONENTS_DIR = "qml/components"
+DERIVED_CONTRIBUTIONS = "data/upstream/contributions.json"
+DERIVED_FIELDS = ("id", "name", "description", "file")
 SETTING_KEY_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$")
 HUB_EDITORS = {""}
 PACKAGE_MANAGERS = {"pacman", "dnf", "xbps"}
@@ -77,6 +88,7 @@ class _Item:
         self.directory = directory
         self.label = f"{category}/{directory.name}"
         self.toml = f"{self.label}/item.toml"
+        self.upstream_tracked = False
 
     def table(self, owner: dict[str, Any], field: str, *, optional: bool = False) -> dict[str, Any]:
         value = owner.get(field)
@@ -86,47 +98,48 @@ class _Item:
             raise _error(self.toml, field, "expected a table")
         return value
 
-    def string(self, owner: dict[str, Any], field: str, *, optional: bool = False, default: str = "", label: str = "") -> str:
+    def string(self, owner: dict[str, Any], field: str, *, optional: bool = False, default: str = "", label: str = "", source: str = "") -> str:
         name = f"{label}.{field}" if label else field
         if field not in owner and optional:
             return default
         value = owner.get(field)
         if not isinstance(value, str) or (not value.strip() and not optional):
-            raise _error(self.toml, name, "expected a non-empty string")
+            raise _error(source or self.toml, name, "expected a non-empty string")
         return value
 
-    def strings(self, owner: dict[str, Any], field: str, *, optional: bool = False, label: str = "") -> list[str]:
+    def strings(self, owner: dict[str, Any], field: str, *, optional: bool = False, label: str = "", source: str = "") -> list[str]:
         name = f"{label}.{field}" if label else field
         if field not in owner and optional:
             return []
         value = owner.get(field)
         if not isinstance(value, list) or any(not isinstance(item, str) or not item for item in value):
-            raise _error(self.toml, name, "expected an array of non-empty strings")
+            raise _error(source or self.toml, name, "expected an array of non-empty strings")
         if len(value) != len(set(value)):
-            raise _error(self.toml, name, "entries must be unique")
+            raise _error(source or self.toml, name, "entries must be unique")
         return value
 
-    def known_keys(self, value: dict[str, Any], allowed: set[str], field: str) -> None:
+    def known_keys(self, value: dict[str, Any], allowed: set[str] | frozenset[str], field: str, *, source: str = "") -> None:
         unknown = sorted(set(value) - allowed)
         if unknown:
-            raise _error(self.toml, f"{field}.{unknown[0]}" if field else unknown[0], "unknown field")
+            raise _error(source or self.toml, f"{field}.{unknown[0]}" if field else unknown[0], "unknown field")
 
-    def path(self, field: str, value: str, *, directory: bool = False, under: str = "") -> Path:
+    def path(self, field: str, value: str, *, directory: bool = False, under: str = "", source: str = "") -> Path:
+        where = source or self.toml
         if not safe_relative(value):
-            raise _error(self.toml, field, "expected a safe path inside the item")
+            raise _error(where, field, "expected a safe path inside the item")
         if under and not value.startswith(f"{under}/"):
-            raise _error(self.toml, field, f"must be inside {under}/")
+            raise _error(where, field, f"must be inside {under}/")
         candidate = self.directory.joinpath(*PurePosixPath(value).parts)
         try:
             candidate.resolve(strict=False).relative_to(self.directory.resolve())
         except ValueError as error:
-            raise _error(self.toml, field, "path leaves the item") from error
+            raise _error(where, field, "path leaves the item") from error
         if candidate.is_symlink():
-            raise _error(self.toml, field, "symlinks are forbidden")
+            raise _error(where, field, "symlinks are forbidden")
         if directory and not candidate.is_dir():
-            raise _error(self.toml, field, f"directory does not exist: {value}")
+            raise _error(where, field, f"directory does not exist: {value}")
         if not directory and not candidate.is_file():
-            raise _error(self.toml, field, f"file does not exist: {value}")
+            raise _error(where, field, f"file does not exist: {value}")
         return candidate
 
     def load_toml(self) -> dict[str, Any]:
@@ -160,56 +173,154 @@ class _Item:
                 raise _error(label, f"[{index}].sizes", "expected an array")
         return records
 
+    def data_file(self, kind: str, relative: str) -> Any:
+        label = f"{self.label}/{relative}"
+        try:
+            value = json.loads(self.directory.joinpath(*PurePosixPath(relative).parts).read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise CatalogueError(f"{label}: cannot read JSON: {error}") from error
+        problems = DATA_CHECKS[kind](value)
+        if problems:
+            raise CatalogueError("\n".join(f"{label}:{problem}" for problem in problems))
+        return value
+
+    def contribution(self, kind: str, row: Any, field: str, source: str) -> dict[str, Any]:
+        """One provides row of any kind, from item.toml, a component folder or derived data."""
+        def sub(key: str) -> str:
+            return f"{field}.{key}" if field else key
+
+        family = KIND_FAMILIES[kind]
+        if family == "widgets":
+            allowed, required = WIDGET_FIELDS, {"id", "roster", "widget"}
+        elif family == "data":
+            allowed, required = DATA_FIELDS, {"id", "name"}
+        else:
+            allowed, required = COMMON_FIELDS, {"id", "name", "entry"}
+        if not isinstance(row, dict):
+            raise _error(source, field, "expected a table")
+        self.known_keys(row, allowed, field, source=source)
+        missing = sorted(required - set(row))
+        if missing:
+            raise _error(source, sub(missing[0]), "missing required field")
+        for key in allowed - {"screenshots", "requiresRuntime"}:
+            if key in row:
+                self.string(row, key, label=field, source=source)
+        if not ID_PATTERN.fullmatch(row["id"]):
+            raise _error(source, sub("id"), "invalid id; expected ^[a-z][a-z0-9-]{1,30}$")
+        if not isinstance(row.get("requiresRuntime", False), bool):
+            raise _error(source, sub("requiresRuntime"), "expected true or false")
+        normalized = dict(row)
+        for screenshot in self.strings(row, "screenshots", optional=True, label=field, source=source):
+            self.path(sub("screenshots"), screenshot, under="screenshots", source=source)
+        for key in ("entry", "preview", "widget"):
+            if key in row:
+                self.path(sub(key), row[key], under="qml", source=source)
+        if "roster" in row:
+            self.path(sub("roster"), row["roster"], source=source)
+        if "options" in row:
+            self.path(sub("options"), row["options"], directory=family == "widgets", under="qml", source=source)
+            if family != "widgets" and not row["options"].endswith(".qml"):
+                raise _error(source, sub("options"), "expected a QML file")
+        if family == "widgets":
+            normalized["rosterRecords"] = self.roster(sub("roster"), row["roster"])
+        if family == "data":
+            if kind == "settings" and ("file" in row) == ("entry" in row):
+                raise _error(source, sub("file"), "set file (a descriptor) or entry (an embedded page), not both")
+            if kind != "settings" and "entry" in row:
+                raise _error(source, sub("entry"), "data kinds use file")
+            if kind != "settings" and "file" not in row:
+                raise _error(source, sub("file"), "missing required field")
+            if "file" in row:
+                self.path(sub("file"), row["file"], under="data", source=source)
+                if not row["file"].endswith(".json"):
+                    raise _error(source, sub("file"), "expected a JSON file")
+                normalized["data"] = self.data_file(kind, row["file"])
+        return normalized
+
+    def discovered(self) -> list[tuple[str, dict[str, Any]]]:
+        """Rows from the folder convention qml/components/<kind>/<id>/Main.qml (+ component.toml)."""
+        rows: list[tuple[str, dict[str, Any]]] = []
+        for kind, family in KIND_FAMILIES.items():
+            kind_dir = self.directory / COMPONENTS_DIR / kind
+            if family in {"bar", "widgets", "data"} or not kind_dir.is_dir() or kind_dir.is_symlink():
+                continue
+            for folder in sorted(kind_dir.iterdir(), key=lambda path: path.name):
+                if folder.is_symlink() or not (folder / "Main.qml").is_file():
+                    continue
+                base = f"{COMPONENTS_DIR}/{kind}/{folder.name}"
+                source = f"{self.label}/{base}/component.toml"
+                metadata: dict[str, Any] = {}
+                if (folder / "component.toml").is_file():
+                    try:
+                        metadata = tomllib.loads((folder / "component.toml").read_text(encoding="utf-8"))
+                    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
+                        raise CatalogueError(f"{source}: cannot read TOML: {error}") from error
+                    self.known_keys(metadata, COMPONENT_FIELDS, "", source=source)
+                row = {"id": folder.name, "name": " ".join(part.capitalize() for part in folder.name.split("-")), **metadata, "entry": f"{base}/Main.qml"}
+                rows.append((kind, self.contribution(kind, row, "", source)))
+        return rows
+
+    def derived(self) -> list[tuple[str, dict[str, Any]]]:
+        """Data-kind rows the upstream derive step generated into data/upstream/contributions.json."""
+        path = self.directory / DERIVED_CONTRIBUTIONS
+        if not path.is_file():
+            return []
+        source = f"{self.label}/{DERIVED_CONTRIBUTIONS}"
+        try:
+            value = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+            raise CatalogueError(f"{source}: cannot read JSON: {error}") from error
+        if not isinstance(value, dict):
+            raise CatalogueError(f"{source}: expected an object")
+        rows: list[tuple[str, dict[str, Any]]] = []
+        for kind in sorted(DATA_KINDS):
+            records = value.get(kind, [])
+            if not isinstance(records, list):
+                raise _error(source, kind, "expected an array")
+            for index, record in enumerate(records):
+                trimmed = {key: record[key] for key in DERIVED_FIELDS if key in record} if isinstance(record, dict) else record
+                rows.append((kind, self.contribution(kind, trimmed, f"{kind}[{index}]", source)))
+        return rows
+
     def contributions(self, metadata: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+        """Every provides row by kind, only kinds with rows. Hand-written rows win over a
+        discovered component folder, which wins over a derived row with the same id."""
         provides = self.table(metadata, "provides", optional=True)
-        self.known_keys(provides, {"dock", "launcher", "desktopWidgets"}, "provides")
-        result: dict[str, list[dict[str, Any]]] = {"dock": [], "launcher": [], "desktopWidgets": []}
-        specifications = {
-            "dock": ({"id", "name", "entry", "options", "screenshots"}, {"id", "name", "entry"}),
-            "launcher": ({"id", "name", "description", "entry", "preview", "screenshots"}, {"id", "name", "entry"}),
-            "desktopWidgets": ({"id", "roster", "widget", "options"}, {"id", "roster", "widget"}),
-        }
-        for kind, (allowed, required) in specifications.items():
-            rows = provides.get(kind, [])
+        result: dict[str, dict[str, dict[str, Any]]] = {}
+        for kind in sorted(provides):
+            field = f"provides.{kind}"
+            if kind not in KIND_FAMILIES:
+                raise _error(self.toml, field, f"unknown kind; allowed: {', '.join(k for k, f in KIND_FAMILIES.items() if f != 'bar')}")
+            if KIND_FAMILIES[kind] == "bar":
+                raise _error(self.toml, field, "a bar is [shell] entry or barEntry with standaloneBar = true; it is selected by item id")
+            rows = provides[kind]
             if not isinstance(rows, list):
-                raise _error(self.toml, f"provides.{kind}", "expected an array of tables")
-            seen: set[str] = set()
+                raise _error(self.toml, field, "expected an array of tables")
+            seen = result.setdefault(kind, {})
             for index, row in enumerate(rows):
-                field = f"provides.{kind}[{index}]"
-                if not isinstance(row, dict):
-                    raise _error(self.toml, field, "expected a table")
-                self.known_keys(row, allowed, field)
-                missing = sorted(required - set(row))
-                if missing:
-                    raise _error(self.toml, f"{field}.{missing[0]}", "missing required field")
-                for key in allowed - {"options", "screenshots"}:
-                    if key in row:
-                        self.string(row, key, label=field)
-                contribution_id = row["id"]
-                if not ID_PATTERN.fullmatch(contribution_id):
-                    raise _error(self.toml, f"{field}.id", "invalid id")
-                if contribution_id in seen:
-                    raise _error(self.toml, f"{field}.id", "duplicate contribution id")
-                seen.add(contribution_id)
-                normalized = dict(row)
-                if "screenshots" in row:
-                    for screenshot in self.strings(row, "screenshots", label=field):
-                        self.path(f"{field}.screenshots", screenshot, under="screenshots")
-                for key in ("entry", "preview", "widget"):
-                    if key in row:
-                        self.path(f"{field}.{key}", row[key], under="qml")
-                if "roster" in row:
-                    self.path(f"{field}.roster", row["roster"])
-                if "options" in row:
-                    options = self.string(row, "options", label=field)
-                    self.path(f"{field}.options", options, directory=kind == "desktopWidgets", under="qml")
-                    if kind == "dock" and not options.endswith(".qml"):
-                        raise _error(self.toml, f"{field}.options", "expected a QML file")
-                if kind == "desktopWidgets":
-                    normalized["rosterRecords"] = self.roster(f"{field}.roster", row["roster"])
-                result[kind].append(normalized)
-            result[kind].sort(key=lambda row: row["id"])
-        return result
+                normalized = self.contribution(kind, row, f"{field}[{index}]", self.toml)
+                if normalized["id"] in seen:
+                    raise _error(self.toml, f"{field}[{index}].id", "duplicate contribution id")
+                seen[normalized["id"]] = normalized
+        for kind, row in self.discovered() + self.derived():
+            result.setdefault(kind, {}).setdefault(row["id"], row)
+        return {kind: [rows[key] for key in sorted(rows)] for kind, rows in result.items() if rows}
+
+    def presets(self, provided: dict[str, list[dict[str, Any]]], standalone_bar: bool) -> None:
+        """A preset selects only this item's own parts; `<item>-default` is the complete subshell."""
+        item_id = self.directory.name
+        for row in provided.get("preset", []):
+            label = f"{self.label}/{row['file']}"
+            if row["id"].endswith("-default") and row["id"] != f"{item_id}-default":
+                raise _error(label, "id", f"only {item_id}-default names this item's default preset")
+            for kind, selection in row["data"].get("components", {}).items():
+                if not selection:
+                    continue
+                if KIND_FAMILIES[kind] == "bar":
+                    if selection != item_id or not standalone_bar:
+                        raise _error(label, f"components.{kind}", "selects this item's own bar, which needs [shell] standaloneBar = true")
+                elif selection not in {own["id"] for own in provided.get(kind, [])}:
+                    raise _error(label, f"components.{kind}", "selection is not provided by this item")
 
     def scripts(self, metadata: dict[str, Any], table_name: str, allowed: set[str]) -> dict[str, str]:
         table = self.table(metadata, table_name, optional=True)
@@ -249,9 +360,11 @@ class _Item:
         self.known_keys(preset, {"launcher", "dock"}, "shell.preset")
         provided = self.contributions(metadata)
         for kind, value in preset.items():
-            if not isinstance(value, str) or value not in {row["id"] for row in provided[kind]}:
+            if not isinstance(value, str) or value not in {row["id"] for row in provided.get(kind, [])}:
                 raise _error(self.toml, f"shell.preset.{kind}", "selection is not provided by this item")
-        if preset and components_only:
+        self.presets(provided, standalone_bar)
+        default_preset = f"{self.directory.name}-default"
+        if components_only and (preset or any(row["id"] == default_preset for row in provided.get("preset", []))):
             raise _error(self.toml, "shell.preset", "component-only packages do not declare a full preset")
         entry = self.string(shell, "entry", label="shell")
         self.path("shell.entry", entry, under="qml")
@@ -340,14 +453,27 @@ class _Item:
             result["preset"] = dict(preset)
         return result
 
+    def derived_freshness(self) -> tuple[list[str], list[str]]:
+        """Stale derived contributions (errors) and derive's warnings, without writing."""
+        from .upstream.derive import derive
+        raw = json.loads((self.directory / "data/upstream/integration.json").read_text(encoding="utf-8"))
+        result = derive(self.directory, raw, None, write=False)
+        stale = [f"{self.label}/{path}: derived file is stale; regenerate it with tools/upstream.py" for path in result["changed"]]
+        return stale, [f"{self.label}: {warning}" for warning in result["warnings"]]
+
     def build(self) -> BuiltItem:
         problems = layout_problems(self.category, self.directory, self.label)
+        derive_warnings: list[str] = []
         if self.category in SHELL_CATEGORIES:
             problems.extend(f"{self.label}/data/keybindings.json: {p}" for p in item_keybinding_problems(self.directory))
             if (self.directory / "data/upstream/integration.json").exists():
-                from .upstream.model import Integration, UpstreamError
+                from .upstream.model import Integration, UpstreamError, conflict_problems
                 try:
-                    Integration.load(self.directory)
+                    # Bot-tracked even while the integration is disabled for repair.
+                    self.upstream_tracked = Integration.load(self.directory).origin == "upstream"
+                    problems.extend(f"{self.label}/{p}" for p in conflict_problems(self.directory))
+                    stale, derive_warnings = self.derived_freshness()
+                    problems.extend(stale)
                 except UpstreamError as error:
                     problems.append(f"{self.label}/data/upstream/integration.json: {error}")
         try:
@@ -355,6 +481,8 @@ class _Item:
         except (CatalogueError, SecurityError, BehaviourError, MeasurementError) as error:
             raise CatalogueError("\n".join([*problems, str(error)])) from error
         problems.extend(more)
+        if derive_warnings:
+            built = replace(built, measurement_warnings=built.measurement_warnings + tuple(derive_warnings))
         if problems:
             raise CatalogueError("\n".join(problems))
         return built
@@ -394,6 +522,13 @@ class _Item:
         upstream = self.string(metadata, "upstream", optional=True)
         if upstream and not upstream.startswith("https://"):
             raise _error(self.toml, "upstream", "expected an https:// URL")
+        origin = self.string(metadata, "origin", optional=True)
+        if origin and origin not in ORIGINS:
+            raise _error(self.toml, "origin", "expected 'upstream' or 'ryoku-original'")
+        if origin == "ryoku-original" and upstream:
+            raise _error(self.toml, "upstream", "a ryoku-original item has no upstream")
+        if origin == "upstream" and not upstream:
+            raise _error(self.toml, "upstream", "required with origin = 'upstream'")
         official = metadata.get("official", False)
         listed = metadata.get("listed", True)
         paused = metadata.get("downloadPaused", False)
@@ -427,6 +562,7 @@ class _Item:
         files = payload_files(self.directory, self.label)
         gate = (shell_block["modules"], qml_modules) if shell_block else None
         screen_item(self.directory, self.label, files, gate)
+        problems.extend(platform_name_problems(self.label, files))
         if shell_block is not None:
             sources = scanned_files(self.directory, files)
             problems.extend(behaviour_problems(
@@ -472,8 +608,12 @@ class _Item:
             "manifestSha256": hashlib.sha256(manifest_raw).hexdigest(),
             "upstream": upstream,
         }
-        if official:
-            entry["official"] = True
+        if origin:
+            entry["origin"] = origin
+        # Always present so Hub can tell Official from Community.
+        entry["official"] = official
+        if self.upstream_tracked:
+            entry["upstreamTracked"] = True
         if paused:
             entry["downloadPaused"] = True
             entry["downloadPauseReason"] = pause_reason
@@ -487,14 +627,8 @@ class _Item:
                 entry["packageManagersReason"] = reason
         if qml_modules:
             entry["requiresQmlModules"] = qml_modules
-        if shell_block is not None:
-            provided = {
-                kind: [row["id"] for row in shell_block["provides"][kind]]
-                for kind in ("dock", "launcher", "desktopWidgets")
-                if shell_block["provides"][kind]
-            }
-            if provided:
-                entry["provides"] = provided
+        if shell_block is not None and shell_block["provides"]:
+            entry["provides"] = {kind: [row["id"] for row in rows] for kind, rows in shell_block["provides"].items()}
         notes: list[str] = []
         warnings: list[str] = []
         if shell_block is not None:
@@ -538,6 +672,13 @@ def generate_category(
             built.append(load_item(repo_root, category, directory))
         except CatalogueError as error:
             errors.append(str(error))
+    owners: dict[tuple[str, str], str] = {}
+    for item in built:
+        for kind, ids in item.registry_entry.get("provides", {}).items():
+            for contribution_id in ids:
+                owner = owners.setdefault((kind, contribution_id), item.item_id)
+                if owner != item.item_id:
+                    errors.append(f"{category}/{item.item_id}: provides.{kind} id {contribution_id!r} is already provided by {category}/{owner}; ids are unique per kind across the store")
     if errors:
         raise CatalogueError("\n".join(errors))
     if notes is not None:

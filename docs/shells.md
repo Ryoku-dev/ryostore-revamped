@@ -26,7 +26,7 @@ An item may import, by URI:
 
 - Qt's own modules: every URI starting with `Qt` (`QtQuick`, `QtQml`, `Qt5Compat.GraphicalEffects`, `Qt.labs.platform`, ...);
 - every URI starting with `Quickshell`;
-- the Ryoku platform: `shell.services`, `shell.barkit`, `shell.modules.stage.frame`, `stage`, `Ryoku.Ui`, `Ryoku.Ui.Singletons`, `Ryoku.Blobs`, `Ryoku.PluginKit`, `Ryoku.FrameBars`, `Lithic`;
+- the Ryoku platform: `shell.services`, `shell.barkit`, `shell.modules.stage.frame`, `stage`, `Ryoku.Ui`, `Ryoku.Ui.Singletons`, `Ryoku.Blobs`, `Ryoku.PluginKit`, `Ryoku.FrameBars`, `Lithic`, and the `stage.*` modules listed in `tools/platform.json` (`stage.modules.common`, `.draw`, `.functions`, `.models`, `.media`, `.widgets`, `.widgets.widgetCanvas`, `stage.services`, `stage.modules.ii.editMode`);
 - its own modules: a folder under `qml/<module>` for every root named in `[shell] modules` (`import inir.modules.iris.style` needs `modules = ["inir"]` and the folder `qml/inir/modules/iris/style/`);
 - system modules named exactly in `[requires] qmlModules`.
 
@@ -57,6 +57,9 @@ The scan reads the import lines at the top of each `.qml` file and every line of
 | `widgets` | its own desktop widgets | its desktop widgets and deck frost |
 | `cheatsheet` | its own shortcuts sheet | its cheatsheet |
 | `windowClose` | the close-window confirmation | its close keybind handling |
+| `recording` | the screen-recording indicator | its recording indicator |
+
+Selecting a contribution of a kind implies the same ownership while it is loaded: `dock` (dock), `desktopWidgets` (widgets), `osd` (osd), `notification` (notifications), `cheatsheet` (cheatsheet), `recording` (recording) and `polkit` (polkit). `[shell] owns` stays for whole-desktop items.
 
 An item whose own settings can turn a surface off maps it in `[shell.ownsSetting]` to a dotted `shell.json` key. The ownership lapses while that key is `false` (a missing key counts as owned), so Ryoku draws the surface again:
 
@@ -85,17 +88,70 @@ If the handler exists only in the full extras entry, declare `requiresSubshell =
 - `ipc`, `call` and `args`: for the active item the Hub runs `qs -c shell ipc call <ipc> <call> <args...>`. For an installed but inactive item the Hub offers to switch to it first.
 - `hubEditor` is retained only as an empty compatibility field. Retired Nacre/Obi/frame-rail editors are not a porting interface. New items expose their own settings through `ipc`/`call` and send desktop-wide style choices to Settings › Appearance › Style.
 
+A `settings` contribution ([below](#data-kinds)) is the declarative form: Hub renders its pages even while the item is not active, so prefer it for plain preferences.
+
 Command-line control follows the same rule. `ryoku-shell bar ...` is gone: QS Bar's settings API is its own IPC target `qsbar` (`verbs`, `catalog`, `layout`, `layoutAdd`, `layoutRemove`, `layoutMove`, `move`, `show`, `hide`, `visibility`, `set`, `position`, `form`, `defaults`, `settings`), present only while QS Bar is active, for example `qs -c shell ipc call qsbar show clock`. `ryoku-shell dock show|hide|edge|autohide|pin|unpin|list` stays: it edits Ryoku's universal dock, which is platform.
+
+Name item IPC targets after the item. The build refuses targets Ryoku answers and `GlobalShortcut`s in Ryoku's `ryoku` appid ([items.md](items.md#names-ryoku-keeps)).
 
 ## Contributions
 
-A contribution is a part Ryoku can use while the item is installed, even when another item is active. Selecting it puts the item in use (see the resource rule below). Its QML lives under `qml/`.
+A contribution is a part Ryoku can use while the item is installed, even when another item is active. Selecting it puts the item in use (see the resource rule below). Its QML lives under `qml/`. [items.md](items.md#contributions) lists the kinds, their fields and the `qml/components/<kind>/<id>/` folder convention. A selection value is the contribution id; an empty selection means Ryoku's own.
 
-**Dock** (`[[provides.dock]]`, selected by `shell.json` `dock.design`). The entry root receives `screen`, `surfaceVisible` and `stageEditing`, and exposes `surface` (its `PanelWindow`). An optional `options` path under `qml/` supplies the design settings. Ryoku loads it only for the selected installed design; it receives a `page` string and emits `pageRequested(string)` for nested pages. Omit `options` for shared placement/size controls alone.
+An entry only draws. Its data comes from `shell.services` and the daemon's topics; QML never probes system state itself. Ryoku's generic component host loads the selected entry with the kind's properties and shows Ryoku's own version when nothing is selected, the item is not prepared yet, or the entry fails to load.
 
-**Launcher** (`[[provides.launcher]]`, selected by `launcher.json` `variant`). The entry receives no injected properties. Its root exposes readonly `bool shown` and functions `show(mon)`, `hide()`, `toggle(mon)` and `stateDump()`; `mon` is the selected monitor name and may be empty. The preview is visual only, sized `implicitWidth: 720`, `implicitHeight: 250`. It receives `settings` when it declares `property var settings`, and the Hub connects `signal editRequested(string key, var value)` when it is declared. Until the item is unpacked the Hub and launcher show the default variant.
+A row with `requiresRuntime = true` makes the item's `[lifecycle]`, `[runtime]` and `[shell.env]` apply while that contribution is selected, as they do for the active bar. Any surface, controller or lock row may name an `options` page; it follows the dock's options contract below.
 
-**Desktop widgets** (`[[provides.desktopWidgets]]`). `roster` is a JSON array of records with `id`, `prefix`, `label`, `kind` and `sizes`, plus optional `icon` and `gloss`; `tools/build.py` embeds it in the manifest. Ryoku instantiates `widget` once per record. Its root declares:
+### Controllers
+
+`launcher`, `clipboard`, `wallpaperPicker`, `cheatsheet`, `overview` and `powerMenu`. The entry receives no injected properties. Its root exposes readonly `bool shown` and functions `show(mon)`, `hide()`, `toggle(mon)` and `stateDump()`; `mon` is the selected monitor name and may be empty. Ryoku calls them from the kind's route:
+
+| Kind | Selected by | Route |
+|---|---|---|
+| `launcher` | `launcher.json` `variant` | Super+Space |
+| `clipboard` | `shell.json` `designs.clipboard` | Super+V, route `clipboard` |
+| `wallpaperPicker` | `designs.wallpaperPicker` | Super+W; `ryogami wallpaper ui` forwards to `ryoku-shell wallpaper-picker` while one is selected |
+| `cheatsheet` | `designs.cheatsheet` | Super+K, route `cheatsheet` |
+| `overview` | `designs.overview` | Super+Tab, `ryoku-shell overview`; with nothing selected Ryoku uses the compositor's own overview where it has one |
+| `powerMenu` | `designs.powerMenu` | `ryoku-shell power` |
+
+A wallpaper picker applies a wallpaper through Ryogami, with the `ryogami` verbs behind the helper in `shell.services`; it never renders the wallpaper itself. Super+, always opens Ryoku Hub, and no kind can take it.
+
+**Launcher.** The preview is visual only, sized `implicitWidth: 720`, `implicitHeight: 250`. It receives `settings` when it declares `property var settings`, and the Hub connects `signal editRequested(string key, var value)` when it is declared. Until the item is unpacked the Hub and launcher show the default variant.
+
+### Surfaces
+
+`dock`, `osd`, `notification`, `sidebar`, `recording` and `polkit`, selected by `shell.json` `dock.design` and `designs.<kind>`. The root is an `Item` or `Scope` that creates its own windows, or exposes `surface`.
+
+**Dock.** The entry root receives `screen`, `surfaceVisible` and `stageEditing`, and exposes `surface` (its `PanelWindow`). An optional `options` path under `qml/` supplies the design settings. Ryoku loads it only for the selected installed design; it receives a `page` string and `config`, and emits `pageRequested(string)` for nested pages. Omit `options` for shared placement/size controls alone.
+
+**OSD.** The `OsdDesignLoader` contract: the root receives `kind`, `screen`, `us`, `shown`, `value`, `maxValue`, `muted`, `icon`, `iconSource` and `label`, and exposes `placement`, `reveal` and its implicit size. The keyboard-layout OSD stays Ryoku's.
+
+**Notification.** One card: the root receives `notification`, `us`, `lifespanMs`, `position` and `showImages`, and sets `implicitHeight`. Ryoku keeps the notification server and the column.
+
+**Sidebar** (the control menu, Super+Escape, route `sidebar-left`). The root receives `screen`, `us`, `active`, `availableWidth` and `availableHeight`, may expose `placement`, and emits `closeRequested`.
+
+**Recording.** The root receives `screen` and reads `Recorder`.
+
+**Polkit.** No required properties; the root reads the `Polkit` service (`submit`, `cancel` and its state).
+
+For `osd`, `notification` and `sidebar`, the older flat `designs.*` store designs keep working: Ryoku resolves the selected contribution first, then the flat design, then its own.
+
+### Lock screen
+
+`lockscreen`, selected by `designs.lockscreen`. The entry is loaded inside Ryoku's lock process, once in each `WlSessionLockSurface`. It receives `screen` and `lock`, an object with `authenticate(password)`, `state` (`idle`, `busy`, `failed` or `ok`), `message`, `user`, `fingerprintAvailable` and `cancelFingerprint()`. PAM, the session lock, unlocking and suspend protection stay Ryoku's; the entry never touches PAM. When the entry fails to load Ryoku shows its own lock screen.
+
+### Data kinds
+
+Shapes are in [items.md](items.md#data-kinds); the manifest carries each file's content as `data`.
+
+- **`preset`**: Hub applies its `components` selections and its `settings`. Applying a complete subshell applies its `<item>-default` preset. It replaces `[shell.preset]`, which Ryoku still reads.
+- **`colorscheme`**: installing the item copies it into `dataHome/ryoku/themes/<id>`, where the colour-scheme picker lists it; removing the item deletes it.
+- **`settings`**: Hub renders the descriptor on its Subshell settings page. `store = "item"` reads and writes `~/.config/ryoku/subshells/<item>/settings.json`, which the item's own QML reads; `store = "shell"` writes `shell.json` `<prefix>.<key>` through the daemon. An embedded `entry` page follows the dock's options contract (`property string page`, `signal pageRequested(string)`, `property var config`) and imports only modules Hub has.
+
+### Desktop widgets
+
+`[[provides.desktopWidgets]]`. `roster` is a JSON array of records with `id`, `prefix`, `label`, `kind` and `sizes`, plus optional `icon` and `gloss`; `tools/build.py` embeds it in the manifest. Ryoku instantiates `widget` once per record. Its root declares:
 
 | Property | Meaning |
 |---|---|

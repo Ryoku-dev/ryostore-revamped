@@ -1131,6 +1131,182 @@
       "source": "data/KEYBINDINGS.md"
     },
     {
+      "destination": "data/colorschemes/nomarchy-catppuccin-latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a4bb861bcf01d71f9e90c59b490cf38eafb02f56ad56de55fa074398bc20cff3",
+      "size": 425,
+      "source": "data/colorschemes/nomarchy-catppuccin-latte.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-catppuccin.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "657578cd9491f9fef6817cd6dc7cb460df91388d5b8d648b45272d49a99a12fb",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-catppuccin.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-ethereal.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1357c6866a49caa23e9174711a47c8bca731742e47278e28329d1f62cc229965",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-ethereal.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d9c5bc31ec7bbbc8a6cee01c32e5b72906ac6d4a8adf5394afb6a75f9a2548f0",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-everforest.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-flexoki-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "610394e921693f6f63c4aac817a82d0912ad826b0f67fa77ef925a0ca48a2d94",
+      "size": 425,
+      "source": "data/colorschemes/nomarchy-flexoki-light.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5f064fe01d2e73d426438ddcf8f8a1c2e09c7e89aea297685cc12d699660ff1",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-gruvbox.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-hackerman.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4da62ea268474b057181e077f52b17353267ba59886a7648f2ba11c7727f7625",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-hackerman.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a4dbdce83059c306453a8c28d2ffeb092687fb335cc1fd4867672b66e96e35f",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-kanagawa.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-last-horizon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "169ecc2e2063643ca8ec8bcf23c56502188a87b885045a822b1b8aa34f2dc47f",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-last-horizon.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-lumon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bef38162ff6e58c5b1d814f8cf1a98954757ab8cab23aaea3430ec280f9fb661",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-lumon.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-lupine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c333e00dc06644ab4847ee32df056185467d3b3e849859d313201b7278a238b9",
+      "size": 425,
+      "source": "data/colorschemes/nomarchy-lupine.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-matte-black.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5e0c125a25a940d50206ee436f9cf6ec93ef0fceee01644652e9f43f3d62eef3",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-matte-black.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-miasma.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ba778e5d7326177a9045f3694903cc7f2ea00645592c961474537a4ecabd2c35",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-miasma.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8074e5ba63c878b82427364fc42c1c8aae68076ac33f466c9c11da6fc770ffe9",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-nord.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-osaka-jade.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4d31e9086611976f171b79d1c3a2f2a00f30384bd8483674ada70d0b5f248647",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-osaka-jade.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-retro-82.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c6810793b2b88ae2a7ba865f70aa0d3507d3508c59fb8082603211230b8b4bd3",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-retro-82.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-ristretto.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e58e8e63d968cc0047167d27aabb836e6a5420be69b3b0ece20e8edf8602bf1a",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-ristretto.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-rose-pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "814b9c25edd220af36c6c9d2659ca7fd6f1efee9e580c510ffb7bc694b8a3f20",
+      "size": 425,
+      "source": "data/colorschemes/nomarchy-rose-pine.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-solitude.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "014f0fc2812669b8477f58587a08d80488b2037a35eda71bf0cd84d8e3286f78",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-solitude.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-tokyo-night.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eda56b4b67066241815221118ce016390ddaa3225794ad8994a706f852a13eab",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-tokyo-night.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-vantablack.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9442b30cc8f0177c9341d2f7055b0e9d85beca4c5c1a16771ec353940ec191e4",
+      "size": 424,
+      "source": "data/colorschemes/nomarchy-vantablack.json"
+    },
+    {
+      "destination": "data/colorschemes/nomarchy-white.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "edb44eae27ca6e826766e2d3644eba9d78ede0df8671d49df1b09315b077bc9d",
+      "size": 425,
+      "source": "data/colorschemes/nomarchy-white.json"
+    },
+    {
       "destination": "data/config/omarchy/shell.json",
       "install": true,
       "mode": "0644",
@@ -1531,11 +1707,19 @@
       "source": "data/themes/white/preview.png"
     },
     {
+      "destination": "data/upstream/contributions.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3aa02e745575acbdf99566d7548f88dcb0b280fd45429229b46bae6c85a1a72e",
+      "size": 2998,
+      "source": "data/upstream/contributions.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "161950bb623fd4f92982119ff88747d3c59e1d230a30fef098a1a94220dfadd1",
-      "size": 32798,
+      "sha256": "3a60af9a42b623ac984426053bf4332278b8e8f858cc7c06ac96c9f8fb1a2fa3",
+      "size": 15494,
       "source": "data/upstream/integration.json"
     },
     {
@@ -3354,8 +3538,514 @@
       "launcher": "nomarchy"
     },
     "provides": {
-      "desktopWidgets": [],
-      "dock": [],
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#1e1e2e",
+              "mOnPrimary": "#1e1e2e",
+              "mOnSecondary": "#1e1e2e",
+              "mOnSurface": "#cdd6f4",
+              "mOnSurfaceVariant": "#585b70",
+              "mOnTertiary": "#1e1e2e",
+              "mOutline": "#45475a",
+              "mPrimary": "#89b4fa",
+              "mSecondary": "#f5c2e7",
+              "mShadow": "#101019",
+              "mSurface": "#1e1e2e",
+              "mSurfaceVariant": "#313244",
+              "mTertiary": "#94e2d5"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-catppuccin.json",
+          "id": "nomarchy-catppuccin",
+          "name": "Catppuccin"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d20f39",
+              "mOnError": "#eff1f5",
+              "mOnPrimary": "#eff1f5",
+              "mOnSecondary": "#eff1f5",
+              "mOnSurface": "#4c4f69",
+              "mOnSurfaceVariant": "#acb0be",
+              "mOnTertiary": "#eff1f5",
+              "mOutline": "#ccd0da",
+              "mPrimary": "#1e66f5",
+              "mSecondary": "#ea76cb",
+              "mShadow": "#d7d8dc",
+              "mSurface": "#eff1f5",
+              "mSurfaceVariant": "#dce0e8",
+              "mTertiary": "#179299"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-catppuccin-latte.json",
+          "id": "nomarchy-catppuccin-latte",
+          "name": "Catppuccin Latte"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ed5b5a",
+              "mOnError": "#060b1e",
+              "mOnPrimary": "#060b1e",
+              "mOnSecondary": "#060b1e",
+              "mOnSurface": "#ffcead",
+              "mOnSurfaceVariant": "#6d7db6",
+              "mOnTertiary": "#060b1e",
+              "mOutline": "#252e56",
+              "mPrimary": "#7d82d9",
+              "mSecondary": "#c89dc1",
+              "mShadow": "#030610",
+              "mSurface": "#060b1e",
+              "mSurfaceVariant": "#131a3a",
+              "mTertiary": "#a3bfd1"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-ethereal.json",
+          "id": "nomarchy-ethereal",
+          "name": "Ethereal"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e67e80",
+              "mOnError": "#2d353b",
+              "mOnPrimary": "#2d353b",
+              "mOnSecondary": "#2d353b",
+              "mOnSurface": "#d3c6aa",
+              "mOnSurfaceVariant": "#475258",
+              "mOnTertiary": "#2d353b",
+              "mOutline": "#3d484d",
+              "mPrimary": "#7fbbb3",
+              "mSecondary": "#d699b6",
+              "mShadow": "#181d20",
+              "mSurface": "#2d353b",
+              "mSurfaceVariant": "#343f44",
+              "mTertiary": "#83c092"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-everforest.json",
+          "id": "nomarchy-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d14d41",
+              "mOnError": "#fffcf0",
+              "mOnPrimary": "#fffcf0",
+              "mOnSecondary": "#fffcf0",
+              "mOnSurface": "#100f0f",
+              "mOnSurfaceVariant": "#b7b5ac",
+              "mOnTertiary": "#fffcf0",
+              "mOutline": "#cecdc3",
+              "mPrimary": "#205ea6",
+              "mSecondary": "#ce5d97",
+              "mShadow": "#e5e2d8",
+              "mSurface": "#fffcf0",
+              "mSurfaceVariant": "#e6e4d9",
+              "mTertiary": "#3aa99f"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-flexoki-light.json",
+          "id": "nomarchy-flexoki-light",
+          "name": "Flexoki Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ea6962",
+              "mOnError": "#282828",
+              "mOnPrimary": "#282828",
+              "mOnSecondary": "#282828",
+              "mOnSurface": "#d4be98",
+              "mOnSurfaceVariant": "#665c54",
+              "mOnTertiary": "#282828",
+              "mOutline": "#504945",
+              "mPrimary": "#7daea3",
+              "mSecondary": "#d3869b",
+              "mShadow": "#161616",
+              "mSurface": "#282828",
+              "mSurfaceVariant": "#3c3836",
+              "mTertiary": "#89b482"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-gruvbox.json",
+          "id": "nomarchy-gruvbox",
+          "name": "Gruvbox"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#50f872",
+              "mOnError": "#0b0c16",
+              "mOnPrimary": "#0b0c16",
+              "mOnSecondary": "#0b0c16",
+              "mOnSurface": "#ddf7ff",
+              "mOnSurfaceVariant": "#2d3450",
+              "mOnTertiary": "#0b0c16",
+              "mOutline": "#1f253a",
+              "mPrimary": "#82fb9c",
+              "mSecondary": "#86a7df",
+              "mShadow": "#06060c",
+              "mSurface": "#0b0c16",
+              "mSurfaceVariant": "#151828",
+              "mTertiary": "#7cf8f7"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-hackerman.json",
+          "id": "nomarchy-hackerman",
+          "name": "Hackerman"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#c34043",
+              "mOnError": "#1f1f28",
+              "mOnPrimary": "#1f1f28",
+              "mOnSecondary": "#1f1f28",
+              "mOnSurface": "#dcd7ba",
+              "mOnSurfaceVariant": "#54546d",
+              "mOnTertiary": "#1f1f28",
+              "mOutline": "#363646",
+              "mPrimary": "#dcd7ba",
+              "mSecondary": "#957fb8",
+              "mShadow": "#111116",
+              "mSurface": "#1f1f28",
+              "mSurfaceVariant": "#223249",
+              "mTertiary": "#6a9589"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-kanagawa.json",
+          "id": "nomarchy-kanagawa",
+          "name": "Kanagawa"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#c38b7b",
+              "mOnError": "#0c0b0c",
+              "mOnPrimary": "#0c0b0c",
+              "mOnSecondary": "#0c0b0c",
+              "mOnSurface": "#fafcfb",
+              "mOnSurfaceVariant": "#584e51",
+              "mOnTertiary": "#0c0b0c",
+              "mOutline": "#584e51",
+              "mPrimary": "#b59790",
+              "mSecondary": "#c4d8e2",
+              "mShadow": "#060606",
+              "mSurface": "#0c0b0c",
+              "mSurfaceVariant": "#0c0b0c",
+              "mTertiary": "#a5a0b6"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-last-horizon.json",
+          "id": "nomarchy-last-horizon",
+          "name": "Last Horizon"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#4d86b0",
+              "mOnError": "#16242d",
+              "mOnPrimary": "#16242d",
+              "mOnSecondary": "#16242d",
+              "mOnSurface": "#d6e2ee",
+              "mOnSurfaceVariant": "#304860",
+              "mOnTertiary": "#16242d",
+              "mOutline": "#243d56",
+              "mPrimary": "#8bc9eb",
+              "mSecondary": "#8bc9eb",
+              "mShadow": "#0b1216",
+              "mSurface": "#16242d",
+              "mSurfaceVariant": "#1b2d40",
+              "mTertiary": "#b4e4f6"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-lumon.json",
+          "id": "nomarchy-lumon",
+          "name": "Lumon"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#c900c4",
+              "mOnError": "#fafafa",
+              "mOnPrimary": "#fafafa",
+              "mOnSecondary": "#fafafa",
+              "mOnSurface": "#212121",
+              "mOnSurfaceVariant": "#9e9e9e",
+              "mOnTertiary": "#fafafa",
+              "mOutline": "#d0d0d0",
+              "mPrimary": "#3264eb",
+              "mSecondary": "#8a4ad7",
+              "mShadow": "#dedede",
+              "mSurface": "#fafafa",
+              "mSurfaceVariant": "#f5f5f5",
+              "mTertiary": "#0c67de"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-lupine.json",
+          "id": "nomarchy-lupine",
+          "name": "Lupine"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d35f5f",
+              "mOnError": "#121212",
+              "mOnPrimary": "#121212",
+              "mOnSecondary": "#121212",
+              "mOnSurface": "#bebebe",
+              "mOnSurfaceVariant": "#333333",
+              "mOnTertiary": "#121212",
+              "mOutline": "#2a2a2a",
+              "mPrimary": "#e68e0d",
+              "mSecondary": "#d35f5f",
+              "mShadow": "#090909",
+              "mSurface": "#121212",
+              "mSurfaceVariant": "#1e1e1e",
+              "mTertiary": "#bebebe"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-matte-black.json",
+          "id": "nomarchy-matte-black",
+          "name": "Matte Black"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#685742",
+              "mOnError": "#222222",
+              "mOnPrimary": "#222222",
+              "mOnSecondary": "#222222",
+              "mOnSurface": "#c2c2b0",
+              "mOnSurfaceVariant": "#666666",
+              "mOnTertiary": "#222222",
+              "mOutline": "#383838",
+              "mPrimary": "#78824b",
+              "mSecondary": "#bb7744",
+              "mShadow": "#121212",
+              "mSurface": "#222222",
+              "mSurfaceVariant": "#2c2c2c",
+              "mTertiary": "#c9a554"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-miasma.json",
+          "id": "nomarchy-miasma",
+          "name": "Miasma"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#bf616a",
+              "mOnError": "#2e3440",
+              "mOnPrimary": "#2e3440",
+              "mOnSecondary": "#2e3440",
+              "mOnSurface": "#d8dee9",
+              "mOnSurfaceVariant": "#4c566a",
+              "mOnTertiary": "#2e3440",
+              "mOutline": "#434c5e",
+              "mPrimary": "#81a1c1",
+              "mSecondary": "#b48ead",
+              "mShadow": "#191c23",
+              "mSurface": "#2e3440",
+              "mSurfaceVariant": "#3b4252",
+              "mTertiary": "#88c0d0"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-nord.json",
+          "id": "nomarchy-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5345",
+              "mOnError": "#111c18",
+              "mOnPrimary": "#111c18",
+              "mOnSecondary": "#111c18",
+              "mOnSurface": "#c1c497",
+              "mOnSurfaceVariant": "#53685b",
+              "mOnTertiary": "#111c18",
+              "mOutline": "#32473b",
+              "mPrimary": "#509475",
+              "mSecondary": "#d2689c",
+              "mShadow": "#090f0d",
+              "mSurface": "#111c18",
+              "mSurfaceVariant": "#23372b",
+              "mTertiary": "#2dd5b7"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-osaka-jade.json",
+          "id": "nomarchy-osaka-jade",
+          "name": "Osaka Jade"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f85525",
+              "mOnError": "#05182e",
+              "mOnPrimary": "#05182e",
+              "mOnSecondary": "#05182e",
+              "mOnSurface": "#f6dcac",
+              "mOnSurfaceVariant": "#2a6b78",
+              "mOnTertiary": "#05182e",
+              "mOutline": "#134e5a",
+              "mPrimary": "#faa968",
+              "mSecondary": "#3f8f8a",
+              "mShadow": "#020c17",
+              "mSurface": "#05182e",
+              "mSurfaceVariant": "#0a2540",
+              "mTertiary": "#8cbfb8"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-retro-82.json",
+          "id": "nomarchy-retro-82",
+          "name": "Retro 82"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fd6883",
+              "mOnError": "#2c2525",
+              "mOnPrimary": "#2c2525",
+              "mOnSecondary": "#2c2525",
+              "mOnSurface": "#e6d9db",
+              "mOnSurfaceVariant": "#72696a",
+              "mOnTertiary": "#2c2525",
+              "mOutline": "#403e41",
+              "mPrimary": "#f38d70",
+              "mSecondary": "#a8a9eb",
+              "mShadow": "#181414",
+              "mSurface": "#2c2525",
+              "mSurfaceVariant": "#3d2f2a",
+              "mTertiary": "#85dacc"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-ristretto.json",
+          "id": "nomarchy-ristretto",
+          "name": "Ristretto"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#b4637a",
+              "mOnError": "#faf4ed",
+              "mOnPrimary": "#faf4ed",
+              "mOnSecondary": "#faf4ed",
+              "mOnSurface": "#575279",
+              "mOnSurfaceVariant": "#cecacd",
+              "mOnTertiary": "#faf4ed",
+              "mOutline": "#dfdad9",
+              "mPrimary": "#56949f",
+              "mSecondary": "#907aa9",
+              "mShadow": "#e1dbd5",
+              "mSurface": "#faf4ed",
+              "mSurfaceVariant": "#f2e9e1",
+              "mTertiary": "#d7827e"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-rose-pine.json",
+          "id": "nomarchy-rose-pine",
+          "name": "Rose Pine"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#565d60",
+              "mOnError": "#101315",
+              "mOnPrimary": "#101315",
+              "mOnSecondary": "#101315",
+              "mOnSurface": "#cacccc",
+              "mOnSurfaceVariant": "#4b4e55",
+              "mOnTertiary": "#101315",
+              "mOutline": "#343d41",
+              "mPrimary": "#798186",
+              "mSecondary": "#aeaeae",
+              "mShadow": "#080a0b",
+              "mSurface": "#101315",
+              "mSurfaceVariant": "#101315",
+              "mTertiary": "#707070"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-solitude.json",
+          "id": "nomarchy-solitude",
+          "name": "Solitude"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f7768e",
+              "mOnError": "#1a1b26",
+              "mOnPrimary": "#1a1b26",
+              "mOnSecondary": "#1a1b26",
+              "mOnSurface": "#a9b1d6",
+              "mOnSurfaceVariant": "#414868",
+              "mOnTertiary": "#1a1b26",
+              "mOutline": "#292e42",
+              "mPrimary": "#7aa2f7",
+              "mSecondary": "#ad8ee6",
+              "mShadow": "#0e0e14",
+              "mSurface": "#1a1b26",
+              "mSurfaceVariant": "#24283b",
+              "mTertiary": "#449dab"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-tokyo-night.json",
+          "id": "nomarchy-tokyo-night",
+          "name": "Tokyo Night"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#a4a4a4",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#7a7a7a",
+              "mOnTertiary": "#000000",
+              "mOutline": "#1a1a1a",
+              "mPrimary": "#8d8d8d",
+              "mSecondary": "#9b9b9b",
+              "mShadow": "#070707",
+              "mSurface": "#000000",
+              "mSurfaceVariant": "#1a1a1a",
+              "mTertiary": "#b0b0b0"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-vantablack.json",
+          "id": "nomarchy-vantablack",
+          "name": "Vantablack"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#2a2a2a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#000000",
+              "mOnSurfaceVariant": "#808080",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#c0c0c0",
+              "mPrimary": "#6e6e6e",
+              "mSecondary": "#2e2e2e",
+              "mShadow": "#e8e8e8",
+              "mSurface": "#ffffff",
+              "mSurfaceVariant": "#c0c0c0",
+              "mTertiary": "#3e3e3e"
+            }
+          },
+          "file": "data/colorschemes/nomarchy-white.json",
+          "id": "nomarchy-white",
+          "name": "White"
+        }
+      ],
       "launcher": [
         {
           "description": "Omarchy's searchable application and command menu, on its own.",

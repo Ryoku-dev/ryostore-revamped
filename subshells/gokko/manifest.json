@@ -35,6 +35,14 @@
       "source": "README.md"
     },
     {
+      "destination": "bin/__pycache__/gokko-icons.cpython-314.pyc",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31bbbec648e1e8e8de38ef16826effb0314384311d8e89deade67a69e3b0e2c4",
+      "size": 19828,
+      "source": "bin/__pycache__/gokko-icons.cpython-314.pyc"
+    },
+    {
       "destination": "bin/about-info.sh",
       "install": true,
       "mode": "0644",
@@ -78,8 +86,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "ea4686b8b8535505ca16b4297b49df3fa7bb757cc438f7af99bbda5a4161d530",
-      "size": 1583,
+      "sha256": "6e90914a99aea0539bfbde6ea0e2d27ae625354bac64868deed4afff53118919",
+      "size": 1599,
       "source": "item.toml"
     },
     {
@@ -1317,7 +1325,6 @@
       "launcher": "gokko-spotlight"
     },
     "provides": {
-      "desktopWidgets": [],
       "dock": [
         {
           "entry": "qml/dock/Main.qml",

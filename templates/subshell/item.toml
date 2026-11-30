@@ -8,6 +8,7 @@ description = "A bar, dock and searchable app launcher with independent entries 
 license = "GPL-3.0-or-later"
 authors = ["Your Name"]
 tags = ["subshell", "bar", "dock", "launcher"]
+origin = "ryoku-original"
 preview = "preview.webp"
 screenshots = []
 listed = false
@@ -20,19 +21,14 @@ owns = []
 modules = []
 barScreenshots = []
 
-[shell.preset]
-dock = "example-subshell-dock"
-launcher = "example-subshell-launcher"
+# The dock and launcher are found from their folders under qml/components/.
 
-[[provides.dock]]
-id = "example-subshell-dock"
-name = "Example Dock"
-entry = "qml/dock/Main.qml"
-screenshots = []
+[[provides.settings]]
+id = "example-subshell-settings"
+name = "Example Subshell"
+file = "data/settings/example-subshell-settings.json"
 
-[[provides.launcher]]
-id = "example-subshell-launcher"
-name = "Example Launcher"
-entry = "qml/launcher/Main.qml"
-preview = "qml/launcher/Preview.qml"
-screenshots = []
+[[provides.preset]]
+id = "example-subshell-default"
+name = "Example Subshell"
+file = "data/presets/example-subshell-default.json"

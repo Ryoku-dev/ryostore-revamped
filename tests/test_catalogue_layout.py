@@ -39,13 +39,14 @@ class UnifiedCatalogueTests(unittest.TestCase):
             metadata = tomllib.loads((item / "item.toml").read_text())
             self.assertTrue(metadata["shell"]["componentsOnly"])
             self.assertNotIn("preset", metadata["shell"])
-            self.assertNotIn("provides", metadata)
-            self.assertFalse((item / "qml/dock").exists())
-            self.assertFalse((item / "qml/launcher").exists())
+            self.assertEqual(set(metadata["provides"]), {"settings"})
+            self.assertFalse((item / "qml/components").exists())
+            self.assertFalse((item / "data/presets").exists())
             manifest = json.loads(load_item(root, "subshells", item).manifest_bytes)
             self.assertEqual(manifest["category"], "subshells")
             self.assertEqual(manifest["destination"], "ryoku/subshells/a-bar")
             self.assertTrue(manifest["shell"]["componentsOnly"])
+            self.assertEqual(set(manifest["shell"]["provides"]), {"settings"})
 
     def test_components_only_rejects_full_preset_claims(self):
         with tempfile.TemporaryDirectory() as directory:

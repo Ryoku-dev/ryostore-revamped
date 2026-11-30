@@ -38,8 +38,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "77fad579d744b1f469b17b570cf55c242248c5b41932ccf1ec67ad07a01815fc",
-      "size": 2284,
+      "sha256": "5d1fdb577f695a87acd8b3b5968fcac61b2423f9396824f6d229144adff5e85f",
+      "size": 2300,
       "source": "item.toml"
     },
     {
@@ -7290,8 +7290,6 @@
       "launcher": "tansu-phone"
     },
     "provides": {
-      "desktopWidgets": [],
-      "dock": [],
       "launcher": [
         {
           "description": "Tansu's phone-shaped application drawer with search and keyboard navigation.",

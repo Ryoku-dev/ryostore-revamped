@@ -74,7 +74,7 @@ def main():
     run("internal", "shells-sync")
     assert not record()["inUse"] and not record()["prepared"]
     manifest = json.loads(built.manifest_bytes)
-    contributions = manifest["shell"]["provides"]["launcher"]
+    contributions = manifest["shell"]["provides"].get("launcher", [])
     if contributions:
         launch["variant"] = contributions[0]["id"]
         launcher.write_text(json.dumps(launch))

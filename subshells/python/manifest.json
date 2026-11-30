@@ -43,19 +43,27 @@
       "source": "data/keybindings.json"
     },
     {
+      "destination": "data/upstream/contrib-overrides.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "01a5f7e08428da674824035331ddedf3ac013634421f0591a66e48f7d22f32e4",
+      "size": 1262,
+      "source": "data/upstream/contrib-overrides.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "99faecf6527b6fd9457940363274c0cc4b5a138c962f59c17dd9cfd1c89e5ed5",
-      "size": 82445,
+      "sha256": "a97740c64892346129b24446ee1cbd3485ab5062f7da2477ef3f26c6ee414b1d",
+      "size": 35820,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "6ee0e7215f01b3f8b263194f318343764e421b42b297176dec7a14bb611d19be",
-      "size": 2079,
+      "sha256": "32d82ede0372eb1660ce93f495d9c6de34188e4ed0aba5144fe766a54e355932",
+      "size": 2095,
       "source": "item.toml"
     },
     {

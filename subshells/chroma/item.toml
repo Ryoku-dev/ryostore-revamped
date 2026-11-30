@@ -10,7 +10,7 @@ upstream = "https://github.com/aethctl/chroma-shell"
 accent = "#9bd8f5"
 surface = "#10191f"
 preview = "preview.webp"
-official = false
+official = true
 
 downloadPaused = true
 downloadPauseReason = "chroma v2 migration awaits fresh resource measurements and owner testing."

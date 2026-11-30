@@ -13,7 +13,18 @@ skipped and unavailable while its known runtime problems are unresolved.
 python3 tools/new.py subshell paper-desktop
 ```
 
-The generator gives each component its own ID. Long item IDs use a shortened prefix and stable hash to keep dock and launcher IDs within the 31-character limit; the generated preset uses those same IDs.
+The generator gives each component its own ID. Long item IDs use a shortened prefix and stable hash to keep component IDs within the 31-character limit; the generated preset uses those same IDs. An item ID longer than 23 characters gets no default preset, because `<id>-default` would not fit.
+
+For a port, pass the upstream and the commit you start from:
+
+```sh
+python3 tools/new.py subshell paper-desktop --upstream owner/paper --revision <40-character commit> [--branch main]
+```
+
+That sets `upstream` in `item.toml` and writes a schema-2
+`data/upstream/integration.json` with no rules yet; fill it in as
+[upstream-maintenance.md](upstream-maintenance.md) describes. Without
+`--upstream` the item is `origin = "ryoku-original"`.
 
 The template produces this structure:
 
@@ -23,21 +34,35 @@ subshells/paper-desktop/
 ├── README.md
 ├── LICENSE
 ├── preview.webp
+├── data/
+│   ├── presets/paper-desktop-default.json
+│   └── settings/paper-desktop-settings.json
 └── qml/
     ├── bar/Main.qml
-    ├── dock/Main.qml
-    ├── launcher/
-    │   ├── Main.qml
-    │   └── Preview.qml
+    ├── components/
+    │   ├── dock/paper-desktop-dock/
+    │   │   ├── Main.qml
+    │   │   └── component.toml
+    │   └── launcher/paper-desktop-launcher/
+    │       ├── Main.qml
+    │       ├── Preview.qml
+    │       └── component.toml
     └── shared/LauncherBody.qml
 ```
 
-`bar/Main.qml` owns only the bar. `dock/Main.qml` exposes a dock surface and
-receives the screen/visibility from Ryoku. `launcher/Main.qml` implements the
-launcher controller contract. The visual-only launcher preview reuses its body;
-it starts no processes and launches no applications. `shared/` contains only
-code used by more than one part. A component must never import a sibling's root
-just to reach a helper.
+`bar/Main.qml` owns only the bar. Each folder under `components/<kind>/` is one
+contribution of that kind, named by its folder; the build finds it without an
+`item.toml` row. The dock exposes a dock surface and receives the
+screen/visibility from Ryoku. The launcher implements the controller contract.
+The visual-only launcher preview reuses its body; it starts no processes and
+launches no applications. `shared/` contains only code used by more than one
+part. A component must never import a sibling's root just to reach a helper.
+
+Any other part works the same way: an OSD in `components/osd/<id>/`, a
+clipboard in `components/clipboard/<id>/`, a lock screen in
+`components/lockscreen/<id>/`, and so on for every kind in
+[items.md](items.md#contributions). Each follows its
+[contract](shells.md#contributions).
 
 Add `qml/extras/Main.qml` only when the full desktop has extra features. Use
 focused folders such as `services/`, `controls/` and `widgets/` rather than an
@@ -73,47 +98,72 @@ subshellOwns = ["notifications", "osd"]
 modules = []
 barScreenshots = ["screenshots/bar/calendar.webp"]
 
-[shell.preset]
-dock = "paper-dock"
-launcher = "paper-search"
+[[provides.settings]]
+id = "paper-settings"
+name = "Paper Desktop"
+file = "data/settings/paper-settings.json"
 
-[[provides.dock]]
-id = "paper-dock"
-name = "Paper Dock"
-entry = "qml/dock/Main.qml"
-screenshots = ["screenshots/dock/apps.webp"]
+[[provides.preset]]
+id = "paper-desktop-default"
+name = "Paper Desktop"
+file = "data/presets/paper-desktop-default.json"
+```
 
-[[provides.launcher]]
-id = "paper-search"
+with `qml/components/dock/paper-dock/` and `qml/components/launcher/paper-search/`
+holding the dock and launcher, each with a `component.toml` such as:
+
+```toml
 name = "Paper Search"
-entry = "qml/launcher/Main.qml"
-preview = "qml/launcher/Preview.qml"
+preview = "qml/components/launcher/paper-search/Preview.qml"
 screenshots = ["screenshots/launcher/search.webp"]
+```
+
+and `data/presets/paper-desktop-default.json`:
+
+```json
+{
+  "components": { "bar": "paper-desktop", "dock": "paper-dock", "launcher": "paper-search" },
+  "settings": {}
+}
 ```
 
 This example assumes the extras really implement notifications and OSD. Remove
 unsupported ownership claims. A template with no full-only extras uses the bar
-as `entry` and omits `barEntry`/`subshellOwns`; its complete preset still selects
+as `entry` and omits `barEntry`/`subshellOwns`; its default preset still selects
 all declared parts. Never point `entry` and `barEntry` at the same root. Never
-instantiate the contributed dock or launcher inside either entry.
+instantiate a contributed part inside either entry.
 
-Every preset value names a contribution from this item. Omitted preset keys
-preserve the user's independent choice. Top-level `screenshots` show the full
-desktop; `shell.barScreenshots` show the bar; each contribution's `screenshots`
-show that component. See [items.md](items.md) for the complete schema.
+The `<id>-default` preset is the complete subshell. Every component it selects
+is this item's own (its own id for `bar`). Omitted kinds preserve the user's
+independent choice. Its `settings` may set the item's own `shell.json` keys, never
+palette, light/dark or design keys; those belong to the user. An item may ship
+further presets, which Hub lists under Desktop > Subshells. Older items keep
+`[shell.preset]` (`dock` and `launcher` only), which Ryoku still reads.
+
+Top-level `screenshots` show the full desktop; `shell.barScreenshots` show the
+bar; each contribution's `screenshots` show that component. See
+[items.md](items.md) for the complete schema.
 
 `subshell` is the complete bundle identity in `shell.json`; `barStyle` is the
 independent bar choice. Applying a bundle calls `ryoku-shell shells apply <id>`;
-choosing its bar calls `ryoku-shell barstyle <id>`. A component-only choice changes
-`dock.design` or `launcher.json` `variant`. It must not apply the whole preset.
-Do not rename every `barStyle` reference to `subshell`: each has a different job.
+choosing its bar calls `ryoku-shell barstyle <id>`. A component-only choice
+changes that kind's selection (`dock.design`, `launcher.json` `variant` or
+`designs.<kind>`). It must not apply the whole preset. Do not rename every
+`barStyle` reference to `subshell`: each has a different job.
 
 ## Entries and shared services
 
-Use the exact [Scene, dock, launcher and widget contracts](shells.md). A Scene
-receives `modelData`; a dock receives `screen`, `surfaceVisible`, `stageEditing`
-and exposes `surface`; a launcher exposes `shown`, `show(mon)`, `hide()`,
-`toggle(mon)` and `stateDump()`.
+Use the exact [Scene and contribution contracts](shells.md#contributions). A
+Scene receives `modelData`; a dock receives `screen`, `surfaceVisible`,
+`stageEditing` and exposes `surface`; a controller (launcher, clipboard,
+wallpaper picker, cheatsheet, overview, power menu) exposes `shown`,
+`show(mon)`, `hide()`, `toggle(mon)` and `stateDump()`. A lock screen runs inside
+Ryoku's lock process and authenticates only through the `lock` object it is given.
+
+Plain preferences belong in a `settings` descriptor, so Hub can show them while
+the item is not running. With `store = "item"` the item reads
+`~/.config/ryoku/subshells/<id>/settings.json`, as the template bar does with a
+`FileView` and `JsonAdapter`.
 
 Send launcher buttons through
 `Ryoku.ShellState.requestSurface("launcher", screen.name)`. The selected launcher

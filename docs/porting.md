@@ -18,12 +18,23 @@ dead upstream code. Trace startup paths from every root. Remove unused vendored
 app clients, installers, compositor adapters, presets and duplicate pollers.
 Do not preserve old features as commented code.
 
+Scaffold the item with `python3 tools/new.py subshell <id> --upstream owner/repo
+--revision <commit>` so it starts with the upstream URL and a schema-2
+`data/upstream/integration.json` pinned to that commit. Keep the upstream
+`LICENSE` and `NOTICE` unchanged and credit the upstream in README.
+
 ## 2. Establish independent roots
 
-Create `qml/bar/Main.qml`, and separate `dock/`, `launcher/` and `extras/` roots
-only where those features exist. Move helpers shared between roots into focused
-folders. For a large upstream module, preserve its useful internal structure
-behind these roots and explain that map in README.
+Create `qml/bar/Main.qml`, `qml/extras/` for full-desktop features, and one
+`qml/components/<kind>/<id>/Main.qml` folder for each part that works on its own:
+dock, launcher, OSD, notification card, control menu, clipboard, wallpaper
+picker, cheatsheet, overview, power menu, recording indicator, polkit prompt or
+lock screen, but only where the upstream really has that part. The build turns
+each folder into a contribution ([items.md](items.md#component-folders)). Upstream
+colour schemes, style presets and data-defined settings become `colorscheme`,
+`preset` and `settings` files under `data/`. Move helpers shared between roots
+into focused folders. For a large upstream module, preserve its useful internal
+structure behind these roots and explain that map in README.
 
 Each root must construct successfully with only its documented injected
 properties. A singleton must not require the bar to exist to supply a palette,
@@ -47,6 +58,7 @@ explains ownership, presets and atomic no-clobber migration.
 | Separate network/audio/weather/telemetry pollers | the corresponding `shell.services` singleton |
 | Independent FFT recorder/decoder | shared `AudioBars` demand, released on unload |
 | Copied compositor shortcut wrapper | public `shell.barkit.CustomShortcut` |
+| An IPC target Ryoku also answers (`shell`, `phone`, `kit`, ...) or a `GlobalShortcut` with appid `ryoku` | the item id as target prefix (`<id>-phone`) and Quickshell's default appid |
 | Fixed colour/radius theme | public `Theme` roles and `StyleRect` logical cuts |
 | Private Ask/assistant application copy | the canonical `ShellState` Ask handoff |
 | Installer or patches to the Ryoku checkout | a declared dependency or a reviewed generic platform API |

@@ -9,8 +9,9 @@
       "downloadPaused": true,
       "id": "caelestia",
       "manifest": "manifest.json",
-      "manifestSha256": "20504e5ad94a1884b55a1ba4ff83fc9d36bbccf3b2fed46559f3de64eaeb8c18",
+      "manifestSha256": "20358bbc1f2dfa1a0d5e9d5d2b7d4060ede5dbe715af50a3e8fcd6a0464593c0",
       "name": "Caelestia",
+      "official": false,
       "path": "subshells/caelestia",
       "preview": "preview.webp",
       "screenshots": [
@@ -31,6 +32,7 @@
         "customizable"
       ],
       "upstream": "https://github.com/caelestia-dots/shell",
+      "upstreamTracked": true,
       "version": "2.0.1"
     },
     {
@@ -41,12 +43,13 @@
       "downloadPaused": true,
       "id": "chroma",
       "manifest": "manifest.json",
-      "manifestSha256": "0334fb02e3ac6d86ac2dc95c95c08460f09ac727ecd843cb48410bbb3978f759",
+      "manifestSha256": "c0a32bfc0bcca398aad8161cb24d25c6b0a442a3ff4098d4cc6a0a475b348268",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
       },
       "name": "Chroma",
+      "official": true,
       "path": "subshells/chroma",
       "preview": "preview.webp",
       "screenshots": [
@@ -75,12 +78,13 @@
       "downloadPaused": true,
       "id": "dynamic-island",
       "manifest": "manifest.json",
-      "manifestSha256": "5ec74b2fce712febf06ab5e6e246af4e879646c10c2067a29879af94518f71a8",
+      "manifestSha256": "c9b33affcc9c3ae4750e74bdcb4d6d5b3e5471c280b2659c20c49ce863d9f73e",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
       },
       "name": "Dynamic Island",
+      "official": false,
       "path": "subshells/dynamic-island",
       "preview": "preview.webp",
       "provides": {
@@ -116,11 +120,12 @@
       "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "d7b3f07ba75ca986d9dd4250db876a24a392fb758f7ca10235b74e40fe49ca1c",
+      "manifestSha256": "bdbd3c616dd83b1cdf052cd4b81a610246f561608cdce7a4a25a5acc921bac63",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Gokko",
+      "official": true,
       "path": "subshells/gokko",
       "preview": "preview.webp",
       "provides": {
@@ -157,11 +162,12 @@
       "downloadPaused": true,
       "id": "imi",
       "manifest": "manifest.json",
-      "manifestSha256": "f5e9d37d40f8dc76694ad6dc8781c79394a3b68cd06a5dbdf98c0a053fb39dd4",
+      "manifestSha256": "1900e2162a4229cf12b02e31e1eb81f185e6373809028fd32967247244248f67",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Imi",
+      "official": true,
       "path": "subshells/imi",
       "preview": "preview.webp",
       "provides": {
@@ -202,11 +208,12 @@
       "downloadPaused": true,
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "90aac3db9f7aa181f3fd66895d6c9e63cc8176d65af072a8a7a67a88acd38c8d",
+      "manifestSha256": "99e86d4fd01c8ba55542997ce656e83dda5bc6b67985fdb112d1cbf886c2ebf8",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Shima",
+      "official": true,
       "path": "subshells/iris",
       "preview": "preview.webp",
       "provides": {
@@ -247,6 +254,7 @@
         "visualizer"
       ],
       "upstream": "https://github.com/snowarch/iNiR",
+      "upstreamTracked": true,
       "version": "2.35.0"
     },
     {
@@ -257,12 +265,14 @@
       "downloadPaused": true,
       "id": "karuma",
       "manifest": "manifest.json",
-      "manifestSha256": "ea274665bbeaa712c446a8450e8c89411d64fac045285eefb11a882a33d92a14",
+      "manifestSha256": "14827296983034000d0190bad87fe119b471a4c64f70b65760d1dff53a1e2841",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
       },
       "name": "Karuma",
+      "official": true,
+      "origin": "ryoku-original",
       "path": "subshells/karuma",
       "preview": "preview.webp",
       "screenshots": [
@@ -281,8 +291,8 @@
         "workspaces",
         "media"
       ],
-      "upstream": "https://github.com/Ryoku-dev/ryostore-revamped/tree/main/subshells/karuma",
-      "version": "1.1.1"
+      "upstream": "",
+      "version": "1.1.2"
     },
     {
       "accent": "#7aa2f7",
@@ -292,12 +302,13 @@
       "downloadPaused": true,
       "id": "lumania",
       "manifest": "manifest.json",
-      "manifestSha256": "c64cd3b1137333b626885a83c3c4432b9179288d356ebcdfdd51dee3aff7389f",
+      "manifestSha256": "a373abf5401231d8bd27aa861af27a4ef070d706e6de132fc585a950339b4109",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
       },
       "name": "Lumania",
+      "official": true,
       "path": "subshells/lumania",
       "preview": "preview.webp",
       "requiresQmlModules": [
@@ -329,7 +340,7 @@
       "downloadPaused": true,
       "id": "nomarchy",
       "manifest": "manifest.json",
-      "manifestSha256": "614b80652a0257458c02c38db59a4daebff8a8513e51ea47a7df48d9b08f112b",
+      "manifestSha256": "d812892c42edea74970c03cd7b370be7739c10e49d625025655879ed56134a5b",
       "metadata": {
         "standaloneBar": true
       },
@@ -338,6 +349,30 @@
       "path": "subshells/nomarchy",
       "preview": "preview.webp",
       "provides": {
+        "colorscheme": [
+          "nomarchy-catppuccin",
+          "nomarchy-catppuccin-latte",
+          "nomarchy-ethereal",
+          "nomarchy-everforest",
+          "nomarchy-flexoki-light",
+          "nomarchy-gruvbox",
+          "nomarchy-hackerman",
+          "nomarchy-kanagawa",
+          "nomarchy-last-horizon",
+          "nomarchy-lumon",
+          "nomarchy-lupine",
+          "nomarchy-matte-black",
+          "nomarchy-miasma",
+          "nomarchy-nord",
+          "nomarchy-osaka-jade",
+          "nomarchy-retro-82",
+          "nomarchy-ristretto",
+          "nomarchy-rose-pine",
+          "nomarchy-solitude",
+          "nomarchy-tokyo-night",
+          "nomarchy-vantablack",
+          "nomarchy-white"
+        ],
         "launcher": [
           "nomarchy"
         ]
@@ -358,6 +393,7 @@
         "notifications"
       ],
       "upstream": "https://github.com/basecamp/omarchy",
+      "upstreamTracked": true,
       "version": "1.1.1"
     },
     {
@@ -368,12 +404,14 @@
       "downloadPaused": true,
       "id": "orbit",
       "manifest": "manifest.json",
-      "manifestSha256": "aee3f737990a6e8b66ad68d914a715c8111b32dfdbf3b006997470737515c929",
+      "manifestSha256": "74fb1e6f7b93cd7b8bf2f07941443f418e15030118cee507ad57e5a33b02633c",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
       },
       "name": "Orbit",
+      "official": true,
+      "origin": "ryoku-original",
       "path": "subshells/orbit",
       "preview": "preview.webp",
       "screenshots": [
@@ -392,8 +430,8 @@
         "popouts",
         "minimal"
       ],
-      "upstream": "https://github.com/Ryoku-dev/ryostore-revamped/tree/main/subshells/orbit",
-      "version": "1.1.1"
+      "upstream": "",
+      "version": "1.1.2"
     },
     {
       "accent": "#cba6f7",
@@ -403,11 +441,12 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "805c4e0dd61d8973f0bcda2db317544dbb36184d4483b3d15ae9c6a0a6b7548f",
+      "manifestSha256": "0678c29783fa276f8a11fb716e145d29b6a0efe07e3ac09477dc78c308c290fb",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Python",
+      "official": true,
       "path": "subshells/python",
       "preview": "preview.webp",
       "provides": {
@@ -437,6 +476,7 @@
         "desktop-widgets"
       ],
       "upstream": "https://github.com/ilyamiro/serpantinum",
+      "upstreamTracked": true,
       "version": "1.2.0"
     },
     {
@@ -447,7 +487,7 @@
       "downloadPaused": true,
       "id": "qsbar",
       "manifest": "manifest.json",
-      "manifestSha256": "e6d2250412f428a73e6594c8f9df7612c9a67009d4a93ffdc05c3fd0bd1d8fbd",
+      "manifestSha256": "425991ed747757d0ed8ba3aa098e1df2c68b5fb92dbb9d78f6058f5c6dc7328a",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
@@ -481,12 +521,14 @@
       "downloadPaused": true,
       "id": "ricelin",
       "manifest": "manifest.json",
-      "manifestSha256": "5c686a14a9309d1ca6e7b0e841b492a41655cfdabf1166d8831e32c5d9ee2bcd",
+      "manifestSha256": "05b511d53c8ce4f3e43defa4a7db71e9349176969e418be974751224539761cd",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
       },
       "name": "Ricelin",
+      "official": true,
+      "origin": "ryoku-original",
       "path": "subshells/ricelin",
       "preview": "preview.webp",
       "provides": {
@@ -510,8 +552,8 @@
         "modern",
         "customizable"
       ],
-      "upstream": "https://github.com/Ryoku-dev/ryostore-revamped/tree/main/subshells/ricelin",
-      "version": "1.3.1"
+      "upstream": "",
+      "version": "1.3.2"
     },
     {
       "accent": "#d58b73",
@@ -521,12 +563,14 @@
       "downloadPaused": true,
       "id": "sukunabikona",
       "manifest": "manifest.json",
-      "manifestSha256": "609c1c4e5e5bdc16270ca4b44b73016350498b67d8e49637c75b0cc50bc06c17",
+      "manifestSha256": "2d991803b84427bc6b44e18e2378e25390870eabb4dd4d70569027ed191a0c3f",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
       },
       "name": "Sukunabikona",
+      "official": true,
+      "origin": "ryoku-original",
       "path": "subshells/sukunabikona",
       "preview": "preview.webp",
       "screenshots": [
@@ -545,8 +589,8 @@
         "workspaces",
         "visualizer"
       ],
-      "upstream": "https://github.com/Ryoku-dev/ryostore-revamped/tree/main/subshells/sukunabikona",
-      "version": "1.1.1"
+      "upstream": "",
+      "version": "1.1.2"
     },
     {
       "accent": "#a2c9fd",
@@ -556,11 +600,12 @@
       "downloadPaused": true,
       "id": "tansu",
       "manifest": "manifest.json",
-      "manifestSha256": "74f7bf8fc0d1ac25efdc1514fd595eb500f6f0df5f2e5044e835352c8d00df30",
+      "manifestSha256": "f11f7232f300bc93fa219a2c54c93a0866b784750ca45e1a7c14e3f3c161a673",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Tansu",
+      "official": true,
       "path": "subshells/tansu",
       "preview": "preview.webp",
       "provides": {

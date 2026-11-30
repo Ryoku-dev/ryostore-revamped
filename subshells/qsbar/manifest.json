@@ -1206,8 +1206,8 @@
       "destination": "tests/install_check.py",
       "install": true,
       "mode": "0644",
-      "sha256": "375dfaa8bc4eae0df3176f2fa83a08dc7c324d2334bd80d8dd4c46b82bc8fa46",
-      "size": 6414,
+      "sha256": "18cbeaa14a2abfbc984d95fb97aaa6caac2707e0ada5b21308823c2e96bbbe97",
+      "size": 6422,
       "source": "tests/install_check.py"
     },
     {
@@ -1275,11 +1275,7 @@
     "modules": [],
     "owns": [],
     "ownsSetting": {},
-    "provides": {
-      "desktopWidgets": [],
-      "dock": [],
-      "launcher": []
-    },
+    "provides": {},
     "runtime": {},
     "settings": {
       "args": [

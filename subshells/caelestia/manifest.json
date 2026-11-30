@@ -46,16 +46,16 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "091294a679a1902d81e94c3127d200d0aed62da519f56897c68711ea3a438c5a",
-      "size": 25102,
+      "sha256": "74888dc4f72f364cc02faead00fab221ac83be77e919dd4b2b65509634de6d8a",
+      "size": 5137,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "d5d2bfe061a0e938ee9a89734ae98989b5e16e2fd2777b78f7636410c23ec6da",
-      "size": 811,
+      "sha256": "169aff18c7715bcae5573124684e5ccc25f9913b082963e8ebdd63de3a022a33",
+      "size": 828,
       "source": "item.toml"
     },
     {
@@ -3208,11 +3208,7 @@
       "osd"
     ],
     "ownsSetting": {},
-    "provides": {
-      "desktopWidgets": [],
-      "dock": [],
-      "launcher": []
-    },
+    "provides": {},
     "runtime": {},
     "settings": {
       "args": [],

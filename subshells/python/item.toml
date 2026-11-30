@@ -9,6 +9,7 @@ tags = ["subshell", "panels", "launcher", "dock", "desktop-widgets"]
 upstream = "https://github.com/ilyamiro/serpantinum"
 accent = "#cba6f7"
 surface = "#1e1e2e"
+official = true
 
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/quick-actions.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png"]
 
