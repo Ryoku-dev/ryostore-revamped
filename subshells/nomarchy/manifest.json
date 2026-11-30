@@ -1531,12 +1531,36 @@
       "source": "data/themes/white/preview.png"
     },
     {
+      "destination": "data/upstream/UPDATE.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc1752608bb4a50fad3e61d42b91d83383abd96cc33812c5f9ebbadd56d98635",
+      "size": 39488,
+      "source": "data/upstream/UPDATE.md"
+    },
+    {
+      "destination": "data/upstream/credits.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dadb33a6032b4535a6cb7ff52b8060419bbd564c19578f625d74909e8bf44582",
+      "size": 543497,
+      "source": "data/upstream/credits.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
       "sha256": "161950bb623fd4f92982119ff88747d3c59e1d230a30fef098a1a94220dfadd1",
       "size": 32798,
       "source": "data/upstream/integration.json"
+    },
+    {
+      "destination": "data/upstream/report.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "29025dc57b7a8e689ff58736cfbe9aa91e6b91de3397d86fad4635b3efbfa8d3",
+      "size": 2239131,
+      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",

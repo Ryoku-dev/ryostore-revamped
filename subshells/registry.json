@@ -329,7 +329,7 @@
       "downloadPaused": true,
       "id": "nomarchy",
       "manifest": "manifest.json",
-      "manifestSha256": "614b80652a0257458c02c38db59a4daebff8a8513e51ea47a7df48d9b08f112b",
+      "manifestSha256": "dd47b3536a7c3ea543a59568268931f6c76a09e143c5631b5111723edf508b85",
       "metadata": {
         "standaloneBar": true
       },
