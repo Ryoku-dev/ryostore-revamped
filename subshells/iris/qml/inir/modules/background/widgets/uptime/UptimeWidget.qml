@@ -64,65 +64,77 @@ AbstractBackgroundWidget {
     }
     readonly property string bootLabel: RyokuUi.TimeFormat.format(root.bootDate)
 
-    WidgetSurface {
-        irisPresentation: root.widgetIris
-        regionBrightness: root.regionBrightness
+    Loader {
         anchors.fill: parent
-        shown: !root.irisFaced && !root.instrument
-            && (root.backgroundOpacity > 0 || root.borderWidth > 0 || root.effectiveBlur)
-        surfaceRadius: root.cornerRadiusOverride >= 0 ? root.cornerRadiusOverride : root.widgetCardRadius
-        surfaceOpacity: root.backgroundOpacity
-        surfaceBorderWidth: root.borderWidth
-        surfaceBorderOpacity: root.borderOpacity
-        surfaceColor: root.surfaceInk
-        colorMode: root.colorMode
-        surfaceAccent: root.widgetAccent3
-        surfaceFill: root.widgetPlateColor
-        surfaceUseBlur: root.effectiveBlur
-        screenX: root.x
-        screenY: root.y
-        screenWidth: root.scaledScreenWidth
-        screenHeight: root.scaledScreenHeight
+        active: root.materialShown
+        sourceComponent: Item {
+            WidgetSurface {
+                irisPresentation: root.widgetIris
+                regionBrightness: root.regionBrightness
+                anchors.fill: parent
+                shown: root.materialShown && !root.instrument
+                    && (root.backgroundOpacity > 0 || root.borderWidth > 0 || root.effectiveBlur)
+                surfaceRadius: root.cornerRadiusOverride >= 0 ? root.cornerRadiusOverride : root.widgetCardRadius
+                surfaceOpacity: root.backgroundOpacity
+                surfaceBorderWidth: root.borderWidth
+                surfaceBorderOpacity: root.borderOpacity
+                surfaceColor: root.surfaceInk
+                colorMode: root.colorMode
+                surfaceAccent: root.widgetAccent3
+                surfaceFill: root.widgetPlateColor
+                surfaceUseBlur: root.effectiveBlur
+                screenX: root.x
+                screenY: root.y
+                screenWidth: root.scaledScreenWidth
+                screenHeight: root.scaledScreenHeight
+            }
+        }
     }
 
     // ── Row style (default) ──
-    RowLayout {
-        opacity: root.instrument ? 0 : 1
-        visible: !root.irisFaced && opacity > 0
-        enabled: !root.instrument
-        Behavior on opacity {
-            enabled: root.animationsActive
-            NumberAnimation { duration: Appearance.animation.elementMoveFast.duration }
-        }
+    Loader {
         anchors.fill: parent
-        anchors.margins: Math.round(14 * root.scaleFactor)
-        spacing: Math.round(12 * root.scaleFactor)
+        active: root.materialShown
+        sourceComponent: Item {
+            RowLayout {
+                opacity: root.instrument ? 0 : 1
+                visible: root.materialShown && opacity > 0
+                enabled: !root.instrument
+                Behavior on opacity {
+                    enabled: root.animationsActive
+                    NumberAnimation { duration: Appearance.animation.elementMoveFast.duration }
+                }
+                anchors.fill: parent
+                anchors.margins: Math.round(14 * root.scaleFactor)
+                spacing: Math.round(12 * root.scaleFactor)
 
-        MaterialSymbol {
-            text: "avg_pace"
-            iconSize: Math.round(38 * root.scaleFactor)
-            color: root.widgetAccent3Visible
-        }
+                MaterialSymbol {
+                    text: "avg_pace"
+                    iconSize: Math.round(38 * root.scaleFactor)
+                    color: root.widgetAccent3Visible
+                }
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: Math.round(2 * root.scaleFactor)
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: Math.round(2 * root.scaleFactor)
 
-            StyledText {
-                text: Translation.tr("System uptime")
-                color: ColorUtils.applyAlpha(root.surfaceInk, 0.66)
-                font.pixelSize: Math.round(Appearance.font.pixelSize.smaller * root.scaleFactor)
-            }
-            StyledText {
-                Layout.fillWidth: true
-                text: DateTime.uptime || "--"
-                color: root.surfaceInk
-                elide: Text.ElideRight
-                wrapMode: Text.NoWrap
-                font {
-                    family: root.widgetNumbersFamily
-                    pixelSize: Math.round(Appearance.font.pixelSize.large * root.scaleFactor)
-                    weight: Font.DemiBold
+                    StyledText {
+                        text: Translation.tr("System uptime")
+                        color: ColorUtils.applyAlpha(root.surfaceInk, 0.66)
+                        font.pixelSize: Math.round(Appearance.font.pixelSize.smaller * root.scaleFactor)
+                    }
+                    StyledText {
+                        Layout.fillWidth: true
+                        text: DateTime.uptime || "--"
+                        color: root.surfaceInk
+                        elide: Text.ElideRight
+                        wrapMode: Text.NoWrap
+                        font {
+                            family: root.widgetNumbersFamily
+                            pixelSize: Math.round(Appearance.font.pixelSize.large * root.scaleFactor)
+                            weight: Font.DemiBold
+                        }
+                    }
                 }
             }
         }
@@ -131,92 +143,98 @@ AbstractBackgroundWidget {
     // ── Instrument: session chronometer ───────────────────────
     // Uptime has no finish line. The elapsed duration is the instrument; the
     // session day and boot time are annotations, not competing hero values.
-    Item {
-        id: instrumentArea
+    Loader {
         anchors.fill: parent
-        anchors.margins: Math.round(13 * root.scaleFactor)
-        opacity: root.instrument ? 1 : 0
-        visible: !root.irisFaced && opacity > 0
-        enabled: root.instrument
+        active: root.materialShown
+        sourceComponent: Item {
+            Item {
+                id: instrumentArea
+                anchors.fill: parent
+                anchors.margins: Math.round(13 * root.scaleFactor)
+                opacity: root.instrument ? 1 : 0
+                visible: root.materialShown && opacity > 0
+                enabled: root.instrument
 
-        Behavior on opacity {
-            enabled: root.animationsActive
-            NumberAnimation { duration: Appearance.animation.elementMoveFast.duration }
-        }
-
-        RowLayout {
-            anchors.fill: parent
-            spacing: Math.round(12 * root.scaleFactor)
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                Layout.alignment: Qt.AlignVCenter
-                spacing: Math.round(6 * root.scaleFactor)
+                Behavior on opacity {
+                    enabled: root.animationsActive
+                    NumberAnimation { duration: Appearance.animation.elementMoveFast.duration }
+                }
 
                 RowLayout {
-                    Layout.fillWidth: true
-                    spacing: Math.round(6 * root.scaleFactor)
+                    anchors.fill: parent
+                    spacing: Math.round(12 * root.scaleFactor)
 
-                    InstrumentLabel {
+                    ColumnLayout {
                         Layout.fillWidth: true
-                        text: Translation.tr("System / Uptime")
-                        color: root.widgetAccentVisible
-                        scaleFactor: root.scaleFactor
-                        strong: true
+                        Layout.alignment: Qt.AlignVCenter
+                        spacing: Math.round(6 * root.scaleFactor)
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: Math.round(6 * root.scaleFactor)
+
+                            InstrumentLabel {
+                                Layout.fillWidth: true
+                                text: Translation.tr("System / Uptime")
+                                color: root.widgetAccentVisible
+                                scaleFactor: root.scaleFactor
+                                strong: true
+                            }
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            verticalAlignment: Text.AlignVCenter
+                            text: DateTime.uptime || "--"
+                            color: root.widgetInk
+                            elide: Text.ElideRight
+                            fontSizeMode: Text.Fit
+                            minimumPixelSize: Math.max(20, Math.round(20 * root.scaleFactor))
+                            font.family: root.widgetNumbersFamily
+                            font.pixelSize: Math.round(42 * root.scaleFactor)
+                            font.weight: root.widgetEditorial ? Appearance.editorial.titleWeight : Font.Bold
+                            font.features: ({ "tnum": 1 })
+                            font.letterSpacing: -1
+                        }
+                    }
+
+                    Rectangle {
+                        visible: root.showInstrumentDetails
+                        Layout.alignment: Qt.AlignVCenter
+                        Layout.preferredHeight: Math.round(58 * root.scaleFactor)
+                        Layout.preferredWidth: Math.max(1, Math.round(root.scaleFactor))
+                        color: ColorUtils.applyAlpha(root.widgetInk, 0.16)
+                    }
+
+                    ColumnLayout {
+                        visible: root.showInstrumentDetails
+                        Layout.preferredWidth: Math.max(84, Math.round(96 * root.scaleFactor))
+                        Layout.alignment: Qt.AlignVCenter
+                        spacing: Math.round(5 * root.scaleFactor)
+
+                        Item { Layout.fillHeight: true }
+
+                        StyledText {
+                            visible: root.showBreakdown
+                            text: Translation.tr("Day") + " " + root.sessionDay
+                            color: root.widgetAccent3Visible
+                            font.family: root.widgetNumbersFamily
+                            font.pixelSize: Math.max(15, Math.round(18 * root.scaleFactor))
+                            font.weight: Font.Bold
+                            font.features: ({ "tnum": 1 })
+                        }
+
+                        InstrumentLabel {
+                            visible: root.showSince
+                            Layout.fillWidth: true
+                            text: Translation.tr("Since") + " " + root.bootLabel
+                            color: root.widgetInkMuted
+                            scaleFactor: root.scaleFactor
+                        }
+
+                        Item { Layout.fillHeight: true }
                     }
                 }
-
-                StyledText {
-                    Layout.fillWidth: true
-                    verticalAlignment: Text.AlignVCenter
-                    text: DateTime.uptime || "--"
-                    color: root.widgetInk
-                    elide: Text.ElideRight
-                    fontSizeMode: Text.Fit
-                    minimumPixelSize: Math.max(20, Math.round(20 * root.scaleFactor))
-                    font.family: root.widgetNumbersFamily
-                    font.pixelSize: Math.round(42 * root.scaleFactor)
-                    font.weight: root.widgetEditorial ? Appearance.editorial.titleWeight : Font.Bold
-                    font.features: ({ "tnum": 1 })
-                    font.letterSpacing: -1
-                }
-            }
-
-            Rectangle {
-                visible: root.showInstrumentDetails
-                Layout.alignment: Qt.AlignVCenter
-                Layout.preferredHeight: Math.round(58 * root.scaleFactor)
-                Layout.preferredWidth: Math.max(1, Math.round(root.scaleFactor))
-                color: ColorUtils.applyAlpha(root.widgetInk, 0.16)
-            }
-
-            ColumnLayout {
-                visible: root.showInstrumentDetails
-                Layout.preferredWidth: Math.max(84, Math.round(96 * root.scaleFactor))
-                Layout.alignment: Qt.AlignVCenter
-                spacing: Math.round(5 * root.scaleFactor)
-
-                Item { Layout.fillHeight: true }
-
-                StyledText {
-                    visible: root.showBreakdown
-                    text: Translation.tr("Day") + " " + root.sessionDay
-                    color: root.widgetAccent3Visible
-                    font.family: root.widgetNumbersFamily
-                    font.pixelSize: Math.max(15, Math.round(18 * root.scaleFactor))
-                    font.weight: Font.Bold
-                    font.features: ({ "tnum": 1 })
-                }
-
-                InstrumentLabel {
-                    visible: root.showSince
-                    Layout.fillWidth: true
-                    text: Translation.tr("Since") + " " + root.bootLabel
-                    color: root.widgetInkMuted
-                    scaleFactor: root.scaleFactor
-                }
-
-                Item { Layout.fillHeight: true }
             }
         }
     }

@@ -20,9 +20,9 @@ QtObject {
     readonly property color tileHover: Qt.rgba(ink.r, ink.g, ink.b, 0.10)
     readonly property color tilePress: Qt.rgba(ink.r, ink.g, ink.b, 0.16)
 
-    readonly property string font: Ryoku.Config.fontFamily.length > 0 ? Ryoku.Config.fontFamily : "Space Grotesk"
+    readonly property string font: Ryoku.Config.fontFamily.length > 0 ? Ryoku.Config.fontFamily : Ui.Tokens.ui
     readonly property string fontJp: "Noto Sans CJK JP"
-    readonly property string mono: "JetBrainsMono Nerd Font"
+    readonly property string mono: "Martian Mono"
     readonly property string iconFont: "Material Symbols Rounded"
 
     readonly property int s1: Ui.Tokens.s1

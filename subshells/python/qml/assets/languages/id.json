@@ -1588,6 +1588,13 @@
     },
     "notes": {
       "empty": "Belum ada catatan"
+    },
+    "text": {
+      "placeholder": "Masukkan teks"
+    },
+    "usageGraph": {
+      "average": "Rata-rata",
+      "peak": "Puncak"
     }
   },
   "cli": {

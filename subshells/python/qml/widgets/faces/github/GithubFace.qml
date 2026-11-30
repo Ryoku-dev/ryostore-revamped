@@ -30,7 +30,11 @@ Item {
     // A live Stage option takes precedence over an older cached account.
     property string hostUser: ""
     onHostUserChanged: {
-        if (hostUser !== "" && hostUser !== username) {
+        if (hostUser === "") {
+            saveUsername("");
+            root.username = "";
+            clearData();
+        } else if (hostUser !== username) {
             saveUsername(hostUser);
             loadUser(hostUser, true);
         }
@@ -137,8 +141,8 @@ Item {
     }
 
     function getColorForLevel(lvl) {
-        let accent = (typeof ThemeBackend !== "undefined" && ThemeBackend.green) ? ThemeBackend.green : Qt.color("#a6e3a1");
-        let baseSurface = (typeof ThemeBackend !== "undefined" && ThemeBackend.surface1) ? ThemeBackend.surface1 : Qt.color("#313244");
+        let accent = ThemeBackend.green;
+        let baseSurface = ThemeBackend.surface1;
         if (lvl <= 0) return Qt.alpha(baseSurface, ThemeBackend.elementOpacity);
         if (lvl === 1) return Qt.rgba(accent.r, accent.g, accent.b, 0.35);
         if (lvl === 2) return Qt.rgba(accent.r, accent.g, accent.b, 0.58);
@@ -415,15 +419,12 @@ Item {
         ]
         running: false
         stdout: StdioCollector {
+            // Only an account the user typed is fetched; the login name is never
+            // sent to the third-party contributions service on its own.
             onStreamFinished: {
                 let u = this.text.trim();
-                if (root.hostUser !== "") {
-                    // A stale cache must not replace the account selected in Stage.
-                } else if (u !== "") {
+                if (root.hostUser === "" && u !== "")
                     root.loadUser(u, false);
-                } else if (typeof SystemInfo !== "undefined" && SystemInfo.username !== "") {
-                    root.loadUser(SystemInfo.username, false);
-                }
             }
         }
     }

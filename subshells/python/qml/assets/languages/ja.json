@@ -610,6 +610,13 @@
     },
     "notes": {
       "empty": "メモはまだありません"
+    },
+    "text": {
+      "placeholder": "テキストを入力"
+    },
+    "usageGraph": {
+      "average": "平均",
+      "peak": "ピーク"
     }
   },
   "cli": {

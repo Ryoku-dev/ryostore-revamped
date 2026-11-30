@@ -1589,6 +1589,13 @@
     },
     "notes": {
       "empty": "Nog geen notities"
+    },
+    "text": {
+      "placeholder": "Voer tekst in"
+    },
+    "usageGraph": {
+      "average": "Gem.",
+      "peak": "Piek"
     }
   },
   "cli": {

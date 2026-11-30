@@ -36,6 +36,12 @@ Column {
         on: opts.g("iris.lyrics", true); closeOnTrigger: false
         onTriggered: opts.toggle("iris.lyrics", true)
     }
+    MenuRow {
+        label: I18n.tr("Rest when paused")
+        value: opts.g("iris.rest", false) ? I18n.tr("On") : I18n.tr("Off")
+        on: opts.g("iris.rest", false); closeOnTrigger: false
+        onTriggered: opts.toggle("iris.rest", false)
+    }
 
     MenuSection { label: I18n.tr("Visualiser"); gloss: "音波" }
     MenuRow {

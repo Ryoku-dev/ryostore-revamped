@@ -1850,6 +1850,13 @@
     },
     "notes": {
       "empty": "لا توجد ملاحظات بعد"
+    },
+    "text": {
+      "placeholder": "أدخل النص"
+    },
+    "usageGraph": {
+      "average": "متوسط",
+      "peak": "ذروة"
     }
   }
 }

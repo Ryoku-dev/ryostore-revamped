@@ -38,7 +38,14 @@ Item {
         onTriggered: root.waveActive = false
     }
 
+    // Each sample re-armed the wave, so a steady reading kept the clock running
+    // and committed the whole layer ~9 times a second; only a ~5 point move
+    // stirs the surface now.
+    property real _wavedAt: 0
     onValueChanged: {
+        if (Math.abs(root.value - root._wavedAt) < 0.05)
+            return;
+        root._wavedAt = root.value;
         if (root.visible && root.isLive && root.fillRatio > 0.001 && root.fillRatio < 0.999) {
             root.waveActive = true;
             waveSettleTimer.restart();

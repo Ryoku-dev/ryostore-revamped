@@ -25,4 +25,13 @@ Column {
         text: opts.user
         onCommitted: (v) => PythonOpts.put(opts.config, opts.widget, "hostUser", v.trim())
     }
+    Text {
+        x: Theme.s3
+        width: parent.width - Theme.s3 * 2
+        wrapMode: Text.Wrap
+        text: I18n.tr("Nothing is fetched until a username is set. The graph is then requested from github-contributions-api.jogruber.de, a third-party service, falling back to github.com.")
+        color: Theme.inkDim
+        font.family: Theme.font
+        font.pixelSize: Theme.fMicro
+    }
 }

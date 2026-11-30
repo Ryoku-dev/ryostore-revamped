@@ -1588,6 +1588,13 @@
     },
     "notes": {
       "empty": "अभी कोई नोट नहीं"
+    },
+    "text": {
+      "placeholder": "टेक्स्ट दर्ज करें"
+    },
+    "usageGraph": {
+      "average": "औसत",
+      "peak": "शिखर"
     }
   },
   "cli": {

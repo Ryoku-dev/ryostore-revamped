@@ -343,7 +343,7 @@ AbstractBackgroundWidget {
     irisDefaultSize: "medium"
     irisOptions: [
         { key: "lyrics", label: Translation.tr("Synced lyrics"), icon: "lyrics", fallback: true },
-        { key: "rest", label: Translation.tr("Rest when paused"), icon: "bedtime", fallback: true }
+        { key: "rest", label: Translation.tr("Rest when paused"), icon: "bedtime", fallback: false }
     ]
     readonly property real placeholderWidth: Math.round(
         (root.instrument ? 220 : 96) * Appearance.fontSizeScale * scaleFactor)
@@ -459,12 +459,12 @@ AbstractBackgroundWidget {
     ColumnLayout {
         id: playerColumnLayout
         anchors.fill: parent
-        visible: !root.irisFaced
+        visible: root.materialShown
         spacing: -Appearance.sizes.elevationMargin
 
         Repeater {
             model: ScriptModel {
-                values: root.irisFaced ? [] : root.meaningfulPlayers
+                values: root.materialShown ? root.meaningfulPlayers : []
             }
             delegate: Item {
                 id: delegateRoot

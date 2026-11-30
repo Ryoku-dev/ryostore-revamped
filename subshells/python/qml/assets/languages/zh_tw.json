@@ -1588,6 +1588,13 @@
     },
     "notes": {
       "empty": "尚無筆記"
+    },
+    "text": {
+      "placeholder": "輸入文字"
+    },
+    "usageGraph": {
+      "average": "平均",
+      "peak": "峰值"
     }
   },
   "cli": {

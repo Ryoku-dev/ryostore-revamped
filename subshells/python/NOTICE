@@ -13,6 +13,18 @@ wellbeing views and widget-face library. Ryoku supplies the application
 catalogue, clipboard history, policy agent, recorder, notifications, wallpaper,
 window-manager state, configuration storage, dock host and widget host.
 
+Python 1.2.0 adds these later Serpantinum master commits on top of that pin:
+c8938e5 and bbaf2ee (text widget and its font option), b71f5fe (shared usage
+face bases), 32be84c (Timer, Stopwatch and Pomodoro widgets and the shared
+FocusTimer behind the quick action), c50fb95 (CPU, RAM and temperature history
+graphs, sampled from Ryoku's system readings rather than serpantinum-core) and
+ce3052b (day and month names in the shell language). Their look follows
+Ryoku's style radius and palette roles. Not taken: the Christmas decorations,
+serpantinum-audio (3be6095), the serpantinum-core data plane (8817b8d, e099bb8,
+fb3868d) and cb8212c. Weather and location now come from Ryoku's daemon weather
+service and Ryoku's location and unit settings; upstream's weather.sh,
+location.sh and location_manual.sh, which geolocated by IP, are removed.
+
 The port intentionally leaves out Ski and its file picker and pins, the lock
 editor, fingerprint and PAM code, Serpantinum's screenshot and OCR stack,
 Tesseract integration, installers and AUR or Nix packaging, telemetry, updater

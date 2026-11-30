@@ -1588,6 +1588,13 @@
     },
     "notes": {
       "empty": "Все още няма бележки"
+    },
+    "text": {
+      "placeholder": "Въведете текст"
+    },
+    "usageGraph": {
+      "average": "Средно",
+      "peak": "Пик"
     }
   },
   "cli": {

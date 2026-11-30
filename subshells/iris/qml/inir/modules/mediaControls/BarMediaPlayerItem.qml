@@ -296,7 +296,7 @@ Item { // Player instance - Old style design
                             : Appearance.auroraEverywhere ? Appearance.aurora.colTextSecondary
                             : blendedColors.colSubtext
                         elide: Text.ElideRight
-                        text: `${StringUtils.friendlyTimeForSeconds(MprisController.positionOf(root.player))} / ${StringUtils.friendlyTimeForSeconds(MprisController.lengthOf(root.player))}`
+                        text: `${StringUtils.friendlyTimeForSeconds(MprisController.positionOf(root.player))} / ${(MprisController.isLive(root.player) ? Translation.tr("Live") : StringUtils.friendlyTimeForSeconds(MprisController.lengthOf(root.player)))}`
                     }
                     RowLayout {
                         id: sliderRow
@@ -316,6 +316,7 @@ Item { // Player instance - Old style design
                             implicitHeight: 16
                             position: MprisController.positionOf(root.player)
                             length: MprisController.lengthOf(root.player)
+                            live: MprisController.isLive(root.player)
                             canSeek: root.player?.canSeek ?? false
                             isPlaying: root.player?.isPlaying ?? false
                             highlightColor: Appearance.inirEverywhere ? Appearance.inir.colPrimary

@@ -46,13 +46,6 @@
     {
       "item": "subshells/iris",
       "check": "timer",
-      "file": "qml/inir/services/Weather.qml",
-      "key": "clockTickTimer",
-      "reason": "60 s tick (_clockTick) that recomputes the time-dependent weather bindings; no process."
-    },
-    {
-      "item": "subshells/iris",
-      "check": "timer",
       "file": "qml/inir/services/WorldClock.qml",
       "key": "Timer@1",
       "reason": "1 s world-clock tick; runs only while the World Clock desktop widget is enabled."
@@ -301,13 +294,6 @@
       "file": "qml/shared/services/NetworkSpeed.qml",
       "key": "pollTimer",
       "reason": "1 s /proc/net/dev read; runs only while monitoring is on or a widget holds the service (polling = monitoring || holderCount > 0)."
-    },
-    {
-      "item": "subshells/python",
-      "check": "timer",
-      "file": "qml/singletons/environment/Weather.qml",
-      "key": "refreshTimer",
-      "reason": "Weather refresh every refreshInterval minutes."
     },
     {
       "item": "subshells/python",

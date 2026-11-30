@@ -3,52 +3,21 @@ import Quickshell
 import "../../../reusables"
 import "../../../"
 
-Item {
+UsageFaceBase {
     id: root
-    anchors.fill: parent
 
-    property real minWidth: 100
-    property real minHeight: 70
-    property real maxWidth: 600
-    property real maxHeight: 400
-    property real minAspect: 0.6
-    property real maxAspect: 3.0
-    property bool isRound: false
-    // Ryoku host hook: while the desktop slot draws the plate (Ryoku style),
-    // this face's own plate steps aside; the content keeps painting.
-    property bool ryokuBare: false
-
-    property bool isSubscribed: false
-    property bool compactMode: root.height < Scaler.s(100) || root.width < Scaler.s(140)
-
-    function updateSubscription() {
-        if (root.visible && !root.isSubscribed) {
-            SysData.subscribe();
-            root.isSubscribed = true;
-        } else if (!root.visible && root.isSubscribed) {
-            SysData.unsubscribe();
-            root.isSubscribed = false;
-        }
-    }
-
-    onVisibleChanged: updateSubscription()
-    Component.onCompleted: updateSubscription()
-    Component.onDestruction: {
-        if (root.isSubscribed) {
-            SysData.unsubscribe();
-            root.isSubscribed = false;
-        }
-    }
-
-    property real rawTemp: isNaN(SysData.temp) ? 0.0 : Math.round(SysData.temp)
-    property real tempC: rawTemp
-    Behavior on tempC { enabled: root.visible; NumberAnimation { duration: 800; easing.type: Easing.OutQuint } }
+    readonly property real tempC: isNaN(SysData.temp) ? 0.0 : SysData.temp
+    readonly property real rawTemp: Math.max(0.0, Math.min(1.0, root.tempC / 100.0))
+    property real tempFill: 0
+    onRawTempChanged: tempFill = root.settle(tempFill, rawTemp)
+    Component.onCompleted: tempFill = rawTemp
+    Behavior on tempFill { enabled: root.visible; NumberAnimation { duration: 800; easing.type: Easing.OutQuint } }
 
     SystemUsageCard {
         anchors.fill: parent
         blurred: !root.ryokuBare
         bgOpacity: ThemeBackend.elementOpacity
-        value: Math.max(0.0, Math.min(1.0, root.tempC / 100.0))
+        value: root.tempFill
         colorBase: root.ryokuBare ? "transparent" : ThemeBackend.surface0
         colorFill: ThemeBackend.mauve
         icon: String.fromCodePoint(0xF050F)

@@ -22,8 +22,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "e9e447a6ff97d33c700d0d117b5fc1ff4588d7dd4f0d6c64aabb5f61779b2b1f",
-      "size": 468,
+      "sha256": "583d4545cc0dfdf999fef206928f456958458361e463b033af3810c263c2e474",
+      "size": 1312,
       "source": "PROVENANCE.txt"
     },
     {
@@ -134,7 +134,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "931944aed2d3aa21576674dedadf5460d539334be4c86b5e956482a3f9547db6",
+      "sha256": "33d01260ffc012ec4b6b4c61606838c4e5b14ffcf667b4dffea9f1fdf6564683",
       "size": 2455,
       "source": "item.toml"
     },
@@ -166,24 +166,24 @@
       "destination": "qml/desktop/IrisCanvasProvider.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b57d9e4f8aa77a112f5e4c5b613b8ce74d5c69fcb9b7deb46c27034ad1b9a5fd",
-      "size": 5249,
+      "sha256": "82b4fa946c4a09162244d6eb961657cc1a15681422565ada62d9d56aeb8fff25",
+      "size": 5248,
       "source": "qml/desktop/IrisCanvasProvider.qml"
     },
     {
       "destination": "qml/desktop/IrisFaceProvider.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "821a0ee2c46617e501d7a68bc335fc38ab56706eb8fc8b69a09ab568677ebed2",
-      "size": 13877,
+      "sha256": "97c7d4cc58637ade99e3845e6f03fd01082786641e8728700a91a0d92c41b9a6",
+      "size": 13896,
       "source": "qml/desktop/IrisFaceProvider.qml"
     },
     {
       "destination": "qml/desktop/Widget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1e71a4f0e1aa7259e67e27fa4647f25a82bc6fac00f2f78dca0c9cfe1cc93ebf",
-      "size": 4194,
+      "sha256": "c948acad53c801881a0fcb6c5cf0d12d1a8ec741141f8e06d6b4faf49b28db8f",
+      "size": 4829,
       "source": "qml/desktop/Widget.qml"
     },
     {
@@ -230,8 +230,8 @@
       "destination": "qml/desktop/components/Theme.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "27f8717a785a5aeb7be60b2bba23d25f95526e7a3c36e904e739ef658ef20ee8",
-      "size": 1908,
+      "sha256": "130a5501cdf8441168bc2146f8a310ab9a33e5f3fbea2dcae044cb92c1489570",
+      "size": 1894,
       "source": "qml/desktop/components/Theme.qml"
     },
     {
@@ -265,6 +265,14 @@
       "sha256": "bd8b03981bb471a33fefe4adbd0c62a64073af59f61216e0a7f67dd0fa0b8b5e",
       "size": 1531,
       "source": "qml/desktop/options/IrisClockOptions.qml"
+    },
+    {
+      "destination": "qml/desktop/options/IrisControlsOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0b008c080f55278b466d1becdd14ddf6dc27457055899fbbf9620eab073e22c3",
+      "size": 1567,
+      "source": "qml/desktop/options/IrisControlsOptions.qml"
     },
     {
       "destination": "qml/desktop/options/IrisConverterOptions.qml",
@@ -310,8 +318,8 @@
       "destination": "qml/desktop/options/IrisMediaOptions.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f7ff9f8d1bfe8b40b9d1194352eaec535e51705a38e9d20a2464dbf7d6cbd843",
-      "size": 2602,
+      "sha256": "167b8f61994e0c2d68de9d1907a29acb59e268739e8bab0538782dde650327fe",
+      "size": 2855,
       "source": "qml/desktop/options/IrisMediaOptions.qml"
     },
     {
@@ -345,6 +353,14 @@
       "sha256": "42edd51375440fbdd4a0cda52d35e95902d3a88966ddb1cfa232b23dd7ad452c",
       "size": 1902,
       "source": "qml/desktop/options/IrisProfileOptions.qml"
+    },
+    {
+      "destination": "qml/desktop/options/IrisScreenOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "906dffe93f5bd466c5bf73e28d3f3dffbae96d3c7ab2407b7f1b74e9737c49f6",
+      "size": 1948,
+      "source": "qml/desktop/options/IrisScreenOptions.qml"
     },
     {
       "destination": "qml/desktop/options/IrisTimersOptions.qml",
@@ -3230,16 +3246,16 @@
       "destination": "qml/inir/modules/background/widgets/AbstractBackgroundWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8b9e395da0372e61bc6f969682bd32e4433c4a77946a542a7964796d767ca1cb",
-      "size": 135070,
+      "sha256": "9b6c73c42aa9f33b8927782da12853747d3634d5c427ea68fdd0b9f8317ac14c",
+      "size": 135361,
       "source": "qml/inir/modules/background/widgets/AbstractBackgroundWidget.qml"
     },
     {
       "destination": "qml/inir/modules/background/widgets/CustomImageWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "737d5fcf4816bc2010acdbc206a9eaac7fefdd49e6198d07131f78263e7f2652",
-      "size": 32596,
+      "sha256": "9a3c063318fa93e39e8e5416c07656a1779fe4072c461548a339c0afb2088cc6",
+      "size": 32688,
       "source": "qml/inir/modules/background/widgets/CustomImageWidget.qml"
     },
     {
@@ -3430,8 +3446,8 @@
       "destination": "qml/inir/modules/background/widgets/battery/BatteryWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1fa05de4bca47f63fa269244d1f58c150f98b572c68048b627bd52e24e53be6d",
-      "size": 19267,
+      "sha256": "c6b5f8c9a252d7ac37dc4da9f28f968dae3105847600e506e730ec0a4ce1005d",
+      "size": 22155,
       "source": "qml/inir/modules/background/widgets/battery/BatteryWidget.qml"
     },
     {
@@ -3446,16 +3462,16 @@
       "destination": "qml/inir/modules/background/widgets/calendar/CalendarUpcomingWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "723bc9e89b017663f2010ab3c3147f14762116b90975c4a4018e4ee5c5834c81",
-      "size": 19076,
+      "sha256": "2fee875bf7c383802484f716a82cc5d8bef201ad6001adafaddfb575ef2b07db",
+      "size": 20792,
       "source": "qml/inir/modules/background/widgets/calendar/CalendarUpcomingWidget.qml"
     },
     {
       "destination": "qml/inir/modules/background/widgets/calendar/MonthCalendarWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6b3352a9755faddae45ae22bdce42077a047d8a0b43e1ef7c27415c453eea205",
-      "size": 14396,
+      "sha256": "abd2b69d09402ce2fc13fd0bf9de240c3a6a50b22a529a45cbf2e5ff70e0b1c8",
+      "size": 16059,
       "source": "qml/inir/modules/background/widgets/calendar/MonthCalendarWidget.qml"
     },
     {
@@ -3470,16 +3486,16 @@
       "destination": "qml/inir/modules/background/widgets/clock/AndroidStackedClock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0abdefed28a9d0426dd0f2d7368caadd374dddbc6df18a39585f7133a48e69d4",
-      "size": 3663,
+      "sha256": "b4875693b221ff56113f93b2308083918a7b57a6524d9da6a3ec89c6338863e7",
+      "size": 3698,
       "source": "qml/inir/modules/background/widgets/clock/AndroidStackedClock.qml"
     },
     {
       "destination": "qml/inir/modules/background/widgets/clock/ClockWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4a00512c2a0e7bb78857b476cadaaa79a754c019194116c3b04e63ee562e09fa",
-      "size": 40445,
+      "sha256": "e0a3f702e553581546039eeea8a379cb6736ac6dca26f943f017f812f3dede36",
+      "size": 40480,
       "source": "qml/inir/modules/background/widgets/clock/ClockWidget.qml"
     },
     {
@@ -3574,8 +3590,8 @@
       "destination": "qml/inir/modules/background/widgets/clock/dateIndicator/RotatingDate.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "35bdd0aaf2e822d4219f1395039a9603d1c15b6da4905c5d209d2ee0d76ee65c",
-      "size": 1916,
+      "sha256": "6a5812fb8e514a378f446d3666dcb0b9fa9675408d6d945a2129f57d3799238a",
+      "size": 1923,
       "source": "qml/inir/modules/background/widgets/clock/dateIndicator/RotatingDate.qml"
     },
     {
@@ -3646,8 +3662,8 @@
       "destination": "qml/inir/modules/background/widgets/controls/ControlsWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "321656574481d27174248046b8b127ed6f9a8cc7873edb777bfd8b13c56fc4bb",
-      "size": 912,
+      "sha256": "56d04e91803616c93106ce24791e3c3e032bdf36e80fce13bc9874fc62dc744f",
+      "size": 915,
       "source": "qml/inir/modules/background/widgets/controls/ControlsWidget.qml"
     },
     {
@@ -3662,8 +3678,8 @@
       "destination": "qml/inir/modules/background/widgets/dateBadge/DateBadgeWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "96087db8339081bc458d5fcd7dabab9303c2501755a53add584dea6c87694c88",
-      "size": 15322,
+      "sha256": "1f2583651eb9e7a27263a2900a7870a73e83e7a2715140ff6e14bcb21ac62a67",
+      "size": 17966,
       "source": "qml/inir/modules/background/widgets/dateBadge/DateBadgeWidget.qml"
     },
     {
@@ -3734,8 +3750,8 @@
       "destination": "qml/inir/modules/background/widgets/instrument/InstrumentRing.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0b2f7a417c9c9079230d23776b35ed878d6fcfd2cfa4d70bef7e69573fd4dbac",
-      "size": 13107,
+      "sha256": "a5c3205d80569e480f91a2a3bfab265dc4fecb5128ae6cd36c3959763d9e6af0",
+      "size": 13515,
       "source": "qml/inir/modules/background/widgets/instrument/InstrumentRing.qml"
     },
     {
@@ -3790,16 +3806,16 @@
       "destination": "qml/inir/modules/background/widgets/mediaControls/InstrumentPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c85d5886563ebf0973066f4f0d538402b91f49d1e49ef4900e12b5c9da1a65ac",
-      "size": 8298,
+      "sha256": "99ca80acfc4c5f81600e0618929f1ceac153ba3efa590355a08fc72bf5a7e1e3",
+      "size": 8385,
       "source": "qml/inir/modules/background/widgets/mediaControls/InstrumentPlayer.qml"
     },
     {
       "destination": "qml/inir/modules/background/widgets/mediaControls/MediaControlsWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "be36fdc7ecb4e9dce25e93e6af711db065ecccbf9f28b8344ca9706f05c59996",
-      "size": 27770,
+      "sha256": "5551465d53e59e09e05414cb6116b7a9b910629554f15b13d16333eb155573f5",
+      "size": 27778,
       "source": "qml/inir/modules/background/widgets/mediaControls/MediaControlsWidget.qml"
     },
     {
@@ -3814,8 +3830,8 @@
       "destination": "qml/inir/modules/background/widgets/newsTicker/NewsTickerWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "96b152e89b704de114eeedca177c2efdfbb2e6fe8dbb4821277ea78a3e3f0b41",
-      "size": 14935,
+      "sha256": "d91873d6ccf32b91cd7850fb2297eeaa49a4f0d52b2e2b92f51f7ec5ae800ad2",
+      "size": 15256,
       "source": "qml/inir/modules/background/widgets/newsTicker/NewsTickerWidget.qml"
     },
     {
@@ -3830,8 +3846,8 @@
       "destination": "qml/inir/modules/background/widgets/notes/NotesWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4c487012f046d2a6f67616a33f1e79a0635e54aea80d85e6f84333c8fde9790a",
-      "size": 16451,
+      "sha256": "8fcf9a423f27a61b44f3ba635d4eb79f3fd694280827d0a4af5e0aa4877d7b68",
+      "size": 16753,
       "source": "qml/inir/modules/background/widgets/notes/NotesWidget.qml"
     },
     {
@@ -3862,8 +3878,8 @@
       "destination": "qml/inir/modules/background/widgets/screenTime/ScreenTimeWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "08f1dfc1a0d67295f750cdf7d5b29e8344eb25b637a9ec68561bb413dd084879",
-      "size": 918,
+      "sha256": "0b410dd6157b95790b460595a67df2c646bedbfb0562a2e2c6f2aaacf23a6a55",
+      "size": 921,
       "source": "qml/inir/modules/background/widgets/screenTime/ScreenTimeWidget.qml"
     },
     {
@@ -3894,8 +3910,8 @@
       "destination": "qml/inir/modules/background/widgets/systemMonitor/SystemMonitorWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "abbdc1d5b15eeadb4b1cd92669dcd5e13207c685f39cc55333589c604d4e92e6",
-      "size": 46166,
+      "sha256": "b036d85b9fd7f6a5e5f71a94d01fc48c0e1e073753087d00aba15bb01b86882a",
+      "size": 51605,
       "source": "qml/inir/modules/background/widgets/systemMonitor/SystemMonitorWidget.qml"
     },
     {
@@ -3910,8 +3926,8 @@
       "destination": "qml/inir/modules/background/widgets/timers/TimerWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0cc615bf19f33662c34a99d8f1d38699e52e46d5fd8e8961226a846f1539ad6e",
-      "size": 21955,
+      "sha256": "fb82c6b5e21f8a50ab83d85ea7f36508949b67c9c5ffd07951698f4e71a1b097",
+      "size": 22450,
       "source": "qml/inir/modules/background/widgets/timers/TimerWidget.qml"
     },
     {
@@ -3926,8 +3942,8 @@
       "destination": "qml/inir/modules/background/widgets/todo/TodoWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1376a6dabca66f9e70721f4fae9f3738bb6249d2d7c20aa8062aa4d62059922e",
-      "size": 27932,
+      "sha256": "48d770fe2b989361a9dc84c777034fba69f0439d3b507db3260a11962a3b66b1",
+      "size": 28231,
       "source": "qml/inir/modules/background/widgets/todo/TodoWidget.qml"
     },
     {
@@ -3942,8 +3958,8 @@
       "destination": "qml/inir/modules/background/widgets/uptime/UptimeWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f746ef29f8b8514e215a563f14ac45a4e29cac745ff9f9e442d10641ab38a1dc",
-      "size": 10911,
+      "sha256": "bbfe28f14e54d4438a995f11def4dac1cac81ac2093a992d2be7c4c504dbe71e",
+      "size": 12375,
       "source": "qml/inir/modules/background/widgets/uptime/UptimeWidget.qml"
     },
     {
@@ -3958,8 +3974,8 @@
       "destination": "qml/inir/modules/background/widgets/userCard/UserCardWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3a6e33ba60ed8e7c3d9489cb916db67906c0c6855dae085630ad1e47088b1a43",
-      "size": 21392,
+      "sha256": "844ebc7513b069cbe5368a05de8043457895d647fac5080fad32fce5244a28b1",
+      "size": 22142,
       "source": "qml/inir/modules/background/widgets/userCard/UserCardWidget.qml"
     },
     {
@@ -3990,8 +4006,8 @@
       "destination": "qml/inir/modules/background/widgets/weather/WeatherWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3632ee01746425d6bc22d9cb70aca3549439391c0c31dfd419c59eedcf8f5652",
-      "size": 33418,
+      "sha256": "429b0f20ce653fffb98c056f8bc6effaa5aea6f92aa75ed1b9e453deb5467779",
+      "size": 37368,
       "source": "qml/inir/modules/background/widgets/weather/WeatherWidget.qml"
     },
     {
@@ -4006,8 +4022,8 @@
       "destination": "qml/inir/modules/background/widgets/worldClock/WorldClockWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1f1d9aedfb5586143e6ecfe1ad2697f640acd4cfa4e983366af5db08eca904c7",
-      "size": 35250,
+      "sha256": "e48ed2f430a8b2079af324cedddded0867de184e64d2e74a88d49cf78a00e5d2",
+      "size": 39416,
       "source": "qml/inir/modules/background/widgets/worldClock/WorldClockWidget.qml"
     },
     {
@@ -4134,8 +4150,8 @@
       "destination": "qml/inir/modules/common/Directories.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cbeb145961ccc706cf0df9962b743dee36150b3f5d5c6669023c8b6d3c6251fe",
-      "size": 8107,
+      "sha256": "767d66ed3d0a1d5bf15edfcfd1258735c3263090219d27458b953d2bc66a8d33",
+      "size": 8026,
       "source": "qml/inir/modules/common/Directories.qml"
     },
     {
@@ -4222,8 +4238,8 @@
       "destination": "qml/inir/modules/common/functions/NotificationUtils.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7f3618d1d05d0e207811ecbac12de0520d49183e1887ad50b68caf828136afdb",
-      "size": 3527,
+      "sha256": "62877af933c5692a95762704e0ebceaab721370a54e47056c65e39cc5d55a930",
+      "size": 3574,
       "source": "qml/inir/modules/common/functions/NotificationUtils.qml"
     },
     {
@@ -4550,8 +4566,8 @@
       "destination": "qml/inir/modules/common/widgets/CircularProgress.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d975179b459bd408f56ccee061876c2b1f5c74aa6140e67add7da135a1d683b7",
-      "size": 2954,
+      "sha256": "b698be556b72a7bef58244a469f25f1a7f637bfb56e87266fd2738237c6e6d87",
+      "size": 3388,
       "source": "qml/inir/modules/common/widgets/CircularProgress.qml"
     },
     {
@@ -7054,8 +7070,8 @@
       "destination": "qml/inir/modules/iris/settings/IrisOptions.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "aae3d71c22b3a6ba9c22cc25475619219ee0619d41929f10c355d28f518da813",
-      "size": 184134,
+      "sha256": "2a1f8bf480778d2070cb82e6baaf758b49b5d1388b3dc0b4a370bfebfa95ef1d",
+      "size": 183180,
       "source": "qml/inir/modules/iris/settings/IrisOptions.qml"
     },
     {
@@ -7494,8 +7510,8 @@
       "destination": "qml/inir/modules/iris/widgets/IrisNowPlayingFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2852acc3fbb9a1ea269cf194ce98a826c76cc829a821b4b92f898809c045bdf9",
-      "size": 14437,
+      "sha256": "8e8de603de7c9e47e3a00776f16edbc8b7f5aa75ca4eb495bc5425da707667f7",
+      "size": 14593,
       "source": "qml/inir/modules/iris/widgets/IrisNowPlayingFace.qml"
     },
     {
@@ -7622,8 +7638,8 @@
       "destination": "qml/inir/modules/mediaControls/BarMediaPlayerItem.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "23bd3dc52b8bd6927f719f449e9bc804f9a5175aa4f5b50dcf6f6587d9fe9a67",
-      "size": 17567,
+      "sha256": "17a1b00b3b180ec3ea14d3d2d3c2ec9c95d7f7b9410c673c93fb513afab92c09",
+      "size": 17702,
       "source": "qml/inir/modules/mediaControls/BarMediaPlayerItem.qml"
     },
     {
@@ -7646,8 +7662,8 @@
       "destination": "qml/inir/modules/mediaControls/PlayerControl.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3859a3385b44b64312d7ae0280e7306ddc6dfc7b3f7a3059a3937894be31058c",
-      "size": 27685,
+      "sha256": "f96fc9aeda79af0bd96e06bf913704b1aa9a5f68a23339fa27417bf624dfaf2f",
+      "size": 27812,
       "source": "qml/inir/modules/mediaControls/PlayerControl.qml"
     },
     {
@@ -7678,8 +7694,8 @@
       "destination": "qml/inir/modules/mediaControls/components/PlayerBase.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c598115cb6b3f063d1f4002d4b2bf46c424f4f737accbd07243994ee42e5a183",
-      "size": 7111,
+      "sha256": "5e420d1a8df0045c5bae7bf86c9b0b14420ede3a7ca17bd303b6ff813dd26af1",
+      "size": 7454,
       "source": "qml/inir/modules/mediaControls/components/PlayerBase.qml"
     },
     {
@@ -7710,8 +7726,8 @@
       "destination": "qml/inir/modules/mediaControls/components/PlayerProgress.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bd4a073fd1c79ac31333857f8de36d0a5ff265ca63e57d1ceb43e984c16417c6",
-      "size": 2815,
+      "sha256": "a8c2fc62393d81c985cb069297df57fdfca42e23a214d7813c0978384dcaf27f",
+      "size": 3150,
       "source": "qml/inir/modules/mediaControls/components/PlayerProgress.qml"
     },
     {
@@ -7726,24 +7742,24 @@
       "destination": "qml/inir/modules/mediaControls/presets/AlbumArtPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "98d9f2f227dcdcfea668f036fb316d36ce1211aed65c26bb21551f0ec067ce97",
-      "size": 12363,
+      "sha256": "c58bbc49ed3a3fc1e6b1d9abc6a3426e5b8dba21ebd6a8e241e4d0fd0ac24ea5",
+      "size": 12371,
       "source": "qml/inir/modules/mediaControls/presets/AlbumArtPlayer.qml"
     },
     {
       "destination": "qml/inir/modules/mediaControls/presets/ClassicPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f677747f8985747c9f3db5d2752705fed420d5507cc51cef1aa2449c5d00908c",
-      "size": 15235,
+      "sha256": "8e4bdb22805aec04c899a26c940bc19176f9bc060df6c73021fadbbf87ff727a",
+      "size": 15247,
       "source": "qml/inir/modules/mediaControls/presets/ClassicPlayer.qml"
     },
     {
       "destination": "qml/inir/modules/mediaControls/presets/CompactPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bc3a4bec727f042d3150e9450e0a65c86c9f5f127db29fad82aa500cc95db08f",
-      "size": 14539,
+      "sha256": "c64119e1c7b1432330f98904b9eccba5584f0b79b958d95a6becb06ab29ee109",
+      "size": 14551,
       "source": "qml/inir/modules/mediaControls/presets/CompactPlayer.qml"
     },
     {
@@ -7758,8 +7774,8 @@
       "destination": "qml/inir/modules/mediaControls/presets/FullPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e74126858232a6899c867963a1a683322d42480a2901eb7a1cae4d399934be71",
-      "size": 18417,
+      "sha256": "ad9806e5cbcbfe61a97cd36d991cacae6e79a7704d9cbe7a3c386959d714d5b3",
+      "size": 18429,
       "source": "qml/inir/modules/mediaControls/presets/FullPlayer.qml"
     },
     {
@@ -7774,24 +7790,24 @@
       "destination": "qml/inir/modules/mediaControls/presets/LyricsSplitPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "577f048fcd896d26acd054408ee2a16db4cedc1abbeeee7af658b9de3931fb0d",
-      "size": 15276,
+      "sha256": "ae4098325a172e2aedd3e733fe0c6bc36bc3b8a88df995653e44148937401b50",
+      "size": 15247,
       "source": "qml/inir/modules/mediaControls/presets/LyricsSplitPlayer.qml"
     },
     {
       "destination": "qml/inir/modules/mediaControls/presets/MinimalPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8b60ba5fd5502441a8a666e79f2398648991fe63be956e659d592ccd86653269",
-      "size": 13694,
+      "sha256": "9697349030a94c9a4f5e724fb014dd9514458aeadb97b2a0cef8f71672f5013e",
+      "size": 13706,
       "source": "qml/inir/modules/mediaControls/presets/MinimalPlayer.qml"
     },
     {
       "destination": "qml/inir/modules/mediaControls/presets/VisualizerPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "078f42ca6c67710a66d479ce657d428d8e7edb40905562982da64b78314cf0db",
-      "size": 15818,
+      "sha256": "99bbfd1cb2fa6433d83baa8cc2e33795033eb59b8e8db3d266c342e589352fb1",
+      "size": 15830,
       "source": "qml/inir/modules/mediaControls/presets/VisualizerPlayer.qml"
     },
     {
@@ -7881,14 +7897,6 @@
       "sha256": "d449d1dbe78a8fe4bb9fc47279654a5f2e758015e57f2699e39b8fcd82aa0616",
       "size": 5907,
       "source": "qml/inir/scripts/daemon/keyboard_lock_state_daemon.py"
-    },
-    {
-      "destination": "qml/inir/scripts/detect_sensors.py",
-      "install": true,
-      "mode": "0644",
-      "sha256": "5d4263950c8f2e1a04b8706189e2be787acdee2be788fa23065347e8c1fea8b5",
-      "size": 6278,
-      "source": "qml/inir/scripts/detect_sensors.py"
     },
     {
       "destination": "qml/inir/scripts/emoji/emoji-data.txt",
@@ -8158,8 +8166,8 @@
       "destination": "qml/inir/services/DateTime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "141afffe5703c4ffe7ddee5841dcaf78b7233014c46bb91493f437ab39b4afe0",
-      "size": 2165,
+      "sha256": "8c15602b4665c4a1f010c7be4818cbfe1357ed36b56fc5672c9ae509a88362db",
+      "size": 2186,
       "source": "qml/inir/services/DateTime.qml"
     },
     {
@@ -8286,8 +8294,8 @@
       "destination": "qml/inir/services/MprisController.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "59efa4757d17b98f58a06f59471e856eabcb3fecfb549381669d53fcce7f5016",
-      "size": 59473,
+      "sha256": "f7636e44dd0cbb14ee37ff5f3250b90f86e57abfe7afe4f532f665e3878d90e7",
+      "size": 60801,
       "source": "qml/inir/services/MprisController.qml"
     },
     {
@@ -8334,8 +8342,8 @@
       "destination": "qml/inir/services/ResourceUsage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f171bbdfdaec25c407c7939943a47630b06630a070b38a6b62fb9932e5669d59",
-      "size": 22231,
+      "sha256": "73096711f3108ab9f2c779bd0aa720ab9f744d063cbad4dde281557790ee29b2",
+      "size": 4138,
       "source": "qml/inir/services/ResourceUsage.qml"
     },
     {
@@ -8470,8 +8478,8 @@
       "destination": "qml/inir/services/Weather.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e36b335500d0dac197d863ec5de1402d9f1e156d6e5d1a85abbd5b5f5c1b95a8",
-      "size": 49196,
+      "sha256": "4d0c48f40b387f6f6d91311ecdf82da4c5a264e24ec3e7997c0c08c900de5654",
+      "size": 8665,
       "source": "qml/inir/services/Weather.qml"
     },
     {
@@ -8534,8 +8542,8 @@
       "destination": "qml/inir/services/deferred/AnimeService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a636dad1d4d0fc0ba68499e88b8ff67950747a106f260cf09873ecfafbc99237",
-      "size": 15413,
+      "sha256": "f65e15c81c85e2d9034e311a52f36f58a34880df7b580b420bcc9c65ba86aaf4",
+      "size": 15437,
       "source": "qml/inir/services/deferred/AnimeService.qml"
     },
     {
@@ -8950,8 +8958,8 @@
       "destination": "tests/test_weather.py",
       "install": true,
       "mode": "0644",
-      "sha256": "53952d1e0fd795984f3ae6b8f22771b27471b1cf68cd73e85ca850ce47ddcd87",
-      "size": 7875,
+      "sha256": "f200fa675f484ee5f11aff8c99f824d632bb7b5a8833f4fe59349178c08537ba",
+      "size": 5916,
       "source": "tests/test_weather.py"
     }
   ],
@@ -9299,5 +9307,5 @@
       "windowClose"
     ]
   },
-  "version": "2.34.1"
+  "version": "2.35.0"
 }

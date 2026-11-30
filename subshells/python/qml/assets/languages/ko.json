@@ -1588,6 +1588,13 @@
     },
     "notes": {
       "empty": "아직 메모가 없습니다"
+    },
+    "text": {
+      "placeholder": "텍스트 입력"
+    },
+    "usageGraph": {
+      "average": "평균",
+      "peak": "최고"
     }
   },
   "cli": {

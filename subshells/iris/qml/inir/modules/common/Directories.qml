@@ -61,7 +61,6 @@ Singleton {
     property string screenshotsPath: `${root.picturesPath}/Screenshots`
     property string persistentStatesPath: `${root.stateUserPath}/states.json`
     property string eventsPath: `${root.stateUserPath}/events.json`
-    property string weatherCachePath: `${root.stateUserPath}/weather-cache.json`
     property string screenTimePath: `${root.stateUserPath}/screentime`
     property string favicons: `${root.cachePath}/ryoku/inir/media/favicons`
     // User avatar paths

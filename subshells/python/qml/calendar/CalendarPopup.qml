@@ -1070,7 +1070,7 @@ Item {
 
                                 buttonIcon: index === 0 ? "" : index === 1 ? "" : index === 2 ? "" : ""
                                 buttonText: window.weatherData && window.weatherData.offline ? "--" : forecast ? (
-                                    index === 0 ? forecast.wind + (Weather.unit === "imperial" ? "mph" : "m/s") :
+                                    index === 0 ? forecast.wind + Weather.windUnit :
                                     index === 1 ? forecast.humidity + "%" :
                                     index === 2 ? forecast.pop + "%" :
                                     forecast.feels_like + "°"

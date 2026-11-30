@@ -613,6 +613,13 @@
     },
     "notes": {
       "empty": "Brak notatek"
+    },
+    "text": {
+      "placeholder": "Wpisz tekst"
+    },
+    "usageGraph": {
+      "average": "Śr.",
+      "peak": "Szczyt"
     }
   },
   "cli": {

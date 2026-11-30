@@ -202,7 +202,7 @@
       "downloadPaused": true,
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "a09b52e98293c465de2b083817f043265062692481aa22c5dfcfddbf007f1386",
+      "manifestSha256": "90aac3db9f7aa181f3fd66895d6c9e63cc8176d65af072a8a7a67a88acd38c8d",
       "metadata": {
         "standaloneBar": true
       },
@@ -247,7 +247,7 @@
         "visualizer"
       ],
       "upstream": "https://github.com/snowarch/iNiR",
-      "version": "2.34.1"
+      "version": "2.35.0"
     },
     {
       "accent": "#c74637",
@@ -403,7 +403,7 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "8701a4bff0ffc6b7219c112ca0db8512a363bb4a815e11e85acef7890cfae972",
+      "manifestSha256": "805c4e0dd61d8973f0bcda2db317544dbb36184d4483b3d15ae9c6a0a6b7548f",
       "metadata": {
         "standaloneBar": true
       },
@@ -437,7 +437,7 @@
         "desktop-widgets"
       ],
       "upstream": "https://github.com/ilyamiro/serpantinum",
-      "version": "1.1.3"
+      "version": "1.2.0"
     },
     {
       "accent": "#c4746e",

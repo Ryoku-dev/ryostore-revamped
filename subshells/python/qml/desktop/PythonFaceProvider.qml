@@ -50,6 +50,8 @@ Item {
         case "battery":    return Qt.size(260, 90);
         case "github":     return Qt.size(540, 180);
         case "notes":      return Qt.size(360, 260);
+        case "text":       return Qt.size(320, 90);
+        case "timer":      return Qt.size(360, 280);
         }
         return Qt.size(240, 160);
     }
@@ -102,6 +104,10 @@ Item {
         case "music:lyrics":          return cMusicLyrics;
         case "music:simpleLyrics":    return cMusicLyricsSimple;
         case "notes:default":         return cNotes;
+        case "text:default":          return cText;
+        case "timer:timer":           return cTimer;
+        case "timer:stopwatch":       return cStopwatch;
+        case "timer:pomodoro":        return cPomodoro;
         case "weather:compact":       return cWeatherCompact;
         case "weather:full":          return cWeatherFull;
         case "weather:round":         return cWeatherRound;
@@ -111,10 +117,13 @@ Item {
         case "user:default":          return cUser;
         case "cpu:default":           return cCpu;
         case "cpu:circle":            return cCpuCircle;
+        case "cpu:graph":             return cCpuGraph;
         case "ram:default":           return cRam;
         case "ram:circle":            return cRamCircle;
+        case "ram:graph":             return cRamGraph;
         case "temp:default":          return cTemp;
         case "temp:circle":           return cTempCircle;
+        case "temp:graph":            return cTempGraph;
         case "disk:default":          return cDisk;
         case "disk:circle":           return cDiskCircle;
         case "battery:default":       return cBattery;
@@ -170,6 +179,10 @@ Item {
     Component { id: cMusicLyrics; PythonFaces.MusicFaceLyrics {} }
     Component { id: cMusicLyricsSimple; PythonFaces.MusicFaceLyricsSimple {} }
     Component { id: cNotes; PythonFaces.NotesFace {} }
+    Component { id: cText; PythonFaces.TextFace {} }
+    Component { id: cTimer; PythonFaces.TimerFace { fixedMode: 0 } }
+    Component { id: cStopwatch; PythonFaces.TimerFace { fixedMode: 1 } }
+    Component { id: cPomodoro; PythonFaces.TimerFace { fixedMode: 2 } }
     Component { id: cWeatherCompact; PythonFaces.WeatherFaceCompact {} }
     Component { id: cWeatherFull; PythonFaces.WeatherFaceFull {} }
     Component { id: cWeatherRound; PythonFaces.WeatherFaceRound {} }
@@ -179,10 +192,13 @@ Item {
     Component { id: cUser; PythonFaces.UserFace {} }
     Component { id: cCpu; PythonFaces.CpuFace {} }
     Component { id: cCpuCircle; PythonFaces.CpuFaceCircle {} }
+    Component { id: cCpuGraph; PythonFaces.CpuFaceGraph {} }
     Component { id: cRam; PythonFaces.RamFace {} }
     Component { id: cRamCircle; PythonFaces.RamFaceCircle {} }
+    Component { id: cRamGraph; PythonFaces.RamFaceGraph {} }
     Component { id: cTemp; PythonFaces.TempFace {} }
     Component { id: cTempCircle; PythonFaces.TempFaceCircle {} }
+    Component { id: cTempGraph; PythonFaces.TempFaceGraph {} }
     Component { id: cDisk; PythonFaces.DiskFace {} }
     Component { id: cDiskCircle; PythonFaces.DiskFaceCircle {} }
     Component { id: cBattery; PythonFaces.BatteryFace {} }

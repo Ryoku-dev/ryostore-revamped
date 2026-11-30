@@ -227,12 +227,13 @@
       },
       "location": {
         "title": "Location",
-        "desc": "Configure location for automatic sun schedule and weather",
+        "desc": "Location Ryoku uses for weather, shared with Ryoku settings",
         "popup_title": "Location details",
         "autodetect": "Auto-detect",
         "latitude": "Latitude",
         "longitude": "Longitude",
-        "apply": "Apply"
+        "apply": "Apply",
+        "place": "City or place; empty finds it automatically"
       },
       "weatherinterval": {
         "title": "Weather polling interval",
@@ -243,7 +244,8 @@
         "desc": "Temperature scale for weather displays",
         "celsius": "Celsius",
         "fahrenheit": "Fahrenheit",
-        "kelvin": "Kelvin"
+        "kelvin": "Kelvin",
+        "auto": "Automatic"
       },
       "copysettings": {
         "title": "Copy settings",
@@ -1633,6 +1635,13 @@
     },
     "notes": {
       "empty": "No notes yet"
+    },
+    "text": {
+      "placeholder": "Enter text"
+    },
+    "usageGraph": {
+      "average": "Avg",
+      "peak": "Peak"
     }
   },
   "cli": {

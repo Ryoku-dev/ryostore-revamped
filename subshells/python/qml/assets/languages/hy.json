@@ -1588,6 +1588,13 @@
     },
     "notes": {
       "empty": "Նշումներ դեռ չկան"
+    },
+    "text": {
+      "placeholder": "Մուտքագրեք տեքստ"
+    },
+    "usageGraph": {
+      "average": "Միջին",
+      "peak": "Գագաթ"
     }
   },
   "cli": {

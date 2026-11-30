@@ -23,7 +23,7 @@ Item {
     property string outputName: ""
     property real hostX: 0
     property real hostY: 0
-    property bool ryokuStyle: false
+    property bool ryokuStyle: true
     property color inkOverride: "transparent"
     property color accentOverride: "transparent"
     property real scaleOverride: -1

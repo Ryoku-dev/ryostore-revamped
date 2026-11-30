@@ -102,6 +102,10 @@ for capture provenance.
 
 Work from a clone of https://github.com/ilyamiro/serpantinum and read revisions with `git show`. Record the new commit and release in this README and `NOTICE`.
 
+Python 1.2.0 also carries the later master commits listed in `NOTICE` (text,
+timer and history-graph widgets, shared usage-face bases, localized day names);
+the pin in `data/upstream/integration.json` stays at `3619689` until a full sync.
+
 Three-way merge each changed upstream file from `3619689` to the new revision. Map `src/quickshell/` to the matching feature folder under `qml/`, and upstream
 `Main.qml` to `qml/panels/Host.qml`, `src/scripts/` to `qml/scripts/` and `src/assets/` to `qml/assets/`. Skip upstream files listed as excluded in `NOTICE`, but port any reusable part needed by a file that remains.
 
@@ -113,6 +117,7 @@ Keep these Ryoku seams during the merge:
 - style, palette source, contrast, tint and mode follow the shared Theme roles;
 - payload paths come from `Caching.payloadDir` and `Caching.assetsPath`;
 - recording, updates, audio, network and other system data use Ryoku services;
+- weather and location read the daemon weather service (`Weather` in `shell.services`) and write Ryoku's `weatherLocation` and `weatherUnit`; no upstream weather or geolocation script runs;
 - the update badge follows the shared Ryoku update notification choice;
 - Bluetooth discovery requests belong to the popup and stop when it closes;
 - theme icons, including the dock and embedded launcher, resolve through the shell's file-based icon service;

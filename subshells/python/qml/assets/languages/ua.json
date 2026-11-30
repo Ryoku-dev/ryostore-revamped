@@ -1612,6 +1612,13 @@
     },
     "notes": {
       "empty": "Поки немає нотаток"
+    },
+    "text": {
+      "placeholder": "Введіть текст"
+    },
+    "usageGraph": {
+      "average": "Сер.",
+      "peak": "Пік"
     }
   },
   "cli": {

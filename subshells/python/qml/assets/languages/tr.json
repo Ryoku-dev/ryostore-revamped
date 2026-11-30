@@ -1588,6 +1588,13 @@
     },
     "notes": {
       "empty": "Henüz not yok"
+    },
+    "text": {
+      "placeholder": "Metin girin"
+    },
+    "usageGraph": {
+      "average": "Ort.",
+      "peak": "Zirve"
     }
   },
   "cli": {

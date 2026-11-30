@@ -1582,6 +1582,13 @@
     },
     "notes": {
       "empty": "Hələ qeyd yoxdur"
+    },
+    "text": {
+      "placeholder": "Mətn daxil edin"
+    },
+    "usageGraph": {
+      "average": "Orta",
+      "peak": "Pik"
     }
   },
   "cli": {

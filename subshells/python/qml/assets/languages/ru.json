@@ -1637,6 +1637,13 @@
     },
     "notes": {
       "empty": "Пока нет заметок"
+    },
+    "text": {
+      "placeholder": "Введите текст"
+    },
+    "usageGraph": {
+      "average": "Сред.",
+      "peak": "Пик"
     }
   },
   "cli": {

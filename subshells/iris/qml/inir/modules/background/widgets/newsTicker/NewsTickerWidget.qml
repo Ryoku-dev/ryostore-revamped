@@ -123,7 +123,7 @@ AbstractBackgroundWidget {
     Timer {
         interval: root.rotateSeconds * 1000
         repeat: true
-        running: root.visible && root.motionActive && !root.rotationPaused
+        running: (root.visible || root.ryokuHosted) && root.motionActive && !root.rotationPaused
             && root.articleCount > 1
         onTriggered: root._moveHeadline(1)
     }
@@ -195,32 +195,38 @@ AbstractBackgroundWidget {
         }
     }
 
-    WidgetSurface {
-        irisPresentation: root.widgetIris
-        regionBrightness: root.regionBrightness
+    Loader {
         anchors.fill: parent
-        surfaceRadius: root.cornerRadiusOverride >= 0
-            ? root.cornerRadiusOverride : root.widgetCardRadius
-        surfaceOpacity: root.backgroundOpacity
-        surfaceBorderWidth: root.borderWidth
-        surfaceBorderOpacity: root.borderOpacity
-        surfaceColor: root.widgetSurfaceInk
-        colorMode: root.colorMode
-        surfaceAccent: root.widgetAccent
-        surfaceFill: root.widgetPlateColor
-        surfaceUseBlur: root.effectiveBlur
-        screenX: root.x
-        screenY: root.y
-        screenWidth: root.scaledScreenWidth
-        screenHeight: root.scaledScreenHeight
-        shown: !root.irisFaced && !root.instrument && (root.backgroundOpacity > 0 || root.borderWidth > 0
-            || root.effectiveBlur)
+        active: root.materialShown
+        sourceComponent: Item {
+            WidgetSurface {
+                irisPresentation: root.widgetIris
+                regionBrightness: root.regionBrightness
+                anchors.fill: parent
+                surfaceRadius: root.cornerRadiusOverride >= 0
+                    ? root.cornerRadiusOverride : root.widgetCardRadius
+                surfaceOpacity: root.backgroundOpacity
+                surfaceBorderWidth: root.borderWidth
+                surfaceBorderOpacity: root.borderOpacity
+                surfaceColor: root.widgetSurfaceInk
+                colorMode: root.colorMode
+                surfaceAccent: root.widgetAccent
+                surfaceFill: root.widgetPlateColor
+                surfaceUseBlur: root.effectiveBlur
+                screenX: root.x
+                screenY: root.y
+                screenWidth: root.scaledScreenWidth
+                screenHeight: root.scaledScreenHeight
+                shown: root.materialShown && !root.instrument && (root.backgroundOpacity > 0 || root.borderWidth > 0
+                    || root.effectiveBlur)
+            }
+        }
     }
 
     HoverHandler { id: newsHover }
 
     RowLayout {
-        visible: !root.irisFaced
+        visible: root.materialShown
         anchors.fill: parent
         anchors.margins: Math.round(10 * root.scaleFactor)
         spacing: Math.round(9 * root.scaleFactor)

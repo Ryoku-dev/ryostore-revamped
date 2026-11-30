@@ -1588,6 +1588,13 @@
     },
     "notes": {
       "empty": "Chưa có ghi chú"
+    },
+    "text": {
+      "placeholder": "Nhập văn bản"
+    },
+    "usageGraph": {
+      "average": "TB",
+      "peak": "Đỉnh"
     }
   },
   "cli": {

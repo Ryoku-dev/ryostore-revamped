@@ -41,8 +41,8 @@ Item {
     property real hostX: 0
     property real hostY: 0
 
-    // Additive Ryoku skin for this widget (per-widget, never global frontend).
-    property bool ryokuStyle: false
+    // Ryoku skin for this widget (per-widget, never global frontend); off draws the upstream face.
+    property bool ryokuStyle: true
     // Ryoku host overrides, forwarded into the widget's inert hooks.
     property color inkOverride: "transparent"
     property color accentOverride: "transparent"

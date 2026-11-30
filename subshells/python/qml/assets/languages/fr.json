@@ -1589,6 +1589,13 @@
     },
     "notes": {
       "empty": "Aucune note pour l'instant"
+    },
+    "text": {
+      "placeholder": "Saisissez du texte"
+    },
+    "usageGraph": {
+      "average": "Moy.",
+      "peak": "Pic"
     }
   },
   "cli": {

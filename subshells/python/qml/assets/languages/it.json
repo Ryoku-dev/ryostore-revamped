@@ -1588,6 +1588,13 @@
     },
     "notes": {
       "empty": "Ancora nessuna nota"
+    },
+    "text": {
+      "placeholder": "Inserisci testo"
+    },
+    "usageGraph": {
+      "average": "Media",
+      "peak": "Picco"
     }
   },
   "cli": {

@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import shell.services as Ryoku
 import inir.modules.common as Common
 
 // One desktop widget kind for the whole vendored iRiS roster. It is the slot
@@ -11,11 +12,12 @@ import inir.modules.common as Common
 //   kind "canvas": a visible IrisCanvasProvider renders the whole upstream
 //                  widget at the origin.
 //
-// Style is per widget (widgets.json <prefix>Style), never the global
-// iris.appearance.frontend: "inir" draws upstream, "ryoku" adds the slot's
-// backing + geometry and, for faces (and any widget that reads the iRiS ink
-// tokens), Ryoku ink. Colour modes ride the slot's inkColorA: Auto keeps the
-// widget's own colouring, Fixed pins ink+accent, Gradient is masked by the slot.
+// Style is per widget (widgets.json <prefix>Style, "ryoku" unless the reader
+// picked the original), never the global iris.appearance.frontend: the original
+// draws upstream, including the faces' own glass; "ryoku" lets the slot's
+// backing, the design's corner and the host's ink and accent roles stand in for
+// the face's plate and private colours. Colour modes ride the slot's inkColorA:
+// Fixed pins ink+accent, Gradient is masked by the slot.
 Item {
     id: adapter
 
@@ -28,12 +30,19 @@ Item {
     property real scaleCfg: 1
     property string sizeCfg: ""
     property string inkColorA: ""
-    property bool ryokuStyle: false
+    property bool ryokuStyle: true
     property real radiusCfg: -1
     property var optionOverrides: ({})
 
-    readonly property color _override: adapter.inkColorA.length > 0
-        ? adapter.inkColorA : "transparent"
+    readonly property bool _fixed: adapter.inkColorA.length > 0
+    readonly property color _ink: adapter._fixed ? adapter.inkColorA
+        : adapter.ryokuStyle ? Ryoku.Theme.onSurface : "transparent"
+    readonly property color _accent: adapter._fixed ? adapter.inkColorA
+        : adapter.ryokuStyle ? Ryoku.Theme.primary : "transparent"
+    // The corner the slot's backing draws for this design; an original subshell design keeps the face's own.
+    readonly property real _radius: adapter.radiusCfg >= 0 ? adapter.radiusCfg
+        : adapter.ryokuStyle ? Ryoku.Theme.designRadius(-1, Ryoku.Theme.cornerRadius(Ryoku.Theme.cuts.mid, adapter.width, adapter.height))
+        : -1
 
     readonly property int _screenW: adapter.screen ? adapter.screen.width : 1920
     readonly property int _screenH: adapter.screen ? adapter.screen.height : 1080
@@ -58,11 +67,11 @@ Item {
             hostX: adapter.hostX
             hostY: adapter.hostY
             ryokuStyle: adapter.ryokuStyle
-            inkOverride: adapter._override
-            accentOverride: adapter._override
+            inkOverride: adapter._ink
+            accentOverride: adapter._accent
             sizeOverride: adapter.sizeCfg
             scaleOverride: adapter.scaleCfg
-            radiusOverride: adapter.radiusCfg
+            radiusOverride: adapter._radius
             optionOverrides: adapter.optionOverrides
         }
     }
@@ -93,11 +102,11 @@ Item {
             hostX: adapter.hostX
             hostY: adapter.hostY
             ryokuStyle: adapter.ryokuStyle
-            inkOverride: adapter._override
-            accentOverride: adapter._override
+            inkOverride: adapter._ink
+            accentOverride: adapter._accent
             scaleOverride: adapter.scaleCfg
-            radiusOverride: adapter.radiusCfg
-            slotRadius: adapter.radiusCfg >= 0 ? adapter.radiusCfg : 0
+            radiusOverride: adapter._radius
+            slotRadius: Math.max(0, adapter._radius)
             optionOverrides: adapter.optionOverrides
         }
     }
