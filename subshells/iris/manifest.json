@@ -123,12 +123,36 @@
       "source": "data/runtime/upstream.json"
     },
     {
+      "destination": "data/upstream/UPDATE.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a01478d7d8e6339db5aed8425de572939fa95091b391c8659dd74b01daf3fcee",
+      "size": 49274,
+      "source": "data/upstream/UPDATE.md"
+    },
+    {
+      "destination": "data/upstream/credits.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3441d39f856d1fa2827f29ed3ad0dc3a8c9c52ad5756d7be59a1ae86f076ccaf",
+      "size": 355790,
+      "source": "data/upstream/credits.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
       "sha256": "a774e064e20691dea6796f66f5e5e6e71d31e467d1658ab876a218bbd14ffa2d",
       "size": 158651,
       "source": "data/upstream/integration.json"
+    },
+    {
+      "destination": "data/upstream/report.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0888662802b6505d72cb7a49175eed05655da846a8918fde89ccc0349ec60885",
+      "size": 1327817,
+      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",

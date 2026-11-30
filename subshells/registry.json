@@ -202,7 +202,7 @@
       "downloadPaused": true,
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "a09b52e98293c465de2b083817f043265062692481aa22c5dfcfddbf007f1386",
+      "manifestSha256": "fca35d3ede2b81a5fcaf4c45970312798611890d862aef0bb58eae729abc48e7",
       "metadata": {
         "standaloneBar": true
       },
