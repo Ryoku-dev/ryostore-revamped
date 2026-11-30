@@ -1,5 +1,13 @@
 # Review
 
+The [submission standard](submissions.md) is the acceptance checklist for every
+review. Contributors can follow [the first-item guide](first-item.md) to generate
+manifests and collect evidence. Product PRs require four or more screenshots and
+prior independent machine testing/review, including paused or unlisted items.
+The metadata workflow checks the declarations; only a CODEOWNER can approve the
+actual usefulness, quality, settings recovery and content. Stale approvals are
+dismissed after new commits. Green checks alone are not acceptance.
+
 ## What CI checks
 
 `.github/workflows/check.yml` runs on every push and pull request:

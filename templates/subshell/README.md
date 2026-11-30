@@ -35,3 +35,11 @@ Run `python3 tools/build.py subshells/<id>` and `python3 tools/test.py subshells
 from the repo root. Add meaningful item-specific checks; passing schema validation
 alone does not establish runtime compatibility. New-item templates intentionally
 have no current measurements or showcase certification.
+
+The build tool creates `manifest.json` and `subshells/registry.json`; do not write
+their hashes or file lists by hand. Follow [the first-item walkthrough](../../docs/first-item.md).
+Before submitting, test and independently review the final commit on a Ryoku
+machine, embed at least four real screenshots in the PR, and complete
+[the acceptance checklist](../../docs/submissions.md). Community is the default;
+Official status is granted by maintainers. Document every settings override and
+its opt-in toggle, restore, cleanup and uninstall controls.

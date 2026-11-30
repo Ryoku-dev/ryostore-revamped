@@ -4,6 +4,11 @@ Keep one item in one folder, with a clear owner and independently usable parts.
 Python 3.11 or newer runs the catalogue tools. Native checks also need the current
 Ryoku v2 Hyperion checkout and its packaged QML dependencies.
 
+Start with [the first-item walkthrough](docs/first-item.md), then read
+[the acceptance requirements](docs/submissions.md). You write `item.toml`, code,
+tests and documentation. `tools/build.py` generates the file manifest and shop
+registry; neither JSON file needs to be written by hand.
+
 1. Create a local branch and scaffold an item:
    `python3 tools/new.py subshell my-desktop` (add `--bar-only` for a bar without a complete preset).
    New shell templates start unlisted. Replace the sample preview and author details.
@@ -19,6 +24,8 @@ Ryoku v2 Hyperion checkout and its packaged QML dependencies.
    Preserve Ryoku's wallpaper, clipboard, control-menu and Hub actions.
 4. Capture real, readable previews using [the showcase guide](docs/showcases.md).
    Every supplied component needs its own images; a wallpaper alone is not a preview.
+   Embed **at least four distinct screenshots in every product PR**, including
+   updates and paused/unlisted candidates.
 5. Bump `version`, run `python3 tools/build.py subshells/<id>`, then
    `python3 tools/test.py subshells/<id>`. Run tooling tests with
    `python3 -m unittest discover -s tests -p 'test_*.py'`.
@@ -28,8 +35,20 @@ Ryoku v2 Hyperion checkout and its packaged QML dependencies.
    the item's README. Review [the acceptance gates](docs/review.md), including
    current resource measurements. `python3 tools/build.py --check` is the final
    generated-file and measurement gate.
-7. Submit a focused pull request with maintenance contact and upstream credits.
-   Do not describe isolated screenshots as hardware or release certification.
+7. Before submission, test the final commit on a Ryoku machine and have another
+   person review it running. Fill in the PR template with their accounts, exact
+   commit, machine, commands, results and accessible evidence. Select `community`;
+   `official` requires a maintainer's authorization. CODEOWNER approval is required
+   in addition to CI. Do not describe screenshots as hardware or release certification.
+
+Submissions must be useful to the community, distinct from existing offerings
+and complete in behavior and design. Default replacements must be equal or
+better. Disclose settings impact; every override needs an off-by-default toggle,
+cleanup, restore and clean uninstall. Forced changes and low-effort filler are
+not accepted. **18+ content is declined**; declared or maintainer-confirmed cases
+are automatically closed. Specific extreme hate-content concerns go to human
+review; ordinary expression is not rejected by a keyword filter. The full
+[requirements and enforcement boundaries](docs/submissions.md) apply to both tags.
 
 Ryoku ships Kairos and Orpheus. Their implementations stay in Ryoku. Optional
 subshells live here. Nacre, Obi, Sumi, legacy rices, Ryotunes skins, decor/launcher
