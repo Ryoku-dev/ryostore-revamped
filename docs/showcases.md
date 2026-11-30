@@ -4,6 +4,11 @@ Previews show the submitted code running natively on the current Hyperion
 platform. Capture the actual surface; do not reconstruct UI, generate a mockup,
 reuse another item's image or label an empty wallpaper as a component preview.
 
+Every product PR must embed at least **four distinct real screenshots**, even
+for an update or a paused/unlisted candidate. Cover the actual independent parts
+and useful interactions; four copies or names for one image do not qualify.
+Machine review and maintainer visual inspection remain mandatory.
+
 ## Compose the scene
 
 Choose a redistributable wallpaper that suits the layout and palette. Record

@@ -2,7 +2,11 @@
 
 The subshell catalogue for Ryoku v2 Hyperion. Every item is one folder with its source, metadata, licence, preview, tests and a generated manifest. Ryoku itself ships only the Orpheus and Kairos subshells; everything else lives here.
 
-New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/items.md). For independent parts and the modular component contract, see [docs/modular-subshells.md](docs/modular-subshells.md). To run a store of your own that Ryoku users can add next to this one, read [docs/host-a-store.md](docs/host-a-store.md).
+New here? Start with [the first-item walkthrough](docs/first-item.md),
+[CONTRIBUTING.md](CONTRIBUTING.md) and [the acceptance requirements](docs/submissions.md).
+You write the code and `item.toml`; the build command generates manifests and the
+registry. For independent parts, see [docs/modular-subshells.md](docs/modular-subshells.md).
+To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 
 ## Map
 
@@ -18,13 +22,15 @@ New here? Read [CONTRIBUTING.md](CONTRIBUTING.md), then [docs/items.md](docs/ite
 | `tools/test.py` | runs every item's own tests |
 | `tools/upstream.py` | inspects and prepares protected upstream update PRs |
 | `tools/keybindings.py` | inventories shortcuts and checks porting announcements |
+| `tools/submissions.py` | checks PR evidence, classification and content declarations using trusted base tools |
 | `tools/measure.py` | measures each installed item against Orpheus inside a Ryoku desktop and writes `measurements/<id>.json` |
 | `tools/behaviour-allowlist.json` | reviewed exceptions to the compositor, Timer and Process checks ([review.md](docs/review.md#behaviour-checks)) |
 | `tools/platform.json` | the QML modules and `shell.services` names Ryoku provides to items |
 | `measurements/` | one resource record per subshell; its tier and delta go into the registry ([items.md](docs/items.md#resource-measurements)) |
 | `tests/` | tests for the tooling |
 | `docs/` | [items.md](docs/items.md) (`item.toml` and folder layout), [shells.md](docs/shells.md) (component contracts), [paths.md](docs/paths.md), [review.md](docs/review.md), [host-a-store.md](docs/host-a-store.md) (hosting a store users can add) |
-| `.github/workflows/check.yml` | the one CI check; item-owned workflows are named `<id>-*.yml` |
+| `.github/workflows/check.yml` | catalogue validation and read-only item tests; item-owned workflows are named `<id>-*.yml` |
+| `.github/workflows/submissions.yml` | PR evidence and tags; declared/confirmed adult content is closed without running PR code |
 
 The reserved customization categories share one parent:
 
