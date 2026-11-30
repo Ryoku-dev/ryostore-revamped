@@ -1,0 +1,166 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-2b1c69c391e7f05b",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "2b1c69c391e7f05b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-0e3ee0b3026d9bed",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "0e3ee0b3026d9bed",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-db6988bffc97e108",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "db6988bffc97e108",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-7488dfba54c95c69",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "7488dfba54c95c69",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-cde22fb01346b089",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "cde22fb01346b089",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-149ddc6095a474d9",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "149ddc6095a474d9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-a7c4fa601809e21c",
+      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
+      "sourceId": "a7c4fa601809e21c",
+      "status": "excluded"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \", touchpad = { natural_scroll = \" + b(tpNatural) + \", tap_to_click = \" + b(tpTap) + \", disable_while_typing = \" + b(tpDwt)",
+          "id": "2b1c69c391e7f05b",
+          "line": 127,
+          "source": "qml/gokko/models/BarModel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"active=${rest##*:}; r2=${rest%:*}; type=${r2##*:}; name=${r2%:*}; \"",
+          "id": "0e3ee0b3026d9bed",
+          "line": 764,
+          "source": "qml/gokko/models/BarModel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"fail() { m=$(printf '%s\\\\n' \\\"$1\\\" | grep -iE 'fail|error|not available|timeout|rejected|canceled' | tail -n1); \"",
+          "id": "db6988bffc97e108",
+          "line": 1023,
+          "source": "qml/gokko/models/BarModel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"else notify-send -a macbar 'Screen Recording Failed' \\\"$(grep -v '^\\\\s*$' \\\"${XDG_RUNTIME_DIR:-/tmp}/macbar-recorder.log\\\" 2>/dev/null | tail -n 2)\\\"; fi\", \"sh\", root.recordFile]);",
+          "id": "7488dfba54c95c69",
+          "line": 1355,
+          "source": "qml/gokko/models/BarModel.qml"
+        }
+      ],
+      "path": "qml/gokko/models/BarModel.qml",
+      "sha256": "6a332c3d71a2b6d29cec8db2509c757bdff5cd60d755e51c5969b777a8c9333d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"d=\\\"$1/images\\\"; mkdir -p \\\"$d\\\" || { echo 'ERR:cannot create the images folder'; exit 0; }; \"",
+          "id": "cde22fb01346b089",
+          "line": 301,
+          "source": "qml/gokko/widgets/DesktopWidgets.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"if [ -n \\\"$gp\\\" ]; then jq -nc --arg p \\\"$gp\\\" '{plainLyrics:$p}'; \"",
+          "id": "149ddc6095a474d9",
+          "line": 481,
+          "source": "qml/gokko/widgets/DesktopWidgets.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"elif [ -n \\\"$r\\\" ]; then printf '%s' \\\"$r\\\"; else printf '{}'; fi\",",
+          "id": "a7c4fa601809e21c",
+          "line": 482,
+          "source": "qml/gokko/widgets/DesktopWidgets.qml"
+        }
+      ],
+      "path": "qml/gokko/widgets/DesktopWidgets.qml",
+      "sha256": "06806350f3619b8854a1334ef9fc83023203242cb061cdb8e608409bea697057"
+    }
+  ]
+}

@@ -27,8 +27,16 @@ Item {
     property bool hostShown: true      // false while the window hosting this backdrop is hidden (set by its Loader)
     property rect region: Qt.rect(0, 0, 0, 0)      // the glass that is on screen right now (set by its Loader); windows behind it stay live while recording
     x: 0; y: 0
-    width: bd.modelData.width
-    height: bd.modelData.height
+    width: bdGeo.sw
+    height: bdGeo.sh
+
+    // hotplug-safe geometry: never re-binds sizes to a dying ShellScreen (see ScreenGeom.qml)
+    MacParts.ScreenGeom { id: bdGeo; screen: bd.modelData }
+    // This backdrop is also built inside the switcher and wallpaper-picker windows, while the
+    // output snapshot lives in the bar window. A cross-window ShaderEffectSource crashed Quickshell
+    // when an output was removed, so the snapshot only feeds a backdrop in its own window.
+    readonly property bool snapUsable: !!(root.nativeBackdrop) && !!bd.outputSnapshot && bd.outputSnapshot.hasContent
+        && bd.Window.window !== null && bd.Window.window === bd.outputSnapshot.Window.window
 
     Rectangle {
         z: -3
@@ -42,19 +50,16 @@ Item {
     ShaderEffectSource {
         z: -2
         anchors.fill: parent
-        sourceItem: bd.outputSnapshot
+        sourceItem: bd.snapUsable ? bd.outputSnapshot : null
         sourceRect: Qt.rect(0, 0, bd.width, bd.height)
         live: true
-        visible: !!(root.nativeBackdrop)
-            && bd.outputSnapshot.hasContent
+        visible: bd.snapUsable
     }
     Image {
         z: -2
         anchors.fill: parent
-        visible: status === Image.Ready
-            && (!(root.nativeBackdrop)
-                || !bd.outputSnapshot.hasContent)
-        source: root.fileUrl(root.wallpaperFor(bd.modelData.name))
+        visible: status === Image.Ready && !bd.snapUsable
+        source: root.fileUrl(root.wallpaperFor(bdGeo.sname))
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         sourceSize.width: bd.width
@@ -63,14 +68,13 @@ Item {
     // Never refract a prior image of our own menu bar.
     Item {
         z: -1
-        visible: !!(root.nativeBackdrop)
-            && bd.outputSnapshot.hasContent
+        visible: bd.snapUsable
         x: 0; y: 0; width: bd.width; height: root.barHeight
         clip: true
         Image {
             anchors.top: parent.top
             width: bd.width; height: bd.height
-            source: root.fileUrl(root.wallpaperFor(bd.modelData.name))
+            source: root.fileUrl(root.wallpaperFor(bdGeo.sname))
             fillMode: Image.PreserveAspectCrop
             asynchronous: true
             sourceSize.width: bd.width
@@ -85,13 +89,13 @@ Item {
         anchors.fill: parent
         video: root.glassVideo
         live: true
-        paused: root.gaming || root.screenCovered[bd.modelData.name] === true
+        paused: root.gaming || root.screenCovered[bdGeo.sname] === true
     }
 
     // the desktop widgets (they sit on the desktop layer, below every window), drawn from the same
     // content as the real ones, so the glass shows them under the live windows
     Repeater {
-        model: (root.hub && root.hub.widgets && Quickshell.screens.length > 0 && bd.modelData.name === Quickshell.screens[0].name)
+        model: (root.hub && root.hub.widgets && Quickshell.screens.length > 0 && bdGeo.sname === Quickshell.screens[0].name)
                ? root.hub.widgets.model : null
         delegate: Item {
             id: mw
@@ -112,7 +116,7 @@ Item {
                 host: root.hub.widgets
                 wtype: mw.wtype; wstyle: mw.wstyle; wsize: mw.wsize; wmode: mw.wmode; wsrc: mw.wsrc
                 sx: mw.x; sy: mw.y
-                sname: bd.modelData.name; sw: bd.modelData.width; sh: bd.modelData.height
+                sname: bdGeo.sname; sw: bdGeo.sw; sh: bdGeo.sh
             }
         }
     }
@@ -200,7 +204,7 @@ Item {
     function sync() {
         var mon = null, i;
         for (i = 0; i < root.monData.length; i++)
-            if (root.monData[i].name === bd.modelData.name) mon = root.monData[i];
+            if (root.monData[i].name === bdGeo.sname) mon = root.monData[i];
         if (!mon) return;
         var ws = [mon.activeWorkspace ? mon.activeWorkspace.id : -999];
         if (mon.specialWorkspace && mon.specialWorkspace.id !== 0) ws.push(mon.specialWorkspace.id);

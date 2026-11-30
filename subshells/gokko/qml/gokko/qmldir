@@ -60,6 +60,7 @@ Wheel 1.0 controls/Wheel.qml
 WidgetVisual 1.0 widgets/WidgetVisual.qml
 WmBridge 1.0 runtime/WmBridge.qml
 Backdrop 1.0 controls/Backdrop.qml
+ScreenGeom 1.0 controls/ScreenGeom.qml
 singleton Preferences 1.0 runtime/Preferences.qml
 singleton Applications 1.0 runtime/Applications.qml
 GlassShader 1.0 runtime/GlassShader.qml

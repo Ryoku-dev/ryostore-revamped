@@ -726,8 +726,10 @@ Scope {
 
     // wifi network list (feeds the Wi-Fi popover)
     property var wifiNets: []                  // [{ ssid, signal, secure, inUse, saved }]
+    property var wifiSaved: []                 // [{ uuid, name, ssid, active }]
     property bool wifiScanning: false
     property string wifiBusy: ""               // ssid currently being joined
+    property string wifiForgetBusy: ""         // uuid currently being forgotten
     property string wifiError: ""
     function sigLevel(s) { return s > 66 ? 3 : (s > 33 ? 2 : 1); }
     // split an `nmcli -t` line on unescaped colons (and unescape \: and \\)
@@ -749,9 +751,40 @@ Scope {
         return s !== "" ? s : "Couldn't join the network.";
     }
     function scanWifi() {
+        refreshSavedWifi();
         if (wifiListProc.running) return;
         wifiScanning = true;
         wifiListProc.running = true;
+    }
+    function refreshSavedWifi() { if (!wifiSavedProc.running) wifiSavedProc.running = true; }
+    Process {
+        id: wifiSavedProc
+        command: ["sh", "-c",
+            "nmcli -t -f UUID,NAME,TYPE,ACTIVE connection show 2>/dev/null | while IFS=: read -r u rest; do "
+            + "active=${rest##*:}; r2=${rest%:*}; type=${r2##*:}; name=${r2%:*}; "
+            + "[ \"$type\" = \"802-11-wireless\" ] || continue; "
+            + "ssid=$(nmcli -g 802-11-wireless.ssid connection show uuid \"$u\" 2>/dev/null | head -n1); "
+            + "printf 'W:%s\\t%s\\t%s\\t%s\\n' \"$u\" \"$name\" \"$ssid\" \"$active\"; "
+            + "done"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var lines = text.split("\n"), arr = [], i;
+                for (i = 0; i < lines.length; i++) {
+                    var l = lines[i].replace(/\r$/, "");
+                    if (l.indexOf("W:") !== 0) continue;
+                    var f = l.substring(2).split("\t");
+                    if (f.length < 4 || !f[0]) continue;
+                    var name = root.splitNm(f[1]).join(":") || f[1];
+                    var ssid = root.splitNm(f[2] || "").join(":");
+                    arr.push({ uuid: f[0], name: name, ssid: ssid || name, active: f[3] === "yes" });
+                }
+                arr.sort(function (a, b) {
+                    if (a.active !== b.active) return a.active ? -1 : 1;
+                    return a.name.localeCompare(b.name);
+                });
+                if (JSON.stringify(arr) !== JSON.stringify(root.wifiSaved)) root.wifiSaved = arr;
+            }
+        }
     }
     Process {
         id: wifiListProc
@@ -810,8 +843,58 @@ Scope {
             wifiAfter.restart();
         }
     }
-    function disconnectWifi() {
-        sh("nmcli -t -f DEVICE,TYPE dev | grep ':wifi$' | cut -d: -f1 | head -n1 | xargs -r nmcli dev disconnect");
+    function connectSavedWifi(uuid, label) {
+        if (wifiConnProc.running || !uuid) return;
+        wifiError = "";
+        wifiBusy = label || uuid;
+        wifiConnProc.command = ["nmcli", "--wait", "25", "connection", "up", "uuid", uuid];
+        wifiConnProc.running = true;
+    }
+    function forgetWifi(uuid) {
+        if (wifiForgetProc.running || !uuid) return;
+        wifiError = "";
+        wifiForgetBusy = uuid;
+        wifiForgetProc.command = ["nmcli", "connection", "delete", "uuid", uuid];
+        wifiForgetProc.running = true;
+    }
+    Process {
+        id: wifiForgetProc
+        stderr: StdioCollector { onStreamFinished: if (text.trim() !== "") root.wifiError = root.nmErr(text) }
+        onExited: (code, status) => {
+            var uuid = root.wifiForgetBusy;
+            root.wifiForgetBusy = "";
+            if (code !== 0) {
+                if (root.wifiError === "") root.wifiError = "Couldn't forget the network.";
+                return;
+            }
+            root.wifiError = "";
+            var remaining = root.wifiSaved.filter(function (x) { return x.uuid !== uuid; });
+            if (remaining.length !== root.wifiSaved.length)
+                root.wifiSaved = remaining;
+            var savedMap = {};
+            for (var i = 0; i < remaining.length; i++) {
+                if (remaining[i].ssid) savedMap[remaining[i].ssid] = true;
+            }
+            var nets = root.wifiNets.slice(), changed = false;
+            for (var j = 0; j < nets.length; j++) {
+                var nowSaved = savedMap[nets[j].ssid] === true;
+                if (nets[j].saved !== nowSaved) {
+                    nets[j] = { ssid: nets[j].ssid, signal: nets[j].signal, secure: nets[j].secure, inUse: nets[j].inUse, saved: nowSaved };
+                    changed = true;
+                }
+            }
+            if (changed) root.wifiNets = nets;
+            root.refreshSavedWifi();
+            root.refreshWifi();
+            root.refreshConnections();
+            wifiAfter.restart();
+        }
+    }
+    function disconnectWifi(uuid) {
+        if (uuid)
+            Quickshell.execDetached(["nmcli", "connection", "down", "uuid", uuid]);
+        else
+            sh("nmcli -t -f DEVICE,TYPE dev | grep ':wifi$' | cut -d: -f1 | head -n1 | xargs -r nmcli dev disconnect");
         wifiAfter.restart();
     }
     Timer { id: wifiAfter; interval: 1200; onTriggered: { root.scanWifi(); root.refreshWifi(); root.refreshConnections(); } }
@@ -848,7 +931,8 @@ Scope {
     property string btConnectedName: ""
     property bool btScanning: false
     property var btDevices: []             // [ { mac, name, icon, connected, paired } ]
-    property string btBusy: ""             // mac of device currently connecting/disconnecting
+    property string btBusy: ""             // mac of device currently connecting/disconnecting/forgetting
+    property string btBusyAction: ""       // "connect" | "disconnect" | "forget" | ""
     property string btError: ""
 
     function btIconFor(name) {
@@ -869,18 +953,19 @@ Scope {
     Process {
         id: btProc
         command: ["sh", "-c",
-            "p=$(timeout 4 bluetoothctl show 2>/dev/null </dev/null | grep -i 'Powered:' | head -n1); echo \"P:$p\"; "
-            + "timeout 4 bluetoothctl devices 2>/dev/null </dev/null | while read -r _ mac name; do "
+            "p=$(timeout 4 bluetoothctl show 2>/dev/null </dev/null | sed -E 's/\\x1B\\[[0-9;]*[[:alpha:]]//g' | grep -i 'Powered:' | head -n1); echo \"P:$p\"; "
+            + "timeout 4 bluetoothctl devices 2>/dev/null </dev/null | sed -E 's/\\x1B\\[[0-9;]*[[:alpha:]]//g' | while read -r _ mac name; do "
             + "[ -n \"$mac\" ] || continue; "
-            + "i=$(timeout 3 bluetoothctl info \"$mac\" 2>/dev/null </dev/null); "
-            + "pr=$(printf '%s\\n' \"$i\" | grep -Ec 'Paired: yes|Bonded: yes'); "
-            + "c=$(printf '%s\\n' \"$i\" | grep -c 'Connected: yes'); "
+            + "i=$(timeout 3 bluetoothctl info \"$mac\" 2>/dev/null </dev/null | sed -E 's/\\x1B\\[[0-9;]*[[:alpha:]]//g'); "
+            + "pr=0; printf '%s\\n' \"$i\" | grep -qE '^[[:space:]]*(Paired|Bonded): yes' && pr=1; "
+            + "c=0; printf '%s\\n' \"$i\" | grep -qE '^[[:space:]]*Connected: yes' && c=1; "
             + "b=$(printf '%s\\n' \"$i\" | sed -n 's/.*Battery Percentage: 0x[0-9a-fA-F]* (\\([0-9]*\\)).*/\\1/p' | head -n1); "
             + "printf 'D:%s\\t%s\\t%s\\t%s\\t%s\\n' \"$mac\" \"$pr\" \"$c\" \"$b\" \"$name\"; "
             + "done"
         ]
         stdout: StdioCollector {
             onStreamFinished: {
+                function cleanBt(s) { return String(s || "").replace(/\x1b\[[0-9;]*[A-Za-z]/g, "").replace(/[\x00-\x1f\x7f]/g, "").trim(); }
                 var lines = text.split("\n"), on = false, devList = [], connCount = 0, firstConnName = "", i;
                 for (i = 0; i < lines.length; i++) {
                     var l = lines[i].replace(/\r$/, "");
@@ -889,10 +974,10 @@ Scope {
                     if (l.indexOf("D:") !== 0) continue;
                     var f = l.substring(2).split("\t");
                     if (f.length < 5 || !f[0]) continue;
-                    var mac = f[0], isPair = f[1] === "1", isConn = f[2] === "1", name = (f[4] || "").trim() || mac;
+                    var mac = cleanBt(f[0]), isPair = Number(f[1]) > 0, isConn = Number(f[2]) > 0, name = cleanBt(f[4]) || mac;
                     // BlueZ names an unnamed device after its address with dashes: show those last
                     if (isConn) { connCount++; if (!firstConnName) firstConnName = name; }
-                    devList.push({ mac: mac, name: name, connected: isConn, paired: isPair, bat: f[3] || "", icon: root.btIconFor(name) });
+                    devList.push({ mac: mac, name: name, connected: isConn, paired: isPair, bat: cleanBt(f[3]), icon: root.btIconFor(name) });
                 }
                 root.btOn = on;
                 devList.sort(function (a, b) {
@@ -928,6 +1013,7 @@ Scope {
         if (btActionProc.running || !mac) return;
         root.btError = "";
         root.btBusy = mac;
+        root.btBusyAction = connected ? "disconnect" : "connect";
         if (connected) {
             btActionProc.command = ["sh", "-c", "bluetoothctl disconnect \"$1\" >/dev/null 2>&1 </dev/null; exit 0", "sh", mac];
         } else {
@@ -947,12 +1033,47 @@ Scope {
         }
         btActionProc.running = true;
     }
+    function forgetBt(mac) {
+        if (btActionProc.running || !mac) return;
+        root.btError = "";
+        root.btBusy = mac;
+        root.btBusyAction = "forget";
+        btActionProc.command = ["sh", "-c",
+            "d=\"$1\"; "
+            + "o=$(timeout 10 bluetoothctl remove \"$d\" 2>&1 </dev/null); "
+            + "if [ $? -ne 0 ]; then "
+            + "m=$(printf '%s\\n' \"$o\" | grep -iE 'fail|error|not available|timeout|rejected|canceled' | tail -n1); "
+            + "[ -n \"$m\" ] || m='Could not forget the device.'; echo \"$m\" >&2; exit 1; "
+            + "fi",
+            "sh", mac];
+        btActionProc.running = true;
+    }
     Process {
         id: btActionProc
         stderr: StdioCollector { onStreamFinished: if (text.trim() !== "") root.btError = text.trim(); }
         onExited: (code, status) => {
+            var act = root.btBusyAction;
+            var mac = root.btBusy;
             root.btBusy = "";
-            if (code !== 0 && root.btError === "") root.btError = "Failed to connect to device.";
+            root.btBusyAction = "";
+            if (code !== 0) {
+                if (root.btError === "")
+                    root.btError = act === "forget" ? "Failed to forget device." : "Failed to connect to device.";
+                btAfter.restart();
+                return;
+            }
+            if (act === "forget" && mac !== "") {
+                var devs = root.btDevices.filter(function (d) { return d.mac !== mac; });
+                var connCount = 0, firstConnName = "";
+                for (var i = 0; i < devs.length; i++) {
+                    if (devs[i].connected) { connCount++; if (!firstConnName) firstConnName = devs[i].name; }
+                }
+                root.btConnected = connCount;
+                root.btConnectedName = connCount === 1 ? firstConnName : (connCount > 1 ? connCount + " Connected" : "");
+                root.btDevices = devs;
+                root.refreshBt();
+                return;
+            }
             btAfter.restart();
         }
     }

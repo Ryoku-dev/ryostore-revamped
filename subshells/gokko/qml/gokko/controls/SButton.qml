@@ -21,20 +21,24 @@ HyperionShape.StyleRect {
     required property var t
     property string text: ""
     property bool destructive: false
+    property bool filledDestructive: false
     signal clicked()
     width: lbl.implicitWidth + 26
     height: 24
     radius: Ryoku.Theme.designRadius(6, Ryoku.Theme.cuts.small)
-    color: ma.pressed ? t.buttonPressed : t.button
-    border.width: 1
+    opacity: enabled ? 1 : 0.45
+    color: filledDestructive
+           ? (ma.pressed ? Qt.darker(t.danger, 1.2) : (ma.containsMouse ? Qt.lighter(t.danger, 1.1) : t.danger))
+           : (ma.pressed ? t.buttonPressed : t.button)
+    border.width: filledDestructive ? 0 : 1
     border.color: t.buttonBorder
     Text {
         id: lbl
         anchors.centerIn: parent
         text: b.text
-        color: b.destructive ? b.t.danger : b.t.text
+        color: b.filledDestructive ? Ryoku.Theme.onError : (b.destructive ? b.t.danger : b.t.text)
         font.family: root.fontForWeight(Font.Normal, b.t.fam)
         font.pixelSize: 13
     }
-    MouseArea { id: ma; anchors.fill: parent; onClicked: b.clicked() }
+    MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; onClicked: b.clicked() }
 }
