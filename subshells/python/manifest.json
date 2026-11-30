@@ -43,12 +43,36 @@
       "source": "data/keybindings.json"
     },
     {
+      "destination": "data/upstream/UPDATE.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e01195060c7ecbabf5c26ba66a4d946e15a3d539d35a9ae9da25c19165e3cd93",
+      "size": 37561,
+      "source": "data/upstream/UPDATE.md"
+    },
+    {
+      "destination": "data/upstream/credits.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "547e7bd8038777ea994ed5ff5f1fc192a49eb51f5c3187b3850e18e858dd957d",
+      "size": 176090,
+      "source": "data/upstream/credits.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
       "sha256": "c997472379a9ce3add37990da8e39deaeef6cf46b383af6f82f4b9d4e74f9c43",
       "size": 79153,
       "source": "data/upstream/integration.json"
+    },
+    {
+      "destination": "data/upstream/report.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7085b48582a2c22c576e192dfe2c5bd0ebe22dddec750750cee6c29ca1b11fe8",
+      "size": 932346,
+      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",

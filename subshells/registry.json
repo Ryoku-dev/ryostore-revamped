@@ -403,7 +403,7 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "8701a4bff0ffc6b7219c112ca0db8512a363bb4a815e11e85acef7890cfae972",
+      "manifestSha256": "96fc7a090ded1ad69fa01d2490bb85e0215b1b8105515219b24dfe101944515f",
       "metadata": {
         "standaloneBar": true
       },
