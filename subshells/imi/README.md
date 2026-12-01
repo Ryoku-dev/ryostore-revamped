@@ -141,8 +141,9 @@ Ryoku's command bar. Imi's old search-tool intents are not a launcher contract;
 which tools appear is determined by the selected launcher. Some legacy optional
 settings still refer to pages absent in the original item; see the test guide.
 
-Downloads remain paused until version-matched resource measurements and owner
-acceptance are recorded. Automated tests do not provide owner acceptance.
+Downloads are open to Hyperion testers: Imi was measured at its current version
+on nested Hyprland in the Hyperion lab on 2026-12-01. Automated tests do not
+provide owner acceptance.
 
 ## Develop and verify
 

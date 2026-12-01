@@ -4,7 +4,7 @@ Based on Omarchy by 37signals LLC and Omarchy contributors (https://github.com/b
 
 Nomarchy adapts the [Omarchy](https://github.com/basecamp/omarchy) quattro shell to Ryoku's compositor-neutral platform. It preserves the configurable bar, system panels, application/command menu, notifications, OSD, reminders and plugin host. Its public item ID remains `nomarchy`.
 
-Version 1.2.0 is a modular subshell. Choosing it in Desktop > Subshells sets `subshell = "nomarchy"` and applies its independent bar and the `nomarchy-default` preset, which selects the `nomarchy` launcher, the `nomarchy-system` power menu, the `nomarchy-notifications` card and the `nomarchy-osd` OSD. Choosing its bar alone changes `barStyle`. It supplies no dock, so its preset preserves the independently selected dock. Downloads remain paused for fresh resource measurements and owner testing; older records are unchanged.
+Version 1.2.0 is a modular subshell. Choosing it in Desktop > Subshells sets `subshell = "nomarchy"` and applies its independent bar and the `nomarchy-default` preset, which selects the `nomarchy` launcher, the `nomarchy-system` power menu, the `nomarchy-notifications` card and the `nomarchy-osd` OSD. Choosing its bar alone changes `barStyle`. It supplies no dock, so its preset preserves the independently selected dock. It was measured at this version in the Hyperion lab on 2026-12-01 and downloads are open to Hyperion testers.
 
 ## Components and folders
 

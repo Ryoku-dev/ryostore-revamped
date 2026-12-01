@@ -4,7 +4,7 @@ Based on iNiR by snowarch and iNiR contributors (https://github.com/snowarch/iNi
 
 Shima adapts [iNiR](https://github.com/snowarch/iNiR) by snowarch and its contributors to Ryoku. The integrated desktop uses the iRiS island panel family. The public item ID remains `iris`; dock `shima`, launcher `spotlight`, widget collection `inir`, QML imports and daemon-owned `inir.*` settings retain their compatibility names.
 
-Version 2.36.0 is a modular subshell. Choosing the complete desktop sets `subshell = "iris"` and applies the `iris-default` preset, which selects its dock, Spotlight, OSD, session screen, shortcuts sheet and password prompt; Ryoku selects its bar. Choosing only its bar changes `barStyle`. Each contribution also runs with another bar, launcher or subshell. Downloads remain paused for fresh resource measurements and owner testing; older measurements have not been relabelled.
+Version 2.36.0 is a modular subshell. Choosing the complete desktop sets `subshell = "iris"` and applies the `iris-default` preset, which selects its dock, Spotlight, OSD, session screen, shortcuts sheet and password prompt; Ryoku selects its bar. Choosing only its bar changes `barStyle`. Each contribution also runs with another bar, launcher or subshell. It was measured at this version in the Hyperion lab on 2026-12-01 and downloads are open to Hyperion testers.
 
 ## Components and folders
 

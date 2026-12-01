@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "70fcaebaf421792f48a53e23244dac7e16193e0504693865145f2ecffcecd39f",
-      "size": 8018,
+      "sha256": "cdb33d5d43ed816781ff590473b459ee80fd574a3773559ac4fffcbc4a619daa",
+      "size": 8024,
       "source": "README.md"
     },
     {
@@ -3582,7 +3582,7 @@
   "id": "nomarchy",
   "parts": {
     "bar": {
-      "bytes": 3430842,
+      "bytes": 3430848,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -3910,139 +3910,139 @@
       ]
     },
     "colorscheme/nomarchy-catppuccin": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-catppuccin.json"
       ]
     },
     "colorscheme/nomarchy-catppuccin-latte": {
-      "bytes": 41750,
+      "bytes": 41756,
       "files": [
         "data/colorschemes/nomarchy-catppuccin-latte.json"
       ]
     },
     "colorscheme/nomarchy-ethereal": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-ethereal.json"
       ]
     },
     "colorscheme/nomarchy-everforest": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-everforest.json"
       ]
     },
     "colorscheme/nomarchy-flexoki-light": {
-      "bytes": 41750,
+      "bytes": 41756,
       "files": [
         "data/colorschemes/nomarchy-flexoki-light.json"
       ]
     },
     "colorscheme/nomarchy-gruvbox": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-gruvbox.json"
       ]
     },
     "colorscheme/nomarchy-hackerman": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-hackerman.json"
       ]
     },
     "colorscheme/nomarchy-kanagawa": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-kanagawa.json"
       ]
     },
     "colorscheme/nomarchy-last-horizon": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-last-horizon.json"
       ]
     },
     "colorscheme/nomarchy-lumon": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-lumon.json"
       ]
     },
     "colorscheme/nomarchy-lupine": {
-      "bytes": 41750,
+      "bytes": 41756,
       "files": [
         "data/colorschemes/nomarchy-lupine.json"
       ]
     },
     "colorscheme/nomarchy-matte-black": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-matte-black.json"
       ]
     },
     "colorscheme/nomarchy-miasma": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-miasma.json"
       ]
     },
     "colorscheme/nomarchy-nord": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-nord.json"
       ]
     },
     "colorscheme/nomarchy-osaka-jade": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-osaka-jade.json"
       ]
     },
     "colorscheme/nomarchy-retro-82": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-retro-82.json"
       ]
     },
     "colorscheme/nomarchy-ristretto": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-ristretto.json"
       ]
     },
     "colorscheme/nomarchy-rose-pine": {
-      "bytes": 41750,
+      "bytes": 41756,
       "files": [
         "data/colorschemes/nomarchy-rose-pine.json"
       ]
     },
     "colorscheme/nomarchy-solitude": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-solitude.json"
       ]
     },
     "colorscheme/nomarchy-tokyo-night": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-tokyo-night.json"
       ]
     },
     "colorscheme/nomarchy-vantablack": {
-      "bytes": 41749,
+      "bytes": 41755,
       "files": [
         "data/colorschemes/nomarchy-vantablack.json"
       ]
     },
     "colorscheme/nomarchy-white": {
-      "bytes": 41750,
+      "bytes": 41756,
       "files": [
         "data/colorschemes/nomarchy-white.json"
       ]
     },
     "core": {
-      "bytes": 41325,
+      "bytes": 41331,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -4081,7 +4081,7 @@
       ]
     },
     "desktop": {
-      "bytes": 23761603,
+      "bytes": 23761609,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -4499,7 +4499,7 @@
       ]
     },
     "launcher/nomarchy": {
-      "bytes": 1841222,
+      "bytes": 1841228,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -4658,7 +4658,7 @@
       ]
     },
     "notification/nomarchy-notifications": {
-      "bytes": 181209,
+      "bytes": 181215,
       "files": [
         "bin/omarchy-notification-send",
         "bin/omarchy-remove-launcher-entry",
@@ -4683,7 +4683,7 @@
       ]
     },
     "osd/nomarchy-osd": {
-      "bytes": 165728,
+      "bytes": 165734,
       "files": [
         "bin/omarchy-notification-send",
         "bin/omarchy-remove-launcher-entry",
@@ -4710,7 +4710,7 @@
       ]
     },
     "powerMenu/nomarchy-system": {
-      "bytes": 1840602,
+      "bytes": 1840608,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -4868,7 +4868,7 @@
       ]
     },
     "preset/nomarchy-default": {
-      "bytes": 41505,
+      "bytes": 41511,
       "files": [
         "data/presets/nomarchy-default.json"
       ]

@@ -13,8 +13,6 @@ surface = "#141313"
 preview = "preview.webp"
 official = true
 screenshots = []
-downloadPaused = true
-downloadPauseReason = "New port: awaiting native captures, resource measurements and owner acceptance."
 
 [requires]
 qmlModules = ["org.kde.kirigami", "org.kde.syntaxhighlighting"]

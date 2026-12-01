@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "d36355a431c0e05b1c37c7429dcadac53c57d7ed5a793ec5b78eac5cc1ea38eb",
-      "size": 9168,
+      "sha256": "52825d19c607674bb33cf984820d209301cee0ae59a41dcd08c37d56107cf340",
+      "size": 9199,
       "source": "README.md"
     },
     {
@@ -62,8 +62,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "c24a8ba76aab9f8a36b09dfc6cbf707ca5ab5b6b420805112fb2add533ade265",
-      "size": 3936,
+      "sha256": "a349f9f15a5751b776e905d44d8e6797ed7b78db35138e829fbed65c867772d1",
+      "size": 3704,
       "source": "item.toml"
     },
     {
@@ -19574,8 +19574,8 @@
       "destination": "tests/README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "8943bf56c0bf58a308025299d0ca59a37cc71326796d59e6004e10099ea2d190",
-      "size": 4692,
+      "sha256": "7243940127d5b397ea03945e919ffa2fd6c0f4fd10ab23a8e55a34f14b91ca19",
+      "size": 4626,
       "source": "tests/README.md"
     },
     {
@@ -19630,8 +19630,8 @@
       "destination": "tests/install_check.py",
       "install": true,
       "mode": "0644",
-      "sha256": "b58a15e96242ac8287e50c3197e5aecf2f0e517d00557f08c3940066fee9ad4e",
-      "size": 6662,
+      "sha256": "4be81f0c1b9f5d5723d72e0001a07638cece8523f18a40d328e755d5a8d1acae",
+      "size": 6206,
       "source": "tests/install_check.py"
     },
     {
@@ -19686,7 +19686,7 @@
   "id": "imi",
   "parts": {
     "bar": {
-      "bytes": 45769025,
+      "bytes": 45768824,
       "files": [
         "qml/bar/Bar.qml",
         "qml/bar/BarContent.qml",
@@ -19780,7 +19780,7 @@
       ]
     },
     "core": {
-      "bytes": 45081620,
+      "bytes": 45081419,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -21794,7 +21794,7 @@
       ]
     },
     "desktop": {
-      "bytes": 55055447,
+      "bytes": 55054724,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -22250,25 +22250,25 @@
       ]
     },
     "dock/ii": {
-      "bytes": 45082302,
+      "bytes": 45082101,
       "files": [
         "qml/components/dock/ii/Main.qml"
       ]
     },
     "notification/imi-notification": {
-      "bytes": 45083670,
+      "bytes": 45083469,
       "files": [
         "qml/components/notification/imi-notification/Main.qml"
       ]
     },
     "osd/imi-osd": {
-      "bytes": 45085322,
+      "bytes": 45085121,
       "files": [
         "qml/components/osd/imi-osd/Main.qml"
       ]
     },
     "polkit/imi-polkit": {
-      "bytes": 45101261,
+      "bytes": 45101060,
       "files": [
         "qml/components/polkit/imi-polkit/Main.qml",
         "qml/extras/polkit/Polkit.qml",
@@ -22277,14 +22277,14 @@
       ]
     },
     "powerMenu/imi-session": {
-      "bytes": 45098787,
+      "bytes": 45098586,
       "files": [
         "qml/components/powerMenu/imi-session/Main.qml",
         "qml/extras/sessionScreen/SessionScreen.qml"
       ]
     },
     "preset/imi-default": {
-      "bytes": 45081821,
+      "bytes": 45081620,
       "files": [
         "data/presets/imi-default.json"
       ]
