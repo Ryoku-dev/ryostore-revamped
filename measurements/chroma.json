@@ -2,30 +2,30 @@
   "absolute": {
     "baseline": {
       "cpuPct": 0.067,
-      "gpuMB": 237.5,
+      "gpuMB": 221.5,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 303.1,
-      "unseenPidsPerMin": 38.0,
-      "wakeupsPerSec": 8.3
+      "pssMB": 886.3,
+      "unseenPidsPerMin": 37.0,
+      "wakeupsPerSec": 7.9
     },
     "item": {
-      "cpuPct": 0.117,
-      "gpuMB": 231.6,
+      "cpuPct": 0.083,
+      "gpuMB": 206.6,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 298.0,
-      "unseenPidsPerMin": 38.0,
-      "wakeupsPerSec": 9.9
+      "pssMB": 879.0,
+      "unseenPidsPerMin": 35.0,
+      "wakeupsPerSec": 8.9
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.05,
-    "gpuMB": -5.9,
+    "cpuPct": 0.02,
+    "gpuMB": -14.9,
     "launchesPerMin": 0.0,
-    "pssMB": -5.1,
-    "wakeupsPerSec": 1.6
+    "pssMB": -7.3,
+    "wakeupsPerSec": 1.0
   },
   "id": "chroma",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-11-07T16:10:29-05:00",
-  "ryoku": "v1.0.7-162-gad9146fd4",
+  "measuredAt": "2026-12-01T14:40:22-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-644-gb54dc68c3",
   "tier": "light",
-  "version": "1.0.2",
+  "version": "1.2.0",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

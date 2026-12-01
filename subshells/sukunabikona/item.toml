@@ -12,8 +12,6 @@ surface = "#120d0c"
 preview = "preview.webp"
 official = true
 
-downloadPaused = true
-downloadPauseReason = "sukunabikona v2 migration awaits fresh resource measurements and owner testing."
 
 screenshots = ["screenshots/desktop.webp", "screenshots/rail.webp", "screenshots/compact.webp"]
 

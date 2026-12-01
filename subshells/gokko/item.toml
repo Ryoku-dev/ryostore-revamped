@@ -13,8 +13,6 @@ surface = "#19171f"
 preview = "preview.webp"
 official = true
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/control-center.png", "screenshots/subshell/widgets.png"]
-downloadPaused = true
-downloadPauseReason = "0.5.0 re-adopts MacShell a4144b3 file for file; it awaits a nested-compositor load check, new native images, version-matched resource measurements and owner acceptance."
 
 [shell]
 entry = "qml/Scene.qml"

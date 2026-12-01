@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "0bd0df151a36d385bb4f19d3371a6c4ea66e3e524b3f77085e3eef3d07c174b5",
-      "size": 6961,
+      "sha256": "651f751d8bd36491c06a654a5ca76c3ea283c4814c1e672d415f587f7d750a31",
+      "size": 6936,
       "source": "README.md"
     },
     {
@@ -62,8 +62,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "20ca2b430ecea153912e2cd5cae63092c114abf256a75abbe94c1a07b0b992fd",
-      "size": 1336,
+      "sha256": "1cad9de809872dfa7ead1e5af28843b69db2b5782d3d94287cbed58cb1088404",
+      "size": 1216,
       "source": "item.toml"
     },
     {
@@ -470,8 +470,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "4c4398c3cd11e3a35f6de0e508a3c42c68bfccade88e5725cc96b533940be18c",
-      "size": 3187,
+      "sha256": "5c9c19ae8f5fbba3de2014a411f966010416f5f3b704345e80410a3d942f4836",
+      "size": 3188,
       "source": "tests/test_components.py"
     },
     {
@@ -486,7 +486,7 @@
   "id": "karuma",
   "parts": {
     "bar": {
-      "bytes": 2007369,
+      "bytes": 2007224,
       "files": [
         "qml/ActionButton.qml",
         "qml/BarSurface.qml",
@@ -520,7 +520,7 @@
       ]
     },
     "core": {
-      "bytes": 11044,
+      "bytes": 10899,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -529,7 +529,7 @@
       ]
     },
     "desktop": {
-      "bytes": 5228047,
+      "bytes": 5227903,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -590,19 +590,19 @@
       ]
     },
     "preset/karuma-default": {
-      "bytes": 11139,
+      "bytes": 10994,
       "files": [
         "data/presets/karuma-default.json"
       ]
     },
     "settings/karuma-settings": {
-      "bytes": 22474,
+      "bytes": 22329,
       "files": [
         "data/settings/karuma-settings.json"
       ]
     },
     "sidebar/karuma-quick": {
-      "bytes": 1658038,
+      "bytes": 1657893,
       "files": [
         "qml/Eyebrow.qml",
         "qml/InkMath.js",

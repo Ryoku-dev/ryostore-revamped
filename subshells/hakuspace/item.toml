@@ -12,8 +12,6 @@ upstream = "https://github.com/hakuimaku/hakuspace"
 origin = "upstream"
 official = true
 listed = true
-downloadPaused = true
-downloadPauseReason = "New port awaits native lab testing, resource measurements and owner acceptance. The preview and screenshots are upstream's own Hikai captures until a Ryoku lab capture replaces them."
 preview = "preview.webp"
 screenshots = ["screenshots/hikai-1.webp", "screenshots/hikai-2.webp"]
 

@@ -12,8 +12,6 @@ surface = "#11131b"
 preview = "preview.webp"
 official = true
 
-downloadPaused = true
-downloadPauseReason = "orbit v2 migration awaits fresh resource measurements and owner testing."
 
 screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/network.webp", "screenshots/audio.webp"]
 

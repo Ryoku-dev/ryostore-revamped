@@ -12,8 +12,6 @@ surface = "#181a20"
 preview = "preview.webp"
 official = true
 
-downloadPaused = true
-downloadPauseReason = "ricelin v2 migration awaits fresh resource measurements and owner testing."
 
 screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/expanded.webp", "screenshots/calendar.webp", "screenshots/settings.webp"]
 

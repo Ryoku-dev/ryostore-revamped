@@ -16,7 +16,7 @@ class ComponentContract(unittest.TestCase):
         self.assertNotIn("barEntry", shell)
         self.assertNotIn("preset", shell)
         self.assertNotIn("dock", metadata.get("provides", {}))
-        self.assertTrue(metadata["downloadPaused"])
+        self.assertNotIn("downloadPaused", metadata)
 
     def test_native_unload_evidence(self):
         evidence = json.loads((ITEM / "screenshots/capture.json").read_text())

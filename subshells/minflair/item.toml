@@ -20,8 +20,6 @@ screenshots = [
   "screenshots/settings.webp",
   "screenshots/pomodoro.webp",
 ]
-downloadPaused = true
-downloadPauseReason = "New port awaiting native acceptance in the Hyperion lab, resource measurement and owner sign-off."
 
 [shell]
 entry = "qml/extras/Main.qml"

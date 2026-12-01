@@ -13,8 +13,6 @@ surface = "#1a1111"
 preview = "preview.webp"
 official = true
 screenshots = []
-downloadPaused = true
-downloadPauseReason = "0xta is being ported part by part; its preview is a placeholder until a native capture, and it waits for native checks, resource measurements and owner acceptance."
 
 [shell]
 entry = "qml/components/bar/oxta/Main.qml"

@@ -6,7 +6,7 @@ A faithful plain-QML port of the [Caelestia shell](https://github.com/caelestia-
 
 Caelestia keeps its Material 3 layout and motion while Ryoku supplies compositor-neutral workspace and window state on Hyprland, niri and Wayfire. Ryoku also remains the owner of wallpaper, capture, lock, palette and session actions.
 
-The previous catalogue paused downloads with the reason "Delisted due to issues and bugs."
+The previous catalogue paused downloads with the reason "Delisted due to issues and bugs." Downloads are open again for Hyperion testers after a version-matched measurement in the Hyperion lab on 2026-12-01.
 
 ## Parts on their own
 

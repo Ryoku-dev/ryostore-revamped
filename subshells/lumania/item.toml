@@ -11,8 +11,6 @@ origin = "upstream"
 preview = "preview.webp"
 official = true
 
-downloadPaused = true
-downloadPauseReason = "lumania v2 migration awaits fresh resource measurements and owner testing."
 
 screenshots = ["screenshots/frame.webp", "screenshots/controls.webp", "screenshots/settings.webp", "screenshots/workspaces.webp"]
 

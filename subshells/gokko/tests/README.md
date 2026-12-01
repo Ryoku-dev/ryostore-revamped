@@ -34,11 +34,10 @@ python3 subshells/gokko/tests/install_check.py \
   --ryostore /path/to/built/ryostore
 ```
 
-It uses a temporary home and a local catalogue containing only Gokko. It checks
-that paused downloads are rejected, then enables only that private copy to
+It uses a temporary home and a local catalogue containing only Gokko to
 exercise file hashes, packed installation, contribution activation, the default
 preset, a mixed selection and removal, preserving unrelated settings. It never
-enables downloads in the repository or public store.
+writes to the repository or public store.
 
 ## Runtime
 

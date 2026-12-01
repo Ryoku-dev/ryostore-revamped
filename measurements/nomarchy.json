@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.083,
-      "gpuMB": 219.0,
-      "launchesPerMin": 366.9,
+      "cpuPct": 0.067,
+      "gpuMB": 221.5,
+      "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 251.8,
-      "unseenPidsPerMin": 69.0,
-      "wakeupsPerSec": 7.8
+      "pssMB": 886.3,
+      "unseenPidsPerMin": 37.0,
+      "wakeupsPerSec": 7.9
     },
     "item": {
       "cpuPct": 0.083,
-      "gpuMB": 207.8,
-      "launchesPerMin": 368.0,
+      "gpuMB": 205.5,
+      "launchesPerMin": 8.0,
       "processes": 2,
-      "pssMB": 304.1,
-      "unseenPidsPerMin": 81.0,
-      "wakeupsPerSec": 9.4
+      "pssMB": 967.3,
+      "unseenPidsPerMin": 27.0,
+      "wakeupsPerSec": 8.9
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.0,
-    "gpuMB": -11.2,
-    "launchesPerMin": 1.1,
-    "pssMB": 52.3,
-    "wakeupsPerSec": 1.6
+    "cpuPct": 0.02,
+    "gpuMB": -16.0,
+    "launchesPerMin": 8.0,
+    "pssMB": 81.0,
+    "wakeupsPerSec": 1.0
   },
   "id": "nomarchy",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-11-17T12:41:00-05:00",
-  "ryoku": "0b942a151-qml+hyperion-dev-runtime-20261117",
-  "tier": "standard",
-  "version": "1.0.1",
+  "measuredAt": "2026-12-01T14:40:22-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-644-gb54dc68c3",
+  "tier": "heavy",
+  "version": "1.2.0",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

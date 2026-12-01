@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "367fe6245ae3ad7601a0ad272066efb3f28e1ad782df3202fa0639e945c20f58",
-      "size": 5765,
+      "sha256": "03009375b5fdfef65bba5edef1abc4ad0b02741a0fe6b6cf0ce6416bce23ac34",
+      "size": 5746,
       "source": "README.md"
     },
     {
@@ -38,8 +38,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "4fbe5908afd68d464459b035f7ae3e33f8624f253f176ea81ed04e3f4307f131",
-      "size": 1154,
+      "sha256": "553cd6be176725f151970c6bf0c2d9aaaa37721a8cf449a2e649fbe633e629d9",
+      "size": 1028,
       "source": "item.toml"
     },
     {
@@ -118,22 +118,22 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "d6bc00e01674011c427c0f360a6fb8885f6db31e6beb68e925f17dcd72e751eb",
-      "size": 3193,
+      "sha256": "92b8c7243d2d7c9ca893ea12145f9cbedb6208f40426348ace4d0fd169fd192d",
+      "size": 3194,
       "source": "tests/test_components.py"
     }
   ],
   "id": "sukunabikona",
   "parts": {
     "bar": {
-      "bytes": 99647,
+      "bytes": 99502,
       "files": [
         "qml/components/RyokuRail.qml",
         "qml/components/bar/sukunabikona/Main.qml"
       ]
     },
     "core": {
-      "bytes": 43654,
+      "bytes": 43509,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -142,7 +142,7 @@
       ]
     },
     "desktop": {
-      "bytes": 2957601,
+      "bytes": 2957457,
       "files": [
         "data/presets/sukunabikona-default.json",
         "preview.webp",
@@ -158,7 +158,7 @@
       ]
     },
     "preset/sukunabikona-default": {
-      "bytes": 43724,
+      "bytes": 43579,
       "files": [
         "data/presets/sukunabikona-default.json"
       ]

@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "f4b7ee4c2ad022617ab3a296d8eb0ee0ed5c467f160a90cb79d3afefe25bb553",
-      "size": 10882,
+      "sha256": "71e23ecab11e2c68460e05031a33d597e2f9c0c5928a1013795550cec4b6d52d",
+      "size": 10856,
       "source": "README.md"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "9f0af24ab5bff163ce5f42649072d0c6b42c0ac8751da3d8f783125f69224e9b",
-      "size": 1511,
+      "sha256": "854882916bb5c9a749ed81d7cf19d74eafea6788191d0bcab7ec415b6d9e25fb",
+      "size": 1392,
       "source": "item.toml"
     },
     {
@@ -1246,8 +1246,8 @@
       "destination": "tests/install_check.py",
       "install": true,
       "mode": "0644",
-      "sha256": "d0ceb487e3924b9f0e15da9737e5110941298f4852c3ca95334110c0880ea6f7",
-      "size": 6439,
+      "sha256": "1b819bb7837e7b8fd621d51f3adceff1171dac3c6435f471dc5a6ff3c577bcba",
+      "size": 6088,
       "source": "tests/install_check.py"
     },
     {
@@ -1294,15 +1294,15 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "81423731f6dcec559a18ca7ffb25a65f1fb7526a29bbb3330f555fd993df9f54",
-      "size": 2972,
+      "sha256": "ad043e8c82c881ec1b05b4848755ce286890abec623496469ea6b4d71c24a5f6",
+      "size": 2973,
       "source": "tests/test_components.py"
     }
   ],
   "id": "qsbar",
   "parts": {
     "bar": {
-      "bytes": 1445516,
+      "bytes": 1445371,
       "files": [
         "qml/BarPlugins.qml",
         "qml/BarSlot.qml",
@@ -1432,7 +1432,7 @@
       ]
     },
     "core": {
-      "bytes": 15247,
+      "bytes": 15102,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1441,7 +1441,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4894314,
+      "bytes": 4893819,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1604,13 +1604,13 @@
       ]
     },
     "preset/qsbar-default": {
-      "bytes": 15349,
+      "bytes": 15204,
       "files": [
         "data/presets/qsbar-default.json"
       ]
     },
     "wallpaperPicker/qsbar-picker": {
-      "bytes": 132874,
+      "bytes": 132729,
       "files": [
         "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
         "qml/core/PickerRequest.qml",

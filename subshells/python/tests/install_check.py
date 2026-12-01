@@ -38,8 +38,6 @@ def main():
     (catalogue / "tools").mkdir()
     (catalogue / "tools/behaviour-allowlist.json").write_text(json.dumps({"schema":1,"entries":retained}))
     build(catalogue, [label], check=False)
-    registry_path = catalogue / "subshells/registry.json"
-    registry = json.loads(registry_path.read_text())
     home = base / "home"
     home.mkdir()
     runtime = base / "run"
@@ -60,11 +58,6 @@ def main():
             raise RuntimeError(result.stdout + result.stderr)
         return result
 
-    paused = run("install", "subshells", "python", success=False)
-    assert paused.returncode and "paused" in (paused.stdout + paused.stderr).lower()
-    registry["subshells"][0]["downloadPaused"] = False
-    registry["subshells"][0].pop("downloadPauseReason", None)
-    registry_path.write_text(json.dumps(registry))
     run("install", "subshells", "python")
     configs = home / ".config/ryoku"
     configs.mkdir(parents=True, exist_ok=True)
@@ -108,7 +101,7 @@ def main():
     assert state["dock"]["design"] == "ryoku" and launch["variant"] == ""
     assert state["unrelated"] == 42 and launch["hiddenApps"] == ["preserved.desktop"]
     assert not unpacked.exists()
-    (base / "result.json").write_text(json.dumps({"pausedInstallRejected":True,"inactiveStaysPacked":True,"launcherOnlyPrepared":True,"barDoesNotOwnFullPolicy":True,"fullPresetApplied":True,"mixedBarKeepsFullPolicy":True,"removalPreservesUnrelatedSettings":True,"payloadRoot":str(payload)}, indent=2) + "\n")
+    (base / "result.json").write_text(json.dumps({"inactiveStaysPacked":True,"launcherOnlyPrepared":True,"barDoesNotOwnFullPolicy":True,"fullPresetApplied":True,"mixedBarKeepsFullPolicy":True,"removalPreservesUnrelatedSettings":True,"payloadRoot":str(payload)}, indent=2) + "\n")
     print("PASS: packing, components, full preset, mixing and removal; payload:", payload)
 
 

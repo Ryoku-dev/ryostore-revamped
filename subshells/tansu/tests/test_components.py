@@ -70,10 +70,10 @@ class ComponentContract(unittest.TestCase):
         self.assertEqual(preset["components"], expected)
         self.assertEqual(preset["settings"], {})
 
-    def test_downloads_wait_for_current_measurements_and_owner(self):
-        self.assertTrue(self.item.get("downloadPaused"))
-        self.assertIn("measurements", self.item["downloadPauseReason"])
-        self.assertIn("owner", self.item["downloadPauseReason"])
+    def test_downloads_open_on_a_current_measurement(self):
+        self.assertNotIn("downloadPaused", self.item)
+        record = json.loads((ITEM.parents[1] / "measurements/tansu.json").read_text())
+        self.assertEqual(record["version"], self.item["version"])
         self.assertTrue(self.item.get("official"))
         self.assertNotIn("requires", self.item)
 

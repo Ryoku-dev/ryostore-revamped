@@ -13,8 +13,6 @@ surface = "#181616"
 preview = "preview.webp"
 official = true
 
-downloadPaused = true
-downloadPauseReason = "qsbar v2 migration awaits fresh resource measurements and owner testing."
 
 screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/settings.webp", "screenshots/layout.webp"]
 

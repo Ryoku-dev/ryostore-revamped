@@ -114,8 +114,8 @@ widget options retain their separately credited Ryoku controls.
 
 ## Validation
 
-The 1.1.1 reorganization is a review candidate. Downloads remain paused until
-fresh resource measurements and owner testing; the 1.0.5 measurement is not
+The 1.1.1 reorganization is open to Hyperion testers. It was measured at this
+version in the Hyperion lab on 2026-12-01; the 1.0.5 measurement is not
 reused as evidence for this version. See [tests/README.md](tests/README.md) for
 private install/runtime checks and [screenshots/README.md](screenshots/README.md)
 for capture provenance.

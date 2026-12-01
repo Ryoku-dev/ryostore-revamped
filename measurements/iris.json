@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.2,
-      "gpuMB": 144.3,
-      "launchesPerMin": 360.0,
+      "cpuPct": 0.067,
+      "gpuMB": 221.5,
+      "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 232.3,
-      "unseenPidsPerMin": 16.0,
-      "wakeupsPerSec": 12.1
+      "pssMB": 886.3,
+      "unseenPidsPerMin": 37.0,
+      "wakeupsPerSec": 7.9
     },
     "item": {
-      "cpuPct": 0.233,
-      "gpuMB": 185.1,
-      "launchesPerMin": 431.0,
-      "processes": 3,
-      "pssMB": 331.5,
-      "unseenPidsPerMin": 55.0,
-      "wakeupsPerSec": 14.9
+      "cpuPct": 0.1,
+      "gpuMB": 258.3,
+      "launchesPerMin": 81.0,
+      "processes": 2,
+      "pssMB": 983.3,
+      "unseenPidsPerMin": 197.0,
+      "wakeupsPerSec": 10.9
     }
   },
   "baseline": "orpheus",
   "delta": {
     "cpuPct": 0.03,
-    "gpuMB": 40.8,
-    "launchesPerMin": 71.0,
-    "pssMB": 99.2,
-    "wakeupsPerSec": 2.8
+    "gpuMB": 36.8,
+    "launchesPerMin": 81.0,
+    "pssMB": 97.0,
+    "wakeupsPerSec": 3.0
   },
   "id": "iris",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-11-17T07:21:21-05:00",
-  "ryoku": "0b942a151-qml+hyperion-dev-runtime-20261117",
+  "measuredAt": "2026-12-01T14:40:22-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-644-gb54dc68c3",
   "tier": "heavy",
-  "version": "2.33.2",
+  "version": "2.36.0",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

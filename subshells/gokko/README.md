@@ -5,8 +5,8 @@ Based on MacShell by Rickky (0-ss) (https://github.com/0-ss/MacShell).
 A macOS-inspired Liquid Glass subshell. Every part can be chosen on its own in
 Ryoku Hub, or all together as Desktop > Subshells > Gokko (`gokko-default`).
 
-**0.5.0 is a candidate. Downloads stay paused until a nested-compositor load
-check, new native images, a resource measurement and the owner's acceptance.**
+**0.5.0 is open to Hyperion testers. It loaded and was measured at this version
+in the Hyperion lab on 2026-12-01; owner acceptance continues.**
 
 | Part | Contribution | Reached by |
 |---|---|---|

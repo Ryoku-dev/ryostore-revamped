@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "8273d2f8c11bf77f6331acd81901fd38e7d136d4745cf74c447e11473e45d9cf",
-      "size": 9795,
+      "sha256": "14ea09344c748a246937bf412c31cb438f26ada23f40f59b15fce7ed430f6295",
+      "size": 9778,
       "source": "README.md"
     },
     {
@@ -38,8 +38,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "075dc9ad4b7902b345d1e3dbbff991e02c6f314df825abfc52f2598bedc116a1",
-      "size": 1946,
+      "sha256": "03d5205daefe1af0e38cd6bc0808e33c5a8c58a898155bf0ce11b6042ea57750",
+      "size": 1818,
       "source": "item.toml"
     },
     {
@@ -478,15 +478,15 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "ecd3156d54df6e935ff78c181192110b1a00efb372d0ff47d2debdd9bacbe55a",
-      "size": 2776,
+      "sha256": "c0b49039ad25aa1cae3f732ad77ceff5cf4f5e04b1d9fd1a3ca009b51e5435e0",
+      "size": 2777,
       "source": "tests/test_components.py"
     }
   ],
   "id": "dynamic-island",
   "parts": {
     "bar": {
-      "bytes": 295082,
+      "bytes": 294937,
       "files": [
         "qml/AppIcon.qml",
         "qml/ArtImage.qml",
@@ -528,7 +528,7 @@
       ]
     },
     "core": {
-      "bytes": 18430,
+      "bytes": 18285,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -537,7 +537,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3698891,
+      "bytes": 3698747,
       "files": [
         "data/presets/dynamic-island-default.json",
         "preview.webp",
@@ -598,7 +598,7 @@
       ]
     },
     "launcher/dynamic-island": {
-      "bytes": 110634,
+      "bytes": 110489,
       "files": [
         "qml/Config.qml",
         "qml/Hub.qml",
@@ -615,7 +615,7 @@
       ]
     },
     "notification/dynamic-island-banner": {
-      "bytes": 120995,
+      "bytes": 120850,
       "files": [
         "qml/AppIcon.qml",
         "qml/Config.qml",
@@ -633,7 +633,7 @@
       ]
     },
     "preset/dynamic-island-default": {
-      "bytes": 18581,
+      "bytes": 18436,
       "files": [
         "data/presets/dynamic-island-default.json"
       ]

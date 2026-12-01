@@ -12,8 +12,6 @@ surface = "#1c1713"
 preview = "preview.webp"
 official = true
 
-downloadPaused = true
-downloadPauseReason = "karuma v2 migration awaits fresh resource measurements and owner testing."
 
 screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/quick.webp", "screenshots/settings.webp"]
 

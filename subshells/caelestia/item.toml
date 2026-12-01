@@ -18,8 +18,6 @@ screenshots = [
   "screenshots/session.webp",
   "screenshots/settings.webp",
 ]
-downloadPaused = true
-downloadPauseReason = "Delisted due to issues and bugs"
 
 [shell]
 entry = "qml/Scene.qml"

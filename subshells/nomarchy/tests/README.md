@@ -19,7 +19,6 @@ copied. Existing host-seam/lifecycle tests remain, including independent
 
 The install test builds a private catalogue mirror with real validation and the
 existing reviewed exceptions. It does not write shared generated files. It
-checks paused-download rejection, unpauses only the private registry, then
 verifies actual hashed packing, launcher-only preparation, bar/full ownership,
 preset composition with the dock preserved, another bar and removal with
 unrelated settings preserved. Its result identifies a verified payload. Rebuild
@@ -69,6 +68,6 @@ real notification on the private bus and the OSD's normal summon request. No
 UI pixels are generated, composited or retouched. Screenshot/source hashes,
 commands and wallpaper provenance are in the capture ledger.
 
-Fresh resource measurements, physical devices, multiple outputs and owner
-validation remain release gates. Downloads stay paused and old measurements
-remain unchanged.
+Physical devices, multiple outputs and owner validation remain open. The item
+was measured at its current version in the Hyperion lab on 2026-12-01 and
+downloads are open to Hyperion testers.

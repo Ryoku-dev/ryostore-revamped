@@ -5,22 +5,30 @@
       "accent": "#b4befe",
       "author": "lhen",
       "description": "The Caelestia shell's framed bar, dock, dashboard, session menu, sidebar and OSD, in plain QML, with its own settings panel.",
-      "downloadPauseReason": "Delisted due to issues and bugs",
-      "downloadPaused": true,
       "id": "caelestia",
       "manifest": "manifest.json",
-      "manifestSha256": "91b259e45fdb90254829f8d1bede90f139c0fa420dda41515efbdbe79986188e",
+      "manifestSha256": "040fe681884689dc3a7c13b7c9d79e69e73c9168ebe8098b68168922061aada6",
+      "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.05,
+          "gpuMB": 76.4,
+          "launchesPerMin": 0.0,
+          "pssMB": 61.5,
+          "wakeupsPerSec": 1.7
+        },
+        "resourceTier": "standard"
+      },
       "name": "Caelestia",
       "official": false,
       "origin": "upstream",
       "parts": {
         "desktop": {
-          "bytes": 2342759,
+          "bytes": 2342798,
           "files": 404,
           "name": "Caelestia"
         },
         "preset/caelestia-default": {
-          "bytes": 42358,
+          "bytes": 42397,
           "files": 6,
           "name": "Caelestia"
         }
@@ -57,29 +65,35 @@
       "accent": "#9bd8f5",
       "author": "aethctl",
       "description": "A colourful modular Ryoku top bar with wallpaper-driven theming, workspace controls, media integration, utilities, and playback visualisation.",
-      "downloadPauseReason": "chroma v2 migration awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "chroma",
       "manifest": "manifest.json",
-      "manifestSha256": "a580a580033421d7a5495061b6baa68fc20a79cb17777b75f0d8b4505a663fec",
+      "manifestSha256": "472519dca72da16b75cb16081c331e607041a147d15413ef7fb0749a19f42d3e",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.02,
+          "gpuMB": -14.9,
+          "launchesPerMin": 0.0,
+          "pssMB": -7.3,
+          "wakeupsPerSec": 1.0
+        },
+        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Chroma",
       "official": true,
       "parts": {
         "bar": {
-          "bytes": 34206,
+          "bytes": 34061,
           "files": 11,
           "name": "Chroma"
         },
         "desktop": {
-          "bytes": 3033988,
+          "bytes": 3033844,
           "files": 21,
           "name": "Chroma"
         },
         "preset/chroma-default": {
-          "bytes": 7819,
+          "bytes": 7674,
           "files": 5,
           "name": "Chroma"
         }
@@ -113,12 +127,18 @@
       "accent": "#0a84ff",
       "author": "Alan-Betty, eduardoaugustolb",
       "description": "The quickshell-DynamicIsland shell ported to Ryoku: a glass island that grows for live activities (music, timer, recording) and draws the notification banners and Notification Center over the shell's daemon. Its glass banner card and Spotlight-style app launcher are also selectable on their own. Full settings window included.",
-      "downloadPauseReason": "dynamic-island v2 migration awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "dynamic-island",
       "manifest": "manifest.json",
-      "manifestSha256": "8e03385dddb58683b03d6bc6fa730023d71542a5bd818883c27cf4c3ec196f8e",
+      "manifestSha256": "235319c586d3cd66401111e6cd74c863f3af1f9a8e848b706ebfa13e2e7ab871",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.22,
+          "gpuMB": 23.2,
+          "launchesPerMin": 90.0,
+          "pssMB": 30.2,
+          "wakeupsPerSec": 23.2
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Dynamic Island",
@@ -126,27 +146,27 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 295082,
+          "bytes": 294937,
           "files": 41,
           "name": "Dynamic Island"
         },
         "desktop": {
-          "bytes": 3698891,
+          "bytes": 3698747,
           "files": 60,
           "name": "Dynamic Island"
         },
         "launcher/dynamic-island": {
-          "bytes": 110634,
+          "bytes": 110489,
           "files": 16,
           "name": "Island Search"
         },
         "notification/dynamic-island-banner": {
-          "bytes": 120995,
+          "bytes": 120850,
           "files": 17,
           "name": "Island Banner"
         },
         "preset/dynamic-island-default": {
-          "bytes": 18581,
+          "bytes": 18436,
           "files": 5,
           "name": "Dynamic Island"
         }
@@ -188,12 +208,18 @@
       "accent": "#7aa2f7",
       "author": "pc trade and end4-pC contributors, end-4 and illogical-impulse contributors, Ryoku Team",
       "description": "A faithful port of end-4-PC by pc trade, the maintained fork of end-4's illogical-impulse. Its bar, dock, overview search, clipboard, session menu, wallpaper selector, sidebar, notifications, OSD, polkit prompt, lock screen and desktop widgets are each selectable on their own; the complete subshell adds the left sidebar, overlay widgets, media controls, on-screen keyboard and its settings window.",
-      "downloadPauseReason": "New port awaits native lab testing, resource measurements and owner acceptance.",
-      "downloadPaused": true,
       "id": "end-4-pc",
       "manifest": "manifest.json",
-      "manifestSha256": "2e4ca100a3bb45b0c32388c73f6740f6b910bd16c2388ec5b16ae06b1d4be83f",
+      "manifestSha256": "a3e79d6d0babb96392d3dfd215d5f9449a75bb3ca476eb08378c71163ff280e6",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.02,
+          "gpuMB": -8.9,
+          "launchesPerMin": 0.0,
+          "pssMB": 14.1,
+          "wakeupsPerSec": -0.1
+        },
+        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "end-4-PC",
@@ -201,162 +227,162 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 5683143,
+          "bytes": 5683017,
           "files": 334,
           "name": "end-4-PC"
         },
         "clipboard/end-4-pc-clipboard": {
-          "bytes": 6969583,
+          "bytes": 6969457,
           "files": 239,
           "name": "end-4-PC clipboard"
         },
         "colorscheme/end-4-pc-catppuccin": {
-          "bytes": 4198581,
+          "bytes": 4198455,
           "files": 38,
           "name": "Catppuccin"
         },
         "colorscheme/end-4-pc-catppuccin-light": {
-          "bytes": 4198582,
+          "bytes": 4198456,
           "files": 38,
           "name": "Catppuccin Light"
         },
         "colorscheme/end-4-pc-dracula": {
-          "bytes": 4198581,
+          "bytes": 4198455,
           "files": 38,
           "name": "Dracula"
         },
         "colorscheme/end-4-pc-dracula-light": {
-          "bytes": 4198582,
+          "bytes": 4198456,
           "files": 38,
           "name": "Dracula Light"
         },
         "colorscheme/end-4-pc-everforest": {
-          "bytes": 4198581,
+          "bytes": 4198455,
           "files": 38,
           "name": "Everforest"
         },
         "colorscheme/end-4-pc-everforest-light": {
-          "bytes": 4198582,
+          "bytes": 4198456,
           "files": 38,
           "name": "Everforest Light"
         },
         "colorscheme/end-4-pc-gruvbox": {
-          "bytes": 4198581,
+          "bytes": 4198455,
           "files": 38,
           "name": "Gruvbox"
         },
         "colorscheme/end-4-pc-gruvbox-light": {
-          "bytes": 4198582,
+          "bytes": 4198456,
           "files": 38,
           "name": "Gruvbox Light"
         },
         "colorscheme/end-4-pc-nord": {
-          "bytes": 4198581,
+          "bytes": 4198455,
           "files": 38,
           "name": "Nord"
         },
         "colorscheme/end-4-pc-nord-light": {
-          "bytes": 4198582,
+          "bytes": 4198456,
           "files": 38,
           "name": "Nord Light"
         },
         "colorscheme/end-4-pc-onedark": {
-          "bytes": 4198581,
+          "bytes": 4198455,
           "files": 38,
           "name": "One Dark"
         },
         "colorscheme/end-4-pc-onedark-light": {
-          "bytes": 4198582,
+          "bytes": 4198456,
           "files": 38,
           "name": "One Dark Light"
         },
         "colorscheme/end-4-pc-rosepine": {
-          "bytes": 4198581,
+          "bytes": 4198455,
           "files": 38,
           "name": "Rosé Pine"
         },
         "colorscheme/end-4-pc-rosepine-light": {
-          "bytes": 4198582,
+          "bytes": 4198456,
           "files": 38,
           "name": "Rosé Pine Light"
         },
         "colorscheme/end-4-pc-tokyonight": {
-          "bytes": 4198581,
+          "bytes": 4198455,
           "files": 38,
           "name": "Tokyo Night"
         },
         "colorscheme/end-4-pc-tokyonight-light": {
-          "bytes": 4198582,
+          "bytes": 4198456,
           "files": 38,
           "name": "Tokyo Night Light"
         },
         "desktop": {
-          "bytes": 11212327,
+          "bytes": 11212201,
           "files": 998,
           "name": "end-4-PC"
         },
         "desktopWidgets/end-4-pc": {
-          "bytes": 5428737,
+          "bytes": 5428611,
           "files": 287,
           "name": "end-4-PC widgets"
         },
         "dock/end-4-pc-dock": {
-          "bytes": 5128303,
+          "bytes": 5128177,
           "files": 219,
           "name": "end-4-PC dock"
         },
         "launcher/end-4-pc-overview": {
-          "bytes": 6969538,
+          "bytes": 6969412,
           "files": 239,
           "name": "end-4-PC search"
         },
         "lockscreen/end-4-pc-lock": {
-          "bytes": 5108686,
+          "bytes": 5108560,
           "files": 220,
           "name": "end-4-PC lock screen"
         },
         "notification/end-4-pc-notificationpopup": {
-          "bytes": 5058299,
+          "bytes": 5058173,
           "files": 207,
           "name": "end-4-PC notifications"
         },
         "osd/end-4-pc-onscreendisplay": {
-          "bytes": 5019033,
+          "bytes": 5018907,
           "files": 197,
           "name": "end-4-PC OSD"
         },
         "overview/end-4-pc-overview": {
-          "bytes": 6969538,
+          "bytes": 6969412,
           "files": 239,
           "name": "end-4-PC overview"
         },
         "polkit/end-4-pc-polkit": {
-          "bytes": 5030488,
+          "bytes": 5030362,
           "files": 205,
           "name": "end-4-PC authentication"
         },
         "powerMenu/end-4-pc-sessionscreen": {
-          "bytes": 5033030,
+          "bytes": 5032904,
           "files": 199,
           "name": "end-4-PC session"
         },
         "preset/end-4-pc-default": {
-          "bytes": 4198658,
+          "bytes": 4198532,
           "files": 38,
           "name": "end-4-PC"
         },
         "settings/end-4-pc-settings": {
-          "bytes": 4239869,
+          "bytes": 4239743,
           "files": 38,
           "name": "end-4-PC"
         },
         "sidebar/end-4-pc-sidebarright": {
-          "bytes": 5534611,
+          "bytes": 5534485,
           "files": 387,
           "name": "end-4-PC sidebar"
         },
         "wallpaperPicker/end-4-pc-wallpaperselector": {
-          "bytes": 5201813,
+          "bytes": 5201687,
           "files": 234,
           "name": "end-4-PC wallpapers"
         }
@@ -531,12 +557,18 @@
       "accent": "#9db4fd",
       "author": "Rickky (0-ss), aethctl, Ryoku Team",
       "description": "Based on MacShell by Rickky (0-ss). Menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets, each selectable on its own.",
-      "downloadPauseReason": "0.5.0 re-adopts MacShell a4144b3 file for file; it awaits a nested-compositor load check, new native images, version-matched resource measurements and owner acceptance.",
-      "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "5ee75bdea6cbb936a0cd15ebd1ba4db5730e2915c1f7cbc851836aa644b98608",
+      "manifestSha256": "0f7dba5347297a65b57422344395f82b6b630fe9befdb891b416b5f37dab93ea",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.17,
+          "gpuMB": 86.8,
+          "launchesPerMin": 170.0,
+          "pssMB": 413.9,
+          "wakeupsPerSec": 7.7
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Gokko",
@@ -544,62 +576,62 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 3980874,
+          "bytes": 3980648,
           "files": 74,
           "name": "Gokko"
         },
         "clipboard/gokko-clipboard": {
-          "bytes": 3981520,
+          "bytes": 3981294,
           "files": 74,
           "name": "Gokko Clipboard"
         },
         "desktop": {
-          "bytes": 8764393,
+          "bytes": 8763563,
           "files": 172,
           "name": "Gokko"
         },
         "desktopWidgets/gokko-widgets": {
-          "bytes": 3988900,
+          "bytes": 3988674,
           "files": 76,
           "name": "Gokko Widgets"
         },
         "dock/gokko-dock": {
-          "bytes": 3981588,
+          "bytes": 3981362,
           "files": 74,
           "name": "Gokko Dock"
         },
         "launcher/gokko-spotlight": {
-          "bytes": 3982414,
+          "bytes": 3982188,
           "files": 75,
           "name": "Gokko Spotlight"
         },
         "lockscreen/gokko-lock": {
-          "bytes": 826214,
+          "bytes": 825988,
           "files": 26,
           "name": "Gokko Lock Screen"
         },
         "osd/gokko-osd": {
-          "bytes": 3981717,
+          "bytes": 3981491,
           "files": 74,
           "name": "Gokko Volume and Brightness"
         },
         "overview/gokko-switcher": {
-          "bytes": 3981565,
+          "bytes": 3981339,
           "files": 74,
           "name": "Gokko Window Switcher"
         },
         "preset/gokko-default": {
-          "bytes": 38754,
+          "bytes": 38528,
           "files": 11,
           "name": "Gokko"
         },
         "sidebar/gokko-control-center": {
-          "bytes": 3981881,
+          "bytes": 3981655,
           "files": 74,
           "name": "Gokko Control Center"
         },
         "wallpaperPicker/gokko-wallpapers": {
-          "bytes": 3981564,
+          "bytes": 3981338,
           "files": 74,
           "name": "Gokko Wallpapers"
         }
@@ -690,12 +722,18 @@
       "accent": "#7aa2f7",
       "author": "Hakuimaku",
       "description": "The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes.",
-      "downloadPauseReason": "New port awaits native lab testing, resource measurements and owner acceptance. The preview and screenshots are upstream's own Hikai captures until a Ryoku lab capture replaces them.",
-      "downloadPaused": true,
       "id": "hakuspace",
       "manifest": "manifest.json",
-      "manifestSha256": "4a8132b900cb7fa1d4642b6729b6b1128f28f0f5084287ba6c6dda02f1bd75c5",
+      "manifestSha256": "b7d5b24630bf89bcf649b201faadf4b45e90da8b7157b7d75c51aac04c578f15",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.07,
+          "gpuMB": 43.3,
+          "launchesPerMin": 0.0,
+          "pssMB": 394.8,
+          "wakeupsPerSec": 7.2
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "HakuSpace",
@@ -703,107 +741,107 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1240427,
+          "bytes": 1240198,
           "files": 176,
           "name": "HakuSpace"
         },
         "clipboard/hakuspace-clipboard": {
-          "bytes": 733812,
+          "bytes": 733583,
           "files": 115,
           "name": "HakuSpace Clipboard"
         },
         "colorscheme/hakuspace-green": {
-          "bytes": 9491,
+          "bytes": 9262,
           "files": 5,
           "name": "HakuSpace Green"
         },
         "colorscheme/hakuspace-grey": {
-          "bytes": 9491,
+          "bytes": 9262,
           "files": 5,
           "name": "HakuSpace Grey"
         },
         "colorscheme/hakuspace-peach": {
-          "bytes": 9491,
+          "bytes": 9262,
           "files": 5,
           "name": "HakuSpace Peach"
         },
         "colorscheme/hakuspace-pink": {
-          "bytes": 9491,
+          "bytes": 9262,
           "files": 5,
           "name": "HakuSpace Pink"
         },
         "colorscheme/hakuspace-slate-blue": {
-          "bytes": 9491,
+          "bytes": 9262,
           "files": 5,
           "name": "HakuSpace Slate Blue"
         },
         "colorscheme/hakuspace-white": {
-          "bytes": 9491,
+          "bytes": 9262,
           "files": 5,
           "name": "HakuSpace White"
         },
         "colorscheme/hakuspace-yellow": {
-          "bytes": 9491,
+          "bytes": 9262,
           "files": 5,
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 2575858,
+          "bytes": 2575629,
           "files": 303,
           "name": "HakuSpace"
         },
         "dock/hakuspace-dock": {
-          "bytes": 428866,
+          "bytes": 428637,
           "files": 81,
           "name": "HakuSpace Dockbar"
         },
         "launcher/hakuspace-hakumenu": {
-          "bytes": 897424,
+          "bytes": 897195,
           "files": 131,
           "name": "HakuMenu"
         },
         "lockscreen/hakuspace-lock": {
-          "bytes": 386753,
+          "bytes": 386524,
           "files": 69,
           "name": "HakuSpace Lock"
         },
         "notification/hakuspace-notification": {
-          "bytes": 340047,
+          "bytes": 339818,
           "files": 65,
           "name": "HakuSpace Notifications"
         },
         "osd/hakuspace-osd": {
-          "bytes": 328559,
+          "bytes": 328330,
           "files": 61,
           "name": "HakuSpace OSD"
         },
         "overview/hakuspace-windows": {
-          "bytes": 346384,
+          "bytes": 346155,
           "files": 69,
           "name": "HakuSpace Window Navigator"
         },
         "powerMenu/hakuspace-power": {
-          "bytes": 733800,
+          "bytes": 733571,
           "files": 115,
           "name": "HakuSpace Power"
         },
         "preset/hakuspace-default": {
-          "bytes": 9085,
+          "bytes": 8856,
           "files": 5,
           "name": "HakuSpace"
         },
         "settings/hakuspace-settings": {
-          "bytes": 18959,
+          "bytes": 18730,
           "files": 5,
           "name": "HakuSpace"
         },
         "sidebar/hakuspace-sidebar": {
-          "bytes": 389753,
+          "bytes": 389524,
           "files": 69,
           "name": "HakuSpace Control Center"
         },
         "wallpaperPicker/hakuspace-wallpaper": {
-          "bytes": 567444,
+          "bytes": 567215,
           "files": 91,
           "name": "HakuSpace Wallpapers"
         }
@@ -2436,12 +2474,18 @@
       "accent": "#c75a2b",
       "author": "snowarch and iNiR contributors, Ryoku Team",
       "description": "Shima adapts iNiR's island panels as a modular subshell, with independently selectable bar, dock, Spotlight, desktop widgets, OSD, session screen, shortcuts sheet and password prompt.",
-      "downloadPauseReason": "Updated modular subshell awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "174ecdfb2f057045cdecc6d5e9477128877790c20b6c7b4375ef30c2a1da49d6",
+      "manifestSha256": "c0884cf2fb9938aa80d258454fa47dbf78a445257b199e25d437a765fb899d1d",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.03,
+          "gpuMB": 36.8,
+          "launchesPerMin": 81.0,
+          "pssMB": 97.0,
+          "wakeupsPerSec": 3.0
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Shima",
@@ -2449,292 +2493,292 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 13632254,
+          "bytes": 13632129,
           "files": 578,
           "name": "Shima"
         },
         "cheatsheet/iris-cheatsheet": {
-          "bytes": 12850316,
+          "bytes": 12850191,
           "files": 517,
           "name": "Shima"
         },
         "colorscheme/iris-angel": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Angel"
         },
         "colorscheme/iris-angel-light": {
-          "bytes": 539403,
+          "bytes": 539278,
           "files": 102,
           "name": "Angel Light"
         },
         "colorscheme/iris-ayu": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Ayu"
         },
         "colorscheme/iris-catppuccin-frappe": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Catppuccin Frappe"
         },
         "colorscheme/iris-catppuccin-latte": {
-          "bytes": 539403,
+          "bytes": 539278,
           "files": 102,
           "name": "Catppuccin Latte"
         },
         "colorscheme/iris-catppuccin-macchiato": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Catppuccin Macchiato"
         },
         "colorscheme/iris-catppuccin-mocha": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Catppuccin Mocha"
         },
         "colorscheme/iris-cobalt2": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Cobalt2"
         },
         "colorscheme/iris-crush-charm": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Crush Charm"
         },
         "colorscheme/iris-cursor": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Cursor"
         },
         "colorscheme/iris-dracula": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Dracula"
         },
         "colorscheme/iris-everforest": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Everforest"
         },
         "colorscheme/iris-fields-of-the-shire": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Fields of the Shire"
         },
         "colorscheme/iris-fields-of-the-shire-light": {
-          "bytes": 539403,
+          "bytes": 539278,
           "files": 102,
           "name": "Fields of the Shire Light"
         },
         "colorscheme/iris-flexoki": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Flexoki"
         },
         "colorscheme/iris-github-dark": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "GitHub Dark"
         },
         "colorscheme/iris-gruvbox-dark": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Gruvbox Dark"
         },
         "colorscheme/iris-gruvbox-material": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Gruvbox Material"
         },
         "colorscheme/iris-iris-ink": {
-          "bytes": 539403,
+          "bytes": 539278,
           "files": 102,
           "name": "iRiS Ink"
         },
         "colorscheme/iris-kanagawa": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Kanagawa"
         },
         "colorscheme/iris-kanagawa-dragon": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Kanagawa Dragon"
         },
         "colorscheme/iris-lucent-orng": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Lucent Orng"
         },
         "colorscheme/iris-material-black": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Material Black"
         },
         "colorscheme/iris-material-ocean": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Material Ocean"
         },
         "colorscheme/iris-matrix": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Matrix"
         },
         "colorscheme/iris-mercury": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Mercury"
         },
         "colorscheme/iris-monokai": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Monokai"
         },
         "colorscheme/iris-monokai-pro": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Monokai Pro"
         },
         "colorscheme/iris-nightowl": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Night Owl"
         },
         "colorscheme/iris-nord": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Nord"
         },
         "colorscheme/iris-one-dark": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "One Dark"
         },
         "colorscheme/iris-orng": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Orng"
         },
         "colorscheme/iris-osaka-jade": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Osaka Jade"
         },
         "colorscheme/iris-palenight": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Palenight"
         },
         "colorscheme/iris-regalia": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Regalia"
         },
         "colorscheme/iris-regalia-ivory": {
-          "bytes": 539403,
+          "bytes": 539278,
           "files": 102,
           "name": "Regalia Ivory"
         },
         "colorscheme/iris-rose-pine": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Rosé Pine"
         },
         "colorscheme/iris-sakura": {
-          "bytes": 539403,
+          "bytes": 539278,
           "files": 102,
           "name": "Sakura"
         },
         "colorscheme/iris-samurai": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Samurai"
         },
         "colorscheme/iris-solarized-dark": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Solarized Dark"
         },
         "colorscheme/iris-synthwave84": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Synthwave '84"
         },
         "colorscheme/iris-tokyo-night": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Tokyo Night"
         },
         "colorscheme/iris-vercel": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Vercel"
         },
         "colorscheme/iris-vesper": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Vesper"
         },
         "colorscheme/iris-vitesse-dark": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Vitesse Dark"
         },
         "colorscheme/iris-vitesse-light": {
-          "bytes": 539403,
+          "bytes": 539278,
           "files": 102,
           "name": "Vitesse Light"
         },
         "colorscheme/iris-zen-garden": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Zen Garden"
         },
         "colorscheme/iris-zenburn": {
-          "bytes": 539402,
+          "bytes": 539277,
           "files": 102,
           "name": "Zenburn"
         },
         "desktop": {
-          "bytes": 39563694,
+          "bytes": 39563025,
           "files": 1182,
           "name": "Shima"
         },
         "desktopWidgets/inir": {
-          "bytes": 14022108,
+          "bytes": 14021983,
           "files": 661,
           "name": "inir"
         },
         "dock/shima": {
-          "bytes": 12961700,
+          "bytes": 12961575,
           "files": 522,
           "name": "Shima"
         },
         "launcher/spotlight": {
-          "bytes": 12934392,
+          "bytes": 12934267,
           "files": 522,
           "name": "Spotlight"
         },
         "osd/iris-onscreendisplay": {
-          "bytes": 12850663,
+          "bytes": 12850538,
           "files": 517,
           "name": "Shima"
         },
         "polkit/iris-polkit": {
-          "bytes": 12849473,
+          "bytes": 12849348,
           "files": 517,
           "name": "Shima"
         },
         "powerMenu/iris-session": {
-          "bytes": 12850446,
+          "bytes": 12850321,
           "files": 517,
           "name": "Shima"
         },
         "preset/iris-default": {
-          "bytes": 539205,
+          "bytes": 539080,
           "files": 102,
           "name": "Shima"
         }
@@ -2965,12 +3009,18 @@
       "accent": "#c74637",
       "author": "feelyourwarmth",
       "description": "A configurable Ryoku bar with a paper-and-ink surface, movable modules, kanji workspaces, media and tray integration, quick settings, profiles, and an adaptive side rail.",
-      "downloadPauseReason": "karuma v2 migration awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "karuma",
       "manifest": "manifest.json",
-      "manifestSha256": "d76f5a8a5961bf92d6d12b65a6e4d8ed436ca1d0ffa28d022dfd4088d3360bd2",
+      "manifestSha256": "9f06c165b2d44f16e2011126dc458ded99a5cc35c8b9b0015687afa5a0ff15b2",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.23,
+          "gpuMB": -5.5,
+          "launchesPerMin": 191.0,
+          "pssMB": 375.3,
+          "wakeupsPerSec": 9.9
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Karuma",
@@ -2978,27 +3028,27 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 2007369,
+          "bytes": 2007224,
           "files": 33,
           "name": "Karuma"
         },
         "desktop": {
-          "bytes": 5228047,
+          "bytes": 5227903,
           "files": 60,
           "name": "Karuma"
         },
         "preset/karuma-default": {
-          "bytes": 11139,
+          "bytes": 10994,
           "files": 5,
           "name": "Karuma"
         },
         "settings/karuma-settings": {
-          "bytes": 22474,
+          "bytes": 22329,
           "files": 5,
           "name": "Karuma"
         },
         "sidebar/karuma-quick": {
-          "bytes": 1658038,
+          "bytes": 1657893,
           "files": 20,
           "name": "Karuma Quick Settings"
         }
@@ -3039,12 +3089,18 @@
       "accent": "#7aa2f7",
       "author": "rover, dodo986",
       "description": "A thin desktop frame with dedicated notches for media, workspaces, tray, controls, wallpaper, search, and session actions. The power notch and the wallpaper filmstrip are also selectable on their own as a power menu and a wallpaper picker.",
-      "downloadPauseReason": "lumania v2 migration awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "lumania",
       "manifest": "manifest.json",
-      "manifestSha256": "113a1c36570949607bce42865fda85228417ff3166bd5a9262117ec14b1f0d2b",
+      "manifestSha256": "4626dbf06da7de53a08004eda9f349745115d3882110659c05a9c798523530cc",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.07,
+          "gpuMB": 47.0,
+          "launchesPerMin": 0.0,
+          "pssMB": 20.8,
+          "wakeupsPerSec": 2.0
+        },
+        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Lumania",
@@ -3052,27 +3108,27 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 193021,
+          "bytes": 192876,
           "files": 24,
           "name": "Lumania"
         },
         "desktop": {
-          "bytes": 4713831,
+          "bytes": 4713687,
           "files": 45,
           "name": "Lumania"
         },
         "powerMenu/lumania-power": {
-          "bytes": 39802,
+          "bytes": 39657,
           "files": 10,
           "name": "Lumania Power Notch"
         },
         "preset/lumania-default": {
-          "bytes": 12731,
+          "bytes": 12586,
           "files": 5,
           "name": "Lumania"
         },
         "wallpaperPicker/lumania-wallpapers": {
-          "bytes": 57531,
+          "bytes": 57386,
           "files": 12,
           "name": "Lumania Filmstrip"
         }
@@ -3115,12 +3171,18 @@
       "accent": "#a77ef5",
       "author": "t4lentles5 (Omar Obregon), Ryoku Team",
       "description": "Based on Minflair by t4lentles5 (https://github.com/t4lentles5/minflair). Two bar styles: Convex, an organic curved frame, and Island, a floating pill that grows into its panels, plus a gaming bar for game mode. The dashboard, music, calendar, system usage, notification center, screen capture and control center unfold from the bar. Its launcher, clipboard, wallpaper carousel, power menu, control center, keybind sheet, lock screen, notification banner, OSD and recording pill are each offered on their own, and its settings window and Pomodoro come with the full subshell. Colours follow Ryoku's palette; compositor, wallpaper and system work goes through Ryoku.",
-      "downloadPauseReason": "New port awaiting native acceptance in the Hyperion lab, resource measurement and owner sign-off.",
-      "downloadPaused": true,
       "id": "minflair",
       "manifest": "manifest.json",
-      "manifestSha256": "afad753f1a42e6338f4554a2a184c5199b51fe22fda548c72a958bb76f2068ae",
+      "manifestSha256": "1766e7f36e8bd03e2cdd679221989c6347a21e650ab28de4f2bf135309496e5b",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 1.03,
+          "gpuMB": 156.2,
+          "launchesPerMin": 0.0,
+          "pssMB": 61.2,
+          "wakeupsPerSec": 145.3
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Minflair",
@@ -3128,82 +3190,82 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 918394,
+          "bytes": 918250,
           "files": 328,
           "name": "Minflair"
         },
         "cheatsheet/minflair-keybindscheatsheet": {
-          "bytes": 285812,
+          "bytes": 285668,
           "files": 164,
           "name": "Minflair Keybinds"
         },
         "clipboard/minflair-clipboard": {
-          "bytes": 296635,
+          "bytes": 296491,
           "files": 163,
           "name": "Minflair Clipboard"
         },
         "colorscheme/minflair-default": {
-          "bytes": 116267,
+          "bytes": 116123,
           "files": 116,
           "name": "Default"
         },
         "colorscheme/minflair-default-light": {
-          "bytes": 116268,
+          "bytes": 116124,
           "files": 116,
           "name": "Default Light"
         },
         "desktop": {
-          "bytes": 2221838,
+          "bytes": 2221694,
           "files": 395,
           "name": "Minflair"
         },
         "launcher/minflair-launcher": {
-          "bytes": 315599,
+          "bytes": 315455,
           "files": 169,
           "name": "Minflair Launcher"
         },
         "lockscreen/minflair-lockscreen": {
-          "bytes": 274652,
+          "bytes": 274508,
           "files": 153,
           "name": "Minflair Lock"
         },
         "notification/minflair-notifications": {
-          "bytes": 245236,
+          "bytes": 245092,
           "files": 149,
           "name": "Minflair Notification"
         },
         "osd/minflair-osd": {
-          "bytes": 239536,
+          "bytes": 239392,
           "files": 144,
           "name": "Minflair OSD"
         },
         "powerMenu/minflair-powermenu": {
-          "bytes": 277097,
+          "bytes": 276953,
           "files": 160,
           "name": "Minflair Power"
         },
         "preset/minflair-default": {
-          "bytes": 116614,
+          "bytes": 116470,
           "files": 116,
           "name": "Minflair"
         },
         "recording/minflair-recording": {
-          "bytes": 240008,
+          "bytes": 239864,
           "files": 145,
           "name": "Minflair Recording"
         },
         "settings/minflair-settings": {
-          "bytes": 121221,
+          "bytes": 121077,
           "files": 116,
           "name": "Minflair"
         },
         "sidebar/minflair-controlcenter": {
-          "bytes": 333651,
+          "bytes": 333507,
           "files": 168,
           "name": "Minflair Control Center"
         },
         "wallpaperPicker/minflair-wallpaperselector": {
-          "bytes": 294531,
+          "bytes": 294387,
           "files": 163,
           "name": "Minflair Wallpapers"
         }
@@ -3280,12 +3342,18 @@
       "accent": "#c75a2b",
       "author": "37signals LLC and Omarchy contributors, Noctalia contributors, Ryoku Team",
       "description": "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own.",
-      "downloadPauseReason": "Updated modular subshell awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "nomarchy",
       "manifest": "manifest.json",
-      "manifestSha256": "e55f508e98fbaae29431be9506ad5dedfab20714488cb27f062192e0cb9ee8bc",
+      "manifestSha256": "719e9ed0048ed677d8df0991eee2416a8c7421671e114bfa7bd360d644fe2760",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.02,
+          "gpuMB": -16.0,
+          "launchesPerMin": 8.0,
+          "pssMB": 81.0,
+          "wakeupsPerSec": 1.0
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Nomarchy",
@@ -3293,147 +3361,147 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 3430967,
+          "bytes": 3430842,
           "files": 357,
           "name": "Nomarchy"
         },
         "colorscheme/nomarchy-catppuccin": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Catppuccin"
         },
         "colorscheme/nomarchy-catppuccin-latte": {
-          "bytes": 41875,
+          "bytes": 41750,
           "files": 35,
           "name": "Catppuccin Latte"
         },
         "colorscheme/nomarchy-ethereal": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Ethereal"
         },
         "colorscheme/nomarchy-everforest": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Everforest"
         },
         "colorscheme/nomarchy-flexoki-light": {
-          "bytes": 41875,
+          "bytes": 41750,
           "files": 35,
           "name": "Flexoki Light"
         },
         "colorscheme/nomarchy-gruvbox": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Gruvbox"
         },
         "colorscheme/nomarchy-hackerman": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Hackerman"
         },
         "colorscheme/nomarchy-kanagawa": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Kanagawa"
         },
         "colorscheme/nomarchy-last-horizon": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Last Horizon"
         },
         "colorscheme/nomarchy-lumon": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Lumon"
         },
         "colorscheme/nomarchy-lupine": {
-          "bytes": 41875,
+          "bytes": 41750,
           "files": 35,
           "name": "Lupine"
         },
         "colorscheme/nomarchy-matte-black": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Matte Black"
         },
         "colorscheme/nomarchy-miasma": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Miasma"
         },
         "colorscheme/nomarchy-nord": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Nord"
         },
         "colorscheme/nomarchy-osaka-jade": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Osaka Jade"
         },
         "colorscheme/nomarchy-retro-82": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Retro 82"
         },
         "colorscheme/nomarchy-ristretto": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Ristretto"
         },
         "colorscheme/nomarchy-rose-pine": {
-          "bytes": 41875,
+          "bytes": 41750,
           "files": 35,
           "name": "Rose Pine"
         },
         "colorscheme/nomarchy-solitude": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Solitude"
         },
         "colorscheme/nomarchy-tokyo-night": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Tokyo Night"
         },
         "colorscheme/nomarchy-vantablack": {
-          "bytes": 41874,
+          "bytes": 41749,
           "files": 35,
           "name": "Vantablack"
         },
         "colorscheme/nomarchy-white": {
-          "bytes": 41875,
+          "bytes": 41750,
           "files": 35,
           "name": "White"
         },
         "desktop": {
-          "bytes": 23762244,
+          "bytes": 23761603,
           "files": 447,
           "name": "Nomarchy"
         },
         "launcher/nomarchy": {
-          "bytes": 1841347,
+          "bytes": 1841222,
           "files": 188,
           "name": "Nomarchy"
         },
         "notification/nomarchy-notifications": {
-          "bytes": 181334,
+          "bytes": 181209,
           "files": 54,
           "name": "Nomarchy"
         },
         "osd/nomarchy-osd": {
-          "bytes": 165853,
+          "bytes": 165728,
           "files": 56,
           "name": "Nomarchy"
         },
         "powerMenu/nomarchy-system": {
-          "bytes": 1840727,
+          "bytes": 1840602,
           "files": 187,
           "name": "Nomarchy"
         },
         "preset/nomarchy-default": {
-          "bytes": 41630,
+          "bytes": 41505,
           "files": 35,
           "name": "Nomarchy"
         }
@@ -3504,12 +3572,18 @@
       "accent": "#9aa7e8",
       "author": "aethctl",
       "description": "A motion-led top bar built around a live trajectory, adaptive media core, workspace satellites, native tray, and docked system popouts.",
-      "downloadPauseReason": "orbit v2 migration awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "orbit",
       "manifest": "manifest.json",
-      "manifestSha256": "bdf2945d6920cfba098ef5e515f7447fdd63d6a57c63b53451b11c1b704e4242",
+      "manifestSha256": "be100e03aec579323001d870f2df49d1c0a79898c68c64f4a10bb5bc74bd27b5",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 4.12,
+          "gpuMB": 27.7,
+          "launchesPerMin": 0.0,
+          "pssMB": -2.5,
+          "wakeupsPerSec": 733.0
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Orbit",
@@ -3517,17 +3591,17 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 151928,
+          "bytes": 151783,
           "files": 18,
           "name": "Orbit"
         },
         "desktop": {
-          "bytes": 3178706,
+          "bytes": 3178562,
           "files": 28,
           "name": "Orbit"
         },
         "preset/orbit-default": {
-          "bytes": 41512,
+          "bytes": 41367,
           "files": 5,
           "name": "Orbit"
         }
@@ -3562,184 +3636,190 @@
       "accent": "#ffb3ae",
       "author": "Axenide",
       "description": "Based on Ambxst by Axenide (https://github.com/Axenide/Ambxst). One unified panel per screen: the bar with its workspaces, tray, clock and pomodoro, the island that morphs into the launcher, dashboard and tools, and the dock, in Ambxst's gradient and halftone styles over Ryoku's palette. Its bar works on its own beside other designs, and its parts can be picked one by one.",
-      "downloadPauseReason": "0xta is being ported part by part; its preview is a placeholder until a native capture, and it waits for native checks, resource measurements and owner acceptance.",
-      "downloadPaused": true,
       "id": "oxta",
       "manifest": "manifest.json",
-      "manifestSha256": "a92066a210a998897eca23171c0efa8bc5d262c13d17a57ed0bdee8e0f2fec8c",
+      "manifestSha256": "6245593592d8b9b38a15d34a1e5140b27aa1ec280953b6815bfe0d634d10738c",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.73,
+          "gpuMB": 127.8,
+          "launchesPerMin": 0.0,
+          "pssMB": 62.9,
+          "wakeupsPerSec": 102.0
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "0xta",
       "official": true,
       "parts": {
         "bar": {
-          "bytes": 2968472,
+          "bytes": 2968262,
           "files": 205,
           "name": "0xta"
         },
         "clipboard/oxta-clipboard": {
-          "bytes": 1742007,
+          "bytes": 1741797,
           "files": 97,
           "name": "0xta Clipboard"
         },
         "colorscheme/oxta-ayu": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Ayu"
         },
         "colorscheme/oxta-catppuccin": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Catppuccin"
         },
         "colorscheme/oxta-everforest": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Everforest"
         },
         "colorscheme/oxta-github": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "GitHub"
         },
         "colorscheme/oxta-gruvbox": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Gruvbox"
         },
         "colorscheme/oxta-kanagawa": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Kanagawa"
         },
         "colorscheme/oxta-nord": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Nord"
         },
         "colorscheme/oxta-paradise": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Paradise"
         },
         "colorscheme/oxta-posterpole": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Posterpole"
         },
         "colorscheme/oxta-rose-pine": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Rose Pine"
         },
         "colorscheme/oxta-tokyonight": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Tokyonight"
         },
         "colorscheme/oxta-yoru": {
-          "bytes": 212964,
+          "bytes": 212754,
           "files": 9,
           "name": "Yoru"
         },
         "desktop": {
-          "bytes": 4114328,
+          "bytes": 4114118,
           "files": 475,
           "name": "0xta"
         },
         "dock/oxta-dock": {
-          "bytes": 1113519,
+          "bytes": 1113309,
           "files": 88,
           "name": "0xta Dock"
         },
         "launcher/oxta-launcher": {
-          "bytes": 1741533,
+          "bytes": 1741323,
           "files": 96,
           "name": "0xta Launcher"
         },
         "lockscreen/oxta-lockscreen": {
-          "bytes": 1143429,
+          "bytes": 1143219,
           "files": 92,
           "name": "0xta lock screen"
         },
         "notification/oxta-notification": {
-          "bytes": 1094720,
+          "bytes": 1094510,
           "files": 83,
           "name": "0xta notifications"
         },
         "osd/oxta-osd": {
-          "bytes": 1079747,
+          "bytes": 1079537,
           "files": 80,
           "name": "0xta OSD"
         },
         "overview/oxta-overview": {
-          "bytes": 1183791,
+          "bytes": 1183581,
           "files": 90,
           "name": "0xta Overview"
         },
         "powerMenu/oxta-powermenu": {
-          "bytes": 1079156,
+          "bytes": 1078946,
           "files": 81,
           "name": "0xta Power Menu"
         },
         "preset/oxta-caelestiax": {
-          "bytes": 231068,
+          "bytes": 230858,
           "files": 9,
           "name": "Caelestiax"
         },
         "preset/oxta-default": {
-          "bytes": 231093,
+          "bytes": 230883,
           "files": 9,
           "name": "0xta Default"
         },
         "preset/oxta-dotsquared": {
-          "bytes": 231436,
+          "bytes": 231226,
           "files": 9,
           "name": "Dotsquared"
         },
         "preset/oxta-frutiger-aero": {
-          "bytes": 233488,
+          "bytes": 233278,
           "files": 9,
           "name": "Frutiger Aero"
         },
         "preset/oxta-frutiger-aqua": {
-          "bytes": 234804,
+          "bytes": 234594,
           "files": 9,
           "name": "Frutiger Aqua"
         },
         "preset/oxta-gnome": {
-          "bytes": 231245,
+          "bytes": 231035,
           "files": 9,
           "name": "GNOME"
         },
         "preset/oxta-liquid-glass": {
-          "bytes": 232747,
+          "bytes": 232537,
           "files": 9,
           "name": "Liquid Glass"
         },
         "preset/oxta-manga": {
-          "bytes": 231259,
+          "bytes": 231049,
           "files": 9,
           "name": "Manga"
         },
         "preset/oxta-retro": {
-          "bytes": 231268,
+          "bytes": 231058,
           "files": 9,
           "name": "Retro"
         },
         "settings/oxta-settings": {
-          "bytes": 230886,
+          "bytes": 230676,
           "files": 9,
           "name": "0xta"
         },
         "sidebar/oxta-widgets": {
-          "bytes": 1270919,
+          "bytes": 1270709,
           "files": 110,
           "name": "0xta widgets"
         },
         "wallpaperPicker/oxta-wallpapers": {
-          "bytes": 1157106,
+          "bytes": 1156896,
           "files": 81,
           "name": "0xta wallpapers"
         }
@@ -3827,12 +3907,18 @@
       "accent": "#cba6f7",
       "author": "ilyamiro, Ryoku Team",
       "description": "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own.",
-      "downloadPauseReason": "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance.",
-      "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "0de5c362f43f2e3d31ea8bc76cfebbb38a8fc38251b3a3eabeac7b3316f8a163",
+      "manifestSha256": "b459899462517c876d25433f2dc8ee6bdebd212c548ea10f7c0b1461e007d928",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 5.58,
+          "gpuMB": -2.0,
+          "launchesPerMin": 0.0,
+          "pssMB": 75.6,
+          "wakeupsPerSec": 708.9
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Python",
@@ -3840,522 +3926,522 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 9215594,
+          "bytes": 9215448,
           "files": 314,
           "name": "Python"
         },
         "colorscheme/python-alexandrite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Alexandrite"
         },
         "colorscheme/python-amber": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Amber"
         },
         "colorscheme/python-amethyst": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Amethyst"
         },
         "colorscheme/python-ametrine": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Ametrine"
         },
         "colorscheme/python-andromeda": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Andromeda"
         },
         "colorscheme/python-aquamarine": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Aquamarine"
         },
         "colorscheme/python-aventurine": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Aventurine"
         },
         "colorscheme/python-ayu-dark": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Ayu Dark"
         },
         "colorscheme/python-ayu-mirage": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Ayu Mirage"
         },
         "colorscheme/python-benitoite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Benitoite"
         },
         "colorscheme/python-beryl": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Beryl"
         },
         "colorscheme/python-bloodstone": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Bloodstone"
         },
         "colorscheme/python-bronze": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Bronze"
         },
         "colorscheme/python-carbonfox": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Carbonfox"
         },
         "colorscheme/python-carnelian": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Carnelian"
         },
         "colorscheme/python-charoite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Charoite"
         },
         "colorscheme/python-chrysocolla": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Chrysocolla"
         },
         "colorscheme/python-citrine": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Citrine"
         },
         "colorscheme/python-cobalt2": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Cobalt2"
         },
         "colorscheme/python-copper": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Copper"
         },
         "colorscheme/python-coral": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Coral"
         },
         "colorscheme/python-cyberpunk": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Cyberpunk"
         },
         "colorscheme/python-dracula": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Dracula"
         },
         "colorscheme/python-duskfox": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Duskfox"
         },
         "colorscheme/python-emerald": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Emerald"
         },
         "colorscheme/python-espresso": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Espresso"
         },
         "colorscheme/python-everforest": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Everforest"
         },
         "colorscheme/python-flexoki-dark": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Flexoki Dark"
         },
         "colorscheme/python-flexoki-light": {
-          "bytes": 2919216,
+          "bytes": 2919070,
           "files": 66,
           "name": "Flexoki Light"
         },
         "colorscheme/python-frappe": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Frappe"
         },
         "colorscheme/python-garnet": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Garnet"
         },
         "colorscheme/python-github-dark": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "GitHub Dark"
         },
         "colorscheme/python-github-light": {
-          "bytes": 2919216,
+          "bytes": 2919070,
           "files": 66,
           "name": "GitHub Light"
         },
         "colorscheme/python-gruvbox": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Gruvbox"
         },
         "colorscheme/python-heliodor": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Heliodor"
         },
         "colorscheme/python-hematite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Hematite"
         },
         "colorscheme/python-horizon": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Horizon"
         },
         "colorscheme/python-iolite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Iolite"
         },
         "colorscheme/python-jade": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Jade"
         },
         "colorscheme/python-jasper": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Jasper"
         },
         "colorscheme/python-kanagawa": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Kanagawa"
         },
         "colorscheme/python-kanagawa-dragon": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Kanagawa Dragon"
         },
         "colorscheme/python-kunzite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Kunzite"
         },
         "colorscheme/python-lapis": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Lapis"
         },
         "colorscheme/python-larimar": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Larimar"
         },
         "colorscheme/python-latte": {
-          "bytes": 2919216,
+          "bytes": 2919070,
           "files": 66,
           "name": "Latte"
         },
         "colorscheme/python-macchiato": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Macchiato"
         },
         "colorscheme/python-malachite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Malachite"
         },
         "colorscheme/python-mariana": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Mariana"
         },
         "colorscheme/python-material-darker": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Material Darker"
         },
         "colorscheme/python-material-ocean": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Material Ocean"
         },
         "colorscheme/python-mocha": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Mocha"
         },
         "colorscheme/python-monokai": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Monokai"
         },
         "colorscheme/python-moonstone": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Moonstone"
         },
         "colorscheme/python-morganite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Morganite"
         },
         "colorscheme/python-night-owl": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Night Owl"
         },
         "colorscheme/python-nord": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Nord"
         },
         "colorscheme/python-obsidian": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Obsidian"
         },
         "colorscheme/python-one-dark": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "One Dark"
         },
         "colorscheme/python-onyx": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Onyx"
         },
         "colorscheme/python-opal": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Opal"
         },
         "colorscheme/python-palenight": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Palenight"
         },
         "colorscheme/python-panda": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Panda"
         },
         "colorscheme/python-papercolor-light": {
-          "bytes": 2919216,
+          "bytes": 2919070,
           "files": 66,
           "name": "PaperColor Light"
         },
         "colorscheme/python-pearl": {
-          "bytes": 2919216,
+          "bytes": 2919070,
           "files": 66,
           "name": "Pearl"
         },
         "colorscheme/python-peridot": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Peridot"
         },
         "colorscheme/python-platinum": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Platinum"
         },
         "colorscheme/python-poimandres": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Poimandres"
         },
         "colorscheme/python-pyrite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Pyrite"
         },
         "colorscheme/python-quartz": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Quartz"
         },
         "colorscheme/python-rhodochrosite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Rhodochrosite"
         },
         "colorscheme/python-rhodonite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Rhodonite"
         },
         "colorscheme/python-rose-pine": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Rose Pine"
         },
         "colorscheme/python-rose-pine-dawn": {
-          "bytes": 2919216,
+          "bytes": 2919070,
           "files": 66,
           "name": "Rose Pine Dawn"
         },
         "colorscheme/python-rose-pine-moon": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Rose Pine Moon"
         },
         "colorscheme/python-ruby": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Ruby"
         },
         "colorscheme/python-sapphire": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Sapphire"
         },
         "colorscheme/python-shades-of-purple": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Shades of Purple"
         },
         "colorscheme/python-solarized": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Solarized"
         },
         "colorscheme/python-sphene": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Sphene"
         },
         "colorscheme/python-spinel": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Spinel"
         },
         "colorscheme/python-sugilite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Sugilite"
         },
         "colorscheme/python-sunburst": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Sunburst"
         },
         "colorscheme/python-sunstone": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Sunstone"
         },
         "colorscheme/python-synthwave-84": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "SynthWave '84"
         },
         "colorscheme/python-tanzanite": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Tanzanite"
         },
         "colorscheme/python-titanium": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Titanium"
         },
         "colorscheme/python-tokyo": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Tokyo"
         },
         "colorscheme/python-tokyo-storm": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Tokyo Storm"
         },
         "colorscheme/python-topaz": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Topaz"
         },
         "colorscheme/python-tourmaline": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Tourmaline"
         },
         "colorscheme/python-turquoise": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Turquoise"
         },
         "colorscheme/python-vesper": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Vesper"
         },
         "colorscheme/python-zircon": {
-          "bytes": 2919215,
+          "bytes": 2919069,
           "files": 66,
           "name": "Zircon"
         },
         "desktop": {
-          "bytes": 27064748,
+          "bytes": 27064137,
           "files": 690,
           "name": "Python"
         },
         "desktopWidgets/python": {
-          "bytes": 9381718,
+          "bytes": 9381572,
           "files": 389,
           "name": "python"
         },
         "dock/python": {
-          "bytes": 9042838,
+          "bytes": 9042692,
           "files": 306,
           "name": "Python"
         },
         "launcher/python": {
-          "bytes": 9133700,
+          "bytes": 9133554,
           "files": 312,
           "name": "Python"
         },
         "notification/python-notifications": {
-          "bytes": 9045915,
+          "bytes": 9045769,
           "files": 307,
           "name": "Python"
         },
         "osd/python-osd": {
-          "bytes": 9044940,
+          "bytes": 9044794,
           "files": 307,
           "name": "Python"
         },
         "polkit/python-polkit": {
-          "bytes": 9050925,
+          "bytes": 9050779,
           "files": 309,
           "name": "Python"
         },
         "preset/python-default": {
-          "bytes": 2919016,
+          "bytes": 2918870,
           "files": 66,
           "name": "Python"
         },
         "sidebar/python-syspanel": {
-          "bytes": 9044519,
+          "bytes": 9044373,
           "files": 307,
           "name": "Python"
         }
@@ -4586,12 +4672,18 @@
       "accent": "#c4746e",
       "author": "HANCORE-linux, Ryoku Team",
       "description": "Quickshell Rise's configurable horizontal bar, with five forms, draggable widgets, panels, plugin slots, and its own settings window on Ryoku's platform services. Its image picker is also selectable on its own as a wallpaper picker.",
-      "downloadPauseReason": "qsbar v2 migration awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "qsbar",
       "manifest": "manifest.json",
-      "manifestSha256": "423811421016dae917503b192c16584152b7487f88994e0dcf2a54310945fea8",
+      "manifestSha256": "45bd307de81b2caa2cda64ea3940098993eeaed2f4c017e777c7342264018b67",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.8,
+          "gpuMB": 27.8,
+          "launchesPerMin": 531.0,
+          "pssMB": 451.6,
+          "wakeupsPerSec": 76.3
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "QS Bar",
@@ -4599,22 +4691,22 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 1445516,
+          "bytes": 1445371,
           "files": 129,
           "name": "QS Bar"
         },
         "desktop": {
-          "bytes": 4894314,
+          "bytes": 4893819,
           "files": 162,
           "name": "QS Bar"
         },
         "preset/qsbar-default": {
-          "bytes": 15349,
+          "bytes": 15204,
           "files": 5,
           "name": "QS Bar"
         },
         "wallpaperPicker/qsbar-picker": {
-          "bytes": 132874,
+          "bytes": 132729,
           "files": 13,
           "name": "QS Bar Picker"
         }
@@ -4650,12 +4742,18 @@
       "accent": "#5b9bff",
       "author": "feelyourwarmth",
       "description": "Ricelin is a modern pill-style bar focused on clean visuals, smooth animations, dynamic theming, and extensive customization. It integrates with Ryoku and supports dynamic colors.",
-      "downloadPauseReason": "ricelin v2 migration awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "ricelin",
       "manifest": "manifest.json",
-      "manifestSha256": "511d2e88cb518a7780709f12d2d348a76d386531962ce07f170e3a6c54077f09",
+      "manifestSha256": "ff843b67709852e9a953ae659434b69290bf8a0a37e9e10c9d39dc233d473e37",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.08,
+          "gpuMB": 36.2,
+          "launchesPerMin": 67.0,
+          "pssMB": 23.0,
+          "wakeupsPerSec": 3.7
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Ricelin",
@@ -4663,57 +4761,57 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 740579,
+          "bytes": 740434,
           "files": 74,
           "name": "Ricelin"
         },
         "cheatsheet/ricelin-keybinds": {
-          "bytes": 732220,
+          "bytes": 732075,
           "files": 74,
           "name": "Ricelin Keybinds"
         },
         "clipboard/ricelin-clipboard": {
-          "bytes": 732232,
+          "bytes": 732087,
           "files": 74,
           "name": "Ricelin Clipboard"
         },
         "desktop": {
-          "bytes": 3892572,
+          "bytes": 3892428,
           "files": 112,
           "name": "Ricelin"
         },
         "launcher/ricelin": {
-          "bytes": 165450,
+          "bytes": 165305,
           "files": 37,
           "name": "Ricelin Search"
         },
         "notification/ricelin-toast": {
-          "bytes": 136885,
+          "bytes": 136740,
           "files": 31,
           "name": "Ricelin Toasts"
         },
         "osd/ricelin-osd": {
-          "bytes": 141318,
+          "bytes": 141173,
           "files": 31,
           "name": "Ricelin Flash"
         },
         "powerMenu/ricelin-power": {
-          "bytes": 732229,
+          "bytes": 732084,
           "files": 74,
           "name": "Ricelin Power"
         },
         "preset/ricelin-default": {
-          "bytes": 17709,
+          "bytes": 17564,
           "files": 5,
           "name": "Ricelin"
         },
         "settings/ricelin-settings": {
-          "bytes": 23756,
+          "bytes": 23611,
           "files": 5,
           "name": "Ricelin"
         },
         "wallpaperPicker/ricelin-wallpaper": {
-          "bytes": 732219,
+          "bytes": 732074,
           "files": 74,
           "name": "Ricelin Wallpaper Strip"
         }
@@ -4772,12 +4870,18 @@
       "accent": "#d58b73",
       "author": "aethctl",
       "description": "A Matugen-aware Ryoku bar style that expands into a full left command rail on empty or floating-only workspaces and collapses into a three-pill top bar when tiled windows appear.",
-      "downloadPauseReason": "sukunabikona v2 migration awaits fresh resource measurements and owner testing.",
-      "downloadPaused": true,
       "id": "sukunabikona",
       "manifest": "manifest.json",
-      "manifestSha256": "e94ababa6142a192934bb918ce1adc59ab005bfd72a41ea0ff821ea4a97c3c07",
+      "manifestSha256": "dc596ad2a214e119ab76972d2240f0dd3811d15b06d15ce66d0bd56c32ee7489",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.62,
+          "gpuMB": 6.9,
+          "launchesPerMin": 0.0,
+          "pssMB": 49.5,
+          "wakeupsPerSec": 17.7
+        },
+        "resourceTier": "heavy",
         "standaloneBar": true
       },
       "name": "Sukunabikona",
@@ -4785,17 +4889,17 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 99647,
+          "bytes": 99502,
           "files": 6,
           "name": "Sukunabikona"
         },
         "desktop": {
-          "bytes": 2957601,
+          "bytes": 2957457,
           "files": 15,
           "name": "Sukunabikona"
         },
         "preset/sukunabikona-default": {
-          "bytes": 43724,
+          "bytes": 43579,
           "files": 5,
           "name": "Sukunabikona"
         }
@@ -4830,12 +4934,18 @@
       "accent": "#a2c9fd",
       "author": "Blapples, dodo986, Ryoku Team",
       "description": "Tansu brings SekaiPop's keycap desktop to Ryoku as separate parts: the bar with its equalizer pad and visualizers, the phone app drawer, the dock, the lock screen, notification cards, the volume plate, the password prompt, the overview board, the shortcut board, the recording pill, the power rail, the wallpaper phone and the desktop widgets. The complete subshell adds the phone itself: quick controls, notifications, media and lyrics, wallpapers and Tansu's settings.",
-      "downloadPauseReason": "Tansu 3 re-adopts SekaiPop's current release with every part offered separately; it awaits fresh resource measurements, new captures and owner testing.",
-      "downloadPaused": true,
       "id": "tansu",
       "manifest": "manifest.json",
-      "manifestSha256": "2448a1ffb071b7528f04547bbd0e37ace87dc8a7c5f36c2395382fc71c41db19",
+      "manifestSha256": "5734777667ef4716f85d4b007fef0631b765d24b6cad4e719dcd2dd23427452c",
       "metadata": {
+        "resourceDelta": {
+          "cpuPct": 0.0,
+          "gpuMB": -8.0,
+          "launchesPerMin": 0.0,
+          "pssMB": 0.8,
+          "wakeupsPerSec": 0.3
+        },
+        "resourceTier": "light",
         "standaloneBar": true
       },
       "name": "Tansu",
@@ -4843,87 +4953,87 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 4266633,
+          "bytes": 4266445,
           "files": 1880,
           "name": "Tansu"
         },
         "cheatsheet/tansu-cheatsheet": {
-          "bytes": 3665743,
+          "bytes": 3665555,
           "files": 1804,
           "name": "Tansu Cheatsheet"
         },
         "colorscheme/tansu-monochrome": {
-          "bytes": 142232,
+          "bytes": 142044,
           "files": 36,
           "name": "Tansu Monochrome"
         },
         "desktop": {
-          "bytes": 47201303,
+          "bytes": 47200582,
           "files": 2228,
           "name": "Tansu"
         },
         "desktopWidgets/tansu-widgets": {
-          "bytes": 4584797,
+          "bytes": 4584609,
           "files": 1863,
           "name": "Tansu Widgets"
         },
         "dock/tansu-dock": {
-          "bytes": 3967253,
+          "bytes": 3967065,
           "files": 1835,
           "name": "Tansu Dock"
         },
         "launcher/tansu-phone": {
-          "bytes": 3981832,
+          "bytes": 3981644,
           "files": 1830,
           "name": "Tansu Phone"
         },
         "lockscreen/tansu-lock": {
-          "bytes": 3690590,
+          "bytes": 3690402,
           "files": 1808,
           "name": "Tansu Lock Screen"
         },
         "notification/tansu-notification": {
-          "bytes": 3599928,
+          "bytes": 3599740,
           "files": 1803,
           "name": "Tansu Notifications"
         },
         "osd/tansu-osd": {
-          "bytes": 3595017,
+          "bytes": 3594829,
           "files": 1803,
           "name": "Tansu OSD"
         },
         "overview/tansu-overview": {
-          "bytes": 955812,
+          "bytes": 955624,
           "files": 131,
           "name": "Tansu Overview"
         },
         "polkit/tansu-polkit": {
-          "bytes": 3580752,
+          "bytes": 3580564,
           "files": 1799,
           "name": "Tansu Password Prompt"
         },
         "powerMenu/tansu-power": {
-          "bytes": 3604923,
+          "bytes": 3604735,
           "files": 1800,
           "name": "Tansu Power Rail"
         },
         "preset/tansu-default": {
-          "bytes": 141817,
+          "bytes": 141629,
           "files": 36,
           "name": "Tansu"
         },
         "recording/tansu-recording": {
-          "bytes": 3564887,
+          "bytes": 3564699,
           "files": 1798,
           "name": "Tansu Recording Pill"
         },
         "settings/tansu-settings": {
-          "bytes": 149982,
+          "bytes": 149794,
           "files": 36,
           "name": "Tansu"
         },
         "wallpaperPicker/tansu-wallpapers": {
-          "bytes": 4217018,
+          "bytes": 4216830,
           "files": 1855,
           "name": "Tansu Wallpapers"
         }

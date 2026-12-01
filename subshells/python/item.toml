@@ -14,8 +14,6 @@ official = true
 
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/quick-actions.png", "screenshots/subshell/launcher.png", "screenshots/subshell/settings.png"]
 
-downloadPaused = true
-downloadPauseReason = "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance."
 
 [shell]
 entry = "qml/Scene.qml"

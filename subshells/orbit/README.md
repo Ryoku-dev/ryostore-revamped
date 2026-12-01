@@ -51,11 +51,11 @@ native crops and capture JSON with the wallpaper hash, palette command, state,
 layer snapshots and artifact/log paths. No compositing or retouching is used;
 WebP encoding is lossless. The private bus intentionally has no system services:
 network/Bluetooth/audio can be unavailable, and those pictures do not certify
-hardware integration. Downloads remain paused for fresh resource measurements
-and owner testing. Existing measurements have not been relabelled.
+hardware integration. Downloads are open: the item was measured at its current
+version in the Hyperion lab on 2026-12-01 (`measurements/orbit.json`).
 
 The packed-install check uses the real Store backend with a generated catalogue
-only in scratch. It verifies paused downloads are rejected, inactive source stays
+only in scratch. It verifies inactive source stays
 packed, selected components preserve other choices, payload hashes match, and
 removal preserves unrelated settings:
 

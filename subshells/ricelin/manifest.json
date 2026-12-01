@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "d61584a2aca33185e213ab8841ed458922ab34249f28aabf4fd6611433d1c6f4",
-      "size": 7728,
+      "sha256": "129c95336c9f07e683fd166690822291ef2f562961d3d1f359006b3bd0c0ac50",
+      "size": 7704,
       "source": "README.md"
     },
     {
@@ -62,8 +62,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "b296e5d8cd4498e2ec29334b99b2992ec25e6b92324275f0a356fa9a56603a5b",
-      "size": 1692,
+      "sha256": "dc49bb6a408cfecdd45fa180935544bc17e9984c35e77c6d389198d6719982f3",
+      "size": 1571,
       "source": "item.toml"
     },
     {
@@ -886,8 +886,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "44b89f880e113ebe966ed5f31c95b0c76a901bae8e0bca83771dabc96711b406",
-      "size": 3188,
+      "sha256": "b2b90a97a0926a0a50ab41d5c00d657b1f7914f452e6b820c870c4290cf32f08",
+      "size": 3189,
       "source": "tests/test_components.py"
     },
     {
@@ -902,7 +902,7 @@
   "id": "ricelin",
   "parts": {
     "bar": {
-      "bytes": 740579,
+      "bytes": 740434,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",
@@ -977,7 +977,7 @@
       ]
     },
     "cheatsheet/ricelin-keybinds": {
-      "bytes": 732220,
+      "bytes": 732075,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",
@@ -1052,7 +1052,7 @@
       ]
     },
     "clipboard/ricelin-clipboard": {
-      "bytes": 732232,
+      "bytes": 732087,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",
@@ -1127,7 +1127,7 @@
       ]
     },
     "core": {
-      "bytes": 17400,
+      "bytes": 17255,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1136,7 +1136,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3892572,
+      "bytes": 3892428,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1249,7 +1249,7 @@
       ]
     },
     "launcher/ricelin": {
-      "bytes": 165450,
+      "bytes": 165305,
       "files": [
         "qml/GlyphIcon.qml",
         "qml/PillSurface.qml",
@@ -1287,7 +1287,7 @@
       ]
     },
     "notification/ricelin-toast": {
-      "bytes": 136885,
+      "bytes": 136740,
       "files": [
         "qml/PillCard.qml",
         "qml/Singletons/Backlight.qml",
@@ -1319,7 +1319,7 @@
       ]
     },
     "osd/ricelin-osd": {
-      "bytes": 141318,
+      "bytes": 141173,
       "files": [
         "qml/GlyphIcon.qml",
         "qml/PillCard.qml",
@@ -1351,7 +1351,7 @@
       ]
     },
     "powerMenu/ricelin-power": {
-      "bytes": 732229,
+      "bytes": 732084,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",
@@ -1426,19 +1426,19 @@
       ]
     },
     "preset/ricelin-default": {
-      "bytes": 17709,
+      "bytes": 17564,
       "files": [
         "data/presets/ricelin-default.json"
       ]
     },
     "settings/ricelin-settings": {
-      "bytes": 23756,
+      "bytes": 23611,
       "files": [
         "data/settings/ricelin-settings.json"
       ]
     },
     "wallpaperPicker/ricelin-wallpaper": {
-      "bytes": 732219,
+      "bytes": 732074,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",

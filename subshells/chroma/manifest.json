@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "78f2067e11ca60d0dc9d8f9e54fb5dcf9e38490683189b220812f49d6bb28b5b",
-      "size": 4344,
+      "sha256": "985a3219fe0ecc460ac8c0012d4eb0233c0a0037b700257d9c83dcec35f01172",
+      "size": 4319,
       "source": "README.md"
     },
     {
@@ -38,8 +38,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "23bac59f03c72fcd1a335b174b63a0d18fbd089d828d902abad998ecdf707226",
-      "size": 1088,
+      "sha256": "038d65a39990aa5801790859a0b2c9f47099bbd42b7e8237246dafc4c2f4103a",
+      "size": 968,
       "source": "item.toml"
     },
     {
@@ -166,15 +166,15 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "65af18be9fb5ff1cb773275b8786028aef565adc353911aeff13ded80b8e3fe4",
-      "size": 3187,
+      "sha256": "08c6445301cdf4437504319fc09630a1c0319a06d03afbc98110b28d78fb60c9",
+      "size": 3188,
       "source": "tests/test_components.py"
     }
   ],
   "id": "chroma",
   "parts": {
     "bar": {
-      "bytes": 34206,
+      "bytes": 34061,
       "files": [
         "qml/components/ClockModule.qml",
         "qml/components/MediaModule.qml",
@@ -186,7 +186,7 @@
       ]
     },
     "core": {
-      "bytes": 7755,
+      "bytes": 7610,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -195,7 +195,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3033988,
+      "bytes": 3033844,
       "files": [
         "data/presets/chroma-default.json",
         "preview.webp",
@@ -217,7 +217,7 @@
       ]
     },
     "preset/chroma-default": {
-      "bytes": 7819,
+      "bytes": 7674,
       "files": [
         "data/presets/chroma-default.json"
       ]

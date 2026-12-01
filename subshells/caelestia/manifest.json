@@ -30,8 +30,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "36712553b16fe5a9e2d58d93cf7e6501ed554313ba7a205242c1156133ebf0d5",
-      "size": 3148,
+      "sha256": "16e1731e9e39ce6a960ce23351d09e2bf276bde7270d5e34f6b8536cec703bc8",
+      "size": 3265,
       "source": "README.md"
     },
     {
@@ -94,8 +94,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "b8c7a0536e160a7d05c2a254f93830feadf1bba852879ed7d3d3859dbe15da88",
-      "size": 1077,
+      "sha256": "95c860e81065a856256b938161020ddb39068233018d0ef2884e6d36554c5ca5",
+      "size": 999,
       "source": "item.toml"
     },
     {
@@ -3238,7 +3238,7 @@
   "id": "caelestia",
   "parts": {
     "core": {
-      "bytes": 42317,
+      "bytes": 42356,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -3248,7 +3248,7 @@
       ]
     },
     "desktop": {
-      "bytes": 2342759,
+      "bytes": 2342798,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -3652,7 +3652,7 @@
       ]
     },
     "preset/caelestia-default": {
-      "bytes": 42358,
+      "bytes": 42397,
       "files": [
         "data/presets/caelestia-default.json"
       ]

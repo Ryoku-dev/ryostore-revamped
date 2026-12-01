@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "4a133a6b746db3a79c2849d3a59cfd326217c006d9f15599c578b650ab28b3e4",
-      "size": 6846,
+      "sha256": "c5139ed5d15ed54b0b3991d67fa41184c490547677e1fd5d8ebd092cde22fee4",
+      "size": 6822,
       "source": "README.md"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "70199f0a0290ae01e468ebdd56adface2f5a446e4fa37a909113b30b63041669",
-      "size": 1475,
+      "sha256": "9b9c72dafe0c056e18982cca96062ceb979ba9dc5f1b5b88c68bfa5693ed716b",
+      "size": 1354,
       "source": "item.toml"
     },
     {
@@ -358,15 +358,15 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "9f102c8c682e741ee47c86b13255463348454694d90ce39a7f5bca0fc56796c2",
-      "size": 3175,
+      "sha256": "145be39a9a26476576c5f43c60dd1924a85fab03d4dd73af8b854c206a00d03c",
+      "size": 3176,
       "source": "tests/test_components.py"
     }
   ],
   "id": "lumania",
   "parts": {
     "bar": {
-      "bytes": 193021,
+      "bytes": 192876,
       "files": [
         "qml/FrameConfig.qml",
         "qml/GlobalState.qml",
@@ -391,7 +391,7 @@
       ]
     },
     "core": {
-      "bytes": 12587,
+      "bytes": 12442,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -400,7 +400,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4713831,
+      "bytes": 4713687,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -446,7 +446,7 @@
       ]
     },
     "powerMenu/lumania-power": {
-      "bytes": 39802,
+      "bytes": 39657,
       "files": [
         "qml/FrameConfig.qml",
         "qml/GlobalState.qml",
@@ -457,13 +457,13 @@
       ]
     },
     "preset/lumania-default": {
-      "bytes": 12731,
+      "bytes": 12586,
       "files": [
         "data/presets/lumania-default.json"
       ]
     },
     "wallpaperPicker/lumania-wallpapers": {
-      "bytes": 57531,
+      "bytes": 57386,
       "files": [
         "qml/FrameConfig.qml",
         "qml/GlobalState.qml",

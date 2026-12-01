@@ -12,8 +12,6 @@ surface = "#10191f"
 preview = "preview.webp"
 official = true
 
-downloadPaused = true
-downloadPauseReason = "chroma v2 migration awaits fresh resource measurements and owner testing."
 
 screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/light.webp", "screenshots/workspaces.webp"]
 

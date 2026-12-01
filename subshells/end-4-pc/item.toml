@@ -10,8 +10,6 @@ tags = ["panels", "material", "widgets", "sidebar", "illogical-impulse"]
 upstream = "https://github.com/pctrade/end4-pC"
 origin = "upstream"
 official = true
-downloadPaused = true
-downloadPauseReason = "New port awaits native lab testing, resource measurements and owner acceptance."
 preview = "preview.webp"
 screenshots = []
 

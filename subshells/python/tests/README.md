@@ -1,8 +1,8 @@
 # Verify Python's independent components
 
-These tests are for the Python 1.1.1 review candidate. The old 1.0.5 resource
-measurement remains unchanged. Downloads stay paused until fresh measurement
-and owner testing; automated results do not grant owner acceptance.
+These tests are for the Python 1.1.1 review candidate. It was measured at this
+version in the Hyperion lab on 2026-12-01 and is open to Hyperion testers;
+automated results do not grant owner acceptance.
 
 ## Package contracts and generated files
 
@@ -28,7 +28,6 @@ python3 subshells/python/tests/install_check.py \
 ```
 
 The test uses a private home and a local catalogue containing Python only. It
-verifies paused-download rejection, then unpauses only that private copy. It
 checks file hashes, inactive packing, independent preparation, bar/full ownership,
 the full preset, replacing its bar and safe removal with unrelated user settings
 preserved. Its result includes a verified payload for native testing.

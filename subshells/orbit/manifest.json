@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "e182b74de79dd8c2d3c008795390142e63ab42e914bd32484dfd76464082852a",
-      "size": 3962,
+      "sha256": "fd98d708d797c23f557498a343ccadc20dae7ec8190708cc73880a942b08be49",
+      "size": 3936,
       "source": "README.md"
     },
     {
@@ -38,8 +38,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "db9057dfe651c55a8a58e0b67bf6f4dc1a4431b1d099d0314f2ce9317a2bc523",
-      "size": 1094,
+      "sha256": "5b5bb0681da9e4e064435625d719892ebf95dd0d54d654f365efeb4eedbceb87",
+      "size": 975,
       "source": "item.toml"
     },
     {
@@ -222,15 +222,15 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "cebca9a1e4ebe26e3c280ebe82456a27006bf7b07a6ceb7723db866f1bb16ab2",
-      "size": 3186,
+      "sha256": "d40b0fa68ca9a45eadc40be1503a8bb83b3e4383a367cb25b8c8d13a06daa406",
+      "size": 3187,
       "source": "tests/test_components.py"
     }
   ],
   "id": "orbit",
   "parts": {
     "bar": {
-      "bytes": 151928,
+      "bytes": 151783,
       "files": [
         "qml/components/OrbitEqualizer.qml",
         "qml/components/OrbitIconButton.qml",
@@ -249,7 +249,7 @@
       ]
     },
     "core": {
-      "bytes": 41449,
+      "bytes": 41304,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -258,7 +258,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3178706,
+      "bytes": 3178562,
       "files": [
         "data/presets/orbit-default.json",
         "preview.webp",
@@ -287,7 +287,7 @@
       ]
     },
     "preset/orbit-default": {
-      "bytes": 41512,
+      "bytes": 41367,
       "files": [
         "data/presets/orbit-default.json"
       ]

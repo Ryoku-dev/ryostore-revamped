@@ -67,6 +67,6 @@ bot merges upstream changes file by file and opens a draft pull request.
 ## Credits
 
 See `NOTICE` for SekaiPop's own credits, what was left out and why (among it the
-YouTube Music lyrics source, which needs an embedded API key), and the font licence. GPL-3.0-only; see `LICENSE`. Tansu is listed by the Ryoku Team and stays
-download-paused until fresh resource measurements, new captures and owner
-testing.
+YouTube Music lyrics source, which needs an embedded API key), and the font licence. GPL-3.0-only; see `LICENSE`. Tansu is listed by the Ryoku Team and is
+open to Hyperion testers after a version-matched measurement in the Hyperion lab
+on 2026-12-01.

@@ -23,8 +23,7 @@ canonical XDG paths and copies a file seeded only in that old Qt state root.
 
 `install_check.py` builds a private catalogue mirror with the actual catalogue
 validator and this item's existing reviewed exceptions. It never writes shared
-manifests or registries. It verifies paused-install rejection, unpauses only its
-private registry, then tests hashed packing, inactive storage, launcher-only
+manifests or registries. It tests hashed packing, inactive storage, launcher-only
 preparation, bar/full ownership, the complete preset, another bar and removal
 with unrelated selections/settings preserved. Its result names a verified
 `payload` directory. Rebuild after every item-file change, including media,
@@ -95,6 +94,6 @@ uses the actual dock-size setting; widgets are real widget instances. No image
 is generated, composited or retouched after rendering. See the screenshot
 ledger for file hashes, source hashes and the backdrop's separate provenance.
 
-Fresh resource measurements, hardware controls, multiple physical outputs and
-owner testing remain release gates. Downloads stay paused. The existing older
-measurement is not evidence for this version.
+Hardware controls, multiple physical outputs and owner testing remain open. The
+item was measured at its current version in the Hyperion lab on 2026-12-01 and
+downloads are open to Hyperion testers.

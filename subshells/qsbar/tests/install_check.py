@@ -64,11 +64,6 @@ def main():
         index = json.loads((home / ".local/state/ryoku/store/shells.json").read_text())
         return next(row for row in index["items"] if row["id"] == item.name)
 
-    paused = run("install", "subshells", item.name, success=False)
-    assert paused.returncode and "paused" in (paused.stdout + paused.stderr).lower()
-    registry["subshells"][0]["downloadPaused"] = False
-    registry["subshells"][0].pop("downloadPauseReason", None)
-    registry_path.write_text(json.dumps(registry))
     run("install", "subshells", item.name)
     assert json.loads(shell.read_text()) == original and json.loads(launcher.read_text()) == launch
     run("internal", "shells-sync")
@@ -104,7 +99,7 @@ def main():
     assert removed_launch["variant"] == "" and removed_launch["hiddenApps"] == ["preserved.desktop"]
     assert not unpacked.exists()
     result = {"item": item.name, "version": built.registry_entry["version"], "passed": True,
-        "pausedInstallRejected": True, "inactiveStaysPacked": True, "launcherOnlyPrepared": bool(contributions),
+        "inactiveStaysPacked": True, "launcherOnlyPrepared": bool(contributions),
         "barSelectionPreservesOtherComponents": True, "payloadHashesMatch": True, "fullPresetRejected": True,
         "removalPreservesUnrelatedSettings": True, "backendSha256": hashlib.sha256(args.ryostore.read_bytes()).hexdigest(),
         "manifestSha256": hashlib.sha256(built.manifest_bytes).hexdigest(), "verifiedPayloadFiles": len(manifest["files"])}
