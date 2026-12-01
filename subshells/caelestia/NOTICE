@@ -11,5 +11,11 @@ Caelestia plugin is replaced by plain QML over Ryoku's services.
 PROVENANCE.txt lists what is carried, what is replaced and which upstream
 directories are left to Ryoku (area picker, background, lock).
 
+The colour schemes under data/source/schemes come unchanged from the Caelestia
+CLI by the caelestia-dots contributors (https://github.com/caelestia-dots/cli,
+src/caelestia/data/schemes, GPL-3.0), revision
+5c2e942ba56c6d894dcc8b6ce8c675309b268a81 (branch main). The item's colour
+schemes and theme presets are derived from them.
+
 Shape and wavy-line QML originated in an earlier Ryoku port and in the imi bar
 style of this store (dodo986, GPL-3.0); they remain GPL-3.0-compatible.

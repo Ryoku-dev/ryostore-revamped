@@ -143,6 +143,7 @@ Singleton {
     }
 
     function pushAppLaunchAnimation(anim) {
+        if (!HyprlandData.onHyprland) return;
         const entries = root.appLaunchEntries(anim);
         if (entries.length === 0) return;
         const lua = entries.map(entry => {
@@ -222,7 +223,7 @@ Singleton {
     Timer {
         id: layoutDebounce
         interval: 300
-        onTriggered: layoutProbe.running = true
+        onTriggered: if (HyprlandData.onHyprland) layoutProbe.running = true
     }
 
     Connections {

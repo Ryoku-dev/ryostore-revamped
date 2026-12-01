@@ -38,8 +38,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "03d5205daefe1af0e38cd6bc0808e33c5a8c58a898155bf0ce11b6042ea57750",
-      "size": 1818,
+      "sha256": "eb3cb68c062167e20f922e555b2dad4506a0ecd308a6818745f6faab3687a686",
+      "size": 1829,
       "source": "item.toml"
     },
     {
@@ -134,8 +134,8 @@
       "destination": "qml/Hub.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "20a01f3f12ed6e1b003ad62bc9d1bea3c5346afd85b7745b16a39acb66a694ca",
-      "size": 52502,
+      "sha256": "dc24bab454cefd3fddb7bbbd51b50198c87adec42af872a842caedcf8d91406e",
+      "size": 52447,
       "source": "qml/Hub.qml"
     },
     {
@@ -486,7 +486,7 @@
   "id": "dynamic-island",
   "parts": {
     "bar": {
-      "bytes": 294937,
+      "bytes": 294893,
       "files": [
         "qml/AppIcon.qml",
         "qml/ArtImage.qml",
@@ -528,7 +528,7 @@
       ]
     },
     "core": {
-      "bytes": 18285,
+      "bytes": 18296,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -537,7 +537,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3698747,
+      "bytes": 3698703,
       "files": [
         "data/presets/dynamic-island-default.json",
         "preview.webp",
@@ -598,7 +598,7 @@
       ]
     },
     "launcher/dynamic-island": {
-      "bytes": 110489,
+      "bytes": 110445,
       "files": [
         "qml/Config.qml",
         "qml/Hub.qml",
@@ -615,7 +615,7 @@
       ]
     },
     "notification/dynamic-island-banner": {
-      "bytes": 120850,
+      "bytes": 120806,
       "files": [
         "qml/AppIcon.qml",
         "qml/Config.qml",
@@ -633,7 +633,7 @@
       ]
     },
     "preset/dynamic-island-default": {
-      "bytes": 18436,
+      "bytes": 18447,
       "files": [
         "data/presets/dynamic-island-default.json"
       ]
@@ -652,7 +652,9 @@
     "frameHost": "each",
     "lifecycle": {},
     "modules": [],
-    "owns": [],
+    "owns": [
+      "recording"
+    ],
     "ownsSetting": {},
     "provides": {
       "launcher": [
@@ -701,5 +703,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.2.0"
+  "version": "1.2.1"
 }

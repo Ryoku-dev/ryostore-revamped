@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "52825d19c607674bb33cf984820d209301cee0ae59a41dcd08c37d56107cf340",
-      "size": 9199,
+      "sha256": "23b1a922a14c1dc67a8e99353ceb0546dbe094e8c24e1e348ca223038a139ef4",
+      "size": 9320,
       "source": "README.md"
     },
     {
@@ -38,32 +38,1120 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "a86eaab1a905315d523384a892441e76d0070e67d7f8e4793cd016b503cad207",
-      "size": 13040,
+      "sha256": "ada7b5d7f563d0c419304c533df7c61d472543bd1ed6a47e477e2804e3e37f21",
+      "size": 13442,
       "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/colorschemes/imi-amber-crt.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0eb9111a5a75c3b652444a6437b9e0850f2d04acac93717cf2b0a701e93b533e",
+      "size": 424,
+      "source": "data/colorschemes/imi-amber-crt.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-angel-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "879f3c63c4a37f1841b4bdf7eb2216b15e37f6eba2b16081edd544250e339b15",
+      "size": 425,
+      "source": "data/colorschemes/imi-angel-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-angel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a79f614bddd4ed84c01a90ec51793ac8a7d14d13d385659c3f9d1df2930a613",
+      "size": 424,
+      "source": "data/colorschemes/imi-angel.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-ayu.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52f53e911546a7f525412b47762f6a1141bbcf4ac0e0c857df6977e9dafe5f8b",
+      "size": 424,
+      "source": "data/colorschemes/imi-ayu.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-bauhaus-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12eaf8b5bfe36e54aaeb25c1373432175dfd8507e58c50b0f5714c2e254eb03d",
+      "size": 425,
+      "source": "data/colorschemes/imi-bauhaus-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-bauhaus.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12eaf8b5bfe36e54aaeb25c1373432175dfd8507e58c50b0f5714c2e254eb03d",
+      "size": 425,
+      "source": "data/colorschemes/imi-bauhaus.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-blueprint.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc7aedb8cf53b6909c2a0f15991d4468de1af213fc7488ad7805da0613f747bb",
+      "size": 424,
+      "source": "data/colorschemes/imi-blueprint.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-braun-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de7ebad1ff563bee0d34bf4951e6c2093728946b7e9fc9917b50901a07608c37",
+      "size": 425,
+      "source": "data/colorschemes/imi-braun-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-braun.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de7ebad1ff563bee0d34bf4951e6c2093728946b7e9fc9917b50901a07608c37",
+      "size": 425,
+      "source": "data/colorschemes/imi-braun.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-cobalt2.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0967fc94c8c4f0c9bf35032c3ec8f62bf4e20c95d8e30f5bdab0ecb623bc460e",
+      "size": 424,
+      "source": "data/colorschemes/imi-cobalt2.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-cursor.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55a70dfac2db7f617617cb80498a9e1b57a0a2a79755dbdbed8cd15ac82dc53f",
+      "size": 424,
+      "source": "data/colorschemes/imi-cursor.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "59dd5344c8b0ba9c528b59e455dc7f80fbad19e5567622317e4a78dacaf4af03",
+      "size": 424,
+      "source": "data/colorschemes/imi-dracula.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-everforest-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4067d41acd4b45933bc110803aa4ed08c44215632a521915a00e89184f0521e7",
+      "size": 425,
+      "source": "data/colorschemes/imi-everforest-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6715ef301ab8e82d98f8e560270bf4b3bec46c7c370ff217ba29431df6274f5c",
+      "size": 424,
+      "source": "data/colorschemes/imi-everforest.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-flexoki.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e7b1fd9ede22116676fd742f520e1f4e784ccb1d400ae34de237673361f9168",
+      "size": 424,
+      "source": "data/colorschemes/imi-flexoki.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-frappe.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "11be598d09526a5e174d3f8f88db2316ca230195448e070f8d576bd476007c0e",
+      "size": 424,
+      "source": "data/colorschemes/imi-frappe.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-game-boy.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2763062cddc57ecb999527707484c51d548ab88712f0800bb0e53f7d9c46a4e0",
+      "size": 424,
+      "source": "data/colorschemes/imi-game-boy.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-github.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9e7e1189dd9e1f4df696c1cd2aa54e8d9060573ec65bc774c64a8e287f2a9d8d",
+      "size": 424,
+      "source": "data/colorschemes/imi-github.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-gruber-darker.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9b2b1cad444a2df273687443b4f0ae9ef7ab8a8c89fe87e3cff88a15a5e6c6d",
+      "size": 424,
+      "source": "data/colorschemes/imi-gruber-darker.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-gruvbox-hard-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc83281b4cd7fb82b1be4cc8ea7df403c529245ead948fb8b87319e2da2ee172",
+      "size": 425,
+      "source": "data/colorschemes/imi-gruvbox-hard-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-gruvbox-hard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "19f716b04fed3c6ed0d0bc66026b555d39a9ae9f9d2e7af13f3c5f39e69a7e71",
+      "size": 424,
+      "source": "data/colorschemes/imi-gruvbox-hard.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-gruvbox-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "08135ecbdeac7a817badd261b466478f6f6c26d5eb3b81720fc04be06c193563",
+      "size": 425,
+      "source": "data/colorschemes/imi-gruvbox-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-gruvbox-materi-99ad.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3ccd95a4fa00b80baf11fe1da7c83f392f9385e18e0dd844ac6d4028460c7012",
+      "size": 425,
+      "source": "data/colorschemes/imi-gruvbox-materi-99ad.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-gruvbox-material.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6681264baf34c889fef777bd73d2366face66ccd114341c8e1cebddb94f17e5b",
+      "size": 424,
+      "source": "data/colorschemes/imi-gruvbox-material.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-gruvbox-soft-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "14f65c4837319526ddb105c67309384117e5edbfdb851a8a76a36cfe18317bbc",
+      "size": 425,
+      "source": "data/colorschemes/imi-gruvbox-soft-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-gruvbox-soft.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "65eceaa55b9a11ed690b69745c2a85094c5d0f3b2d4e3a1d5a06daf0d16dfb58",
+      "size": 424,
+      "source": "data/colorschemes/imi-gruvbox-soft.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7bc69640ed3fb4beea9603fc62eea7e83ba0d85ab17b7aeb3b22da2015a24572",
+      "size": 424,
+      "source": "data/colorschemes/imi-gruvbox.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-hazard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a47770963762be47bb0c03b380b84fe4280576c0903f573574705725aab0b0ad",
+      "size": 424,
+      "source": "data/colorschemes/imi-hazard.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1c15b25a4538bad76665f30aa516ccca26ffe2ad642483e0286a586b63ea8618",
+      "size": 424,
+      "source": "data/colorschemes/imi-kanagawa.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-kodak.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d6c0b1925b873bebae3c4d0b0b0dd5fc6fe47dda090f31667fa7ac76a727494",
+      "size": 424,
+      "source": "data/colorschemes/imi-kodak.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f139121b70d2d56605395902e618cd766223933a2c6fbb865070a54e3792052b",
+      "size": 425,
+      "source": "data/colorschemes/imi-latte.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-legal-pad-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e82dab1f2ecfbf13391258dcfcaf61cf32af4dea767605160210e2128e23670",
+      "size": 425,
+      "source": "data/colorschemes/imi-legal-pad-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-legal-pad.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e82dab1f2ecfbf13391258dcfcaf61cf32af4dea767605160210e2128e23670",
+      "size": 425,
+      "source": "data/colorschemes/imi-legal-pad.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-macchiato.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d906948502ba3bc8ea72da61cb9b96fbb96c2da6f66aabf14aa9cbc1b84f7c9f",
+      "size": 424,
+      "source": "data/colorschemes/imi-macchiato.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-material-ocean.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8da846b80b0e008355b4161df8f852b135dbadc6b8d89c9f6ce8e6dafcd68850",
+      "size": 424,
+      "source": "data/colorschemes/imi-material-ocean.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-matrix.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3206b3d5fedb630cc8443ce782f75f59a61303c0eef4c4fba1a72f72eb493bb1",
+      "size": 424,
+      "source": "data/colorschemes/imi-matrix.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-melange-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b4c855a47a423bf041db02c97713702e2e3d5a30ab99c919801d1310e7f17f6",
+      "size": 425,
+      "source": "data/colorschemes/imi-melange-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-melange.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8bf3e3a3a39ff7bd31004702ce89345b4d0ffd706853c23a88b71d3bf4b2f5e6",
+      "size": 424,
+      "source": "data/colorschemes/imi-melange.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-mercury.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fbe1323d1a7f50ab66720dd94fc8e951f68a9c73be8b06024c9cf608db3e0ef0",
+      "size": 424,
+      "source": "data/colorschemes/imi-mercury.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "688cda8fda101a1401488382325b00a9bebdc31a00fb65873ec9c7ad0bb14461",
+      "size": 424,
+      "source": "data/colorschemes/imi-mocha.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-monokai-pro-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "001d341f3cc921d045aa958ef1be5c23c127864c782ba3d666aa50663f6dac62",
+      "size": 425,
+      "source": "data/colorschemes/imi-monokai-pro-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-monokai-pro.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6ddce9671743d627804671b816bd0b89473a7662bf1070f39eb673c8f1a7959f",
+      "size": 424,
+      "source": "data/colorschemes/imi-monokai-pro.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "987ece7ba722012d8547b3e1f4efc4b09a73a15c04b8d3c0bafb4068f870d5eb",
+      "size": 424,
+      "source": "data/colorschemes/imi-nord.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-nothing-os.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ab1532e364f16fa460bcc022ed64a1e95b0ddcb3783d39fa650d1b33da572a3",
+      "size": 424,
+      "source": "data/colorschemes/imi-nothing-os.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-one-dark-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dea4f536be5b6b42ef12c83a7b03147558357facd0a3c11b65e700e3679482da",
+      "size": 425,
+      "source": "data/colorschemes/imi-one-dark-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-one-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "912078de7c849243dc3b8ecb2fbac99fe22a81c7eb46714b48ccf00d506468b9",
+      "size": 424,
+      "source": "data/colorschemes/imi-one-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-open-code.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1adc2d23a6ce3f36c495fe3164dbadd243502786a2e9bbaf1f4cf70f4f4a916a",
+      "size": 424,
+      "source": "data/colorschemes/imi-open-code.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-orng.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3d856af296c30c0baa3e76c3cff0e305420ff2f0fe17f1b5954f269791e1765",
+      "size": 424,
+      "source": "data/colorschemes/imi-orng.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-osaka-jade.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "20c014fba701a1cf5b579cbac73f28e436b27208202c08eeea6cb1b998abb1d3",
+      "size": 424,
+      "source": "data/colorschemes/imi-osaka-jade.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-oxocarbon-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2bb173fa999f20cfe6aee612a2a80689df7bf5dce5867f2ff754b7cbe6d60c36",
+      "size": 425,
+      "source": "data/colorschemes/imi-oxocarbon-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-oxocarbon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e65ca49e2f41a6be8222a0069296cdc60f95e9d82ce6d3f97832ff735526d6b",
+      "size": 424,
+      "source": "data/colorschemes/imi-oxocarbon.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-poimandres.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a75de2a5a2e5c8dc55b3893eda67c5f14577d150a9c552d14162b9bfbdf280ff",
+      "size": 424,
+      "source": "data/colorschemes/imi-poimandres.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-rose-pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d263bcd22f524a4ebee6c340e9093c8282a821b5a521458f7c9b47dc8e9138ae",
+      "size": 424,
+      "source": "data/colorschemes/imi-rose-pine.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-sakura.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2aeb0f1eac3f5cd67e4a72f3025af5977510ef6bcd52681f7203f87bafd23fe9",
+      "size": 425,
+      "source": "data/colorschemes/imi-sakura.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-samurai.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a2091cbd6329751f69c176a5a918ffde0952705701f9391f0f17569f409dce8b",
+      "size": 424,
+      "source": "data/colorschemes/imi-samurai.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-solarized-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "448dfa0d217491120c6f0771d390ddaf630d9fde21871ed55067ae5d25b007f8",
+      "size": 425,
+      "source": "data/colorschemes/imi-solarized-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-solarized.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d54c4f80cde62cc30bdabc0d287dc0d8c73a6bd8febebbdf41df726c368357e4",
+      "size": 424,
+      "source": "data/colorschemes/imi-solarized.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-synthwave84.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f1d8b0150f06b3e70423ab44100ad0767376f6d22b02e006b68e91cf86de90d",
+      "size": 424,
+      "source": "data/colorschemes/imi-synthwave84.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-teenage-engine-d391.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "413a9edbd2a973ad2eec0402125b8c7b1a84c67c83fdc4838a7cf8f8821d1a9e",
+      "size": 425,
+      "source": "data/colorschemes/imi-teenage-engine-d391.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-teenage-engineering.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "413a9edbd2a973ad2eec0402125b8c7b1a84c67c83fdc4838a7cf8f8821d1a9e",
+      "size": 425,
+      "source": "data/colorschemes/imi-teenage-engineering.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-thinkpad.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e98f528d1665c698445964a0c8e2f890e26c7ba3d4377e6a4a07fbac603090a7",
+      "size": 424,
+      "source": "data/colorschemes/imi-thinkpad.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-tokyo-night-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c6d0e8ea30898f47176d219c615e945162fd1bc1e00056508af2f6b4d16ec0c6",
+      "size": 425,
+      "source": "data/colorschemes/imi-tokyo-night-light.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-tokyo-night.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "91a7d8e9c1c7c0b93cd18608e4e6737909ee468761cf9d5589c43002c4961249",
+      "size": 424,
+      "source": "data/colorschemes/imi-tokyo-night.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-vercel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f6bc428d3f78740e497b1487c90428ff5c85c85d30dc9b424e42de6b7fae580d",
+      "size": 424,
+      "source": "data/colorschemes/imi-vercel.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-vesper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "36c43c6f5db84a9193e446f885bd6b3568e29b088ae9c538a9374de131150c5d",
+      "size": 424,
+      "source": "data/colorschemes/imi-vesper.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-zen-burn.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea366cb9d656f557d882c4755bfebdf0668c81944b0451247e11c7fe6934756f",
+      "size": 424,
+      "source": "data/colorschemes/imi-zen-burn.json"
+    },
+    {
+      "destination": "data/colorschemes/imi-zen-garden.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a53448efb363146047bb84edc7e4ec12c88d43028c3464a8dd997a2dabca4d98",
+      "size": 424,
+      "source": "data/colorschemes/imi-zen-garden.json"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3d3e557ed19646ef12f282f89772e9d72afe8d5be5b9de3ae86349abac1e5425",
-      "size": 26697,
+      "sha256": "1b426bc529759ea8ef51a2e48288e1cd0935c1b2213053d5cdb059bdd9e86133",
+      "size": 27209,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/imi-amber-crt.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6e3d5dc6adb244cdbf9fb6e3539e6dacb70b80c4d6923b2226bfa6c0cf74589e",
+      "size": 309,
+      "source": "data/presets/imi-amber-crt.json"
+    },
+    {
+      "destination": "data/presets/imi-angel-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "520f73dd33d870b3f43dc6d6e1aa738cff56738cdb9f974c14bf3ae446e1ebaf",
+      "size": 312,
+      "source": "data/presets/imi-angel-light.json"
+    },
+    {
+      "destination": "data/presets/imi-angel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3c0d4031dcb84706312d31d8abe9d698bbce468cc2267d5e3fe083934a5d412a",
+      "size": 305,
+      "source": "data/presets/imi-angel.json"
+    },
+    {
+      "destination": "data/presets/imi-ayu.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c66d762b5b196c3f5e2d8eef0bb022588e165da3aa735cd44fa69f98b6e676a0",
+      "size": 303,
+      "source": "data/presets/imi-ayu.json"
+    },
+    {
+      "destination": "data/presets/imi-bauhaus-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f609cb929be9f353fe38499f105570601aa0d82ca5ffa530a2b108e97f4453dd",
+      "size": 314,
+      "source": "data/presets/imi-bauhaus-light.json"
+    },
+    {
+      "destination": "data/presets/imi-bauhaus.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4588d6164b71e54ad72db281ca86580c05674052ac560f831330883c8616f812",
+      "size": 308,
+      "source": "data/presets/imi-bauhaus.json"
+    },
+    {
+      "destination": "data/presets/imi-blueprint.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "69fdadac4e5b0b04a7676925a391d412ec1fb1b511981b1ad655d075f1e8de5f",
+      "size": 309,
+      "source": "data/presets/imi-blueprint.json"
+    },
+    {
+      "destination": "data/presets/imi-braun-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2708a73598642aa75ef68a9282294bf46507182bd9441326d32969d50d8d43d6",
+      "size": 312,
+      "source": "data/presets/imi-braun-light.json"
+    },
+    {
+      "destination": "data/presets/imi-braun.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a0d35bd1698719bcad57c0fc0022b32ec12b13f2adae14a9d779c1c3ed3be7e7",
+      "size": 306,
+      "source": "data/presets/imi-braun.json"
+    },
+    {
+      "destination": "data/presets/imi-cobalt2.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "505190ceee142d21b4f034606bc67985d96bbd7bcb0ed94bbd2457264183a808",
+      "size": 307,
+      "source": "data/presets/imi-cobalt2.json"
+    },
+    {
+      "destination": "data/presets/imi-cursor.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55325fba0f34eebc30551c187d7dfa51b5440e1172e6eaf297ed39ce1fba3c19",
+      "size": 306,
+      "source": "data/presets/imi-cursor.json"
     },
     {
       "destination": "data/presets/imi-default.json",
       "install": true,
       "mode": "0644",
-      "sha256": "13dbec0fc8802f5efc5b320b56c5dc8caf310814170710ffa31c626374438fed",
-      "size": 201,
+      "sha256": "29413d6fa2391f89a5084f5d6630e5832a8e5fad280072b0ffeead4264afc999",
+      "size": 235,
       "source": "data/presets/imi-default.json"
+    },
+    {
+      "destination": "data/presets/imi-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2cbc7cb856489f9daad4865a35619339cfd411ad681b3bccfff1248c710b36db",
+      "size": 307,
+      "source": "data/presets/imi-dracula.json"
+    },
+    {
+      "destination": "data/presets/imi-everforest-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0326f1fe3b883602586a64f3b615408e53f42c87829dec7d0e961971e6def348",
+      "size": 317,
+      "source": "data/presets/imi-everforest-light.json"
+    },
+    {
+      "destination": "data/presets/imi-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12d66ccccb131e1b067476091e5ec1341aebd6395455bbdb1d7abf299f4dfd91",
+      "size": 310,
+      "source": "data/presets/imi-everforest.json"
+    },
+    {
+      "destination": "data/presets/imi-flexoki.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "df923458185258a7aeb28a98daf2827f3525fb11cc0ac491db7f460d0866358a",
+      "size": 307,
+      "source": "data/presets/imi-flexoki.json"
+    },
+    {
+      "destination": "data/presets/imi-frappe.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a3c7b67b3f54aaddda19a6f3eaf6f76b965cbe97900cde8dac2b8bfb0b6608e6",
+      "size": 306,
+      "source": "data/presets/imi-frappe.json"
+    },
+    {
+      "destination": "data/presets/imi-game-boy.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ae6ff888e263b579016b1a3000b18b1523d9332dbbd10f5b4810b6028bf28549",
+      "size": 308,
+      "source": "data/presets/imi-game-boy.json"
+    },
+    {
+      "destination": "data/presets/imi-github.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a92d0771064987b1250ca74ac17628536168f8cf21365a97723743b8079db283",
+      "size": 306,
+      "source": "data/presets/imi-github.json"
+    },
+    {
+      "destination": "data/presets/imi-gruber-darker.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "21b82f1dc54d511508f58afca9ae36868a64d4abc8a350a68503121fb8f5c759",
+      "size": 313,
+      "source": "data/presets/imi-gruber-darker.json"
+    },
+    {
+      "destination": "data/presets/imi-gruvbox-hard-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "207a999e1a462d8f1b3a5ab9e12bfd34e9d2bcaf8fac2b6a4b8a2975124f9fdc",
+      "size": 319,
+      "source": "data/presets/imi-gruvbox-hard-light.json"
+    },
+    {
+      "destination": "data/presets/imi-gruvbox-hard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7a51e8931eed5d462893a10dc24b68379c82c08ffe074886b9f83421d59c7114",
+      "size": 312,
+      "source": "data/presets/imi-gruvbox-hard.json"
+    },
+    {
+      "destination": "data/presets/imi-gruvbox-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0fb78566edac41758da6af833b5ed98c1ea5c2bd7f04999b01a4c4db47b6e816",
+      "size": 314,
+      "source": "data/presets/imi-gruvbox-light.json"
+    },
+    {
+      "destination": "data/presets/imi-gruvbox-materi-99ad.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ffeabbad4b6ba7be9793d7389b392e4725d340e623601e7898f195ea0273bada",
+      "size": 320,
+      "source": "data/presets/imi-gruvbox-materi-99ad.json"
+    },
+    {
+      "destination": "data/presets/imi-gruvbox-material.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d832ff76068cd0f7ed7b0b3f847324ea0724fe39d73f10033b5e6362f47f5caa",
+      "size": 316,
+      "source": "data/presets/imi-gruvbox-material.json"
+    },
+    {
+      "destination": "data/presets/imi-gruvbox-soft-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e8c19c6e7640a02aa414efe28f373b69eac82634ac54dc8d4642123c1d177d2",
+      "size": 319,
+      "source": "data/presets/imi-gruvbox-soft-light.json"
+    },
+    {
+      "destination": "data/presets/imi-gruvbox-soft.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d61a53985c8d7d04f063bdaf8d8c0ed0e3a1fdefa2b43757cfd3f0d0a9f9d704",
+      "size": 312,
+      "source": "data/presets/imi-gruvbox-soft.json"
+    },
+    {
+      "destination": "data/presets/imi-gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ecc8fc162849fc9febcfad5f0eae01e384ddd8548e3e986090b10d08491e50e0",
+      "size": 307,
+      "source": "data/presets/imi-gruvbox.json"
+    },
+    {
+      "destination": "data/presets/imi-hazard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2516a3ea68fe9f1a4c529a0b2ad94984654a66e8e5ad489fa3e6d2885eead2c3",
+      "size": 306,
+      "source": "data/presets/imi-hazard.json"
+    },
+    {
+      "destination": "data/presets/imi-kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f0ae11f9a827a0a225a9420592ded47928ffbf9a17c86e14cac0f266f8da431b",
+      "size": 308,
+      "source": "data/presets/imi-kanagawa.json"
+    },
+    {
+      "destination": "data/presets/imi-kodak.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "91cc91c594d53758189d01f3a6b4565dadea8802587c31a5306740d6dba226a6",
+      "size": 305,
+      "source": "data/presets/imi-kodak.json"
+    },
+    {
+      "destination": "data/presets/imi-latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "be392a9cc6867ea22b60ce882897054d519370485b4b6241bd708f1016d8eb5e",
+      "size": 306,
+      "source": "data/presets/imi-latte.json"
+    },
+    {
+      "destination": "data/presets/imi-legal-pad-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d1812a26fd29e202c7ffce04c5f00ab6e3dfac78e3a0264d8637e9df60f1b35",
+      "size": 316,
+      "source": "data/presets/imi-legal-pad-light.json"
+    },
+    {
+      "destination": "data/presets/imi-legal-pad.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa43f9c3c856643caba908a3b26bd37d0986000f0346499ea92f2aef65748719",
+      "size": 310,
+      "source": "data/presets/imi-legal-pad.json"
+    },
+    {
+      "destination": "data/presets/imi-macchiato.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fcc905c136826aba043997ad0a4a4fdf845ef1c959aa632eb6eeed980a38e0f5",
+      "size": 309,
+      "source": "data/presets/imi-macchiato.json"
+    },
+    {
+      "destination": "data/presets/imi-material-ocean.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55b8ae4f5b42ea504f163efae58d45ac9cd212b32f4e83ccd6f0c17ce4b815d1",
+      "size": 314,
+      "source": "data/presets/imi-material-ocean.json"
+    },
+    {
+      "destination": "data/presets/imi-matrix.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d4f3bdd4383d6af91d771519f22f573f55a686aa8ec2a9e9ec75b4c499fe4aa6",
+      "size": 306,
+      "source": "data/presets/imi-matrix.json"
+    },
+    {
+      "destination": "data/presets/imi-melange-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a5a1d04ba235918ac761be45048205d8805e01ba39fafdb49c80ebbc32d03a0",
+      "size": 314,
+      "source": "data/presets/imi-melange-light.json"
+    },
+    {
+      "destination": "data/presets/imi-melange.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fceeb9a6d82d7ad4e05953bcdb79a1b8bb05b054d854f73fedb4e8a7e4291725",
+      "size": 307,
+      "source": "data/presets/imi-melange.json"
+    },
+    {
+      "destination": "data/presets/imi-mercury.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7eeea054b464424aa90d1b3c15d46126cc05df31cb8dfc466ab6c91d8492b7e3",
+      "size": 307,
+      "source": "data/presets/imi-mercury.json"
+    },
+    {
+      "destination": "data/presets/imi-mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f3d35b5805db45b73b84587502fc34a398d6db5c5ef840ad4b5569c97b501170",
+      "size": 305,
+      "source": "data/presets/imi-mocha.json"
+    },
+    {
+      "destination": "data/presets/imi-monokai-pro-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b81798b65952ad0c3f452d957c9a66a9cb019d0c73c9d7c9646429cd71238a9a",
+      "size": 318,
+      "source": "data/presets/imi-monokai-pro-light.json"
+    },
+    {
+      "destination": "data/presets/imi-monokai-pro.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5f6c7c9644e1c55297e8d509188509d1d2a8e272b3e54575f895c56908d126d6",
+      "size": 311,
+      "source": "data/presets/imi-monokai-pro.json"
+    },
+    {
+      "destination": "data/presets/imi-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4857532e308a1967096ed891820a29cbcc611835b628a5dbc5883f44cd4ba1a8",
+      "size": 304,
+      "source": "data/presets/imi-nord.json"
+    },
+    {
+      "destination": "data/presets/imi-nothing-os.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af24d9b6352f1fa2344cc0f76189cc85b8ec118255d7ff0c548b39e2539b9836",
+      "size": 310,
+      "source": "data/presets/imi-nothing-os.json"
+    },
+    {
+      "destination": "data/presets/imi-one-dark-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d50381e74bb9069b845d6451964d4ec66b922faf03566d45fe2eb1ab905e4ca8",
+      "size": 315,
+      "source": "data/presets/imi-one-dark-light.json"
+    },
+    {
+      "destination": "data/presets/imi-one-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "22cda335c0df0dc948187246c48861711ed87a0ffd558ca873db54ffa6b05568",
+      "size": 308,
+      "source": "data/presets/imi-one-dark.json"
+    },
+    {
+      "destination": "data/presets/imi-open-code.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ffa0bef111e025a8716f5ea431ed49ceb4ba35ecc013e2e6298a074698415948",
+      "size": 309,
+      "source": "data/presets/imi-open-code.json"
+    },
+    {
+      "destination": "data/presets/imi-orng.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c91fbb00b7d3653c84625af273c979badd903da3a7438525b6e900740dee89fd",
+      "size": 304,
+      "source": "data/presets/imi-orng.json"
+    },
+    {
+      "destination": "data/presets/imi-osaka-jade.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "afa0637a1102bb05a774059bcdc95d6e9fc47deb6174efbb2b7fce84b9eb84eb",
+      "size": 310,
+      "source": "data/presets/imi-osaka-jade.json"
+    },
+    {
+      "destination": "data/presets/imi-oxocarbon-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "21c6eb5a77d5919aa803e2c7078ffca3d6955e1d355d74fd3b9832d280746ff2",
+      "size": 316,
+      "source": "data/presets/imi-oxocarbon-light.json"
+    },
+    {
+      "destination": "data/presets/imi-oxocarbon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d66d2221a9d3fc3f0be9729de9205bfd0ba4cf2439ce5aab017290f95c3264e",
+      "size": 309,
+      "source": "data/presets/imi-oxocarbon.json"
+    },
+    {
+      "destination": "data/presets/imi-poimandres.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb235fba51d85545de002af0cfef7f079841d4e46f9ad2e9970c7b40300a535b",
+      "size": 310,
+      "source": "data/presets/imi-poimandres.json"
+    },
+    {
+      "destination": "data/presets/imi-rose-pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3cdf0b89a52c32a8e869970d07a52981b4cc6d8c864c0d03cff4d2107e846d59",
+      "size": 309,
+      "source": "data/presets/imi-rose-pine.json"
+    },
+    {
+      "destination": "data/presets/imi-sakura.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bae44704b80f0e39e904ef05c8b989c66fe656f5d614aba956a48d1a9df286d4",
+      "size": 307,
+      "source": "data/presets/imi-sakura.json"
+    },
+    {
+      "destination": "data/presets/imi-samurai.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8fc6dd147a6642ef57ab4689d2cfea2ff582fd948e160d23905a131939e97cee",
+      "size": 307,
+      "source": "data/presets/imi-samurai.json"
+    },
+    {
+      "destination": "data/presets/imi-solarized-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "519f1150eab80b21d19b4a465c6048d08eff8d7609805b98b17065616cd76e92",
+      "size": 316,
+      "source": "data/presets/imi-solarized-light.json"
+    },
+    {
+      "destination": "data/presets/imi-solarized.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd65b5c85dbd3e1527d99e0a666c072bae08a81c269a2af2d1727e92eef997c6",
+      "size": 309,
+      "source": "data/presets/imi-solarized.json"
+    },
+    {
+      "destination": "data/presets/imi-synthwave84.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c09f523e67218c928293764071961e4a6cf93e65a86c11e29396c4b9ae724b0c",
+      "size": 311,
+      "source": "data/presets/imi-synthwave84.json"
+    },
+    {
+      "destination": "data/presets/imi-teenage-engine-d391.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ac5c7717d5533c65bd1e80bd90fc3e50271be8dcbb684971dbef8f59de424fe5",
+      "size": 320,
+      "source": "data/presets/imi-teenage-engine-d391.json"
+    },
+    {
+      "destination": "data/presets/imi-teenage-engineering.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d9f9cc8a76d7951d3dcd52ef86f971d22cda83e740e6063e0cd1462a326ce32",
+      "size": 320,
+      "source": "data/presets/imi-teenage-engineering.json"
+    },
+    {
+      "destination": "data/presets/imi-thinkpad.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f1adf75539754df02ea5882eb3143673523d8ddcbaa354f24406ba1e96f8e565",
+      "size": 308,
+      "source": "data/presets/imi-thinkpad.json"
+    },
+    {
+      "destination": "data/presets/imi-tokyo-night-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3026afe604e0ad015e8f84d46439c98a98d8ace6fbddfee9e06587694c078087",
+      "size": 318,
+      "source": "data/presets/imi-tokyo-night-light.json"
+    },
+    {
+      "destination": "data/presets/imi-tokyo-night.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "045c3a28638c045a7a4cbc940ff0e0cc5804df4e2a7679d80aef128c995eba5b",
+      "size": 311,
+      "source": "data/presets/imi-tokyo-night.json"
+    },
+    {
+      "destination": "data/presets/imi-vercel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "faeb05da7845f5cfab68a35dd9bbfa21294a593e173f0f99519c83ff5387ce8c",
+      "size": 306,
+      "source": "data/presets/imi-vercel.json"
+    },
+    {
+      "destination": "data/presets/imi-vesper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dba62244f55733496ce0777f15c2ae1e33708fbad65beb2d77b457f756533fb6",
+      "size": 306,
+      "source": "data/presets/imi-vesper.json"
+    },
+    {
+      "destination": "data/presets/imi-zen-burn.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "53e4015007aa0a9114842a1f05f5b6cc2d0ef1786715630b6c61a7951def4b48",
+      "size": 308,
+      "source": "data/presets/imi-zen-burn.json"
+    },
+    {
+      "destination": "data/presets/imi-zen-garden.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "feffe51ff00583d4a922e39fc39f014528df632397f260537514dd9ee12771c0",
+      "size": 310,
+      "source": "data/presets/imi-zen-garden.json"
+    },
+    {
+      "destination": "data/upstream/contributions.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "189fdaf2952330f066e76c1edacc584e8fcf340348b7cc6c827e6126c4888ba5",
+      "size": 22631,
+      "source": "data/upstream/contributions.json"
+    },
+    {
+      "destination": "data/upstream/integration.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c7cfb0f9004a64c6b72f74751050118631fc1e48e88f26807c20e79f86b45612",
+      "size": 792,
+      "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "a349f9f15a5751b776e905d44d8e6797ed7b78db35138e829fbed65c867772d1",
-      "size": 3704,
+      "sha256": "da6a3028d563dcce3c411018db030b297cfba6fd032d6931832ba98d003550f5",
+      "size": 3875,
       "source": "item.toml"
     },
     {
@@ -86,8 +1174,8 @@
       "destination": "qml/GlobalStates.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1b46768b7b09da98a9adc380b3000ccc2263ef9b9a0bb929af8f6632aa285e2f",
-      "size": 150157,
+      "sha256": "dfb2774923db97fe3bf11e2e7a2c86ba90e835a246d8d873b45fd08c381fdf08",
+      "size": 150816,
       "source": "qml/GlobalStates.qml"
     },
     {
@@ -7835,6 +8923,22 @@
       "source": "qml/components/powerMenu/imi-session/component.toml"
     },
     {
+      "destination": "qml/components/recording/imi-recording/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3b101aefaefe908ce5511c25d76fab48044864be1c8511c4f93bf5577c73c07c",
+      "size": 2826,
+      "source": "qml/components/recording/imi-recording/Main.qml"
+    },
+    {
+      "destination": "qml/components/recording/imi-recording/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12bb4157796277e8c84008c889fb45cfe013f6c7f240bebc9d1af038cc7258fb",
+      "size": 211,
+      "source": "qml/components/recording/imi-recording/component.toml"
+    },
+    {
       "destination": "qml/defaults/dependencies.json",
       "install": true,
       "mode": "0644",
@@ -8102,8 +9206,8 @@
       "destination": "qml/dock/bridge/Directories.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e60b4015712c9ea2471ac19a26764e03d7e41c294e76e22218a028fb15a8eea9",
-      "size": 3924,
+      "sha256": "b9372f94ff373931662d5b65438dd7fc979219ebbeeb5d6cfb48aa3137794a72",
+      "size": 3958,
       "source": "qml/dock/bridge/Directories.qml"
     },
     {
@@ -11419,6 +12523,14 @@
       "source": "qml/scripts/translator/translator.py"
     },
     {
+      "destination": "qml/scripts/videos/record.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "ec1bbb27bdf27b2ca6de4b510f1764542831f34b7cd14c794679b10289e2edfe",
+      "size": 3000,
+      "source": "qml/scripts/videos/record.sh"
+    },
+    {
       "destination": "qml/settings/ConfigHealthBanner.qml",
       "install": true,
       "mode": "0644",
@@ -12566,8 +13678,8 @@
       "destination": "qml/shared/common/Directories.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7db16dfa44bfe49b4d9dcfe6e4a7a572e05a1bff145706cf2893fbd48f9df5e4",
-      "size": 8571,
+      "sha256": "5ee8bc7ee7d9084f31e457af07636693892d0e37df6a0548a1270e4d876e15b3",
+      "size": 8660,
       "source": "qml/shared/common/Directories.qml"
     },
     {
@@ -12630,8 +13742,8 @@
       "destination": "qml/shared/common/Persistent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3b55b527d4153a1f72abe95e11c53d0a4d2d254d30d8713b5934b2d8bfc28ea4",
-      "size": 40671,
+      "sha256": "ea05825f97455324c338cdf45627a969409a8080c690bcc6cb93c687e22bdcb1",
+      "size": 41927,
       "source": "qml/shared/common/Persistent.qml"
     },
     {
@@ -19662,8 +20774,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "f71a70a7e2a8af4d959cde2fbb59715480a5fb8ccecdb9b7ac8af5838aa7c350",
-      "size": 2389,
+      "sha256": "b3e0cbb43c32c03947f9539ab3045bbc9c82a7733cb33ee72dc44f160d4303f2",
+      "size": 2423,
       "source": "tests/test_components.py"
     },
     {
@@ -19686,7 +20798,7 @@
   "id": "imi",
   "parts": {
     "bar": {
-      "bytes": 45768824,
+      "bytes": 45774154,
       "files": [
         "qml/bar/Bar.qml",
         "qml/bar/BarContent.qml",
@@ -19779,8 +20891,410 @@
         "qml/shared/common/widgets/StyledDropShadow.qml"
       ]
     },
+    "colorscheme/imi-amber-crt": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-amber-crt.json"
+      ]
+    },
+    "colorscheme/imi-angel": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-angel.json"
+      ]
+    },
+    "colorscheme/imi-angel-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-angel-light.json"
+      ]
+    },
+    "colorscheme/imi-ayu": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-ayu.json"
+      ]
+    },
+    "colorscheme/imi-bauhaus": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-bauhaus.json"
+      ]
+    },
+    "colorscheme/imi-bauhaus-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-bauhaus-light.json"
+      ]
+    },
+    "colorscheme/imi-blueprint": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-blueprint.json"
+      ]
+    },
+    "colorscheme/imi-braun": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-braun.json"
+      ]
+    },
+    "colorscheme/imi-braun-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-braun-light.json"
+      ]
+    },
+    "colorscheme/imi-cobalt2": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-cobalt2.json"
+      ]
+    },
+    "colorscheme/imi-cursor": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-cursor.json"
+      ]
+    },
+    "colorscheme/imi-dracula": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-dracula.json"
+      ]
+    },
+    "colorscheme/imi-everforest": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-everforest.json"
+      ]
+    },
+    "colorscheme/imi-everforest-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-everforest-light.json"
+      ]
+    },
+    "colorscheme/imi-flexoki": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-flexoki.json"
+      ]
+    },
+    "colorscheme/imi-frappe": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-frappe.json"
+      ]
+    },
+    "colorscheme/imi-game-boy": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-game-boy.json"
+      ]
+    },
+    "colorscheme/imi-github": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-github.json"
+      ]
+    },
+    "colorscheme/imi-gruber-darker": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-gruber-darker.json"
+      ]
+    },
+    "colorscheme/imi-gruvbox": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-gruvbox.json"
+      ]
+    },
+    "colorscheme/imi-gruvbox-hard": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-gruvbox-hard.json"
+      ]
+    },
+    "colorscheme/imi-gruvbox-hard-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-gruvbox-hard-light.json"
+      ]
+    },
+    "colorscheme/imi-gruvbox-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-gruvbox-light.json"
+      ]
+    },
+    "colorscheme/imi-gruvbox-materi-99ad": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-gruvbox-materi-99ad.json"
+      ]
+    },
+    "colorscheme/imi-gruvbox-material": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-gruvbox-material.json"
+      ]
+    },
+    "colorscheme/imi-gruvbox-soft": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-gruvbox-soft.json"
+      ]
+    },
+    "colorscheme/imi-gruvbox-soft-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-gruvbox-soft-light.json"
+      ]
+    },
+    "colorscheme/imi-hazard": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-hazard.json"
+      ]
+    },
+    "colorscheme/imi-kanagawa": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-kanagawa.json"
+      ]
+    },
+    "colorscheme/imi-kodak": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-kodak.json"
+      ]
+    },
+    "colorscheme/imi-latte": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-latte.json"
+      ]
+    },
+    "colorscheme/imi-legal-pad": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-legal-pad.json"
+      ]
+    },
+    "colorscheme/imi-legal-pad-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-legal-pad-light.json"
+      ]
+    },
+    "colorscheme/imi-macchiato": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-macchiato.json"
+      ]
+    },
+    "colorscheme/imi-material-ocean": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-material-ocean.json"
+      ]
+    },
+    "colorscheme/imi-matrix": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-matrix.json"
+      ]
+    },
+    "colorscheme/imi-melange": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-melange.json"
+      ]
+    },
+    "colorscheme/imi-melange-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-melange-light.json"
+      ]
+    },
+    "colorscheme/imi-mercury": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-mercury.json"
+      ]
+    },
+    "colorscheme/imi-mocha": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-mocha.json"
+      ]
+    },
+    "colorscheme/imi-monokai-pro": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-monokai-pro.json"
+      ]
+    },
+    "colorscheme/imi-monokai-pro-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-monokai-pro-light.json"
+      ]
+    },
+    "colorscheme/imi-nord": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-nord.json"
+      ]
+    },
+    "colorscheme/imi-nothing-os": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-nothing-os.json"
+      ]
+    },
+    "colorscheme/imi-one-dark": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-one-dark.json"
+      ]
+    },
+    "colorscheme/imi-one-dark-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-one-dark-light.json"
+      ]
+    },
+    "colorscheme/imi-open-code": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-open-code.json"
+      ]
+    },
+    "colorscheme/imi-orng": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-orng.json"
+      ]
+    },
+    "colorscheme/imi-osaka-jade": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-osaka-jade.json"
+      ]
+    },
+    "colorscheme/imi-oxocarbon": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-oxocarbon.json"
+      ]
+    },
+    "colorscheme/imi-oxocarbon-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-oxocarbon-light.json"
+      ]
+    },
+    "colorscheme/imi-poimandres": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-poimandres.json"
+      ]
+    },
+    "colorscheme/imi-rose-pine": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-rose-pine.json"
+      ]
+    },
+    "colorscheme/imi-sakura": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-sakura.json"
+      ]
+    },
+    "colorscheme/imi-samurai": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-samurai.json"
+      ]
+    },
+    "colorscheme/imi-solarized": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-solarized.json"
+      ]
+    },
+    "colorscheme/imi-solarized-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-solarized-light.json"
+      ]
+    },
+    "colorscheme/imi-synthwave84": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-synthwave84.json"
+      ]
+    },
+    "colorscheme/imi-teenage-engine-d391": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-teenage-engine-d391.json"
+      ]
+    },
+    "colorscheme/imi-teenage-engineering": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-teenage-engineering.json"
+      ]
+    },
+    "colorscheme/imi-thinkpad": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-thinkpad.json"
+      ]
+    },
+    "colorscheme/imi-tokyo-night": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-tokyo-night.json"
+      ]
+    },
+    "colorscheme/imi-tokyo-night-light": {
+      "bytes": 45087174,
+      "files": [
+        "data/colorschemes/imi-tokyo-night-light.json"
+      ]
+    },
+    "colorscheme/imi-vercel": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-vercel.json"
+      ]
+    },
+    "colorscheme/imi-vesper": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-vesper.json"
+      ]
+    },
+    "colorscheme/imi-zen-burn": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-zen-burn.json"
+      ]
+    },
+    "colorscheme/imi-zen-garden": {
+      "bytes": 45087173,
+      "files": [
+        "data/colorschemes/imi-zen-garden.json"
+      ]
+    },
     "core": {
-      "bytes": 45081419,
+      "bytes": 45086749,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -20960,6 +22474,7 @@
         "qml/scripts/privacy_probe.py",
         "qml/scripts/screenShare/screensharestate.sh",
         "qml/scripts/translator/translator.py",
+        "qml/scripts/videos/record.sh",
         "qml/settings/ConfigHealthBanner.qml",
         "qml/settings/SearchBar.qml",
         "qml/settings/SettingsPageSkeleton.qml",
@@ -21794,11 +23309,147 @@
       ]
     },
     "desktop": {
-      "bytes": 55054724,
+      "bytes": 55136713,
       "files": [
         "data/KEYBINDINGS.md",
+        "data/colorschemes/imi-amber-crt.json",
+        "data/colorschemes/imi-angel-light.json",
+        "data/colorschemes/imi-angel.json",
+        "data/colorschemes/imi-ayu.json",
+        "data/colorschemes/imi-bauhaus-light.json",
+        "data/colorschemes/imi-bauhaus.json",
+        "data/colorschemes/imi-blueprint.json",
+        "data/colorschemes/imi-braun-light.json",
+        "data/colorschemes/imi-braun.json",
+        "data/colorschemes/imi-cobalt2.json",
+        "data/colorschemes/imi-cursor.json",
+        "data/colorschemes/imi-dracula.json",
+        "data/colorschemes/imi-everforest-light.json",
+        "data/colorschemes/imi-everforest.json",
+        "data/colorschemes/imi-flexoki.json",
+        "data/colorschemes/imi-frappe.json",
+        "data/colorschemes/imi-game-boy.json",
+        "data/colorschemes/imi-github.json",
+        "data/colorschemes/imi-gruber-darker.json",
+        "data/colorschemes/imi-gruvbox-hard-light.json",
+        "data/colorschemes/imi-gruvbox-hard.json",
+        "data/colorschemes/imi-gruvbox-light.json",
+        "data/colorschemes/imi-gruvbox-materi-99ad.json",
+        "data/colorschemes/imi-gruvbox-material.json",
+        "data/colorschemes/imi-gruvbox-soft-light.json",
+        "data/colorschemes/imi-gruvbox-soft.json",
+        "data/colorschemes/imi-gruvbox.json",
+        "data/colorschemes/imi-hazard.json",
+        "data/colorschemes/imi-kanagawa.json",
+        "data/colorschemes/imi-kodak.json",
+        "data/colorschemes/imi-latte.json",
+        "data/colorschemes/imi-legal-pad-light.json",
+        "data/colorschemes/imi-legal-pad.json",
+        "data/colorschemes/imi-macchiato.json",
+        "data/colorschemes/imi-material-ocean.json",
+        "data/colorschemes/imi-matrix.json",
+        "data/colorschemes/imi-melange-light.json",
+        "data/colorschemes/imi-melange.json",
+        "data/colorschemes/imi-mercury.json",
+        "data/colorschemes/imi-mocha.json",
+        "data/colorschemes/imi-monokai-pro-light.json",
+        "data/colorschemes/imi-monokai-pro.json",
+        "data/colorschemes/imi-nord.json",
+        "data/colorschemes/imi-nothing-os.json",
+        "data/colorschemes/imi-one-dark-light.json",
+        "data/colorschemes/imi-one-dark.json",
+        "data/colorschemes/imi-open-code.json",
+        "data/colorschemes/imi-orng.json",
+        "data/colorschemes/imi-osaka-jade.json",
+        "data/colorschemes/imi-oxocarbon-light.json",
+        "data/colorschemes/imi-oxocarbon.json",
+        "data/colorschemes/imi-poimandres.json",
+        "data/colorschemes/imi-rose-pine.json",
+        "data/colorschemes/imi-sakura.json",
+        "data/colorschemes/imi-samurai.json",
+        "data/colorschemes/imi-solarized-light.json",
+        "data/colorschemes/imi-solarized.json",
+        "data/colorschemes/imi-synthwave84.json",
+        "data/colorschemes/imi-teenage-engine-d391.json",
+        "data/colorschemes/imi-teenage-engineering.json",
+        "data/colorschemes/imi-thinkpad.json",
+        "data/colorschemes/imi-tokyo-night-light.json",
+        "data/colorschemes/imi-tokyo-night.json",
+        "data/colorschemes/imi-vercel.json",
+        "data/colorschemes/imi-vesper.json",
+        "data/colorschemes/imi-zen-burn.json",
+        "data/colorschemes/imi-zen-garden.json",
         "data/keybindings.json",
+        "data/presets/imi-amber-crt.json",
+        "data/presets/imi-angel-light.json",
+        "data/presets/imi-angel.json",
+        "data/presets/imi-ayu.json",
+        "data/presets/imi-bauhaus-light.json",
+        "data/presets/imi-bauhaus.json",
+        "data/presets/imi-blueprint.json",
+        "data/presets/imi-braun-light.json",
+        "data/presets/imi-braun.json",
+        "data/presets/imi-cobalt2.json",
+        "data/presets/imi-cursor.json",
         "data/presets/imi-default.json",
+        "data/presets/imi-dracula.json",
+        "data/presets/imi-everforest-light.json",
+        "data/presets/imi-everforest.json",
+        "data/presets/imi-flexoki.json",
+        "data/presets/imi-frappe.json",
+        "data/presets/imi-game-boy.json",
+        "data/presets/imi-github.json",
+        "data/presets/imi-gruber-darker.json",
+        "data/presets/imi-gruvbox-hard-light.json",
+        "data/presets/imi-gruvbox-hard.json",
+        "data/presets/imi-gruvbox-light.json",
+        "data/presets/imi-gruvbox-materi-99ad.json",
+        "data/presets/imi-gruvbox-material.json",
+        "data/presets/imi-gruvbox-soft-light.json",
+        "data/presets/imi-gruvbox-soft.json",
+        "data/presets/imi-gruvbox.json",
+        "data/presets/imi-hazard.json",
+        "data/presets/imi-kanagawa.json",
+        "data/presets/imi-kodak.json",
+        "data/presets/imi-latte.json",
+        "data/presets/imi-legal-pad-light.json",
+        "data/presets/imi-legal-pad.json",
+        "data/presets/imi-macchiato.json",
+        "data/presets/imi-material-ocean.json",
+        "data/presets/imi-matrix.json",
+        "data/presets/imi-melange-light.json",
+        "data/presets/imi-melange.json",
+        "data/presets/imi-mercury.json",
+        "data/presets/imi-mocha.json",
+        "data/presets/imi-monokai-pro-light.json",
+        "data/presets/imi-monokai-pro.json",
+        "data/presets/imi-nord.json",
+        "data/presets/imi-nothing-os.json",
+        "data/presets/imi-one-dark-light.json",
+        "data/presets/imi-one-dark.json",
+        "data/presets/imi-open-code.json",
+        "data/presets/imi-orng.json",
+        "data/presets/imi-osaka-jade.json",
+        "data/presets/imi-oxocarbon-light.json",
+        "data/presets/imi-oxocarbon.json",
+        "data/presets/imi-poimandres.json",
+        "data/presets/imi-rose-pine.json",
+        "data/presets/imi-sakura.json",
+        "data/presets/imi-samurai.json",
+        "data/presets/imi-solarized-light.json",
+        "data/presets/imi-solarized.json",
+        "data/presets/imi-synthwave84.json",
+        "data/presets/imi-teenage-engine-d391.json",
+        "data/presets/imi-teenage-engineering.json",
+        "data/presets/imi-thinkpad.json",
+        "data/presets/imi-tokyo-night-light.json",
+        "data/presets/imi-tokyo-night.json",
+        "data/presets/imi-vercel.json",
+        "data/presets/imi-vesper.json",
+        "data/presets/imi-zen-burn.json",
+        "data/presets/imi-zen-garden.json",
+        "data/upstream/contributions.json",
+        "data/upstream/integration.json",
         "preview.webp",
         "qml/Scene.qml",
         "qml/VERSION",
@@ -21906,6 +23557,8 @@
         "qml/components/polkit/imi-polkit/component.toml",
         "qml/components/powerMenu/imi-session/Main.qml",
         "qml/components/powerMenu/imi-session/component.toml",
+        "qml/components/recording/imi-recording/Main.qml",
+        "qml/components/recording/imi-recording/component.toml",
         "qml/defaults/dependencies.json",
         "qml/dock/services/GoogleDriveService.qml",
         "qml/dock/ui/widgets/shapes/geometry/offset.js",
@@ -22250,25 +23903,25 @@
       ]
     },
     "dock/ii": {
-      "bytes": 45082101,
+      "bytes": 45087431,
       "files": [
         "qml/components/dock/ii/Main.qml"
       ]
     },
     "notification/imi-notification": {
-      "bytes": 45083469,
+      "bytes": 45088799,
       "files": [
         "qml/components/notification/imi-notification/Main.qml"
       ]
     },
     "osd/imi-osd": {
-      "bytes": 45085121,
+      "bytes": 45090451,
       "files": [
         "qml/components/osd/imi-osd/Main.qml"
       ]
     },
     "polkit/imi-polkit": {
-      "bytes": 45101060,
+      "bytes": 45106390,
       "files": [
         "qml/components/polkit/imi-polkit/Main.qml",
         "qml/extras/polkit/Polkit.qml",
@@ -22277,16 +23930,424 @@
       ]
     },
     "powerMenu/imi-session": {
-      "bytes": 45098586,
+      "bytes": 45103916,
       "files": [
         "qml/components/powerMenu/imi-session/Main.qml",
         "qml/extras/sessionScreen/SessionScreen.qml"
       ]
     },
+    "preset/imi-amber-crt": {
+      "bytes": 45087058,
+      "files": [
+        "data/presets/imi-amber-crt.json"
+      ]
+    },
+    "preset/imi-angel": {
+      "bytes": 45087054,
+      "files": [
+        "data/presets/imi-angel.json"
+      ]
+    },
+    "preset/imi-angel-light": {
+      "bytes": 45087061,
+      "files": [
+        "data/presets/imi-angel-light.json"
+      ]
+    },
+    "preset/imi-ayu": {
+      "bytes": 45087052,
+      "files": [
+        "data/presets/imi-ayu.json"
+      ]
+    },
+    "preset/imi-bauhaus": {
+      "bytes": 45087057,
+      "files": [
+        "data/presets/imi-bauhaus.json"
+      ]
+    },
+    "preset/imi-bauhaus-light": {
+      "bytes": 45087063,
+      "files": [
+        "data/presets/imi-bauhaus-light.json"
+      ]
+    },
+    "preset/imi-blueprint": {
+      "bytes": 45087058,
+      "files": [
+        "data/presets/imi-blueprint.json"
+      ]
+    },
+    "preset/imi-braun": {
+      "bytes": 45087055,
+      "files": [
+        "data/presets/imi-braun.json"
+      ]
+    },
+    "preset/imi-braun-light": {
+      "bytes": 45087061,
+      "files": [
+        "data/presets/imi-braun-light.json"
+      ]
+    },
+    "preset/imi-cobalt2": {
+      "bytes": 45087056,
+      "files": [
+        "data/presets/imi-cobalt2.json"
+      ]
+    },
+    "preset/imi-cursor": {
+      "bytes": 45087055,
+      "files": [
+        "data/presets/imi-cursor.json"
+      ]
+    },
     "preset/imi-default": {
-      "bytes": 45081620,
+      "bytes": 45086984,
       "files": [
         "data/presets/imi-default.json"
+      ]
+    },
+    "preset/imi-dracula": {
+      "bytes": 45087056,
+      "files": [
+        "data/presets/imi-dracula.json"
+      ]
+    },
+    "preset/imi-everforest": {
+      "bytes": 45087059,
+      "files": [
+        "data/presets/imi-everforest.json"
+      ]
+    },
+    "preset/imi-everforest-light": {
+      "bytes": 45087066,
+      "files": [
+        "data/presets/imi-everforest-light.json"
+      ]
+    },
+    "preset/imi-flexoki": {
+      "bytes": 45087056,
+      "files": [
+        "data/presets/imi-flexoki.json"
+      ]
+    },
+    "preset/imi-frappe": {
+      "bytes": 45087055,
+      "files": [
+        "data/presets/imi-frappe.json"
+      ]
+    },
+    "preset/imi-game-boy": {
+      "bytes": 45087057,
+      "files": [
+        "data/presets/imi-game-boy.json"
+      ]
+    },
+    "preset/imi-github": {
+      "bytes": 45087055,
+      "files": [
+        "data/presets/imi-github.json"
+      ]
+    },
+    "preset/imi-gruber-darker": {
+      "bytes": 45087062,
+      "files": [
+        "data/presets/imi-gruber-darker.json"
+      ]
+    },
+    "preset/imi-gruvbox": {
+      "bytes": 45087056,
+      "files": [
+        "data/presets/imi-gruvbox.json"
+      ]
+    },
+    "preset/imi-gruvbox-hard": {
+      "bytes": 45087061,
+      "files": [
+        "data/presets/imi-gruvbox-hard.json"
+      ]
+    },
+    "preset/imi-gruvbox-hard-light": {
+      "bytes": 45087068,
+      "files": [
+        "data/presets/imi-gruvbox-hard-light.json"
+      ]
+    },
+    "preset/imi-gruvbox-light": {
+      "bytes": 45087063,
+      "files": [
+        "data/presets/imi-gruvbox-light.json"
+      ]
+    },
+    "preset/imi-gruvbox-materi-99ad": {
+      "bytes": 45087069,
+      "files": [
+        "data/presets/imi-gruvbox-materi-99ad.json"
+      ]
+    },
+    "preset/imi-gruvbox-material": {
+      "bytes": 45087065,
+      "files": [
+        "data/presets/imi-gruvbox-material.json"
+      ]
+    },
+    "preset/imi-gruvbox-soft": {
+      "bytes": 45087061,
+      "files": [
+        "data/presets/imi-gruvbox-soft.json"
+      ]
+    },
+    "preset/imi-gruvbox-soft-light": {
+      "bytes": 45087068,
+      "files": [
+        "data/presets/imi-gruvbox-soft-light.json"
+      ]
+    },
+    "preset/imi-hazard": {
+      "bytes": 45087055,
+      "files": [
+        "data/presets/imi-hazard.json"
+      ]
+    },
+    "preset/imi-kanagawa": {
+      "bytes": 45087057,
+      "files": [
+        "data/presets/imi-kanagawa.json"
+      ]
+    },
+    "preset/imi-kodak": {
+      "bytes": 45087054,
+      "files": [
+        "data/presets/imi-kodak.json"
+      ]
+    },
+    "preset/imi-latte": {
+      "bytes": 45087055,
+      "files": [
+        "data/presets/imi-latte.json"
+      ]
+    },
+    "preset/imi-legal-pad": {
+      "bytes": 45087059,
+      "files": [
+        "data/presets/imi-legal-pad.json"
+      ]
+    },
+    "preset/imi-legal-pad-light": {
+      "bytes": 45087065,
+      "files": [
+        "data/presets/imi-legal-pad-light.json"
+      ]
+    },
+    "preset/imi-macchiato": {
+      "bytes": 45087058,
+      "files": [
+        "data/presets/imi-macchiato.json"
+      ]
+    },
+    "preset/imi-material-ocean": {
+      "bytes": 45087063,
+      "files": [
+        "data/presets/imi-material-ocean.json"
+      ]
+    },
+    "preset/imi-matrix": {
+      "bytes": 45087055,
+      "files": [
+        "data/presets/imi-matrix.json"
+      ]
+    },
+    "preset/imi-melange": {
+      "bytes": 45087056,
+      "files": [
+        "data/presets/imi-melange.json"
+      ]
+    },
+    "preset/imi-melange-light": {
+      "bytes": 45087063,
+      "files": [
+        "data/presets/imi-melange-light.json"
+      ]
+    },
+    "preset/imi-mercury": {
+      "bytes": 45087056,
+      "files": [
+        "data/presets/imi-mercury.json"
+      ]
+    },
+    "preset/imi-mocha": {
+      "bytes": 45087054,
+      "files": [
+        "data/presets/imi-mocha.json"
+      ]
+    },
+    "preset/imi-monokai-pro": {
+      "bytes": 45087060,
+      "files": [
+        "data/presets/imi-monokai-pro.json"
+      ]
+    },
+    "preset/imi-monokai-pro-light": {
+      "bytes": 45087067,
+      "files": [
+        "data/presets/imi-monokai-pro-light.json"
+      ]
+    },
+    "preset/imi-nord": {
+      "bytes": 45087053,
+      "files": [
+        "data/presets/imi-nord.json"
+      ]
+    },
+    "preset/imi-nothing-os": {
+      "bytes": 45087059,
+      "files": [
+        "data/presets/imi-nothing-os.json"
+      ]
+    },
+    "preset/imi-one-dark": {
+      "bytes": 45087057,
+      "files": [
+        "data/presets/imi-one-dark.json"
+      ]
+    },
+    "preset/imi-one-dark-light": {
+      "bytes": 45087064,
+      "files": [
+        "data/presets/imi-one-dark-light.json"
+      ]
+    },
+    "preset/imi-open-code": {
+      "bytes": 45087058,
+      "files": [
+        "data/presets/imi-open-code.json"
+      ]
+    },
+    "preset/imi-orng": {
+      "bytes": 45087053,
+      "files": [
+        "data/presets/imi-orng.json"
+      ]
+    },
+    "preset/imi-osaka-jade": {
+      "bytes": 45087059,
+      "files": [
+        "data/presets/imi-osaka-jade.json"
+      ]
+    },
+    "preset/imi-oxocarbon": {
+      "bytes": 45087058,
+      "files": [
+        "data/presets/imi-oxocarbon.json"
+      ]
+    },
+    "preset/imi-oxocarbon-light": {
+      "bytes": 45087065,
+      "files": [
+        "data/presets/imi-oxocarbon-light.json"
+      ]
+    },
+    "preset/imi-poimandres": {
+      "bytes": 45087059,
+      "files": [
+        "data/presets/imi-poimandres.json"
+      ]
+    },
+    "preset/imi-rose-pine": {
+      "bytes": 45087058,
+      "files": [
+        "data/presets/imi-rose-pine.json"
+      ]
+    },
+    "preset/imi-sakura": {
+      "bytes": 45087056,
+      "files": [
+        "data/presets/imi-sakura.json"
+      ]
+    },
+    "preset/imi-samurai": {
+      "bytes": 45087056,
+      "files": [
+        "data/presets/imi-samurai.json"
+      ]
+    },
+    "preset/imi-solarized": {
+      "bytes": 45087058,
+      "files": [
+        "data/presets/imi-solarized.json"
+      ]
+    },
+    "preset/imi-solarized-light": {
+      "bytes": 45087065,
+      "files": [
+        "data/presets/imi-solarized-light.json"
+      ]
+    },
+    "preset/imi-synthwave84": {
+      "bytes": 45087060,
+      "files": [
+        "data/presets/imi-synthwave84.json"
+      ]
+    },
+    "preset/imi-teenage-engine-d391": {
+      "bytes": 45087069,
+      "files": [
+        "data/presets/imi-teenage-engine-d391.json"
+      ]
+    },
+    "preset/imi-teenage-engineering": {
+      "bytes": 45087069,
+      "files": [
+        "data/presets/imi-teenage-engineering.json"
+      ]
+    },
+    "preset/imi-thinkpad": {
+      "bytes": 45087057,
+      "files": [
+        "data/presets/imi-thinkpad.json"
+      ]
+    },
+    "preset/imi-tokyo-night": {
+      "bytes": 45087060,
+      "files": [
+        "data/presets/imi-tokyo-night.json"
+      ]
+    },
+    "preset/imi-tokyo-night-light": {
+      "bytes": 45087067,
+      "files": [
+        "data/presets/imi-tokyo-night-light.json"
+      ]
+    },
+    "preset/imi-vercel": {
+      "bytes": 45087055,
+      "files": [
+        "data/presets/imi-vercel.json"
+      ]
+    },
+    "preset/imi-vesper": {
+      "bytes": 45087055,
+      "files": [
+        "data/presets/imi-vesper.json"
+      ]
+    },
+    "preset/imi-zen-burn": {
+      "bytes": 45087057,
+      "files": [
+        "data/presets/imi-zen-burn.json"
+      ]
+    },
+    "preset/imi-zen-garden": {
+      "bytes": 45087059,
+      "files": [
+        "data/presets/imi-zen-garden.json"
+      ]
+    },
+    "recording/imi-recording": {
+      "bytes": 45089575,
+      "files": [
+        "qml/components/recording/imi-recording/Main.qml"
       ]
     }
   },
@@ -22305,10 +24366,1554 @@
     "modules": [],
     "owns": [
       "notifications",
-      "osd"
+      "osd",
+      "recording"
     ],
     "ownsSetting": {},
     "provides": {
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5533",
+              "mOnError": "#0d0801",
+              "mOnPrimary": "#0d0801",
+              "mOnSecondary": "#0d0801",
+              "mOnSurface": "#ffb000",
+              "mOnSurfaceVariant": "#cc8d00",
+              "mOnTertiary": "#0d0801",
+              "mOutline": "#9a6a00",
+              "mPrimary": "#ffb000",
+              "mSecondary": "#e09a00",
+              "mShadow": "#000000",
+              "mSurface": "#140c02",
+              "mSurfaceVariant": "#2b1d08",
+              "mTertiary": "#ffcc66"
+            }
+          },
+          "file": "data/colorschemes/imi-amber-crt.json",
+          "id": "imi-amber-crt",
+          "name": "Amber Crt"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f0a090",
+              "mOnError": "#2a1410",
+              "mOnPrimary": "#2a1c0e",
+              "mOnSecondary": "#1e1a14",
+              "mOnSurface": "#e6dfd6",
+              "mOnSurfaceVariant": "#c8c0b4",
+              "mOnTertiary": "#141820",
+              "mOutline": "#5c5466",
+              "mPrimary": "#e8b882",
+              "mSecondary": "#d4c4aa",
+              "mShadow": "#000000",
+              "mSurface": "#08070a",
+              "mSurfaceVariant": "#2a2630",
+              "mTertiary": "#b8c4d8"
+            }
+          },
+          "file": "data/colorschemes/imi-angel.json",
+          "id": "imi-angel",
+          "name": "Angel"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#b04030",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#1c1a18",
+              "mOnSurfaceVariant": "#4a4640",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#8a8078",
+              "mPrimary": "#9a6830",
+              "mSecondary": "#7a6a50",
+              "mShadow": "#000000",
+              "mSurface": "#fdfaf6",
+              "mSurfaceVariant": "#e0d8ce",
+              "mTertiary": "#506478"
+            }
+          },
+          "file": "data/colorschemes/imi-angel-light.json",
+          "id": "imi-angel-light",
+          "name": "Angel Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff3333",
+              "mOnError": "#0f1419",
+              "mOnPrimary": "#0f1419",
+              "mOnSecondary": "#0f1419",
+              "mOnSurface": "#e6e1cf",
+              "mOnSurfaceVariant": "#b3b1ad",
+              "mOnTertiary": "#0f1419",
+              "mOutline": "#5c6773",
+              "mPrimary": "#ffb454",
+              "mSecondary": "#39bae6",
+              "mShadow": "#000000",
+              "mSurface": "#0f1419",
+              "mSurfaceVariant": "#303a45",
+              "mTertiary": "#f07178"
+            }
+          },
+          "file": "data/colorschemes/imi-ayu.json",
+          "id": "imi-ayu",
+          "name": "Ayu"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#a3121a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#141414",
+              "mOnSurfaceVariant": "#4a453c",
+              "mOnTertiary": "#141414",
+              "mOutline": "#7f7868",
+              "mPrimary": "#d52b1e",
+              "mSecondary": "#1d4e9e",
+              "mShadow": "#000000",
+              "mSurface": "#f2ebdd",
+              "mSurfaceVariant": "#d9cfba",
+              "mTertiary": "#f2b705"
+            }
+          },
+          "file": "data/colorschemes/imi-bauhaus.json",
+          "id": "imi-bauhaus",
+          "name": "Bauhaus"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#a3121a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#141414",
+              "mOnSurfaceVariant": "#4a453c",
+              "mOnTertiary": "#141414",
+              "mOutline": "#7f7868",
+              "mPrimary": "#d52b1e",
+              "mSecondary": "#1d4e9e",
+              "mShadow": "#000000",
+              "mSurface": "#f2ebdd",
+              "mSurfaceVariant": "#d9cfba",
+              "mTertiary": "#f2b705"
+            }
+          },
+          "file": "data/colorschemes/imi-bauhaus-light.json",
+          "id": "imi-bauhaus-light",
+          "name": "Bauhaus Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff8a80",
+              "mOnError": "#0b3a6e",
+              "mOnPrimary": "#0b3a6e",
+              "mOnSecondary": "#0b3a6e",
+              "mOnSurface": "#f2f6fa",
+              "mOnSurfaceVariant": "#bfd3ea",
+              "mOnTertiary": "#0b3a6e",
+              "mOutline": "#9db8d8",
+              "mPrimary": "#ffffff",
+              "mSecondary": "#8fd3ff",
+              "mShadow": "#000000",
+              "mSurface": "#0b3a6e",
+              "mSurfaceVariant": "#1b5290",
+              "mTertiary": "#ffe27a"
+            }
+          },
+          "file": "data/colorschemes/imi-blueprint.json",
+          "id": "imi-blueprint",
+          "name": "Blueprint"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#c8331e",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#1e1e1c",
+              "mOnSurfaceVariant": "#55534e",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#8c8a85",
+              "mPrimary": "#e2531c",
+              "mSecondary": "#6e6c66",
+              "mShadow": "#000000",
+              "mSurface": "#edeae3",
+              "mSurfaceVariant": "#d4d0c6",
+              "mTertiary": "#5e7a3a"
+            }
+          },
+          "file": "data/colorschemes/imi-braun.json",
+          "id": "imi-braun",
+          "name": "Braun"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#c8331e",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#1e1e1c",
+              "mOnSurfaceVariant": "#55534e",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#8c8a85",
+              "mPrimary": "#e2531c",
+              "mSecondary": "#6e6c66",
+              "mShadow": "#000000",
+              "mSurface": "#edeae3",
+              "mSurfaceVariant": "#d4d0c6",
+              "mTertiary": "#5e7a3a"
+            }
+          },
+          "file": "data/colorschemes/imi-braun-light.json",
+          "id": "imi-braun-light",
+          "name": "Braun Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff0088",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#193549",
+              "mOnSecondary": "#193549",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#adb7c9",
+              "mOnTertiary": "#193549",
+              "mOutline": "#1f4662",
+              "mPrimary": "#0088ff",
+              "mSecondary": "#9a5feb",
+              "mShadow": "#000000",
+              "mSurface": "#193549",
+              "mSurfaceVariant": "#1f4662",
+              "mTertiary": "#2affdf"
+            }
+          },
+          "file": "data/colorschemes/imi-cobalt2.json",
+          "id": "imi-cobalt2",
+          "name": "Cobalt2"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e34671",
+              "mOnError": "#181818",
+              "mOnPrimary": "#181818",
+              "mOnSecondary": "#181818",
+              "mOnSurface": "#e4e4e4",
+              "mOnSurfaceVariant": "#a0a0a0",
+              "mOnTertiary": "#181818",
+              "mOutline": "#505050",
+              "mPrimary": "#88c0d0",
+              "mSecondary": "#81a1c1",
+              "mShadow": "#000000",
+              "mSurface": "#181818",
+              "mSurfaceVariant": "#3a3a3a",
+              "mTertiary": "#82d2ce"
+            }
+          },
+          "file": "data/colorschemes/imi-cursor.json",
+          "id": "imi-cursor",
+          "name": "Cursor"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5555",
+              "mOnError": "#282a36",
+              "mOnPrimary": "#282a36",
+              "mOnSecondary": "#282a36",
+              "mOnSurface": "#f8f8f2",
+              "mOnSurfaceVariant": "#d6d6cf",
+              "mOnTertiary": "#282a36",
+              "mOutline": "#ffb86c",
+              "mPrimary": "#bd93f9",
+              "mSecondary": "#50fa7b",
+              "mShadow": "#000000",
+              "mSurface": "#282a36",
+              "mSurfaceVariant": "#44475a",
+              "mTertiary": "#8be9fd"
+            }
+          },
+          "file": "data/colorschemes/imi-dracula.json",
+          "id": "imi-dracula",
+          "name": "Dracula"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e67e80",
+              "mOnError": "#232a2e",
+              "mOnPrimary": "#232a2e",
+              "mOnSecondary": "#232a2e",
+              "mOnSurface": "#d3c6aa",
+              "mOnSurfaceVariant": "#cbc2a9",
+              "mOnTertiary": "#232a2e",
+              "mOutline": "#859289",
+              "mPrimary": "#a7c080",
+              "mSecondary": "#7fbbb3",
+              "mShadow": "#000000",
+              "mSurface": "#2d353b",
+              "mSurfaceVariant": "#475258",
+              "mTertiary": "#d699b6"
+            }
+          },
+          "file": "data/colorschemes/imi-everforest.json",
+          "id": "imi-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#f85552",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#55636a",
+              "mOnSurfaceVariant": "#55636a",
+              "mOnTertiary": "#000000",
+              "mOutline": "#939f91",
+              "mPrimary": "#8da101",
+              "mSecondary": "#3a94c5",
+              "mShadow": "#000000",
+              "mSurface": "#fdf6e3",
+              "mSurfaceVariant": "#e0dcc7",
+              "mTertiary": "#df69ba"
+            }
+          },
+          "file": "data/colorschemes/imi-everforest-light.json",
+          "id": "imi-everforest-light",
+          "name": "Everforest Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d14d41",
+              "mOnError": "#100f0f",
+              "mOnPrimary": "#100f0f",
+              "mOnSecondary": "#100f0f",
+              "mOnSurface": "#cecdc3",
+              "mOnSurfaceVariant": "#b7b5ac",
+              "mOnTertiary": "#100f0f",
+              "mOutline": "#6f6e69",
+              "mPrimary": "#da702c",
+              "mSecondary": "#4385be",
+              "mShadow": "#000000",
+              "mSurface": "#100f0f",
+              "mSurfaceVariant": "#403e3c",
+              "mTertiary": "#8b7ec8"
+            }
+          },
+          "file": "data/colorschemes/imi-flexoki.json",
+          "id": "imi-flexoki",
+          "name": "Flexoki"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e78284",
+              "mOnError": "#303446",
+              "mOnPrimary": "#303446",
+              "mOnSecondary": "#303446",
+              "mOnSurface": "#c6d0f5",
+              "mOnSurfaceVariant": "#b5bfe2",
+              "mOnTertiary": "#303446",
+              "mOutline": "#ef9f76",
+              "mPrimary": "#ef9f76",
+              "mSecondary": "#e5c890",
+              "mShadow": "#000000",
+              "mSurface": "#303446",
+              "mSurfaceVariant": "#626880",
+              "mTertiary": "#babbf1"
+            }
+          },
+          "file": "data/colorschemes/imi-frappe.json",
+          "id": "imi-frappe",
+          "name": "Frappe"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e0402b",
+              "mOnError": "#000000",
+              "mOnPrimary": "#0f380f",
+              "mOnSecondary": "#0f380f",
+              "mOnSurface": "#9fbf19",
+              "mOnSurfaceVariant": "#9fbf19",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#6b8c1f",
+              "mPrimary": "#9bbc0f",
+              "mSecondary": "#8bac0f",
+              "mShadow": "#000000",
+              "mSurface": "#0f380f",
+              "mSurfaceVariant": "#214f21",
+              "mTertiary": "#b03a6e"
+            }
+          },
+          "file": "data/colorschemes/imi-game-boy.json",
+          "id": "imi-game-boy",
+          "name": "Game Boy"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f85149",
+              "mOnError": "#0d1117",
+              "mOnPrimary": "#0d1117",
+              "mOnSecondary": "#0d1117",
+              "mOnSurface": "#c9d1d9",
+              "mOnSurfaceVariant": "#8b949e",
+              "mOnTertiary": "#0d1117",
+              "mOutline": "#30363d",
+              "mPrimary": "#58a6ff",
+              "mSecondary": "#bc8cff",
+              "mShadow": "#000000",
+              "mSurface": "#0d1117",
+              "mSurfaceVariant": "#30363d",
+              "mTertiary": "#39c5cf"
+            }
+          },
+          "file": "data/colorschemes/imi-github.json",
+          "id": "imi-github",
+          "name": "Github"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f43841",
+              "mOnError": "#101010",
+              "mOnPrimary": "#101010",
+              "mOnSecondary": "#101010",
+              "mOnSurface": "#e4e4ef",
+              "mOnSurfaceVariant": "#9baea5",
+              "mOnTertiary": "#101010",
+              "mOutline": "#52494e",
+              "mPrimary": "#ffdd33",
+              "mSecondary": "#96a6c8",
+              "mShadow": "#000000",
+              "mSurface": "#181818",
+              "mSurfaceVariant": "#453d41",
+              "mTertiary": "#9e95c7"
+            }
+          },
+          "file": "data/colorschemes/imi-gruber-darker.json",
+          "id": "imi-gruber-darker",
+          "name": "Gruber Darker"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fb4934",
+              "mOnError": "#1d2021",
+              "mOnPrimary": "#1d2021",
+              "mOnSecondary": "#1d2021",
+              "mOnSurface": "#ebdbb2",
+              "mOnSurfaceVariant": "#d5c4a1",
+              "mOnTertiary": "#1d2021",
+              "mOutline": "#928374",
+              "mPrimary": "#fabd2f",
+              "mSecondary": "#fe8019",
+              "mShadow": "#000000",
+              "mSurface": "#282828",
+              "mSurfaceVariant": "#504945",
+              "mTertiary": "#8ec07c"
+            }
+          },
+          "file": "data/colorschemes/imi-gruvbox.json",
+          "id": "imi-gruvbox",
+          "name": "Gruvbox"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fb4934",
+              "mOnError": "#141617",
+              "mOnPrimary": "#141617",
+              "mOnSecondary": "#141617",
+              "mOnSurface": "#ebdbb2",
+              "mOnSurfaceVariant": "#d5c4a1",
+              "mOnTertiary": "#141617",
+              "mOutline": "#928374",
+              "mPrimary": "#fe8019",
+              "mSecondary": "#fabd2f",
+              "mShadow": "#000000",
+              "mSurface": "#1d2021",
+              "mSurfaceVariant": "#3c3836",
+              "mTertiary": "#83a598"
+            }
+          },
+          "file": "data/colorschemes/imi-gruvbox-hard.json",
+          "id": "imi-gruvbox-hard",
+          "name": "Gruvbox Hard"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#9d0006",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#3c3836",
+              "mOnSurfaceVariant": "#655b53",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#928374",
+              "mPrimary": "#af3a03",
+              "mSecondary": "#b57614",
+              "mShadow": "#000000",
+              "mSurface": "#f9f5d7",
+              "mSurfaceVariant": "#e3d5ab",
+              "mTertiary": "#076678"
+            }
+          },
+          "file": "data/colorschemes/imi-gruvbox-hard-light.json",
+          "id": "imi-gruvbox-hard-light",
+          "name": "Gruvbox Hard Light"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#9d0006",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#3c3836",
+              "mOnSurfaceVariant": "#615850",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#928374",
+              "mPrimary": "#b57614",
+              "mSecondary": "#af3a03",
+              "mShadow": "#000000",
+              "mSurface": "#fbf1c7",
+              "mSurfaceVariant": "#e0cfa6",
+              "mTertiary": "#427b58"
+            }
+          },
+          "file": "data/colorschemes/imi-gruvbox-light.json",
+          "id": "imi-gruvbox-light",
+          "name": "Gruvbox Light"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#c14a4a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#4f3829",
+              "mOnSurfaceVariant": "#654735",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#a89984",
+              "mPrimary": "#b47109",
+              "mSecondary": "#45707a",
+              "mShadow": "#000000",
+              "mSurface": "#fbf1c7",
+              "mSurfaceVariant": "#e5d5ad",
+              "mTertiary": "#945e80"
+            }
+          },
+          "file": "data/colorschemes/imi-gruvbox-materi-99ad.json",
+          "id": "imi-gruvbox-materi-99ad",
+          "name": "Gruvbox Material Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ea6962",
+              "mOnError": "#1b1b1b",
+              "mOnPrimary": "#1b1b1b",
+              "mOnSecondary": "#1b1b1b",
+              "mOnSurface": "#ddc7a1",
+              "mOnSurfaceVariant": "#bbaa8e",
+              "mOnTertiary": "#1b1b1b",
+              "mOutline": "#7c6f64",
+              "mPrimary": "#d8a657",
+              "mSecondary": "#7daea3",
+              "mShadow": "#000000",
+              "mSurface": "#282828",
+              "mSurfaceVariant": "#45403d",
+              "mTertiary": "#d3869b"
+            }
+          },
+          "file": "data/colorschemes/imi-gruvbox-material.json",
+          "id": "imi-gruvbox-material",
+          "name": "Gruvbox Material"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fb4934",
+              "mOnError": "#000000",
+              "mOnPrimary": "#282828",
+              "mOnSecondary": "#282828",
+              "mOnSurface": "#ebdbb2",
+              "mOnSurfaceVariant": "#d5c4a1",
+              "mOnTertiary": "#282828",
+              "mOutline": "#928374",
+              "mPrimary": "#8ec07c",
+              "mSecondary": "#83a598",
+              "mShadow": "#000000",
+              "mSurface": "#32302f",
+              "mSurfaceVariant": "#504945",
+              "mTertiary": "#d3869b"
+            }
+          },
+          "file": "data/colorschemes/imi-gruvbox-soft.json",
+          "id": "imi-gruvbox-soft",
+          "name": "Gruvbox Soft"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#9d0006",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#3c3836",
+              "mOnSurfaceVariant": "#59514b",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#928374",
+              "mPrimary": "#427b58",
+              "mSecondary": "#076678",
+              "mShadow": "#000000",
+              "mSurface": "#f2e5bc",
+              "mSurfaceVariant": "#d5c4a1",
+              "mTertiary": "#8f3f71"
+            }
+          },
+          "file": "data/colorschemes/imi-gruvbox-soft-light.json",
+          "id": "imi-gruvbox-soft-light",
+          "name": "Gruvbox Soft Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff3b30",
+              "mOnError": "#0a0a09",
+              "mOnPrimary": "#0a0a09",
+              "mOnSecondary": "#0a0a09",
+              "mOnSurface": "#f5f2ea",
+              "mOnSurfaceVariant": "#bdb8ac",
+              "mOnTertiary": "#0a0a09",
+              "mOutline": "#8a857a",
+              "mPrimary": "#ffd100",
+              "mSecondary": "#e8e4da",
+              "mShadow": "#000000",
+              "mSurface": "#121110",
+              "mSurfaceVariant": "#2b2925",
+              "mTertiary": "#ff7a00"
+            }
+          },
+          "file": "data/colorschemes/imi-hazard.json",
+          "id": "imi-hazard",
+          "name": "Hazard"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e82424",
+              "mOnError": "#1f1f28",
+              "mOnPrimary": "#1f1f28",
+              "mOnSecondary": "#1f1f28",
+              "mOnSurface": "#dcd7ba",
+              "mOnSurfaceVariant": "#c8c093",
+              "mOnTertiary": "#1f1f28",
+              "mOutline": "#727169",
+              "mPrimary": "#7e9cd8",
+              "mSecondary": "#7fb4ca",
+              "mShadow": "#000000",
+              "mSurface": "#1f1f28",
+              "mSurfaceVariant": "#54546d",
+              "mTertiary": "#957fb8"
+            }
+          },
+          "file": "data/colorschemes/imi-kanagawa.json",
+          "id": "imi-kanagawa",
+          "name": "Kanagawa"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5a4a",
+              "mOnError": "#120e0b",
+              "mOnPrimary": "#120e0b",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#fff4dc",
+              "mOnSurfaceVariant": "#d2c2a0",
+              "mOnTertiary": "#120e0b",
+              "mOutline": "#8f7e62",
+              "mPrimary": "#fab80a",
+              "mSecondary": "#e30613",
+              "mShadow": "#000000",
+              "mSurface": "#1a1410",
+              "mSurfaceVariant": "#33281f",
+              "mTertiary": "#f58220"
+            }
+          },
+          "file": "data/colorschemes/imi-kodak.json",
+          "id": "imi-kodak",
+          "name": "Kodak"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d20f39",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#4c4f69",
+              "mOnSurfaceVariant": "#5c5f77",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#8c8fa1",
+              "mPrimary": "#8839ef",
+              "mSecondary": "#ea76cb",
+              "mShadow": "#000000",
+              "mSurface": "#eff1f5",
+              "mSurfaceVariant": "#ccd0da",
+              "mTertiary": "#179299"
+            }
+          },
+          "file": "data/colorschemes/imi-latte.json",
+          "id": "imi-latte",
+          "name": "Latte"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#b3261e",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#1f2a44",
+              "mOnSurfaceVariant": "#4a5470",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#8a8456",
+              "mPrimary": "#2f5fb3",
+              "mSecondary": "#d9443b",
+              "mShadow": "#000000",
+              "mSurface": "#fbf3b0",
+              "mSurfaceVariant": "#e6d985",
+              "mTertiary": "#6b5b2e"
+            }
+          },
+          "file": "data/colorschemes/imi-legal-pad.json",
+          "id": "imi-legal-pad",
+          "name": "Legal Pad"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#b3261e",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#1f2a44",
+              "mOnSurfaceVariant": "#4a5470",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#8a8456",
+              "mPrimary": "#2f5fb3",
+              "mSecondary": "#d9443b",
+              "mShadow": "#000000",
+              "mSurface": "#fbf3b0",
+              "mSurfaceVariant": "#e6d985",
+              "mTertiary": "#6b5b2e"
+            }
+          },
+          "file": "data/colorschemes/imi-legal-pad-light.json",
+          "id": "imi-legal-pad-light",
+          "name": "Legal Pad Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ed8796",
+              "mOnError": "#24273a",
+              "mOnPrimary": "#24273a",
+              "mOnSecondary": "#24273a",
+              "mOnSurface": "#cad3f5",
+              "mOnSurfaceVariant": "#b8c0e0",
+              "mOnTertiary": "#24273a",
+              "mOutline": "#f5a97f",
+              "mPrimary": "#f5a97f",
+              "mSecondary": "#eed49f",
+              "mShadow": "#000000",
+              "mSurface": "#24273a",
+              "mSurfaceVariant": "#5b6078",
+              "mTertiary": "#b7bdf8"
+            }
+          },
+          "file": "data/colorschemes/imi-macchiato.json",
+          "id": "imi-macchiato",
+          "name": "Macchiato"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f07178",
+              "mOnError": "#263238",
+              "mOnPrimary": "#263238",
+              "mOnSecondary": "#263238",
+              "mOnSurface": "#eeffff",
+              "mOnSurfaceVariant": "#90a4ae",
+              "mOnTertiary": "#263238",
+              "mOutline": "#546e7a",
+              "mPrimary": "#82aaff",
+              "mSecondary": "#c792ea",
+              "mShadow": "#000000",
+              "mSurface": "#263238",
+              "mSurfaceVariant": "#546e7a",
+              "mTertiary": "#89ddff"
+            }
+          },
+          "file": "data/colorschemes/imi-material-ocean.json",
+          "id": "imi-material-ocean",
+          "name": "Material Ocean"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff0000",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#00ff41",
+              "mOnSurfaceVariant": "#008f11",
+              "mOnTertiary": "#000000",
+              "mOutline": "#003b00",
+              "mPrimary": "#00ff41",
+              "mSecondary": "#008f11",
+              "mShadow": "#00ff41",
+              "mSurface": "#000000",
+              "mSurfaceVariant": "#1f1f1f",
+              "mTertiary": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/imi-matrix.json",
+          "id": "imi-matrix",
+          "name": "Matrix"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d47766",
+              "mOnError": "#201d1a",
+              "mOnPrimary": "#201d1a",
+              "mOnSecondary": "#201d1a",
+              "mOnSurface": "#ece1d7",
+              "mOnSurfaceVariant": "#c1a78e",
+              "mOnTertiary": "#201d1a",
+              "mOutline": "#867462",
+              "mPrimary": "#ebc06d",
+              "mSecondary": "#e49b5d",
+              "mShadow": "#000000",
+              "mSurface": "#292522",
+              "mSurfaceVariant": "#403a36",
+              "mTertiary": "#a3a9ce"
+            }
+          },
+          "file": "data/colorschemes/imi-melange.json",
+          "id": "imi-melange",
+          "name": "Melange"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#bf0021",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#54433a",
+              "mOnSurfaceVariant": "#6c574b",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#a98a78",
+              "mPrimary": "#a06d00",
+              "mSecondary": "#bc5c00",
+              "mShadow": "#000000",
+              "mSurface": "#f1f1f1",
+              "mSurfaceVariant": "#d9d3ce",
+              "mTertiary": "#465aa4"
+            }
+          },
+          "file": "data/colorschemes/imi-melange-light.json",
+          "id": "imi-melange-light",
+          "name": "Melange Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fc92b4",
+              "mOnError": "#171721",
+              "mOnPrimary": "#171721",
+              "mOnSecondary": "#171721",
+              "mOnSurface": "#dddde5",
+              "mOnSurfaceVariant": "#9d9da8",
+              "mOnTertiary": "#171721",
+              "mOutline": "#636375",
+              "mPrimary": "#8da4f5",
+              "mSecondary": "#a7b6f8",
+              "mShadow": "#000000",
+              "mSurface": "#171721",
+              "mSurfaceVariant": "#363644",
+              "mTertiary": "#77becf"
+            }
+          },
+          "file": "data/colorschemes/imi-mercury.json",
+          "id": "imi-mercury",
+          "name": "Mercury"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#1e1e2e",
+              "mOnPrimary": "#1e1e2e",
+              "mOnSecondary": "#1e1e2e",
+              "mOnSurface": "#cdd6f4",
+              "mOnSurfaceVariant": "#bac2de",
+              "mOnTertiary": "#1e1e2e",
+              "mOutline": "#6c7086",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#f5c2e7",
+              "mShadow": "#000000",
+              "mSurface": "#1e1e2e",
+              "mSurfaceVariant": "#45475a",
+              "mTertiary": "#94e2d5"
+            }
+          },
+          "file": "data/colorschemes/imi-mocha.json",
+          "id": "imi-mocha",
+          "name": "Mocha"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff6188",
+              "mOnError": "#19181a",
+              "mOnPrimary": "#19181a",
+              "mOnSecondary": "#19181a",
+              "mOnSurface": "#fcfcfa",
+              "mOnSurfaceVariant": "#c1c0c0",
+              "mOnTertiary": "#19181a",
+              "mOutline": "#727072",
+              "mPrimary": "#ffd866",
+              "mSecondary": "#ab9df2",
+              "mShadow": "#000000",
+              "mSurface": "#2d2a2e",
+              "mSurfaceVariant": "#403e41",
+              "mTertiary": "#78dce8"
+            }
+          },
+          "file": "data/colorschemes/imi-monokai-pro.json",
+          "id": "imi-monokai-pro",
+          "name": "Monokai Pro"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#e14775",
+              "mOnError": "#000000",
+              "mOnPrimary": "#29242a",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#29242a",
+              "mOnSurfaceVariant": "#625d60",
+              "mOnTertiary": "#000000",
+              "mOutline": "#a59fa0",
+              "mPrimary": "#cc7a0a",
+              "mSecondary": "#7058be",
+              "mShadow": "#000000",
+              "mSurface": "#faf4f2",
+              "mSurfaceVariant": "#ddd7d5",
+              "mTertiary": "#1c8ca8"
+            }
+          },
+          "file": "data/colorschemes/imi-monokai-pro-light.json",
+          "id": "imi-monokai-pro-light",
+          "name": "Monokai Pro Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#bf616a",
+              "mOnError": "#2e3440",
+              "mOnPrimary": "#2e3440",
+              "mOnSecondary": "#2e3440",
+              "mOnSurface": "#eceff4",
+              "mOnSurfaceVariant": "#d8dee9",
+              "mOnTertiary": "#2e3440",
+              "mOutline": "#7b88a1",
+              "mPrimary": "#88c0d0",
+              "mSecondary": "#81a1c1",
+              "mShadow": "#000000",
+              "mSurface": "#2e3440",
+              "mSurfaceVariant": "#4c566a",
+              "mTertiary": "#b48ead"
+            }
+          },
+          "file": "data/colorschemes/imi-nord.json",
+          "id": "imi-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d71921",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#ffffff",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#a6a6ab",
+              "mPrimary": "#d71921",
+              "mSecondary": "#66666c",
+              "mShadow": "#000000",
+              "mSurface": "#1b1b1d",
+              "mSurfaceVariant": "#232326",
+              "mTertiary": "#626268"
+            }
+          },
+          "file": "data/colorschemes/imi-nothing-os.json",
+          "id": "imi-nothing-os",
+          "name": "Nothing Os"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e06c75",
+              "mOnError": "#1b1d23",
+              "mOnPrimary": "#1b1d23",
+              "mOnSecondary": "#1b1d23",
+              "mOnSurface": "#abb2bf",
+              "mOnSurfaceVariant": "#aab1be",
+              "mOnTertiary": "#1b1d23",
+              "mOutline": "#5c6370",
+              "mPrimary": "#61afef",
+              "mSecondary": "#c678dd",
+              "mShadow": "#000000",
+              "mSurface": "#282c34",
+              "mSurfaceVariant": "#3e4451",
+              "mTertiary": "#56b6c2"
+            }
+          },
+          "file": "data/colorschemes/imi-one-dark.json",
+          "id": "imi-one-dark",
+          "name": "One Dark"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#e45649",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#383a42",
+              "mOnSurfaceVariant": "#5d606a",
+              "mOnTertiary": "#000000",
+              "mOutline": "#a0a1a7",
+              "mPrimary": "#4078f2",
+              "mSecondary": "#a626a4",
+              "mShadow": "#000000",
+              "mSurface": "#fafafa",
+              "mSurfaceVariant": "#dbdbdc",
+              "mTertiary": "#0184bc"
+            }
+          },
+          "file": "data/colorschemes/imi-one-dark-light.json",
+          "id": "imi-one-dark-light",
+          "name": "One Dark Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e06c75",
+              "mOnError": "#0a0a0a",
+              "mOnPrimary": "#0a0a0a",
+              "mOnSecondary": "#0a0a0a",
+              "mOnSurface": "#eeeeee",
+              "mOnSurfaceVariant": "#808080",
+              "mOnTertiary": "#0a0a0a",
+              "mOutline": "#484848",
+              "mPrimary": "#fab283",
+              "mSecondary": "#5c9cf5",
+              "mShadow": "#000000",
+              "mSurface": "#0a0a0a",
+              "mSurfaceVariant": "#282828",
+              "mTertiary": "#9d7cd8"
+            }
+          },
+          "file": "data/colorschemes/imi-open-code.json",
+          "id": "imi-open-code",
+          "name": "Open Code"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e06c75",
+              "mOnError": "#0a0a0a",
+              "mOnPrimary": "#0a0a0a",
+              "mOnSecondary": "#0a0a0a",
+              "mOnSurface": "#eeeeee",
+              "mOnSurfaceVariant": "#808080",
+              "mOnTertiary": "#0a0a0a",
+              "mOutline": "#484848",
+              "mPrimary": "#ec5b2b",
+              "mSecondary": "#ee7948",
+              "mShadow": "#000000",
+              "mSurface": "#0a0a0a",
+              "mSurfaceVariant": "#282828",
+              "mTertiary": "#fff7f1"
+            }
+          },
+          "file": "data/colorschemes/imi-orng.json",
+          "id": "imi-orng",
+          "name": "Orng"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5345",
+              "mOnError": "#111c18",
+              "mOnPrimary": "#111c18",
+              "mOnSecondary": "#111c18",
+              "mOnSurface": "#c1c497",
+              "mOnSurfaceVariant": "#9aa88a",
+              "mOnTertiary": "#111c18",
+              "mOutline": "#53685b",
+              "mPrimary": "#2dd5b7",
+              "mSecondary": "#d2689c",
+              "mShadow": "#000000",
+              "mSurface": "#111c18",
+              "mSurfaceVariant": "#3d4a44",
+              "mTertiary": "#549e6a"
+            }
+          },
+          "file": "data/colorschemes/imi-osaka-jade.json",
+          "id": "imi-osaka-jade",
+          "name": "Osaka Jade"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ee5396",
+              "mOnError": "#0b0b0b",
+              "mOnPrimary": "#0b0b0b",
+              "mOnSecondary": "#0b0b0b",
+              "mOnSurface": "#f2f4f8",
+              "mOnSurfaceVariant": "#dde1e6",
+              "mOnTertiary": "#0b0b0b",
+              "mOutline": "#6f6f6f",
+              "mPrimary": "#ff7eb6",
+              "mSecondary": "#78a9ff",
+              "mShadow": "#000000",
+              "mSurface": "#161616",
+              "mSurfaceVariant": "#393939",
+              "mTertiary": "#3ddbd9"
+            }
+          },
+          "file": "data/colorschemes/imi-oxocarbon.json",
+          "id": "imi-oxocarbon",
+          "name": "Oxocarbon"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#da1e28",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#161616",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#161616",
+              "mOnSurfaceVariant": "#525252",
+              "mOnTertiary": "#161616",
+              "mOutline": "#8d8d8d",
+              "mPrimary": "#ee5396",
+              "mSecondary": "#0f62fe",
+              "mShadow": "#000000",
+              "mSurface": "#ffffff",
+              "mSurfaceVariant": "#dde1e6",
+              "mTertiary": "#08bdba"
+            }
+          },
+          "file": "data/colorschemes/imi-oxocarbon-light.json",
+          "id": "imi-oxocarbon-light",
+          "name": "Oxocarbon Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d0679d",
+              "mOnError": "#171922",
+              "mOnPrimary": "#171922",
+              "mOnSecondary": "#171922",
+              "mOnSurface": "#e4f0fb",
+              "mOnSurfaceVariant": "#a6accd",
+              "mOnTertiary": "#171922",
+              "mOutline": "#767c9d",
+              "mPrimary": "#5de4c7",
+              "mSecondary": "#add7ff",
+              "mShadow": "#000000",
+              "mSurface": "#1b1e28",
+              "mSurfaceVariant": "#303340",
+              "mTertiary": "#fcc5e9"
+            }
+          },
+          "file": "data/colorschemes/imi-poimandres.json",
+          "id": "imi-poimandres",
+          "name": "Poimandres"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eb6f92",
+              "mOnError": "#191724",
+              "mOnPrimary": "#191724",
+              "mOnSecondary": "#191724",
+              "mOnSurface": "#e0def4",
+              "mOnSurfaceVariant": "#908caa",
+              "mOnTertiary": "#191724",
+              "mOutline": "#6e6a86",
+              "mPrimary": "#c4a7e7",
+              "mSecondary": "#eb6f92",
+              "mShadow": "#000000",
+              "mSurface": "#191724",
+              "mSurfaceVariant": "#524f67",
+              "mTertiary": "#31748f"
+            }
+          },
+          "file": "data/colorschemes/imi-rose-pine.json",
+          "id": "imi-rose-pine",
+          "name": "Rose Pine"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#c44040",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#4a3f3f",
+              "mOnSurfaceVariant": "#5c5050",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#9a8a8a",
+              "mPrimary": "#d4869c",
+              "mSecondary": "#c9a0a0",
+              "mShadow": "#000000",
+              "mSurface": "#fef9f3",
+              "mSurfaceVariant": "#e8dcd0",
+              "mTertiary": "#8faa8f"
+            }
+          },
+          "file": "data/colorschemes/imi-sakura.json",
+          "id": "imi-sakura",
+          "name": "Sakura"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff4444",
+              "mOnError": "#0f0f0f",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#0f0f0f",
+              "mOnSurface": "#e8e4e0",
+              "mOnSurfaceVariant": "#c0b8b0",
+              "mOnTertiary": "#0f0f0f",
+              "mOutline": "#6b6560",
+              "mPrimary": "#c41e3a",
+              "mSecondary": "#8b8589",
+              "mShadow": "#000000",
+              "mSurface": "#0f0f0f",
+              "mSurfaceVariant": "#333333",
+              "mTertiary": "#d4af37"
+            }
+          },
+          "file": "data/colorschemes/imi-samurai.json",
+          "id": "imi-samurai",
+          "name": "Samurai"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#dc322f",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#00212b",
+              "mOnSecondary": "#00212b",
+              "mOnSurface": "#a0acac",
+              "mOnSurfaceVariant": "#a0acac",
+              "mOnTertiary": "#00212b",
+              "mOutline": "#586e75",
+              "mPrimary": "#268bd2",
+              "mSecondary": "#2aa198",
+              "mShadow": "#000000",
+              "mSurface": "#002b36",
+              "mSurfaceVariant": "#104552",
+              "mTertiary": "#b58900"
+            }
+          },
+          "file": "data/colorschemes/imi-solarized.json",
+          "id": "imi-solarized",
+          "name": "Solarized"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#dc322f",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#456169",
+              "mOnSurfaceVariant": "#456169",
+              "mOnTertiary": "#000000",
+              "mOutline": "#93a1a1",
+              "mPrimary": "#268bd2",
+              "mSecondary": "#2aa198",
+              "mShadow": "#000000",
+              "mSurface": "#fdf6e3",
+              "mSurfaceVariant": "#ddd6c1",
+              "mTertiary": "#b58900"
+            }
+          },
+          "file": "data/colorschemes/imi-solarized-light.json",
+          "id": "imi-solarized-light",
+          "name": "Solarized Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fe4450",
+              "mOnError": "#262335",
+              "mOnPrimary": "#262335",
+              "mOnSecondary": "#262335",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#b0b8e6",
+              "mOnTertiary": "#262335",
+              "mOutline": "#616eb3",
+              "mPrimary": "#36f9f6",
+              "mSecondary": "#ff7edb",
+              "mShadow": "#000000",
+              "mSurface": "#262335",
+              "mSurfaceVariant": "#495495",
+              "mTertiary": "#b084eb"
+            }
+          },
+          "file": "data/colorschemes/imi-synthwave84.json",
+          "id": "imi-synthwave84",
+          "name": "Synthwave84"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d0021b",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#111111",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#111111",
+              "mOnSurfaceVariant": "#4a4a48",
+              "mOnTertiary": "#111111",
+              "mOutline": "#7a7a78",
+              "mPrimary": "#ff4f00",
+              "mSecondary": "#0071bb",
+              "mShadow": "#000000",
+              "mSurface": "#e9e9e7",
+              "mSurfaceVariant": "#d3d3d1",
+              "mTertiary": "#00a651"
+            }
+          },
+          "file": "data/colorschemes/imi-teenage-engine-d391.json",
+          "id": "imi-teenage-engine-d391",
+          "name": "Teenage Engineering Light"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d0021b",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#111111",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#111111",
+              "mOnSurfaceVariant": "#4a4a48",
+              "mOnTertiary": "#111111",
+              "mOutline": "#7a7a78",
+              "mPrimary": "#ff4f00",
+              "mSecondary": "#0071bb",
+              "mShadow": "#000000",
+              "mSurface": "#e9e9e7",
+              "mSurfaceVariant": "#d3d3d1",
+              "mTertiary": "#00a651"
+            }
+          },
+          "file": "data/colorschemes/imi-teenage-engineering.json",
+          "id": "imi-teenage-engineering",
+          "name": "Teenage Engineering"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5545",
+              "mOnError": "#0e0e0e",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#0e0e0e",
+              "mOnSurface": "#e8e8e8",
+              "mOnSurfaceVariant": "#a8a8a8",
+              "mOnTertiary": "#0e0e0e",
+              "mOutline": "#7c7c7c",
+              "mPrimary": "#e2231a",
+              "mSecondary": "#4f8cc9",
+              "mShadow": "#000000",
+              "mSurface": "#161616",
+              "mSurfaceVariant": "#2b2b2b",
+              "mTertiary": "#9a9a9a"
+            }
+          },
+          "file": "data/colorschemes/imi-thinkpad.json",
+          "id": "imi-thinkpad",
+          "name": "Thinkpad"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f7768e",
+              "mOnError": "#1b1e2d",
+              "mOnPrimary": "#1b1e2d",
+              "mOnSecondary": "#1b1e2d",
+              "mOnSurface": "#c0caf5",
+              "mOnSurfaceVariant": "#a9b1d6",
+              "mOnTertiary": "#1b1e2d",
+              "mOutline": "#565f89",
+              "mPrimary": "#7aa2f7",
+              "mSecondary": "#bb9af7",
+              "mShadow": "#000000",
+              "mSurface": "#24283b",
+              "mSurfaceVariant": "#3b4261",
+              "mTertiary": "#7dcfff"
+            }
+          },
+          "file": "data/colorschemes/imi-tokyo-night.json",
+          "id": "imi-tokyo-night",
+          "name": "Tokyo Night"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#f52a65",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#30509f",
+              "mOnSurfaceVariant": "#30509f",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#848cb5",
+              "mPrimary": "#2e7de9",
+              "mSecondary": "#9854f1",
+              "mShadow": "#000000",
+              "mSurface": "#e1e2e7",
+              "mSurfaceVariant": "#c4c8da",
+              "mTertiary": "#007197"
+            }
+          },
+          "file": "data/colorschemes/imi-tokyo-night-light.json",
+          "id": "imi-tokyo-night-light",
+          "name": "Tokyo Night Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e5484d",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#ededed",
+              "mOnSurfaceVariant": "#a1a1a1",
+              "mOnTertiary": "#000000",
+              "mOutline": "#454545",
+              "mPrimary": "#0070f3",
+              "mSecondary": "#52a8ff",
+              "mShadow": "#000000",
+              "mSurface": "#000000",
+              "mSurfaceVariant": "#292929",
+              "mTertiary": "#8e4ec6"
+            }
+          },
+          "file": "data/colorschemes/imi-vercel.json",
+          "id": "imi-vercel",
+          "name": "Vercel"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff8080",
+              "mOnError": "#101010",
+              "mOnPrimary": "#101010",
+              "mOnSecondary": "#101010",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#a0a0a0",
+              "mOnTertiary": "#101010",
+              "mOutline": "#404040",
+              "mPrimary": "#ffc799",
+              "mSecondary": "#99ffe4",
+              "mShadow": "#000000",
+              "mSurface": "#101010",
+              "mSurfaceVariant": "#333333",
+              "mTertiary": "#a0a0a0"
+            }
+          },
+          "file": "data/colorschemes/imi-vesper.json",
+          "id": "imi-vesper",
+          "name": "Vesper"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#cc9393",
+              "mOnError": "#3f3f3f",
+              "mOnPrimary": "#3f3f3f",
+              "mOnSecondary": "#3f3f3f",
+              "mOnSurface": "#dcdccc",
+              "mOnSurfaceVariant": "#bfbfbf",
+              "mOnTertiary": "#3f3f3f",
+              "mOutline": "#7f7f7f",
+              "mPrimary": "#8cd0d3",
+              "mSecondary": "#dc8cc3",
+              "mShadow": "#000000",
+              "mSurface": "#3f3f3f",
+              "mSurfaceVariant": "#5f5f5f",
+              "mTertiary": "#93e0e3"
+            }
+          },
+          "file": "data/colorschemes/imi-zen-burn.json",
+          "id": "imi-zen-burn",
+          "name": "Zen Burn"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#c07070",
+              "mOnError": "#1a1e1a",
+              "mOnPrimary": "#1a1e1a",
+              "mOnSecondary": "#1a1e1a",
+              "mOnSurface": "#d5dcd5",
+              "mOnSurfaceVariant": "#b0b8b0",
+              "mOnTertiary": "#1a1e1a",
+              "mOutline": "#6a756a",
+              "mPrimary": "#7a9a7a",
+              "mSecondary": "#9a9080",
+              "mShadow": "#000000",
+              "mSurface": "#1a1e1a",
+              "mSurfaceVariant": "#404540",
+              "mTertiary": "#8a9aa0"
+            }
+          },
+          "file": "data/colorschemes/imi-zen-garden.json",
+          "id": "imi-zen-garden",
+          "name": "Zen Garden"
+        }
+      ],
       "dock": [
         {
           "entry": "qml/components/dock/ii/Main.qml",
@@ -22369,14 +25974,1497 @@
               "notification": "imi-notification",
               "osd": "imi-osd",
               "polkit": "imi-polkit",
-              "powerMenu": "imi-session"
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-amber-crt",
+              "mode": "dark"
+            }
+          },
+          "description": "The Amber Crt theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-amber-crt.json",
+          "id": "imi-amber-crt",
+          "name": "Amber Crt"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-angel",
+              "mode": "dark"
+            }
+          },
+          "description": "The Angel theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-angel.json",
+          "id": "imi-angel",
+          "name": "Angel"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-angel-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Angel Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-angel-light.json",
+          "id": "imi-angel-light",
+          "name": "Angel Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-ayu",
+              "mode": "dark"
+            }
+          },
+          "description": "The Ayu theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-ayu.json",
+          "id": "imi-ayu",
+          "name": "Ayu"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-bauhaus",
+              "mode": "light"
+            }
+          },
+          "description": "The Bauhaus theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-bauhaus.json",
+          "id": "imi-bauhaus",
+          "name": "Bauhaus"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-bauhaus-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Bauhaus Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-bauhaus-light.json",
+          "id": "imi-bauhaus-light",
+          "name": "Bauhaus Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-blueprint",
+              "mode": "dark"
+            }
+          },
+          "description": "The Blueprint theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-blueprint.json",
+          "id": "imi-blueprint",
+          "name": "Blueprint"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-braun",
+              "mode": "light"
+            }
+          },
+          "description": "The Braun theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-braun.json",
+          "id": "imi-braun",
+          "name": "Braun"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-braun-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Braun Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-braun-light.json",
+          "id": "imi-braun-light",
+          "name": "Braun Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-cobalt2",
+              "mode": "dark"
+            }
+          },
+          "description": "The Cobalt2 theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-cobalt2.json",
+          "id": "imi-cobalt2",
+          "name": "Cobalt2"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-cursor",
+              "mode": "dark"
+            }
+          },
+          "description": "The Cursor theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-cursor.json",
+          "id": "imi-cursor",
+          "name": "Cursor"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
             },
             "settings": {}
           },
-          "description": "Imi's bar, dock, notification card, pill, password prompt and session screen with the full-desktop extras.",
+          "description": "Imi's bar, dock, notification card, pill, password prompt, session screen and recording card with the full-desktop extras.",
           "file": "data/presets/imi-default.json",
           "id": "imi-default",
           "name": "Imi"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-dracula",
+              "mode": "dark"
+            }
+          },
+          "description": "The Dracula theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-dracula.json",
+          "id": "imi-dracula",
+          "name": "Dracula"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-everforest",
+              "mode": "dark"
+            }
+          },
+          "description": "The Everforest theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-everforest.json",
+          "id": "imi-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-everforest-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Everforest Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-everforest-light.json",
+          "id": "imi-everforest-light",
+          "name": "Everforest Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-flexoki",
+              "mode": "dark"
+            }
+          },
+          "description": "The Flexoki theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-flexoki.json",
+          "id": "imi-flexoki",
+          "name": "Flexoki"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-frappe",
+              "mode": "dark"
+            }
+          },
+          "description": "The Frappe theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-frappe.json",
+          "id": "imi-frappe",
+          "name": "Frappe"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-game-boy",
+              "mode": "dark"
+            }
+          },
+          "description": "The Game Boy theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-game-boy.json",
+          "id": "imi-game-boy",
+          "name": "Game Boy"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-github",
+              "mode": "dark"
+            }
+          },
+          "description": "The Github theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-github.json",
+          "id": "imi-github",
+          "name": "Github"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-gruber-darker",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruber Darker theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-gruber-darker.json",
+          "id": "imi-gruber-darker",
+          "name": "Gruber Darker"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-gruvbox",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruvbox theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-gruvbox.json",
+          "id": "imi-gruvbox",
+          "name": "Gruvbox"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-gruvbox-hard",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruvbox Hard theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-gruvbox-hard.json",
+          "id": "imi-gruvbox-hard",
+          "name": "Gruvbox Hard"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-gruvbox-hard-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Gruvbox Hard Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-gruvbox-hard-light.json",
+          "id": "imi-gruvbox-hard-light",
+          "name": "Gruvbox Hard Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-gruvbox-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Gruvbox Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-gruvbox-light.json",
+          "id": "imi-gruvbox-light",
+          "name": "Gruvbox Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-gruvbox-materi-99ad",
+              "mode": "light"
+            }
+          },
+          "description": "The Gruvbox Material Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-gruvbox-materi-99ad.json",
+          "id": "imi-gruvbox-materi-99ad",
+          "name": "Gruvbox Material Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-gruvbox-material",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruvbox Material theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-gruvbox-material.json",
+          "id": "imi-gruvbox-material",
+          "name": "Gruvbox Material"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-gruvbox-soft",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruvbox Soft theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-gruvbox-soft.json",
+          "id": "imi-gruvbox-soft",
+          "name": "Gruvbox Soft"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-gruvbox-soft-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Gruvbox Soft Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-gruvbox-soft-light.json",
+          "id": "imi-gruvbox-soft-light",
+          "name": "Gruvbox Soft Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-hazard",
+              "mode": "dark"
+            }
+          },
+          "description": "The Hazard theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-hazard.json",
+          "id": "imi-hazard",
+          "name": "Hazard"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-kanagawa",
+              "mode": "dark"
+            }
+          },
+          "description": "The Kanagawa theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-kanagawa.json",
+          "id": "imi-kanagawa",
+          "name": "Kanagawa"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-kodak",
+              "mode": "dark"
+            }
+          },
+          "description": "The Kodak theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-kodak.json",
+          "id": "imi-kodak",
+          "name": "Kodak"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-latte",
+              "mode": "light"
+            }
+          },
+          "description": "The Latte theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-latte.json",
+          "id": "imi-latte",
+          "name": "Latte"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-legal-pad",
+              "mode": "light"
+            }
+          },
+          "description": "The Legal Pad theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-legal-pad.json",
+          "id": "imi-legal-pad",
+          "name": "Legal Pad"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-legal-pad-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Legal Pad Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-legal-pad-light.json",
+          "id": "imi-legal-pad-light",
+          "name": "Legal Pad Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-macchiato",
+              "mode": "dark"
+            }
+          },
+          "description": "The Macchiato theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-macchiato.json",
+          "id": "imi-macchiato",
+          "name": "Macchiato"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-material-ocean",
+              "mode": "dark"
+            }
+          },
+          "description": "The Material Ocean theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-material-ocean.json",
+          "id": "imi-material-ocean",
+          "name": "Material Ocean"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-matrix",
+              "mode": "dark"
+            }
+          },
+          "description": "The Matrix theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-matrix.json",
+          "id": "imi-matrix",
+          "name": "Matrix"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-melange",
+              "mode": "dark"
+            }
+          },
+          "description": "The Melange theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-melange.json",
+          "id": "imi-melange",
+          "name": "Melange"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-melange-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Melange Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-melange-light.json",
+          "id": "imi-melange-light",
+          "name": "Melange Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-mercury",
+              "mode": "dark"
+            }
+          },
+          "description": "The Mercury theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-mercury.json",
+          "id": "imi-mercury",
+          "name": "Mercury"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-mocha",
+              "mode": "dark"
+            }
+          },
+          "description": "The Mocha theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-mocha.json",
+          "id": "imi-mocha",
+          "name": "Mocha"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-monokai-pro",
+              "mode": "dark"
+            }
+          },
+          "description": "The Monokai Pro theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-monokai-pro.json",
+          "id": "imi-monokai-pro",
+          "name": "Monokai Pro"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-monokai-pro-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Monokai Pro Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-monokai-pro-light.json",
+          "id": "imi-monokai-pro-light",
+          "name": "Monokai Pro Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-nord",
+              "mode": "dark"
+            }
+          },
+          "description": "The Nord theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-nord.json",
+          "id": "imi-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-nothing-os",
+              "mode": "dark"
+            }
+          },
+          "description": "The Nothing Os theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-nothing-os.json",
+          "id": "imi-nothing-os",
+          "name": "Nothing Os"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-one-dark",
+              "mode": "dark"
+            }
+          },
+          "description": "The One Dark theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-one-dark.json",
+          "id": "imi-one-dark",
+          "name": "One Dark"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-one-dark-light",
+              "mode": "light"
+            }
+          },
+          "description": "The One Dark Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-one-dark-light.json",
+          "id": "imi-one-dark-light",
+          "name": "One Dark Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-open-code",
+              "mode": "dark"
+            }
+          },
+          "description": "The Open Code theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-open-code.json",
+          "id": "imi-open-code",
+          "name": "Open Code"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-orng",
+              "mode": "dark"
+            }
+          },
+          "description": "The Orng theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-orng.json",
+          "id": "imi-orng",
+          "name": "Orng"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-osaka-jade",
+              "mode": "dark"
+            }
+          },
+          "description": "The Osaka Jade theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-osaka-jade.json",
+          "id": "imi-osaka-jade",
+          "name": "Osaka Jade"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-oxocarbon",
+              "mode": "dark"
+            }
+          },
+          "description": "The Oxocarbon theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-oxocarbon.json",
+          "id": "imi-oxocarbon",
+          "name": "Oxocarbon"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-oxocarbon-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Oxocarbon Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-oxocarbon-light.json",
+          "id": "imi-oxocarbon-light",
+          "name": "Oxocarbon Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-poimandres",
+              "mode": "dark"
+            }
+          },
+          "description": "The Poimandres theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-poimandres.json",
+          "id": "imi-poimandres",
+          "name": "Poimandres"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-rose-pine",
+              "mode": "dark"
+            }
+          },
+          "description": "The Rose Pine theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-rose-pine.json",
+          "id": "imi-rose-pine",
+          "name": "Rose Pine"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-sakura",
+              "mode": "light"
+            }
+          },
+          "description": "The Sakura theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-sakura.json",
+          "id": "imi-sakura",
+          "name": "Sakura"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-samurai",
+              "mode": "dark"
+            }
+          },
+          "description": "The Samurai theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-samurai.json",
+          "id": "imi-samurai",
+          "name": "Samurai"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-solarized",
+              "mode": "dark"
+            }
+          },
+          "description": "The Solarized theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-solarized.json",
+          "id": "imi-solarized",
+          "name": "Solarized"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-solarized-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Solarized Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-solarized-light.json",
+          "id": "imi-solarized-light",
+          "name": "Solarized Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-synthwave84",
+              "mode": "dark"
+            }
+          },
+          "description": "The Synthwave84 theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-synthwave84.json",
+          "id": "imi-synthwave84",
+          "name": "Synthwave84"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-teenage-engine-d391",
+              "mode": "light"
+            }
+          },
+          "description": "The Teenage Engineering Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-teenage-engine-d391.json",
+          "id": "imi-teenage-engine-d391",
+          "name": "Teenage Engineering Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-teenage-engineering",
+              "mode": "light"
+            }
+          },
+          "description": "The Teenage Engineering theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-teenage-engineering.json",
+          "id": "imi-teenage-engineering",
+          "name": "Teenage Engineering"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-thinkpad",
+              "mode": "dark"
+            }
+          },
+          "description": "The Thinkpad theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-thinkpad.json",
+          "id": "imi-thinkpad",
+          "name": "Thinkpad"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-tokyo-night",
+              "mode": "dark"
+            }
+          },
+          "description": "The Tokyo Night theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-tokyo-night.json",
+          "id": "imi-tokyo-night",
+          "name": "Tokyo Night"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-tokyo-night-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Tokyo Night Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/imi-tokyo-night-light.json",
+          "id": "imi-tokyo-night-light",
+          "name": "Tokyo Night Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-vercel",
+              "mode": "dark"
+            }
+          },
+          "description": "The Vercel theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-vercel.json",
+          "id": "imi-vercel",
+          "name": "Vercel"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-vesper",
+              "mode": "dark"
+            }
+          },
+          "description": "The Vesper theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-vesper.json",
+          "id": "imi-vesper",
+          "name": "Vesper"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-zen-burn",
+              "mode": "dark"
+            }
+          },
+          "description": "The Zen Burn theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-zen-burn.json",
+          "id": "imi-zen-burn",
+          "name": "Zen Burn"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session",
+              "recording": "imi-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "imi-zen-garden",
+              "mode": "dark"
+            }
+          },
+          "description": "The Zen Garden theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/imi-zen-garden.json",
+          "id": "imi-zen-garden",
+          "name": "Zen Garden"
+        }
+      ],
+      "recording": [
+        {
+          "description": "Imi's island recording card under the top edge while a capture runs: the dot, the clock, draw, pause and Stop.",
+          "entry": "qml/components/recording/imi-recording/Main.qml",
+          "id": "imi-recording",
+          "name": "Imi Recording Card"
         }
       ]
     },
@@ -22389,5 +27477,5 @@
     },
     "standaloneBar": true
   },
-  "version": "2.2.0"
+  "version": "2.3.0"
 }

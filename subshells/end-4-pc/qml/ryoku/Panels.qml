@@ -148,4 +148,23 @@ Singleton {
             Bus.run("lock");
         }
     }
+
+    // The bar's recording button and dynamic island read upstream's
+    // Persistent.states.record.enable, which upstream's record.sh set. Ryoku's
+    // Recorder owns recording, so its state is mirrored there; the item's
+    // scripts/videos/record.sh turns the buttons into `ryoku-shell record` calls.
+    function syncRecorder() {
+        if (Persistent.states.record.enable !== Ryoku.Recorder.active)
+            Persistent.states.record.enable = Ryoku.Recorder.active;
+    }
+    Component.onCompleted: root.syncRecorder()
+    Connections {
+        target: Ryoku.Recorder
+        function onActiveChanged() { root.syncRecorder(); }
+    }
+    // a states.json read back from disk carries the last session's value
+    Connections {
+        target: Persistent
+        function onReadyChanged() { root.syncRecorder(); }
+    }
 }

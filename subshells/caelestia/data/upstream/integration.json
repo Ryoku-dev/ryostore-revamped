@@ -15,6 +15,11 @@
     {
       "reason": "Ryoku adapter (protected in schema 1).",
       "target": "qml/**/qmldir"
+    },
+    {
+      "target": "qml/services/Recorder.qml",
+      "replaces": "services/Recorder.qml",
+      "reason": "Ryoku's Recorder keeps the capture and its state: the service forwards to it instead of polling pidof gpu-screen-recorder and calling caelestia record."
     }
   ],
   "bindingSources": [
@@ -41,6 +46,27 @@
     "services/Weather.qml"
   ],
   "derive": [
+    {
+      "extractor": "caelestia-schemes",
+      "from": "caelestia-dots/cli:src/caelestia/data/schemes/*/*/*.txt",
+      "local": "data/source/schemes/*/*/*.txt",
+      "rename": {
+        "caelestia": "signature"
+      }
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "caelestia-schemes",
+      "from": "caelestia-dots/cli:src/caelestia/data/schemes/*/*/*.txt",
+      "local": "data/source/schemes/*/*/*.txt",
+      "rename": {
+        "Caelestia": "signature",
+        "Caelestia Light": "signature-light"
+      },
+      "components": {
+        "recording": "caelestia-recording"
+      }
+    },
     {
       "extractor": "component-folders",
       "from": "modules",
@@ -98,6 +124,10 @@
   "reason": "Repair and native owner acceptance required before enabling updates.",
   "rules": [
     {
+      "from": "caelestia-dots/cli:src/caelestia/data/schemes/**",
+      "to": "data/source/schemes/**"
+    },
+    {
       "from": "modules/**",
       "to": "qml/modules/**"
     },
@@ -128,6 +158,11 @@
       "branch": "main",
       "repo": "caelestia-dots/shell",
       "revision": "b51fdb35ca7a14ac5a49e0d94fc5de2d79756aed"
+    },
+    {
+      "branch": "main",
+      "repo": "caelestia-dots/cli",
+      "revision": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81"
     }
   ]
 }

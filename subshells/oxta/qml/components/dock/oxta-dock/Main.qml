@@ -72,6 +72,14 @@ Item {
                 id: dockContent
                 anchors.fill: parent
                 screen: dockWindow.screen
+
+                // Upstream's unified panel registers its dock per screen; this
+                // window does too, so 0xta's recording part keeps clear of it.
+                Component.onCompleted: Visibilities.registerDock(dockWindow.screen.name, dockContent)
+                Component.onDestruction: {
+                    if (Visibilities.getDockForScreen(dockWindow.screen.name) === dockContent)
+                        Visibilities.unregisterDock(dockWindow.screen.name);
+                }
             }
         }
     }

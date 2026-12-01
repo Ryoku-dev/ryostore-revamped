@@ -22,7 +22,8 @@ the session actions and the lock context; a few files carry small patches counte
 data/upstream/divergence.json. Left out: the wallpaper layer, region selector, screen
 translator, equalizer, compositor configuration pages and scripts, theming and preset
 scripts, the welcome, reload and conflict-killer dialogs (see the integration's
-"excluded" reasons). The preview image is upstream's screenshots/3.png re-encoded.
+"excluded" reasons). The preview image is a Ryoku lab capture of this port with its
+default preset, over subshells/python/tests/capture-wallpaper.png.
 
 The MJW desktop-widget port Ryoku shipped earlier (end-4-PC 0ff392b) informed the widget
 host and the inert placement members of AbstractBackgroundWidget.

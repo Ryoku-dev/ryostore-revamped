@@ -20,6 +20,11 @@ NOCTALIA_ROLES = frozenset({
 NOCTALIA_CORE = ("mPrimary", "mSurface", "mOnSurface")
 CONTROLS = frozenset({"toggle", "segmented", "slider", "stepper", "picker", "text", "path", "chord"})
 PROTECTED = "palette, light/dark and design belong to Settings; select components under \"components\""
+# A preset's `system` block: what applying it changes outside the subshell. Window
+# colours are Ryoku palette roles (resolved from the live palette) or #rrggbb.
+WINDOW_ROLES = frozenset({"primary", "secondary", "tertiary", "surface", "surfaceVariant", "outline", "shadow", "error"})
+SYSTEM_MODES = ("dark", "light", "oled")
+SYSTEM_WALLPAPERS = "data/wallpapers"
 
 
 def _string(value: Any) -> bool:
@@ -30,10 +35,68 @@ def _number(value: Any) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
+def _count(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _window_colour(value: Any) -> bool:
+    return isinstance(value, str) and (value in WINDOW_ROLES or bool(HEX.fullmatch(value)))
+
+
+def _fields(value: Any, field: str, checks: dict[str, tuple[Any, str]], problems: list[str]) -> dict:
+    """Checks an object of known keys; returns it (or {} when it is not an object)."""
+    if not isinstance(value, dict):
+        problems.append(f"{field}: expected an object")
+        return {}
+    for key in sorted(value):
+        if key not in checks:
+            problems.append(f"{field}.{key}: unknown field; allowed: {', '.join(checks)}")
+            continue
+        check, expected = checks[key]
+        if check is not None and not check(value[key]):
+            problems.append(f"{field}.{key}: expected {expected}")
+    return value
+
+
+def system_problems(value: Any) -> list[str]:
+    """Shape of a preset's `system` block; the catalogue checks `colorscheme` and
+    `wallpaper` against the item's own contributions and files."""
+    problems: list[str] = []
+    colour = (_window_colour, f"a palette role ({', '.join(sorted(WINDOW_ROLES))}) or #rrggbb")
+    count = (_count, "a whole number >= 0")
+    toggle = (lambda v: isinstance(v, bool), "true or false")
+    system = _fields(value, "system", {
+        "windows": (None, ""), "fonts": (None, ""),
+        "mode": (lambda v: v in SYSTEM_MODES, " or ".join(f'"{mode}"' for mode in SYSTEM_MODES)),
+        "colorscheme": (_string, "the id of a colorscheme this item provides"),
+        "wallpaper": (_string, f"a file under {SYSTEM_WALLPAPERS}/"),
+    }, problems)
+    if "windows" in system:
+        windows = _fields(system["windows"], "system.windows", {
+            "gapsIn": count, "gapsOut": count, "rounding": count, "borderSize": count,
+            "activeBorder": colour, "inactiveBorder": colour, "shadow": (None, ""), "blur": (None, ""),
+        }, problems)
+        if "shadow" in windows:
+            _fields(windows["shadow"], "system.windows.shadow", {
+                "enabled": toggle, "range": count, "color": colour,
+                "opacity": (lambda v: _number(v) and 0 <= v <= 1, "a number from 0 to 1"),
+            }, problems)
+        if "blur" in windows:
+            _fields(windows["blur"], "system.windows.blur", {"enabled": toggle, "size": count, "passes": count}, problems)
+    if "fonts" in system:
+        size = (lambda v: _number(v) and v > 0, "a size > 0")
+        name = (_string, "a font family name")
+        _fields(system["fonts"], "system.fonts", {"ui": name, "uiSize": size, "mono": name, "monoSize": size}, problems)
+    return problems
+
+
 def preset_problems(value: Any) -> list[str]:
     if not isinstance(value, dict):
-        return ["expected an object with components and settings"]
-    problems = [f"{key}: unknown field; a preset holds only components and settings" for key in sorted(set(value) - {"components", "settings"})]
+        return ["expected an object with components, settings and system"]
+    problems = [f"{key}: unknown field; a preset holds only components, settings and system"
+                for key in sorted(set(value) - {"components", "settings", "system"})]
+    if "system" in value:
+        problems.extend(system_problems(value["system"]))
     components = value.get("components", {})
     if not isinstance(components, dict):
         problems.append("components: expected an object of kind -> contribution id")

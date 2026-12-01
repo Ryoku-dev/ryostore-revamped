@@ -50,7 +50,8 @@ Variants {
 
     function elapsed() {
         void root.now
-        const s = !RegionService.recording && root.external ? Ryoku.Recorder.elapsedSec
+        // Ryoku: the region recorder is Ryoku's recorder too, so its clock (pauses left out) counts every capture.
+        const s = Ryoku.Recorder.active ? Ryoku.Recorder.elapsedSec
             : Math.max(0, Math.floor((root.now - root.since) / 1000))
         const two = n => (n < 10 ? "0" : "") + n
         const h = Math.floor(s / 3600)

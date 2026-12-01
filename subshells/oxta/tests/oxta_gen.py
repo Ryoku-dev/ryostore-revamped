@@ -269,15 +269,19 @@ Singleton {{
     }}
 
     // Upstream: a notch moved to the bottom pushes a bottom dock to the side.
+    // A move read from shell.json is not an edit in the settings window, so it
+    // opens no unsaved-changes snapshot there.
     onNotchPositionChanged: {{
         if (!root.ready || root.lockProcess)
             return;
         if (notchPosition === "bottom" && dock.position === "bottom") {{
             dock.position = bar.position === "left" ? "right" : "left";
-            GlobalStates.markShellChanged();
+            if (!root.syncing)
+                GlobalStates.markShellChanged();
         }} else if (notchPosition === "top" && (dock.position === "left" || dock.position === "right")) {{
             dock.position = "bottom";
-            GlobalStates.markShellChanged();
+            if (!root.syncing)
+                GlobalStates.markShellChanged();
         }}
     }}
 

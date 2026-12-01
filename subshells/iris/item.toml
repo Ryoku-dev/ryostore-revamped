@@ -1,6 +1,6 @@
 id = "iris"
 name = "Shima"
-version = "2.36.0"
+version = "2.37.0"
 summary = "Island bar, Shima dock, Spotlight and widgets for Ryoku"
 description = "Shima adapts iNiR's island panels as a modular subshell, with independently selectable bar, dock, Spotlight, desktop widgets, OSD, session screen, shortcuts sheet and password prompt."
 license = "GPL-3.0-only"
@@ -24,7 +24,9 @@ barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/today.png", "s
 standaloneBar = true
 subshellOwns = ["notifications", "osd", "polkit", "cheatsheet", "windowClose"]
 frameHost = "primary"
-owns = ["notifications", "osd"]
+# The island in the bar shows a running capture (dot, time, stop), so the bar
+# owns the recording surface as well.
+owns = ["notifications", "osd", "recording"]
 modules = ["inir"]
 # iNiR reaches its payload through Directories.payloadPath and scriptPath: the
 # settings pages, VERSION, scripts, IrisStyle's bundled fonts and the shipped

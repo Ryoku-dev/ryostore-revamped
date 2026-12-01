@@ -10,6 +10,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+V | ryoku-shell clipboard | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+COMMA | ryoku-shell hub open | platform | Owned by Ryoku; do not register or replace it in a subshell. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
 | dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
 | dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |

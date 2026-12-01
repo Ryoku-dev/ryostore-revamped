@@ -173,6 +173,42 @@ options = "qml/components/desktopWidgets/kit-widgets/options"
         self.assertFalse([path for path in manifest["parts"]["bar"]["files"] if path.startswith("qml/settings/")])
         self.assertIn("qml/settings/Look.qml", manifest["parts"]["desktop"]["files"])
 
+    def test_settings_window_installs_with_the_bar_and_the_desktop(self) -> None:
+        write(self.item / "qml/settingsWindow/Main.qml", 'import QtQuick\nimport "../lib"\nItem {\n'
+              '    readonly property bool shown: false\n    Gauge {}\n    Loader { source: "Page.qml" }\n'
+              '    function show(mon) {}\n    function hide() {}\n    function toggle(mon) {}\n}\n')
+        write(self.item / "qml/settingsWindow/Page.qml", "import QtQuick\nItem {}\n")
+        self.shell('settingsWindow = "qml/settingsWindow/Main.qml"\n')
+        manifest, _ = self.built()
+        self.assertEqual(manifest["shell"]["settingsWindow"], "qml/settingsWindow/Main.qml")
+        for key in ("bar", "desktop"):
+            self.assertIn("qml/settingsWindow/Main.qml", manifest["parts"][key]["files"], key)
+            self.assertIn("qml/settingsWindow/Page.qml", manifest["parts"][key]["files"], key)
+        for key in ("core", "dock/kit-dock", "desktopWidgets/kit-widgets"):
+            self.assertNotIn("qml/settingsWindow/Main.qml", manifest["parts"][key]["files"], key)
+
+    def test_fonts_install_with_the_bar_and_the_desktop(self) -> None:
+        (self.item / "data/fonts/kit.ttf").write_bytes(b"\x00\x01\x00\x00" + b"\x00" * 60)
+        write(self.item / "data/fonts/OFL.txt", "SIL Open Font License 1.1\n")
+        write(self.item / "NOTICE", "Kit Sans, licensed data/fonts/OFL.txt\n")
+        self.append('\n[[fonts]]\nfamily = "Kit Sans"\nfiles = ["data/fonts/kit.ttf"]\nlicense = "OFL-1.1"\nlicenseFile = "data/fonts/OFL.txt"\n')
+        manifest, registry = self.built()
+        for key in ("bar", "desktop"):
+            for path in ("data/fonts/kit.ttf", "data/fonts/OFL.txt"):
+                self.assertIn(path, manifest["parts"][key]["files"], key)
+        for key in ("core", "dock/kit-dock", "desktopWidgets/kit-widgets"):
+            self.assertNotIn("data/fonts/kit.ttf", manifest["parts"][key]["files"], key)
+        self.assertEqual(registry["parts"]["bar"]["bytes"], manifest["parts"]["bar"]["bytes"])
+
+    def test_settings_window_must_be_its_own_file_under_qml(self) -> None:
+        self.shell('settingsWindow = "qml/settingsWindow/Missing.qml"\n')
+        self.assertFails("subshells", r"shell.settingsWindow")
+        toml = self.item / "item.toml"
+        toml.write_text(toml.read_text().replace('settingsWindow = "qml/settingsWindow/Missing.qml"\n', 'settingsWindow = "qml/bar/Main.qml"\n'))
+        self.assertFails("subshells", r"shell.settingsWindow: must be its own window root")
+        toml.write_text(toml.read_text().replace('settingsWindow = "qml/bar/Main.qml"\n', 'settingsWindow = "data/fonts/kit.ttf"\n'))
+        self.assertFails("subshells", r"shell.settingsWindow")
+
     def test_row_exclude_keeps_named_pages_out_of_that_part(self) -> None:
         # the dock names a page only the bar opens; the dock part declares it never loads it
         main = self.item / "qml/components/dock/kit-dock/Main.qml"

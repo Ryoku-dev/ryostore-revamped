@@ -158,6 +158,10 @@
           "$ref": "#/$defs/qmlPath",
           "description": "Independent bar entry; shell.entry then hosts only the complete subshell's extra services and surfaces."
         },
+        "settingsWindow": {
+          "$ref": "#/$defs/qmlPath",
+          "description": "The item's own settings window, opened by Super+. while the item is the active subshell. A controller root (shown, show(mon), hide(), toggle(mon)); it installs with the bar and the full desktop."
+        },
         "barWindowManager": {
           "$ref": "#/$defs/windowManager",
           "description": "Limits the bar (barEntry, or entry with standaloneBar) and the full-desktop entry to one Ryoku window-manager provider; the item's other parts stay available everywhere. Never with requires.windowManager."
@@ -440,6 +444,38 @@
         },
         "start": {
           "$ref": "#/$defs/binPath"
+        }
+      }
+    },
+    "fonts": {
+      "type": "array",
+      "description": "Font families Ryoku installs for the user with the item (fontconfig), so a preset's system fonts resolve. NOTICE or PROVENANCE.txt must credit each family and name its licence file; the files install with the bar and desktop parts.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["family", "files", "license", "licenseFile"],
+        "properties": {
+          "family": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the family name fc-match must resolve once the files are installed"
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))(?!/)(?!.*//)[^\\\\\\u0000\\r\\n]+\\.(?:ttf|otf)$"
+            }
+          },
+          "license": {
+            "enum": ["OFL-1.1", "Apache-2.0", "MIT"]
+          },
+          "licenseFile": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     }

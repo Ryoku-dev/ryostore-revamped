@@ -1,6 +1,6 @@
 id = "ricelin"
 name = "Ricelin"
-version = "1.4.0"
+version = "1.5.0"
 summary = "A sleek, customizable pill-style bar for Ryoku."
 description = "Ricelin is a modern pill-style bar focused on clean visuals, smooth animations, dynamic theming, and extensive customization. It integrates with Ryoku and supports dynamic colors."
 license = "MIT"
@@ -20,7 +20,7 @@ standaloneBar = true
 barScreenshots = ["screenshots/bar.webp", "screenshots/expanded.webp", "screenshots/calendar.webp", "screenshots/settings.webp"]
 entry = "qml/components/bar/ricelin/Main.qml"
 frameHost = "each"
-owns = []
+owns = ["recording"]
 modules = []
 
 [shell.settings]

@@ -43,6 +43,16 @@
       "status": "platform"
     },
     {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
       "chord": "SUPER+SPACE",
       "command": [
         "ryoku-shell",
@@ -215,11 +225,14 @@
     },
     {
       "chord": "SUPER+PERIOD",
-      "command": [],
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
       "id": "upstream-7b0ec24014f2c468",
-      "reason": "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue.",
+      "reason": "Ryoku-owned chord keeps its canonical action (the active subshell's settings); Ryoku never installs the upstream compositor keymap that bound it.",
       "sourceId": "7b0ec24014f2c468",
-      "status": "excluded"
+      "status": "platform"
     },
     {
       "chord": "PRINT",

@@ -2,9 +2,9 @@
 
 Based on ii-p3drovfx by P3DROVFX (https://github.com/P3DROVFX/ii-p3drovfx).
 
-Imi 2.2.0 is an installable subshell whose bar, dock, notification card,
-volume and brightness pill, password prompt and session screen are each
-selectable on their own. Its optional implementation lives in this item; Ryoku
+Imi 2.3.0 is an installable subshell whose bar, dock, notification card,
+volume and brightness pill, password prompt, session screen and recording card
+are each selectable on their own. Its optional implementation lives in this item; Ryoku
 supplies the platform, loaders, shared state and desktop services. Kairos
 remains part of Ryoku. The faithful ii-p3drovfx port is a separate item; Imi
 keeps its own derivation.
@@ -28,6 +28,7 @@ live. Layout and content options remain item-specific. See
 | osd | `imi-osd` (Imi Pill) | `qml/components/osd/imi-osd/Main.qml` |
 | polkit | `imi-polkit` (Imi Prompt) | `qml/components/polkit/imi-polkit/Main.qml` |
 | powerMenu | `imi-session` (Imi Session) | `qml/components/powerMenu/imi-session/Main.qml` |
+| recording | `imi-recording` (Imi Recording Card) | `qml/components/recording/imi-recording/Main.qml` |
 | preset | `imi-default` | `data/presets/imi-default.json` |
 
 - Desktop > Subshells > Imi applies `imi-default`: Imi's bar, sidebars and

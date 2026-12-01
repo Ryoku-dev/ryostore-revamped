@@ -105,3 +105,11 @@ moved from bar/Main.qml into PillOverlay.qml unchanged in behaviour.
 Preferences moved from ~/.local/state/ricelin/flags.json to
 ~/.config/ryoku/subshells/ricelin/settings.json by a one-time, no-clobber copy;
 flags.json is left with its values. No new captures were made for these parts.
+
+1.5.0 (2026-12-01) recording: ScreenRec no longer runs or polls
+gpu-screen-recorder. The 録 RECORD surface, the pill's record indicator and the
+record OSD start, stop and follow Ryoku's recorder (shell.services Recorder),
+and Ryoku announces the saved file. Frame rate, quality, cursor and the save
+folder are Ryoku's recording settings, so their rows left the ricelin-settings
+descriptor; the countdown and the audio choice stay Ricelin's. The bar draws the
+recording state itself, so it owns `recording` and Ryoku's island stays closed.

@@ -10,6 +10,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+V | ryoku-shell clipboard | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | SUPER+COMMA | ryoku-shell hub open | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | dynamic / unnamed | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | SUPER+TAB | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | SUPER+SHIFT+E | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |

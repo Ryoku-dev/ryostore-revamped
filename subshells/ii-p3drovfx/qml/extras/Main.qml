@@ -17,12 +17,12 @@ Scope {
     PanelClaim {
         name: "dynamicIsland"
         path: "modules/ii/dynamicIsland/DynamicIsland.qml"
-        active: IslandPolicy.enabled
+        active: PanelHost.booted && IslandPolicy.enabled
     }
     PanelClaim {
         name: "sidebarPolicies"
         path: "modules/ii/sidebarPolicies/SidebarPolicies.qml"
-        active: GlobalStates.policiesEnabled && (!GlobalStates.connectModeActive || GlobalStates.connectSidebarsSeparate)
+        active: PanelHost.booted && GlobalStates.policiesEnabled && (!GlobalStates.connectModeActive || GlobalStates.connectSidebarsSeparate)
     }
     PanelClaim {
         name: "mediaControls"
@@ -31,7 +31,7 @@ Scope {
     PanelClaim {
         name: "screenCorners"
         path: "modules/ii/screenCorners/ScreenCorners.qml"
-        active: Config.options.appearance.fakeScreenRounding !== 0 || Config.options.sidebar.cornerOpen.enable
+        active: PanelHost.booted && (Config.options.appearance.fakeScreenRounding !== 0 || Config.options.sidebar.cornerOpen.enable)
     }
     PanelClaim {
         name: "overlay"

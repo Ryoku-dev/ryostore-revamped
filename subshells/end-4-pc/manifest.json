@@ -14,16 +14,16 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "14176ed044f8d30972a3b695eb950753a3490c96418f9fac269ecb68cfd8d3f3",
-      "size": 1817,
+      "sha256": "4736817c68c4838952020784bfe9e1f179fb01c2098733a1349424572d131ff6",
+      "size": 1885,
       "source": "NOTICE"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "f8c146845d82564a3e06427f597aa380885a8821633d56d54c35a57d1971431d",
-      "size": 1953,
+      "sha256": "68ff54a109f565498bc1a542e8faef02e233c9c29466deea5f49afe2a22816c5",
+      "size": 2413,
       "source": "README.md"
     },
     {
@@ -675,6 +675,14 @@
       "source": "adapters/qml/end4pc/qmldir"
     },
     {
+      "destination": "adapters/qml/end4pc/scripts/videos/record.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "d2acc971fb4a94309aee632281e65e670499bf5ad934bb7048af9210ad048913",
+      "size": 1803,
+      "source": "adapters/qml/end4pc/scripts/videos/record.sh"
+    },
+    {
       "destination": "adapters/qml/end4pc/services/Brightness.qml",
       "install": true,
       "mode": "0644",
@@ -1014,8 +1022,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "2202cfa038b424ff92aa9334e03734e7d0dc9c50085eae50f7e2217e4ac6ea3b",
-      "size": 44530,
+      "sha256": "dd33d9dd37678cef704fe9d89a5520ca5e00edcbc84e3514a14894cbb50db682",
+      "size": 44653,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -1214,9 +1222,25 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ed1240a0d6a3bf7e41937cebb38a51e64a47d1199cebf987fbdd2ad8de1bde42",
-      "size": 98396,
+      "sha256": "c635f91516708734b7d5039519b4c4db4a31a6a68308e8e8840566ad061de2be",
+      "size": 98664,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-catppuccin-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8941f54170d9fd2f59ff40e8e80c8b8c5a608662c5462db1d70f07fe312c4e4f",
+      "size": 588,
+      "source": "data/presets/end-4-pc-catppuccin-light.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-catppuccin.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb0d04619c2950851429c4d35598e026e6a39d4bf7cbadf1f0e3dcbe735c0a36",
+      "size": 581,
+      "source": "data/presets/end-4-pc-catppuccin.json"
     },
     {
       "destination": "data/presets/end-4-pc-default.json",
@@ -1225,6 +1249,118 @@
       "sha256": "4d0bf8e6dc53cbc67032e16e3c72b10bf9edeba5ae83bbd3048e6ebbfe00b2ad",
       "size": 501,
       "source": "data/presets/end-4-pc-default.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-dracula-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1ba4e86192af57905aec9003b512a990fd5be48fd5135a0df7033bb7064a2b42",
+      "size": 585,
+      "source": "data/presets/end-4-pc-dracula-light.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c2e2521a5375396a342ca21fc4432d35c0ec38cf6561d8920fa5224f5ee3e11a",
+      "size": 578,
+      "source": "data/presets/end-4-pc-dracula.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-everforest-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e9e48582ce2de86c2ff1bf3210f42823490ab34677a4f6f7ef10964e24c3702",
+      "size": 588,
+      "source": "data/presets/end-4-pc-everforest-light.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c869fe47bf3a0d8265129a3ccb51cba70c2d749f22e8537b8802c0baa7c83cc1",
+      "size": 581,
+      "source": "data/presets/end-4-pc-everforest.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-gruvbox-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a97316e876e0d723dca7ab856a6223bb0530c0db2608c98c92de0decc2b44c1a",
+      "size": 585,
+      "source": "data/presets/end-4-pc-gruvbox-light.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "64442d4a98c904c459776ffce1cc1906237ad409bbe876862339752964445312",
+      "size": 578,
+      "source": "data/presets/end-4-pc-gruvbox.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-nord-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb8a137105b8f21cca2517a366141784e590d73bd71468fec4fb57fdd8170bcd",
+      "size": 582,
+      "source": "data/presets/end-4-pc-nord-light.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ad5770a35c18598394412a4bebca6143609c402b17ec9372ae5be2f6281a3b9a",
+      "size": 575,
+      "source": "data/presets/end-4-pc-nord.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-onedark-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "907a434ff70ccb5eca8bd967afe1a4b3f0b02848e15584acf679205848d143a4",
+      "size": 585,
+      "source": "data/presets/end-4-pc-onedark-light.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-onedark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e259cdcc0bdf58d3152eaaf38695ec7f9b14a1e99339b4f6757db5db93be7645",
+      "size": 578,
+      "source": "data/presets/end-4-pc-onedark.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-rosepine-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8df4da7748abb9098fd683d3ca3f360415e5085474d57c0837682e29d444ddc7",
+      "size": 586,
+      "source": "data/presets/end-4-pc-rosepine-light.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-rosepine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4eaea81f593e67efd46e80ff40a24d4202efec0045d29c8fc358130b7102cd03",
+      "size": 579,
+      "source": "data/presets/end-4-pc-rosepine.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-tokyonight-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ab628a594f6088769fed2619fbd91becd924e0c191f2325310faf785902e899a",
+      "size": 588,
+      "source": "data/presets/end-4-pc-tokyonight-light.json"
+    },
+    {
+      "destination": "data/presets/end-4-pc-tokyonight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05071236378cc22a265f633f507dda661de51620ae9fa799cd1c16eac24e4a35",
+      "size": 581,
+      "source": "data/presets/end-4-pc-tokyonight.json"
     },
     {
       "destination": "data/settings/end-4-pc-settings.json",
@@ -1246,24 +1382,24 @@
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b642510bd34313d549ded5fa57484afb90a26b940a938d42f7611865cbf1d72e",
-      "size": 4878,
+      "sha256": "03176d33baa86d31ef516dd0abc1d861ba3a1b3f3213b8ad595d3a1c612d5480",
+      "size": 8496,
       "source": "data/upstream/contributions.json"
     },
     {
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "7469b3a728ad91c92a556b08d0dde23d05357559aee51b8285f928d3211d1d76",
-      "size": 130163,
+      "sha256": "223f8e65c28b2e3d348c31f073bd57df3ae3e908ddb07c54c671e33d36e6652c",
+      "size": 130240,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "18b3f1be1ad5257b88d7abdf7487e0e9c524a04801e951feeabe91be59aacd7c",
-      "size": 19059,
+      "sha256": "a38044e9c0481345b314112c6383aa32159e817ab9712ceebf4a3c34c357b719",
+      "size": 19947,
       "source": "data/upstream/integration.json"
     },
     {
@@ -1278,16 +1414,16 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "238fa9dd6817274d4251e3730eac926febdf2ee89a0155d890700e75e496ee74",
-      "size": 4433,
+      "sha256": "b429945f3c814e3d8823df7b31cbb01c7c5f6964948cbab48c652f4465f46ff7",
+      "size": 4556,
       "source": "item.toml"
     },
     {
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "b5b8415624d6e02926ec740d4dae6842e4a1650eba1e29aa598141d5a8e289c4",
-      "size": 77916,
+      "sha256": "89a8d009603b4e2e005309b2b9a44f9440896dcfc07196aa510bf6549610b698",
+      "size": 141120,
       "source": "preview.webp"
     },
     {
@@ -7107,6 +7243,14 @@
       "source": "qml/end4pc/scripts/thumbnails/thumbgen.py"
     },
     {
+      "destination": "qml/end4pc/scripts/videos/record.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "d2acc971fb4a94309aee632281e65e670499bf5ad934bb7048af9210ad048913",
+      "size": 1803,
+      "source": "qml/end4pc/scripts/videos/record.sh"
+    },
+    {
       "destination": "qml/end4pc/scripts/webapp/webapp.sh",
       "install": true,
       "mode": "0755",
@@ -7974,8 +8118,8 @@
       "destination": "qml/ryoku/Panels.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4b3690ff54145d73eb6a19cc6821cdaededabd202b31174e0137e25ee98a6562",
-      "size": 6659,
+      "sha256": "a2760f3f1595ccac5152036722d6f0ed75fdc12d379233b35c3e568cdd2cd3ed",
+      "size": 7489,
       "source": "qml/ryoku/Panels.qml"
     },
     {
@@ -7990,7 +8134,7 @@
   "id": "end-4-pc",
   "parts": {
     "bar": {
-      "bytes": 5683017,
+      "bytes": 5686301,
       "files": [
         "qml/components/bar/end-4-pc/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -8292,7 +8436,7 @@
       ]
     },
     "clipboard/end-4-pc-clipboard": {
-      "bytes": 6969457,
+      "bytes": 6972741,
       "files": [
         "qml/components/clipboard/end-4-pc-clipboard/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -8499,103 +8643,103 @@
       ]
     },
     "colorscheme/end-4-pc-catppuccin": {
-      "bytes": 4198455,
+      "bytes": 4200909,
       "files": [
         "data/colorschemes/end-4-pc-catppuccin.json"
       ]
     },
     "colorscheme/end-4-pc-catppuccin-light": {
-      "bytes": 4198456,
+      "bytes": 4200910,
       "files": [
         "data/colorschemes/end-4-pc-catppuccin-light.json"
       ]
     },
     "colorscheme/end-4-pc-dracula": {
-      "bytes": 4198455,
+      "bytes": 4200909,
       "files": [
         "data/colorschemes/end-4-pc-dracula.json"
       ]
     },
     "colorscheme/end-4-pc-dracula-light": {
-      "bytes": 4198456,
+      "bytes": 4200910,
       "files": [
         "data/colorschemes/end-4-pc-dracula-light.json"
       ]
     },
     "colorscheme/end-4-pc-everforest": {
-      "bytes": 4198455,
+      "bytes": 4200909,
       "files": [
         "data/colorschemes/end-4-pc-everforest.json"
       ]
     },
     "colorscheme/end-4-pc-everforest-light": {
-      "bytes": 4198456,
+      "bytes": 4200910,
       "files": [
         "data/colorschemes/end-4-pc-everforest-light.json"
       ]
     },
     "colorscheme/end-4-pc-gruvbox": {
-      "bytes": 4198455,
+      "bytes": 4200909,
       "files": [
         "data/colorschemes/end-4-pc-gruvbox.json"
       ]
     },
     "colorscheme/end-4-pc-gruvbox-light": {
-      "bytes": 4198456,
+      "bytes": 4200910,
       "files": [
         "data/colorschemes/end-4-pc-gruvbox-light.json"
       ]
     },
     "colorscheme/end-4-pc-nord": {
-      "bytes": 4198455,
+      "bytes": 4200909,
       "files": [
         "data/colorschemes/end-4-pc-nord.json"
       ]
     },
     "colorscheme/end-4-pc-nord-light": {
-      "bytes": 4198456,
+      "bytes": 4200910,
       "files": [
         "data/colorschemes/end-4-pc-nord-light.json"
       ]
     },
     "colorscheme/end-4-pc-onedark": {
-      "bytes": 4198455,
+      "bytes": 4200909,
       "files": [
         "data/colorschemes/end-4-pc-onedark.json"
       ]
     },
     "colorscheme/end-4-pc-onedark-light": {
-      "bytes": 4198456,
+      "bytes": 4200910,
       "files": [
         "data/colorschemes/end-4-pc-onedark-light.json"
       ]
     },
     "colorscheme/end-4-pc-rosepine": {
-      "bytes": 4198455,
+      "bytes": 4200909,
       "files": [
         "data/colorschemes/end-4-pc-rosepine.json"
       ]
     },
     "colorscheme/end-4-pc-rosepine-light": {
-      "bytes": 4198456,
+      "bytes": 4200910,
       "files": [
         "data/colorschemes/end-4-pc-rosepine-light.json"
       ]
     },
     "colorscheme/end-4-pc-tokyonight": {
-      "bytes": 4198455,
+      "bytes": 4200909,
       "files": [
         "data/colorschemes/end-4-pc-tokyonight.json"
       ]
     },
     "colorscheme/end-4-pc-tokyonight-light": {
-      "bytes": 4198456,
+      "bytes": 4200910,
       "files": [
         "data/colorschemes/end-4-pc-tokyonight-light.json"
       ]
     },
     "core": {
-      "bytes": 4198031,
+      "bytes": 4200485,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -8620,6 +8764,7 @@
         "qml/end4pc/scripts/musicRecognition/recognize-music.sh",
         "qml/end4pc/scripts/super_menu_helper.py",
         "qml/end4pc/scripts/thumbnails/generate-thumbnails-magick.sh",
+        "qml/end4pc/scripts/videos/record.sh",
         "qml/end4pc/translations/de_DE.json",
         "qml/end4pc/translations/en_US.json",
         "qml/end4pc/translations/es_ES.json",
@@ -8637,7 +8782,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11212201,
+      "bytes": 11294784,
       "files": [
         "adapters/qml/end4pc/compat/hyprland/qmldir",
         "adapters/qml/end4pc/modules/common/Directories.qml",
@@ -8720,6 +8865,7 @@
         "adapters/qml/end4pc/modules/ii/verticalBar/qmldir",
         "adapters/qml/end4pc/modules/ii/wallpaperSelector/qmldir",
         "adapters/qml/end4pc/qmldir",
+        "adapters/qml/end4pc/scripts/videos/record.sh",
         "adapters/qml/end4pc/services/Brightness.qml",
         "adapters/qml/end4pc/services/Cliphist.qml",
         "adapters/qml/end4pc/services/ColorSchemes.qml",
@@ -8788,7 +8934,23 @@
         "data/end4pc/schemes/rosepine.json",
         "data/end4pc/schemes/tokyonight.json",
         "data/keybindings.json",
+        "data/presets/end-4-pc-catppuccin-light.json",
+        "data/presets/end-4-pc-catppuccin.json",
         "data/presets/end-4-pc-default.json",
+        "data/presets/end-4-pc-dracula-light.json",
+        "data/presets/end-4-pc-dracula.json",
+        "data/presets/end-4-pc-everforest-light.json",
+        "data/presets/end-4-pc-everforest.json",
+        "data/presets/end-4-pc-gruvbox-light.json",
+        "data/presets/end-4-pc-gruvbox.json",
+        "data/presets/end-4-pc-nord-light.json",
+        "data/presets/end-4-pc-nord.json",
+        "data/presets/end-4-pc-onedark-light.json",
+        "data/presets/end-4-pc-onedark.json",
+        "data/presets/end-4-pc-rosepine-light.json",
+        "data/presets/end-4-pc-rosepine.json",
+        "data/presets/end-4-pc-tokyonight-light.json",
+        "data/presets/end-4-pc-tokyonight.json",
         "data/settings/end-4-pc-settings.json",
         "data/upstream/contrib-overrides.json",
         "data/upstream/contributions.json",
@@ -9603,7 +9765,7 @@
       ]
     },
     "desktopWidgets/end-4-pc": {
-      "bytes": 5428611,
+      "bytes": 5431065,
       "files": [
         "qml/components/desktopWidgets/end-4-pc/Widget.qml",
         "qml/components/desktopWidgets/end-4-pc/roster.json",
@@ -9858,7 +10020,7 @@
       ]
     },
     "dock/end-4-pc-dock": {
-      "bytes": 5128177,
+      "bytes": 5131461,
       "files": [
         "qml/components/dock/end-4-pc-dock/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10045,7 +10207,7 @@
       ]
     },
     "launcher/end-4-pc-overview": {
-      "bytes": 6969412,
+      "bytes": 6972696,
       "files": [
         "qml/components/launcher/end-4-pc-overview/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10252,7 +10414,7 @@
       ]
     },
     "lockscreen/end-4-pc-lock": {
-      "bytes": 5108560,
+      "bytes": 5111014,
       "files": [
         "qml/components/lockscreen/end-4-pc-lock/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10440,7 +10602,7 @@
       ]
     },
     "notification/end-4-pc-notificationpopup": {
-      "bytes": 5058173,
+      "bytes": 5060627,
       "files": [
         "qml/components/notification/end-4-pc-notificationpopup/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10615,7 +10777,7 @@
       ]
     },
     "osd/end-4-pc-onscreendisplay": {
-      "bytes": 5018907,
+      "bytes": 5021361,
       "files": [
         "qml/components/osd/end-4-pc-onscreendisplay/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10780,7 +10942,7 @@
       ]
     },
     "overview/end-4-pc-overview": {
-      "bytes": 6969412,
+      "bytes": 6972696,
       "files": [
         "qml/components/overview/end-4-pc-overview/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10987,7 +11149,7 @@
       ]
     },
     "polkit/end-4-pc-polkit": {
-      "bytes": 5030362,
+      "bytes": 5033646,
       "files": [
         "qml/components/polkit/end-4-pc-polkit/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11160,7 +11322,7 @@
       ]
     },
     "powerMenu/end-4-pc-sessionscreen": {
-      "bytes": 5032904,
+      "bytes": 5036188,
       "files": [
         "qml/components/powerMenu/end-4-pc-sessionscreen/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11326,20 +11488,116 @@
         "qml/ryoku/qmldir"
       ]
     },
+    "preset/end-4-pc-catppuccin": {
+      "bytes": 4201066,
+      "files": [
+        "data/presets/end-4-pc-catppuccin.json"
+      ]
+    },
+    "preset/end-4-pc-catppuccin-light": {
+      "bytes": 4201073,
+      "files": [
+        "data/presets/end-4-pc-catppuccin-light.json"
+      ]
+    },
     "preset/end-4-pc-default": {
-      "bytes": 4198532,
+      "bytes": 4200986,
       "files": [
         "data/presets/end-4-pc-default.json"
       ]
     },
+    "preset/end-4-pc-dracula": {
+      "bytes": 4201063,
+      "files": [
+        "data/presets/end-4-pc-dracula.json"
+      ]
+    },
+    "preset/end-4-pc-dracula-light": {
+      "bytes": 4201070,
+      "files": [
+        "data/presets/end-4-pc-dracula-light.json"
+      ]
+    },
+    "preset/end-4-pc-everforest": {
+      "bytes": 4201066,
+      "files": [
+        "data/presets/end-4-pc-everforest.json"
+      ]
+    },
+    "preset/end-4-pc-everforest-light": {
+      "bytes": 4201073,
+      "files": [
+        "data/presets/end-4-pc-everforest-light.json"
+      ]
+    },
+    "preset/end-4-pc-gruvbox": {
+      "bytes": 4201063,
+      "files": [
+        "data/presets/end-4-pc-gruvbox.json"
+      ]
+    },
+    "preset/end-4-pc-gruvbox-light": {
+      "bytes": 4201070,
+      "files": [
+        "data/presets/end-4-pc-gruvbox-light.json"
+      ]
+    },
+    "preset/end-4-pc-nord": {
+      "bytes": 4201060,
+      "files": [
+        "data/presets/end-4-pc-nord.json"
+      ]
+    },
+    "preset/end-4-pc-nord-light": {
+      "bytes": 4201067,
+      "files": [
+        "data/presets/end-4-pc-nord-light.json"
+      ]
+    },
+    "preset/end-4-pc-onedark": {
+      "bytes": 4201063,
+      "files": [
+        "data/presets/end-4-pc-onedark.json"
+      ]
+    },
+    "preset/end-4-pc-onedark-light": {
+      "bytes": 4201070,
+      "files": [
+        "data/presets/end-4-pc-onedark-light.json"
+      ]
+    },
+    "preset/end-4-pc-rosepine": {
+      "bytes": 4201064,
+      "files": [
+        "data/presets/end-4-pc-rosepine.json"
+      ]
+    },
+    "preset/end-4-pc-rosepine-light": {
+      "bytes": 4201071,
+      "files": [
+        "data/presets/end-4-pc-rosepine-light.json"
+      ]
+    },
+    "preset/end-4-pc-tokyonight": {
+      "bytes": 4201066,
+      "files": [
+        "data/presets/end-4-pc-tokyonight.json"
+      ]
+    },
+    "preset/end-4-pc-tokyonight-light": {
+      "bytes": 4201073,
+      "files": [
+        "data/presets/end-4-pc-tokyonight-light.json"
+      ]
+    },
     "settings/end-4-pc-settings": {
-      "bytes": 4239743,
+      "bytes": 4242197,
       "files": [
         "data/settings/end-4-pc-settings.json"
       ]
     },
     "sidebar/end-4-pc-sidebarright": {
-      "bytes": 5534485,
+      "bytes": 5537769,
       "files": [
         "qml/components/sidebar/end-4-pc-sidebarright/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11694,7 +11952,7 @@
       ]
     },
     "wallpaperPicker/end-4-pc-wallpaperselector": {
-      "bytes": 5201687,
+      "bytes": 5204971,
       "files": [
         "qml/components/wallpaperPicker/end-4-pc-wallpaperselector/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -12546,11 +12804,443 @@
               "sidebar": "end-4-pc-sidebarright",
               "wallpaperPicker": "end-4-pc-wallpaperselector"
             },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-catppuccin",
+              "mode": "dark"
+            }
+          },
+          "description": "The Catppuccin theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-catppuccin.json",
+          "id": "end-4-pc-catppuccin",
+          "name": "Catppuccin"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-catppuccin-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Catppuccin Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-catppuccin-light.json",
+          "id": "end-4-pc-catppuccin-light",
+          "name": "Catppuccin Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
             "settings": {}
           },
           "file": "data/presets/end-4-pc-default.json",
           "id": "end-4-pc-default",
           "name": "end-4-PC"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-dracula",
+              "mode": "dark"
+            }
+          },
+          "description": "The Dracula theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-dracula.json",
+          "id": "end-4-pc-dracula",
+          "name": "Dracula"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-dracula-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Dracula Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-dracula-light.json",
+          "id": "end-4-pc-dracula-light",
+          "name": "Dracula Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-everforest",
+              "mode": "dark"
+            }
+          },
+          "description": "The Everforest theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-everforest.json",
+          "id": "end-4-pc-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-everforest-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Everforest Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-everforest-light.json",
+          "id": "end-4-pc-everforest-light",
+          "name": "Everforest Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-gruvbox",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruvbox theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-gruvbox.json",
+          "id": "end-4-pc-gruvbox",
+          "name": "Gruvbox"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-gruvbox-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Gruvbox Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-gruvbox-light.json",
+          "id": "end-4-pc-gruvbox-light",
+          "name": "Gruvbox Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-nord",
+              "mode": "dark"
+            }
+          },
+          "description": "The Nord theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-nord.json",
+          "id": "end-4-pc-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-nord-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Nord Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-nord-light.json",
+          "id": "end-4-pc-nord-light",
+          "name": "Nord Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-onedark",
+              "mode": "dark"
+            }
+          },
+          "description": "The One Dark theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-onedark.json",
+          "id": "end-4-pc-onedark",
+          "name": "One Dark"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-onedark-light",
+              "mode": "light"
+            }
+          },
+          "description": "The One Dark Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-onedark-light.json",
+          "id": "end-4-pc-onedark-light",
+          "name": "One Dark Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-rosepine",
+              "mode": "dark"
+            }
+          },
+          "description": "The Rosé Pine theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-rosepine.json",
+          "id": "end-4-pc-rosepine",
+          "name": "Rosé Pine"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-rosepine-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Rosé Pine Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-rosepine-light.json",
+          "id": "end-4-pc-rosepine-light",
+          "name": "Rosé Pine Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-tokyonight",
+              "mode": "dark"
+            }
+          },
+          "description": "The Tokyo Night theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-tokyonight.json",
+          "id": "end-4-pc-tokyonight",
+          "name": "Tokyo Night"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "end-4-pc",
+              "clipboard": "end-4-pc-clipboard",
+              "dock": "end-4-pc-dock",
+              "launcher": "end-4-pc-overview",
+              "lockscreen": "end-4-pc-lock",
+              "notification": "end-4-pc-notificationpopup",
+              "osd": "end-4-pc-onscreendisplay",
+              "overview": "end-4-pc-overview",
+              "polkit": "end-4-pc-polkit",
+              "powerMenu": "end-4-pc-sessionscreen",
+              "sidebar": "end-4-pc-sidebarright",
+              "wallpaperPicker": "end-4-pc-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "end-4-pc-tokyonight-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Tokyo Night Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/end-4-pc-tokyonight-light.json",
+          "id": "end-4-pc-tokyonight-light",
+          "name": "Tokyo Night Light"
         }
       ],
       "settings": [
@@ -14411,5 +15101,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

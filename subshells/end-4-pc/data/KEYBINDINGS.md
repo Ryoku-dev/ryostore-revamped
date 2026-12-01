@@ -10,6 +10,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+V | ryoku-shell clipboard | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+COMMA | ryoku-shell hub open | platform | Owned by Ryoku; do not register or replace it in a subshell. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | dynamic / unnamed | qs -c shell ipc call background toggleCenteredWallpaper | ported | Target background (toggleCenteredWallpaper) flips end-4-PC&#x27;s centered wallpaper option. Ryogami draws the desktop wallpaper, so it only shows on the item&#x27;s lock surface. Add a chord for it in Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | ryoku-shell lock | platform | Locking is Ryoku&#x27;s lock route. Upstream&#x27;s LockScreen panel that holds the lock target is never loaded, the item&#x27;s lock surface draws inside Ryoku&#x27;s lock process instead. |
 | dynamic / unnamed | qs -c shell ipc call bar toggle | ported | Target bar (toggle, open, close) is live while the end-4-PC bar is selected. Add a chord for it in Settings &gt; Windows &gt; Keyboard shortcuts. |

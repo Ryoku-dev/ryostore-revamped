@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "3c8e2a17ef1a57ddb6e4bf7c7c81c673901d85be8244370bf629e2f703ebfef7",
-      "size": 6915,
+      "sha256": "dacb18a9e1e94c8d1a9ddb2d846c240230302fab2810469321e5a9ed5a16033e",
+      "size": 7456,
       "source": "PROVENANCE.txt"
     },
     {
@@ -30,16 +30,16 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "5aec3e61acf7584ccad9794fb088665fde61859350b94ababdd66ddf5f9f57cd",
-      "size": 1388,
+      "sha256": "01ac74c7cdbab29750078066bc5ac61b4eb836aab8d145d8059a3eefe693763a",
+      "size": 1511,
       "source": "data/KEYBINDINGS.md"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "46943cf39a0a145706f8fcfaff4e37350bbacd145dbb702553fe9189ecf013eb",
-      "size": 2142,
+      "sha256": "538e096cfd23272bcba3b9fe669578624c8817b5db4cc6c2883c38223e0d9a3a",
+      "size": 2410,
       "source": "data/keybindings.json"
     },
     {
@@ -54,16 +54,16 @@
       "destination": "data/settings/ricelin-settings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "11493898590885d228757a7c55c2c4270c967eea9c5e3e73ac0fc40c807adc15",
-      "size": 6356,
+      "sha256": "14a2139edf635413ee19b769a624c5f43a1d663e3de0898e8e75f3862daf255e",
+      "size": 5117,
       "source": "data/settings/ricelin-settings.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "dc49bb6a408cfecdd45fa180935544bc17e9984c35e77c6d389198d6719982f3",
-      "size": 1571,
+      "sha256": "da729b90132356fa167c2960b6962684c18fa1a9acb8bc618a423c7e0f7f2f79",
+      "size": 1582,
       "source": "item.toml"
     },
     {
@@ -294,8 +294,8 @@
       "destination": "qml/Recorder.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a2d055b205cc5d7f10bf82df636a608908edbdeabafa4763f3afebf9b7bfb035",
-      "size": 54851,
+      "sha256": "05cddab579ab588a29ed0fc49146859d95b40109019a5d77865d76a2536c6a13",
+      "size": 54684,
       "source": "qml/Recorder.qml"
     },
     {
@@ -414,8 +414,8 @@
       "destination": "qml/Singletons/Flags.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "59afb3edcfd7d222e65fd2d3b18617648b4ae8aeefbab09bb40a5237fdcebfc8",
-      "size": 7699,
+      "sha256": "e349f89200835b053d749bf15b3efb59ea66ea339baefaf27426887093a034e9",
+      "size": 7325,
       "source": "qml/Singletons/Flags.qml"
     },
     {
@@ -478,8 +478,8 @@
       "destination": "qml/Singletons/ScreenRec.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fdfa9b98f103757b8d5b66503b91fcbdbc8dad52ff0fb0fb49b0e74b2ad909cf",
-      "size": 19452,
+      "sha256": "b635563ae65903a59da93ee0c9eec4ab3ff7a733b906d0f93d598143fd038eb0",
+      "size": 16973,
       "source": "qml/Singletons/ScreenRec.qml"
     },
     {
@@ -902,7 +902,7 @@
   "id": "ricelin",
   "parts": {
     "bar": {
-      "bytes": 740434,
+      "bytes": 737966,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",
@@ -977,7 +977,7 @@
       ]
     },
     "cheatsheet/ricelin-keybinds": {
-      "bytes": 732075,
+      "bytes": 729607,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",
@@ -1052,7 +1052,7 @@
       ]
     },
     "clipboard/ricelin-clipboard": {
-      "bytes": 732087,
+      "bytes": 729619,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",
@@ -1127,7 +1127,7 @@
       ]
     },
     "core": {
-      "bytes": 17255,
+      "bytes": 17807,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1136,7 +1136,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3892428,
+      "bytes": 3889112,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1249,7 +1249,7 @@
       ]
     },
     "launcher/ricelin": {
-      "bytes": 165305,
+      "bytes": 163004,
       "files": [
         "qml/GlyphIcon.qml",
         "qml/PillSurface.qml",
@@ -1287,7 +1287,7 @@
       ]
     },
     "notification/ricelin-toast": {
-      "bytes": 136740,
+      "bytes": 134439,
       "files": [
         "qml/PillCard.qml",
         "qml/Singletons/Backlight.qml",
@@ -1319,7 +1319,7 @@
       ]
     },
     "osd/ricelin-osd": {
-      "bytes": 141173,
+      "bytes": 138872,
       "files": [
         "qml/GlyphIcon.qml",
         "qml/PillCard.qml",
@@ -1351,7 +1351,7 @@
       ]
     },
     "powerMenu/ricelin-power": {
-      "bytes": 732084,
+      "bytes": 729616,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",
@@ -1426,19 +1426,19 @@
       ]
     },
     "preset/ricelin-default": {
-      "bytes": 17564,
+      "bytes": 18116,
       "files": [
         "data/presets/ricelin-default.json"
       ]
     },
     "settings/ricelin-settings": {
-      "bytes": 23611,
+      "bytes": 22924,
       "files": [
         "data/settings/ricelin-settings.json"
       ]
     },
     "wallpaperPicker/ricelin-wallpaper": {
-      "bytes": 732074,
+      "bytes": 729606,
       "files": [
         "qml/Ame.qml",
         "qml/Appearance.qml",
@@ -1526,7 +1526,9 @@
     "frameHost": "each",
     "lifecycle": {},
     "modules": [],
-    "owns": [],
+    "owns": [
+      "recording"
+    ],
     "ownsSetting": {},
     "provides": {
       "cheatsheet": [
@@ -1816,63 +1818,6 @@
                     ]
                   },
                   {
-                    "control": "segmented",
-                    "default": 60,
-                    "id": "recordFps",
-                    "key": "recordFps",
-                    "label": "Frame rate",
-                    "options": [
-                      {
-                        "label": "30",
-                        "value": 30
-                      },
-                      {
-                        "label": "60",
-                        "value": 60
-                      },
-                      {
-                        "label": "120",
-                        "value": 120
-                      },
-                      {
-                        "label": "144",
-                        "value": 144
-                      }
-                    ]
-                  },
-                  {
-                    "control": "segmented",
-                    "default": "high",
-                    "id": "recordQuality",
-                    "key": "recordQuality",
-                    "label": "Quality",
-                    "options": [
-                      {
-                        "label": "Medium",
-                        "value": "medium"
-                      },
-                      {
-                        "label": "High",
-                        "value": "high"
-                      },
-                      {
-                        "label": "Ultra",
-                        "value": "ultra"
-                      },
-                      {
-                        "label": "Lossless",
-                        "value": "lossless"
-                      }
-                    ]
-                  },
-                  {
-                    "control": "toggle",
-                    "default": true,
-                    "id": "recordCursor",
-                    "key": "recordCursor",
-                    "label": "Record the cursor"
-                  },
-                  {
                     "control": "toggle",
                     "default": true,
                     "id": "recordDesktop",
@@ -1885,15 +1830,6 @@
                     "id": "recordMic",
                     "key": "recordMic",
                     "label": "Record the microphone"
-                  },
-                  {
-                    "control": "path",
-                    "default": "",
-                    "detail": "Empty uses ~/Videos/Recordings.",
-                    "id": "recordDir",
-                    "key": "recordDir",
-                    "kind": "folder",
-                    "label": "Save recordings to"
                   }
                 ],
                 "title": "Recorder"
@@ -1927,5 +1863,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.4.0"
+  "version": "1.5.0"
 }

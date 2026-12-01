@@ -8,7 +8,7 @@ import "../../.."
 Scope {
     id: root
 
-    readonly property bool shown: GlobalStates.sessionOpen
+    readonly property bool shown: PanelHost.booted && GlobalStates.sessionOpen
 
     function show(mon) {
         GlobalStates.sessionOpen = true;

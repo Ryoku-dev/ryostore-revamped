@@ -5,8 +5,10 @@ upstream changes into the port, file by file, and opens a draft PR for review.
 Nothing installs or switches the running desktop, and no upstream code runs.
 
 Python tracks Serpantinum `master`, Shima/iris tracks iNiR `main`, and Nomarchy
-tracks Omarchy **`quattro`**. Caelestia tracks Caelestia shell `main`, with updates
-disabled until its port is repaired and accepted.
+tracks Omarchy **`quattro`**. Caelestia tracks Caelestia shell `main`, and the
+Caelestia CLI `main` for its colour schemes, with updates disabled until its port
+is repaired and accepted. Imi has no upstream to track; its integration file only
+derives its colour schemes and theme presets from its own theme files.
 
 ```sh
 python3 -B tools/upstream.py list                 # items the bot tracks
@@ -206,13 +208,14 @@ relabelled.
 | Super+V | Ryoku clipboard | `ryoku-shell clipboard` |
 | Super+Escape | Ryoku control menu | `ryoku-shell quicksettings` |
 | Super+, | Ryoku Hub | `ryoku-shell hub open` |
+| Super+. | Active subshell's settings | `ryoku-shell subshell-settings` |
 | Super+Space | Launcher | `ryoku-shell launcher` |
 | Super+K | Kit | `ryoku-shell cheatsheet` |
 | Super+Tab | Overview | `ryoku-shell overview` |
 | Super+L | Lock screen | `ryoku-shell lock` |
 
 These are platform chords. An item never binds them; Ryoku routes them to the
-component the user selected. The first four must appear in every ledger as
+component the user selected. The first five must appear in every ledger as
 `platform` rows. Follow any user remap in Settings. Never install upstream
 compositor keymaps. Window-management defaults stay in Ryoku's provider
 catalogue. Optional commands use public services/IPC; custom chords are
@@ -220,7 +223,7 @@ registered through Ryoku Settings > Windows > Keyboard shortcuts, preserving
 user overrides.
 
 Every new shell/bar includes `data/keybindings.json` and generated
-`data/KEYBINDINGS.md`; the templates include the four documented platform
+`data/KEYBINDINGS.md`; the templates include the five documented platform
 actions. Inventory all upstream definitions and local global-shortcut objects,
 including dynamic ones.
 
@@ -300,8 +303,13 @@ files stay as they are until the bot materialises it.
 | `serpantinum-widget-registry` | `WidgetRegistry.qml` `types`; one size per variant; `translations` resolves `I18n.t` keys | roster |
 | `inir-widgets-list` | iNiR `widgets.list`, one widget folder per id | roster |
 | `macshell-widgets` | MacShell `MacWidgets.qml` `typeNames` and `sizeNames` | roster |
+| `macshell-accents` | MacShell `MacDock.qml` `accentChoices` and the System Settings tones (`contentSolid`, `card`, `text` as `dark ? ... : ...`); one scheme per accent with a dark and a light palette | `data/colorschemes/<id>.json` |
 | `json-palettes` | Serpantinum theme JSON, Omarchy `colors.toml` | `data/colorschemes/<id>.json` |
 | `json-presets` | style preset JSON; `settings` maps keys to Ryoku settings, `drop` names dropped keys with a reason | `data/presets/<id>.json` |
+| `caelestia-schemes` | Caelestia CLI `data/schemes/<name>/<flavour>/<mode>.txt`; one scheme per name and flavour, the base flavour (`default`, `medium`, `main`) or a single one left out of the id | `data/colorschemes/<id>.json` |
+| `scheme-presets` | the source of the colour scheme extractor `schemes` names; one preset per palette that wears that scheme in its mode (`system.mode`, `system.colorscheme`), a scheme's light palette under `<name>-light`. `windows` adds one `system.windows` block to every preset (an upstream whose themes put the accent on window borders); `schemeOptions` passes the scheme extractor its own entry keys | `data/presets/<id>.json` |
+| `omarchy-themes` | Omarchy `themes/<name>/colors.toml` (mode, colour scheme) and the window look picking the theme gives: the theme's `hyprland.lua`, else the borders `template` (`default/themed/hyprland.lua.tpl`) renders, over `looknfeel` (`default/hypr/looknfeel.lua`); every preset carries the borders and each window key some theme changes. Other Lua calls are left out with a warning | `data/presets/<id>.json` |
+| `iris-looks` | iNiR `IrisThemes.qml` `curated` with `extraPaths`, `excludedPaths`, `dockPaths` and the fallbacks of `IrisOptions.qml` (`options`) `studioRows`; `prefix` is the store prefix, `design` the dock design, `drop` names paths left out with a reason | `data/presets/<id>.json` |
 | `component-folders` | the folders under `from`; `folders` maps names to kinds, `ignore` gives reasons, `manifest` names a file holding `name` and `description` | component candidates |
 
 The roster goes to the file of the item's `[[provides.desktopWidgets]]` row
@@ -328,9 +336,20 @@ Names in `identityExclusions` are left out with a warning. Shima excludes the
 `mascot` widget this way, because iNiR does not license Kira.
 
 Palettes map onto the Noctalia roles by inverting each port's own bridge. A
-Serpantinum theme is light when its `base` colour is light. Presets never carry
-palette, light/dark or design keys; a mapped setting that Ryoku protects fails
-the run.
+Serpantinum theme is light when its `base` colour is light. Preset settings never
+carry palette, light/dark or design keys; a mapped setting that Ryoku protects
+fails the run. What an upstream theme changes outside the shell goes to the
+preset's `system` block instead ([items.md](items.md#data-kinds)). The
+`ambxst-preset-dirs` entry's `system` list (`windows`, `fonts`, `mode`,
+`colorscheme`) derives it from each Ambxst preset the way Ambxst applies it:
+`compositor.json` with its `sync*` toggles for windows, `theme.json` for fonts
+and light, dark or OLED, and `wallpaper.json` `activeColorPreset` for the colour
+scheme, resolved to the scheme derived from `assets/colors/<Name>`. An Ambxst
+colour role with no Ryoku palette role fails the run. `fontFamilies` maps an
+upstream font family to the one the item ships under `[[fonts]]` when the names
+differ (0xta: `"Terminus"` to `"Terminus (TTF)"`), in the system fonts and the
+item's own `theme.font`/`theme.monoFont` settings alike. The font files are not
+derived; update them by hand with their checksums in `PROVENANCE.txt`.
 
 ### Overrides
 

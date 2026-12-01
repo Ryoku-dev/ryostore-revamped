@@ -106,6 +106,18 @@
       "from": "themes/*/colors.toml"
     },
     {
+      "extractor": "omarchy-themes",
+      "from": "themes/*/colors.toml",
+      "looknfeel": "default/hypr/looknfeel.lua",
+      "template": "default/themed/hyprland.lua.tpl",
+      "components": {
+        "launcher": "nomarchy",
+        "notification": "nomarchy-notifications",
+        "osd": "nomarchy-osd",
+        "powerMenu": "nomarchy-system"
+      }
+    },
+    {
       "extractor": "component-folders",
       "from": "shell/plugins",
       "manifest": "manifest.json",
@@ -258,8 +270,10 @@
     "bin/omarchy-weather-location": "bin/omarchy-weather-location",
     "bin/omarchy-weather-status": "bin/omarchy-weather-status",
     "config/omarchy/shell.json": "data/config/omarchy/shell.json",
+    "default/hypr/looknfeel.lua": "data/default/hypr/looknfeel.lua",
     "default/omarchy/omarchy-menu.jsonc": "data/default/omarchy/omarchy-menu.jsonc",
     "default/omarchy/shortcuts": "data/default/omarchy/shortcuts",
+    "default/themed/hyprland.lua.tpl": "data/default/themed/hyprland.lua.tpl",
     "default/themed/shell.toml.tpl": "data/default/themed/shell.toml.tpl",
     "shell/shell.qml": "qml/Host.qml",
     "themes/tokyo-night/shell.lock.toml": "data/themes/tokyo-night/shell.lock.toml"
@@ -288,7 +302,8 @@
     "shell/plugins/services/idle/manifest.json": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "shell/plugins/services/nightlight/NightlightModel.js": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "shell/plugins/services/nightlight/Service.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "shell/plugins/services/nightlight/manifest.json": "Not vendored in this baseline; see the reported diff before deciding to port it."
+    "shell/plugins/services/nightlight/manifest.json": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "themes/*/backgrounds/**": "Third-party artwork without a licence per image; theme presets set no wallpaper (see NOTICE)."
   },
   "identityExclusions": {},
   "origin": "upstream",
@@ -313,6 +328,10 @@
     {
       "from": "themes/*/preview.png",
       "to": "data/themes/*/preview.png"
+    },
+    {
+      "from": "themes/*/hyprland.lua",
+      "to": "data/themes/*/hyprland.lua"
     }
   ],
   "schema": 2,

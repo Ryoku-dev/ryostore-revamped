@@ -43,6 +43,16 @@
       "status": "platform"
     },
     {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
       "chord": "SUPER+SPACE",
       "command": [
         "ryoku-shell",
@@ -414,11 +424,14 @@
     },
     {
       "chord": "SUPER+PERIOD",
-      "command": [],
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
       "id": "upstream-84fb49d5dca7dbc5",
-      "reason": "Upstream's emoji bind. Ryoku never installs this keymap; bind `qs -c shell ipc call macshell-spotlight emoji` in Ryoku Settings > Windows > Keyboard shortcuts if wanted.",
+      "reason": "Ryoku-owned chord keeps its canonical action (the active subshell's settings); upstream opened its emoji picker here. Bind `qs -c shell ipc call macshell-spotlight emoji` in Ryoku Settings > Windows > Keyboard shortcuts if wanted.",
       "sourceId": "84fb49d5dca7dbc5",
-      "status": "excluded"
+      "status": "platform"
     },
     {
       "chord": "SUPER+SPACE",

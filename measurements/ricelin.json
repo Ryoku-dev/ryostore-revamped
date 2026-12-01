@@ -5,26 +5,26 @@
       "gpuMB": 221.5,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 886.3,
-      "unseenPidsPerMin": 37.0,
-      "wakeupsPerSec": 7.9
+      "pssMB": 1009.2,
+      "unseenPidsPerMin": 30.0,
+      "wakeupsPerSec": 7.7
     },
     "item": {
-      "cpuPct": 0.15,
-      "gpuMB": 257.7,
+      "cpuPct": 0.133,
+      "gpuMB": 261.7,
       "launchesPerMin": 67.0,
       "processes": 2,
-      "pssMB": 909.3,
-      "unseenPidsPerMin": 84.0,
-      "wakeupsPerSec": 11.6
+      "pssMB": 1029.4,
+      "unseenPidsPerMin": 85.0,
+      "wakeupsPerSec": 11.4
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.08,
-    "gpuMB": 36.2,
+    "cpuPct": 0.07,
+    "gpuMB": 40.2,
     "launchesPerMin": 67.0,
-    "pssMB": 23.0,
+    "pssMB": 20.2,
     "wakeupsPerSec": 3.7
   },
   "id": "ricelin",
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-01T14:40:22-05:00",
-  "ryoku": "hub-design/tree-sidebar-v1-644-gb54dc68c3",
+  "measuredAt": "2026-12-01T18:16:40-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-654-gf6e47ba94",
   "tier": "heavy",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

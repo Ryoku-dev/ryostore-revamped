@@ -3,6 +3,122 @@
     "data/presets/caelestia-default.json": {
       "class": "ryoku-only"
     },
+    "data/source/schemes/caelestia/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/caelestia/default/dark.txt"
+    },
+    "data/source/schemes/caelestia/default/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/caelestia/default/light.txt"
+    },
+    "data/source/schemes/catppuccin/frappe/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/catppuccin/frappe/dark.txt"
+    },
+    "data/source/schemes/catppuccin/latte/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/catppuccin/latte/light.txt"
+    },
+    "data/source/schemes/catppuccin/macchiato/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/catppuccin/macchiato/dark.txt"
+    },
+    "data/source/schemes/catppuccin/mocha/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/catppuccin/mocha/dark.txt"
+    },
+    "data/source/schemes/darkgreen/hard/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/darkgreen/hard/dark.txt"
+    },
+    "data/source/schemes/darkgreen/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/darkgreen/medium/dark.txt"
+    },
+    "data/source/schemes/dracula/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/dracula/medium/dark.txt"
+    },
+    "data/source/schemes/everblush/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everblush/medium/dark.txt"
+    },
+    "data/source/schemes/everforest/hard/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everforest/hard/dark.txt"
+    },
+    "data/source/schemes/everforest/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everforest/medium/dark.txt"
+    },
+    "data/source/schemes/everforest/medium/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everforest/medium/light.txt"
+    },
+    "data/source/schemes/everforest/soft/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/everforest/soft/dark.txt"
+    },
+    "data/source/schemes/gruvbox/hard/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/hard/dark.txt"
+    },
+    "data/source/schemes/gruvbox/hard/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/hard/light.txt"
+    },
+    "data/source/schemes/gruvbox/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/medium/dark.txt"
+    },
+    "data/source/schemes/gruvbox/medium/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/medium/light.txt"
+    },
+    "data/source/schemes/gruvbox/soft/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/soft/dark.txt"
+    },
+    "data/source/schemes/gruvbox/soft/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/gruvbox/soft/light.txt"
+    },
+    "data/source/schemes/nord/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/nord/medium/dark.txt"
+    },
+    "data/source/schemes/oldworld/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/oldworld/default/dark.txt"
+    },
+    "data/source/schemes/onedark/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/onedark/default/dark.txt"
+    },
+    "data/source/schemes/rosepine/dawn/light.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/rosepine/dawn/light.txt"
+    },
+    "data/source/schemes/rosepine/main/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/rosepine/main/dark.txt"
+    },
+    "data/source/schemes/rosepine/moon/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/rosepine/moon/dark.txt"
+    },
+    "data/source/schemes/shadotheme/default/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/shadotheme/default/dark.txt"
+    },
+    "data/source/schemes/solarized/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/solarized/medium/dark.txt"
+    },
+    "data/source/schemes/tokyonight/medium/dark.txt": {
+      "class": "identical",
+      "upstream": "caelestia-dots/cli:src/caelestia/data/schemes/tokyonight/medium/dark.txt"
+    },
     "qml/Scene.qml": {
       "class": "adapter"
     },
@@ -255,6 +371,12 @@
     },
     "qml/components/qmldir": {
       "class": "adapter"
+    },
+    "qml/components/recording/caelestia-recording/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/recording/caelestia-recording/component.toml": {
+      "class": "ryoku-only"
     },
     "qml/components/widgets/CoverArt.qml": {
       "class": "patched",
@@ -1419,9 +1541,7 @@
       "upstream": "services/Players.qml"
     },
     "qml/services/Recorder.qml": {
-      "class": "patched",
-      "lines": 75,
-      "upstream": "services/Recorder.qml"
+      "class": "adapter"
     },
     "qml/services/Screens.qml": {
       "class": "transformed-only",
@@ -1496,16 +1616,17 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1466,
+  "patchedLines": 1391,
   "revisions": {
+    "caelestia-dots/cli": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
     "caelestia-dots/shell": "b51fdb35ca7a14ac5a49e0d94fc5de2d79756aed"
   },
   "schema": 1,
   "summary": {
-    "adapter": 131,
-    "identical": 15,
-    "patched": 79,
-    "ryoku-only": 6,
+    "adapter": 132,
+    "identical": 44,
+    "patched": 78,
+    "ryoku-only": 8,
     "transformed-only": 157
   }
 }

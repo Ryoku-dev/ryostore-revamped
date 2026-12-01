@@ -1,6 +1,6 @@
 id = "gokko"
 name = "Gokko"
-version = "0.5.0"
+version = "0.6.0"
 summary = "macOS-inspired Liquid Glass subshell"
 description = """Based on MacShell by Rickky (0-ss). Menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets, each selectable on its own."""
 license = "MIT"
@@ -20,7 +20,7 @@ barEntry = "qml/components/bar/gokko/Main.qml"
 barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/control-center.png", "screenshots/bar/calendar.png"]
 standaloneBar = true
 frameHost = "primary"
-owns = ["notifications", "notificationSound"]
+owns = ["notifications", "notificationSound", "recording"]
 modules = ["gokko", "macshell"]
 # MacBar and MacDock copy the shipped glass shaders when no qsb tool is found;
 # the gokko runtime resolves the glass wallpaper with bin/resolve-wallpaper.sh.

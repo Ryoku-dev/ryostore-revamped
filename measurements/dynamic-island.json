@@ -5,27 +5,27 @@
       "gpuMB": 221.5,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 886.3,
-      "unseenPidsPerMin": 37.0,
-      "wakeupsPerSec": 7.9
+      "pssMB": 1009.2,
+      "unseenPidsPerMin": 30.0,
+      "wakeupsPerSec": 7.7
     },
     "item": {
-      "cpuPct": 0.283,
-      "gpuMB": 244.7,
-      "launchesPerMin": 90.0,
+      "cpuPct": 0.317,
+      "gpuMB": 244.0,
+      "launchesPerMin": 95.0,
       "processes": 1,
-      "pssMB": 916.5,
-      "unseenPidsPerMin": 86.0,
-      "wakeupsPerSec": 31.1
+      "pssMB": 1033.8,
+      "unseenPidsPerMin": 75.0,
+      "wakeupsPerSec": 30.5
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.22,
-    "gpuMB": 23.2,
-    "launchesPerMin": 90.0,
-    "pssMB": 30.2,
-    "wakeupsPerSec": 23.2
+    "cpuPct": 0.25,
+    "gpuMB": 22.5,
+    "launchesPerMin": 95.0,
+    "pssMB": 24.6,
+    "wakeupsPerSec": 22.8
   },
   "id": "dynamic-island",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-01T14:40:22-05:00",
-  "ryoku": "hub-design/tree-sidebar-v1-644-gb54dc68c3",
+  "measuredAt": "2026-12-01T18:16:40-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-654-gf6e47ba94",
   "tier": "heavy",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

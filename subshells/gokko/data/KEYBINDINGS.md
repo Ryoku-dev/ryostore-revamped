@@ -10,6 +10,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+V | ryoku-shell clipboard | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+COMMA | ryoku-shell hub open | platform | Owned by Ryoku; do not register or replace it in a subshell. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+SPACE | ryoku-shell launcher | platform | Ryoku&#x27;s launcher route; it opens Gokko Spotlight while gokko-spotlight is the selected launcher. |
 | SUPER+TAB | ryoku-shell overview | platform | Ryoku&#x27;s overview route; it opens the Gokko window switcher while gokko-switcher is the selected overview. |
 | SUPER+L | ryoku-shell lock | platform | Ryoku&#x27;s lock route; Ryoku&#x27;s lock draws MacLock&#x27;s lock screen while gokko-lock is the selected lock screen. |
@@ -42,7 +43,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs -c shell ipc call macshell-widgets refresh | ported | MacWidgets&#x27; target, prefixed. Gokko does not load MacWidgets (Ryoku hosts the widget faces), so it never registers. |
 | SUPER+Z | not ported | excluded | Upstream opened MacShell Settings. Hub&#x27;s Subshell settings action (&#x27;qs -c shell ipc call macshell-settings open&#x27;) does it; Ryoku never installs this keymap. |
 | SUPER+V | ryoku-shell clipboard | platform | Ryoku-owned chord keeps its canonical action; it opens Gokko Clipboard while gokko-clipboard is selected. |
-| SUPER+PERIOD | not ported | excluded | Upstream&#x27;s emoji bind. Ryoku never installs this keymap; bind &#x27;qs -c shell ipc call macshell-spotlight emoji&#x27; in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts if wanted. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Ryoku-owned chord keeps its canonical action (the active subshell&#x27;s settings); upstream opened its emoji picker here. Bind &#x27;qs -c shell ipc call macshell-spotlight emoji&#x27; in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts if wanted. |
 | SUPER+SPACE | not ported | excluded | Platform chord: Ryoku&#x27;s launcher route opens Gokko Spotlight while it is the selected launcher. |
 | ALT+TAB | not ported | excluded | Upstream&#x27;s switcher bind. Ryoku&#x27;s overview route (Super+Tab) opens the Gokko switcher while it is selected; Alt+Tab stays the window manager&#x27;s. |
 | CTRL+ALT+W | not ported | excluded | Upstream&#x27;s wallpaper picker bind. Super+W reaches Gokko Wallpapers through Ryogami while it is selected. |

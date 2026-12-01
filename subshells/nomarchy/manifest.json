@@ -14,16 +14,16 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "d9d16d162e33218dbf42e178a2b9d86b7cedad6cbb47da62e73ae512628565a7",
-      "size": 2447,
+      "sha256": "42faed31346bf13f22e9d15f4b39c59c80e5c9273203fbbf0aa7bed4bc76e8bf",
+      "size": 2789,
       "source": "NOTICE"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "cdb33d5d43ed816781ff590473b459ee80fd574a3773559ac4fffcbc4a619daa",
-      "size": 8024,
+      "sha256": "5bfdb00086d7029a44c90dd0db6dd9cb869db3d71cc6b2f4c5309d453962b6b2",
+      "size": 9259,
       "source": "README.md"
     },
     {
@@ -1126,8 +1126,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "8d852a6566613313f05ddc1e364f0b98d46f8d02ccd556faad6ef61e8164f75b",
-      "size": 119037,
+      "sha256": "96f3827607e5b8c4c2acf090dd70bcd7b086245a934bf7c3f6769c59c8550d4b",
+      "size": 119174,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -1315,6 +1315,14 @@
       "source": "data/config/omarchy/shell.json"
     },
     {
+      "destination": "data/default/hypr/looknfeel.lua",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3873fded9f3796a1aacea88fb8d17b39937449614412aac32a36682bc1f6e8a",
+      "size": 3931,
+      "source": "data/default/hypr/looknfeel.lua"
+    },
+    {
       "destination": "data/default/omarchy/omarchy-menu.jsonc",
       "install": true,
       "mode": "0644",
@@ -1331,6 +1339,14 @@
       "source": "data/default/omarchy/shortcuts"
     },
     {
+      "destination": "data/default/themed/hyprland.lua.tpl",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dbe746fa74cfdc9a136806852fcb0bb66189426f8f5400b7e8324fbef3887deb",
+      "size": 439,
+      "source": "data/default/themed/hyprland.lua.tpl"
+    },
+    {
       "destination": "data/default/themed/shell.toml.tpl",
       "install": true,
       "mode": "0644",
@@ -1342,9 +1358,25 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "30331dbf47dd6c9bff7a489f3aa5ab6ccabda4c971ae2f603014fdb5bed8c1a5",
-      "size": 230134,
+      "sha256": "f3c4bdf93494be3c8e9c16a64ffe42aa2d8dbac4f80d24af9f2030711183d14f",
+      "size": 230416,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-catppuccin-latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c616524ef18cfaa2b6c384724eb07396574d659ccc4e338f038a8839eb6267a3",
+      "size": 431,
+      "source": "data/presets/nomarchy-catppuccin-latte.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-catppuccin.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bca8642d7a8039d8987c0b3873e168b1d8067853e6502a4a7c7a6dd2c9f5bda7",
+      "size": 424,
+      "source": "data/presets/nomarchy-catppuccin.json"
     },
     {
       "destination": "data/presets/nomarchy-default.json",
@@ -1353,6 +1385,166 @@
       "sha256": "e7c00ac3ba096d3fa9bb78807bac89113c6d0f100e906057eda8e08ce4d9cfe2",
       "size": 180,
       "source": "data/presets/nomarchy-default.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-ethereal.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "07a72d9013b8ddb929f0740764b8b4d9b05717591da0186d73da838dcf7bf6aa",
+      "size": 422,
+      "source": "data/presets/nomarchy-ethereal.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "154b9d293284f0652cf114f8e38797eb54be43cf716a14fb9a35e374bc2e9afe",
+      "size": 424,
+      "source": "data/presets/nomarchy-everforest.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-flexoki-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b5159cd237112e825e821ecac82b19de6c066fd503c8da7d3758a7f0748f2f96",
+      "size": 428,
+      "source": "data/presets/nomarchy-flexoki-light.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b5fcca3ffa724fdd0e6dfaa945043331cd3c87c671bece019dae60a224ab5ef4",
+      "size": 421,
+      "source": "data/presets/nomarchy-gruvbox.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-hackerman.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d5e51888ef8abb121e6b91412ce468609838f588d18e1c7d23d5fcf96868b1fc",
+      "size": 423,
+      "source": "data/presets/nomarchy-hackerman.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bfa3dd51afd7450e7750ca5e18a3bc97ff92a88433a70009628b8513e5ba5dca",
+      "size": 422,
+      "source": "data/presets/nomarchy-kanagawa.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-last-horizon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6852fd82b5ec12d093310aa2130c5e488b59a1b69ac335d7f07fc646a50cab68",
+      "size": 426,
+      "source": "data/presets/nomarchy-last-horizon.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-lumon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f043abf2fad9eed3641e7cfdc1e0b2e1a2f94aca54dd94ef71d8f8be16025e5f",
+      "size": 490,
+      "source": "data/presets/nomarchy-lumon.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-lupine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "51cfa925568de52231abbce50266c7c1f92e7b7fd343253a1ae97b5b409578f2",
+      "size": 421,
+      "source": "data/presets/nomarchy-lupine.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-matte-black.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "802f5b85f853b134ede9b6f54351c4539b6b1147d2587ba7ff041f16141eb0c9",
+      "size": 425,
+      "source": "data/presets/nomarchy-matte-black.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-miasma.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0ea8223a243a383a3919cd18c75507600c631252578bd0c6228d99efe7bf2b91",
+      "size": 420,
+      "source": "data/presets/nomarchy-miasma.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6b2a073f66b9b49c48581be3cfdd2368aeda91712f30a5e9a108f45c97e6dabe",
+      "size": 418,
+      "source": "data/presets/nomarchy-nord.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-osaka-jade.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bc78bde664c5b71cc9caca157d4dc3ce26be6cd101fcb4e2e76f29459cca03a6",
+      "size": 424,
+      "source": "data/presets/nomarchy-osaka-jade.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-retro-82.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0beb5681f1d7e3f1dd0d6b33b4a751374b4e996df7a73f30edccec399d0f8945",
+      "size": 422,
+      "source": "data/presets/nomarchy-retro-82.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-ristretto.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52efdc6d30183774d02d16a0b35ca829ae15d063eeddd681fe26f6ac4cd71d2a",
+      "size": 423,
+      "source": "data/presets/nomarchy-ristretto.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-rose-pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e22662af38134710c850740ad18082036f232690fe5c2fff9adf1e232fd1161",
+      "size": 424,
+      "source": "data/presets/nomarchy-rose-pine.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-solitude.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "543e62500491f39acc38cdfc8a324aabcbcfa978e876ace2a7007897754bc6b6",
+      "size": 422,
+      "source": "data/presets/nomarchy-solitude.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-tokyo-night.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b5e3fcbe8db9389eebfcff14163aed8631da89d2dc0a05462140e8102f6d87f5",
+      "size": 425,
+      "source": "data/presets/nomarchy-tokyo-night.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-vantablack.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e0e8f7dd49d4d702f6e587ef65ee64b749d8ca0f3c52c3eda01dff101183d84c",
+      "size": 424,
+      "source": "data/presets/nomarchy-vantablack.json"
+    },
+    {
+      "destination": "data/presets/nomarchy-white.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92c8a55c77efb97f3647387b77e8864cbfc27d27c53c60e68e02a95b23279e34",
+      "size": 420,
+      "source": "data/presets/nomarchy-white.json"
     },
     {
       "destination": "data/themes/catppuccin-latte/colors.toml",
@@ -1475,6 +1667,14 @@
       "source": "data/themes/kanagawa/colors.toml"
     },
     {
+      "destination": "data/themes/kanagawa/hyprland.lua",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ce3d7fbb59960357deddaab97de2e56e8a5cb986e3626c172e97f7f0cb65d3f",
+      "size": 333,
+      "source": "data/themes/kanagawa/hyprland.lua"
+    },
+    {
       "destination": "data/themes/kanagawa/preview.png",
       "install": true,
       "mode": "0644",
@@ -1491,6 +1691,14 @@
       "source": "data/themes/last-horizon/colors.toml"
     },
     {
+      "destination": "data/themes/last-horizon/hyprland.lua",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bd2b86bf7c935565b62e44cd99f7768a3cf09aa05fd1be39008ace7a206269f2",
+      "size": 409,
+      "source": "data/themes/last-horizon/hyprland.lua"
+    },
+    {
       "destination": "data/themes/last-horizon/preview.png",
       "install": true,
       "mode": "0644",
@@ -1505,6 +1713,14 @@
       "sha256": "bafd2347d54e8e44774ffb3243895482e9ed23fe45aba269200855f75cc2925c",
       "size": 660,
       "source": "data/themes/lumon/colors.toml"
+    },
+    {
+      "destination": "data/themes/lumon/hyprland.lua",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0cc6f05964f3f3fc81842355d7afda3bb20c8ffdfab81eb4a4564158ffae2dd4",
+      "size": 637,
+      "source": "data/themes/lumon/hyprland.lua"
     },
     {
       "destination": "data/themes/lumon/preview.png",
@@ -1603,6 +1819,14 @@
       "source": "data/themes/retro-82/colors.toml"
     },
     {
+      "destination": "data/themes/retro-82/hyprland.lua",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e5622998767624e6a1c1ad827cca63d09a6f02d9932e5b6c22ab656506308b7b",
+      "size": 219,
+      "source": "data/themes/retro-82/hyprland.lua"
+    },
+    {
       "destination": "data/themes/retro-82/preview.png",
       "install": true,
       "mode": "0644",
@@ -1649,6 +1873,14 @@
       "sha256": "7307db1d52dfc396f6d185c5447517b7a66cea20db9f39158eb56a2a1f2c3ef4",
       "size": 721,
       "source": "data/themes/solitude/colors.toml"
+    },
+    {
+      "destination": "data/themes/solitude/hyprland.lua",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42c9a448b17f3ee0c562d154cf96317420675b9e8fc792c9938039e4d940414a",
+      "size": 470,
+      "source": "data/themes/solitude/hyprland.lua"
     },
     {
       "destination": "data/themes/solitude/preview.png",
@@ -1718,8 +1950,8 @@
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
-      "sha256": "690291b7886ff610338954155d3f98af5ab1a4e07acce63713b1151649c73ade",
-      "size": 3868,
+      "sha256": "928a5e40c2743b53c41c1a4dac028524cc536089caabf823f1a91fe52f3cec8a",
+      "size": 8857,
       "source": "data/upstream/contributions.json"
     },
     {
@@ -1734,24 +1966,24 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "150548cf175df624efcf0eddc56510a1eadf797e1cda9399c596a11b9eb11961",
-      "size": 16927,
+      "sha256": "ef865473c1dcd6e9d9d329be0e7e5c0e5ec0cd4874efbecb732419d7b3728897",
+      "size": 17668,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "80c52730fc1d2b84b316b939882b3f6a8d47fc9e3795a40e5da42ff2c83c5d53",
-      "size": 93378,
+      "sha256": "6a2bd8895bd2feda5a9f0df84c9ef397981d845e5c07ef71d1120bc7fd501794",
+      "size": 96343,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "3fb7358a0ee8c1ea1b7857be368b6b0843bba0dcda6e41dd6a364111f27030b0",
-      "size": 3002,
+      "sha256": "e7e5e1f401ece88a35da5600dd4cfbd812a94a44597d1cb47c4f66b272ebe2a1",
+      "size": 3013,
       "source": "item.toml"
     },
     {
@@ -3566,8 +3798,8 @@
       "destination": "tests/test_modular.py",
       "install": true,
       "mode": "0644",
-      "sha256": "f8ffd1ad47647f6fae56c13b55b327b77d3849501c0d14a9d7f2f4eef9cab7b6",
-      "size": 1752,
+      "sha256": "98a1004be024e1c79f63f1b7b507b06ffae51ac1685be096eb9938ea938b5ecd",
+      "size": 1763,
       "source": "tests/test_modular.py"
     },
     {
@@ -3582,7 +3814,7 @@
   "id": "nomarchy",
   "parts": {
     "bar": {
-      "bytes": 3430848,
+      "bytes": 3432436,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -3910,139 +4142,139 @@
       ]
     },
     "colorscheme/nomarchy-catppuccin": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-catppuccin.json"
       ]
     },
     "colorscheme/nomarchy-catppuccin-latte": {
-      "bytes": 41756,
+      "bytes": 43344,
       "files": [
         "data/colorschemes/nomarchy-catppuccin-latte.json"
       ]
     },
     "colorscheme/nomarchy-ethereal": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-ethereal.json"
       ]
     },
     "colorscheme/nomarchy-everforest": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-everforest.json"
       ]
     },
     "colorscheme/nomarchy-flexoki-light": {
-      "bytes": 41756,
+      "bytes": 43344,
       "files": [
         "data/colorschemes/nomarchy-flexoki-light.json"
       ]
     },
     "colorscheme/nomarchy-gruvbox": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-gruvbox.json"
       ]
     },
     "colorscheme/nomarchy-hackerman": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-hackerman.json"
       ]
     },
     "colorscheme/nomarchy-kanagawa": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-kanagawa.json"
       ]
     },
     "colorscheme/nomarchy-last-horizon": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-last-horizon.json"
       ]
     },
     "colorscheme/nomarchy-lumon": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-lumon.json"
       ]
     },
     "colorscheme/nomarchy-lupine": {
-      "bytes": 41756,
+      "bytes": 43344,
       "files": [
         "data/colorschemes/nomarchy-lupine.json"
       ]
     },
     "colorscheme/nomarchy-matte-black": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-matte-black.json"
       ]
     },
     "colorscheme/nomarchy-miasma": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-miasma.json"
       ]
     },
     "colorscheme/nomarchy-nord": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-nord.json"
       ]
     },
     "colorscheme/nomarchy-osaka-jade": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-osaka-jade.json"
       ]
     },
     "colorscheme/nomarchy-retro-82": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-retro-82.json"
       ]
     },
     "colorscheme/nomarchy-ristretto": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-ristretto.json"
       ]
     },
     "colorscheme/nomarchy-rose-pine": {
-      "bytes": 41756,
+      "bytes": 43344,
       "files": [
         "data/colorschemes/nomarchy-rose-pine.json"
       ]
     },
     "colorscheme/nomarchy-solitude": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-solitude.json"
       ]
     },
     "colorscheme/nomarchy-tokyo-night": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-tokyo-night.json"
       ]
     },
     "colorscheme/nomarchy-vantablack": {
-      "bytes": 41755,
+      "bytes": 43343,
       "files": [
         "data/colorschemes/nomarchy-vantablack.json"
       ]
     },
     "colorscheme/nomarchy-white": {
-      "bytes": 41756,
+      "bytes": 43344,
       "files": [
         "data/colorschemes/nomarchy-white.json"
       ]
     },
     "core": {
-      "bytes": 41331,
+      "bytes": 42919,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -4081,7 +4313,7 @@
       ]
     },
     "desktop": {
-      "bytes": 23761609,
+      "bytes": 23788139,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -4239,11 +4471,35 @@
         "data/colorschemes/nomarchy-tokyo-night.json",
         "data/colorschemes/nomarchy-vantablack.json",
         "data/colorschemes/nomarchy-white.json",
+        "data/default/hypr/looknfeel.lua",
         "data/default/omarchy/omarchy-menu.jsonc",
         "data/default/omarchy/shortcuts",
+        "data/default/themed/hyprland.lua.tpl",
         "data/default/themed/shell.toml.tpl",
         "data/keybindings.json",
+        "data/presets/nomarchy-catppuccin-latte.json",
+        "data/presets/nomarchy-catppuccin.json",
         "data/presets/nomarchy-default.json",
+        "data/presets/nomarchy-ethereal.json",
+        "data/presets/nomarchy-everforest.json",
+        "data/presets/nomarchy-flexoki-light.json",
+        "data/presets/nomarchy-gruvbox.json",
+        "data/presets/nomarchy-hackerman.json",
+        "data/presets/nomarchy-kanagawa.json",
+        "data/presets/nomarchy-last-horizon.json",
+        "data/presets/nomarchy-lumon.json",
+        "data/presets/nomarchy-lupine.json",
+        "data/presets/nomarchy-matte-black.json",
+        "data/presets/nomarchy-miasma.json",
+        "data/presets/nomarchy-nord.json",
+        "data/presets/nomarchy-osaka-jade.json",
+        "data/presets/nomarchy-retro-82.json",
+        "data/presets/nomarchy-ristretto.json",
+        "data/presets/nomarchy-rose-pine.json",
+        "data/presets/nomarchy-solitude.json",
+        "data/presets/nomarchy-tokyo-night.json",
+        "data/presets/nomarchy-vantablack.json",
+        "data/presets/nomarchy-white.json",
         "data/themes/catppuccin-latte/preview.png",
         "data/themes/catppuccin/preview.png",
         "data/themes/ethereal/preview.png",
@@ -4251,17 +4507,22 @@
         "data/themes/flexoki-light/preview.png",
         "data/themes/gruvbox/preview.png",
         "data/themes/hackerman/preview.png",
+        "data/themes/kanagawa/hyprland.lua",
         "data/themes/kanagawa/preview.png",
+        "data/themes/last-horizon/hyprland.lua",
         "data/themes/last-horizon/preview.png",
+        "data/themes/lumon/hyprland.lua",
         "data/themes/lumon/preview.png",
         "data/themes/lupine/preview.png",
         "data/themes/matte-black/preview.png",
         "data/themes/miasma/preview.png",
         "data/themes/nord/preview.png",
         "data/themes/osaka-jade/preview.png",
+        "data/themes/retro-82/hyprland.lua",
         "data/themes/retro-82/preview.png",
         "data/themes/ristretto/preview.png",
         "data/themes/rose-pine/preview.png",
+        "data/themes/solitude/hyprland.lua",
         "data/themes/solitude/preview.png",
         "data/themes/tokyo-night/preview.png",
         "data/themes/tokyo-night/shell.lock.toml",
@@ -4499,7 +4760,7 @@
       ]
     },
     "launcher/nomarchy": {
-      "bytes": 1841228,
+      "bytes": 1842816,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -4658,7 +4919,7 @@
       ]
     },
     "notification/nomarchy-notifications": {
-      "bytes": 181215,
+      "bytes": 182803,
       "files": [
         "bin/omarchy-notification-send",
         "bin/omarchy-remove-launcher-entry",
@@ -4683,7 +4944,7 @@
       ]
     },
     "osd/nomarchy-osd": {
-      "bytes": 165734,
+      "bytes": 167322,
       "files": [
         "bin/omarchy-notification-send",
         "bin/omarchy-remove-launcher-entry",
@@ -4710,7 +4971,7 @@
       ]
     },
     "powerMenu/nomarchy-system": {
-      "bytes": 1840608,
+      "bytes": 1842196,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -4867,10 +5128,142 @@
         "qml/services/qmldir"
       ]
     },
+    "preset/nomarchy-catppuccin": {
+      "bytes": 43343,
+      "files": [
+        "data/presets/nomarchy-catppuccin.json"
+      ]
+    },
+    "preset/nomarchy-catppuccin-latte": {
+      "bytes": 43350,
+      "files": [
+        "data/presets/nomarchy-catppuccin-latte.json"
+      ]
+    },
     "preset/nomarchy-default": {
-      "bytes": 41511,
+      "bytes": 43099,
       "files": [
         "data/presets/nomarchy-default.json"
+      ]
+    },
+    "preset/nomarchy-ethereal": {
+      "bytes": 43341,
+      "files": [
+        "data/presets/nomarchy-ethereal.json"
+      ]
+    },
+    "preset/nomarchy-everforest": {
+      "bytes": 43343,
+      "files": [
+        "data/presets/nomarchy-everforest.json"
+      ]
+    },
+    "preset/nomarchy-flexoki-light": {
+      "bytes": 43347,
+      "files": [
+        "data/presets/nomarchy-flexoki-light.json"
+      ]
+    },
+    "preset/nomarchy-gruvbox": {
+      "bytes": 43340,
+      "files": [
+        "data/presets/nomarchy-gruvbox.json"
+      ]
+    },
+    "preset/nomarchy-hackerman": {
+      "bytes": 43342,
+      "files": [
+        "data/presets/nomarchy-hackerman.json"
+      ]
+    },
+    "preset/nomarchy-kanagawa": {
+      "bytes": 43341,
+      "files": [
+        "data/presets/nomarchy-kanagawa.json"
+      ]
+    },
+    "preset/nomarchy-last-horizon": {
+      "bytes": 43345,
+      "files": [
+        "data/presets/nomarchy-last-horizon.json"
+      ]
+    },
+    "preset/nomarchy-lumon": {
+      "bytes": 43409,
+      "files": [
+        "data/presets/nomarchy-lumon.json"
+      ]
+    },
+    "preset/nomarchy-lupine": {
+      "bytes": 43340,
+      "files": [
+        "data/presets/nomarchy-lupine.json"
+      ]
+    },
+    "preset/nomarchy-matte-black": {
+      "bytes": 43344,
+      "files": [
+        "data/presets/nomarchy-matte-black.json"
+      ]
+    },
+    "preset/nomarchy-miasma": {
+      "bytes": 43339,
+      "files": [
+        "data/presets/nomarchy-miasma.json"
+      ]
+    },
+    "preset/nomarchy-nord": {
+      "bytes": 43337,
+      "files": [
+        "data/presets/nomarchy-nord.json"
+      ]
+    },
+    "preset/nomarchy-osaka-jade": {
+      "bytes": 43343,
+      "files": [
+        "data/presets/nomarchy-osaka-jade.json"
+      ]
+    },
+    "preset/nomarchy-retro-82": {
+      "bytes": 43341,
+      "files": [
+        "data/presets/nomarchy-retro-82.json"
+      ]
+    },
+    "preset/nomarchy-ristretto": {
+      "bytes": 43342,
+      "files": [
+        "data/presets/nomarchy-ristretto.json"
+      ]
+    },
+    "preset/nomarchy-rose-pine": {
+      "bytes": 43343,
+      "files": [
+        "data/presets/nomarchy-rose-pine.json"
+      ]
+    },
+    "preset/nomarchy-solitude": {
+      "bytes": 43341,
+      "files": [
+        "data/presets/nomarchy-solitude.json"
+      ]
+    },
+    "preset/nomarchy-tokyo-night": {
+      "bytes": 43344,
+      "files": [
+        "data/presets/nomarchy-tokyo-night.json"
+      ]
+    },
+    "preset/nomarchy-vantablack": {
+      "bytes": 43343,
+      "files": [
+        "data/presets/nomarchy-vantablack.json"
+      ]
+    },
+    "preset/nomarchy-white": {
+      "bytes": 43339,
+      "files": [
+        "data/presets/nomarchy-white.json"
       ]
     }
   },
@@ -4895,7 +5288,9 @@
     "modules": [
       "nomarchy"
     ],
-    "owns": [],
+    "owns": [
+      "recording"
+    ],
     "ownsSetting": {
       "notifications": "nomarchy.notifications",
       "osd": "nomarchy.osd"
@@ -5459,12 +5854,609 @@
               "osd": "nomarchy-osd",
               "powerMenu": "nomarchy-system"
             },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-catppuccin",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Catppuccin theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-catppuccin.json",
+          "id": "nomarchy-catppuccin",
+          "name": "Catppuccin"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-catppuccin-latte",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Catppuccin Latte theme: its colours in light mode and its window borders.",
+          "file": "data/presets/nomarchy-catppuccin-latte.json",
+          "id": "nomarchy-catppuccin-latte",
+          "name": "Catppuccin Latte"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
             "settings": {}
           },
           "description": "The complete Nomarchy desktop: its bar, menu, System power menu, notification card and OSD.",
           "file": "data/presets/nomarchy-default.json",
           "id": "nomarchy-default",
           "name": "Nomarchy"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-ethereal",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Ethereal theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-ethereal.json",
+          "id": "nomarchy-ethereal",
+          "name": "Ethereal"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-everforest",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Everforest theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-everforest.json",
+          "id": "nomarchy-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-flexoki-light",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Flexoki Light theme: its colours in light mode and its window borders.",
+          "file": "data/presets/nomarchy-flexoki-light.json",
+          "id": "nomarchy-flexoki-light",
+          "name": "Flexoki Light"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-gruvbox",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Gruvbox theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-gruvbox.json",
+          "id": "nomarchy-gruvbox",
+          "name": "Gruvbox"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-hackerman",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "#26a269",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Hackerman theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-hackerman.json",
+          "id": "nomarchy-hackerman",
+          "name": "Hackerman"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-kanagawa",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Kanagawa theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-kanagawa.json",
+          "id": "nomarchy-kanagawa",
+          "name": "Kanagawa"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-last-horizon",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "#8a8588",
+                "inactiveBorder": "#584e51",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Last Horizon theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-last-horizon.json",
+          "id": "nomarchy-last-horizon",
+          "name": "Last Horizon"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-lumon",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "#f2fcff",
+                "inactiveBorder": "#304860",
+                "rounding": 0,
+                "shadow": {
+                  "color": "#6fb8e3",
+                  "enabled": true,
+                  "opacity": 1.0,
+                  "range": 6
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Lumon theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-lumon.json",
+          "id": "nomarchy-lumon",
+          "name": "Lumon"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-lupine",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Lupine theme: its colours in light mode and its window borders.",
+          "file": "data/presets/nomarchy-lupine.json",
+          "id": "nomarchy-lupine",
+          "name": "Lupine"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-matte-black",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Matte Black theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-matte-black.json",
+          "id": "nomarchy-matte-black",
+          "name": "Matte Black"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-miasma",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Miasma theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-miasma.json",
+          "id": "nomarchy-miasma",
+          "name": "Miasma"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-nord",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Nord theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-nord.json",
+          "id": "nomarchy-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-osaka-jade",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Osaka Jade theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-osaka-jade.json",
+          "id": "nomarchy-osaka-jade",
+          "name": "Osaka Jade"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-retro-82",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Retro 82 theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-retro-82.json",
+          "id": "nomarchy-retro-82",
+          "name": "Retro 82"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-ristretto",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Ristretto theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-ristretto.json",
+          "id": "nomarchy-ristretto",
+          "name": "Ristretto"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-rose-pine",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Rose Pine theme: its colours in light mode and its window borders.",
+          "file": "data/presets/nomarchy-rose-pine.json",
+          "id": "nomarchy-rose-pine",
+          "name": "Rose Pine"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-solitude",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#1e1e1e",
+                "rounding": 6,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Solitude theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-solitude.json",
+          "id": "nomarchy-solitude",
+          "name": "Solitude"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-tokyo-night",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Tokyo Night theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-tokyo-night.json",
+          "id": "nomarchy-tokyo-night",
+          "name": "Tokyo Night"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-vantablack",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's Vantablack theme: its colours in dark mode and its window borders.",
+          "file": "data/presets/nomarchy-vantablack.json",
+          "id": "nomarchy-vantablack",
+          "name": "Vantablack"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "nomarchy-white",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "#595959",
+                "rounding": 0,
+                "shadow": {
+                  "enabled": false
+                }
+              }
+            }
+          },
+          "description": "Omarchy's White theme: its colours in light mode and its window borders.",
+          "file": "data/presets/nomarchy-white.json",
+          "id": "nomarchy-white",
+          "name": "White"
         }
       ]
     },
@@ -5481,5 +6473,5 @@
       "osd"
     ]
   },
-  "version": "1.2.0"
+  "version": "1.2.1"
 }

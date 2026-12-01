@@ -66,7 +66,7 @@ def contribution_problems(root: Path, base: str) -> list[str]:
             problems.extend(f"{relative}: {problem}" for problem in ledger_problems(value, acceptance=new))
             declared = {row.get("id") for row in value["bindings"] if row.get("status") == "platform"}
             if not {row["id"] for row in RESERVED.values()} <= declared:
-                problems.append(f"{relative}: document all four Ryoku-owned shortcuts")
+                problems.append(f"{relative}: document every Ryoku-owned shortcut")
             for path, content in local_bindings:
                 for chord in reserved_registrations(path, content):
                     problems.append(f"{relative}/{path}: packages must not register reserved Ryoku chord {chord}")

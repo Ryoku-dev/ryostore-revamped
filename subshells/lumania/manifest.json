@@ -30,16 +30,16 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "33d0ef9d3a1e4a4df79cc7d9480baee4957eec55cf9668d13b1f8f16848e1ed1",
-      "size": 1203,
+      "sha256": "0aa7aede17ffa0b8942bbee68a7390d3cebcb3f168881c46b3fe3f80444578f9",
+      "size": 1326,
       "source": "data/KEYBINDINGS.md"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "f642779005de7ce2487c1f284b295e02cc16dd42becd134557c4d8415f3395b0",
-      "size": 1955,
+      "sha256": "2ffc880d441431cfdd4e4576eab2e3c2ebbe2a83807317cc8bbc0e6deaf5ccb7",
+      "size": 2223,
       "source": "data/keybindings.json"
     },
     {
@@ -54,7 +54,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "9b9c72dafe0c056e18982cca96062ceb979ba9dc5f1b5b88c68bfa5693ed716b",
+      "sha256": "b524167e0ce2bbc88accbc19bca7a72ff80b556a5113ddd4b443194aa7f4ba4b",
       "size": 1354,
       "source": "item.toml"
     },
@@ -400,7 +400,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4713687,
+      "bytes": 4714078,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -534,5 +534,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.2.0"
+  "version": "1.2.1"
 }

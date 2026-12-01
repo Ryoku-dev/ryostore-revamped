@@ -624,6 +624,30 @@
       "transformed": "63aa9bb57df5054338537dc91f3c64292c3e3d5d3b20add3096d6f3ee9d7e459",
       "upstream": "P3DROVFX/ii-p3drovfx"
     },
+    "data/scripts/audio/analog-output.py": {
+      "blob": "52c3027069e5bdc91fea2a69a45a059b7226fc00",
+      "path": "scripts/audio/analog-output.py",
+      "sha256": "a571567ba6e74fcb4809f5f262b7e3a7bcb6bee6a5907f41d4d54d4459bf635c",
+      "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
+      "transformed": "a571567ba6e74fcb4809f5f262b7e3a7bcb6bee6a5907f41d4d54d4459bf635c",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "data/scripts/audio/fallback-sink.py": {
+      "blob": "ba965ba41df0b10c3beed922382ec151ea0de8c3",
+      "path": "scripts/audio/fallback-sink.py",
+      "sha256": "724730bf057a685b9c74564d919fd1253c1e75dea78d6cf2fa25a1796f7c22cb",
+      "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
+      "transformed": "724730bf057a685b9c74564d919fd1253c1e75dea78d6cf2fa25a1796f7c22cb",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
+    "data/scripts/audio/multi-output.sh": {
+      "blob": "57a5c12e8efdd8ce0591bb3102fc9a92e5c4aa3e",
+      "path": "scripts/audio/multi-output.sh",
+      "sha256": "2c30fa9b6c68c29703b987cece527b9d9e9c1988b2c146fb45d374c4c996f1f8",
+      "since": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
+      "transformed": "2c30fa9b6c68c29703b987cece527b9d9e9c1988b2c146fb45d374c4c996f1f8",
+      "upstream": "P3DROVFX/ii-p3drovfx"
+    },
     "data/scripts/browser_sites_helper.py": {
       "blob": "ebd860ad3cf79bb5a56d09720982ec4fc1599efa",
       "path": "scripts/browser_sites_helper.py",

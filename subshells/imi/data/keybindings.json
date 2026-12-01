@@ -43,6 +43,16 @@
       "status": "platform"
     },
     {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
       "chord": "",
       "command": [],
       "id": "local-7923a3dc7e26c33d",
@@ -127,7 +137,7 @@
         "toggle"
       ],
       "id": "local-717acbf4d39586c4",
-      "reason": "IPC target `recordingToolbar` (toggle, open, close, toggleOptions, openOptions, toggleSection, openSection, recordRegion), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "reason": "IPC target `recordingToolbar` (toggle, open, close, toggleOptions, openOptions, toggleSection, openSection, recordRegion), live while the imi subshell is loaded. Imi ships no recording toolbar: opening it opens Ryoku's capture card (Super+S, `ryoku-shell screenshot`), and recordRegion starts a region capture through Ryoku's Recorder. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "717acbf4d39586c4",
       "status": "ported"
     },
@@ -143,7 +153,7 @@
         "toggle"
       ],
       "id": "local-3436c3e49ffb0eae",
-      "reason": "Upstream shortcut recordingToolbarToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is recordingToolbar toggle over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "reason": "Upstream shortcut recordingToolbarToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is recordingToolbar toggle over IPC, which opens Ryoku's capture card (Super+S, `ryoku-shell screenshot`). Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "3436c3e49ffb0eae",
       "status": "ported"
     },

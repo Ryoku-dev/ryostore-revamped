@@ -44,10 +44,6 @@ Singleton {
     property alias topGap: prefs.topGap
     property alias appGap: prefs.appGap
     property alias recordCountdown: prefs.recordCountdown
-    property alias recordDir: prefs.recordDir
-    property alias recordFps: prefs.recordFps
-    property alias recordQuality: prefs.recordQuality
-    property alias recordCursor: prefs.recordCursor
     property alias recordMic: prefs.recordMic
     property alias recordDesktop: prefs.recordDesktop
     property alias musicViz: prefs.musicViz
@@ -153,10 +149,6 @@ Singleton {
             /** Pill-to-window band as a fraction of the shipped 12px. 0 tucks the windows flush under the pill. */
             property real appGap: 1.0
             property int recordCountdown: 5
-            property string recordDir: ""
-            property int recordFps: 60
-            property string recordQuality: "high"
-            property bool recordCursor: true
             property bool recordMic: true
             property bool recordDesktop: true
             property bool musicViz: true

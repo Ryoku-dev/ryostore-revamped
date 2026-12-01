@@ -386,14 +386,13 @@ Scope {
     property var ccSizes: []
     property bool ccEditing: false             // Control Center is in "Edit Controls" mode (shows the empty cells and two spare rows)
     property bool ccMigRec: false              // one-time: add the Screen Recording tile to an existing Control Center layout
-    property bool recording: false
-    property int recSecs: 0
+    readonly property bool recording: recArming || MacHost.recording   // Ryoku: Ryoku's recorder holds the capture
+    readonly property int recSecs: MacHost.recordingSecs
     property var otherConnections: []
     property string keyboardLayout: "EN"      // two-letter label shown in the bar
     property var kbLayouts: []                // configured layouts of the main keyboard: [{ code, name }]
     property int kbIndex: 0                   // index of the active one
     property string kbMain: ""                // name of the main keyboard (Hyprland)
-    property string recordFile: ""
     property string fileQuery: ""
     property string fileSearchFor: ""
     property bool fileSearchPending: false
@@ -2918,63 +2917,23 @@ Scope {
     }
     // ── screen recording ──
     // A recorder and the glass's live window captures all pull frames from Hyprland; together they made it cut our Wayland
-    // connection ("invalid object NN") and the shell died. So the window captures sit out while recording (hub.captureQuiet),
-    // the recorder starts only after they have settled, and it can never outlive the shell: before, every crash left a
-    // wf-recorder behind that kept recording (that is where the extra wf-recorder processes came from).
-    property bool recRun: false                 // wf-recorder is allowed to run (it follows `recording` after a short delay)
+    // connection ("invalid object NN") and the shell died. So the window captures sit out while recording (hub.captureQuiet)
+    // and the recorder starts only after they have settled.
+    // Ryoku: the capture is Ryoku's recorder (MacHost), which saves, notifies and outlives no shell, in place of wf-recorder.
+    property bool recArming: false              // the glass captures are going quiet; the recorder follows
     property real recGuardUntil: 0
-    Timer { id: recStartDelay; interval: 900; onTriggered: if (root.recording) root.recRun = true }
-    Process {
-        id: recordProc
-        command: ["sh", "-c", [
-            'f="$1"; out="$2"; pf="${XDG_RUNTIME_DIR:-/tmp}/macbar-recorder.pid"; log="${XDG_RUNTIME_DIR:-/tmp}/macbar-recorder.log"',
-            'mkdir -p "$(dirname "$f")"',
-            '# a recorder left behind by an earlier crash would record forever: finish it first',
-            'if [ -f "$pf" ]; then op=$(cat "$pf" 2>/dev/null); if [ -n "$op" ] && [ "$(cat /proc/$op/comm 2>/dev/null)" = wf-recorder ]; then kill -INT "$op" 2>/dev/null; sleep 0.6; fi; fi',
-            'echo $$ > "$pf"',
-            'set -- -f "$f" -p preset=veryfast -p crf=20',
-            '# with more than one monitor wf-recorder stops to ask which one (and fails with no terminal): record the focused one',
-            '[ -n "$out" ] && set -- "$@" -o "$out"',
-            'exec 2>"$log" </dev/null',
-            '# wf-recorder records at the monitor refresh rate (144 fps on a 144 Hz screen): cap it at 60',
-            'if wf-recorder --help 2>&1 | grep -q -- "--framerate"; then set -- "$@" -r 60; fi',
-            '# --pdeathsig: if the shell dies, the recorder is told to finish (and close the file) instead of running on',
-            'if command -v setpriv >/dev/null 2>&1; then exec setpriv --pdeathsig INT wf-recorder "$@"; fi',
-            'exec wf-recorder "$@"'
-        ].join("\n"), "sh", root.recordFile, Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""]
-        running: root.recRun
-        onExited: (code, status) => {
-            root.recRun = false;
-            if (root.recording) root.recording = false;
-            Quickshell.execDetached(["sh", "-c", "rm -f \"${XDG_RUNTIME_DIR:-/tmp}/macbar-recorder.pid\"; if [ -s \"$1\" ]; then notify-send -a macbar 'Screen Recording Saved' \"$1\"; "
-                + "elif ! command -v wf-recorder >/dev/null 2>&1; then notify-send -a macbar 'Screen Recording Failed' 'wf-recorder is not installed'; "
-                + "else notify-send -a macbar 'Screen Recording Failed' \"$(grep -v '^\\s*$' \"${XDG_RUNTIME_DIR:-/tmp}/macbar-recorder.log\" 2>/dev/null | tail -n 2)\"; fi", "sh", root.recordFile]);
-        }
-    }
+    Timer { id: recStartDelay; interval: 900; onTriggered: { MacHost.startRecording(Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""); root.recArming = false; } }
     function toggleRecording() {
         if (Date.now() < recGuardUntil) return;          // a double click must not start two recorders
         recGuardUntil = Date.now() + 1500;
         if (!recording) {
-            recordFile = Quickshell.env("HOME") + "/Videos/Screen-Recording-" + Qt.formatDateTime(new Date(), "yyyyMMdd-HHmmss") + ".mp4";
-            recSecs = 0;
-            recording = true;                            // the glass captures go quiet right away ...
+            recArming = true;                            // the glass captures go quiet right away ...
             recStartDelay.restart();                     // ... and the recorder follows once they have
         } else {
             recStartDelay.stop();
-            recording = false;
-            if (recRun) {
-                // ask the recorder to finish (SIGINT: it writes the end of the file); recRun goes false when it has exited
-                Quickshell.execDetached(["sh", "-c", "kill -INT \"$(cat \"${XDG_RUNTIME_DIR:-/tmp}/macbar-recorder.pid\" 2>/dev/null)\" 2>/dev/null || pkill -INT -x wf-recorder"]);
-                recKill.restart();
-            }
+            recArming = false;
+            MacHost.stopRecording();
         }
-    }
-    Timer { id: recKill; interval: 10000; onTriggered: root.recRun = false }      // it did not finish by itself: stop the process
-    Timer { interval: 1000; repeat: true; running: root.recRun; onTriggered: root.recSecs++ }
-    // recorders orphaned by an earlier crash of this shell (their parent is gone) would keep recording: finish them once at start-up
-    Process {
-        running: true
-        command: ["sh", "-c", "for p in $(pgrep -x wf-recorder); do pp=$(ps -o ppid= -p \"$p\" | tr -d ' '); c=$(cat /proc/$pp/comm 2>/dev/null); case \"$c\" in systemd|init) kill -INT \"$p\";; esac; done; exit 0"]
     }
     function recTime() {
         var m = Math.floor(recSecs / 60), r = recSecs % 60;

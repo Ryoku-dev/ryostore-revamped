@@ -2909,6 +2909,9 @@
       "class": "identical",
       "upstream": "scripts/thumbnails/thumbgen.py"
     },
+    "qml/end4pc/scripts/videos/record.sh": {
+      "class": "adapter"
+    },
     "qml/end4pc/scripts/webapp/webapp.sh": {
       "class": "identical",
       "upstream": "scripts/webapp/webapp.sh"
@@ -3322,7 +3325,7 @@
   },
   "schema": 1,
   "summary": {
-    "adapter": 123,
+    "adapter": 124,
     "identical": 165,
     "patched": 33,
     "ryoku-only": 52,

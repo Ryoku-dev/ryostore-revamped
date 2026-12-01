@@ -155,6 +155,19 @@
       "from": "src/assets/themes/*.json"
     },
     {
+      "extractor": "scheme-presets",
+      "schemes": "json-palettes",
+      "from": "src/assets/themes/*.json",
+      "components": {
+        "dock": "python",
+        "launcher": "python",
+        "notification": "python-notifications",
+        "osd": "python-osd",
+        "polkit": "python-polkit",
+        "sidebar": "python-syspanel"
+      }
+    },
+    {
       "extractor": "component-folders",
       "from": "src/quickshell",
       "local": "qml",

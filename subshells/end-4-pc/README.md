@@ -26,6 +26,13 @@ on-screen keyboard, screen corners, frame, desktop menu, drop shelf and the sett
 `qml/ryoku/Panels.qml` loads each upstream panel once and hands flags for parts it does not
 hold (search, session, wallpapers, sidebar, screenshot) to Ryoku's routes.
 
+Recording is Ryoku's: `Panels.qml` mirrors Ryoku's Recorder into upstream's
+`states.record.enable`, and `scripts/videos/record.sh` keeps upstream's command line but
+calls `ryoku-shell record`. Upstream draws a recording only in its bar, as the dynamic
+island's recording slot or the screen-record utility button, and both are off by default;
+no recording part is offered on its own, so Ryoku's recording island shows a capture
+unless you turn one of them on.
+
 ## Settings
 
 Settings live in `~/.config/ryoku/subshells/end-4-pc/settings.json`, upstream's config

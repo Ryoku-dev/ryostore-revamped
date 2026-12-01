@@ -22,16 +22,16 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "bd5020d66eac491260852f2ee58e560404b8c677dea1dfbd6d32327220978977",
-      "size": 10309,
+      "sha256": "60f8e6ba799559e824edf5e14958b761b46996c11f165cdd3f8e29cdb3d6d620",
+      "size": 10718,
       "source": "README.md"
     },
     {
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "071c8e65fe5e77571ce74714d8d7430ebcf2c025675ac45404bd9569f15a1ce7",
-      "size": 184728,
+      "sha256": "56b220d4681d7a4c6df0c02a231e82944db649291de46ad04090134f63e4d078",
+      "size": 184865,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -790,9 +790,185 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "0894d9cab03e5db083061ae888bcc13d7bcb6356e948dbd8a2184dd5cea16952",
-      "size": 384010,
+      "sha256": "2f6f0e3dea6d66a110141ee5b073059e67ff332e0d4ec53e4518cc22c59ebac0",
+      "size": 384292,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/python-alexandrite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b928c1fefe59cf9a5f80f54dc4a2227400968c57d78160982fce2b1903952a6f",
+      "size": 304,
+      "source": "data/presets/python-alexandrite.json"
+    },
+    {
+      "destination": "data/presets/python-amber.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7f7fe018f949724b18e30c790ace9ba67b9642579629d5de0df79ae06261c325",
+      "size": 298,
+      "source": "data/presets/python-amber.json"
+    },
+    {
+      "destination": "data/presets/python-amethyst.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec9e3f398a0f1471861ad0b3b4d848c1f654c3575b7531787d7853d214a736e2",
+      "size": 301,
+      "source": "data/presets/python-amethyst.json"
+    },
+    {
+      "destination": "data/presets/python-ametrine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f1af470c23c5b71d90e1b6e584b8b712bdfe9d5c3901c7fbf5de82b218add77",
+      "size": 301,
+      "source": "data/presets/python-ametrine.json"
+    },
+    {
+      "destination": "data/presets/python-andromeda.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a7462592116a1d5d633eb49a136b04d6d87113f08b93339a1de8e8980de95e32",
+      "size": 302,
+      "source": "data/presets/python-andromeda.json"
+    },
+    {
+      "destination": "data/presets/python-aquamarine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "23f23c9ef78ce94b9770da7ed365c49b91a414043a6ad486278acbd4177d4659",
+      "size": 303,
+      "source": "data/presets/python-aquamarine.json"
+    },
+    {
+      "destination": "data/presets/python-aventurine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "59afc0f912d34b7fd5416470ad15e30a891c31ea233a2eb1ea1738afa4f658ae",
+      "size": 303,
+      "source": "data/presets/python-aventurine.json"
+    },
+    {
+      "destination": "data/presets/python-ayu-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "456601591ff51954a2a5407ada987c0b21629c839f1a26c1af7d1af79394882a",
+      "size": 301,
+      "source": "data/presets/python-ayu-dark.json"
+    },
+    {
+      "destination": "data/presets/python-ayu-mirage.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3d5961bf29fd066bd3082889c1d0b05679b37cab2fb5ee345c2815c454397606",
+      "size": 303,
+      "source": "data/presets/python-ayu-mirage.json"
+    },
+    {
+      "destination": "data/presets/python-benitoite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31a0207df94d0b7836ebd6740f40e99bbe695b617ad3c792e06aec20746f77fd",
+      "size": 302,
+      "source": "data/presets/python-benitoite.json"
+    },
+    {
+      "destination": "data/presets/python-beryl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cdb723959188479311ae5c7befe51e633f2275db11618fbd2b9a8e13129c63e5",
+      "size": 298,
+      "source": "data/presets/python-beryl.json"
+    },
+    {
+      "destination": "data/presets/python-bloodstone.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fdb19f39c4a3d904a64d584b623b583b680ed1651f464a380fd21a6b62c89964",
+      "size": 303,
+      "source": "data/presets/python-bloodstone.json"
+    },
+    {
+      "destination": "data/presets/python-bronze.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f711a03fb68d884439dc34ac2f436a2626d9559942168ff6d2ba587e44d0d914",
+      "size": 299,
+      "source": "data/presets/python-bronze.json"
+    },
+    {
+      "destination": "data/presets/python-carbonfox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b24c1495cc28fc9068589ed9c6302356135f66f49f14fdd7a57968a320fa9f43",
+      "size": 302,
+      "source": "data/presets/python-carbonfox.json"
+    },
+    {
+      "destination": "data/presets/python-carnelian.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e567c8834000babf27cf4f6db66631b41748634f701818b4f8447aa4ddc5d3a7",
+      "size": 302,
+      "source": "data/presets/python-carnelian.json"
+    },
+    {
+      "destination": "data/presets/python-charoite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4ebb06366ef195a47630f3c98299867bc368f9e325eef60ce2daeac8f7bf6eb9",
+      "size": 301,
+      "source": "data/presets/python-charoite.json"
+    },
+    {
+      "destination": "data/presets/python-chrysocolla.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2091c7178de7f4aa4e4d7052cd07a9b2b2929a916dde898aab8ff708deab88e5",
+      "size": 304,
+      "source": "data/presets/python-chrysocolla.json"
+    },
+    {
+      "destination": "data/presets/python-citrine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e23c5d442222235cb21207ad3d5efee25eec7cedc846088c2cff173c0152943f",
+      "size": 300,
+      "source": "data/presets/python-citrine.json"
+    },
+    {
+      "destination": "data/presets/python-cobalt2.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "79c701325c4840e4437f34d45c1d7caafcff878e2838e7eeb5658fce39147926",
+      "size": 300,
+      "source": "data/presets/python-cobalt2.json"
+    },
+    {
+      "destination": "data/presets/python-copper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f4f6b923dacee28a101cf0f41bbe6b642f17d63d73d611f70453eb0a2b03938c",
+      "size": 299,
+      "source": "data/presets/python-copper.json"
+    },
+    {
+      "destination": "data/presets/python-coral.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5eeed3f68c40226fa4aedc84ba3a5eaaa6a8b9cba60cae43899ad409c71c124c",
+      "size": 298,
+      "source": "data/presets/python-coral.json"
+    },
+    {
+      "destination": "data/presets/python-cyberpunk.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2a49a07768d4bb5cde46c19f7fe229c804c578e00a7b09a9623b0e519b069631",
+      "size": 302,
+      "source": "data/presets/python-cyberpunk.json"
     },
     {
       "destination": "data/presets/python-default.json",
@@ -801,6 +977,582 @@
       "sha256": "b83e2b299e648325eabb3470d5c795c4222843b4e64897d26c4f5a240a115e81",
       "size": 225,
       "source": "data/presets/python-default.json"
+    },
+    {
+      "destination": "data/presets/python-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6b59374f629d5152acc59f528b3a0573b5a7fe387ed9bd1db5d669e51e89d8bd",
+      "size": 300,
+      "source": "data/presets/python-dracula.json"
+    },
+    {
+      "destination": "data/presets/python-duskfox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0c143bbdb018b866324e34a63650d246256f0df9ca291679eaa0d93974db3b05",
+      "size": 300,
+      "source": "data/presets/python-duskfox.json"
+    },
+    {
+      "destination": "data/presets/python-emerald.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e644ac3695414de3c3091f76ec8fef09692b7dad04fbedb47fe075f9926cb687",
+      "size": 300,
+      "source": "data/presets/python-emerald.json"
+    },
+    {
+      "destination": "data/presets/python-espresso.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "54074a9ffb752c38392172ee3acfc15d6c1f79f4a195b7c9825234a70dea5d05",
+      "size": 301,
+      "source": "data/presets/python-espresso.json"
+    },
+    {
+      "destination": "data/presets/python-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6380733674ba550f04adbdd7d7d15842422fa6737ac18606e5baea39a48dab48",
+      "size": 303,
+      "source": "data/presets/python-everforest.json"
+    },
+    {
+      "destination": "data/presets/python-flexoki-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de79c10bd6cbaec5d715ce015f78f9d85a8fbe31cd8b2062ed0e2678d46b86fc",
+      "size": 305,
+      "source": "data/presets/python-flexoki-dark.json"
+    },
+    {
+      "destination": "data/presets/python-flexoki-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9b56019641adceeb3c96d3b0cbb41fe762adb0d1c88b061f9d43a752aaf78997",
+      "size": 307,
+      "source": "data/presets/python-flexoki-light.json"
+    },
+    {
+      "destination": "data/presets/python-frappe.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c2bed48edf340d1b28a5bb908c2ffbc28e5718cbda97fc0ae53dc664fe7a9e95",
+      "size": 299,
+      "source": "data/presets/python-frappe.json"
+    },
+    {
+      "destination": "data/presets/python-garnet.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "837e07a3f648db7df9e220f5fffeb10d303436e89bb0546f97b14bbd9c0d91e6",
+      "size": 299,
+      "source": "data/presets/python-garnet.json"
+    },
+    {
+      "destination": "data/presets/python-github-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b7956a45875a7556ed80f7e5975efbf098f9ef1c28422a6da04884cea194703f",
+      "size": 304,
+      "source": "data/presets/python-github-dark.json"
+    },
+    {
+      "destination": "data/presets/python-github-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f9ce3fadf2b399d18151e6105421cac596647533e5b1e86fe390f6e7557e1459",
+      "size": 306,
+      "source": "data/presets/python-github-light.json"
+    },
+    {
+      "destination": "data/presets/python-gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "58d2a981322168124ed5316e8ee46d5f89332f046738901eca31c430650f451f",
+      "size": 300,
+      "source": "data/presets/python-gruvbox.json"
+    },
+    {
+      "destination": "data/presets/python-heliodor.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6218328803f98bf976f876b3b48bf07a870fa09954548c9f5e84695c8b08d79a",
+      "size": 301,
+      "source": "data/presets/python-heliodor.json"
+    },
+    {
+      "destination": "data/presets/python-hematite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "669aeac03aca625927e1fead42675ec2c9f692d763c93bd52ad4e142d30e09d9",
+      "size": 301,
+      "source": "data/presets/python-hematite.json"
+    },
+    {
+      "destination": "data/presets/python-horizon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f4806db733dd20eb11be6a62363a12e591976abd8e237a5e2d4ae7ab9674c42",
+      "size": 300,
+      "source": "data/presets/python-horizon.json"
+    },
+    {
+      "destination": "data/presets/python-iolite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f73bd065e76ac8cbb386835fb22ba49ad4dcbd8cf071dd87113f9889e4e7c07",
+      "size": 299,
+      "source": "data/presets/python-iolite.json"
+    },
+    {
+      "destination": "data/presets/python-jade.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "14aeea75fcb09784b8982f71a56472d33af50ace6907d15d919d888e1a0977a1",
+      "size": 297,
+      "source": "data/presets/python-jade.json"
+    },
+    {
+      "destination": "data/presets/python-jasper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ae878fa0d35c8b029230e5d26ce2b61ffd58a970435b21b6d1d02d985a4c665d",
+      "size": 299,
+      "source": "data/presets/python-jasper.json"
+    },
+    {
+      "destination": "data/presets/python-kanagawa-dragon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "36843181ba382ded0aa13efa87bc7206213bf46750aba2fdead2ca40b9ba4784",
+      "size": 308,
+      "source": "data/presets/python-kanagawa-dragon.json"
+    },
+    {
+      "destination": "data/presets/python-kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "efdbb74b395b0888b16ba56f0050003ea20531a52cd0210aff18d30b049bfb49",
+      "size": 301,
+      "source": "data/presets/python-kanagawa.json"
+    },
+    {
+      "destination": "data/presets/python-kunzite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2352c2178a4de0735f4c42fecba6a9966d55e44123295518bb443f77e44acced",
+      "size": 300,
+      "source": "data/presets/python-kunzite.json"
+    },
+    {
+      "destination": "data/presets/python-lapis.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "180c1d93caa7fa70f7740efb2ad32154031bab163689e62af78e4909066f6a60",
+      "size": 298,
+      "source": "data/presets/python-lapis.json"
+    },
+    {
+      "destination": "data/presets/python-larimar.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3cbf1e95cdbf8f21c806280c4fffcebe6b36ac8215996333b6cd3de86f899fe7",
+      "size": 300,
+      "source": "data/presets/python-larimar.json"
+    },
+    {
+      "destination": "data/presets/python-latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a96eab9a2ee59085ed46f58adfa8213a1d45c6a3a86aa233120fe11ae4b35900",
+      "size": 299,
+      "source": "data/presets/python-latte.json"
+    },
+    {
+      "destination": "data/presets/python-macchiato.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "538be2bc6b777ecb31e5d9fe943e136ea6258020e589a7cfa36426f8d2553a05",
+      "size": 302,
+      "source": "data/presets/python-macchiato.json"
+    },
+    {
+      "destination": "data/presets/python-malachite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f78a86fa1e92553f766cb9f1e65eaafd4f57f225099b4703755fae93f361189",
+      "size": 302,
+      "source": "data/presets/python-malachite.json"
+    },
+    {
+      "destination": "data/presets/python-mariana.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3fa2dd2c5409aebb53dc9861d158d15ae0a98592a4bc4f1bcf5496f9716facdb",
+      "size": 300,
+      "source": "data/presets/python-mariana.json"
+    },
+    {
+      "destination": "data/presets/python-material-darker.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6ed6e98ea4fd795aa81e31f6cbe6afc551ad5d60828d30676586c10c0ff45326",
+      "size": 308,
+      "source": "data/presets/python-material-darker.json"
+    },
+    {
+      "destination": "data/presets/python-material-ocean.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e30c9533d5148a0fbcee9455faa625f458e6823ecf7cdf6c171a28de13a45c66",
+      "size": 307,
+      "source": "data/presets/python-material-ocean.json"
+    },
+    {
+      "destination": "data/presets/python-mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc4cdba89e2763577a11c976aa5e2471372a4777890d40039db41466474f94ca",
+      "size": 298,
+      "source": "data/presets/python-mocha.json"
+    },
+    {
+      "destination": "data/presets/python-monokai.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "78e7d8e4af92d60de79860295c15debaa990c487f65128173f71d7e1b9e22059",
+      "size": 300,
+      "source": "data/presets/python-monokai.json"
+    },
+    {
+      "destination": "data/presets/python-moonstone.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "97fe3dc2912d1753443a37c110547fdf80b897a702ad3514040d628bbd74c8ce",
+      "size": 302,
+      "source": "data/presets/python-moonstone.json"
+    },
+    {
+      "destination": "data/presets/python-morganite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a171da73c32f57d414f7eefccd31020fa155ac2c38e13912264e586864466e9d",
+      "size": 302,
+      "source": "data/presets/python-morganite.json"
+    },
+    {
+      "destination": "data/presets/python-night-owl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e1dec6c1b234b136ff9a4034c2bcfa982e184d0fba6ebe0362d8acc643be02e",
+      "size": 302,
+      "source": "data/presets/python-night-owl.json"
+    },
+    {
+      "destination": "data/presets/python-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d0fee93e2f59760ecf52e45589b337716b07c5038017aabeb9933021635f1a1",
+      "size": 297,
+      "source": "data/presets/python-nord.json"
+    },
+    {
+      "destination": "data/presets/python-obsidian.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6e838e28816888289d6232410ea313e98eecc067fb82bcae8dc2d2895b115b65",
+      "size": 301,
+      "source": "data/presets/python-obsidian.json"
+    },
+    {
+      "destination": "data/presets/python-one-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "69489b634e2fa5b4105cd1542c2f1af0d0077866f5095cc08e9bdfed38f5ce0a",
+      "size": 301,
+      "source": "data/presets/python-one-dark.json"
+    },
+    {
+      "destination": "data/presets/python-onyx.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8911f0b557c7b30a308367060dc49e765d01a2c94302b7bc29d9bed6fd24dd8d",
+      "size": 297,
+      "source": "data/presets/python-onyx.json"
+    },
+    {
+      "destination": "data/presets/python-opal.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "60fb99a5e4d87d3ec9c3be11ad56c1f1620ab2e205da1932e6870576215b052e",
+      "size": 297,
+      "source": "data/presets/python-opal.json"
+    },
+    {
+      "destination": "data/presets/python-palenight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5490e83aee84332b853570f603a026e6c16b7874b2ae2555ebef290c2005b194",
+      "size": 302,
+      "source": "data/presets/python-palenight.json"
+    },
+    {
+      "destination": "data/presets/python-panda.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c1f617e243bfc8ca38e1183d0868c5ec4fc6a994abfa273911a869a97354471",
+      "size": 298,
+      "source": "data/presets/python-panda.json"
+    },
+    {
+      "destination": "data/presets/python-papercolor-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "38ec138e34ebd1689887f2f6c4771e92079afc90d1735e25973e39fc1fa5832a",
+      "size": 310,
+      "source": "data/presets/python-papercolor-light.json"
+    },
+    {
+      "destination": "data/presets/python-pearl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "684d0b99278273c9c93a21e1f19a51ebbc81714cfcb69e4716d522586575897e",
+      "size": 299,
+      "source": "data/presets/python-pearl.json"
+    },
+    {
+      "destination": "data/presets/python-peridot.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e28d3b8a99d19ed86fbae6171e80a6ca97da25070289fadd7c06b77bc090b19",
+      "size": 300,
+      "source": "data/presets/python-peridot.json"
+    },
+    {
+      "destination": "data/presets/python-platinum.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cfd57d337759df09d775860e0da724fd78d1722359a374af4cab66a6f63b8608",
+      "size": 301,
+      "source": "data/presets/python-platinum.json"
+    },
+    {
+      "destination": "data/presets/python-poimandres.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ce1b9b50f3a59254ec9b6d0b107d4b3ca16b8279e7857fbe65e1301ee2b7e64",
+      "size": 303,
+      "source": "data/presets/python-poimandres.json"
+    },
+    {
+      "destination": "data/presets/python-pyrite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "95d690384092a2cb6db11267c772585aafde0ff9114f9d9e830011fcc9205173",
+      "size": 299,
+      "source": "data/presets/python-pyrite.json"
+    },
+    {
+      "destination": "data/presets/python-quartz.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bd033a022d0cfc00a72699869e2fab9a26c9f813a4a4bb04e4d6dd3f55f9c7fc",
+      "size": 299,
+      "source": "data/presets/python-quartz.json"
+    },
+    {
+      "destination": "data/presets/python-rhodochrosite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9f15c21f50f22532cdcbc7248cef897a092fbceb314a435fa10f2d3d807bd287",
+      "size": 306,
+      "source": "data/presets/python-rhodochrosite.json"
+    },
+    {
+      "destination": "data/presets/python-rhodonite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9a62fbe769b979747a5f9b8970886fb59920fe0ce5fe2cb1a8bb18e0e3f471a5",
+      "size": 302,
+      "source": "data/presets/python-rhodonite.json"
+    },
+    {
+      "destination": "data/presets/python-rose-pine-dawn.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a6c73e74cbbd70fa8ca05ccfd0fd0ab147fce9087f00fde94d5f79a8728f6614",
+      "size": 308,
+      "source": "data/presets/python-rose-pine-dawn.json"
+    },
+    {
+      "destination": "data/presets/python-rose-pine-moon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b2081517377b62315a5f3d38ef063de85af36fea3d675c8777b22b62e42b9e5c",
+      "size": 307,
+      "source": "data/presets/python-rose-pine-moon.json"
+    },
+    {
+      "destination": "data/presets/python-rose-pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "29a90e331ad04a9ba132333c08669a5f4d2b8cab36fac5edc5f233bdada1dd2b",
+      "size": 302,
+      "source": "data/presets/python-rose-pine.json"
+    },
+    {
+      "destination": "data/presets/python-ruby.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0a6fd9bd0e329cc89c80041ec538c08dd570784911cf35e550cb853b0cb299a7",
+      "size": 297,
+      "source": "data/presets/python-ruby.json"
+    },
+    {
+      "destination": "data/presets/python-sapphire.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec971bae4ae1c3f0183a51b88dfa83987e7c4c1f36b14e4cef210ce085d22387",
+      "size": 301,
+      "source": "data/presets/python-sapphire.json"
+    },
+    {
+      "destination": "data/presets/python-shades-of-purple.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b8e352ef77d57b3185aba9bfe6e9d793a2303b1ebc7b0b098c49f1cc5baf2075",
+      "size": 309,
+      "source": "data/presets/python-shades-of-purple.json"
+    },
+    {
+      "destination": "data/presets/python-solarized.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bd4708e04c339853fde2aa284d4e4beed2dbe5768c49ddb17c127735f185ba99",
+      "size": 302,
+      "source": "data/presets/python-solarized.json"
+    },
+    {
+      "destination": "data/presets/python-sphene.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4da4e675629d52793f58fa01a7e2ab442be5fb1e39b0251d8174175220673bd7",
+      "size": 299,
+      "source": "data/presets/python-sphene.json"
+    },
+    {
+      "destination": "data/presets/python-spinel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e5fe24f0bde4780d4f6f6aee18ce224295feb3ebf5062877c6b32ab1d8997c3",
+      "size": 299,
+      "source": "data/presets/python-spinel.json"
+    },
+    {
+      "destination": "data/presets/python-sugilite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "994058756ddaae15ba3d0a335b2953b248eb8951566a491a3699173934af5b62",
+      "size": 301,
+      "source": "data/presets/python-sugilite.json"
+    },
+    {
+      "destination": "data/presets/python-sunburst.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e65f04c82ce13a2298f33ce8ca5bbb07e43a7655597b3ba75837a6e040052c43",
+      "size": 301,
+      "source": "data/presets/python-sunburst.json"
+    },
+    {
+      "destination": "data/presets/python-sunstone.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1da05c5e1b0467593926e5ed1f23364092a2a6b5d552f555bfebf76f1c1de0da",
+      "size": 301,
+      "source": "data/presets/python-sunstone.json"
+    },
+    {
+      "destination": "data/presets/python-synthwave-84.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8b0e4887c15342701acfc09a23ba1d6fbc8142591be5d9d0c8e26ce60ae3cbb0",
+      "size": 305,
+      "source": "data/presets/python-synthwave-84.json"
+    },
+    {
+      "destination": "data/presets/python-tanzanite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "796e0c45caa4077449ba17522dd3a240b544fbd8914459e4294e1bd23b93dab6",
+      "size": 302,
+      "source": "data/presets/python-tanzanite.json"
+    },
+    {
+      "destination": "data/presets/python-titanium.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5f7c1a0d127a4288ae9a991d44ec567f018fcbe16fbdbd12ebfe02b844d1d166",
+      "size": 301,
+      "source": "data/presets/python-titanium.json"
+    },
+    {
+      "destination": "data/presets/python-tokyo-storm.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "36676a31af329f453c1b80cf5787762b6407ccad4efa534a576c5d6aed3ce27e",
+      "size": 304,
+      "source": "data/presets/python-tokyo-storm.json"
+    },
+    {
+      "destination": "data/presets/python-tokyo.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce3b01b705e7bd2fd9626b52fa3dcac560399cae4d839b8fb2164d301c4fb6b7",
+      "size": 298,
+      "source": "data/presets/python-tokyo.json"
+    },
+    {
+      "destination": "data/presets/python-topaz.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f33a9583f2f10cce4be192574d267e749b8944066415f5528e85b488e056dfc1",
+      "size": 298,
+      "source": "data/presets/python-topaz.json"
+    },
+    {
+      "destination": "data/presets/python-tourmaline.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6736c9d34c372f92b962733409507cbdb18443b3779db47bc58ab4e4514f7616",
+      "size": 303,
+      "source": "data/presets/python-tourmaline.json"
+    },
+    {
+      "destination": "data/presets/python-turquoise.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9420dc32f0fbf855cffb597cb8e16ce03b941bff9ae59486de91762658e6752e",
+      "size": 302,
+      "source": "data/presets/python-turquoise.json"
+    },
+    {
+      "destination": "data/presets/python-vesper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "090649f0f3566e0f367bcdafce48e65fd30ec6604cfda59d0596939c3ddb3f66",
+      "size": 299,
+      "source": "data/presets/python-vesper.json"
+    },
+    {
+      "destination": "data/presets/python-zircon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "660712dbe4ab0969c62eaba509d509684e8c634b1dfb8957a511941fc78ccd41",
+      "size": 299,
+      "source": "data/presets/python-zircon.json"
     },
     {
       "destination": "data/upstream/contrib-overrides.json",
@@ -814,8 +1566,8 @@
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
-      "sha256": "5ac29a43d7b4914f726e887f37efd9c253e4731527164578407a02be2829d2b9",
-      "size": 12638,
+      "sha256": "7d6280899e390907bcce0ad87e2c5b98f83ca1b03094239e66a7d3392616dcbd",
+      "size": 32398,
       "source": "data/upstream/contributions.json"
     },
     {
@@ -830,8 +1582,8 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ed0549149b7ca10151aa78d8ecaba764f4efc039e0bf4da21571e5cac6435db1",
-      "size": 38261,
+      "sha256": "4730a694195e9c80833396c08cbebc24e1709200040ada192cc29db2ef65e108",
+      "size": 38622,
       "source": "data/upstream/integration.json"
     },
     {
@@ -846,8 +1598,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "51b4aab5fe93483ea75ba643d8625925ec8c59e1e790ba076eec773d22eeb9e3",
-      "size": 6515,
+      "sha256": "214ef07ba38e266db6107bbacb2a4cf89e75524e5cfe1c527c1940c7b644db32",
+      "size": 6528,
       "source": "item.toml"
     },
     {
@@ -5526,7 +6278,7 @@
   "id": "python",
   "parts": {
     "bar": {
-      "bytes": 9215448,
+      "bytes": 9215870,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -5780,571 +6532,571 @@
       ]
     },
     "colorscheme/python-alexandrite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-alexandrite.json"
       ]
     },
     "colorscheme/python-amber": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-amber.json"
       ]
     },
     "colorscheme/python-amethyst": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-amethyst.json"
       ]
     },
     "colorscheme/python-ametrine": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-ametrine.json"
       ]
     },
     "colorscheme/python-andromeda": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-andromeda.json"
       ]
     },
     "colorscheme/python-aquamarine": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-aquamarine.json"
       ]
     },
     "colorscheme/python-aventurine": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-aventurine.json"
       ]
     },
     "colorscheme/python-ayu-dark": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-ayu-dark.json"
       ]
     },
     "colorscheme/python-ayu-mirage": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-ayu-mirage.json"
       ]
     },
     "colorscheme/python-benitoite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-benitoite.json"
       ]
     },
     "colorscheme/python-beryl": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-beryl.json"
       ]
     },
     "colorscheme/python-bloodstone": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-bloodstone.json"
       ]
     },
     "colorscheme/python-bronze": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-bronze.json"
       ]
     },
     "colorscheme/python-carbonfox": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-carbonfox.json"
       ]
     },
     "colorscheme/python-carnelian": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-carnelian.json"
       ]
     },
     "colorscheme/python-charoite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-charoite.json"
       ]
     },
     "colorscheme/python-chrysocolla": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-chrysocolla.json"
       ]
     },
     "colorscheme/python-citrine": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-citrine.json"
       ]
     },
     "colorscheme/python-cobalt2": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-cobalt2.json"
       ]
     },
     "colorscheme/python-copper": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-copper.json"
       ]
     },
     "colorscheme/python-coral": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-coral.json"
       ]
     },
     "colorscheme/python-cyberpunk": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-cyberpunk.json"
       ]
     },
     "colorscheme/python-dracula": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-dracula.json"
       ]
     },
     "colorscheme/python-duskfox": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-duskfox.json"
       ]
     },
     "colorscheme/python-emerald": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-emerald.json"
       ]
     },
     "colorscheme/python-espresso": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-espresso.json"
       ]
     },
     "colorscheme/python-everforest": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-everforest.json"
       ]
     },
     "colorscheme/python-flexoki-dark": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-flexoki-dark.json"
       ]
     },
     "colorscheme/python-flexoki-light": {
-      "bytes": 2919070,
+      "bytes": 2919492,
       "files": [
         "data/colorschemes/python-flexoki-light.json"
       ]
     },
     "colorscheme/python-frappe": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-frappe.json"
       ]
     },
     "colorscheme/python-garnet": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-garnet.json"
       ]
     },
     "colorscheme/python-github-dark": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-github-dark.json"
       ]
     },
     "colorscheme/python-github-light": {
-      "bytes": 2919070,
+      "bytes": 2919492,
       "files": [
         "data/colorschemes/python-github-light.json"
       ]
     },
     "colorscheme/python-gruvbox": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-gruvbox.json"
       ]
     },
     "colorscheme/python-heliodor": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-heliodor.json"
       ]
     },
     "colorscheme/python-hematite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-hematite.json"
       ]
     },
     "colorscheme/python-horizon": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-horizon.json"
       ]
     },
     "colorscheme/python-iolite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-iolite.json"
       ]
     },
     "colorscheme/python-jade": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-jade.json"
       ]
     },
     "colorscheme/python-jasper": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-jasper.json"
       ]
     },
     "colorscheme/python-kanagawa": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-kanagawa.json"
       ]
     },
     "colorscheme/python-kanagawa-dragon": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-kanagawa-dragon.json"
       ]
     },
     "colorscheme/python-kunzite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-kunzite.json"
       ]
     },
     "colorscheme/python-lapis": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-lapis.json"
       ]
     },
     "colorscheme/python-larimar": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-larimar.json"
       ]
     },
     "colorscheme/python-latte": {
-      "bytes": 2919070,
+      "bytes": 2919492,
       "files": [
         "data/colorschemes/python-latte.json"
       ]
     },
     "colorscheme/python-macchiato": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-macchiato.json"
       ]
     },
     "colorscheme/python-malachite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-malachite.json"
       ]
     },
     "colorscheme/python-mariana": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-mariana.json"
       ]
     },
     "colorscheme/python-material-darker": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-material-darker.json"
       ]
     },
     "colorscheme/python-material-ocean": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-material-ocean.json"
       ]
     },
     "colorscheme/python-mocha": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-mocha.json"
       ]
     },
     "colorscheme/python-monokai": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-monokai.json"
       ]
     },
     "colorscheme/python-moonstone": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-moonstone.json"
       ]
     },
     "colorscheme/python-morganite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-morganite.json"
       ]
     },
     "colorscheme/python-night-owl": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-night-owl.json"
       ]
     },
     "colorscheme/python-nord": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-nord.json"
       ]
     },
     "colorscheme/python-obsidian": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-obsidian.json"
       ]
     },
     "colorscheme/python-one-dark": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-one-dark.json"
       ]
     },
     "colorscheme/python-onyx": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-onyx.json"
       ]
     },
     "colorscheme/python-opal": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-opal.json"
       ]
     },
     "colorscheme/python-palenight": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-palenight.json"
       ]
     },
     "colorscheme/python-panda": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-panda.json"
       ]
     },
     "colorscheme/python-papercolor-light": {
-      "bytes": 2919070,
+      "bytes": 2919492,
       "files": [
         "data/colorschemes/python-papercolor-light.json"
       ]
     },
     "colorscheme/python-pearl": {
-      "bytes": 2919070,
+      "bytes": 2919492,
       "files": [
         "data/colorschemes/python-pearl.json"
       ]
     },
     "colorscheme/python-peridot": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-peridot.json"
       ]
     },
     "colorscheme/python-platinum": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-platinum.json"
       ]
     },
     "colorscheme/python-poimandres": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-poimandres.json"
       ]
     },
     "colorscheme/python-pyrite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-pyrite.json"
       ]
     },
     "colorscheme/python-quartz": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-quartz.json"
       ]
     },
     "colorscheme/python-rhodochrosite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-rhodochrosite.json"
       ]
     },
     "colorscheme/python-rhodonite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-rhodonite.json"
       ]
     },
     "colorscheme/python-rose-pine": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-rose-pine.json"
       ]
     },
     "colorscheme/python-rose-pine-dawn": {
-      "bytes": 2919070,
+      "bytes": 2919492,
       "files": [
         "data/colorschemes/python-rose-pine-dawn.json"
       ]
     },
     "colorscheme/python-rose-pine-moon": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-rose-pine-moon.json"
       ]
     },
     "colorscheme/python-ruby": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-ruby.json"
       ]
     },
     "colorscheme/python-sapphire": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-sapphire.json"
       ]
     },
     "colorscheme/python-shades-of-purple": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-shades-of-purple.json"
       ]
     },
     "colorscheme/python-solarized": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-solarized.json"
       ]
     },
     "colorscheme/python-sphene": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-sphene.json"
       ]
     },
     "colorscheme/python-spinel": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-spinel.json"
       ]
     },
     "colorscheme/python-sugilite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-sugilite.json"
       ]
     },
     "colorscheme/python-sunburst": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-sunburst.json"
       ]
     },
     "colorscheme/python-sunstone": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-sunstone.json"
       ]
     },
     "colorscheme/python-synthwave-84": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-synthwave-84.json"
       ]
     },
     "colorscheme/python-tanzanite": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-tanzanite.json"
       ]
     },
     "colorscheme/python-titanium": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-titanium.json"
       ]
     },
     "colorscheme/python-tokyo": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-tokyo.json"
       ]
     },
     "colorscheme/python-tokyo-storm": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-tokyo-storm.json"
       ]
     },
     "colorscheme/python-topaz": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-topaz.json"
       ]
     },
     "colorscheme/python-tourmaline": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-tourmaline.json"
       ]
     },
     "colorscheme/python-turquoise": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-turquoise.json"
       ]
     },
     "colorscheme/python-vesper": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-vesper.json"
       ]
     },
     "colorscheme/python-zircon": {
-      "bytes": 2919069,
+      "bytes": 2919491,
       "files": [
         "data/colorschemes/python-zircon.json"
       ]
     },
     "core": {
-      "bytes": 2918645,
+      "bytes": 2919067,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -6414,7 +7166,7 @@
       ]
     },
     "desktop": {
-      "bytes": 27064137,
+      "bytes": 27113425,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",
@@ -6512,7 +7264,101 @@
         "data/colorschemes/python-vesper.json",
         "data/colorschemes/python-zircon.json",
         "data/keybindings.json",
+        "data/presets/python-alexandrite.json",
+        "data/presets/python-amber.json",
+        "data/presets/python-amethyst.json",
+        "data/presets/python-ametrine.json",
+        "data/presets/python-andromeda.json",
+        "data/presets/python-aquamarine.json",
+        "data/presets/python-aventurine.json",
+        "data/presets/python-ayu-dark.json",
+        "data/presets/python-ayu-mirage.json",
+        "data/presets/python-benitoite.json",
+        "data/presets/python-beryl.json",
+        "data/presets/python-bloodstone.json",
+        "data/presets/python-bronze.json",
+        "data/presets/python-carbonfox.json",
+        "data/presets/python-carnelian.json",
+        "data/presets/python-charoite.json",
+        "data/presets/python-chrysocolla.json",
+        "data/presets/python-citrine.json",
+        "data/presets/python-cobalt2.json",
+        "data/presets/python-copper.json",
+        "data/presets/python-coral.json",
+        "data/presets/python-cyberpunk.json",
         "data/presets/python-default.json",
+        "data/presets/python-dracula.json",
+        "data/presets/python-duskfox.json",
+        "data/presets/python-emerald.json",
+        "data/presets/python-espresso.json",
+        "data/presets/python-everforest.json",
+        "data/presets/python-flexoki-dark.json",
+        "data/presets/python-flexoki-light.json",
+        "data/presets/python-frappe.json",
+        "data/presets/python-garnet.json",
+        "data/presets/python-github-dark.json",
+        "data/presets/python-github-light.json",
+        "data/presets/python-gruvbox.json",
+        "data/presets/python-heliodor.json",
+        "data/presets/python-hematite.json",
+        "data/presets/python-horizon.json",
+        "data/presets/python-iolite.json",
+        "data/presets/python-jade.json",
+        "data/presets/python-jasper.json",
+        "data/presets/python-kanagawa-dragon.json",
+        "data/presets/python-kanagawa.json",
+        "data/presets/python-kunzite.json",
+        "data/presets/python-lapis.json",
+        "data/presets/python-larimar.json",
+        "data/presets/python-latte.json",
+        "data/presets/python-macchiato.json",
+        "data/presets/python-malachite.json",
+        "data/presets/python-mariana.json",
+        "data/presets/python-material-darker.json",
+        "data/presets/python-material-ocean.json",
+        "data/presets/python-mocha.json",
+        "data/presets/python-monokai.json",
+        "data/presets/python-moonstone.json",
+        "data/presets/python-morganite.json",
+        "data/presets/python-night-owl.json",
+        "data/presets/python-nord.json",
+        "data/presets/python-obsidian.json",
+        "data/presets/python-one-dark.json",
+        "data/presets/python-onyx.json",
+        "data/presets/python-opal.json",
+        "data/presets/python-palenight.json",
+        "data/presets/python-panda.json",
+        "data/presets/python-papercolor-light.json",
+        "data/presets/python-pearl.json",
+        "data/presets/python-peridot.json",
+        "data/presets/python-platinum.json",
+        "data/presets/python-poimandres.json",
+        "data/presets/python-pyrite.json",
+        "data/presets/python-quartz.json",
+        "data/presets/python-rhodochrosite.json",
+        "data/presets/python-rhodonite.json",
+        "data/presets/python-rose-pine-dawn.json",
+        "data/presets/python-rose-pine-moon.json",
+        "data/presets/python-rose-pine.json",
+        "data/presets/python-ruby.json",
+        "data/presets/python-sapphire.json",
+        "data/presets/python-shades-of-purple.json",
+        "data/presets/python-solarized.json",
+        "data/presets/python-sphene.json",
+        "data/presets/python-spinel.json",
+        "data/presets/python-sugilite.json",
+        "data/presets/python-sunburst.json",
+        "data/presets/python-sunstone.json",
+        "data/presets/python-synthwave-84.json",
+        "data/presets/python-tanzanite.json",
+        "data/presets/python-titanium.json",
+        "data/presets/python-tokyo-storm.json",
+        "data/presets/python-tokyo.json",
+        "data/presets/python-topaz.json",
+        "data/presets/python-tourmaline.json",
+        "data/presets/python-turquoise.json",
+        "data/presets/python-vesper.json",
+        "data/presets/python-zircon.json",
         "data/upstream/contrib-overrides.json",
         "data/upstream/contributions.json",
         "data/upstream/divergence.json",
@@ -7044,7 +7890,7 @@
       ]
     },
     "desktopWidgets/python": {
-      "bytes": 9381572,
+      "bytes": 9381994,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -7373,7 +8219,7 @@
       ]
     },
     "dock/python": {
-      "bytes": 9042692,
+      "bytes": 9043114,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -7619,7 +8465,7 @@
       ]
     },
     "launcher/python": {
-      "bytes": 9133554,
+      "bytes": 9133976,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -7871,7 +8717,7 @@
       ]
     },
     "notification/python-notifications": {
-      "bytes": 9045769,
+      "bytes": 9046191,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -8118,7 +8964,7 @@
       ]
     },
     "osd/python-osd": {
-      "bytes": 9044794,
+      "bytes": 9045216,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -8365,7 +9211,7 @@
       ]
     },
     "polkit/python-polkit": {
-      "bytes": 9050779,
+      "bytes": 9051201,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -8613,14 +9459,578 @@
         "qml/watchers/kb_locks.sh"
       ]
     },
+    "preset/python-alexandrite": {
+      "bytes": 2919371,
+      "files": [
+        "data/presets/python-alexandrite.json"
+      ]
+    },
+    "preset/python-amber": {
+      "bytes": 2919365,
+      "files": [
+        "data/presets/python-amber.json"
+      ]
+    },
+    "preset/python-amethyst": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-amethyst.json"
+      ]
+    },
+    "preset/python-ametrine": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-ametrine.json"
+      ]
+    },
+    "preset/python-andromeda": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-andromeda.json"
+      ]
+    },
+    "preset/python-aquamarine": {
+      "bytes": 2919370,
+      "files": [
+        "data/presets/python-aquamarine.json"
+      ]
+    },
+    "preset/python-aventurine": {
+      "bytes": 2919370,
+      "files": [
+        "data/presets/python-aventurine.json"
+      ]
+    },
+    "preset/python-ayu-dark": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-ayu-dark.json"
+      ]
+    },
+    "preset/python-ayu-mirage": {
+      "bytes": 2919370,
+      "files": [
+        "data/presets/python-ayu-mirage.json"
+      ]
+    },
+    "preset/python-benitoite": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-benitoite.json"
+      ]
+    },
+    "preset/python-beryl": {
+      "bytes": 2919365,
+      "files": [
+        "data/presets/python-beryl.json"
+      ]
+    },
+    "preset/python-bloodstone": {
+      "bytes": 2919370,
+      "files": [
+        "data/presets/python-bloodstone.json"
+      ]
+    },
+    "preset/python-bronze": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-bronze.json"
+      ]
+    },
+    "preset/python-carbonfox": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-carbonfox.json"
+      ]
+    },
+    "preset/python-carnelian": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-carnelian.json"
+      ]
+    },
+    "preset/python-charoite": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-charoite.json"
+      ]
+    },
+    "preset/python-chrysocolla": {
+      "bytes": 2919371,
+      "files": [
+        "data/presets/python-chrysocolla.json"
+      ]
+    },
+    "preset/python-citrine": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-citrine.json"
+      ]
+    },
+    "preset/python-cobalt2": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-cobalt2.json"
+      ]
+    },
+    "preset/python-copper": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-copper.json"
+      ]
+    },
+    "preset/python-coral": {
+      "bytes": 2919365,
+      "files": [
+        "data/presets/python-coral.json"
+      ]
+    },
+    "preset/python-cyberpunk": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-cyberpunk.json"
+      ]
+    },
     "preset/python-default": {
-      "bytes": 2918870,
+      "bytes": 2919292,
       "files": [
         "data/presets/python-default.json"
       ]
     },
+    "preset/python-dracula": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-dracula.json"
+      ]
+    },
+    "preset/python-duskfox": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-duskfox.json"
+      ]
+    },
+    "preset/python-emerald": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-emerald.json"
+      ]
+    },
+    "preset/python-espresso": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-espresso.json"
+      ]
+    },
+    "preset/python-everforest": {
+      "bytes": 2919370,
+      "files": [
+        "data/presets/python-everforest.json"
+      ]
+    },
+    "preset/python-flexoki-dark": {
+      "bytes": 2919372,
+      "files": [
+        "data/presets/python-flexoki-dark.json"
+      ]
+    },
+    "preset/python-flexoki-light": {
+      "bytes": 2919374,
+      "files": [
+        "data/presets/python-flexoki-light.json"
+      ]
+    },
+    "preset/python-frappe": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-frappe.json"
+      ]
+    },
+    "preset/python-garnet": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-garnet.json"
+      ]
+    },
+    "preset/python-github-dark": {
+      "bytes": 2919371,
+      "files": [
+        "data/presets/python-github-dark.json"
+      ]
+    },
+    "preset/python-github-light": {
+      "bytes": 2919373,
+      "files": [
+        "data/presets/python-github-light.json"
+      ]
+    },
+    "preset/python-gruvbox": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-gruvbox.json"
+      ]
+    },
+    "preset/python-heliodor": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-heliodor.json"
+      ]
+    },
+    "preset/python-hematite": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-hematite.json"
+      ]
+    },
+    "preset/python-horizon": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-horizon.json"
+      ]
+    },
+    "preset/python-iolite": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-iolite.json"
+      ]
+    },
+    "preset/python-jade": {
+      "bytes": 2919364,
+      "files": [
+        "data/presets/python-jade.json"
+      ]
+    },
+    "preset/python-jasper": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-jasper.json"
+      ]
+    },
+    "preset/python-kanagawa": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-kanagawa.json"
+      ]
+    },
+    "preset/python-kanagawa-dragon": {
+      "bytes": 2919375,
+      "files": [
+        "data/presets/python-kanagawa-dragon.json"
+      ]
+    },
+    "preset/python-kunzite": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-kunzite.json"
+      ]
+    },
+    "preset/python-lapis": {
+      "bytes": 2919365,
+      "files": [
+        "data/presets/python-lapis.json"
+      ]
+    },
+    "preset/python-larimar": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-larimar.json"
+      ]
+    },
+    "preset/python-latte": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-latte.json"
+      ]
+    },
+    "preset/python-macchiato": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-macchiato.json"
+      ]
+    },
+    "preset/python-malachite": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-malachite.json"
+      ]
+    },
+    "preset/python-mariana": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-mariana.json"
+      ]
+    },
+    "preset/python-material-darker": {
+      "bytes": 2919375,
+      "files": [
+        "data/presets/python-material-darker.json"
+      ]
+    },
+    "preset/python-material-ocean": {
+      "bytes": 2919374,
+      "files": [
+        "data/presets/python-material-ocean.json"
+      ]
+    },
+    "preset/python-mocha": {
+      "bytes": 2919365,
+      "files": [
+        "data/presets/python-mocha.json"
+      ]
+    },
+    "preset/python-monokai": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-monokai.json"
+      ]
+    },
+    "preset/python-moonstone": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-moonstone.json"
+      ]
+    },
+    "preset/python-morganite": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-morganite.json"
+      ]
+    },
+    "preset/python-night-owl": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-night-owl.json"
+      ]
+    },
+    "preset/python-nord": {
+      "bytes": 2919364,
+      "files": [
+        "data/presets/python-nord.json"
+      ]
+    },
+    "preset/python-obsidian": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-obsidian.json"
+      ]
+    },
+    "preset/python-one-dark": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-one-dark.json"
+      ]
+    },
+    "preset/python-onyx": {
+      "bytes": 2919364,
+      "files": [
+        "data/presets/python-onyx.json"
+      ]
+    },
+    "preset/python-opal": {
+      "bytes": 2919364,
+      "files": [
+        "data/presets/python-opal.json"
+      ]
+    },
+    "preset/python-palenight": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-palenight.json"
+      ]
+    },
+    "preset/python-panda": {
+      "bytes": 2919365,
+      "files": [
+        "data/presets/python-panda.json"
+      ]
+    },
+    "preset/python-papercolor-light": {
+      "bytes": 2919377,
+      "files": [
+        "data/presets/python-papercolor-light.json"
+      ]
+    },
+    "preset/python-pearl": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-pearl.json"
+      ]
+    },
+    "preset/python-peridot": {
+      "bytes": 2919367,
+      "files": [
+        "data/presets/python-peridot.json"
+      ]
+    },
+    "preset/python-platinum": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-platinum.json"
+      ]
+    },
+    "preset/python-poimandres": {
+      "bytes": 2919370,
+      "files": [
+        "data/presets/python-poimandres.json"
+      ]
+    },
+    "preset/python-pyrite": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-pyrite.json"
+      ]
+    },
+    "preset/python-quartz": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-quartz.json"
+      ]
+    },
+    "preset/python-rhodochrosite": {
+      "bytes": 2919373,
+      "files": [
+        "data/presets/python-rhodochrosite.json"
+      ]
+    },
+    "preset/python-rhodonite": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-rhodonite.json"
+      ]
+    },
+    "preset/python-rose-pine": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-rose-pine.json"
+      ]
+    },
+    "preset/python-rose-pine-dawn": {
+      "bytes": 2919375,
+      "files": [
+        "data/presets/python-rose-pine-dawn.json"
+      ]
+    },
+    "preset/python-rose-pine-moon": {
+      "bytes": 2919374,
+      "files": [
+        "data/presets/python-rose-pine-moon.json"
+      ]
+    },
+    "preset/python-ruby": {
+      "bytes": 2919364,
+      "files": [
+        "data/presets/python-ruby.json"
+      ]
+    },
+    "preset/python-sapphire": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-sapphire.json"
+      ]
+    },
+    "preset/python-shades-of-purple": {
+      "bytes": 2919376,
+      "files": [
+        "data/presets/python-shades-of-purple.json"
+      ]
+    },
+    "preset/python-solarized": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-solarized.json"
+      ]
+    },
+    "preset/python-sphene": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-sphene.json"
+      ]
+    },
+    "preset/python-spinel": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-spinel.json"
+      ]
+    },
+    "preset/python-sugilite": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-sugilite.json"
+      ]
+    },
+    "preset/python-sunburst": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-sunburst.json"
+      ]
+    },
+    "preset/python-sunstone": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-sunstone.json"
+      ]
+    },
+    "preset/python-synthwave-84": {
+      "bytes": 2919372,
+      "files": [
+        "data/presets/python-synthwave-84.json"
+      ]
+    },
+    "preset/python-tanzanite": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-tanzanite.json"
+      ]
+    },
+    "preset/python-titanium": {
+      "bytes": 2919368,
+      "files": [
+        "data/presets/python-titanium.json"
+      ]
+    },
+    "preset/python-tokyo": {
+      "bytes": 2919365,
+      "files": [
+        "data/presets/python-tokyo.json"
+      ]
+    },
+    "preset/python-tokyo-storm": {
+      "bytes": 2919371,
+      "files": [
+        "data/presets/python-tokyo-storm.json"
+      ]
+    },
+    "preset/python-topaz": {
+      "bytes": 2919365,
+      "files": [
+        "data/presets/python-topaz.json"
+      ]
+    },
+    "preset/python-tourmaline": {
+      "bytes": 2919370,
+      "files": [
+        "data/presets/python-tourmaline.json"
+      ]
+    },
+    "preset/python-turquoise": {
+      "bytes": 2919369,
+      "files": [
+        "data/presets/python-turquoise.json"
+      ]
+    },
+    "preset/python-vesper": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-vesper.json"
+      ]
+    },
+    "preset/python-zircon": {
+      "bytes": 2919366,
+      "files": [
+        "data/presets/python-zircon.json"
+      ]
+    },
     "sidebar/python-syspanel": {
-      "bytes": 9044373,
+      "bytes": 9044795,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -8883,7 +10293,8 @@
     "owns": [
       "notifications",
       "notificationSound",
-      "osd"
+      "osd",
+      "recording"
     ],
     "ownsSetting": {
       "notificationSound": "python.general.notifications",
@@ -11319,12 +12730,1986 @@
               "polkit": "python-polkit",
               "sidebar": "python-syspanel"
             },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-alexandrite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Alexandrite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-alexandrite.json",
+          "id": "python-alexandrite",
+          "name": "Alexandrite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-amber",
+              "mode": "dark"
+            }
+          },
+          "description": "The Amber theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-amber.json",
+          "id": "python-amber",
+          "name": "Amber"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-amethyst",
+              "mode": "dark"
+            }
+          },
+          "description": "The Amethyst theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-amethyst.json",
+          "id": "python-amethyst",
+          "name": "Amethyst"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-ametrine",
+              "mode": "dark"
+            }
+          },
+          "description": "The Ametrine theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-ametrine.json",
+          "id": "python-ametrine",
+          "name": "Ametrine"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-andromeda",
+              "mode": "dark"
+            }
+          },
+          "description": "The Andromeda theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-andromeda.json",
+          "id": "python-andromeda",
+          "name": "Andromeda"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-aquamarine",
+              "mode": "dark"
+            }
+          },
+          "description": "The Aquamarine theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-aquamarine.json",
+          "id": "python-aquamarine",
+          "name": "Aquamarine"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-aventurine",
+              "mode": "dark"
+            }
+          },
+          "description": "The Aventurine theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-aventurine.json",
+          "id": "python-aventurine",
+          "name": "Aventurine"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-ayu-dark",
+              "mode": "dark"
+            }
+          },
+          "description": "The Ayu Dark theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-ayu-dark.json",
+          "id": "python-ayu-dark",
+          "name": "Ayu Dark"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-ayu-mirage",
+              "mode": "dark"
+            }
+          },
+          "description": "The Ayu Mirage theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-ayu-mirage.json",
+          "id": "python-ayu-mirage",
+          "name": "Ayu Mirage"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-benitoite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Benitoite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-benitoite.json",
+          "id": "python-benitoite",
+          "name": "Benitoite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-beryl",
+              "mode": "dark"
+            }
+          },
+          "description": "The Beryl theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-beryl.json",
+          "id": "python-beryl",
+          "name": "Beryl"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-bloodstone",
+              "mode": "dark"
+            }
+          },
+          "description": "The Bloodstone theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-bloodstone.json",
+          "id": "python-bloodstone",
+          "name": "Bloodstone"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-bronze",
+              "mode": "dark"
+            }
+          },
+          "description": "The Bronze theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-bronze.json",
+          "id": "python-bronze",
+          "name": "Bronze"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-carbonfox",
+              "mode": "dark"
+            }
+          },
+          "description": "The Carbonfox theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-carbonfox.json",
+          "id": "python-carbonfox",
+          "name": "Carbonfox"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-carnelian",
+              "mode": "dark"
+            }
+          },
+          "description": "The Carnelian theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-carnelian.json",
+          "id": "python-carnelian",
+          "name": "Carnelian"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-charoite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Charoite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-charoite.json",
+          "id": "python-charoite",
+          "name": "Charoite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-chrysocolla",
+              "mode": "dark"
+            }
+          },
+          "description": "The Chrysocolla theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-chrysocolla.json",
+          "id": "python-chrysocolla",
+          "name": "Chrysocolla"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-citrine",
+              "mode": "dark"
+            }
+          },
+          "description": "The Citrine theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-citrine.json",
+          "id": "python-citrine",
+          "name": "Citrine"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-cobalt2",
+              "mode": "dark"
+            }
+          },
+          "description": "The Cobalt2 theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-cobalt2.json",
+          "id": "python-cobalt2",
+          "name": "Cobalt2"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-copper",
+              "mode": "dark"
+            }
+          },
+          "description": "The Copper theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-copper.json",
+          "id": "python-copper",
+          "name": "Copper"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-coral",
+              "mode": "dark"
+            }
+          },
+          "description": "The Coral theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-coral.json",
+          "id": "python-coral",
+          "name": "Coral"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-cyberpunk",
+              "mode": "dark"
+            }
+          },
+          "description": "The Cyberpunk theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-cyberpunk.json",
+          "id": "python-cyberpunk",
+          "name": "Cyberpunk"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
             "settings": {}
           },
           "description": "The complete Python desktop: its bar, dock, launcher, OSD, notification card, system panel and password prompt.",
           "file": "data/presets/python-default.json",
           "id": "python-default",
           "name": "Python"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-dracula",
+              "mode": "dark"
+            }
+          },
+          "description": "The Dracula theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-dracula.json",
+          "id": "python-dracula",
+          "name": "Dracula"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-duskfox",
+              "mode": "dark"
+            }
+          },
+          "description": "The Duskfox theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-duskfox.json",
+          "id": "python-duskfox",
+          "name": "Duskfox"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-emerald",
+              "mode": "dark"
+            }
+          },
+          "description": "The Emerald theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-emerald.json",
+          "id": "python-emerald",
+          "name": "Emerald"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-espresso",
+              "mode": "dark"
+            }
+          },
+          "description": "The Espresso theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-espresso.json",
+          "id": "python-espresso",
+          "name": "Espresso"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-everforest",
+              "mode": "dark"
+            }
+          },
+          "description": "The Everforest theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-everforest.json",
+          "id": "python-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-flexoki-dark",
+              "mode": "dark"
+            }
+          },
+          "description": "The Flexoki Dark theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-flexoki-dark.json",
+          "id": "python-flexoki-dark",
+          "name": "Flexoki Dark"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-flexoki-light",
+              "mode": "light"
+            }
+          },
+          "description": "The Flexoki Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/python-flexoki-light.json",
+          "id": "python-flexoki-light",
+          "name": "Flexoki Light"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-frappe",
+              "mode": "dark"
+            }
+          },
+          "description": "The Frappe theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-frappe.json",
+          "id": "python-frappe",
+          "name": "Frappe"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-garnet",
+              "mode": "dark"
+            }
+          },
+          "description": "The Garnet theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-garnet.json",
+          "id": "python-garnet",
+          "name": "Garnet"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-github-dark",
+              "mode": "dark"
+            }
+          },
+          "description": "The GitHub Dark theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-github-dark.json",
+          "id": "python-github-dark",
+          "name": "GitHub Dark"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-github-light",
+              "mode": "light"
+            }
+          },
+          "description": "The GitHub Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/python-github-light.json",
+          "id": "python-github-light",
+          "name": "GitHub Light"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-gruvbox",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruvbox theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-gruvbox.json",
+          "id": "python-gruvbox",
+          "name": "Gruvbox"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-heliodor",
+              "mode": "dark"
+            }
+          },
+          "description": "The Heliodor theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-heliodor.json",
+          "id": "python-heliodor",
+          "name": "Heliodor"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-hematite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Hematite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-hematite.json",
+          "id": "python-hematite",
+          "name": "Hematite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-horizon",
+              "mode": "dark"
+            }
+          },
+          "description": "The Horizon theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-horizon.json",
+          "id": "python-horizon",
+          "name": "Horizon"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-iolite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Iolite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-iolite.json",
+          "id": "python-iolite",
+          "name": "Iolite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-jade",
+              "mode": "dark"
+            }
+          },
+          "description": "The Jade theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-jade.json",
+          "id": "python-jade",
+          "name": "Jade"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-jasper",
+              "mode": "dark"
+            }
+          },
+          "description": "The Jasper theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-jasper.json",
+          "id": "python-jasper",
+          "name": "Jasper"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-kanagawa",
+              "mode": "dark"
+            }
+          },
+          "description": "The Kanagawa theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-kanagawa.json",
+          "id": "python-kanagawa",
+          "name": "Kanagawa"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-kanagawa-dragon",
+              "mode": "dark"
+            }
+          },
+          "description": "The Kanagawa Dragon theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-kanagawa-dragon.json",
+          "id": "python-kanagawa-dragon",
+          "name": "Kanagawa Dragon"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-kunzite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Kunzite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-kunzite.json",
+          "id": "python-kunzite",
+          "name": "Kunzite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-lapis",
+              "mode": "dark"
+            }
+          },
+          "description": "The Lapis theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-lapis.json",
+          "id": "python-lapis",
+          "name": "Lapis"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-larimar",
+              "mode": "dark"
+            }
+          },
+          "description": "The Larimar theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-larimar.json",
+          "id": "python-larimar",
+          "name": "Larimar"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-latte",
+              "mode": "light"
+            }
+          },
+          "description": "The Latte theme in light mode: its colours across the desktop.",
+          "file": "data/presets/python-latte.json",
+          "id": "python-latte",
+          "name": "Latte"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-macchiato",
+              "mode": "dark"
+            }
+          },
+          "description": "The Macchiato theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-macchiato.json",
+          "id": "python-macchiato",
+          "name": "Macchiato"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-malachite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Malachite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-malachite.json",
+          "id": "python-malachite",
+          "name": "Malachite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-mariana",
+              "mode": "dark"
+            }
+          },
+          "description": "The Mariana theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-mariana.json",
+          "id": "python-mariana",
+          "name": "Mariana"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-material-darker",
+              "mode": "dark"
+            }
+          },
+          "description": "The Material Darker theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-material-darker.json",
+          "id": "python-material-darker",
+          "name": "Material Darker"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-material-ocean",
+              "mode": "dark"
+            }
+          },
+          "description": "The Material Ocean theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-material-ocean.json",
+          "id": "python-material-ocean",
+          "name": "Material Ocean"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-mocha",
+              "mode": "dark"
+            }
+          },
+          "description": "The Mocha theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-mocha.json",
+          "id": "python-mocha",
+          "name": "Mocha"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-monokai",
+              "mode": "dark"
+            }
+          },
+          "description": "The Monokai theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-monokai.json",
+          "id": "python-monokai",
+          "name": "Monokai"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-moonstone",
+              "mode": "dark"
+            }
+          },
+          "description": "The Moonstone theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-moonstone.json",
+          "id": "python-moonstone",
+          "name": "Moonstone"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-morganite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Morganite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-morganite.json",
+          "id": "python-morganite",
+          "name": "Morganite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-night-owl",
+              "mode": "dark"
+            }
+          },
+          "description": "The Night Owl theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-night-owl.json",
+          "id": "python-night-owl",
+          "name": "Night Owl"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-nord",
+              "mode": "dark"
+            }
+          },
+          "description": "The Nord theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-nord.json",
+          "id": "python-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-obsidian",
+              "mode": "dark"
+            }
+          },
+          "description": "The Obsidian theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-obsidian.json",
+          "id": "python-obsidian",
+          "name": "Obsidian"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-one-dark",
+              "mode": "dark"
+            }
+          },
+          "description": "The One Dark theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-one-dark.json",
+          "id": "python-one-dark",
+          "name": "One Dark"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-onyx",
+              "mode": "dark"
+            }
+          },
+          "description": "The Onyx theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-onyx.json",
+          "id": "python-onyx",
+          "name": "Onyx"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-opal",
+              "mode": "dark"
+            }
+          },
+          "description": "The Opal theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-opal.json",
+          "id": "python-opal",
+          "name": "Opal"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-palenight",
+              "mode": "dark"
+            }
+          },
+          "description": "The Palenight theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-palenight.json",
+          "id": "python-palenight",
+          "name": "Palenight"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-panda",
+              "mode": "dark"
+            }
+          },
+          "description": "The Panda theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-panda.json",
+          "id": "python-panda",
+          "name": "Panda"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-papercolor-light",
+              "mode": "light"
+            }
+          },
+          "description": "The PaperColor Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/python-papercolor-light.json",
+          "id": "python-papercolor-light",
+          "name": "PaperColor Light"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-pearl",
+              "mode": "light"
+            }
+          },
+          "description": "The Pearl theme in light mode: its colours across the desktop.",
+          "file": "data/presets/python-pearl.json",
+          "id": "python-pearl",
+          "name": "Pearl"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-peridot",
+              "mode": "dark"
+            }
+          },
+          "description": "The Peridot theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-peridot.json",
+          "id": "python-peridot",
+          "name": "Peridot"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-platinum",
+              "mode": "dark"
+            }
+          },
+          "description": "The Platinum theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-platinum.json",
+          "id": "python-platinum",
+          "name": "Platinum"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-poimandres",
+              "mode": "dark"
+            }
+          },
+          "description": "The Poimandres theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-poimandres.json",
+          "id": "python-poimandres",
+          "name": "Poimandres"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-pyrite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Pyrite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-pyrite.json",
+          "id": "python-pyrite",
+          "name": "Pyrite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-quartz",
+              "mode": "dark"
+            }
+          },
+          "description": "The Quartz theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-quartz.json",
+          "id": "python-quartz",
+          "name": "Quartz"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-rhodochrosite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Rhodochrosite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-rhodochrosite.json",
+          "id": "python-rhodochrosite",
+          "name": "Rhodochrosite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-rhodonite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Rhodonite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-rhodonite.json",
+          "id": "python-rhodonite",
+          "name": "Rhodonite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-rose-pine",
+              "mode": "dark"
+            }
+          },
+          "description": "The Rose Pine theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-rose-pine.json",
+          "id": "python-rose-pine",
+          "name": "Rose Pine"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-rose-pine-dawn",
+              "mode": "light"
+            }
+          },
+          "description": "The Rose Pine Dawn theme in light mode: its colours across the desktop.",
+          "file": "data/presets/python-rose-pine-dawn.json",
+          "id": "python-rose-pine-dawn",
+          "name": "Rose Pine Dawn"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-rose-pine-moon",
+              "mode": "dark"
+            }
+          },
+          "description": "The Rose Pine Moon theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-rose-pine-moon.json",
+          "id": "python-rose-pine-moon",
+          "name": "Rose Pine Moon"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-ruby",
+              "mode": "dark"
+            }
+          },
+          "description": "The Ruby theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-ruby.json",
+          "id": "python-ruby",
+          "name": "Ruby"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-sapphire",
+              "mode": "dark"
+            }
+          },
+          "description": "The Sapphire theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-sapphire.json",
+          "id": "python-sapphire",
+          "name": "Sapphire"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-shades-of-purple",
+              "mode": "dark"
+            }
+          },
+          "description": "The Shades of Purple theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-shades-of-purple.json",
+          "id": "python-shades-of-purple",
+          "name": "Shades of Purple"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-solarized",
+              "mode": "dark"
+            }
+          },
+          "description": "The Solarized theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-solarized.json",
+          "id": "python-solarized",
+          "name": "Solarized"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-sphene",
+              "mode": "dark"
+            }
+          },
+          "description": "The Sphene theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-sphene.json",
+          "id": "python-sphene",
+          "name": "Sphene"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-spinel",
+              "mode": "dark"
+            }
+          },
+          "description": "The Spinel theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-spinel.json",
+          "id": "python-spinel",
+          "name": "Spinel"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-sugilite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Sugilite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-sugilite.json",
+          "id": "python-sugilite",
+          "name": "Sugilite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-sunburst",
+              "mode": "dark"
+            }
+          },
+          "description": "The Sunburst theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-sunburst.json",
+          "id": "python-sunburst",
+          "name": "Sunburst"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-sunstone",
+              "mode": "dark"
+            }
+          },
+          "description": "The Sunstone theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-sunstone.json",
+          "id": "python-sunstone",
+          "name": "Sunstone"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-synthwave-84",
+              "mode": "dark"
+            }
+          },
+          "description": "The SynthWave '84 theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-synthwave-84.json",
+          "id": "python-synthwave-84",
+          "name": "SynthWave '84"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-tanzanite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Tanzanite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-tanzanite.json",
+          "id": "python-tanzanite",
+          "name": "Tanzanite"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-titanium",
+              "mode": "dark"
+            }
+          },
+          "description": "The Titanium theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-titanium.json",
+          "id": "python-titanium",
+          "name": "Titanium"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-tokyo",
+              "mode": "dark"
+            }
+          },
+          "description": "The Tokyo theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-tokyo.json",
+          "id": "python-tokyo",
+          "name": "Tokyo"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-tokyo-storm",
+              "mode": "dark"
+            }
+          },
+          "description": "The Tokyo Storm theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-tokyo-storm.json",
+          "id": "python-tokyo-storm",
+          "name": "Tokyo Storm"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-topaz",
+              "mode": "dark"
+            }
+          },
+          "description": "The Topaz theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-topaz.json",
+          "id": "python-topaz",
+          "name": "Topaz"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-tourmaline",
+              "mode": "dark"
+            }
+          },
+          "description": "The Tourmaline theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-tourmaline.json",
+          "id": "python-tourmaline",
+          "name": "Tourmaline"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-turquoise",
+              "mode": "dark"
+            }
+          },
+          "description": "The Turquoise theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-turquoise.json",
+          "id": "python-turquoise",
+          "name": "Turquoise"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-vesper",
+              "mode": "dark"
+            }
+          },
+          "description": "The Vesper theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-vesper.json",
+          "id": "python-vesper",
+          "name": "Vesper"
+        },
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "python-zircon",
+              "mode": "dark"
+            }
+          },
+          "description": "The Zircon theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/python-zircon.json",
+          "id": "python-zircon",
+          "name": "Zircon"
         }
       ],
       "sidebar": [
@@ -11348,5 +14733,5 @@
       "polkit"
     ]
   },
-  "version": "1.3.0"
+  "version": "1.3.1"
 }

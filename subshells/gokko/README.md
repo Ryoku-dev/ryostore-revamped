@@ -35,6 +35,16 @@ it, feeds the bar Ryoku's notifications and Ryogami's wallpaper, and holds
 MacShell's accent and light/dark to Ryoku Settings while writing the user's own
 values back to MacShell's files.
 
+MacShell's look is Light or Dark plus one of eight accents (`accentChoices` in
+`MacDock.qml`). Each accent is a colour scheme, `gokko-<accent>`, on MacShell's
+own System Settings tones (`contentSolid`, `card`, `text`), and two presets:
+`gokko-<accent>` (dark) and `gokko-<accent>-light`, each the complete Gokko
+desktop with that scheme and light or dark set system-wide, as MacShell's
+appearance switch sets GNOME's colour scheme. Both are derived from
+`MacDock.qml` on every run. MacShell's accent does not reach window borders,
+its font (Open Runde) is not part of the appearance, and it ships no
+wallpapers, so the presets set none of those.
+
 The patches and adapters are listed in `data/upstream/integration.json`; the
 update bot carries new MacShell commits in. Apple's logo is replaced by the
 current Ryoku logo.

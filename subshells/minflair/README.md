@@ -27,6 +27,14 @@ Ryoku, so it runs on Hyprland, niri and Wayfire alike.
 | Default and Default Light palettes | colorscheme | `minflair-default`, `minflair-default-light` |
 | Bar, effects, integrations and lock options | settings | `minflair-settings` |
 | The complete desktop | preset | `minflair-default` |
+| The Default theme, dark or light, desktop-wide | preset | `minflair-dark`, `minflair-light` |
+
+Minflair's one built-in theme (`themes` in `Core/Theme.qml`) has a dark and a
+light variant. `minflair-dark` and `minflair-light` select the complete desktop
+and wear that variant's scheme in its mode, with window borders in the accent
+(focused) and the theme's border tone (unfocused), as Minflair's Hyprland
+theme writer sets them. Both are derived from `Core/Theme.qml` on every run.
+The theme sets no font or wallpaper.
 
 While the Minflair bar is on screen, the launcher, clipboard, wallpaper
 carousel, power menu and control center unfold inside the bar, exactly as
@@ -108,5 +116,6 @@ gamemode daemon is off.
 
 The store's upstream bot follows `t4lentles5/minflair` `main` file by file
 through `data/upstream/integration.json` and opens a draft PR; adapters are
-never overwritten. Images in `screenshots/` and `preview.webp` are upstream's
-own captures until native Ryoku captures replace them.
+never overwritten. Images in `screenshots/` are upstream's own captures until
+native Ryoku captures replace them; `preview.webp` is a Ryoku lab capture of this
+port with its default preset.

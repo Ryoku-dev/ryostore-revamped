@@ -14,24 +14,24 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "828304463b5bcbe3da52cffcf248271a59e8bff45fc4e1caa2e89b22a4c77c96",
-      "size": 2723,
+      "sha256": "f45daf637e21ab2280f627bcc9542db6d5f71c6cd6025722d59f3550d14f7f6e",
+      "size": 2826,
       "source": "NOTICE"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "18e5283d9040cae8c8c86f9136f75e47646623caa38e1161b065de74ec9b93a4",
-      "size": 5800,
+      "sha256": "1870da1f81cf0af6e55f49f2f5da21523e3b1753783aa88596ba3a074677694d",
+      "size": 6378,
       "source": "README.md"
     },
     {
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "d9f828f602f58f590a7a7e89cb731a5d17b5865f173e58ee9e42cf4ecad150b2",
-      "size": 37362,
+      "sha256": "821cceec28133fd864dbbe5b671a549329d6c93452a933d4c6e911c9045a0367",
+      "size": 37485,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -54,9 +54,17 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "070f596a531ab5bd9a5417608cc885694786947d2f6fa851a629781669b14075",
-      "size": 72422,
+      "sha256": "ea9dc8a377c73f55cdb993b788f3b1ac4afdac5a28e4963b3e6d34762d4bba98",
+      "size": 72690,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/minflair-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e6ae4381ce8c30892dc0c0d3d71205a33beb948cd572cc8db2f83873725fb3a7",
+      "size": 645,
+      "source": "data/presets/minflair-dark.json"
     },
     {
       "destination": "data/presets/minflair-default.json",
@@ -65,6 +73,14 @@
       "sha256": "296ad3995d7de0304c3d69572884d2c7d1b0d7fb0eac3b70d41716427dd54500",
       "size": 477,
       "source": "data/presets/minflair-default.json"
+    },
+    {
+      "destination": "data/presets/minflair-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9e41056354154ea419d187b9e6ebb42ab4215b9f2b4346ee00ef9aea41f1b765",
+      "size": 652,
+      "source": "data/presets/minflair-light.json"
     },
     {
       "destination": "data/settings/minflair-settings.json",
@@ -78,8 +94,8 @@
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
-      "sha256": "0abbe9b4fed8e0a262f9d1a1d65bc6ea96c43080cc83ba6246a756c5e04f2913",
-      "size": 2505,
+      "sha256": "5deb4c8a65d78ff8baac819e2595a60510494ca55d475b15a8a6da072ca5283d",
+      "size": 2928,
       "source": "data/upstream/contributions.json"
     },
     {
@@ -94,8 +110,8 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "affa8f5a60f26dd75655211f13ea01f7a496e6a5ad1f8f8cba0245013e6a8618",
-      "size": 10666,
+      "sha256": "996569e03d9b1aa15b42e0b7798ff18702edadb29915147067403a88a123e090",
+      "size": 11494,
       "source": "data/upstream/integration.json"
     },
     {
@@ -110,7 +126,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "5100b513f6bad3b4cefdc7abb3f2407a85ffe6ee224dee71d75894b7c65d7c09",
+      "sha256": "e939d8398afbd8f28df528f010ace1d86865fc7bc35c93042e694180e8da503e",
       "size": 2418,
       "source": "item.toml"
     },
@@ -118,8 +134,8 @@
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "75fab468e6dc1958e5ba07427980ff0425e646fb23dfddb24d06eeb574fca384",
-      "size": 97602,
+      "sha256": "2ff171fa0cf931f2f749d69915855a3d6eea2e232d75fbede5837a7e27e49dd2",
+      "size": 138828,
       "source": "preview.webp"
     },
     {
@@ -3166,7 +3182,7 @@
   "id": "minflair",
   "parts": {
     "bar": {
-      "bytes": 918250,
+      "bytes": 918931,
       "files": [
         "qml/Core/Components/ActionMenu.qml",
         "qml/Core/Components/AnimatedMinflair.qml",
@@ -3384,7 +3400,7 @@
       ]
     },
     "cheatsheet/minflair-keybindscheatsheet": {
-      "bytes": 285668,
+      "bytes": 286349,
       "files": [
         "qml/Core/Components/AppContainer.qml",
         "qml/Core/Components/AppGroup.qml",
@@ -3438,7 +3454,7 @@
       ]
     },
     "clipboard/minflair-clipboard": {
-      "bytes": 296491,
+      "bytes": 297172,
       "files": [
         "qml/Core/Components/GhostEmptyState.qml",
         "qml/Core/Components/SvgIcon.qml",
@@ -3491,19 +3507,19 @@
       ]
     },
     "colorscheme/minflair-default": {
-      "bytes": 116123,
+      "bytes": 116804,
       "files": [
         "data/colorschemes/minflair-default.json"
       ]
     },
     "colorscheme/minflair-default-light": {
-      "bytes": 116124,
+      "bytes": 116805,
       "files": [
         "data/colorschemes/minflair-default-light.json"
       ]
     },
     "core": {
-      "bytes": 115993,
+      "bytes": 116674,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -3623,13 +3639,15 @@
       ]
     },
     "desktop": {
-      "bytes": 2221694,
+      "bytes": 2266540,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/minflair-default-light.json",
         "data/colorschemes/minflair-default.json",
         "data/keybindings.json",
+        "data/presets/minflair-dark.json",
         "data/presets/minflair-default.json",
+        "data/presets/minflair-light.json",
         "data/settings/minflair-settings.json",
         "data/upstream/contributions.json",
         "data/upstream/divergence.json",
@@ -3908,7 +3926,7 @@
       ]
     },
     "launcher/minflair-launcher": {
-      "bytes": 315455,
+      "bytes": 316136,
       "files": [
         "qml/Core/Components/GhostEmptyState.qml",
         "qml/Core/Components/SvgIcon.qml",
@@ -3967,7 +3985,7 @@
       ]
     },
     "lockscreen/minflair-lockscreen": {
-      "bytes": 274508,
+      "bytes": 275189,
       "files": [
         "qml/Core/Components/SvgIcon.qml",
         "qml/Core/Components/ThemedShadow.qml",
@@ -4010,7 +4028,7 @@
       ]
     },
     "notification/minflair-notifications": {
-      "bytes": 245092,
+      "bytes": 245773,
       "files": [
         "qml/Core/Components/SvgIcon.qml",
         "qml/Core/Components/ThemedShadow.qml",
@@ -4049,7 +4067,7 @@
       ]
     },
     "osd/minflair-osd": {
-      "bytes": 239392,
+      "bytes": 240073,
       "files": [
         "qml/Core/Components/SvgIcon.qml",
         "qml/Core/Components/ThemedShadow.qml",
@@ -4083,7 +4101,7 @@
       ]
     },
     "powerMenu/minflair-powermenu": {
-      "bytes": 276953,
+      "bytes": 277634,
       "files": [
         "qml/Core/Components/ActionMenu.qml",
         "qml/Core/Components/SvgIcon.qml",
@@ -4132,14 +4150,26 @@
         "qml/components/powerMenu/minflair-powermenu/PowerMenuWindow.qml"
       ]
     },
+    "preset/minflair-dark": {
+      "bytes": 117319,
+      "files": [
+        "data/presets/minflair-dark.json"
+      ]
+    },
     "preset/minflair-default": {
-      "bytes": 116470,
+      "bytes": 117151,
       "files": [
         "data/presets/minflair-default.json"
       ]
     },
+    "preset/minflair-light": {
+      "bytes": 117326,
+      "files": [
+        "data/presets/minflair-light.json"
+      ]
+    },
     "recording/minflair-recording": {
-      "bytes": 239864,
+      "bytes": 240545,
       "files": [
         "qml/Core/Components/ThemedShadow.qml",
         "qml/Core/Components/ThemedText.qml",
@@ -4174,13 +4204,13 @@
       ]
     },
     "settings/minflair-settings": {
-      "bytes": 121077,
+      "bytes": 121758,
       "files": [
         "data/settings/minflair-settings.json"
       ]
     },
     "sidebar/minflair-controlcenter": {
-      "bytes": 333507,
+      "bytes": 334188,
       "files": [
         "qml/Core/Components/Card.qml",
         "qml/Core/Components/SettingRowTemplate.qml",
@@ -4238,7 +4268,7 @@
       ]
     },
     "wallpaperPicker/minflair-wallpaperselector": {
-      "bytes": 294387,
+      "bytes": 295068,
       "files": [
         "qml/Core/Components/GhostEmptyState.qml",
         "qml/Core/Components/SvgIcon.qml",
@@ -4411,12 +4441,72 @@
               "sidebar": "minflair-controlcenter",
               "wallpaperPicker": "minflair-wallpaperselector"
             },
+            "settings": {},
+            "system": {
+              "colorscheme": "minflair-default",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "outline"
+              }
+            }
+          },
+          "description": "The Default theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/minflair-dark.json",
+          "id": "minflair-dark",
+          "name": "Default"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "minflair",
+              "cheatsheet": "minflair-keybindscheatsheet",
+              "clipboard": "minflair-clipboard",
+              "launcher": "minflair-launcher",
+              "lockscreen": "minflair-lockscreen",
+              "notification": "minflair-notifications",
+              "osd": "minflair-osd",
+              "powerMenu": "minflair-powermenu",
+              "recording": "minflair-recording",
+              "sidebar": "minflair-controlcenter",
+              "wallpaperPicker": "minflair-wallpaperselector"
+            },
             "settings": {}
           },
           "description": "The complete Minflair desktop: its bar with every Minflair part selected.",
           "file": "data/presets/minflair-default.json",
           "id": "minflair-default",
           "name": "Minflair"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "minflair",
+              "cheatsheet": "minflair-keybindscheatsheet",
+              "clipboard": "minflair-clipboard",
+              "launcher": "minflair-launcher",
+              "lockscreen": "minflair-lockscreen",
+              "notification": "minflair-notifications",
+              "osd": "minflair-osd",
+              "powerMenu": "minflair-powermenu",
+              "recording": "minflair-recording",
+              "sidebar": "minflair-controlcenter",
+              "wallpaperPicker": "minflair-wallpaperselector"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "minflair-default-light",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "outline"
+              }
+            }
+          },
+          "description": "The Default Light theme in light mode: its colours across the desktop.",
+          "file": "data/presets/minflair-light.json",
+          "id": "minflair-light",
+          "name": "Default Light"
         }
       ],
       "recording": [
@@ -4795,5 +4885,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

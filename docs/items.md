@@ -55,6 +55,28 @@ Anything else fails the build. So do symlinks, special files, compiled executabl
 | `reason` | shown when a gate blocks |
 | `qmlModules` | exact system QML module URIs imported beyond the platform list, for example `org.kde.syntaxhighlighting`; never `qs` |
 
+`[[fonts]]` (optional, repeatable) declares a font family Ryoku installs for the user
+with the item, so the fonts a preset's `system` block names resolve:
+
+```toml
+[[fonts]]
+family = "Roboto Condensed"                     # the family fc-match resolves once installed
+files = ["data/fonts/RobotoCondensed-wght.ttf"]  # .ttf or .otf item files
+license = "OFL-1.1"                             # OFL-1.1, Apache-2.0 or MIT
+licenseFile = "data/fonts/OFL-RobotoCondensed.txt"
+```
+
+The build checks that every file is a real TrueType or OpenType font, that the
+licence file exists, and that `NOTICE` or `PROVENANCE.txt` names the family and its
+licence file; record each file's source and checksum in `PROVENANCE.txt`. The font
+and licence files install with the `bar` and `desktop` parts, like a
+`settingsWindow`, because applying a preset's theme needs the bar; a part installed
+alone (a colour scheme, a widget set) carries none. The manifest carries the rows as
+`shell.fonts`. Ryoku copies the files present to
+`~/.local/share/fonts/ryostore/<item>/`, refreshes fontconfig, and removes them with
+the item; a family whose files are not installed is skipped with a note. Ship only
+the weights the item needs; a variable font covers every weight in one file.
+
 ## Shell fields
 
 All items require `[shell]`:
@@ -64,6 +86,7 @@ All items require `[shell]`:
 | `entry` | the Scene, under `qml/` (normally `qml/Scene.qml`) |
 | `barEntry` | optional separate bar entry under `qml/`; then `entry` contains only full-subshell extras |
 | `subshellOwns` | optional owned surfaces belonging to full-subshell extras; requires `barEntry` |
+| `settingsWindow` | optional: the item's own settings window, a QML root under `qml/` that Super+. opens while the item is the active subshell; separate from `entry` and `barEntry`. It installs with the bar and the full desktop. See [shells.md](shells.md#settings) |
 | `componentsOnly` | `true` when the package supplies independent components without a full desktop preset; requires `standaloneBar`, excludes `barEntry`, `subshellOwns`, `preset` and subshell-only settings |
 | `standaloneBar` | opt into Appearance > Bar after the bar works independently |
 | `barWindowManager`, `barPaths` | optional compositor gate on the bar and `entry` (the full desktop), with the files only they reach; see [Compositor gates on parts](#compositor-gates-on-parts) |
@@ -140,8 +163,8 @@ declares it or part gates, never both.
 folders, and a glob naming a folder covers every file under it. The build allows
 the gate's compositor calls in the files they match. Each glob must match a file
 and may not match a file an ungated part declares (its `entry`, `preview`,
-`widget`, `options` or `roster`; the bar's `entry` and `barEntry` while the bar is
-ungated). Files that gated and ungated parts both load, such as a compositor
+`widget`, `options` or `roster`; the bar's `entry`, `barEntry` and `settingsWindow`
+while the bar is ungated). Files that gated and ungated parts both load, such as a compositor
 service that does nothing on another compositor, go in `[shell]
 sharedCompositorPaths`; the build allows calls of every gated compositor there,
 and needs at least one gated part. The manifest carries `windowManager`, `paths`,
@@ -170,9 +193,9 @@ desktop widgets or lock screen without the rest. A part key names one unit:
 
 | Key | Part |
 |---|---|
-| `bar` | the bar: `[shell] barEntry`, or `entry` with `standaloneBar = true` |
+| `bar` | the bar: `[shell] barEntry`, or `entry` with `standaloneBar = true`, `[shell] settingsWindow` and the `[[fonts]]` files, with what they reach |
 | `<kind>/<id>` | one contribution row, for example `desktopWidgets/tansu-widgets` or `lockscreen/oxta-lock` |
-| `desktop` | the full desktop: every file in the item |
+| `desktop` | the full desktop: every file in the item, `settingsWindow` included |
 
 Keep each part's entry in its own folder so its closure stays small and easy to
 read: `qml/components/<kind>/<id>/Main.qml` for a contribution
@@ -255,7 +278,13 @@ in title case), `description`, `preview`, `screenshots`, `options`,
 A data contribution names a JSON `file` under `data/`. The build checks its shape
 and the manifest carries the parsed content inline as `data`.
 
-- **`preset`** (`data/presets/<id>.json`): `{"components": {"<kind>": "<id>"}, "settings": {"<dotted key>": value}}`. A component selection names one of this item's own contributions, this item's id for `bar` (with `standaloneBar = true`), or `""` for Ryoku's own. Settings keys are dotted `shell.json` keys. Palette, light/dark and design keys (`theme.*`, `themePalette`) and selection keys (`designs.*`, `barStyle`, `subshell`, `dock.design`) are rejected; selections go under `components`. The preset with id `<item>-default` is the complete subshell: applying the subshell applies it. Only that id may end in `-default`, and component-only items have none.
+- **`preset`** (`data/presets/<id>.json`, schema [`schema/preset.schema.json`](../schema/preset.schema.json)): `{"components": {"<kind>": "<id>"}, "settings": {"<dotted key>": value}, "system": {...}}`. A component selection names one of this item's own contributions, this item's id for `bar` (with `standaloneBar = true`), or `""` for Ryoku's own. Settings keys are dotted `shell.json` keys. Palette, light/dark and design keys (`theme.*`, `themePalette`) and selection keys (`designs.*`, `barStyle`, `subshell`, `dock.design`) are rejected; selections go under `components`. The preset with id `<item>-default` is the complete subshell: applying the subshell applies it. Only that id may end in `-default`, and component-only items have none.
+  The optional `system` block holds what the upstream theme changes outside the shell; every key is optional and unknown keys are refused:
+  - `windows`: `gapsIn`, `gapsOut`, `rounding`, `borderSize` (whole numbers), `activeBorder`, `inactiveBorder`, `shadow` (`enabled`, `range`, `opacity` 0 to 1, `color`) and `blur` (`enabled`, `size`, `passes`). Colours are Ryoku palette roles (`primary`, `secondary`, `tertiary`, `surface`, `surfaceVariant`, `outline`, `shadow`, `error`), resolved from the live palette, or `#rrggbb`.
+  - `fonts`: `ui`, `mono` (family names) and `uiSize`, `monoSize`. A family is applied when fontconfig resolves it; ship the families the theme needs under [`[[fonts]]`](#common-fields) so they are installed with the item.
+  - `mode`: `dark`, `light` or `oled` (dark plus Ryoku's true-black option).
+  - `colorscheme`: the id of a `colorscheme` this item provides.
+  - `wallpaper`: an item file under `data/wallpapers/`.
 - **`colorscheme`** (`data/colorschemes/<id>.json`): a Noctalia scheme, `{"dark": {...}, "light": {...}}` with at least one block. Each block needs `mPrimary`, `mSurface` and `mOnSurface`, may set `mOnPrimary`, `mSecondary`, `mOnSecondary`, `mTertiary`, `mOnTertiary`, `mError`, `mOnError`, `mSurfaceVariant`, `mOnSurfaceVariant`, `mOutline` and `mShadow` as `#rrggbb`, and may carry an ignored `terminal` object. Installing the item copies it into the colour-scheme library.
 - **`settings`** (`data/settings/<id>.json`, or an embedded `entry` page instead of `file`): `{"schema": 1, "store": "item" | "shell", "prefix": "...", "pages": [...]}`. `store = "item"` keeps values in `~/.config/ryoku/subshells/<item>/settings.json`; `store = "shell"` needs a dotted `prefix` and writes `shell.json` `<prefix>.<key>` through the daemon. Each page has `id`, `title`, optional `icon`, optional `sections` (names or `{id, title}` objects) and `rows`. Each row has `id`, `label`, `control`, `key`, optional `section` and `default`. `control` is one of `toggle`, `segmented`, `slider`, `stepper`, `picker`, `text`, `path` or `chord`; `color` is refused, because colours come from the Settings palette. `segmented` and `picker` need `options` (values or `{value, label}`), `slider` and `stepper` need `min` < `max`, and a `default` must fit its control.
 

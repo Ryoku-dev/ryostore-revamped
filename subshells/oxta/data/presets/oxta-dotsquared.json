@@ -10,7 +10,8 @@
     "osd": "oxta-osd",
     "sidebar": "oxta-widgets",
     "lockscreen": "oxta-lockscreen",
-    "wallpaperPicker": "oxta-wallpapers"
+    "wallpaperPicker": "oxta-wallpapers",
+    "recording": "oxta-recording"
   },
   "settings": {
     "oxta.bar.position": "top",
@@ -78,9 +79,9 @@
     "oxta.performance.dashboardPersistTabs": false,
     "oxta.performance.dashboardMaxPersistentTabs": 2,
     "oxta.theme.roundness": 0,
-    "oxta.theme.font": "Terminus",
+    "oxta.theme.font": "Terminus (TTF)",
     "oxta.theme.fontSize": 8,
-    "oxta.theme.monoFont": "Terminus",
+    "oxta.theme.monoFont": "Terminus (TTF)",
     "oxta.theme.monoFontSize": 8,
     "oxta.theme.tintIcons": false,
     "oxta.theme.enableCorners": true,
@@ -536,5 +537,33 @@
     "oxta.workspaces.alwaysShowNumbers": true,
     "oxta.workspaces.showNumbers": true,
     "oxta.workspaces.dynamic": false
+  },
+  "system": {
+    "windows": {
+      "gapsIn": 2,
+      "gapsOut": 4,
+      "rounding": 0,
+      "borderSize": 2,
+      "activeBorder": "primary",
+      "inactiveBorder": "surfaceVariant",
+      "shadow": {
+        "enabled": true,
+        "range": 0,
+        "opacity": 0.5,
+        "color": "shadow"
+      },
+      "blur": {
+        "enabled": true,
+        "size": 4,
+        "passes": 2
+      }
+    },
+    "fonts": {
+      "ui": "Terminus (TTF)",
+      "uiSize": 8,
+      "mono": "Terminus (TTF)",
+      "monoSize": 8
+    },
+    "mode": "dark"
   }
 }

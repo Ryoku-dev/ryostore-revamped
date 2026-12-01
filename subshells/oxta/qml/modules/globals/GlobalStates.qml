@@ -14,8 +14,8 @@ import "../../config"
 // - the screenshot, recording and mirror tool flags start Ryoku Capture,
 //   Recorder and Camera rather than Ambxst's own windows;
 // - the assistant opens Ryoku Ask;
-// - theme, shell and compositor edit snapshots are bookkeeping only, because
-//   Hub writes each setting as it changes.
+// - the theme and shell edit snapshots are upstream's, over Config's seam;
+//   the compositor ones are bookkeeping only (Ryoku owns compositor config).
 Singleton {
     id: root
 
@@ -172,8 +172,10 @@ Singleton {
         screenshotToolVisible = false;
     }
 
+    // With 0xta's recording part selected, the 0xta bar opens Ambxst's own
+    // record tool for this flag; otherwise Ryoku Capture picks the target.
     onScreenRecordToolVisibleChanged: {
-        if (!screenRecordToolVisible)
+        if (!screenRecordToolVisible || OxtaDesktop.mine("recording"))
             return;
         ScreenRecorder.handOff();
         screenRecordToolVisible = false;
@@ -189,27 +191,184 @@ Singleton {
         function onActiveChanged() { root.mirrorWindowVisible = Ryoku.Camera.active; }
     }
 
-    // Settings open in Hub.
-    onSettingsWindowVisibleChanged: {
-        if (!settingsWindowVisible)
-            return;
-        RyokuUi.Bus.run("hub open");
-        settingsWindowVisible = false;
-    }
-
-    // Edit snapshots: Hub writes each setting as it changes, so there is
-    // nothing to apply or roll back; the flags keep upstream's API.
+    // ═══════════════════════════════════════════════════════════════
+    // SETTINGS WINDOW EDITS (upstream's snapshots)
+    // ═══════════════════════════════════════════════════════════════
+    // The settings window edits Config live; the first edit snapshots the
+    // domain and pauses Config's writes, Apply writes the domain through
+    // Config's seam (shell.json under "oxta."), Discard restores the snapshot.
     property bool themeHasChanges: false
     property var themeSnapshot: null
-    function markThemeChanged() { themeHasChanges = true; }
-    function applyThemeChanges() { themeHasChanges = false; themeSnapshot = null; }
-    function discardThemeChanges() { themeHasChanges = false; themeSnapshot = null; }
+
+    // Get SR variant names dynamically from Config.theme
+    function _getSrVariantNames() {
+        var names = [];
+        for (var key in Config.theme) {
+            if (key.startsWith("sr") && Config.theme[key] && typeof Config.theme[key] === "object")
+                names.push(key);
+        }
+        return names;
+    }
+
+    // lightMode and oledMode are Ryoku's (Settings), so they are not snapshotted.
+    readonly property var _simpleThemeProps: [
+        "roundness", "font", "fontSize", "monoFont", "monoFontSize",
+        "tintIcons", "enableCorners", "animDuration",
+        "shadowOpacity", "shadowColor", "shadowXOffset", "shadowYOffset", "shadowBlur"
+    ]
+    readonly property var _srVariantProps: [
+        "gradientType", "gradientAngle", "gradientCenterX", "gradientCenterY",
+        "halftoneDotMin", "halftoneDotMax", "halftoneStart", "halftoneEnd",
+        "halftoneDotColor", "halftoneBackgroundColor", "itemColor", "opacity"
+    ]
+
+    // Deep copy a single SR variant
+    function _copySrVariant(src) {
+        var copy = {};
+        for (var i = 0; i < _srVariantProps.length; i++) {
+            if (src[_srVariantProps[i]] !== undefined)
+                copy[_srVariantProps[i]] = src[_srVariantProps[i]];
+        }
+        copy.gradient = src.gradient !== undefined ? JSON.parse(JSON.stringify(src.gradient)) : [];
+        copy.border = src.border !== undefined ? JSON.parse(JSON.stringify(src.border)) : [];
+        return copy;
+    }
+
+    // Restore a single SR variant from source to destination
+    function _restoreSrVariant(src, dest) {
+        for (var i = 0; i < _srVariantProps.length; i++) {
+            if (src[_srVariantProps[i]] !== undefined)
+                dest[_srVariantProps[i]] = src[_srVariantProps[i]];
+        }
+        if (src.gradient !== undefined)
+            dest.gradient = JSON.parse(JSON.stringify(src.gradient));
+        if (src.border !== undefined)
+            dest.border = JSON.parse(JSON.stringify(src.border));
+    }
+
+    function createThemeSnapshot() {
+        var snapshot = {};
+        var theme = Config.theme;
+        for (var i = 0; i < _simpleThemeProps.length; i++)
+            snapshot[_simpleThemeProps[i]] = theme[_simpleThemeProps[i]];
+        var srVariantNames = _getSrVariantNames();
+        for (var j = 0; j < srVariantNames.length; j++)
+            snapshot[srVariantNames[j]] = _copySrVariant(theme[srVariantNames[j]]);
+        return snapshot;
+    }
+
+    function restoreThemeSnapshot(snapshot) {
+        if (!snapshot)
+            return;
+        var theme = Config.theme;
+        for (var i = 0; i < _simpleThemeProps.length; i++)
+            theme[_simpleThemeProps[i]] = snapshot[_simpleThemeProps[i]];
+        var srVariantNames = _getSrVariantNames();
+        for (var j = 0; j < srVariantNames.length; j++) {
+            if (snapshot[srVariantNames[j]])
+                _restoreSrVariant(snapshot[srVariantNames[j]], theme[srVariantNames[j]]);
+        }
+    }
+
+    function markThemeChanged() {
+        // Take a snapshot before the first change
+        if (!themeHasChanges) {
+            themeSnapshot = createThemeSnapshot();
+            Config.pauseAutoSave = true;
+        }
+        themeHasChanges = true;
+    }
+
+    function applyThemeChanges() {
+        if (!themeHasChanges)
+            return;
+        Config.pauseAutoSave = false;
+        Config.saveTheme();
+        Config.pauseAutoSave = shellHasChanges;
+        themeHasChanges = false;
+        themeSnapshot = null;
+    }
+
+    function discardThemeChanges() {
+        if (!themeHasChanges || !themeSnapshot)
+            return;
+        restoreThemeSnapshot(themeSnapshot);
+        themeHasChanges = false;
+        themeSnapshot = null;
+        Config.pauseAutoSave = shellHasChanges;
+    }
 
     property bool shellHasChanges: false
     property var shellSnapshot: null
-    function markShellChanged() { shellHasChanges = true; }
-    function applyShellChanges() { shellHasChanges = false; shellSnapshot = null; }
-    function discardShellChanges() { shellHasChanges = false; shellSnapshot = null; }
+
+    // Shell config sections and their properties (the desktop grid and
+    // Ryoku-owned system keys are not carried)
+    readonly property var _shellSections: {
+        "bar": ["position", "launcherIcon", "launcherIconTint", "launcherIconFullTint", "launcherIconSize", "enableFirefoxPlayer", "screenList", "frameEnabled", "frameThickness", "pinnedOnStartup", "hoverToReveal", "hoverRegionHeight", "showPinButton", "availableOnFullscreen", "pillStyle", "use12hFormat", "containBar", "keepBarShadow", "keepBarBorder"],
+        "notch": ["theme", "position", "hoverRegionHeight", "hoverToReveal", "keepHidden"],
+        "workspaces": ["shown", "showAppIcons", "alwaysShowNumbers", "showNumbers", "dynamic"],
+        "overview": ["rows", "columns", "scale", "workspaceSpacing"],
+        "dock": ["enabled", "theme", "position", "height", "iconSize", "spacing", "margin", "hoverRegionHeight", "pinnedOnStartup", "hoverToReveal", "availableOnFullscreen", "showRunningIndicators", "showPinButton", "showOverviewButton", "screenList", "keepHidden"],
+        "lockscreen": ["position"]
+    }
+
+    function createShellSnapshot() {
+        var snapshot = {};
+        for (var section in _shellSections) {
+            var props = _shellSections[section];
+            snapshot[section] = {};
+            for (var j = 0; j < props.length; j++) {
+                var val = Config[section][props[j]];
+                snapshot[section][props[j]] = (typeof val === "object" && val !== null) ? JSON.parse(JSON.stringify(val)) : val;
+            }
+        }
+        return snapshot;
+    }
+
+    function restoreShellSnapshot(snapshot) {
+        if (!snapshot)
+            return;
+        for (var section in _shellSections) {
+            var props = _shellSections[section];
+            for (var j = 0; j < props.length; j++) {
+                var val = snapshot[section][props[j]];
+                Config[section][props[j]] = (typeof val === "object" && val !== null) ? JSON.parse(JSON.stringify(val)) : val;
+            }
+        }
+    }
+
+    function markShellChanged() {
+        // Take a snapshot before the first change
+        if (!shellHasChanges) {
+            shellSnapshot = createShellSnapshot();
+            Config.pauseAutoSave = true;
+        }
+        shellHasChanges = true;
+    }
+
+    function applyShellChanges() {
+        if (!shellHasChanges)
+            return;
+        Config.pauseAutoSave = false;
+        Config.saveBar();
+        Config.saveNotch();
+        Config.saveWorkspaces();
+        Config.saveOverview();
+        Config.saveDock();
+        Config.saveLockscreen();
+        Config.pauseAutoSave = themeHasChanges;
+        shellHasChanges = false;
+        shellSnapshot = null;
+    }
+
+    function discardShellChanges() {
+        if (!shellHasChanges || !shellSnapshot)
+            return;
+        restoreShellSnapshot(shellSnapshot);
+        shellHasChanges = false;
+        shellSnapshot = null;
+        Config.pauseAutoSave = themeHasChanges;
+    }
 
     property bool compositorHasChanges: false
     property var compositorSnapshot: null

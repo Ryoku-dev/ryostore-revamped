@@ -303,13 +303,6 @@
       "reason": "Alarm and timer check: 1 s, 33 ms only while the stopwatch tab is shown; alarms and timers must ring while the Clock window is closed. No process."
     },
     {
-      "item": "subshells/gokko",
-      "check": "timer",
-      "file": "qml/macshell/MacBar.qml",
-      "key": "Timer@24",
-      "reason": "1 s elapsed-time count of a screen recording; runs only while the wf-recorder process runs (recRun) and must keep counting while the bar is hidden. No process."
-    },
-    {
       "item": "subshells/ii-p3drovfx",
       "check": "timer",
       "file": "qml/modules/common/panels/lock/LockScreen.qml",

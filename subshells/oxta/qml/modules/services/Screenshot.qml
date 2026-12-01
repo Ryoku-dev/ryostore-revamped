@@ -3,6 +3,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import shell.services as Ryoku
+import Ryoku.Ui.Singletons as RyokuUi
 
 /**
  * Ryoku adapter for Ambxst's Screenshot service. Upstream froze every output
@@ -44,5 +45,24 @@ Singleton {
 
     function pickColor() {
         Quickshell.execDetached(["ryoku-cmd-color-picker"]);
+    }
+
+    signal windowListReady(var windows)
+    signal monitorsListReady(var monitors)
+
+    // Ambxst's record tool offsets a region by the focused monitor and lets a
+    // click pick a window. Upstream read both from the daemon; here they come
+    // from Ryoku's Wm facade (AxctlService): the windows on each monitor's
+    // active workspace, in layout coordinates, when the compositor reports
+    // window geometry (none otherwise, so no box is drawn in the wrong place).
+    function fetchWindows() {
+        const monitors = AxctlService.monitors.values || [];
+        const active = monitors.map(m => m.activeWorkspace ? m.activeWorkspace.identity : "").filter(id => id !== "");
+        const windows = RyokuUi.Wm.caps.windowGeometry !== true ? [] : (AxctlService.clients.values || []).filter(c =>
+            !c.hidden && c.size[0] > 0 && c.size[1] > 0 && active.indexOf(c.workspace.identity) !== -1);
+        Qt.callLater(() => {
+            root.monitorsListReady(monitors);
+            root.windowListReady(windows);
+        });
     }
 }

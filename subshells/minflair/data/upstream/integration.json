@@ -190,6 +190,32 @@
       "from": "config/quickshell/Core/Theme.qml"
     },
     {
+      "extractor": "scheme-presets",
+      "schemes": "minflair-theme",
+      "from": "config/quickshell/Core/Theme.qml",
+      "rename": {
+        "Default": "dark",
+        "Default Light": "light"
+      },
+      "windows": {
+        "activeBorder": "primary",
+        "inactiveBorder": "outline"
+      },
+      "components": {
+        "bar": "minflair",
+        "cheatsheet": "minflair-keybindscheatsheet",
+        "clipboard": "minflair-clipboard",
+        "launcher": "minflair-launcher",
+        "lockscreen": "minflair-lockscreen",
+        "notification": "minflair-notifications",
+        "osd": "minflair-osd",
+        "powerMenu": "minflair-powermenu",
+        "recording": "minflair-recording",
+        "sidebar": "minflair-controlcenter",
+        "wallpaperPicker": "minflair-wallpaperselector"
+      }
+    },
+    {
       "extractor": "component-folders",
       "from": "config/quickshell/Modules",
       "folders": {

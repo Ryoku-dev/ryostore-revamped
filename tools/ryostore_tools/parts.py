@@ -488,11 +488,14 @@ def plan(
     desktop_only: list[str],
     includes: dict[tuple[str, str], list[str]],
     excludes: dict[tuple[str, str], list[str]],
+    bar_files: Iterable[str] = (),
 ) -> Plan:
     """Every part of one item. `includes` and `excludes` map (kind, row id) to that row's
     globs. `desktop_only` globs, and a part's own `exclude` globs, name files the part's
     code names but never loads (a settings window's pages a registry lists): its string
-    literals are not followed to them and its unresolved loads are not taken to reach them."""
+    literals are not followed to them and its unresolved loads are not taken to reach them.
+    `bar_files` install with the bar and the full desktop (the item's [[fonts]] files: a
+    preset's theme apply needs the bar)."""
     closure = Closure(item_dir, files, shell["modules"])
     desktop = frozenset(glob_files(files, desktop_only))
     fixed = {path for path in CORE_FILES if path in closure.files}
@@ -512,7 +515,10 @@ def plan(
     parts: dict[str, Part] = {}
     bar = shell.get("barEntry") or (shell["entry"] if shell.get("standaloneBar") else "")
     if bar:
-        parts["bar"] = part("bar", item_name, [bar, *glob_files(files, bar_include)], desktop | set(glob_files(files, bar_exclude)))
+        # the item's own settings window (Super+.) opens from the bar as well as the full desktop,
+        # and a preset's fonts install where its theme can be applied
+        seeds = [bar, *([shell["settingsWindow"]] if shell.get("settingsWindow") else []), *bar_files, *glob_files(files, bar_include)]
+        parts["bar"] = part("bar", item_name, seeds, desktop | set(glob_files(files, bar_exclude)))
     for kind, rows in sorted(shell["provides"].items()):
         widgets = KIND_FAMILIES.get(kind) == "widgets"
         for row in rows:

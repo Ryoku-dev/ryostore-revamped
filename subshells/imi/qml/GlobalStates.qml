@@ -1791,9 +1791,19 @@ Singleton {
         onPressed: root.toggleVideoEditor()
     }
 
-    // Floating Recording Toolbar
+    // Floating Recording Toolbar. Imi ships no toolbar of its own: opening it (the
+    // `recordingToolbar` IPC target, the global shortcut) opens Ryoku's capture card
+    // (`ryoku-shell screenshot`, Super+S) instead, which records through Ryoku's Recorder.
     property bool recordingToolbarOpen: false
     property bool recordingToolbarOptionsOpen: false
+    onRecordingToolbarOpenChanged: {
+        if (!root.recordingToolbarOpen)
+            return;
+        root.recordingToolbarOpen = false;
+        root.recordingToolbarOptionsOpen = false;
+        root.recordingToolbarSection = "";
+        Quickshell.execDetached(["ryoku-shell", "screenshot"]);
+    }
 
     function openRecordingToolbar() {
         root.recordingToolbarOpen = true;
@@ -1832,6 +1842,7 @@ Singleton {
 
     function startRegionRecording(sound) {
         root.recordRegionRequested(!!sound);
+        Quickshell.execDetached([Directories.recordScriptPath, "--force-record", "--region"].concat(sound ? ["--sound"] : []));
     }
 
     IpcHandler {

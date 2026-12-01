@@ -237,6 +237,11 @@
     {
       "reason": "Ryoku-written qmldir declaring the GlobalStates singleton for the relative imports.",
       "target": "qml/end4pc/qmldir"
+    },
+    {
+      "reason": "Ryoku's Recorder keeps the capture: upstream's record.sh command line (toggle, --fullscreen, --region, --sound, --mic) becomes ryoku-shell record calls.",
+      "replaces": "scripts/videos/record.sh",
+      "target": "qml/end4pc/scripts/videos/record.sh"
     }
   ],
   "bindingSources": [],
@@ -252,6 +257,25 @@
     {
       "extractor": "ii-named-schemes",
       "from": "scripts/colors/schemes/*.json"
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "ii-named-schemes",
+      "from": "scripts/colors/schemes/*.json",
+      "components": {
+        "bar": "end-4-pc",
+        "clipboard": "end-4-pc-clipboard",
+        "dock": "end-4-pc-dock",
+        "launcher": "end-4-pc-overview",
+        "lockscreen": "end-4-pc-lock",
+        "notification": "end-4-pc-notificationpopup",
+        "osd": "end-4-pc-onscreendisplay",
+        "overview": "end-4-pc-overview",
+        "polkit": "end-4-pc-polkit",
+        "powerMenu": "end-4-pc-sessionscreen",
+        "sidebar": "end-4-pc-sidebarright",
+        "wallpaperPicker": "end-4-pc-wallpaperselector"
+      }
     },
     {
       "extractor": "component-folders",
@@ -343,7 +367,6 @@
     "scripts/presets.sh": "Presets rewrite ~/.config/illogical-impulse and run the matugen wallpaper theming; Ryoku presets are Hub preset rows.",
     "scripts/system-appearance.sh": "System appearance writer; Ryoku owns system theming.",
     "scripts/theming/**": "GTK, icon and cursor theming; Ryoku owns system theming.",
-    "scripts/videos/**": "Screen recording is Ryoku's Recorder.",
     "scripts/wallpapers/**": "Live wallpaper streaming; Ryogami owns the wallpaper.",
     "services/hyprlandAntiFlashbangShader/**": "A Hyprland screen shader; Ryoku owns compositor decoration.",
     "shell.qml": "Ryoku loads the item through its own bar, extras and component entries.",

@@ -12,7 +12,8 @@
     "powerMenu": "ii-p3drovfx-session",
     "wallpaperPicker": "ii-p3drovfx-wallpapers",
     "polkit": "ii-p3drovfx-polkit",
-    "lockscreen": "ii-p3drovfx-lock"
+    "lockscreen": "ii-p3drovfx-lock",
+    "recording": "ii-p3drovfx-recording"
   },
   "settings": {}
 }

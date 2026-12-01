@@ -14,11 +14,11 @@ Scope {
     PanelClaim {
         name: "bar"
         path: "modules/ii/bar/Bar.qml"
-        active: !BarPlacement.vertical
+        active: PanelHost.booted && !BarPlacement.vertical
     }
     PanelClaim {
         name: "verticalBar"
         path: "modules/ii/verticalBar/VerticalBar.qml"
-        active: BarPlacement.vertical
+        active: PanelHost.booted && BarPlacement.vertical
     }
 }

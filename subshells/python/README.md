@@ -41,9 +41,14 @@ them:
 A wrapper stands down while the part of the complete subshell that already
 draws it is running (the bar's Popouts and popup window, the Scene's prompt),
 so selecting everything still draws each surface once. Serpantinum's themes
-(`qml/assets/themes`) become colour schemes. Serpantinum's clipboard, wallpaper
-picker and lock screen are not ported yet; the upstream bot lists them as
-component candidates.
+(`qml/assets/themes`) become colour schemes, and each theme is also a preset,
+`python-<theme>` (`python-mocha`, `python-latte`, ...): the parts of
+`python-default` plus the theme's colour scheme in the theme's light or dark
+(light when its `base` colour is light). Serpantinum's themes change colours
+only; fonts are a separate Serpantinum setting and no theme carries a
+wallpaper. Matugen (wallpaper colours) and the empty Nightfox file give no
+scheme. Serpantinum's clipboard, wallpaper picker and lock screen are not
+ported yet; the upstream bot lists them as component candidates.
 
 `Scene.qml` owns only full-subshell extras: the policy prompt and optional quick
 action rail. `components/bar/python/Main.qml` owns the bars, notifications, OSD and bar popouts.

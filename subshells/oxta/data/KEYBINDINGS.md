@@ -10,16 +10,17 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+V | ryoku-shell clipboard | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+COMMA | ryoku-shell hub open | platform | Owned by Ryoku; do not register or replace it in a subshell. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER | ryoku-shell launcher | excluded | Ambxst opens the launcher on a Super tap; Ryoku&#x27;s launcher route is Super+Space, which opens 0xta&#x27;s launcher when it is selected. No tap bind is installed. |
 | SUPER+SPACE | ryoku-shell launcher | platform | Ryoku&#x27;s launcher route; reaches 0xta&#x27;s launcher when it is selected. |
 | SUPER+D | ryoku-shell quicksettings | ported | Dashboard maps to the sidebar (control menu) route, which opens 0xta&#x27;s widgets when selected. Add the chord in Settings &gt; Windows &gt; Keyboard shortcuts. |
 | SUPER+A | ryoku-shell ask | ported | Ryoku Ask replaces Ambxst&#x27;s AI assistant. |
 | SUPER+V | ryoku-shell clipboard | platform | Ambxst&#x27;s clipboard chord is Ryoku&#x27;s clipboard route; it opens 0xta&#x27;s clipboard when selected. |
-| SUPER+PERIOD | not ported | excluded | Emoji is a launcher mode; Ryoku&#x27;s launcher route takes no mode argument yet. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Ambxst&#x27;s emoji chord is Ryoku&#x27;s subshell settings route, which opens 0xta&#x27;s settings while 0xta is in use; emoji is a launcher mode Ryoku&#x27;s launcher route does not take yet. |
 | SUPER+N | not ported | excluded | The notes mode writes files from QML and is not ported. |
 | SUPER+T | not ported | excluded | The tmux mode runs tmux from QML and is not ported. |
 | SUPER+W | ryogami wallpaper ui | platform | Ambxst bound wallpapers to Super+comma, which always opens Hub; remapped onto Ryoku&#x27;s wallpaper route, which opens 0xta&#x27;s picker when selected. |
-| SUPER+SHIFT+C | ryoku-shell hub open | ported | Settings open in Hub, which renders 0xta&#x27;s settings page. |
+| SUPER+SHIFT+C | ryoku-shell subshell-settings | ported | Ambxst&#x27;s settings window, through Ryoku&#x27;s subshell settings route (the same window Super+. and the dashboard&#x27;s gear open). |
 | SUPER+L | ryoku-shell lock | platform | Ryoku&#x27;s lock route; 0xta&#x27;s lock screen loads inside Ryoku&#x27;s lock process when selected. |
 | SUPER+TAB | ryoku-shell overview | platform | Ryoku&#x27;s overview route; opens 0xta&#x27;s overview when selected. |
 | dynamic / unnamed | ryoku-shell power | ported | Ambxst bound the power menu to Super+Escape, Ryoku&#x27;s control menu; it is reached with ryoku-shell power instead. Add a chord in Settings if wanted. |

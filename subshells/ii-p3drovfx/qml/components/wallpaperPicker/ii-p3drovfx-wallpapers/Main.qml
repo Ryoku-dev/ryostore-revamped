@@ -8,7 +8,7 @@ import "../../.."
 Scope {
     id: root
 
-    readonly property bool shown: GlobalStates.wallpaperSelectorOpen
+    readonly property bool shown: PanelHost.booted && GlobalStates.wallpaperSelectorOpen
 
     function show(mon) {
         if (root.shown)

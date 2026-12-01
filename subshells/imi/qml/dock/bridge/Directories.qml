@@ -59,9 +59,9 @@ Singleton {
     readonly property string notesAssetsDir: notesDir + "/assets"
     readonly property string notesLegacyBackupPath: notesPath + ".migrated"
     readonly property string notesLinkPreviewsCacheDir: cache + "/ryoku/link_previews"
-    // Ryoku's recorder CLI: bare toggle, --fullscreen and --region start a
-    // capture; pausing goes through Ryoku's Recorder service.
-    readonly property string recordScriptPath: "ryoku-cmd-record"
+    // The reference's record.sh command line on Ryoku's recorder (see
+    // scripts/videos/record.sh); the dock's own tools call the Recorder directly.
+    readonly property string recordScriptPath: root.scriptPath + "/videos/record.sh"
     readonly property string wallpaperSwitchScriptPath: StageDirs.Directories.wallpaperSwitchScriptPath
 
     readonly property string username: Quickshell.env("USER") || ""

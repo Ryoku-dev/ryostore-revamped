@@ -24,3 +24,8 @@ karuma-default preset and the karuma-settings descriptor for Ryoku Hub. The
 configuration moved from ~/.config/karuma/style.json to
 ~/.config/ryoku/subshells/karuma/settings.json by a one-time, no-clobber copy;
 style.json is left as it was.
+
+1.3.0 (2026-12-01) recording: the 写 indicator follows Ryoku's recorder
+(shell.services Recorder) and its click starts or stops a capture through it,
+instead of running and pgrep-ing gpu-screen-recorder. The bar draws the
+recording state itself, so it owns `recording` and Ryoku's island stays closed.

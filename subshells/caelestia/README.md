@@ -10,7 +10,7 @@ The previous catalogue paused downloads with the reason "Delisted due to issues 
 
 ## Parts on their own
 
-Applying the complete subshell applies the `caelestia-default` preset. It selects nothing beyond the Scene yet, because no Caelestia part is offered on its own. Every panel (OSD, notifications, session menu, sidebar, launcher) is a drawer of one frame window: it needs the frame's per-screen `ScreenState` and is drawn against the frame's shared background. The port's notification service also runs its own notification server instead of reading Ryoku's. These have to be repaired before a part can run outside the frame. `data/upstream/integration.json` maps the upstream module folders to their kinds, so the upstream bot lists them as component candidates.
+Applying the complete subshell applies the `caelestia-default` preset. Besides the Scene it selects the recording indicator, `caelestia-recording` (Caelestia Recorder Card): upstream's screen recorder card from the utilities drawer, standing in the bottom-right corner while a capture runs, with the REC pill, the recording time, pause and stop. It is the one Caelestia part offered on its own. Every other panel (OSD, notifications, session menu, sidebar, launcher) is a drawer of one frame window: it needs the frame's per-screen `ScreenState` and is drawn against the frame's shared background. The port's notification service also runs its own notification server instead of reading Ryoku's. These have to be repaired before a part can run outside the frame. `data/upstream/integration.json` maps the upstream module folders to their kinds, so the upstream bot lists them as component candidates.
 
 ## Open surfaces
 
@@ -39,7 +39,7 @@ Defaults are generated from the pinned plugin headers. Removing a stored key res
 ## Ryoku handoffs
 
 - Wallpaper controls call `ryogami wallpaper`.
-- Capture and recording call `ryoku-shell screenshot` and `ryoku-shell record`.
+- Capture calls `ryoku-shell screenshot`; the recorder card reads and drives Ryoku's Recorder (`ryoku-shell record`).
 - Lock and session controls use Ryoku's session services.
 - Keep Awake uses the shared `Flags.keepAwake` state.
 - Workspace and window actions use the neutral `Wm` facade.

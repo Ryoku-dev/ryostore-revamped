@@ -47,7 +47,8 @@ Item {
     property var btInfo: null
     property bool backlightPresent: false
     property int backlightPct: 0
-    property bool recording: false
+    // Ryoku's recorder holds every capture, wherever it was started.
+    readonly property bool recording: Shell.Recorder.active
     property bool keepAwake: false
     // Karuma's configuration hub (KarumaHub.qml), owned by the primary Scene.
     property bool hubOpen: false
@@ -500,13 +501,10 @@ Item {
     }
 
     function toggleRecording() {
-        if (root.recording) {
-            Spawn.run(["pkill", "-SIGINT", "-x", "gpu-screen-recorder"]);
-        } else {
-            Spawn.run(["sh", "-c",
-                "d=\"$HOME/Videos/Recordings\"; mkdir -p \"$d\"; exec gpu-screen-recorder -w screen -f 60 -a default_output -o \"$d/recording_$(date +%Y-%m-%d_%H-%M-%S).mp4\""]);
-        }
-        recRefresh.restart();
+        if (Shell.Recorder.active || Shell.Recorder.countingDown)
+            Shell.Recorder.stop();
+        else
+            Shell.Recorder.start(["--fullscreen", "--with-desktop-audio"]);
     }
 
     function statusAction(name, how, screenName) {
@@ -634,7 +632,6 @@ Item {
         if (root.isPrimary) {
             netProbe.running = true;
             btProbe.running = true;
-            recProbe.running = true;
             wifiProbe.running = true;
         }
     }
@@ -662,7 +659,6 @@ Item {
         if (root.isPrimary) {
             if (!netProbe.running) netProbe.running = true;
             if (!btProbe.running) btProbe.running = true;
-            if (!recProbe.running) recProbe.running = true;
             root.mediaPulse++;
         }
     }
@@ -700,13 +696,6 @@ Item {
         }
     }
 
-    Timer {
-        interval: 2000
-        running: root.isPrimary && !root.allBarsHidden
-        repeat: true
-        onTriggered: { if (!recProbe.running) recProbe.running = true; }
-    }
-
     Timer { id: btRefresh; interval: 700; onTriggered: { if (!btProbe.running) btProbe.running = true; } }
     Timer { id: wifiRefresh; interval: 900; onTriggered: root.refreshQuick() }
     Timer {
@@ -737,7 +726,6 @@ Item {
             }
         }
     }
-    Timer { id: recRefresh; interval: 900; onTriggered: { if (!recProbe.running) recProbe.running = true; } }
 
     // One line: kind <TAB> name <TAB> signal. Wi-Fi first, then wired.
     Process {
@@ -786,14 +774,6 @@ Item {
                 const dev = (f[1] || "").trim();
                 root.btInfo = { enabled: on, name: !on ? "Off" : (dev.length ? dev : "On"), connected: dev.length ? 1 : 0 };
             }
-        }
-    }
-
-    Process {
-        id: recProbe
-        command: ["sh", "-c", "pgrep -x gpu-screen-recorder >/dev/null && echo 1 || echo 0"]
-        stdout: StdioCollector {
-            onStreamFinished: root.recording = this.text.trim() === "1"
         }
     }
 

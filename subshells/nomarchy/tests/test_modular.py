@@ -12,7 +12,7 @@ class ModularContract(unittest.TestCase):
         self.assertTrue(shell.get('standaloneBar'))
         self.assertEqual(shell.get('barEntry'), 'qml/components/bar/nomarchy/Main.qml')
         self.assertNotEqual(shell['entry'], shell['barEntry'])
-        self.assertEqual(shell['owns'], [])
+        self.assertEqual(shell['owns'], ['recording'])
         self.assertEqual(set(shell['subshellOwns']), {'notifications', 'osd'})
         self.assertEqual(shell['preset'], {'launcher': 'nomarchy'})
         self.assertNotIn('dock', metadata['provides'])

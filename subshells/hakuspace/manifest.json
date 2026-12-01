@@ -14,16 +14,16 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "d91a4acc334d96af291bde9e0a19a46457172f9da2534da63c3f9dc794cdde2e",
-      "size": 960,
+      "sha256": "516aa954e7805513656130fcbbecbb333b7c3c5d5d639cfaa8a0d4dcc7d76497",
+      "size": 1071,
       "source": "NOTICE"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "1c4ec29296fa29c10125b4f67ff0fcec91b6e4877a1beae44d70dc77665fe7f1",
-      "size": 4932,
+      "sha256": "8669efac2d46abc2306a2b6780c3b14e2f67931979dd4c939d1a45bb742b1f41",
+      "size": 5328,
       "source": "README.md"
     },
     {
@@ -278,8 +278,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "7619eeba0bd34ca52104b0a0ee130d48009ca24b8728d678be80957c2cf3da9e",
-      "size": 76487,
+      "sha256": "8c8809dc071423ba3712805d45bfa2eec39ffe1b968e73f0ea5adbb0499402eb",
+      "size": 76610,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -342,8 +342,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "d771a149075d68e0ceece4d209d074d34ded5ef0d0ee8ba60eb2d8d1c66facfe",
-      "size": 157532,
+      "sha256": "cf8015e0f87730e57f33dba342e60ea0094eeb5acbbb706b34c99a0d76a592b8",
+      "size": 157800,
       "source": "data/keybindings.json"
     },
     {
@@ -353,6 +353,118 @@
       "sha256": "c8acb8bd090320474249640d967128f26252d68545b7648bffe16e4f1b92edbb",
       "size": 440,
       "source": "data/presets/hakuspace-default.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-green-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5392653bd3da0ce09a5bd6d24262d1676bc791929e75db48c31d0616a60e035f",
+      "size": 573,
+      "source": "data/presets/hakuspace-green-light.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-green.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b059a93cf7db26e6568ba5b78c60ba70d805740bdec215b9365a22059f25b3f6",
+      "size": 572,
+      "source": "data/presets/hakuspace-green.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-grey-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "90262c07fda208cc6cca21e4ea9563a40771f31f4c0db728dfc6eca6c33396df",
+      "size": 572,
+      "source": "data/presets/hakuspace-grey-light.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-grey.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e527eb4eb0994d46db31fbffb607992f71e18fd3f7527f6d0c2ff140dcb13242",
+      "size": 571,
+      "source": "data/presets/hakuspace-grey.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-peach-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "00ca343dce2130836cae35b288ec90a1a98dda4538e68a3de15d2f2be69fb9ed",
+      "size": 573,
+      "source": "data/presets/hakuspace-peach-light.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-peach.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8aad48c8ba30559ba67d5df962df50fe80105a41ec8a983be6fdbbc2b532aa4e",
+      "size": 572,
+      "source": "data/presets/hakuspace-peach.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-pink-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7232ab527131dcd7174d5bee9e253f7bc72836893df4e69fb93962641a663624",
+      "size": 572,
+      "source": "data/presets/hakuspace-pink-light.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-pink.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6db97650c8725c5ea562edf1e362129f3ed9563de54cd852cc9ea28329afc161",
+      "size": 571,
+      "source": "data/presets/hakuspace-pink.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-slate-blue-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9dce6362765a9d15a9aa7e083bf2987fe800c804cbbdb5fcd6380be75dc07dd3",
+      "size": 578,
+      "source": "data/presets/hakuspace-slate-blue-light.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-slate-blue.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4a12d6afe27b395f252ba8e733e1004e4e9496e8ba59699c020d1ab13043560b",
+      "size": 577,
+      "source": "data/presets/hakuspace-slate-blue.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-white-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7aab900b0d32e16f486f7267062e764992de977c2eaae049af3a13ab49b4d115",
+      "size": 573,
+      "source": "data/presets/hakuspace-white-light.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-white.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a74d645d9b2ca139d7ffdf0d2d827ba31e4437de40d19bf9fb05176b1bf92e21",
+      "size": 572,
+      "source": "data/presets/hakuspace-white.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-yellow-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "04c964f75c678f6627c8175b9d0f9ad4eca93de424eb9e2e938b4a6b7cfcc7b4",
+      "size": 574,
+      "source": "data/presets/hakuspace-yellow-light.json"
+    },
+    {
+      "destination": "data/presets/hakuspace-yellow.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c2807daae38f1e4b0b18df6f985309066d886ae49abcb17efe04892cd678fe60",
+      "size": 573,
+      "source": "data/presets/hakuspace-yellow.json"
     },
     {
       "destination": "data/settings/hakuspace-settings.json",
@@ -366,8 +478,8 @@
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
-      "sha256": "503bc690f9999704989d70b2d67669caaf12bf42f04a0c98b7797005c9396004",
-      "size": 1039,
+      "sha256": "0e2217f646cfc050004d4875da75f1d902f8e0855719f9588de68196832a5580",
+      "size": 4328,
       "source": "data/upstream/contributions.json"
     },
     {
@@ -382,8 +494,8 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "534cf8ebe7b254bb4099ff93511608fddfd58f3a58b9d2079f67210a14b8b828",
-      "size": 40722,
+      "sha256": "49d254d3dcbafd9740e9bb7186503779b478e069bfcff6b9257270bddd2624b1",
+      "size": 41527,
       "source": "data/upstream/integration.json"
     },
     {
@@ -398,16 +510,16 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "1b3bf25f742adcb4d658743dde25a43ac1140f5c8cde2653e7090b78d090b6ee",
-      "size": 1458,
+      "sha256": "d047138d831c43368cb8844d25690f7ec5aa27c61cb5de7f8af9e3727a5841ba",
+      "size": 1469,
       "source": "item.toml"
     },
     {
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "4e08b186e2325a382b82c3005c06aff4d15fbf2848ba8eded28d27d280aaca2a",
-      "size": 91908,
+      "sha256": "f0e7881e256f28d9009543c60f31743453b57886170c9f371cab93401fdeb11d",
+      "size": 143278,
       "source": "preview.webp"
     },
     {
@@ -2430,7 +2542,7 @@
   "id": "hakuspace",
   "parts": {
     "bar": {
-      "bytes": 1240198,
+      "bytes": 1240716,
       "files": [
         "qml/components/bar/hakuspace/Main.qml",
         "qml/components/shared/Utilities.qml",
@@ -2607,7 +2719,7 @@
       ]
     },
     "clipboard/hakuspace-clipboard": {
-      "bytes": 733583,
+      "bytes": 734101,
       "files": [
         "qml/components/clipboard/hakuspace-clipboard/Main.qml",
         "qml/components/shared/Utilities.qml",
@@ -2723,49 +2835,49 @@
       ]
     },
     "colorscheme/hakuspace-green": {
-      "bytes": 9262,
+      "bytes": 9780,
       "files": [
         "data/colorschemes/hakuspace-green.json"
       ]
     },
     "colorscheme/hakuspace-grey": {
-      "bytes": 9262,
+      "bytes": 9780,
       "files": [
         "data/colorschemes/hakuspace-grey.json"
       ]
     },
     "colorscheme/hakuspace-peach": {
-      "bytes": 9262,
+      "bytes": 9780,
       "files": [
         "data/colorschemes/hakuspace-peach.json"
       ]
     },
     "colorscheme/hakuspace-pink": {
-      "bytes": 9262,
+      "bytes": 9780,
       "files": [
         "data/colorschemes/hakuspace-pink.json"
       ]
     },
     "colorscheme/hakuspace-slate-blue": {
-      "bytes": 9262,
+      "bytes": 9780,
       "files": [
         "data/colorschemes/hakuspace-slate-blue.json"
       ]
     },
     "colorscheme/hakuspace-white": {
-      "bytes": 9262,
+      "bytes": 9780,
       "files": [
         "data/colorschemes/hakuspace-white.json"
       ]
     },
     "colorscheme/hakuspace-yellow": {
-      "bytes": 9262,
+      "bytes": 9780,
       "files": [
         "data/colorschemes/hakuspace-yellow.json"
       ]
     },
     "core": {
-      "bytes": 8416,
+      "bytes": 8934,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -2774,7 +2886,7 @@
       ]
     },
     "desktop": {
-      "bytes": 2575629,
+      "bytes": 2640025,
       "files": [
         "adapters/qml/hakuspace/services/AgendaStore.qml",
         "adapters/qml/hakuspace/services/AppState.qml",
@@ -2817,6 +2929,20 @@
         "data/colorschemes/hakuspace-yellow.json",
         "data/keybindings.json",
         "data/presets/hakuspace-default.json",
+        "data/presets/hakuspace-green-light.json",
+        "data/presets/hakuspace-green.json",
+        "data/presets/hakuspace-grey-light.json",
+        "data/presets/hakuspace-grey.json",
+        "data/presets/hakuspace-peach-light.json",
+        "data/presets/hakuspace-peach.json",
+        "data/presets/hakuspace-pink-light.json",
+        "data/presets/hakuspace-pink.json",
+        "data/presets/hakuspace-slate-blue-light.json",
+        "data/presets/hakuspace-slate-blue.json",
+        "data/presets/hakuspace-white-light.json",
+        "data/presets/hakuspace-white.json",
+        "data/presets/hakuspace-yellow-light.json",
+        "data/presets/hakuspace-yellow.json",
         "data/settings/hakuspace-settings.json",
         "data/upstream/contributions.json",
         "data/upstream/divergence.json",
@@ -3078,7 +3204,7 @@
       ]
     },
     "dock/hakuspace-dock": {
-      "bytes": 428637,
+      "bytes": 429155,
       "files": [
         "qml/components/dock/hakuspace-dock/Main.qml",
         "qml/hakuspace/components/DockBar.qml",
@@ -3160,7 +3286,7 @@
       ]
     },
     "launcher/hakuspace-hakumenu": {
-      "bytes": 897195,
+      "bytes": 897713,
       "files": [
         "qml/components/launcher/hakuspace-hakumenu/Main.qml",
         "qml/components/shared/Utilities.qml",
@@ -3292,7 +3418,7 @@
       ]
     },
     "lockscreen/hakuspace-lock": {
-      "bytes": 386524,
+      "bytes": 387042,
       "files": [
         "qml/components/lockscreen/hakuspace-lock/Main.qml",
         "qml/hakuspace/components/lock/InkDropletField.qml",
@@ -3362,7 +3488,7 @@
       ]
     },
     "notification/hakuspace-notification": {
-      "bytes": 339818,
+      "bytes": 340336,
       "files": [
         "qml/components/notification/hakuspace-notification/Main.qml",
         "qml/hakuspace/components/base/HButton.qml",
@@ -3428,7 +3554,7 @@
       ]
     },
     "osd/hakuspace-osd": {
-      "bytes": 328330,
+      "bytes": 328848,
       "files": [
         "qml/components/osd/hakuspace-osd/Main.qml",
         "qml/hakuspace/components/taskmanager/TaskManagerGridGeometry.js",
@@ -3490,7 +3616,7 @@
       ]
     },
     "overview/hakuspace-windows": {
-      "bytes": 346155,
+      "bytes": 346673,
       "files": [
         "qml/components/overview/hakuspace-windows/Main.qml",
         "qml/hakuspace/components/WindowNavigatorOverlay.qml",
@@ -3560,7 +3686,7 @@
       ]
     },
     "powerMenu/hakuspace-power": {
-      "bytes": 733571,
+      "bytes": 734089,
       "files": [
         "qml/components/powerMenu/hakuspace-power/Main.qml",
         "qml/components/shared/Utilities.qml",
@@ -3676,19 +3802,103 @@
       ]
     },
     "preset/hakuspace-default": {
-      "bytes": 8856,
+      "bytes": 9374,
       "files": [
         "data/presets/hakuspace-default.json"
       ]
     },
+    "preset/hakuspace-green": {
+      "bytes": 9506,
+      "files": [
+        "data/presets/hakuspace-green.json"
+      ]
+    },
+    "preset/hakuspace-green-light": {
+      "bytes": 9507,
+      "files": [
+        "data/presets/hakuspace-green-light.json"
+      ]
+    },
+    "preset/hakuspace-grey": {
+      "bytes": 9505,
+      "files": [
+        "data/presets/hakuspace-grey.json"
+      ]
+    },
+    "preset/hakuspace-grey-light": {
+      "bytes": 9506,
+      "files": [
+        "data/presets/hakuspace-grey-light.json"
+      ]
+    },
+    "preset/hakuspace-peach": {
+      "bytes": 9506,
+      "files": [
+        "data/presets/hakuspace-peach.json"
+      ]
+    },
+    "preset/hakuspace-peach-light": {
+      "bytes": 9507,
+      "files": [
+        "data/presets/hakuspace-peach-light.json"
+      ]
+    },
+    "preset/hakuspace-pink": {
+      "bytes": 9505,
+      "files": [
+        "data/presets/hakuspace-pink.json"
+      ]
+    },
+    "preset/hakuspace-pink-light": {
+      "bytes": 9506,
+      "files": [
+        "data/presets/hakuspace-pink-light.json"
+      ]
+    },
+    "preset/hakuspace-slate-blue": {
+      "bytes": 9511,
+      "files": [
+        "data/presets/hakuspace-slate-blue.json"
+      ]
+    },
+    "preset/hakuspace-slate-blue-light": {
+      "bytes": 9512,
+      "files": [
+        "data/presets/hakuspace-slate-blue-light.json"
+      ]
+    },
+    "preset/hakuspace-white": {
+      "bytes": 9506,
+      "files": [
+        "data/presets/hakuspace-white.json"
+      ]
+    },
+    "preset/hakuspace-white-light": {
+      "bytes": 9507,
+      "files": [
+        "data/presets/hakuspace-white-light.json"
+      ]
+    },
+    "preset/hakuspace-yellow": {
+      "bytes": 9507,
+      "files": [
+        "data/presets/hakuspace-yellow.json"
+      ]
+    },
+    "preset/hakuspace-yellow-light": {
+      "bytes": 9508,
+      "files": [
+        "data/presets/hakuspace-yellow-light.json"
+      ]
+    },
     "settings/hakuspace-settings": {
-      "bytes": 18730,
+      "bytes": 19248,
       "files": [
         "data/settings/hakuspace-settings.json"
       ]
     },
     "sidebar/hakuspace-sidebar": {
-      "bytes": 389524,
+      "bytes": 390042,
       "files": [
         "qml/components/sidebar/hakuspace-sidebar/Main.qml",
         "qml/hakuspace/components/motion/ButtonMotion.qml",
@@ -3758,7 +3968,7 @@
       ]
     },
     "wallpaperPicker/hakuspace-wallpaper": {
-      "bytes": 567215,
+      "bytes": 567733,
       "files": [
         "qml/components/wallpaperPicker/hakuspace-wallpaper/Main.qml",
         "qml/hakuspace/components/WallpaperQuickOverlay.qml",
@@ -3857,7 +4067,9 @@
     "frameHost": "each",
     "lifecycle": {},
     "modules": [],
-    "owns": [],
+    "owns": [
+      "recording"
+    ],
     "ownsSetting": {},
     "provides": {
       "clipboard": [
@@ -4221,6 +4433,412 @@
           "file": "data/presets/hakuspace-default.json",
           "id": "hakuspace-default",
           "name": "HakuSpace"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-green",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Green theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-green.json",
+          "id": "hakuspace-green",
+          "name": "HakuSpace Green"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-green",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Green theme in light mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-green-light.json",
+          "id": "hakuspace-green-light",
+          "name": "HakuSpace Green Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-grey",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Grey theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-grey.json",
+          "id": "hakuspace-grey",
+          "name": "HakuSpace Grey"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-grey",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Grey theme in light mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-grey-light.json",
+          "id": "hakuspace-grey-light",
+          "name": "HakuSpace Grey Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-peach",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Peach theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-peach.json",
+          "id": "hakuspace-peach",
+          "name": "HakuSpace Peach"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-peach",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Peach theme in light mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-peach-light.json",
+          "id": "hakuspace-peach-light",
+          "name": "HakuSpace Peach Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-pink",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Pink theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-pink.json",
+          "id": "hakuspace-pink",
+          "name": "HakuSpace Pink"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-pink",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Pink theme in light mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-pink-light.json",
+          "id": "hakuspace-pink-light",
+          "name": "HakuSpace Pink Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-slate-blue",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Slate Blue theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-slate-blue.json",
+          "id": "hakuspace-slate-blue",
+          "name": "HakuSpace Slate Blue"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-slate-blue",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Slate Blue theme in light mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-slate-blue-light.json",
+          "id": "hakuspace-slate-blue-light",
+          "name": "HakuSpace Slate Blue Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-white",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace White theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-white.json",
+          "id": "hakuspace-white",
+          "name": "HakuSpace White"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-white",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace White theme in light mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-white-light.json",
+          "id": "hakuspace-white-light",
+          "name": "HakuSpace White Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-yellow",
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Yellow theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-yellow.json",
+          "id": "hakuspace-yellow",
+          "name": "HakuSpace Yellow"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "hakuspace",
+              "clipboard": "hakuspace-clipboard",
+              "dock": "hakuspace-dock",
+              "launcher": "hakuspace-hakumenu",
+              "lockscreen": "hakuspace-lock",
+              "notification": "hakuspace-notification",
+              "osd": "hakuspace-osd",
+              "overview": "hakuspace-windows",
+              "powerMenu": "hakuspace-power",
+              "sidebar": "hakuspace-sidebar",
+              "wallpaperPicker": "hakuspace-wallpaper"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "hakuspace-yellow",
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary"
+              }
+            }
+          },
+          "description": "The HakuSpace Yellow theme in light mode: its colours across the desktop.",
+          "file": "data/presets/hakuspace-yellow-light.json",
+          "id": "hakuspace-yellow-light",
+          "name": "HakuSpace Yellow Light"
         }
       ],
       "settings": [
@@ -4793,5 +5411,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

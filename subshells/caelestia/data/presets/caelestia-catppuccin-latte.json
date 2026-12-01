@@ -1,0 +1,10 @@
+{
+  "components": {
+    "recording": "caelestia-recording"
+  },
+  "settings": {},
+  "system": {
+    "mode": "light",
+    "colorscheme": "caelestia-catppuccin-latte"
+  }
+}

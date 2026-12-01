@@ -9,12 +9,22 @@ import unittest
 from test_build import REPO_ROOT, TreeTest, edit_toml, write
 from ryostore_tools.catalogue import generate_category
 from ryostore_tools.collisions import ipc_targets
+from ryostore_tools.datakinds import SYSTEM_MODES, WINDOW_ROLES, system_problems
 from ryostore_tools.platform import KIND_FAMILIES, OWNED_SURFACES, PLATFORM_FILE, RYOKU_IPC_TARGETS, RYOKU_WIDGET_PREFIXES
 
 
 RYOKU_ROOT = Path(os.environ.get("RYOKU_ROOT", REPO_ROOT.parent / "hyperion"))
 COMPONENTS_JSON = RYOKU_ROOT / "ryoku/shell/quickshell/shell/components.json"
 PRESET = {"components": {"clipboard": "kit-clip"}, "settings": {"kit.general.compact": True}}
+SYSTEM = {
+    "windows": {"gapsIn": 2, "gapsOut": 4, "rounding": 16, "borderSize": 2, "activeBorder": "primary", "inactiveBorder": "#0d75bc",
+                "shadow": {"enabled": True, "range": 8, "opacity": 0.5, "color": "shadow"},
+                "blur": {"enabled": True, "size": 4, "passes": 2}},
+    "fonts": {"ui": "Roboto Condensed", "uiSize": 14, "mono": "Roboto Mono", "monoSize": 14},
+    "mode": "oled",
+    "colorscheme": "kit-night",
+    "wallpaper": "data/wallpapers/dunes.png",
+}
 SCHEME = {"dark": {"mPrimary": "#3584e4", "mSurface": "#242424", "mOnSurface": "#ffffff"}}
 DESCRIPTOR = {
     "schema": 1,
@@ -49,6 +59,19 @@ class KindsMirrorTests(unittest.TestCase):
         for field in ("owns", "subshellOwns"):
             self.assertEqual(set(shell[field]["items"]["enum"]), OWNED_SURFACES, field)
         self.assertEqual(set(shell["ownsSetting"]["propertyNames"]["enum"]), OWNED_SURFACES)
+
+    def test_preset_schema_follows_the_system_checks(self) -> None:
+        schema = json.loads((REPO_ROOT / "schema/preset.schema.json").read_text())
+        system = schema["properties"]["system"]["properties"]
+        self.assertEqual(set(system), set(SYSTEM))
+        self.assertEqual(tuple(system["mode"]["enum"]), SYSTEM_MODES)
+        self.assertEqual(set(schema["$defs"]["windowColour"]["anyOf"][0]["enum"]), WINDOW_ROLES)
+        windows = system["windows"]["properties"]
+        self.assertEqual(set(windows), set(SYSTEM["windows"]))
+        for part in ("shadow", "blur"):
+            self.assertEqual(set(windows[part]["properties"]), set(SYSTEM["windows"][part]), part)
+        self.assertEqual(set(system["fonts"]["properties"]), set(SYSTEM["fonts"]))
+        self.assertEqual(system_problems(SYSTEM), [])
 
     def test_platform_file_lists_the_ii_widget_imports(self) -> None:
         modules = json.loads(PLATFORM_FILE.read_text())["modules"]
@@ -231,6 +254,48 @@ class DataKindTests(TreeTest):
         path.write_text(text.replace("frameHost =", "standaloneBar = true\ncomponentsOnly = true\nframeHost =", 1))
         self.assertFails("subshells", r"shell.preset: component-only packages do not declare a full preset")
 
+    def system_item(self, system: dict) -> Path:
+        scheme = '\n[[provides.colorscheme]]\nid = "kit-night"\nname = "Night"\nfile = "data/colorschemes/kit-night.json"\n'
+        item = self.item("preset", dict(PRESET, system=system), self.clip() + scheme)
+        write(item / "data/colorschemes/kit-night.json", json.dumps(SCHEME))
+        return item
+
+    def test_preset_system_block_is_inlined(self) -> None:
+        item = self.system_item(SYSTEM)
+        write(item / "data/wallpapers/dunes.png", "png")
+        self.assertEqual(self.shell(item)["provides"]["preset"][0]["data"]["system"], SYSTEM)
+
+    def test_preset_system_shape(self) -> None:
+        item = self.system_item(SYSTEM)
+        write(item / "data/wallpapers/dunes.png", "png")
+        windows = SYSTEM["windows"]
+        for system, pattern in (
+            (dict(SYSTEM, cursor="x"), r"kit-preset.json:system.cursor: unknown field"),
+            (dict(SYSTEM, mode="dim"), r"system.mode: expected \"dark\" or \"light\" or \"oled\""),
+            (dict(SYSTEM, windows=dict(windows, activeBorder="primaryFixed")), r"system.windows.activeBorder: expected a palette role"),
+            (dict(SYSTEM, windows=dict(windows, inactiveBorder="#abc")), r"system.windows.inactiveBorder: expected a palette role"),
+            (dict(SYSTEM, windows=dict(windows, gapsIn=-1)), r"system.windows.gapsIn: expected a whole number"),
+            (dict(SYSTEM, windows=dict(windows, layout="dwindle")), r"system.windows.layout: unknown field"),
+            (dict(SYSTEM, windows=dict(windows, shadow={"opacity": 2})), r"system.windows.shadow.opacity: expected a number from 0 to 1"),
+            (dict(SYSTEM, windows=dict(windows, blur={"enabled": 1})), r"system.windows.blur.enabled: expected true or false"),
+            (dict(SYSTEM, fonts={"ui": ""}), r"system.fonts.ui: expected a font family name"),
+            (dict(SYSTEM, fonts={"uiSize": 0}), r"system.fonts.uiSize: expected a size > 0"),
+            ("dark", r"kit-preset.json:system: expected an object"),
+        ):
+            with self.subTest(pattern=pattern):
+                write(item / "data/presets/kit-preset.json", json.dumps(dict(PRESET, system=system)))
+                self.assertFails("subshells", pattern)
+
+    def test_preset_system_names_this_items_scheme_and_files(self) -> None:
+        item = self.system_item(dict(SYSTEM, colorscheme="other-night"))
+        write(item / "data/wallpapers/dunes.png", "png")
+        self.assertFails("subshells", r"kit-preset.json:system.colorscheme: names no colorscheme this item provides")
+        write(item / "data/presets/kit-preset.json", json.dumps(dict(PRESET, system=dict(SYSTEM, wallpaper="data/wallpapers/gone.png"))))
+        self.assertFails("subshells", r"kit-preset.json:system.wallpaper: file does not exist")
+        write(item / "data/other/dunes.png", "png")
+        write(item / "data/presets/kit-preset.json", json.dumps(dict(PRESET, system=dict(SYSTEM, wallpaper="data/other/dunes.png"))))
+        self.assertFails("subshells", r"kit-preset.json:system.wallpaper: must be inside data/wallpapers/")
+
     def test_colorscheme_shape(self) -> None:
         item = self.item("colorscheme", SCHEME)
         self.assertEqual(self.shell(item)["provides"]["colorscheme"][0]["data"], SCHEME)
@@ -411,6 +476,72 @@ class PlatformNameTests(TreeTest):
         self.setUp()
         self.qml('    GlobalShortcut {\n        appid: "ryoku"\n        name: "launcher"\n    }')
         self.assertFails("subshells", r"GlobalShortcut appid 'ryoku' is reserved for Ryoku's 'launcher' shortcut")
+
+
+FONT_ROW = '''
+[[fonts]]
+family = "Kit Sans"
+files = ["data/fonts/KitSans-wght.ttf"]
+license = "OFL-1.1"
+licenseFile = "data/fonts/OFL.txt"
+'''
+
+
+class FontTests(TreeTest):
+    def item(self, row: str = FONT_ROW, notice: str = "Kit Sans: data/fonts/OFL.txt\n") -> Path:
+        item = self.tree.add("subshells", "kit")
+        (item / "data/fonts").mkdir(parents=True)
+        (item / "data/fonts/KitSans-wght.ttf").write_bytes(b"\x00\x01\x00\x00" + b"\x00" * 60)
+        write(item / "data/fonts/OFL.txt", "SIL Open Font License 1.1\n")
+        if notice:
+            write(item / "NOTICE", notice)
+        edit_toml(item, tail=row)
+        return item
+
+    def manifest(self, item: Path) -> dict:
+        return json.loads(generate_category(self.root, "subshells")[item / "manifest.json"])
+
+    def test_fonts_reach_the_manifest_shell(self) -> None:
+        manifest = self.manifest(self.item())
+        self.assertEqual(manifest["shell"]["fonts"], [{"family": "Kit Sans", "files": ["data/fonts/KitSans-wght.ttf"],
+                                                       "license": "OFL-1.1", "licenseFile": "data/fonts/OFL.txt"}])
+        self.assertNotIn("fonts", manifest)
+        self.assertNotIn("data/fonts/KitSans-wght.ttf", manifest["parts"]["core"]["files"])
+        self.assertIn("data/fonts/KitSans-wght.ttf", manifest["parts"]["desktop"]["files"])
+
+    def test_items_without_fonts_carry_none(self) -> None:
+        item = self.tree.add("subshells", "plain")
+        self.assertNotIn("fonts", self.manifest(item)["shell"])
+
+    def test_font_rows_are_validated(self) -> None:
+        for row, pattern in (
+            (FONT_ROW.replace('"OFL-1.1"', '"GPL-3.0"'), r"fonts\[0\].license: expected one of OFL-1.1, Apache-2.0, MIT"),
+            (FONT_ROW.replace("KitSans-wght.ttf", "KitSans.woff2"), r"fonts\[0\].files\[0\]: expected a .ttf or .otf file"),
+            (FONT_ROW.replace("KitSans-wght.ttf", "Gone.ttf"), r"fonts\[0\].files\[0\]: file does not exist"),
+            (FONT_ROW.replace("data/fonts/OFL.txt", "data/fonts/LICENSE.txt"), r"fonts\[0\].licenseFile: file does not exist"),
+            (FONT_ROW.replace('family = "Kit Sans"\n', ""), r"fonts\[0\].family: expected a non-empty string"),
+            (FONT_ROW.replace('license = "OFL-1.1"', 'license = "OFL-1.1"\nweight = 400'), r"fonts\[0\].weight: unknown field"),
+            (FONT_ROW + FONT_ROW, r"fonts\[1\].family: 'Kit Sans' is already declared"),
+        ):
+            with self.subTest(pattern=pattern):
+                self.item(row)
+                self.assertFails("subshells", pattern)
+                self.tearDown()
+                self.setUp()
+
+    def test_font_files_must_be_fonts(self) -> None:
+        item = self.item()
+        (item / "data/fonts/KitSans-wght.ttf").write_bytes(b"<html>")
+        self.assertFails("subshells", r"fonts\[0\].files\[0\]: is not a TTF font")
+
+    def test_fonts_need_a_credit(self) -> None:
+        self.item(notice="")
+        self.assertFails("subshells", r"fonts\[0\]: NOTICE or PROVENANCE.txt must credit 'Kit Sans' and name data/fonts/OFL.txt")
+        self.tearDown()
+        self.setUp()
+        item = self.item(notice="")
+        write(item / "PROVENANCE.txt", "Kit Sans from example.org, licence data/fonts/OFL.txt\n")
+        self.assertEqual(self.manifest(item)["shell"]["fonts"][0]["family"], "Kit Sans")
 
 
 if __name__ == "__main__":

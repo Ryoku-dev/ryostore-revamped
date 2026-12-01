@@ -1,6 +1,6 @@
 id = "nomarchy"
 name = "Nomarchy"
-version = "1.2.0"
+version = "1.2.1"
 summary = "Omarchy's plugin-driven bar and panels adapted to Ryoku"
 description = "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own."
 license = "MIT"
@@ -21,7 +21,7 @@ barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/audio.png", "s
 standaloneBar = true
 subshellOwns = ["notifications", "osd"]
 frameHost = "primary"
-owns = []
+owns = ["recording"]
 modules = ["nomarchy"]
 # bin/activate (core) prepares every part: it runs migrate-settings and seeds shell.json.
 # Commons/Color.qml, in every qml part, reads the active theme's colors.toml by name.

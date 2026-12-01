@@ -1,5 +1,237 @@
 {
   "files": {
+    "data/source/schemes/caelestia/default/dark.txt": {
+      "blob": "26c30dcd8d8e1318d80ee04e88ff40522e6d3975",
+      "path": "src/caelestia/data/schemes/caelestia/default/dark.txt",
+      "sha256": "7d3caea361fe814936f6253596f6cd6aeee9b18d0f69d0b35f5043631b11c802",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "7d3caea361fe814936f6253596f6cd6aeee9b18d0f69d0b35f5043631b11c802",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/caelestia/default/light.txt": {
+      "blob": "9e2a5b9d299fffb1052f829a3d5007e4f2bf47bd",
+      "path": "src/caelestia/data/schemes/caelestia/default/light.txt",
+      "sha256": "5af50994a4911658a5bf1ccbd5a7c04b582bef3e721f7b9cf76e0adc6fc07364",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "5af50994a4911658a5bf1ccbd5a7c04b582bef3e721f7b9cf76e0adc6fc07364",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/catppuccin/frappe/dark.txt": {
+      "blob": "43d2d5d215fe66838f8fd51744d69b533f81f9b3",
+      "path": "src/caelestia/data/schemes/catppuccin/frappe/dark.txt",
+      "sha256": "1096988ae95b2851ca5a7f4dc13130ef04d8af42d723ab9c8ef3e53bd1fdf4d7",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "1096988ae95b2851ca5a7f4dc13130ef04d8af42d723ab9c8ef3e53bd1fdf4d7",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/catppuccin/latte/light.txt": {
+      "blob": "87b73536a91818ba218c28429bddb8e02ad16763",
+      "path": "src/caelestia/data/schemes/catppuccin/latte/light.txt",
+      "sha256": "fc49d79b71d33ea21fe40db2550a5f068533d39cedf1c22249b808da390449e2",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "fc49d79b71d33ea21fe40db2550a5f068533d39cedf1c22249b808da390449e2",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/catppuccin/macchiato/dark.txt": {
+      "blob": "cdc64d3135568ef6033f74e30768bf4baf0042af",
+      "path": "src/caelestia/data/schemes/catppuccin/macchiato/dark.txt",
+      "sha256": "93b69120f77b08d7d0272d35f73d3a32a2185ff7cfc3f8af33d754fb42f49a71",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "93b69120f77b08d7d0272d35f73d3a32a2185ff7cfc3f8af33d754fb42f49a71",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/catppuccin/mocha/dark.txt": {
+      "blob": "089a739393ecb672727bd7917a67042884f5c8f6",
+      "path": "src/caelestia/data/schemes/catppuccin/mocha/dark.txt",
+      "sha256": "330b0311894108a7ac52789b5ae5eac5d4dc520785354ab8fdd17243ca8c44ea",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "330b0311894108a7ac52789b5ae5eac5d4dc520785354ab8fdd17243ca8c44ea",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/darkgreen/hard/dark.txt": {
+      "blob": "dea54c486f274861496022e7f3ef8d1d14297a8d",
+      "path": "src/caelestia/data/schemes/darkgreen/hard/dark.txt",
+      "sha256": "b67cb37a20047df9dea4e84076e0a087d99b02d6957b4bbe3c6bb602a6089e3d",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "b67cb37a20047df9dea4e84076e0a087d99b02d6957b4bbe3c6bb602a6089e3d",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/darkgreen/medium/dark.txt": {
+      "blob": "1caff9e465082fe08ee282059f47b09d6f228cda",
+      "path": "src/caelestia/data/schemes/darkgreen/medium/dark.txt",
+      "sha256": "632db88254aafc8964f38fecf16ae25bcbc804f10a4af0367399bdfa9613469b",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "632db88254aafc8964f38fecf16ae25bcbc804f10a4af0367399bdfa9613469b",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/dracula/medium/dark.txt": {
+      "blob": "4195f4527851426eb54a36785dbd94ff7023e04e",
+      "path": "src/caelestia/data/schemes/dracula/medium/dark.txt",
+      "sha256": "be8b909d1784e40c0d0139c035533fe5bcf2e294b4928b093e8686118a9dc03f",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "be8b909d1784e40c0d0139c035533fe5bcf2e294b4928b093e8686118a9dc03f",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/everblush/medium/dark.txt": {
+      "blob": "fefd5ac4342caace1350c8da08ace45c104c535a",
+      "path": "src/caelestia/data/schemes/everblush/medium/dark.txt",
+      "sha256": "46cd80717fb37a9aa46fc0cefa35c10c73c444d77f8b58b6b1bdecaee81a67b3",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "46cd80717fb37a9aa46fc0cefa35c10c73c444d77f8b58b6b1bdecaee81a67b3",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/everforest/hard/dark.txt": {
+      "blob": "d482350428c484fa7e1c1bbe694c1d5c7b194c37",
+      "path": "src/caelestia/data/schemes/everforest/hard/dark.txt",
+      "sha256": "8ac998c220465b550a1e828cf343ecd5e39230333f63626535957960ffc6a681",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "8ac998c220465b550a1e828cf343ecd5e39230333f63626535957960ffc6a681",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/everforest/medium/dark.txt": {
+      "blob": "861674363514577c0b097ee33a8da4557ade1300",
+      "path": "src/caelestia/data/schemes/everforest/medium/dark.txt",
+      "sha256": "bdf79cd39d828657357878ddedc2bd1606b08e50d52a4bd29f03a20239695492",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "bdf79cd39d828657357878ddedc2bd1606b08e50d52a4bd29f03a20239695492",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/everforest/medium/light.txt": {
+      "blob": "92fd1dc163be2ce2828b9dd40feb6385605d661e",
+      "path": "src/caelestia/data/schemes/everforest/medium/light.txt",
+      "sha256": "9c69dbcadb1e95149fa70128839825c9e3eec4fd0171d3b6f4db703375a76974",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "9c69dbcadb1e95149fa70128839825c9e3eec4fd0171d3b6f4db703375a76974",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/everforest/soft/dark.txt": {
+      "blob": "817425b6a13df0dd7b42b81e1647d68caa67c3f6",
+      "path": "src/caelestia/data/schemes/everforest/soft/dark.txt",
+      "sha256": "0a2a44d022ac6b00ab36144450129ac921cdb5db9f669b5a1f28a48db98ecba6",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "0a2a44d022ac6b00ab36144450129ac921cdb5db9f669b5a1f28a48db98ecba6",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/gruvbox/hard/dark.txt": {
+      "blob": "4b63ec9ec4dc8288d4f1741ec82d8728bd89eee6",
+      "path": "src/caelestia/data/schemes/gruvbox/hard/dark.txt",
+      "sha256": "04e9f4506d3dc9782be1f68f65dc6568c579fa2175fbc4efb512062b4c47192f",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "04e9f4506d3dc9782be1f68f65dc6568c579fa2175fbc4efb512062b4c47192f",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/gruvbox/hard/light.txt": {
+      "blob": "3ca88658e7858ca460609d423188cb37666b5176",
+      "path": "src/caelestia/data/schemes/gruvbox/hard/light.txt",
+      "sha256": "723f915d7148bd83ff028c8bdd3add5928c35cecb9297d483129bae2d9c3eaeb",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "723f915d7148bd83ff028c8bdd3add5928c35cecb9297d483129bae2d9c3eaeb",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/gruvbox/medium/dark.txt": {
+      "blob": "65681fbe21b013079b80bf681a93acd7e3590f80",
+      "path": "src/caelestia/data/schemes/gruvbox/medium/dark.txt",
+      "sha256": "d023d621c8e74c260b51c9dee63b0418ef52714de6004b757968653387dcc77f",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "d023d621c8e74c260b51c9dee63b0418ef52714de6004b757968653387dcc77f",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/gruvbox/medium/light.txt": {
+      "blob": "62a2878d7bc26b245235b90f2551bf944ed4d10a",
+      "path": "src/caelestia/data/schemes/gruvbox/medium/light.txt",
+      "sha256": "3445e13466ef4fd9722af33094a37e07767ccb64fff2a5d30c8682f30b3e6cee",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "3445e13466ef4fd9722af33094a37e07767ccb64fff2a5d30c8682f30b3e6cee",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/gruvbox/soft/dark.txt": {
+      "blob": "8c69979317c78101306f0f555ecfd69254c006b7",
+      "path": "src/caelestia/data/schemes/gruvbox/soft/dark.txt",
+      "sha256": "2c4cc93f43b74966c3f930d731646dd4b8a205b38497c08af8e6434216ceae33",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "2c4cc93f43b74966c3f930d731646dd4b8a205b38497c08af8e6434216ceae33",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/gruvbox/soft/light.txt": {
+      "blob": "e57eb7da96e33970936caa750a7ab4fb60b64abf",
+      "path": "src/caelestia/data/schemes/gruvbox/soft/light.txt",
+      "sha256": "82dc1bed46a40139a1d98c7fe9aea07cd874e1578188bc4dddec5c174cb50628",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "82dc1bed46a40139a1d98c7fe9aea07cd874e1578188bc4dddec5c174cb50628",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/nord/medium/dark.txt": {
+      "blob": "9e0cc02dc98107b7dd8a1013b43031bde149699f",
+      "path": "src/caelestia/data/schemes/nord/medium/dark.txt",
+      "sha256": "9c123d41d7eff939d2553a37707d2417c73286821c871bf857573364bf0921ae",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "9c123d41d7eff939d2553a37707d2417c73286821c871bf857573364bf0921ae",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/oldworld/default/dark.txt": {
+      "blob": "9059dfce78498f231897f0e99b6820e7e7f1913f",
+      "path": "src/caelestia/data/schemes/oldworld/default/dark.txt",
+      "sha256": "e7055327e7391b624789a9bd0d6cddd44e7f81cebd3a3b984afca3d7e6709c49",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "e7055327e7391b624789a9bd0d6cddd44e7f81cebd3a3b984afca3d7e6709c49",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/onedark/default/dark.txt": {
+      "blob": "f30019801cb8d9867477384005111bb23201c88e",
+      "path": "src/caelestia/data/schemes/onedark/default/dark.txt",
+      "sha256": "9f1d465ae05869f35b5cdc0dbf37e2490f8b65507c8f3af2448f6844dada7e0d",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "9f1d465ae05869f35b5cdc0dbf37e2490f8b65507c8f3af2448f6844dada7e0d",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/rosepine/dawn/light.txt": {
+      "blob": "d564a5d5b1f670516065bbb741f250d26ef2546b",
+      "path": "src/caelestia/data/schemes/rosepine/dawn/light.txt",
+      "sha256": "07fd0b2f782d0da790de5bd1ebc58a1c343396db5188a6d80261f69da3e089cf",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "07fd0b2f782d0da790de5bd1ebc58a1c343396db5188a6d80261f69da3e089cf",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/rosepine/main/dark.txt": {
+      "blob": "e5e5adb6a77d461f9f868f9636881c4095fc2c34",
+      "path": "src/caelestia/data/schemes/rosepine/main/dark.txt",
+      "sha256": "55526c9288495dd63703746e22d7bad52cbc9ee29103a1c4f794f0548f695c7a",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "55526c9288495dd63703746e22d7bad52cbc9ee29103a1c4f794f0548f695c7a",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/rosepine/moon/dark.txt": {
+      "blob": "4686ac92dde9dc5bc6a7871ccc3880485c40063d",
+      "path": "src/caelestia/data/schemes/rosepine/moon/dark.txt",
+      "sha256": "e8baa7b7aff8f593c5114a62a9801f78c52786a31b21a191be59bdb759a06e4e",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "e8baa7b7aff8f593c5114a62a9801f78c52786a31b21a191be59bdb759a06e4e",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/shadotheme/default/dark.txt": {
+      "blob": "a249d7b7f06e4c1c034c500813f3f784394dc1da",
+      "path": "src/caelestia/data/schemes/shadotheme/default/dark.txt",
+      "sha256": "19636f0ed6359e22e680fd59e13e3becad7ca8e69fba11f895e3960b209cfeed",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "19636f0ed6359e22e680fd59e13e3becad7ca8e69fba11f895e3960b209cfeed",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/solarized/medium/dark.txt": {
+      "blob": "7000788f42123e0944eabbe1fa03f3df24a4ab6b",
+      "path": "src/caelestia/data/schemes/solarized/medium/dark.txt",
+      "sha256": "816dd8fd5099ee34baf1bbffcdb8e564f28284625fb4ad6c2b8d1f24753de1f3",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "816dd8fd5099ee34baf1bbffcdb8e564f28284625fb4ad6c2b8d1f24753de1f3",
+      "upstream": "caelestia-dots/cli"
+    },
+    "data/source/schemes/tokyonight/medium/dark.txt": {
+      "blob": "0fbb87ac4aeb5a996bd134a3bde5505fb7722947",
+      "path": "src/caelestia/data/schemes/tokyonight/medium/dark.txt",
+      "sha256": "e211c881a1606bd7e6d1a1b47f8f563b44725a6fcb4c449b660394a6b3014569",
+      "since": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
+      "transformed": "e211c881a1606bd7e6d1a1b47f8f563b44725a6fcb4c449b660394a6b3014569",
+      "upstream": "caelestia-dots/cli"
+    },
     "qml/components/AnchorAnim.qml": {
       "blob": "dd62dc3666bdc2f03209419264d04a0923a53159",
       "path": "components/AnchorAnim.qml",

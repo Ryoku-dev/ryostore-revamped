@@ -35,7 +35,7 @@ Read [the tutorial](../../docs/modular-subshells.md),
 Describe upstream commit/licence, dependencies, settings and migration paths,
 component boundaries, native checks and future maintenance here.
 
-`data/keybindings.json` keeps the four Ryoku-owned routes. Inventory each
+`data/keybindings.json` keeps the five Ryoku-owned routes. Inventory each
 upstream/local global shortcut, port its command or justify its exclusion, and
 regenerate `data/KEYBINDINGS.md` with `tools/keybindings.py announce`. Follow the
 [upstream maintenance contract](../../docs/upstream-maintenance.md) to preserve

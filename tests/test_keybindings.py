@@ -16,6 +16,7 @@ class KeybindingTests(unittest.TestCase):
         for chord in ["Mod+W", "Meta+w", "SUPER + W", "Super+W"]:
             self.assertEqual(normalize_chord(chord), "SUPER+W")
         self.assertEqual(normalize_chord("Super+,"), "SUPER+COMMA")
+        self.assertEqual(normalize_chord("Super+."), "SUPER+PERIOD")
         self.assertEqual(normalize_chord("Meta+Esc"), "SUPER+ESCAPE")
 
     def test_reserved_routes_cannot_be_replaced_by_upstream(self):
@@ -114,7 +115,8 @@ class KeybindingTests(unittest.TestCase):
 
     def test_platform_chords_cannot_be_bound_by_items(self):
         self.assertEqual(RESERVED["SUPER+COMMA"]["command"], ["ryoku-shell", "hub", "open"])
-        for chord in ("SUPER+SPACE", "SUPER+V", "SUPER+W", "SUPER+ESCAPE", "SUPER+K", "SUPER+TAB", "SUPER+L", "SUPER+COMMA"):
+        self.assertEqual(RESERVED["SUPER+PERIOD"], {"id": "shell.subshellSettings", "command": ["ryoku-shell", "subshell-settings"]})
+        for chord in ("SUPER+SPACE", "SUPER+V", "SUPER+W", "SUPER+ESCAPE", "SUPER+K", "SUPER+TAB", "SUPER+L", "SUPER+COMMA", "SUPER+PERIOD"):
             self.assertIn(chord, PLATFORM)
         ledger = {"schema": 1, "sources": [], "bindings": [dict(id=v["id"], chord=k, command=v["command"], status="platform", reason="Ryoku action") for k, v in RESERVED.items()]}
         ledger["bindings"].append({"id": "launcher", "chord": "Mod+Space", "command": ["fuzzel"], "status": "ported", "reason": "Upstream launcher"})

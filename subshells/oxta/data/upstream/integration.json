@@ -88,7 +88,6 @@
     "modules/services/UpdateService.qml": "Self-update polling the GitHub tags API; Ryoku owns updates.",
     "modules/services/Idle*.qml": "Idle daemon commands; Ryoku owns idle.",
     "modules/services/LockscreenService.qml": "loginctl lock handling; Ryoku owns locking.",
-    "modules/services/GlobalShortcuts.qml": "mkfifo and tail -f shortcut listener; Ryoku's routes replace it.",
     "modules/services/TerminalService.qml": "Terminal launching for tmux and updates; both are dropped.",
     "modules/services/Compositor*.qml": "Compositor config and keymap writers; Ryoku never writes compositor config.",
     "modules/widgets/dashboard/controls/CompositorPanel.qml": "Compositor config editor.",
@@ -99,23 +98,16 @@
     "modules/services/Ai.qml": "AI assistant; Ryoku Ask replaces it.",
     "modules/services/ai/**": "AI provider strategies calling provider APIs with curl.",
     "modules/sidebar/**": "AI assistant sidebar; Ryoku Ask replaces it.",
-    "modules/widgets/config/**": "Settings window and AI panel; Hub renders the derived settings.",
+    "modules/widgets/config/AiPanel.qml": "AI assistant panel; Ryoku Ask replaces the assistant.",
     "modules/services/KeyStore.qml": "AI key vault; Ryoku Keyring holds secrets.",
     "modules/desktop/**": "Desktop icon grid shells out to ls, find and gio; Ryoku Desktop owns the desktop.",
     "modules/services/DesktopService.qml": "Desktop icon grid service.",
     "modules/services/EasyEffectsService.qml": "EasyEffects control; Ryoku Equalizer owns audio effects.",
     "modules/widgets/dashboard/controls/EasyEffectsPanel.qml": "EasyEffects panel.",
-    "modules/widgets/dashboard/controls/ShellPanel.qml": "Hand-built settings panel; Hub renders the derived descriptors.",
-    "modules/widgets/dashboard/controls/SystemPanel.qml": "Hand-built settings panel; Hub renders the derived descriptors.",
-    "modules/widgets/dashboard/controls/ThemePanel.qml": "Hand-built theme panel; colours come from Ryoku's palette.",
-    "modules/widgets/dashboard/controls/Color*.qml": "Colour editors; colours come from Ryoku's palette.",
-    "modules/widgets/dashboard/controls/GradientStopsEditor.qml": "Theme variant editor.",
-    "modules/widgets/dashboard/controls/VariantEditor.qml": "Theme variant editor.",
-    "modules/widgets/dashboard/controls/VariantPreview.qml": "Theme variant editor.",
-    "modules/widgets/dashboard/controls/Settings*": "Settings tab, index and crawler; Hub replaces them.",
     "modules/widgets/dashboard/notes/**": "Reads and writes note files with sh -c from QML; no daemon source.",
     "modules/widgets/dashboard/tmux/**": "Runs tmux from QML; no daemon source.",
-    "modules/tools/**": "Screenshot, recording and webcam windows; Ryoku Capture, Recorder and Camera own them.",
+    "modules/tools/Screenshot*.qml": "Screenshot selection and preview windows; Ryoku Capture owns screenshots.",
+    "modules/tools/MirrorWindow.qml": "Webcam mirror window; Ryoku Camera owns it.",
     "modules/services/PresetsService.qml": "Copies preset files into ~/.config/ambxst; Hub applies preset data.",
     "modules/services/PresetCommandService.qml": "ambxst CLI preset subscriber.",
     "modules/services/WallpaperCommandService.qml": "ambxst CLI wallpaper subscriber; Ryogami owns wallpapers.",
@@ -183,12 +175,12 @@
     {
       "target": "qml/modules/services/Screenshot.qml",
       "replaces": "modules/services/Screenshot.qml",
-      "reason": "Screenshots hand off to Ryoku Capture."
+      "reason": "Screenshots hand off to Ryoku Capture; the record tool's monitor and window lists come from Ryoku's Wm facade."
     },
     {
       "target": "qml/modules/services/ScreenRecorder.qml",
       "replaces": "modules/services/ScreenRecorder.qml",
-      "reason": "Recording hands off to Ryoku Recorder."
+      "reason": "Recording hands off to Ryoku Recorder: the record tool starts captures through it, and the tools menu and 0xta's recording part read its state and stop or pause it."
     },
     {
       "target": "qml/modules/sidebar/AssistantSidebar.qml",
@@ -255,6 +247,45 @@
     {
       "target": "qml/modules/widgets/dashboard/clipboard/ClipboardGaps.qml",
       "reason": "Asks the backend once which clipboard features it serves (alias, reorder, data URLs, link previews) so the clipboard tab hides the ones OxtaRpc answers with its gap error."
+    },
+    {
+      "target": "qml/modules/services/GlobalShortcuts.qml",
+      "replaces": "modules/services/GlobalShortcuts.qml",
+      "reason": "Keeps upstream's toggleSettings and the settings window shell.qml loaded; the mkfifo listener and `ambxst run` subscriber are Ryoku's routes."
+    },
+    {
+      "target": "qml/modules/widgets/config/Main.qml",
+      "reason": "The `[shell] settingsWindow` controller (shown, show, hide, toggle) Super+. drives; it flips the same flag as the dashboard's gear."
+    },
+    {
+      "target": "qml/modules/widgets/config/SettingsWindow.qml",
+      "replaces": "modules/widgets/config/SettingsWindow.qml",
+      "reason": "Upstream's window under 0xta's title."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+      "replaces": "modules/widgets/dashboard/controls/SettingsTab.qml",
+      "reason": "Lists Network, Bluetooth, Mixer, Theme, System and 0xta; AI, Effects, Binds, Compositor and Mods are Ryoku's or not ported."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+      "replaces": "modules/widgets/dashboard/controls/SettingsIndex.qml",
+      "reason": "Search entries for the carried sections, numbered as SettingsTab numbers them (upstream's ran one behind)."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+      "replaces": "modules/widgets/dashboard/controls/SystemPanel.qml",
+      "reason": "Prefixes, weather unit and performance; language, resources, idle, terminal, clipboard storage, the weather location and the notes and tmux prefixes are Ryoku's or not ported."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+      "replaces": "modules/widgets/dashboard/controls/ShellPanel.qml",
+      "reason": "Bar, frame, notch, workspaces, overview, dock, lock screen and About; the desktop grid, AI sidebar, update service and OCR languages are Ryoku's or not ported."
+    },
+    {
+      "target": "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+      "replaces": "modules/widgets/dashboard/controls/ThemePanel.qml",
+      "reason": "The wallpaper folder is Ryogami's paths.wallpaper through OxtaWallpapers instead of ~/.cache/ambxst/wallpapers.json."
     }
   ],
   "identityExclusions": {
@@ -346,11 +377,20 @@
         "Ambxst Default": "default"
       },
       "drop": {
-        "compositor": "Compositor borders, gaps and blur belong to Ryoku's provider.",
+        "compositor": "Gaps, rounding, borders, shadow and blur go to the preset's system block; layout, border angles, shadow offset, power and sharpness and the blur fine-tuning have no Ryoku window setting.",
         "system": "Idle, OCR, disks and language are Ryoku-owned.",
         "desktop": "The desktop icon grid is not ported.",
-        "theme.lightMode": "Light or dark belongs to Settings.",
-        "theme.oledMode": "Light or dark belongs to Settings."
+        "theme.lightMode": "Carried as the preset's system mode.",
+        "theme.oledMode": "Carried as the preset's system mode."
+      },
+      "system": [
+        "windows",
+        "fonts",
+        "mode",
+        "colorscheme"
+      ],
+      "fontFamilies": {
+        "Terminus": "Terminus (TTF)"
       },
       "components": {
         "bar": "oxta",
@@ -363,7 +403,8 @@
         "osd": "oxta-osd",
         "sidebar": "oxta-widgets",
         "lockscreen": "oxta-lockscreen",
-        "wallpaperPicker": "oxta-wallpapers"
+        "wallpaperPicker": "oxta-wallpapers",
+        "recording": "oxta-recording"
       }
     },
     {

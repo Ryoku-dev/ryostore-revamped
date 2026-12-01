@@ -507,7 +507,208 @@
     "data/licenses/MIT.txt": {
       "class": "ryoku-only"
     },
+    "data/presets/ii-p3drovfx-amber-crt.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-angel-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-angel.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-ayu.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-bauhaus-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-bauhaus.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-blueprint.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-braun-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-braun.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-cobalt2.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-cursor.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/ii-p3drovfx-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-everforest-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-flexoki.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-frappe.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-game-boy.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-github.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-gruber-darker.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-gruvbox-hard-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-gruvbox-hard.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-gruvbox-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-gruvbox-materi-99ad.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-gruvbox-material.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-gruvbox-soft-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-gruvbox-soft.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-hazard.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-kanagawa.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-kodak.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-legal-pad-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-legal-pad.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-macchiato.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-material-ocean.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-matrix.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-melange-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-melange.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-mercury.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-mocha.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-monokai-pro-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-monokai-pro.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-nothing-os.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-one-dark-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-one-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-open-code.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-orng.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-osaka-jade.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-oxocarbon-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-oxocarbon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-poimandres.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-rose-pine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-sakura.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-samurai.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-solarized-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-solarized.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-synthwave84.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-teenage-engine-d391.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-teenage-engineering.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-thinkpad.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-tokyo-night-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-tokyo-night.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-vercel.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-vesper.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-zen-burn.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/ii-p3drovfx-zen-garden.json": {
       "class": "ryoku-only"
     },
     "data/scripts/ai_plan_usage.py": {
@@ -525,6 +726,18 @@
     "data/scripts/anki/tex2svg.mjs": {
       "class": "identical",
       "upstream": "scripts/anki/tex2svg.mjs"
+    },
+    "data/scripts/audio/analog-output.py": {
+      "class": "identical",
+      "upstream": "scripts/audio/analog-output.py"
+    },
+    "data/scripts/audio/fallback-sink.py": {
+      "class": "identical",
+      "upstream": "scripts/audio/fallback-sink.py"
+    },
+    "data/scripts/audio/multi-output.sh": {
+      "class": "identical",
+      "upstream": "scripts/audio/multi-output.sh"
     },
     "data/scripts/browser_sites_helper.py": {
       "class": "identical",
@@ -898,6 +1111,9 @@
     "data/scripts/ticktick/get_token.py": {
       "class": "identical",
       "upstream": "scripts/ticktick/get_token.py"
+    },
+    "data/scripts/videos/record.sh": {
+      "class": "adapter"
     },
     "data/scripts/widget_extensions.py": {
       "class": "identical",
@@ -2598,6 +2814,12 @@
       "class": "ryoku-only"
     },
     "qml/components/powerMenu/ii-p3drovfx-session/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/recording/ii-p3drovfx-recording/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/recording/ii-p3drovfx-recording/qmldir": {
       "class": "adapter"
     },
     "qml/components/sidebar/ii-p3drovfx-dashboard/Main.qml": {
@@ -13862,7 +14084,8 @@
       "upstream": "services/HyprlandRules.qml"
     },
     "qml/services/HyprlandSettings.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 3,
       "upstream": "services/HyprlandSettings.qml"
     },
     "qml/services/HyprlandXkb.qml": {
@@ -15040,19 +15263,19 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 417,
+  "patchedLines": 420,
   "revisions": {
     "P3DROVFX/ii-p3drovfx": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
     "end-4/rounded-polygon-qmljs": "e31ec4cb4ebf6a46b267f5c42eabf6874916fa16"
   },
   "schema": 1,
   "summary": {
-    "adapter": 255,
+    "adapter": 257,
     "dropped": 2,
-    "identical": 879,
-    "patched": 113,
-    "ryoku-only": 106,
-    "transformed-only": 2463,
+    "identical": 882,
+    "patched": 114,
+    "ryoku-only": 174,
+    "transformed-only": 2462,
     "unverified": 3
   }
 }

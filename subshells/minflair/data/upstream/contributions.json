@@ -12,7 +12,20 @@
       "file": "data/colorschemes/minflair-default-light.json"
     }
   ],
-  "preset": [],
+  "preset": [
+    {
+      "id": "minflair-dark",
+      "name": "Default",
+      "file": "data/presets/minflair-dark.json",
+      "description": "The Default theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "minflair-light",
+      "name": "Default Light",
+      "file": "data/presets/minflair-light.json",
+      "description": "The Default Light theme in light mode: its colours across the desktop."
+    }
+  ],
   "settings": [],
   "upstreamComponents": [
     {

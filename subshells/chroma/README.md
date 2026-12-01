@@ -27,6 +27,12 @@ or launcher as a side effect. Chroma has no other desktop part, so its
 `chroma-default` preset (`data/presets/chroma-default.json`), applied when the
 whole subshell is chosen, selects this bar alone. There is no extra Scene.
 
+CHROMA's own theme browser (25 palettes: the Chroma originals, community
+classics, Chroma Dark and Light, and Monochrome) arrives as colour schemes and
+presets, `chroma-<theme>` (`chroma-voltage`, `chroma-sunlight`, ...): each
+selects the bar and wears its scheme in the theme's light or dark. See
+PROVENANCE.txt for how the palettes map onto Ryoku's roles.
+
 Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
 `shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
 Fluent live. Geometric progress tracks, masks and spectrum data keep their

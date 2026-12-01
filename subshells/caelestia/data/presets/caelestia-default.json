@@ -1,4 +1,6 @@
 {
-  "components": {},
+  "components": {
+    "recording": "caelestia-recording"
+  },
   "settings": {}
 }

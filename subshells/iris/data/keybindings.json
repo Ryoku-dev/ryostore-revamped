@@ -43,6 +43,16 @@
       "status": "platform"
     },
     {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Ryoku owns this global shortcut; the package must not replace its handler.",
+      "status": "platform"
+    },
+    {
       "chord": "",
       "command": [],
       "id": "upstream-5cf7585dd72ff7a8",

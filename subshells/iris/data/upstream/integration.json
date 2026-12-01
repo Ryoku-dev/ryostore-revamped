@@ -176,6 +176,43 @@
     {
       "extractor": "inir-theme-presets",
       "from": "modules/common/ThemePresets.qml"
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "inir-theme-presets",
+      "from": "modules/common/ThemePresets.qml",
+      "components": {
+        "cheatsheet": "iris-cheatsheet",
+        "dock": "shima",
+        "launcher": "spotlight",
+        "osd": "iris-onscreendisplay",
+        "polkit": "iris-polkit",
+        "powerMenu": "iris-session"
+      }
+    },
+    {
+      "extractor": "iris-looks",
+      "from": "modules/iris/settings/IrisThemes.qml",
+      "options": "modules/iris/settings/IrisOptions.qml",
+      "prefix": "inir",
+      "design": "shima",
+      "rename": {
+        "iris": "shima",
+        "sakura": "sakura-look"
+      },
+      "drop": {
+        "iris.dock.iconSize": "Ryoku's shared dock size, which every dock design reads; a subshell preset leaves it to the person.",
+        "iris.dock.magnification": "Ryoku's shared dock magnification, which every dock design reads; a subshell preset leaves it to the person.",
+        "iris.widgets.design": "Upstream hands it to the desktop widget design switch, not to a setting; Ryoku's Desktop owns the widget design."
+      },
+      "components": {
+        "cheatsheet": "iris-cheatsheet",
+        "dock": "shima",
+        "launcher": "spotlight",
+        "osd": "iris-onscreendisplay",
+        "polkit": "iris-polkit",
+        "powerMenu": "iris-session"
+      }
     }
   ],
   "enabled": true,

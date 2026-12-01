@@ -48,6 +48,9 @@ class Preset:
     settings: dict
     description: str = ""
     components: dict = field(default_factory=dict)  # set by derive from the entry's `components`
+    # The preset's `system` block. `colorscheme` holds the upstream scheme name
+    # until derive resolves it to the colorscheme contribution id.
+    system: dict = field(default_factory=dict)
 
 
 @dataclass

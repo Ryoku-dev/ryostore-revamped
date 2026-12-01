@@ -2440,6 +2440,14 @@
       "transformed": "db8d5909a8360c1dad64dd844d72cc4dac6899e591ff5922ac37a3576eee2d67",
       "upstream": "Axenide/Ambxst"
     },
+    "qml/modules/tools/ScreenrecordTool.qml": {
+      "blob": "d17bfc229c7b3779fb447052feeb1c5e3a6f50aa",
+      "path": "modules/tools/ScreenrecordTool.qml",
+      "sha256": "8b805117438318c915e86397aa19461fc3f2d8374b8fdd842577e2ea4ae5c039",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "b16219cdc09247af23d01949ea8488c305194e8c4c97c2739c454ba390777d91",
+      "upstream": "Axenide/Ambxst"
+    },
     "qml/modules/widgets/dashboard/Dashboard.qml": {
       "blob": "6b60935c18ad75d01130c44d8155a951bd34ab79",
       "path": "modules/widgets/dashboard/Dashboard.qml",
@@ -2528,12 +2536,76 @@
       "transformed": "ced0273bb3958a2b09494903b0052583dc06f433659b52fc713a7822a67718a1",
       "upstream": "Axenide/Ambxst"
     },
+    "qml/modules/widgets/dashboard/controls/ColorButton.qml": {
+      "blob": "35c5312f49abeec5ac49fec594db0fe24fecfd70",
+      "path": "modules/widgets/dashboard/controls/ColorButton.qml",
+      "sha256": "fb8afdfe83ebec394f663e31d28b2afd0d41dc1757a4ee6cc75ad2dc63cc6fde",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "fd0898ab926bb36244cc5420b201b955709858ba5d1da526ce68c459ca170f2b",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorPickerPopup.qml": {
+      "blob": "9c493201f88460d4994533998210ce32943ee937",
+      "path": "modules/widgets/dashboard/controls/ColorPickerPopup.qml",
+      "sha256": "eaa7db57f2d5705d644ba5e0a5a4acad9e11490d7d6f4a6931f379a07a673391",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "5b06698e781dd1efa1669473a188d37e4f1a5710adb488b9978c608f056d2e0c",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorPickerView.qml": {
+      "blob": "9bd2ad02b4c1130f7f8dc0f57d70d2b20b436977",
+      "path": "modules/widgets/dashboard/controls/ColorPickerView.qml",
+      "sha256": "67cf2e99f1955feb7dff22bd6fdd0f4eb1efc9cdb7757264eb8105464a50dd24",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "6f24fc15df751a6d128f958046870a94185232e9775402e64eebe7f670c53410",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/ColorSelector.qml": {
+      "blob": "29194333c9ca1c747f87c986fc416dec55cd8bd4",
+      "path": "modules/widgets/dashboard/controls/ColorSelector.qml",
+      "sha256": "6e50aaf74de0ed3ae91e92a1da7acc3e1e315f26c4c765872afb280b2a6db8e4",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "383dc84a9fac605b3a79f1765791a89f60c650774405f86ed90fd68526475cd9",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml": {
+      "blob": "74d9c49bb192bfdbaa4b105feaff135c360573c8",
+      "path": "modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+      "sha256": "bdb70fbf08267752d080498215132d9cb72f46fd7c0032f5caa9b74e68132631",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "4fe2d123e6058def1953f733921170f371a19803b4ca89307c4e8e91f402607e",
+      "upstream": "Axenide/Ambxst"
+    },
     "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml": {
       "blob": "1113019a9c0d86ca6d2382125748160b9c1b7a11",
       "path": "modules/widgets/dashboard/controls/PanelTitlebar.qml",
       "sha256": "3afb1ca939b2bc5671b832620fb542ae7de4ccae67e363c33bb8310f441c14af",
       "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
       "transformed": "e8f1397ea4f72d43e3b25f80ed161a8acf516336916d9524affaa2e98233b6d3",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/SettingsCrawler.js": {
+      "blob": "100d581e971bca9291df68cd2ab54c56ad2c5dc7",
+      "path": "modules/widgets/dashboard/controls/SettingsCrawler.js",
+      "sha256": "54613f33352452f482f8a6965bb6ad4e43845f573636f5166e1b45dec702e022",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "54613f33352452f482f8a6965bb6ad4e43845f573636f5166e1b45dec702e022",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/VariantEditor.qml": {
+      "blob": "0bc28d544617788c481f724db01378e5f185eb5b",
+      "path": "modules/widgets/dashboard/controls/VariantEditor.qml",
+      "sha256": "7e3261962dfac1ff170e3978bef804f1bf683cb0d20d447f32fbac615b8f29a0",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "015bd72320de87526aa5ca82aef3d16ecbf66c5b0aeeda66421eda0143ea7531",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/dashboard/controls/VariantPreview.qml": {
+      "blob": "267356b6e586a6545527c0e861bd20ab666dff83",
+      "path": "modules/widgets/dashboard/controls/VariantPreview.qml",
+      "sha256": "ea94fdbc88e64aee31c6bc6c69bd1a0346ce6a2bca60e806b539079af11d1d1e",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "51adc932ef39097e22989090e8eb86bb2d94d2735fe32cd99b287865a68e1e44",
       "upstream": "Axenide/Ambxst"
     },
     "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml": {

@@ -5,27 +5,27 @@
       "gpuMB": 221.5,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 886.3,
-      "unseenPidsPerMin": 37.0,
-      "wakeupsPerSec": 7.9
+      "pssMB": 1009.2,
+      "unseenPidsPerMin": 30.0,
+      "wakeupsPerSec": 7.7
     },
     "item": {
-      "cpuPct": 0.8,
-      "gpuMB": 349.3,
+      "cpuPct": 0.883,
+      "gpuMB": 354.8,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 949.2,
-      "unseenPidsPerMin": 26.0,
-      "wakeupsPerSec": 109.9
+      "pssMB": 1075.0,
+      "unseenPidsPerMin": 38.0,
+      "wakeupsPerSec": 108.3
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.73,
-    "gpuMB": 127.8,
+    "cpuPct": 0.82,
+    "gpuMB": 133.3,
     "launchesPerMin": 0.0,
-    "pssMB": 62.9,
-    "wakeupsPerSec": 102.0
+    "pssMB": 65.8,
+    "wakeupsPerSec": 100.6
   },
   "id": "oxta",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-01T14:40:22-05:00",
-  "ryoku": "hub-design/tree-sidebar-v1-644-gb54dc68c3",
+  "measuredAt": "2026-12-01T18:16:40-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-654-gf6e47ba94",
   "tier": "heavy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

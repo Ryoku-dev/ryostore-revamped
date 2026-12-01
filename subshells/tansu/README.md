@@ -23,6 +23,7 @@ can be chosen on its own in Ryoku Hub and mixed with other designs; the
 | Desktop widgets | desktopWidgets | `tansu-widgets` |
 | Settings | settings | `tansu-settings` |
 | Monochrome colour scheme | colorscheme | `tansu-monochrome` |
+| Monochrome theme | preset | `tansu-monochrome` |
 
 The complete subshell (Desktop › Subshells › Tansu) adds the phone: quick
 controls, notifications and their alerts, media and lyrics, the Apps screen,
@@ -39,6 +40,14 @@ lock screen signs in through Ryoku's lock process, the password prompt answers
 Ryoku's polkit agent, and notifications come from Ryoku's notification server.
 The window manager is read through Ryoku's Wm facade, so Tansu runs on
 Hyprland, niri and Wayfire.
+
+SekaiPop's themes are its six Project SEKAI unit palettes and Monochrome. The
+unit palettes stay out (see NOTICE). Monochrome is the `tansu-monochrome`
+preset: the complete Tansu desktop with the Monochrome scheme, and the window
+borders in the theme's accent (focused) and muted (unfocused) tones, as
+SekaiPop's app theming paints Hyprland's. It keeps your light or dark choice,
+as picking a theme does in SekaiPop. No SekaiPop theme sets fonts or a
+wallpaper.
 
 ## Settings
 

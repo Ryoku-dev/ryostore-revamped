@@ -43,6 +43,16 @@
       "status": "platform"
     },
     {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
       "chord": "SUPER",
       "command": [
         "ryoku-shell",
@@ -94,10 +104,13 @@
     },
     {
       "chord": "SUPER+PERIOD",
-      "command": [],
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
       "id": "ambxst.emoji",
-      "reason": "Emoji is a launcher mode; Ryoku's launcher route takes no mode argument yet.",
-      "status": "excluded"
+      "reason": "Ambxst's emoji chord is Ryoku's subshell settings route, which opens 0xta's settings while 0xta is in use; emoji is a launcher mode Ryoku's launcher route does not take yet.",
+      "status": "platform"
     },
     {
       "chord": "SUPER+N",
@@ -128,11 +141,10 @@
       "chord": "SUPER+SHIFT+C",
       "command": [
         "ryoku-shell",
-        "hub",
-        "open"
+        "subshell-settings"
       ],
       "id": "ambxst.config",
-      "reason": "Settings open in Hub, which renders 0xta's settings page.",
+      "reason": "Ambxst's settings window, through Ryoku's subshell settings route (the same window Super+. and the dashboard's gear open).",
       "status": "ported"
     },
     {

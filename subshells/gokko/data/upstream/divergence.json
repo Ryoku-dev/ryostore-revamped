@@ -1,6 +1,6 @@
 {
   "budget": {
-    "maxPatchedLines": 261,
+    "maxPatchedLines": 324,
     "over": false
   },
   "files": {
@@ -280,7 +280,7 @@
     },
     "qml/macshell/MacBar.qml": {
       "class": "patched",
-      "lines": 145,
+      "lines": 208,
       "upstream": "MacShell/MacBar.qml"
     },
     "qml/macshell/MacDock.qml": {
@@ -545,7 +545,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 261,
+  "patchedLines": 324,
   "revisions": {
     "0-ss/MacShell": "a4144b3db29f9c075545524efc268e6f66e77ba5"
   },

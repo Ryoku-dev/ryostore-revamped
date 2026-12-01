@@ -23,3 +23,9 @@ wallpaper-picker route, carrying the requested mode in core/PickerRequest.qml.
 
 The bar's `theme` IPC target (core/IpcRouter.qml), which Ryoku answers itself,
 is `qsbar-theme`.
+
+1.3.0 (2026-12-01) recording: the screen-record indicator reads Ryoku's
+recorder (shell.services Recorder) for its state and clock and stops through
+it, instead of probing gsr-cli and reading recorder-status.json itself. The bar
+draws the recording state, so it owns `recording` and Ryoku's island stays
+closed.

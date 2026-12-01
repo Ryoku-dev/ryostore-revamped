@@ -10,6 +10,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+V | ryoku-shell clipboard | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+COMMA | ryoku-shell hub open | platform | Owned by Ryoku; do not register or replace it in a subshell. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Owned by Ryoku; do not register or replace it in a subshell. |
 | SUPER+SPACE | ryoku-shell launcher | platform | Ryoku&#x27;s route; it reaches the Tansu part selected for this kind. |
 | SUPER+K | ryoku-shell cheatsheet | platform | Ryoku&#x27;s route; it reaches the Tansu part selected for this kind. |
 | SUPER+TAB | ryoku-shell overview | platform | Ryoku&#x27;s route; it reaches the Tansu part selected for this kind. |
@@ -30,7 +31,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+ALT+SHIFT+R | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+SHIFT+C | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+V | ryoku-shell clipboard | platform | Ryoku-owned chord keeps its canonical action; the upstream definition is retained. |
-| SUPER+PERIOD | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Ryoku-owned chord keeps its canonical action (the active subshell&#x27;s settings); Ryoku never installs the upstream compositor keymap that bound it. |
 | PRINT | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | CTRL+PRINT | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+MINUS | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |

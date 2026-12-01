@@ -4,6 +4,7 @@ import shell.services as Ryoku
 import "../../../modules/shell"
 import "../../../modules/corners"
 import "../../../modules/components"
+import "../../../modules/tools"
 import "../../../modules/services"
 import "../../../modules/globals"
 import "../../../config"
@@ -66,6 +67,60 @@ Item {
         Component.onDestruction: {
             if (Visibilities.contextMenu === contextMenu)
                 Visibilities.setContextMenu(null);
+        }
+    }
+
+    // Ambxst's screen record tool (upstream shell.qml's screenRecordLoader):
+    // the tools menu's record button raises GlobalStates.screenRecordToolVisible.
+    // It opens on the monitor focused at that moment, and only while 0xta's
+    // recording part is the user's recording design (GlobalStates hands the
+    // flag to Ryoku Capture otherwise). Ryoku Recorder records what it picks.
+    Loader {
+        id: screenRecordLoader
+
+        // Latched when the flag rises, so a focus change never moves an open tool.
+        property bool here: false
+        readonly property bool focusedHere: {
+            const focused = AxctlService.focusedMonitor;
+            if (focused)
+                return focused.name === root.modelData.name;
+            return Quickshell.screens.length > 0 && Quickshell.screens[0].name === root.modelData.name;
+        }
+
+        active: SuspendManager.wakeReady && GlobalStates.screenRecordToolVisible && here
+        sourceComponent: ScreenrecordTool {
+            screen: root.modelData
+        }
+
+        onLoaded: {
+            if (GlobalStates.screenRecordToolVisible && item) {
+                item.open();
+            }
+        }
+
+        Connections {
+            target: GlobalStates
+            function onScreenRecordToolVisibleChanged() {
+                screenRecordLoader.here = GlobalStates.screenRecordToolVisible
+                    && OxtaDesktop.mine("recording") && screenRecordLoader.focusedHere;
+                if (screenRecordLoader.status === Loader.Ready) {
+                    if (GlobalStates.screenRecordToolVisible) {
+                        screenRecordLoader.item.open();
+                    } else {
+                        screenRecordLoader.item.close();
+                    }
+                }
+            }
+        }
+
+        Connections {
+            target: screenRecordLoader.item
+            ignoreUnknownSignals: true
+            function onVisibleChanged() {
+                if (!screenRecordLoader.item.visible && GlobalStates.screenRecordToolVisible) {
+                    GlobalStates.screenRecordToolVisible = false;
+                }
+            }
         }
     }
 

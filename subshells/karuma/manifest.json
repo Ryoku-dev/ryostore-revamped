@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "d1287dbd027a58833ce7e19747b6260db81a30ec0346c77d2af44b2b15c17e67",
-      "size": 1676,
+      "sha256": "4231862ce5d567329311c5c7df2ded835a20b1370621071a01b838fe6ef530a3",
+      "size": 1980,
       "source": "PROVENANCE.txt"
     },
     {
@@ -30,16 +30,16 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "fcd0fec5af86b079ca36b98991a6944d99ab3edfb7ad47f4f0c5ab6529aafc1d",
-      "size": 2190,
+      "sha256": "b2ef6379c1e3fc3ab11b6001ca1efd8b33a5001be72f9d6e2c314531c20f9236",
+      "size": 2313,
       "source": "data/KEYBINDINGS.md"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "74ad12fe5faa9d994a7429903dad31b9a4f93db6ee7981ddebeb05a1be914a32",
-      "size": 3650,
+      "sha256": "f916ac6f81e19ba62f88971f6a97f4ca806c73b58b700bf20285d3a89b3aa2d6",
+      "size": 3918,
       "source": "data/keybindings.json"
     },
     {
@@ -62,8 +62,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "1cad9de809872dfa7ead1e5af28843b69db2b5782d3d94287cbed58cb1088404",
-      "size": 1216,
+      "sha256": "7dff0a3832b4d05e3292149e5b1909ba04e4b5ec34a0697020feeb519acf0ab1",
+      "size": 1227,
       "source": "item.toml"
     },
     {
@@ -366,8 +366,8 @@
       "destination": "qml/components/bar/karuma/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cdd6dfcba7543d3f054c23cbb5de01b0b2162adeb8990cee37b7872850c11f2d",
-      "size": 90437,
+      "sha256": "0b9895955b49486fa5705ad15950d71a13a25f17fead852fdb7ae69e4b9a15af",
+      "size": 89699,
       "source": "qml/components/bar/karuma/Main.qml"
     },
     {
@@ -486,7 +486,7 @@
   "id": "karuma",
   "parts": {
     "bar": {
-      "bytes": 2007224,
+      "bytes": 2006801,
       "files": [
         "qml/ActionButton.qml",
         "qml/BarSurface.qml",
@@ -520,7 +520,7 @@
       ]
     },
     "core": {
-      "bytes": 10899,
+      "bytes": 11214,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -529,7 +529,7 @@
       ]
     },
     "desktop": {
-      "bytes": 5227903,
+      "bytes": 5227871,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -590,19 +590,19 @@
       ]
     },
     "preset/karuma-default": {
-      "bytes": 10994,
+      "bytes": 11309,
       "files": [
         "data/presets/karuma-default.json"
       ]
     },
     "settings/karuma-settings": {
-      "bytes": 22329,
+      "bytes": 22644,
       "files": [
         "data/settings/karuma-settings.json"
       ]
     },
     "sidebar/karuma-quick": {
-      "bytes": 1657893,
+      "bytes": 1658208,
       "files": [
         "qml/Eyebrow.qml",
         "qml/InkMath.js",
@@ -635,7 +635,9 @@
     "frameHost": "each",
     "lifecycle": {},
     "modules": [],
-    "owns": [],
+    "owns": [
+      "recording"
+    ],
     "ownsSetting": {},
     "provides": {
       "preset": [
@@ -1207,5 +1209,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.2.0"
+  "version": "1.3.0"
 }

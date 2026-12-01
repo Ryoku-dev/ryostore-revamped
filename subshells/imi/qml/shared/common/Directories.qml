@@ -90,11 +90,12 @@ Singleton {
     // Jobs Ryoku owns: the palette file, the wallpaper (ryogami behind the
     // Stage seam, which ignores the reference helper's colour-only flags), the
     // scheme previews (matugen behind ryoku-stage-colors) and the screen
-    // recorder (GPU Screen Recorder behind ryoku-cmd-record).
+    // recorder: scripts/videos/record.sh keeps the reference's record.sh command
+    // line and calls `ryoku-shell record`.
     readonly property string generatedMaterialThemePath: StageDirs.Directories.generatedMaterialThemePath
     readonly property string wallpaperSwitchScriptPath: StageDirs.Directories.wallpaperSwitchScriptPath
     readonly property string extractColorsScriptPath: StageDirs.Directories.extractColorsScriptPath
-    readonly property string recordScriptPath: "ryoku-cmd-record"
+    readonly property string recordScriptPath: `${Directories.scriptPath}/videos/record.sh`
 
     // The screen-share producer (scripts/screenShare/screensharestate.sh) and
     // the file it writes, a fixed path inside the script.

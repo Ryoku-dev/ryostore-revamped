@@ -61,10 +61,11 @@ the default. Inside Ryoku's lock process nothing is copied.
 
 ## Pictures
 
-`preview.webp` and `screenshots/` are upstream's own Hikai captures
-(`assets/screenshot/hikai-1.webp` and `hikai-2.webp`), re-encoded at 1920x1080.
-They show upstream's desktop, not this port inside Ryoku, until a Ryoku lab
-capture replaces them.
+`preview.webp` is a Ryoku lab capture of this port with its default preset, at
+1920x1080. `screenshots/` are upstream's own Hikai captures
+(`assets/screenshot/hikai-1.webp` and `hikai-2.webp`), re-encoded at 1920x1080;
+they show upstream's desktop, not this port inside Ryoku, until Ryoku lab
+captures replace them.
 
 ## Not ported
 
@@ -86,7 +87,11 @@ commit, verbatim apart from the Ryoku seams in `adapters/`, which replace their
 targets, and the call-site patches the integration records. Every excluded
 upstream path carries its reason there. The accent colour schemes are derived
 from upstream's `config/UiCatalog.js` and `config/Design.qml` on every run, so
-new accent presets arrive on their own.
+new accent presets arrive on their own. Each accent is also a preset in either
+colour mode: `hakuspace-<accent>` (dark) and `hakuspace-<accent>-light`, the
+complete HakuSpace desktop with that scheme, light or dark set system-wide, and
+the focused window's border in the accent, as HakuSpace's style generator
+writes Hyprland's. The accent sets no font or wallpaper.
 
 - `qml/hakuspace/`: upstream's Hikai files.
 - `adapters/qml/hakuspace/services/`: Ryoku seams onto Ryoku's services, the Wm

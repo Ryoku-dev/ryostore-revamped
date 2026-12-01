@@ -43,6 +43,16 @@
       "status": "platform"
     },
     {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
       "chord": "",
       "command": [],
       "id": "ii-7923a3dc7e26c33d",
@@ -104,7 +114,7 @@
         "quickshell:recordingToolbarToggle"
       ],
       "id": "ii-3436c3e49ffb0eae",
-      "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "reason": "Registered as Quickshell global shortcut while an ii part is loaded. No part loads upstream's recording toolbar, so it opens Ryoku's capture card (Super+S, `ryoku-shell screenshot`) instead. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "3436c3e49ffb0eae",
       "status": "ported"
     },

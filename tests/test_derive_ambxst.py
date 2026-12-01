@@ -102,6 +102,21 @@ SETTINGS = {
     "ranges": {"theme.roundness": [0, 40]},
     "extra": [WALLPAPER_PAGE],
 }
+# Excerpts of assets/presets/Retro/{compositor,theme}.json with the colours and
+# sync toggles varied so every derivation branch is visible.
+SYNCED_COMPOSITOR = {
+    "activeBorderColor": ["primaryFixed", "greenContainer"], "inactiveBorderColor": ["surfaceContainerHigh"],
+    "borderAngle": 45, "borderSize": 2, "rounding": 16, "gapsIn": 2, "gapsOut": 4, "layout": "dwindle",
+    "syncRoundness": True, "syncBorderWidth": True, "syncBorderColor": False, "syncShadowOpacity": True, "syncShadowColor": True,
+    "shadowEnabled": True, "shadowRange": 0, "shadowOpacity": 0.5, "shadowColor": "shadow", "shadowOffset": "4 4",
+    "blurEnabled": True, "blurSize": 4, "blurPasses": 2, "blurXray": False,
+}
+RETRO_THEME = {
+    "lightMode": True, "oledMode": True, "roundness": 0, "font": "Terminus", "fontSize": 8, "monoFont": "Terminus",
+    "monoFontSize": 8, "shadowOpacity": 0, "shadowColor": "#0D75BC", "srBg": {"border": ["outline", 1], "opacity": 1},
+}
+SYSTEM_PRESETS = dict(PRESETS, rename={}, system=["windows", "fonts", "mode", "colorscheme"], drop={
+    "compositor": "Window settings go to the system block.", "theme.lightMode": "System mode.", "theme.oledMode": "System mode."})
 
 
 def write(root: Path, relative: str, content: str) -> Path:
@@ -247,6 +262,94 @@ class AmbxstDeriveTests(unittest.TestCase):
                                          drop=dict(PRESETS["drop"], ai="Ryoku Ask.")))
         self.assertEqual(sorted(result["warnings"]), [
             "derive.drop.ai: matches no preset key", "derive[0].rename.Gone: matches no derived name or stem"])
+
+    # the preset's system block
+
+    def write_system_preset(self, root: Path, base: str, compositor: dict, theme: dict, **domains: dict) -> None:
+        write(root, f"{base}/Retro/bar.json", json.dumps({"position": "top"}))
+        write(root, f"{base}/Retro/compositor.json", json.dumps(compositor))
+        write(root, f"{base}/Retro/theme.json", json.dumps(theme))
+        for domain, value in domains.items():
+            write(root, f"{base}/Retro/{domain}.json", json.dumps(value))
+
+    def test_system_block_reads_presets_the_way_ambxst_applies_them(self):
+        self.write_system_preset(self.item, "data/source/presets", SYNCED_COMPOSITOR, RETRO_THEME)
+        result = derive(self.item, dict(INTEGRATION, derive=[SYSTEM_PRESETS]), None)
+        self.assertEqual(result["warnings"], [])
+        preset = json.loads((self.item / "data/presets/oxta-retro.json").read_text())
+        self.assertEqual(list(preset), ["components", "settings", "system"])
+        self.assertEqual(preset["system"], {
+            "windows": {
+                "gapsIn": 2, "gapsOut": 4,
+                "rounding": 0,  # syncRoundness: theme.roundness
+                "borderSize": 1,  # syncBorderWidth: theme.srBg.border[1]
+                "activeBorder": "primary",  # first stop of [primaryFixed, greenContainer]
+                "inactiveBorder": "surfaceVariant",  # surfaceContainerHigh
+                # syncShadowColor: theme.shadowColor; opacity stays the compositor's
+                "shadow": {"enabled": True, "range": 0, "opacity": 0.5, "color": "#0d75bc"},
+                "blur": {"enabled": True, "size": 4, "passes": 2},
+            },
+            "fonts": {"ui": "Terminus", "uiSize": 8, "mono": "Terminus", "monoSize": 8},
+            "mode": "light",  # lightMode wins over oledMode
+        })
+        self.assertEqual(preset_problems(preset), [])
+        # Settings still carry 0xta's own theme keys; light/dark and the compositor do not reach them.
+        self.assertEqual(preset["settings"]["oxta.theme.roundness"], 0)
+        self.assertEqual(preset["settings"]["oxta.theme.font"], "Terminus")
+        self.assertNotIn("oxta.theme.lightMode", preset["settings"])
+        self.assertFalse(any(key.startswith("oxta.compositor.") for key in preset["settings"]))
+
+    def test_system_block_without_sync_reads_the_compositor(self):
+        compositor = dict(SYNCED_COMPOSITOR, syncRoundness=False, syncBorderWidth=False, syncBorderColor=True, syncShadowColor=False)
+        theme = dict(RETRO_THEME, lightMode=False)
+        self.write_system_preset(self.item, "data/source/presets", compositor, theme)
+        derive(self.item, dict(INTEGRATION, derive=[SYSTEM_PRESETS]), None)
+        system = json.loads((self.item / "data/presets/oxta-retro.json").read_text())["system"]
+        self.assertEqual(system["windows"]["rounding"], 16)
+        self.assertEqual(system["windows"]["borderSize"], 2)
+        self.assertEqual(system["windows"]["activeBorder"], "outline")  # syncBorderColor: theme.srBg.border[0]
+        self.assertEqual(system["windows"]["shadow"]["color"], "shadow")
+        self.assertEqual(system["mode"], "oled")
+        self.write_system_preset(self.item, "data/source/presets", compositor, dict(theme, oledMode=False))
+        derive(self.item, dict(INTEGRATION, derive=[SYSTEM_PRESETS]), None)
+        self.assertEqual(json.loads((self.item / "data/presets/oxta-retro.json").read_text())["system"]["mode"], "dark")
+
+    def test_system_colorscheme_resolves_to_the_derived_scheme(self):
+        write(self.item, "data/source/colors/Rose Pine/dark.json", json.dumps(ROLES))
+        self.write_system_preset(self.item, "data/source/presets", SYNCED_COMPOSITOR, RETRO_THEME,
+                                 wallpaper={"activeColorPreset": "Rose Pine"})
+        derive(self.item, dict(INTEGRATION, derive=[SCHEMES, SYSTEM_PRESETS]), None)
+        preset = json.loads((self.item / "data/presets/oxta-retro.json").read_text())
+        self.assertEqual(preset["system"]["colorscheme"], "oxta-rose-pine")
+        self.write_system_preset(self.item, "data/source/presets", SYNCED_COMPOSITOR, RETRO_THEME,
+                                 wallpaper={"activeColorPreset": "Dracula"})
+        with self.assertRaisesRegex(DeriveError, "system.colorscheme names 'Dracula', which no colorscheme entry derives"):
+            derive(self.item, dict(INTEGRATION, derive=[SCHEMES, SYSTEM_PRESETS]), None, write=False)
+
+    def test_font_families_map_to_the_shipped_family(self):
+        self.write_system_preset(self.item, "data/source/presets", SYNCED_COMPOSITOR, RETRO_THEME)
+        families = entry(SYSTEM_PRESETS, fontFamilies={"Terminus": "Terminus (TTF)"})
+        result = derive(self.item, dict(INTEGRATION, derive=[families]), None)
+        self.assertEqual(result["warnings"], [])
+        preset = json.loads((self.item / "data/presets/oxta-retro.json").read_text())
+        self.assertEqual(preset["system"]["fonts"], {"ui": "Terminus (TTF)", "uiSize": 8, "mono": "Terminus (TTF)", "monoSize": 8})
+        self.assertEqual((preset["settings"]["oxta.theme.font"], preset["settings"]["oxta.theme.monoFont"]),
+                         ("Terminus (TTF)", "Terminus (TTF)"))
+        unused = derive(self.item, dict(INTEGRATION, derive=[entry(families, fontFamilies={"Gone": "Gone Sans"})]), None, write=False)
+        self.assertEqual(unused["warnings"], ["derive.fontFamilies.Gone: matches no preset font"])
+
+    def test_system_strictness(self):
+        self.write_system_preset(self.upstream, "assets/presets", dict(SYNCED_COMPOSITOR, activeBorderColor=["overPrimary"]), RETRO_THEME)
+        with self.assertRaisesRegex(DeriveError, r"\[Retro\]/compositor.json.activeBorderColor\[0\]: 'overPrimary'"):
+            self.run_upstream(SYSTEM_PRESETS)
+        self.write_system_preset(self.upstream, "assets/presets", dict(SYNCED_COMPOSITOR, gapsIn=2.5), RETRO_THEME)
+        with self.assertRaisesRegex(DeriveError, "compositor.json.gapsIn: expected a whole number"):
+            self.run_upstream(SYSTEM_PRESETS)
+        self.write_system_preset(self.upstream, "assets/presets", SYNCED_COMPOSITOR, dict(RETRO_THEME, font=""))
+        with self.assertRaisesRegex(DeriveError, "theme.json.font: expected a font family name"):
+            self.run_upstream(SYSTEM_PRESETS)
+        with self.assertRaisesRegex(DeriveError, "derive.system"):
+            self.run_upstream(entry(SYSTEM_PRESETS, system=["windows", "wallpaper"]))
 
     # settings
 

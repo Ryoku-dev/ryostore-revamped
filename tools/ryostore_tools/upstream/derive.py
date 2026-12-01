@@ -14,6 +14,9 @@ Every entry may `rename` derived data (upstream name or stem -> new stem). A
 preset entry may carry `components` (kind -> contribution id), which every
 preset it derives selects, and a preset stem that already starts with the item
 id loses that prefix, so upstream "<item> Default" becomes `<item>-default`.
+A preset's derived `system.colorscheme` names an upstream colour scheme; derive
+resolves it to the id of the colour scheme derived from it, and fails when no
+colorscheme entry derives that scheme.
 
 `data/upstream/contrib-overrides.json` holds the hand-written labels, gloss and
 prefixes that upstream does not carry; they win over derived values.
@@ -377,7 +380,18 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
         scheme.blocks[palette.mode] = palette.colors
     contributions["colorscheme"] = data_rows("colorscheme", "colorschemes", list(schemes.values()),
                                              lambda s: {mode: s.blocks[mode] for mode in ("dark", "light") if mode in s.blocks})
-    contributions["preset"] = data_rows("preset", "presets", presets, lambda p: {"components": p.components, "settings": p.settings})
+    if "colorscheme" in pending:
+        scheme_ids = {row.get("name"): row.get("id") for row in previous.get("colorscheme", []) if isinstance(row, dict)}
+    else:
+        scheme_ids = {name: f"{item}-{s.stem}" for s in schemes.values() for name in (s.name, s.stem)}
+    for preset in presets:
+        if "colorscheme" in preset.system:
+            name = preset.system["colorscheme"]
+            if name not in scheme_ids and slug(name) not in scheme_ids:
+                raise DeriveError(f"preset {preset.name!r}: system.colorscheme names {name!r}, which no colorscheme entry derives")
+            preset.system["colorscheme"] = scheme_ids.get(name) or scheme_ids[slug(name)]
+    contributions["preset"] = data_rows("preset", "presets", presets, lambda p: {
+        "components": p.components, "settings": p.settings, **({"system": p.system} if p.system else {})})
     contributions["settings"] = data_rows("settings", "settings", settings, lambda s: s.descriptor)
 
     if "components" in pending:

@@ -10,7 +10,8 @@
     "osd": "oxta-osd",
     "sidebar": "oxta-widgets",
     "lockscreen": "oxta-lockscreen",
-    "wallpaperPicker": "oxta-wallpapers"
+    "wallpaperPicker": "oxta-wallpapers",
+    "recording": "oxta-recording"
   },
   "settings": {
     "oxta.bar.barColor": [
@@ -721,5 +722,33 @@
     "oxta.workspaces.showAppIcons": true,
     "oxta.workspaces.showNumbers": false,
     "oxta.workspaces.shown": 10
+  },
+  "system": {
+    "windows": {
+      "gapsIn": 2,
+      "gapsOut": 4,
+      "rounding": 16,
+      "borderSize": 2,
+      "activeBorder": "primary",
+      "inactiveBorder": "surface",
+      "shadow": {
+        "enabled": true,
+        "range": 8,
+        "opacity": 0.5,
+        "color": "shadow"
+      },
+      "blur": {
+        "enabled": true,
+        "size": 4,
+        "passes": 2
+      }
+    },
+    "fonts": {
+      "ui": "Roboto Condensed",
+      "uiSize": 14,
+      "mono": "Iosevka Nerd Font Mono",
+      "monoSize": 14
+    },
+    "mode": "light"
   }
 }

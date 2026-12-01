@@ -1,5 +1,21 @@
 {
   "files": {
+    "data/default/hypr/looknfeel.lua": {
+      "blob": "f912169dab726f847e80174377bcdad4f564f9bf",
+      "path": "default/hypr/looknfeel.lua",
+      "sha256": "e3873fded9f3796a1aacea88fb8d17b39937449614412aac32a36682bc1f6e8a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "e3873fded9f3796a1aacea88fb8d17b39937449614412aac32a36682bc1f6e8a",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/default/themed/hyprland.lua.tpl": {
+      "blob": "1a2d6d1a511def73a8a60234ce3c64cbc1fcc859",
+      "path": "default/themed/hyprland.lua.tpl",
+      "sha256": "dbe746fa74cfdc9a136806852fcb0bb66189426f8f5400b7e8324fbef3887deb",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "dbe746fa74cfdc9a136806852fcb0bb66189426f8f5400b7e8324fbef3887deb",
+      "upstream": "basecamp/omarchy"
+    },
     "data/themes/catppuccin-latte/colors.toml": {
       "blob": "b5775f269e61d039b50674c4107d2b54b6f2a5fa",
       "path": "themes/catppuccin-latte/colors.toml",
@@ -120,6 +136,14 @@
       "transformed": "93c0ad7187196f39350b940b7e0f100305ab0c72aba19a621d696df715edb953",
       "upstream": "basecamp/omarchy"
     },
+    "data/themes/kanagawa/hyprland.lua": {
+      "blob": "e637765088e5bdaf69bc4e6fb38b5b1ddbec0bda",
+      "path": "themes/kanagawa/hyprland.lua",
+      "sha256": "5ce3d7fbb59960357deddaab97de2e56e8a5cb986e3626c172e97f7f0cb65d3f",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5ce3d7fbb59960357deddaab97de2e56e8a5cb986e3626c172e97f7f0cb65d3f",
+      "upstream": "basecamp/omarchy"
+    },
     "data/themes/kanagawa/preview.png": {
       "blob": "67b1ac15e76f94d13e90b0b1f69b2b067dc5ad11",
       "path": "themes/kanagawa/preview.png",
@@ -136,6 +160,14 @@
       "transformed": "2e03df6d3283409061b959851f0e5cb2bb4e6acc56628fd5debad37741a9751b",
       "upstream": "basecamp/omarchy"
     },
+    "data/themes/last-horizon/hyprland.lua": {
+      "blob": "892f2524000ebb6285250dc34ef773880ca27b40",
+      "path": "themes/last-horizon/hyprland.lua",
+      "sha256": "bd2b86bf7c935565b62e44cd99f7768a3cf09aa05fd1be39008ace7a206269f2",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "bd2b86bf7c935565b62e44cd99f7768a3cf09aa05fd1be39008ace7a206269f2",
+      "upstream": "basecamp/omarchy"
+    },
     "data/themes/last-horizon/preview.png": {
       "blob": "cffffd55fc2cdbf0d2ca96091c2044349c0b979b",
       "path": "themes/last-horizon/preview.png",
@@ -150,6 +182,14 @@
       "sha256": "bafd2347d54e8e44774ffb3243895482e9ed23fe45aba269200855f75cc2925c",
       "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
       "transformed": "bafd2347d54e8e44774ffb3243895482e9ed23fe45aba269200855f75cc2925c",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/lumon/hyprland.lua": {
+      "blob": "e348a9165a98492ed90a9258f261fb9b41e1f135",
+      "path": "themes/lumon/hyprland.lua",
+      "sha256": "0cc6f05964f3f3fc81842355d7afda3bb20c8ffdfab81eb4a4564158ffae2dd4",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "0cc6f05964f3f3fc81842355d7afda3bb20c8ffdfab81eb4a4564158ffae2dd4",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/lumon/preview.png": {
@@ -248,6 +288,14 @@
       "transformed": "00a3ddc589250e02a331000f62b245d48dbc51211295289b94090a305ba8310b",
       "upstream": "basecamp/omarchy"
     },
+    "data/themes/retro-82/hyprland.lua": {
+      "blob": "ebea23d3cb144f0fc5a440db613c117f427dbacb",
+      "path": "themes/retro-82/hyprland.lua",
+      "sha256": "e5622998767624e6a1c1ad827cca63d09a6f02d9932e5b6c22ab656506308b7b",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "e5622998767624e6a1c1ad827cca63d09a6f02d9932e5b6c22ab656506308b7b",
+      "upstream": "basecamp/omarchy"
+    },
     "data/themes/retro-82/preview.png": {
       "blob": "328ae9f06ae0fee035a875cbdca565afad28f6bb",
       "path": "themes/retro-82/preview.png",
@@ -294,6 +342,14 @@
       "sha256": "7307db1d52dfc396f6d185c5447517b7a66cea20db9f39158eb56a2a1f2c3ef4",
       "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
       "transformed": "7307db1d52dfc396f6d185c5447517b7a66cea20db9f39158eb56a2a1f2c3ef4",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/solitude/hyprland.lua": {
+      "blob": "4f2b5901812927939722e9da3d556f38b3af125c",
+      "path": "themes/solitude/hyprland.lua",
+      "sha256": "42c9a448b17f3ee0c562d154cf96317420675b9e8fc792c9938039e4d940414a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "42c9a448b17f3ee0c562d154cf96317420675b9e8fc792c9938039e4d940414a",
       "upstream": "basecamp/omarchy"
     },
     "data/themes/solitude/preview.png": {

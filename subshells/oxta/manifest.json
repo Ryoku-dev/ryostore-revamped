@@ -14,9 +14,17 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "dd59b7bef28a107bac3cbc3e1316928a935fdbada8a8900435636b7e6f283e4b",
-      "size": 2899,
+      "sha256": "11cf2cb6cafeba988c3fa609f17fc254da8bbcaab75e4f234f08e2c504014aa1",
+      "size": 3999,
       "source": "NOTICE"
+    },
+    {
+      "destination": "PROVENANCE.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "975b1cedff7da102b57cddc64f8f147363681770704203a32e80d5e5b063d6a1",
+      "size": 2710,
+      "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
@@ -30,8 +38,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "73b6811848e7f0c5e47b0121fd838c50fbef4493ec00d16c7dc3e92106d1e3a2",
-      "size": 6647,
+      "sha256": "8d0fd1a4f759b0e6dd07e3c0cee1419ce69d3297cbe576b620ac6f5600624e0e",
+      "size": 6985,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -131,83 +139,155 @@
       "source": "data/colorschemes/oxta-yoru.json"
     },
     {
+      "destination": "data/fonts/IosevkaNerdFontMono-Regular.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f803b8eac0897b94eef776c54dd0468cd1780ec065b6877ad839cf79fcc6f162",
+      "size": 14384448,
+      "source": "data/fonts/IosevkaNerdFontMono-Regular.ttf"
+    },
+    {
+      "destination": "data/fonts/OFL-Iosevka.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7484961b97b41985d54c21700e53f7142a7007d72401acbd32c0b9c6a5a0b558",
+      "size": 4493,
+      "source": "data/fonts/OFL-Iosevka.txt"
+    },
+    {
+      "destination": "data/fonts/OFL-RobotoCondensed.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e4cc6ece88573545be2ed25835363662a6182ba4a4c1b5c8feda52add30e8a6",
+      "size": 4393,
+      "source": "data/fonts/OFL-RobotoCondensed.txt"
+    },
+    {
+      "destination": "data/fonts/OFL-RobotoMono.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "50ab8dd54680d3473f649c9db86fece88434d097c7834475c1c72d2f8c429215",
+      "size": 4395,
+      "source": "data/fonts/OFL-RobotoMono.txt"
+    },
+    {
+      "destination": "data/fonts/OFL-Terminus.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bad278e9c6ac3cfcf8230e279be8b339901c6c64cc9c5c19414c047bf55fc02c",
+      "size": 4570,
+      "source": "data/fonts/OFL-Terminus.txt"
+    },
+    {
+      "destination": "data/fonts/RobotoCondensed-wght.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dace262afcee68a5276f200d8026c57221735c0118ab5fda8c2c0d3dc409a8d0",
+      "size": 371616,
+      "source": "data/fonts/RobotoCondensed-wght.ttf"
+    },
+    {
+      "destination": "data/fonts/RobotoMono-wght.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "66a80e79d17e4c7cabd162e2916578a4cc08fd19eef6e2a643305eae9c567b2b",
+      "size": 183700,
+      "source": "data/fonts/RobotoMono-wght.ttf"
+    },
+    {
+      "destination": "data/fonts/TerminusTTF-4.49.3.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f668ad7884635e112bcfa2ced6ccb9550128f643bf539cb049bd90bd8afbf4b3",
+      "size": 500668,
+      "source": "data/fonts/TerminusTTF-4.49.3.ttf"
+    },
+    {
+      "destination": "data/fonts/TerminusTTF-Bold-4.49.3.ttf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6be22b2f690c54a848da85cbbb2461843105214ef74f4a71ba139fbeecb25ef5",
+      "size": 500572,
+      "source": "data/fonts/TerminusTTF-Bold-4.49.3.ttf"
+    },
+    {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "7b35ee94f0bc0d2e7080707703c13f71b26ade9b3b5e46cf9136833d3c00cfa1",
-      "size": 13976,
+      "sha256": "abeedb36a6c8e258300e6e9f116841836038be6932b2a2ec486c53068cb71324",
+      "size": 14462,
       "source": "data/keybindings.json"
     },
     {
       "destination": "data/presets/oxta-caelestiax.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3b1c5762b747e95f290484d3437065278ea8b19cf2bc7eaac7586df59202e31e",
-      "size": 18950,
+      "sha256": "f15b6dcf9b755fcda235f588a4b3ee2fc9ebda431f79da29a90d3cc46598f60a",
+      "size": 19544,
       "source": "data/presets/oxta-caelestiax.json"
     },
     {
       "destination": "data/presets/oxta-default.json",
       "install": true,
       "mode": "0644",
-      "sha256": "e1c0b880023c16cb7e8233a07c6cc3a0de7a40a04b4019243e57677b4f588127",
-      "size": 18975,
+      "sha256": "e323942867265cda9c576806c885cfe8dbb0760b75fa1d9bbd208c97c872b60e",
+      "size": 19569,
       "source": "data/presets/oxta-default.json"
     },
     {
       "destination": "data/presets/oxta-dotsquared.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a523a232a039f0aff23d28caca25f307f26c935f2441c29111511da8e547847e",
-      "size": 19318,
+      "sha256": "47f7e4e93d67c7f329b20463bab020202f275288c6f4de66dc4e0bdb242f0c7e",
+      "size": 19918,
       "source": "data/presets/oxta-dotsquared.json"
     },
     {
       "destination": "data/presets/oxta-frutiger-aero.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b377fe21b980ad12655e10804f03520f6bf8cf0d6c9fa66fbed69877714cb117",
-      "size": 21370,
+      "sha256": "7392106bd4d850716a8e185da7c0ec0890f42bef34dd84d703a2ce5b6cbb6d0f",
+      "size": 21965,
       "source": "data/presets/oxta-frutiger-aero.json"
     },
     {
       "destination": "data/presets/oxta-frutiger-aqua.json",
       "install": true,
       "mode": "0644",
-      "sha256": "6a68e81892145b14d8ec9f11c5cebb7c2acbea46f1df931fa793deec64445a2d",
-      "size": 22686,
+      "sha256": "24416f02a72f2b1716f8c1725c7d6a49ce7e8d1c3677ee19e071011f53a22c2b",
+      "size": 23280,
       "source": "data/presets/oxta-frutiger-aqua.json"
     },
     {
       "destination": "data/presets/oxta-gnome.json",
       "install": true,
       "mode": "0644",
-      "sha256": "1d9f9f393dee7a2e427252d732857b06863294c4bee0d83ccd701cc68e295c7e",
-      "size": 19127,
+      "sha256": "eecd0636e40dbb0349cddff62dd9d2a379f1950b4803b587f67f0228eff7ce04",
+      "size": 19721,
       "source": "data/presets/oxta-gnome.json"
     },
     {
       "destination": "data/presets/oxta-liquid-glass.json",
       "install": true,
       "mode": "0644",
-      "sha256": "4d4a594d9b51c2812b0cb22063856706b6a0d3ef3bd0713b3ba7deb188a361f2",
-      "size": 20629,
+      "sha256": "234aca67e718cb6674d0b93db175fc2890c4d8fac06d1a54f95e3c6b07a1dfc7",
+      "size": 21212,
       "source": "data/presets/oxta-liquid-glass.json"
     },
     {
       "destination": "data/presets/oxta-manga.json",
       "install": true,
       "mode": "0644",
-      "sha256": "780b5f8de9c05cd5ba68199fc2fa044e01e04979dbf8c9fcc724e663febece58",
-      "size": 19141,
+      "sha256": "ec2d1dfe46103624e28658cf65da5ef6ebcf7e89b9bcc14500be8f1705231607",
+      "size": 19725,
       "source": "data/presets/oxta-manga.json"
     },
     {
       "destination": "data/presets/oxta-retro.json",
       "install": true,
       "mode": "0644",
-      "sha256": "2d6f8235b501ba71a007998c23320d7647e4c2a5257eb00363c171c44f1c22c8",
-      "size": 19150,
+      "sha256": "4e6cf2ca80d91e179717caebd7dcf469ab781ab970fe7a0f4506ef6b1cadd23a",
+      "size": 19744,
       "source": "data/presets/oxta-retro.json"
     },
     {
@@ -1422,40 +1502,40 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "e02c3979a38bc5c3e812bca2a09bd1a4214774adc9207bfcf382dae3918e58c4",
-      "size": 60497,
+      "sha256": "83fd547d9b8642dd5c137adb08a625319ca34b9ceaad113e7cf97dfdecb518b6",
+      "size": 64053,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "5cd4b933d473280224b447bbe479dc516ea99037ecb5cf32161bcb314f4f2d0f",
-      "size": 19639,
+      "sha256": "fdfe9f5f0f49171d4616726a390438a74bf1ef1444c6054f92214cebefe688fb",
+      "size": 21579,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b29db1e1e6e92e7bc30efd95b31d2d1868c31a654aaed4287cf2011d06d02b89",
-      "size": 158589,
+      "sha256": "fb08343dd67f1106214bf865e3ae73377eedc058e7aa4c1bf7b6df2457d02e18",
+      "size": 162787,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "58c3f1a2aba11e9fc7759c1fcf85cdf86c53d8d9ea671c91f5d7503e951926aa",
-      "size": 1714,
+      "sha256": "f727b262d9c0b9e8b9097cbf5afa71ac6c4ee281621bb894b1a1b87e5a049ac7",
+      "size": 2837,
       "source": "item.toml"
     },
     {
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "a2e90cd62ca23c1b2a846711e30677df0aea6547bb2a4e086b5d44f45f42414f",
-      "size": 99256,
+      "sha256": "02789f784d14e074088cacd4ed71f716d2de28737f0a6ad670fe1d13447ac5f2",
+      "size": 165162,
       "source": "preview.webp"
     },
     {
@@ -1526,8 +1606,8 @@
       "destination": "qml/components/bar/oxta/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e994d85ee0bdd334d6b73cce22ee0af502d5265d2364023b504c45e2844733a3",
-      "size": 2848,
+      "sha256": "3bf0a56a8cb185850d489bf3bdb80a4eaaa322e4938f38b98eaa2f686ba4d394",
+      "size": 5033,
       "source": "qml/components/bar/oxta/Main.qml"
     },
     {
@@ -1566,8 +1646,8 @@
       "destination": "qml/components/dock/oxta-dock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f5394269221486466ffb84a22530b1c4a6b2a8666c0a0e67166faebc74ed3c65",
-      "size": 2797,
+      "sha256": "7fad84acb8a49d3933bd1fa4dacb22989d4e8211963ab506ae3b82dc88a9cc19",
+      "size": 3293,
       "source": "qml/components/dock/oxta-dock/Main.qml"
     },
     {
@@ -1739,6 +1819,30 @@
       "source": "qml/components/powerMenu/oxta-powermenu/qmldir"
     },
     {
+      "destination": "qml/components/recording/oxta-recording/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "32e3c7d84ec0c74d7ffea7c50e7ef1bc308a0f551c55292669d4295153f9f49a",
+      "size": 6349,
+      "source": "qml/components/recording/oxta-recording/Main.qml"
+    },
+    {
+      "destination": "qml/components/recording/oxta-recording/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "84b0632a307fb2d9419c7c7a1d3af1a7dde0f6854f5b02ef4c69d067be21127c",
+      "size": 390,
+      "source": "qml/components/recording/oxta-recording/component.toml"
+    },
+    {
+      "destination": "qml/components/recording/oxta-recording/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a87e325addb22e542390d4ff62269aff753d9854c6577686bd36306324f718d",
+      "size": 18,
+      "source": "qml/components/recording/oxta-recording/qmldir"
+    },
+    {
       "destination": "qml/components/sidebar/oxta-widgets/Main.qml",
       "install": true,
       "mode": "0644",
@@ -1790,8 +1894,8 @@
       "destination": "qml/config/Config.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3c377a0430096e6cacf8389ea6e79d4623918e1ab89c9d97de50a930487b71e6",
-      "size": 66401,
+      "sha256": "75a17a801b082b42490aa8dd05e2e0218142e95cd9cee9c3daf559add03020d5",
+      "size": 66599,
       "source": "qml/config/Config.qml"
     },
     {
@@ -2646,8 +2750,8 @@
       "destination": "qml/modules/globals/GlobalStates.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "18d0e99814e931e79c91ed32d0c3839bbe132eca12bb772da99199553002d137",
-      "size": 9818,
+      "sha256": "f6c82948ae77c7e1a20713393ecc0092236fad0142e1d32bc5e718504d234f18",
+      "size": 16624,
       "source": "qml/modules/globals/GlobalStates.qml"
     },
     {
@@ -2931,6 +3035,14 @@
       "source": "qml/modules/services/GameModeClient.qml"
     },
     {
+      "destination": "qml/modules/services/GlobalShortcuts.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7991eead1d25a86fa04a6c1adea7e8d02a6a6e38b3e9d4c269307af9bc33ace7",
+      "size": 1651,
+      "source": "qml/modules/services/GlobalShortcuts.qml"
+    },
+    {
       "destination": "qml/modules/services/I18n.qml",
       "install": true,
       "mode": "0644",
@@ -2990,8 +3102,8 @@
       "destination": "qml/modules/services/OxtaWallpapers.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "eb574ae103e3d2879e0997e1531cbc44796f6a680aa6cb57e6b640e5a6fbb001",
-      "size": 18874,
+      "sha256": "b8856de4e7fc141f98a6552bc8792e41c2fc6cb74e4be08387d80e8b208090d2",
+      "size": 19309,
       "source": "qml/modules/services/OxtaWallpapers.qml"
     },
     {
@@ -3014,16 +3126,16 @@
       "destination": "qml/modules/services/ScreenRecorder.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "386f010626d9d4df240ec5c5c5f5e9016e7de66b9b27bdccb70d1e7fe2f977ba",
-      "size": 1550,
+      "sha256": "a39b5605ede65dc109955b11c0600f302d99c0615ddb84e158a4c498474a2447",
+      "size": 3433,
       "source": "qml/modules/services/ScreenRecorder.qml"
     },
     {
       "destination": "qml/modules/services/Screenshot.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "901d315ae6e93846cab9ff6d718cef0c7bdfef62446a9e45cda2850cb42def57",
-      "size": 1596,
+      "sha256": "cca01f4d0dffcbfe90c3e712fd9ee40fb22864519518f1854d8b29f44d8114b6",
+      "size": 2679,
       "source": "qml/modules/services/Screenshot.qml"
     },
     {
@@ -3094,8 +3206,8 @@
       "destination": "qml/modules/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "c6ec001870220f8a8d5a5f4a6495152f154a6b9109f2bc2bc750bbdfd502d9cd",
-      "size": 1542,
+      "sha256": "f25e71d0f6ac066f410e34d0a7b945e2cbe2545db1f350b184cbbd3509d145f3",
+      "size": 1592,
       "source": "qml/modules/services/qmldir"
     },
     {
@@ -3158,8 +3270,8 @@
       "destination": "qml/modules/theme/Colors.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "717474b32045c45a17730723e69a5c93e6bb4f8862b0f4b1fd8cb130e7fd917d",
-      "size": 10266,
+      "sha256": "f65e8ea5765dd1c732b6525b30a8af01586e1835ef04a845c4a8dd4551307d34",
+      "size": 11482,
       "source": "qml/modules/theme/Colors.qml"
     },
     {
@@ -3185,6 +3297,46 @@
       "sha256": "7a14174a288edb704aa32db5e00b3d6f0921704d995a7071bfd772d3542ac567",
       "size": 96,
       "source": "qml/modules/theme/qmldir"
+    },
+    {
+      "destination": "qml/modules/tools/ScreenrecordTool.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b16219cdc09247af23d01949ea8488c305194e8c4c97c2739c454ba390777d91",
+      "size": 12826,
+      "source": "qml/modules/tools/ScreenrecordTool.qml"
+    },
+    {
+      "destination": "qml/modules/tools/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a57461d2feb573883750b1b97da0f6de1d458cd8991c621d62d0629dcaec21b7",
+      "size": 42,
+      "source": "qml/modules/tools/qmldir"
+    },
+    {
+      "destination": "qml/modules/widgets/config/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea40ebb14fd941362176c383652545bd8e00a1eacab75ade1e62df78a285e216",
+      "size": 831,
+      "source": "qml/modules/widgets/config/Main.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/config/SettingsWindow.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "25a49f12084dacf5b2588c55fec42527071e4edbddc0174793581210652cb812",
+      "size": 2913,
+      "source": "qml/modules/widgets/config/SettingsWindow.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/config/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "57d01664fc19ff835f3c8b9bf8af76c41739d9551f17dc3eddd2a9d3a4e5a5b6",
+      "size": 56,
+      "source": "qml/modules/widgets/config/qmldir"
     },
     {
       "destination": "qml/modules/widgets/dashboard/Dashboard.qml",
@@ -3291,12 +3443,116 @@
       "source": "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml"
     },
     {
+      "destination": "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd0898ab926bb36244cc5420b201b955709858ba5d1da526ce68c459ca170f2b",
+      "size": 2818,
+      "source": "qml/modules/widgets/dashboard/controls/ColorButton.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/ColorPickerPopup.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b06698e781dd1efa1669473a188d37e4f1a5710adb488b9978c608f056d2e0c",
+      "size": 7835,
+      "source": "qml/modules/widgets/dashboard/controls/ColorPickerPopup.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6f24fc15df751a6d128f958046870a94185232e9775402e64eebe7f670c53410",
+      "size": 10073,
+      "source": "qml/modules/widgets/dashboard/controls/ColorPickerView.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/ColorSelector.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "383dc84a9fac605b3a79f1765791a89f60c650774405f86ed90fd68526475cd9",
+      "size": 11475,
+      "source": "qml/modules/widgets/dashboard/controls/ColorSelector.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4fe2d123e6058def1953f733921170f371a19803b4ca89307c4e8e91f402607e",
+      "size": 23449,
+      "source": "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml"
+    },
+    {
       "destination": "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
       "install": true,
       "mode": "0644",
       "sha256": "e8f1397ea4f72d43e3b25f80ed161a8acf516336916d9524affaa2e98233b6d3",
       "size": 4796,
       "source": "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "54613f33352452f482f8a6965bb6ad4e43845f573636f5166e1b45dec702e022",
+      "size": 2673,
+      "source": "qml/modules/widgets/dashboard/controls/SettingsCrawler.js"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d2668fc9eacbff5f9ace51f877d929d77cf9f618a4d6b522924291a525cb9da",
+      "size": 20286,
+      "source": "qml/modules/widgets/dashboard/controls/SettingsIndex.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "89f0534be6f060eea569962ae04701dce99589bcdeac4c5238c998c56fcfc2cf",
+      "size": 23397,
+      "source": "qml/modules/widgets/dashboard/controls/SettingsTab.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b762b0bdccdc47bfb0ac5ba55870ee09a2ab8cfe626a67013adde1e1c9ece11",
+      "size": 75240,
+      "source": "qml/modules/widgets/dashboard/controls/ShellPanel.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b999695b26bc1763870a6e58b14d4ad7433383c948c5363bc07dcd646e9dc6e",
+      "size": 25272,
+      "source": "qml/modules/widgets/dashboard/controls/SystemPanel.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "69f5246d03b0f809d5015bb919a42f90470ef73b8e13b51929d1c6cc44e15bc7",
+      "size": 77365,
+      "source": "qml/modules/widgets/dashboard/controls/ThemePanel.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "015bd72320de87526aa5ca82aef3d16ecbf66c5b0aeeda66421eda0143ea7531",
+      "size": 34389,
+      "source": "qml/modules/widgets/dashboard/controls/VariantEditor.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/dashboard/controls/VariantPreview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "51adc932ef39097e22989090e8eb86bb2d94d2735fe32cd99b287865a68e1e44",
+      "size": 3049,
+      "source": "qml/modules/widgets/dashboard/controls/VariantPreview.qml"
     },
     {
       "destination": "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
@@ -3318,8 +3574,8 @@
       "destination": "qml/modules/widgets/dashboard/controls/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "1ca4a032261054bcc462da3c3e53fbaa30692913daf82579a5999b53e0780a8b",
-      "size": 312,
+      "sha256": "4f511fb9072d44f620711e1e74c5bee5e7bc9860f0667e2d23a6074b9f74df08",
+      "size": 744,
       "source": "qml/modules/widgets/dashboard/controls/qmldir"
     },
     {
@@ -3795,19 +4051,84 @@
       "source": "qml/version"
     },
     {
+      "destination": "screenshots/caelestiax.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45032cee9182dc2e6aec2847db3a459b60b98c35700836c06d655313a73e1f60",
+      "size": 142174,
+      "source": "screenshots/caelestiax.webp"
+    },
+    {
+      "destination": "screenshots/desktop.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5361ce17f991e8a11996774622a9680220b26d6bbfddbb09678c3a47d485a7b",
+      "size": 146318,
+      "source": "screenshots/desktop.webp"
+    },
+    {
+      "destination": "screenshots/dotsquared.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "53a3614269ba06a1ec5a6f911027be27f156b0d149f2a1585eff8daeb151da57",
+      "size": 151808,
+      "source": "screenshots/dotsquared.webp"
+    },
+    {
+      "destination": "screenshots/frutiger-aqua.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c598504417be4ae46fda6172376ed7e3e2d07f242b1f53f22dc489eb0efcd77",
+      "size": 142706,
+      "source": "screenshots/frutiger-aqua.webp"
+    },
+    {
+      "destination": "screenshots/gnome.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "07e13c4407b28984734d7c48bf162fcb14debe1b59d6e17e7d4b1995c5cfccea",
+      "size": 145896,
+      "source": "screenshots/gnome.webp"
+    },
+    {
+      "destination": "screenshots/manga.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6d4f6c2d4172414711d9e2fedbeec35b81ba492ecc43283d7009be5fd4ee311b",
+      "size": 155156,
+      "source": "screenshots/manga.webp"
+    },
+    {
+      "destination": "screenshots/retro.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "54e6081974e5ea43a61a7c9ffa76a2be54413a90dc3a2b346ed6cd518983b64b",
+      "size": 162264,
+      "source": "screenshots/retro.webp"
+    },
+    {
       "destination": "tests/oxta_gen.py",
       "install": true,
       "mode": "0755",
-      "sha256": "20cfaafe46e9e8a2e2b67db19bb1fffc50d1c044bb6a390bbd08a1ae62abf860",
-      "size": 13795,
+      "sha256": "88e627bc7e9077db7ba461486c42e57e501f96e33a1b655c600ec27145825400",
+      "size": 13993,
       "source": "tests/oxta_gen.py"
     }
   ],
   "id": "oxta",
   "parts": {
     "bar": {
-      "bytes": 2968262,
+      "bytes": 19277037,
       "files": [
+        "data/fonts/IosevkaNerdFontMono-Regular.ttf",
+        "data/fonts/OFL-Iosevka.txt",
+        "data/fonts/OFL-RobotoCondensed.txt",
+        "data/fonts/OFL-RobotoMono.txt",
+        "data/fonts/OFL-Terminus.txt",
+        "data/fonts/RobotoCondensed-wght.ttf",
+        "data/fonts/RobotoMono-wght.ttf",
+        "data/fonts/TerminusTTF-4.49.3.ttf",
+        "data/fonts/TerminusTTF-Bold-4.49.3.ttf",
         "qml/assets/emojis.json",
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/linux-logos.json",
@@ -3916,6 +4237,7 @@
         "qml/modules/services/FocusGrab.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -3946,6 +4268,11 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/tools/ScreenrecordTool.qml",
+        "qml/modules/tools/qmldir",
+        "qml/modules/widgets/config/Main.qml",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
         "qml/modules/widgets/dashboard/Dashboard.qml",
         "qml/modules/widgets/dashboard/DashboardView.qml",
         "qml/modules/widgets/dashboard/LauncherButton.qml",
@@ -3954,9 +4281,22 @@
         "qml/modules/widgets/dashboard/clipboard/ClipboardTab.qml",
         "qml/modules/widgets/dashboard/clipboard/clipboard_utils.js",
         "qml/modules/widgets/dashboard/clipboard/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
         "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
         "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
         "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
         "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
         "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
         "qml/modules/widgets/dashboard/controls/qmldir",
@@ -4008,10 +4348,11 @@
       ]
     },
     "clipboard/oxta-clipboard": {
-      "bytes": 1741797,
+      "bytes": 2146357,
       "files": [
         "qml/assets/emojis.json",
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
         "qml/components/clipboard/oxta-clipboard/Main.qml",
         "qml/components/clipboard/oxta-clipboard/qmldir",
         "qml/components/launcher/oxta-launcher/LauncherWindow.qml",
@@ -4030,11 +4371,16 @@
         "qml/config/defaults/weather.js",
         "qml/config/defaults/workspaces.js",
         "qml/config/qmldir",
+        "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
         "qml/modules/components/SearchInput.qml",
         "qml/modules/components/Separator.qml",
         "qml/modules/components/Shadow.qml",
         "qml/modules/components/StyledRect.qml",
+        "qml/modules/components/StyledSlider.qml",
+        "qml/modules/components/StyledToolTip.qml",
         "qml/modules/components/Tinted.qml",
+        "qml/modules/components/WavyLine.qml",
         "qml/modules/components/halftone.frag.qsb",
         "qml/modules/components/halftone.vert.qsb",
         "qml/modules/components/linear_gradient.frag.qsb",
@@ -4058,6 +4404,7 @@
         "qml/modules/services/ClipboardService.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -4083,11 +4430,32 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
         "qml/modules/widgets/dashboard/clipboard/ClipboardGaps.qml",
         "qml/modules/widgets/dashboard/clipboard/ClipboardPreview.qml",
         "qml/modules/widgets/dashboard/clipboard/ClipboardTab.qml",
         "qml/modules/widgets/dashboard/clipboard/clipboard_utils.js",
         "qml/modules/widgets/dashboard/clipboard/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/modules/widgets/dashboard/emoji/EmojiTab.qml",
         "qml/modules/widgets/dashboard/emoji/qmldir",
         "qml/modules/widgets/dashboard/notes/NotesTab.qml",
@@ -4102,82 +4470,83 @@
       ]
     },
     "colorscheme/oxta-ayu": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-ayu.json"
       ]
     },
     "colorscheme/oxta-catppuccin": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-catppuccin.json"
       ]
     },
     "colorscheme/oxta-everforest": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-everforest.json"
       ]
     },
     "colorscheme/oxta-github": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-github.json"
       ]
     },
     "colorscheme/oxta-gruvbox": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-gruvbox.json"
       ]
     },
     "colorscheme/oxta-kanagawa": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-kanagawa.json"
       ]
     },
     "colorscheme/oxta-nord": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-nord.json"
       ]
     },
     "colorscheme/oxta-paradise": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-paradise.json"
       ]
     },
     "colorscheme/oxta-posterpole": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-posterpole.json"
       ]
     },
     "colorscheme/oxta-rose-pine": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-rose-pine.json"
       ]
     },
     "colorscheme/oxta-tokyonight": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-tokyonight.json"
       ]
     },
     "colorscheme/oxta-yoru": {
-      "bytes": 212754,
+      "bytes": 217687,
       "files": [
         "data/colorschemes/oxta-yoru.json"
       ]
     },
     "core": {
-      "bytes": 211908,
+      "bytes": 216841,
       "files": [
         "LICENSE",
         "NOTICE",
+        "PROVENANCE.txt",
         "README.md",
         "item.toml",
         "qml/translations/en.json",
@@ -4187,7 +4556,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4114118,
+      "bytes": 21563363,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/oxta-ayu.json",
@@ -4202,6 +4571,15 @@
         "data/colorschemes/oxta-rose-pine.json",
         "data/colorschemes/oxta-tokyonight.json",
         "data/colorschemes/oxta-yoru.json",
+        "data/fonts/IosevkaNerdFontMono-Regular.ttf",
+        "data/fonts/OFL-Iosevka.txt",
+        "data/fonts/OFL-RobotoCondensed.txt",
+        "data/fonts/OFL-RobotoMono.txt",
+        "data/fonts/OFL-Terminus.txt",
+        "data/fonts/RobotoCondensed-wght.ttf",
+        "data/fonts/RobotoMono-wght.ttf",
+        "data/fonts/TerminusTTF-4.49.3.ttf",
+        "data/fonts/TerminusTTF-Bold-4.49.3.ttf",
         "data/keybindings.json",
         "data/presets/oxta-caelestiax.json",
         "data/presets/oxta-default.json",
@@ -4402,6 +4780,9 @@
         "qml/components/powerMenu/oxta-powermenu/Main.qml",
         "qml/components/powerMenu/oxta-powermenu/component.toml",
         "qml/components/powerMenu/oxta-powermenu/qmldir",
+        "qml/components/recording/oxta-recording/Main.qml",
+        "qml/components/recording/oxta-recording/component.toml",
+        "qml/components/recording/oxta-recording/qmldir",
         "qml/components/sidebar/oxta-widgets/Main.qml",
         "qml/components/sidebar/oxta-widgets/component.toml",
         "qml/components/sidebar/oxta-widgets/qmldir",
@@ -4551,6 +4932,7 @@
         "qml/modules/services/FocusGrab.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -4583,6 +4965,11 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/tools/ScreenrecordTool.qml",
+        "qml/modules/tools/qmldir",
+        "qml/modules/widgets/config/Main.qml",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
         "qml/modules/widgets/dashboard/Dashboard.qml",
         "qml/modules/widgets/dashboard/DashboardView.qml",
         "qml/modules/widgets/dashboard/LauncherButton.qml",
@@ -4596,7 +4983,20 @@
         "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
         "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
         "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerPopup.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/ColorSelector.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
         "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/VariantPreview.qml",
         "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
         "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
         "qml/modules/widgets/dashboard/controls/qmldir",
@@ -4655,13 +5055,21 @@
         "qml/modules/widgets/tools/ToolsMenuView.qml",
         "qml/modules/widgets/tools/qmldir",
         "qml/version",
+        "screenshots/caelestiax.webp",
+        "screenshots/desktop.webp",
+        "screenshots/dotsquared.webp",
+        "screenshots/frutiger-aqua.webp",
+        "screenshots/gnome.webp",
+        "screenshots/manga.webp",
+        "screenshots/retro.webp",
         "tests/oxta_gen.py"
       ]
     },
     "dock/oxta-dock": {
-      "bytes": 1113309,
+      "bytes": 1524285,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
         "qml/components/dock/oxta-dock/Main.qml",
         "qml/components/dock/oxta-dock/qmldir",
         "qml/config/Config.qml",
@@ -4680,11 +5088,16 @@
         "qml/config/qmldir",
         "qml/modules/bar/workspaces/CompositorData.qml",
         "qml/modules/bar/workspaces/qmldir",
+        "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
+        "qml/modules/components/SearchInput.qml",
         "qml/modules/components/Separator.qml",
         "qml/modules/components/Shadow.qml",
         "qml/modules/components/StyledRect.qml",
+        "qml/modules/components/StyledSlider.qml",
         "qml/modules/components/StyledToolTip.qml",
         "qml/modules/components/Tinted.qml",
+        "qml/modules/components/WavyLine.qml",
         "qml/modules/components/halftone.frag.qsb",
         "qml/modules/components/halftone.vert.qsb",
         "qml/modules/components/linear_gradient.frag.qsb",
@@ -4713,6 +5126,7 @@
         "qml/modules/services/ClipboardService.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -4738,16 +5152,38 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/modules/widgets/dashboard/wallpapers/palette.frag.qsb",
         "qml/modules/widgets/dashboard/wallpapers/palette.vert.qsb",
         "qml/version"
       ]
     },
     "launcher/oxta-launcher": {
-      "bytes": 1741323,
+      "bytes": 2145883,
       "files": [
         "qml/assets/emojis.json",
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
         "qml/components/launcher/oxta-launcher/LauncherWindow.qml",
         "qml/components/launcher/oxta-launcher/Main.qml",
         "qml/components/launcher/oxta-launcher/qmldir",
@@ -4765,11 +5201,16 @@
         "qml/config/defaults/weather.js",
         "qml/config/defaults/workspaces.js",
         "qml/config/qmldir",
+        "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
         "qml/modules/components/SearchInput.qml",
         "qml/modules/components/Separator.qml",
         "qml/modules/components/Shadow.qml",
         "qml/modules/components/StyledRect.qml",
+        "qml/modules/components/StyledSlider.qml",
+        "qml/modules/components/StyledToolTip.qml",
         "qml/modules/components/Tinted.qml",
+        "qml/modules/components/WavyLine.qml",
         "qml/modules/components/halftone.frag.qsb",
         "qml/modules/components/halftone.vert.qsb",
         "qml/modules/components/linear_gradient.frag.qsb",
@@ -4793,6 +5234,7 @@
         "qml/modules/services/ClipboardService.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -4818,11 +5260,32 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
         "qml/modules/widgets/dashboard/clipboard/ClipboardGaps.qml",
         "qml/modules/widgets/dashboard/clipboard/ClipboardPreview.qml",
         "qml/modules/widgets/dashboard/clipboard/ClipboardTab.qml",
         "qml/modules/widgets/dashboard/clipboard/clipboard_utils.js",
         "qml/modules/widgets/dashboard/clipboard/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/modules/widgets/dashboard/emoji/EmojiTab.qml",
         "qml/modules/widgets/dashboard/emoji/qmldir",
         "qml/modules/widgets/dashboard/notes/NotesTab.qml",
@@ -4837,9 +5300,10 @@
       ]
     },
     "lockscreen/oxta-lockscreen": {
-      "bytes": 1143219,
+      "bytes": 1535835,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
         "qml/components/lockscreen/oxta-lockscreen/Main.qml",
         "qml/components/lockscreen/oxta-lockscreen/qmldir",
         "qml/config/Config.qml",
@@ -4858,8 +5322,11 @@
         "qml/config/qmldir",
         "qml/modules/components/BgShadow.qml",
         "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
         "qml/modules/components/OptionsMenu.qml",
         "qml/modules/components/PositionSlider.qml",
+        "qml/modules/components/SearchInput.qml",
+        "qml/modules/components/Separator.qml",
         "qml/modules/components/Shadow.qml",
         "qml/modules/components/StyledRect.qml",
         "qml/modules/components/StyledSlider.qml",
@@ -4893,6 +5360,7 @@
         "qml/modules/services/ClipboardService.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -4918,6 +5386,27 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/modules/widgets/dashboard/wallpapers/palette.frag.qsb",
         "qml/modules/widgets/dashboard/wallpapers/palette.vert.qsb",
         "qml/modules/widgets/dashboard/widgets/LockPlayer.qml",
@@ -4926,9 +5415,10 @@
       ]
     },
     "notification/oxta-notification": {
-      "bytes": 1094510,
+      "bytes": 1506326,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
         "qml/components/notification/oxta-notification/Main.qml",
         "qml/components/notification/oxta-notification/qmldir",
         "qml/config/Config.qml",
@@ -4945,9 +5435,16 @@
         "qml/config/defaults/weather.js",
         "qml/config/defaults/workspaces.js",
         "qml/config/qmldir",
+        "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
         "qml/modules/components/DiagonalStripePattern.qml",
+        "qml/modules/components/SearchInput.qml",
+        "qml/modules/components/Separator.qml",
         "qml/modules/components/Shadow.qml",
         "qml/modules/components/StyledRect.qml",
+        "qml/modules/components/StyledSlider.qml",
+        "qml/modules/components/StyledToolTip.qml",
+        "qml/modules/components/WavyLine.qml",
         "qml/modules/components/halftone.frag.qsb",
         "qml/modules/components/halftone.vert.qsb",
         "qml/modules/components/linear_gradient.frag.qsb",
@@ -4977,6 +5474,7 @@
         "qml/modules/services/ClipboardService.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -5002,13 +5500,35 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/version"
       ]
     },
     "osd/oxta-osd": {
-      "bytes": 1079537,
+      "bytes": 1472153,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
         "qml/components/osd/oxta-osd/Main.qml",
         "qml/components/osd/oxta-osd/qmldir",
         "qml/config/Config.qml",
@@ -5026,6 +5546,9 @@
         "qml/config/defaults/workspaces.js",
         "qml/config/qmldir",
         "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
+        "qml/modules/components/SearchInput.qml",
+        "qml/modules/components/Separator.qml",
         "qml/modules/components/Shadow.qml",
         "qml/modules/components/StyledRect.qml",
         "qml/modules/components/StyledSlider.qml",
@@ -5054,6 +5577,7 @@
         "qml/modules/services/ClipboardService.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -5079,13 +5603,35 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/version"
       ]
     },
     "overview/oxta-overview": {
-      "bytes": 1183581,
+      "bytes": 1588470,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
         "qml/components/overview/oxta-overview/Main.qml",
         "qml/components/overview/oxta-overview/qmldir",
         "qml/config/Config.qml",
@@ -5104,10 +5650,16 @@
         "qml/config/qmldir",
         "qml/modules/bar/workspaces/CompositorData.qml",
         "qml/modules/bar/workspaces/qmldir",
+        "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
         "qml/modules/components/SearchInput.qml",
+        "qml/modules/components/Separator.qml",
         "qml/modules/components/Shadow.qml",
         "qml/modules/components/StyledRect.qml",
+        "qml/modules/components/StyledSlider.qml",
+        "qml/modules/components/StyledToolTip.qml",
         "qml/modules/components/TintedWallpaper.qml",
+        "qml/modules/components/WavyLine.qml",
         "qml/modules/components/halftone.frag.qsb",
         "qml/modules/components/halftone.vert.qsb",
         "qml/modules/components/linear_gradient.frag.qsb",
@@ -5132,6 +5684,7 @@
         "qml/modules/services/FocusGrab.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -5157,6 +5710,27 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/modules/widgets/dashboard/wallpapers/palette.frag.qsb",
         "qml/modules/widgets/dashboard/wallpapers/palette.vert.qsb",
         "qml/modules/widgets/overview/Overview.qml",
@@ -5170,9 +5744,10 @@
       ]
     },
     "powerMenu/oxta-powermenu": {
-      "bytes": 1078946,
+      "bytes": 1489426,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
         "qml/components/powerMenu/oxta-powermenu/Main.qml",
         "qml/components/powerMenu/oxta-powermenu/qmldir",
         "qml/config/Config.qml",
@@ -5190,10 +5765,15 @@
         "qml/config/defaults/workspaces.js",
         "qml/config/qmldir",
         "qml/modules/components/ActionGrid.qml",
+        "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
+        "qml/modules/components/SearchInput.qml",
         "qml/modules/components/Separator.qml",
         "qml/modules/components/Shadow.qml",
         "qml/modules/components/StyledRect.qml",
+        "qml/modules/components/StyledSlider.qml",
         "qml/modules/components/StyledToolTip.qml",
+        "qml/modules/components/WavyLine.qml",
         "qml/modules/components/halftone.frag.qsb",
         "qml/modules/components/halftone.vert.qsb",
         "qml/modules/components/linear_gradient.frag.qsb",
@@ -5217,6 +5797,7 @@
         "qml/modules/services/ClipboardService.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -5242,73 +5823,198 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/modules/widgets/powermenu/PowerMenu.qml",
         "qml/modules/widgets/powermenu/qmldir",
         "qml/version"
       ]
     },
     "preset/oxta-caelestiax": {
-      "bytes": 230858,
+      "bytes": 236385,
       "files": [
         "data/presets/oxta-caelestiax.json"
       ]
     },
     "preset/oxta-default": {
-      "bytes": 230883,
+      "bytes": 236410,
       "files": [
         "data/presets/oxta-default.json"
       ]
     },
     "preset/oxta-dotsquared": {
-      "bytes": 231226,
+      "bytes": 236759,
       "files": [
         "data/presets/oxta-dotsquared.json"
       ]
     },
     "preset/oxta-frutiger-aero": {
-      "bytes": 233278,
+      "bytes": 238806,
       "files": [
         "data/presets/oxta-frutiger-aero.json"
       ]
     },
     "preset/oxta-frutiger-aqua": {
-      "bytes": 234594,
+      "bytes": 240121,
       "files": [
         "data/presets/oxta-frutiger-aqua.json"
       ]
     },
     "preset/oxta-gnome": {
-      "bytes": 231035,
+      "bytes": 236562,
       "files": [
         "data/presets/oxta-gnome.json"
       ]
     },
     "preset/oxta-liquid-glass": {
-      "bytes": 232537,
+      "bytes": 238053,
       "files": [
         "data/presets/oxta-liquid-glass.json"
       ]
     },
     "preset/oxta-manga": {
-      "bytes": 231049,
+      "bytes": 236566,
       "files": [
         "data/presets/oxta-manga.json"
       ]
     },
     "preset/oxta-retro": {
-      "bytes": 231058,
+      "bytes": 236585,
       "files": [
         "data/presets/oxta-retro.json"
       ]
     },
+    "recording/oxta-recording": {
+      "bytes": 1488036,
+      "files": [
+        "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
+        "qml/components/recording/oxta-recording/Main.qml",
+        "qml/components/recording/oxta-recording/qmldir",
+        "qml/config/Config.qml",
+        "qml/config/defaults/bar.js",
+        "qml/config/defaults/dock.js",
+        "qml/config/defaults/general.js",
+        "qml/config/defaults/lockscreen.js",
+        "qml/config/defaults/notch.js",
+        "qml/config/defaults/overview.js",
+        "qml/config/defaults/performance.js",
+        "qml/config/defaults/prefix.js",
+        "qml/config/defaults/system.js",
+        "qml/config/defaults/theme.js",
+        "qml/config/defaults/weather.js",
+        "qml/config/defaults/workspaces.js",
+        "qml/config/qmldir",
+        "qml/modules/components/ActionGrid.qml",
+        "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
+        "qml/modules/components/SearchInput.qml",
+        "qml/modules/components/Separator.qml",
+        "qml/modules/components/Shadow.qml",
+        "qml/modules/components/StyledRect.qml",
+        "qml/modules/components/StyledSlider.qml",
+        "qml/modules/components/StyledToolTip.qml",
+        "qml/modules/components/WavyLine.qml",
+        "qml/modules/components/halftone.frag.qsb",
+        "qml/modules/components/halftone.vert.qsb",
+        "qml/modules/components/linear_gradient.frag.qsb",
+        "qml/modules/components/linear_gradient.vert.qsb",
+        "qml/modules/components/qmldir",
+        "qml/modules/components/radial_gradient.frag.qsb",
+        "qml/modules/components/radial_gradient.vert.qsb",
+        "qml/modules/globals/GlobalStates.qml",
+        "qml/modules/globals/qmldir",
+        "qml/modules/services/AppSearch.qml",
+        "qml/modules/services/Audio.qml",
+        "qml/modules/services/AxctlBackend.qml",
+        "qml/modules/services/AxctlService.qml",
+        "qml/modules/services/AxctlSystemTray.qml",
+        "qml/modules/services/BackendService.qml",
+        "qml/modules/services/Battery.qml",
+        "qml/modules/services/BluetoothDevice.qml",
+        "qml/modules/services/BluetoothService.qml",
+        "qml/modules/services/Brightness.qml",
+        "qml/modules/services/CaffeineClient.qml",
+        "qml/modules/services/ClipboardService.qml",
+        "qml/modules/services/FocusGrabManager.qml",
+        "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
+        "qml/modules/services/I18n.qml",
+        "qml/modules/services/MprisController.qml",
+        "qml/modules/services/NetworkService.qml",
+        "qml/modules/services/NightLightClient.qml",
+        "qml/modules/services/Notifications.qml",
+        "qml/modules/services/OxtaDesktop.qml",
+        "qml/modules/services/OxtaRpc.qml",
+        "qml/modules/services/OxtaWallpapers.qml",
+        "qml/modules/services/PomodoroIpc.qml",
+        "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/ScreenRecorder.qml",
+        "qml/modules/services/Screenshot.qml",
+        "qml/modules/services/StateService.qml",
+        "qml/modules/services/SuspendManager.qml",
+        "qml/modules/services/SystemResources.qml",
+        "qml/modules/services/TaskbarApps.qml",
+        "qml/modules/services/UsageTracker.qml",
+        "qml/modules/services/Visibilities.qml",
+        "qml/modules/services/WeatherService.qml",
+        "qml/modules/services/WifiAccessPoint.qml",
+        "qml/modules/services/qmldir",
+        "qml/modules/theme/Colors.qml",
+        "qml/modules/theme/Icons.qml",
+        "qml/modules/theme/Styling.qml",
+        "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
+        "qml/version"
+      ]
+    },
     "settings/oxta-settings": {
-      "bytes": 230676,
+      "bytes": 235609,
       "files": [
         "data/settings/oxta-settings.json"
       ]
     },
     "sidebar/oxta-widgets": {
-      "bytes": 1270709,
+      "bytes": 1604745,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5370,6 +6076,7 @@
         "qml/modules/services/ClipboardService.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -5395,9 +6102,24 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
         "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
         "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
         "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
         "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
         "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
         "qml/modules/widgets/dashboard/controls/qmldir",
@@ -5415,9 +6137,10 @@
       ]
     },
     "wallpaperPicker/oxta-wallpapers": {
-      "bytes": 1156896,
+      "bytes": 1561785,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
+        "qml/assets/ryoku/logo-mark.svg",
         "qml/components/wallpaperPicker/oxta-wallpapers/Main.qml",
         "qml/components/wallpaperPicker/oxta-wallpapers/qmldir",
         "qml/config/Config.qml",
@@ -5434,9 +6157,15 @@
         "qml/config/defaults/weather.js",
         "qml/config/defaults/workspaces.js",
         "qml/config/qmldir",
+        "qml/modules/components/CarouselProgress.qml",
+        "qml/modules/components/CircularControl.qml",
         "qml/modules/components/SearchInput.qml",
+        "qml/modules/components/Separator.qml",
         "qml/modules/components/Shadow.qml",
         "qml/modules/components/StyledRect.qml",
+        "qml/modules/components/StyledSlider.qml",
+        "qml/modules/components/StyledToolTip.qml",
+        "qml/modules/components/WavyLine.qml",
         "qml/modules/components/halftone.frag.qsb",
         "qml/modules/components/halftone.vert.qsb",
         "qml/modules/components/linear_gradient.frag.qsb",
@@ -5460,6 +6189,7 @@
         "qml/modules/services/ClipboardService.qml",
         "qml/modules/services/FocusGrabManager.qml",
         "qml/modules/services/GameModeClient.qml",
+        "qml/modules/services/GlobalShortcuts.qml",
         "qml/modules/services/I18n.qml",
         "qml/modules/services/MprisController.qml",
         "qml/modules/services/NetworkService.qml",
@@ -5485,6 +6215,27 @@
         "qml/modules/theme/Icons.qml",
         "qml/modules/theme/Styling.qml",
         "qml/modules/theme/qmldir",
+        "qml/modules/widgets/config/SettingsWindow.qml",
+        "qml/modules/widgets/config/qmldir",
+        "qml/modules/widgets/dashboard/controls/AudioDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml",
+        "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothDeviceItem.qml",
+        "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ColorButton.qml",
+        "qml/modules/widgets/dashboard/controls/ColorPickerView.qml",
+        "qml/modules/widgets/dashboard/controls/GradientStopsEditor.qml",
+        "qml/modules/widgets/dashboard/controls/PanelTitlebar.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsCrawler.js",
+        "qml/modules/widgets/dashboard/controls/SettingsIndex.qml",
+        "qml/modules/widgets/dashboard/controls/SettingsTab.qml",
+        "qml/modules/widgets/dashboard/controls/ShellPanel.qml",
+        "qml/modules/widgets/dashboard/controls/SystemPanel.qml",
+        "qml/modules/widgets/dashboard/controls/ThemePanel.qml",
+        "qml/modules/widgets/dashboard/controls/VariantEditor.qml",
+        "qml/modules/widgets/dashboard/controls/WifiNetworkItem.qml",
+        "qml/modules/widgets/dashboard/controls/WifiPanel.qml",
+        "qml/modules/widgets/dashboard/controls/qmldir",
         "qml/modules/widgets/dashboard/wallpapers/FilterBar.qml",
         "qml/modules/widgets/dashboard/wallpapers/SchemeSelector.qml",
         "qml/modules/widgets/dashboard/wallpapers/WallpapersTab.qml",
@@ -5497,6 +6248,41 @@
   "shell": {
     "entry": "qml/components/bar/oxta/Main.qml",
     "env": {},
+    "fonts": [
+      {
+        "family": "Roboto Condensed",
+        "files": [
+          "data/fonts/RobotoCondensed-wght.ttf"
+        ],
+        "license": "OFL-1.1",
+        "licenseFile": "data/fonts/OFL-RobotoCondensed.txt"
+      },
+      {
+        "family": "Roboto Mono",
+        "files": [
+          "data/fonts/RobotoMono-wght.ttf"
+        ],
+        "license": "OFL-1.1",
+        "licenseFile": "data/fonts/OFL-RobotoMono.txt"
+      },
+      {
+        "family": "Terminus (TTF)",
+        "files": [
+          "data/fonts/TerminusTTF-4.49.3.ttf",
+          "data/fonts/TerminusTTF-Bold-4.49.3.ttf"
+        ],
+        "license": "OFL-1.1",
+        "licenseFile": "data/fonts/OFL-Terminus.txt"
+      },
+      {
+        "family": "Iosevka Nerd Font Mono",
+        "files": [
+          "data/fonts/IosevkaNerdFontMono-Regular.ttf"
+        ],
+        "license": "OFL-1.1",
+        "licenseFile": "data/fonts/OFL-Iosevka.txt"
+      }
+    ],
     "frameHost": "each",
     "lifecycle": {},
     "modules": [],
@@ -6052,6 +6838,7 @@
               "osd": "oxta-osd",
               "overview": "oxta-overview",
               "powerMenu": "oxta-powermenu",
+              "recording": "oxta-recording",
               "sidebar": "oxta-widgets",
               "wallpaperPicker": "oxta-wallpapers"
             },
@@ -6571,6 +7358,34 @@
               "oxta.workspaces.showAppIcons": true,
               "oxta.workspaces.showNumbers": false,
               "oxta.workspaces.shown": 10
+            },
+            "system": {
+              "fonts": {
+                "mono": "Iosevka Nerd Font Mono",
+                "monoSize": 14,
+                "ui": "Roboto Condensed",
+                "uiSize": 14
+              },
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "blur": {
+                  "enabled": true,
+                  "passes": 2,
+                  "size": 4
+                },
+                "borderSize": 2,
+                "gapsIn": 2,
+                "gapsOut": 4,
+                "inactiveBorder": "surface",
+                "rounding": 16,
+                "shadow": {
+                  "color": "shadow",
+                  "enabled": true,
+                  "opacity": 0.5,
+                  "range": 8
+                }
+              }
             }
           },
           "description": "By Axenide.",
@@ -6590,6 +7405,7 @@
               "osd": "oxta-osd",
               "overview": "oxta-overview",
               "powerMenu": "oxta-powermenu",
+              "recording": "oxta-recording",
               "sidebar": "oxta-widgets",
               "wallpaperPicker": "oxta-wallpapers"
             },
@@ -7110,6 +7926,34 @@
               "oxta.workspaces.showAppIcons": true,
               "oxta.workspaces.showNumbers": false,
               "oxta.workspaces.shown": 10
+            },
+            "system": {
+              "fonts": {
+                "mono": "Iosevka Nerd Font Mono",
+                "monoSize": 14,
+                "ui": "Roboto Condensed",
+                "uiSize": 14
+              },
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "blur": {
+                  "enabled": true,
+                  "passes": 2,
+                  "size": 4
+                },
+                "borderSize": 2,
+                "gapsIn": 2,
+                "gapsOut": 4,
+                "inactiveBorder": "surface",
+                "rounding": 16,
+                "shadow": {
+                  "color": "shadow",
+                  "enabled": true,
+                  "opacity": 0.5,
+                  "range": 8
+                }
+              }
             }
           },
           "description": "By Axenide.",
@@ -7129,6 +7973,7 @@
               "osd": "oxta-osd",
               "overview": "oxta-overview",
               "powerMenu": "oxta-powermenu",
+              "recording": "oxta-recording",
               "sidebar": "oxta-widgets",
               "wallpaperPicker": "oxta-wallpapers"
             },
@@ -7199,9 +8044,9 @@
               "oxta.performance.windowPreview": true,
               "oxta.theme.animDuration": 300,
               "oxta.theme.enableCorners": true,
-              "oxta.theme.font": "Terminus",
+              "oxta.theme.font": "Terminus (TTF)",
               "oxta.theme.fontSize": 8,
-              "oxta.theme.monoFont": "Terminus",
+              "oxta.theme.monoFont": "Terminus (TTF)",
               "oxta.theme.monoFontSize": 8,
               "oxta.theme.roundness": 0,
               "oxta.theme.shadowBlur": 0,
@@ -7656,6 +8501,34 @@
               "oxta.workspaces.showAppIcons": true,
               "oxta.workspaces.showNumbers": true,
               "oxta.workspaces.shown": 10
+            },
+            "system": {
+              "fonts": {
+                "mono": "Terminus (TTF)",
+                "monoSize": 8,
+                "ui": "Terminus (TTF)",
+                "uiSize": 8
+              },
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "blur": {
+                  "enabled": true,
+                  "passes": 2,
+                  "size": 4
+                },
+                "borderSize": 2,
+                "gapsIn": 2,
+                "gapsOut": 4,
+                "inactiveBorder": "surfaceVariant",
+                "rounding": 0,
+                "shadow": {
+                  "color": "shadow",
+                  "enabled": true,
+                  "opacity": 0.5,
+                  "range": 0
+                }
+              }
             }
           },
           "description": "By Axenide.",
@@ -7675,6 +8548,7 @@
               "osd": "oxta-osd",
               "overview": "oxta-overview",
               "powerMenu": "oxta-powermenu",
+              "recording": "oxta-recording",
               "sidebar": "oxta-widgets",
               "wallpaperPicker": "oxta-wallpapers"
             },
@@ -8387,6 +9261,34 @@
               "oxta.workspaces.showAppIcons": true,
               "oxta.workspaces.showNumbers": false,
               "oxta.workspaces.shown": 10
+            },
+            "system": {
+              "fonts": {
+                "mono": "Iosevka Nerd Font Mono",
+                "monoSize": 14,
+                "ui": "Roboto Condensed",
+                "uiSize": 14
+              },
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "blur": {
+                  "enabled": true,
+                  "passes": 2,
+                  "size": 4
+                },
+                "borderSize": 2,
+                "gapsIn": 2,
+                "gapsOut": 4,
+                "inactiveBorder": "surface",
+                "rounding": 16,
+                "shadow": {
+                  "color": "shadow",
+                  "enabled": true,
+                  "opacity": 0.5,
+                  "range": 8
+                }
+              }
             }
           },
           "description": "By Axenide.",
@@ -8406,6 +9308,7 @@
               "osd": "oxta-osd",
               "overview": "oxta-overview",
               "powerMenu": "oxta-powermenu",
+              "recording": "oxta-recording",
               "sidebar": "oxta-widgets",
               "wallpaperPicker": "oxta-wallpapers"
             },
@@ -9201,6 +10104,34 @@
               "oxta.workspaces.showAppIcons": true,
               "oxta.workspaces.showNumbers": false,
               "oxta.workspaces.shown": 10
+            },
+            "system": {
+              "fonts": {
+                "mono": "Iosevka Nerd Font Mono",
+                "monoSize": 14,
+                "ui": "Roboto Condensed",
+                "uiSize": 14
+              },
+              "mode": "dark",
+              "windows": {
+                "activeBorder": "primary",
+                "blur": {
+                  "enabled": true,
+                  "passes": 2,
+                  "size": 4
+                },
+                "borderSize": 2,
+                "gapsIn": 2,
+                "gapsOut": 4,
+                "inactiveBorder": "#0d75bc",
+                "rounding": 16,
+                "shadow": {
+                  "color": "shadow",
+                  "enabled": true,
+                  "opacity": 0.5,
+                  "range": 8
+                }
+              }
             }
           },
           "description": "By Luwiblu.",
@@ -9220,6 +10151,7 @@
               "osd": "oxta-osd",
               "overview": "oxta-overview",
               "powerMenu": "oxta-powermenu",
+              "recording": "oxta-recording",
               "sidebar": "oxta-widgets",
               "wallpaperPicker": "oxta-wallpapers"
             },
@@ -9743,6 +10675,34 @@
               "oxta.workspaces.showAppIcons": true,
               "oxta.workspaces.showNumbers": false,
               "oxta.workspaces.shown": 10
+            },
+            "system": {
+              "fonts": {
+                "mono": "Iosevka Nerd Font Mono",
+                "monoSize": 14,
+                "ui": "Roboto Condensed",
+                "uiSize": 14
+              },
+              "mode": "oled",
+              "windows": {
+                "activeBorder": "primary",
+                "blur": {
+                  "enabled": true,
+                  "passes": 2,
+                  "size": 4
+                },
+                "borderSize": 2,
+                "gapsIn": 2,
+                "gapsOut": 4,
+                "inactiveBorder": "surface",
+                "rounding": 16,
+                "shadow": {
+                  "color": "shadow",
+                  "enabled": true,
+                  "opacity": 0.5,
+                  "range": 8
+                }
+              }
             }
           },
           "description": "By Axenide.",
@@ -9762,6 +10722,7 @@
               "osd": "oxta-osd",
               "overview": "oxta-overview",
               "powerMenu": "oxta-powermenu",
+              "recording": "oxta-recording",
               "sidebar": "oxta-widgets",
               "wallpaperPicker": "oxta-wallpapers"
             },
@@ -10361,6 +11322,34 @@
               "oxta.workspaces.showAppIcons": true,
               "oxta.workspaces.showNumbers": false,
               "oxta.workspaces.shown": 10
+            },
+            "system": {
+              "fonts": {
+                "mono": "Roboto Mono",
+                "monoSize": 14,
+                "ui": "Roboto Condensed",
+                "uiSize": 14
+              },
+              "mode": "oled",
+              "windows": {
+                "activeBorder": "primary",
+                "blur": {
+                  "enabled": true,
+                  "passes": 2,
+                  "size": 4
+                },
+                "borderSize": 2,
+                "gapsIn": 2,
+                "gapsOut": 4,
+                "inactiveBorder": "surface",
+                "rounding": 14,
+                "shadow": {
+                  "color": "shadow",
+                  "enabled": true,
+                  "opacity": 0.5,
+                  "range": 8
+                }
+              }
             }
           },
           "description": "By Axenide.",
@@ -10380,6 +11369,7 @@
               "osd": "oxta-osd",
               "overview": "oxta-overview",
               "powerMenu": "oxta-powermenu",
+              "recording": "oxta-recording",
               "sidebar": "oxta-widgets",
               "wallpaperPicker": "oxta-wallpapers"
             },
@@ -10900,6 +11890,34 @@
               "oxta.workspaces.showAppIcons": true,
               "oxta.workspaces.showNumbers": false,
               "oxta.workspaces.shown": 10
+            },
+            "system": {
+              "fonts": {
+                "mono": "Roboto Mono",
+                "monoSize": 14,
+                "ui": "Roboto Condensed",
+                "uiSize": 14
+              },
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "blur": {
+                  "enabled": true,
+                  "passes": 2,
+                  "size": 4
+                },
+                "borderSize": 2,
+                "gapsIn": 2,
+                "gapsOut": 4,
+                "inactiveBorder": "surface",
+                "rounding": 16,
+                "shadow": {
+                  "color": "shadow",
+                  "enabled": true,
+                  "opacity": 0.5,
+                  "range": 8
+                }
+              }
             }
           },
           "description": "By Axenide.",
@@ -10919,6 +11937,7 @@
               "osd": "oxta-osd",
               "overview": "oxta-overview",
               "powerMenu": "oxta-powermenu",
+              "recording": "oxta-recording",
               "sidebar": "oxta-widgets",
               "wallpaperPicker": "oxta-wallpapers"
             },
@@ -10986,9 +12005,9 @@
               "oxta.performance.windowPreview": true,
               "oxta.theme.animDuration": 300,
               "oxta.theme.enableCorners": true,
-              "oxta.theme.font": "Terminus",
+              "oxta.theme.font": "Terminus (TTF)",
               "oxta.theme.fontSize": 8,
-              "oxta.theme.monoFont": "Terminus",
+              "oxta.theme.monoFont": "Terminus (TTF)",
               "oxta.theme.monoFontSize": 8,
               "oxta.theme.roundness": 0,
               "oxta.theme.shadowBlur": 0,
@@ -11443,12 +12462,49 @@
               "oxta.workspaces.showAppIcons": false,
               "oxta.workspaces.showNumbers": true,
               "oxta.workspaces.shown": 5
+            },
+            "system": {
+              "fonts": {
+                "mono": "Terminus (TTF)",
+                "monoSize": 8,
+                "ui": "Terminus (TTF)",
+                "uiSize": 8
+              },
+              "mode": "light",
+              "windows": {
+                "activeBorder": "primary",
+                "blur": {
+                  "enabled": true,
+                  "passes": 2,
+                  "size": 4
+                },
+                "borderSize": 1,
+                "gapsIn": 2,
+                "gapsOut": 4,
+                "inactiveBorder": "surface",
+                "rounding": 0,
+                "shadow": {
+                  "color": "shadow",
+                  "enabled": true,
+                  "opacity": 0.5,
+                  "range": 0
+                }
+              }
             }
           },
           "description": "By Axenide.",
           "file": "data/presets/oxta-retro.json",
           "id": "oxta-retro",
           "name": "Retro"
+        }
+      ],
+      "recording": [
+        {
+          "description": "Ambxst's recording controls: the record tool from 0xta's tools menu (region, window, screen or picker, with desktop audio and mic toggles) and, while recording, the tools menu's red stop button with the running time and a pause, in the corner away from 0xta's island and dock.",
+          "entry": "qml/components/recording/oxta-recording/Main.qml",
+          "id": "oxta-recording",
+          "name": "0xta recording",
+          "screenshots": []
         }
       ],
       "settings": [
@@ -12225,7 +13281,8 @@
       "hubEditor": "",
       "ipc": ""
     },
+    "settingsWindow": "qml/modules/widgets/config/Main.qml",
     "standaloneBar": true
   },
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

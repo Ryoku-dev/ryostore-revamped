@@ -97,7 +97,7 @@ Singleton {
 
     // ── screen recording / screen sharing: the window captures sit out (upstream shell.qml) ──
     property bool captureQuiet: false
-    readonly property bool wantQuiet: runtime.bar ? (runtime.bar.recording || runtime.bar.recRun || runtime.bar.privacy.share.length > 0) : false
+    readonly property bool wantQuiet: runtime.bar ? (runtime.bar.recording || runtime.bar.privacy.share.length > 0) : false
     onWantQuietChanged: {
         if (wantQuiet) {
             quietRelease.stop();

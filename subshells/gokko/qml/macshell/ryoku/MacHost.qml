@@ -9,8 +9,23 @@ import shell.services as Ryoku
 // owners: session actions (no systemctl), the wallpaper (Ryogami), Night
 // Shift, Keep Awake and Do Not Disturb (shared Ryoku state), forgetting a
 // network (Ryoku's network service) or a device (BlueZ, as Ryoku's own
-// Bluetooth menus do) and updates (Hub).
+// Bluetooth menus do), updates (Hub) and screen recording (Ryoku's recorder,
+// in place of MacBar's wf-recorder).
 Singleton {
+    // Ryoku's recorder holds every capture, wherever it was started; the clock
+    // leaves pauses out.
+    readonly property bool recording: Ryoku.Recorder.active
+    readonly property int recordingSecs: Ryoku.Recorder.elapsedSec
+
+    // a monitor name records that monitor, an empty one the whole desktop
+    function startRecording(monitor) {
+        Ryoku.Recorder.start(monitor ? ["--monitor", String(monitor)] : ["--fullscreen"]);
+    }
+
+    function stopRecording() {
+        Ryoku.Recorder.stop();
+    }
+
     // lock | suspend | logout | reboot | shutdown
     function session(action) {
         Ryoku.SessionActions.run(String(action));

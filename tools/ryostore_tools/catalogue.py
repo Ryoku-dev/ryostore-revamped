@@ -11,7 +11,7 @@ from typing import Any
 
 from .behaviour import BehaviourError, PathGate, behaviour_problems, compositor_findings, load_allowlist, path_matches, scanned_files, timer_process_findings, unknown_allowlist_items
 from .collisions import platform_name_problems
-from .datakinds import CHECKS as DATA_CHECKS
+from .datakinds import CHECKS as DATA_CHECKS, SYSTEM_WALLPAPERS
 from .images import preview_problem
 from .imports import reserved
 from .layout import layout_problems
@@ -35,9 +35,15 @@ URI_PATTERN = re.compile(r"^[A-Za-z_][A-Za-z0-9_.]*$")
 TOP_LEVEL_KEYS = {
     "id", "name", "version", "summary", "description", "license", "authors", "tags",
     "upstream", "origin", "accent", "surface", "preview", "screenshots", "official", "listed", "requires",
-    "downloadPaused", "downloadPauseReason", "shell", "provides", "lifecycle", "runtime",
+    "downloadPaused", "downloadPauseReason", "shell", "provides", "lifecycle", "runtime", "fonts",
 }
 ORIGINS = {"upstream", "ryoku-original"}
+# [[fonts]]: font families Ryoku installs for the user (fontconfig) with the item, so a
+# preset's system fonts resolve. Only these licences, each credited in NOTICE or PROVENANCE.txt.
+FONT_FIELDS = frozenset({"family", "files", "license", "licenseFile"})
+FONT_LICENSES = ("OFL-1.1", "Apache-2.0", "MIT")
+FONT_MAGIC = {".ttf": (b"\x00\x01\x00\x00", b"true"), ".otf": (b"OTTO",)}
+FONT_CREDIT_FILES = ("NOTICE", "PROVENANCE.txt")
 # provides row fields by family; data kinds name a JSON `file` (settings may embed a page `entry` instead).
 # Any row may limit itself to one compositor (`windowManager`) and name the files only it reaches (`paths`),
 # and name files its part needs that the closure cannot see (`include`) or names but never loads (`exclude`).
@@ -295,7 +301,7 @@ class _Item:
         if "barWindowManager" in shell:
             gated.append(("shell.bar", shell["barWindowManager"], shell.get("barPaths", [])))
         else:
-            ungated.extend(path for path in (shell["entry"], shell.get("barEntry")) if path)
+            ungated.extend(path for path in (shell["entry"], shell.get("barEntry"), shell.get("settingsWindow")) if path)
         if window_manager and gated:
             raise _error(self.toml, "requires.windowManager", f"already limits the whole item; drop it or the gate on {gated[0][0]}")
         relatives = [relative for relative, _ in files]
@@ -322,7 +328,52 @@ class _Item:
             gates.extend(PathGate(manager, tuple(self.shared_compositor_paths)) for manager in sorted({manager for _, manager, _ in gated}))
         return gates
 
-    def part_plan(self, shell: dict[str, Any], files: list[tuple[str, Path]], name: str) -> parts.Plan:
+    def fonts(self, metadata: dict[str, Any]) -> list[dict[str, Any]]:
+        """[[fonts]] rows: each family's font files, licence id and licence file, credited by name
+        and licence file in the item's NOTICE or PROVENANCE.txt."""
+        rows = metadata.get("fonts", [])
+        if not isinstance(rows, list):
+            raise _error(self.toml, "fonts", "expected an array of tables")
+        credits = "\n".join(
+            (self.directory / name).read_text(encoding="utf-8") for name in FONT_CREDIT_FILES if (self.directory / name).is_file()
+        )
+        result: list[dict[str, Any]] = []
+        families: set[str] = set()
+        shipped: set[str] = set()
+        for index, row in enumerate(rows):
+            field = f"fonts[{index}]"
+            if not isinstance(row, dict):
+                raise _error(self.toml, field, "expected a table")
+            self.known_keys(row, FONT_FIELDS, field)
+            family = self.string(row, "family", label=field).strip()
+            if family.casefold() in families:
+                raise _error(self.toml, f"{field}.family", f"{family!r} is already declared")
+            families.add(family.casefold())
+            files = self.strings(row, "files", label=field)
+            if not files:
+                raise _error(self.toml, f"{field}.files", "expected at least one font file")
+            for number, relative in enumerate(files):
+                where = f"{field}.files[{number}]"
+                suffix = PurePosixPath(relative).suffix.lower()
+                if suffix not in FONT_MAGIC:
+                    raise _error(self.toml, where, "expected a .ttf or .otf file")
+                with self.path(where, relative).open("rb") as handle:
+                    if not handle.read(4).startswith(FONT_MAGIC[suffix]):
+                        raise _error(self.toml, where, f"is not a {suffix[1:].upper()} font")
+                if relative in shipped:
+                    raise _error(self.toml, where, "already belongs to another family")
+                shipped.add(relative)
+            license_id = self.string(row, "license", label=field)
+            if license_id not in FONT_LICENSES:
+                raise _error(self.toml, f"{field}.license", f"expected one of {', '.join(FONT_LICENSES)}")
+            license_file = self.string(row, "licenseFile", label=field)
+            self.path(f"{field}.licenseFile", license_file)
+            if family not in credits or license_file not in credits:
+                raise _error(self.toml, field, f"{' or '.join(FONT_CREDIT_FILES)} must credit {family!r} and name {license_file}")
+            result.append({"family": family, "files": files, "license": license_id, "licenseFile": license_file})
+        return result
+
+    def part_plan(self, shell: dict[str, Any], files: list[tuple[str, Path]], name: str, fonts: list[dict[str, Any]]) -> parts.Plan:
         """Each installable part's files. Every part glob (include, exclude, barInclude,
         barExclude, shared, desktopOnly) must match a file."""
         relatives = [relative for relative, _ in files]
@@ -345,6 +396,7 @@ class _Item:
             self.directory, relatives, shell, item_name=name,
             bar_include=self.bar_include, bar_exclude=self.bar_exclude, shared=self.shared,
             desktop_only=self.desktop_only, includes=rows["include"], excludes=rows["exclude"],
+            bar_files=[path for font in fonts for path in (*font["files"], font["licenseFile"])],
         )
 
     def discovered(self) -> list[tuple[str, dict[str, Any]]]:
@@ -417,8 +469,10 @@ class _Item:
         return {kind: [rows[key] for key in sorted(rows)] for kind, rows in result.items() if rows}
 
     def presets(self, provided: dict[str, list[dict[str, Any]]], standalone_bar: bool) -> None:
-        """A preset selects only this item's own parts; `<item>-default` is the complete subshell."""
+        """A preset selects only this item's own parts; `<item>-default` is the complete subshell.
+        Its `system` block names only this item's own colour schemes and wallpaper files."""
         item_id = self.directory.name
+        schemes = {own["id"] for own in provided.get("colorscheme", [])}
         for row in provided.get("preset", []):
             label = f"{self.label}/{row['file']}"
             if row["id"].endswith("-default") and row["id"] != f"{item_id}-default":
@@ -431,6 +485,11 @@ class _Item:
                         raise _error(label, f"components.{kind}", "selects this item's own bar, which needs [shell] standaloneBar = true")
                 elif selection not in {own["id"] for own in provided.get(kind, [])}:
                     raise _error(label, f"components.{kind}", "selection is not provided by this item")
+            system = row["data"].get("system", {})
+            if "colorscheme" in system and system["colorscheme"] not in schemes:
+                raise _error(label, "system.colorscheme", "names no colorscheme this item provides")
+            if "wallpaper" in system:
+                self.path("system.wallpaper", system["wallpaper"], under=SYSTEM_WALLPAPERS, source=label)
 
     def scripts(self, metadata: dict[str, Any], table_name: str, allowed: set[str]) -> dict[str, str]:
         table = self.table(metadata, table_name, optional=True)
@@ -446,7 +505,7 @@ class _Item:
 
     def shell(self, metadata: dict[str, Any]) -> dict[str, Any]:
         shell = self.table(metadata, "shell")
-        self.known_keys(shell, {"entry", "barEntry", "barScreenshots", "subshellOwns", "frameHost", "owns", "ownsSetting", "env", "modules", "settings", "standaloneBar", "componentsOnly", "preset", "barWindowManager", "barPaths", "sharedCompositorPaths", "barInclude", "barExclude", "shared", "desktopOnly"}, "shell")
+        self.known_keys(shell, {"entry", "barEntry", "settingsWindow", "barScreenshots", "subshellOwns", "frameHost", "owns", "ownsSetting", "env", "modules", "settings", "standaloneBar", "componentsOnly", "preset", "barWindowManager", "barPaths", "sharedCompositorPaths", "barInclude", "barExclude", "shared", "desktopOnly"}, "shell")
         bar_window_manager = self.string(shell, "barWindowManager", optional=True, label="shell")
         if "barWindowManager" in shell and not bar_window_manager.strip():
             raise _error(self.toml, "shell.barWindowManager", "expected a non-empty string")
@@ -490,6 +549,11 @@ class _Item:
         self.path("shell.entry", entry, under="qml")
         if bar_entry == entry:
             raise _error(self.toml, "shell.barEntry", "must be separate from the full subshell entry")
+        settings_window = self.string(shell, "settingsWindow", optional=True, label="shell")
+        if settings_window:
+            self.path("shell.settingsWindow", settings_window, under="qml")
+            if settings_window in (entry, bar_entry):
+                raise _error(self.toml, "shell.settingsWindow", "must be its own window root, separate from entry and barEntry")
         frame_host = self.string(shell, "frameHost", label="shell")
         if frame_host not in {"each", "primary"}:
             raise _error(self.toml, "shell.frameHost", "expected 'each' or 'primary'")
@@ -565,6 +629,8 @@ class _Item:
             result["componentsOnly"] = True
         if bar_entry:
             result["barEntry"] = bar_entry
+        if settings_window:
+            result["settingsWindow"] = settings_window
         if bar_screenshots:
             result["barScreenshots"] = bar_screenshots
         if subshell_owns:
@@ -681,6 +747,7 @@ class _Item:
         reason = self.string(requires, "reason", optional=True, label="requires")
 
         shell_block = self.shell(metadata)
+        fonts = self.fonts(metadata)
         problems: list[str] = []
 
         files = payload_files(self.directory, self.label)
@@ -695,7 +762,7 @@ class _Item:
                 compositor_findings(sources) + timer_process_findings(sources),
                 load_allowlist(self.repo_root), gates,
             ))
-            plan = self.part_plan(shell_block, files, name)
+            plan = self.part_plan(shell_block, files, name, fonts)
             problems.extend(plan.problems(self.label))
         manifest: dict[str, Any] = {
             "schema": 1,
@@ -721,6 +788,8 @@ class _Item:
                 kind: [{key: value for key, value in row.items() if key not in PART_FIELDS} for row in rows]
                 for kind, rows in shell_block["provides"].items()
             }}
+            if fonts:
+                manifest["shell"]["fonts"] = fonts
             sizes = {relative: file_path.stat().st_size for relative, file_path in files}
             core_bytes = sum(sizes[path] for path in plan.core)
             manifest["parts"] = {"core": {"files": list(plan.core), "bytes": core_bytes}} | {
@@ -807,7 +876,7 @@ def item_plan(repo_root: Path, category: str, item_dir: Path) -> parts.Plan:
         files = payload_files(item_dir, item.label)
     except SecurityError as error:
         raise CatalogueError(str(error)) from error
-    return item.part_plan(shell, files, item.string(metadata, "name"))
+    return item.part_plan(shell, files, item.string(metadata, "name"), item.fonts(metadata))
 
 
 def item_directories(repo_root: Path, category: str) -> list[Path]:

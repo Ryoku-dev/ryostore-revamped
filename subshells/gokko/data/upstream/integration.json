@@ -68,7 +68,7 @@
     },
     {
       "target": "qml/macshell/ryoku/**",
-      "reason": "Seam types: Hyprland is Quickshell's Hyprland API over Ryoku's Wm facade; MacHost hands session actions, wallpaper, Night Shift, Keep Awake, Do Not Disturb, forgetting networks and devices, and updates to their Ryoku owners; ScreenGeom keeps a per-screen window's last valid geometry so unplugging a monitor never resizes a window that is being torn down (Gokko 0.3.5, Ryoku-dev/ryostore#222 by zSnowww)."
+      "reason": "Seam types: Hyprland is Quickshell's Hyprland API over Ryoku's Wm facade; MacHost hands session actions, wallpaper, Night Shift, Keep Awake, Do Not Disturb, forgetting networks and devices, updates and screen recording (Ryoku's recorder in place of MacBar's wf-recorder, Gokko 0.6.0) to their Ryoku owners; ScreenGeom keeps a per-screen window's last valid geometry so unplugging a monitor never resizes a window that is being torn down (Gokko 0.3.5, Ryoku-dev/ryostore#222 by zSnowww)."
     },
     {
       "target": "qml/gokko/runtime/Runtime.qml",
@@ -120,12 +120,32 @@
     "MacLock/hyprland.lua"
   ],
   "budget": {
-    "maxPatchedLines": 261
+    "maxPatchedLines": 324
   },
   "derive": [
     {
       "extractor": "macshell-widgets",
       "from": "MacShell/MacWidgets.qml"
+    },
+    {
+      "extractor": "macshell-accents",
+      "from": "MacShell/MacDock.qml"
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "macshell-accents",
+      "from": "MacShell/MacDock.qml",
+      "components": {
+        "bar": "gokko",
+        "dock": "gokko-dock",
+        "launcher": "gokko-spotlight",
+        "clipboard": "gokko-clipboard",
+        "sidebar": "gokko-control-center",
+        "wallpaperPicker": "gokko-wallpapers",
+        "overview": "gokko-switcher",
+        "osd": "gokko-osd",
+        "lockscreen": "gokko-lock"
+      }
     }
   ]
 }

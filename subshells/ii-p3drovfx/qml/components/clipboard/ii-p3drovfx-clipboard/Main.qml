@@ -10,8 +10,8 @@ import "../../.."
 Scope {
     id: root
 
-    readonly property string prefix: Config.options.search.prefix.clipboard
-    readonly property bool shown: GlobalStates.overviewOpen && root.prefix !== ""
+    readonly property string prefix: PanelHost.booted ? Config.options.search.prefix.clipboard : ""
+    readonly property bool shown: PanelHost.booted && GlobalStates.overviewOpen && root.prefix !== ""
         && LauncherSearch.query.startsWith(root.prefix)
 
     function show(mon) {

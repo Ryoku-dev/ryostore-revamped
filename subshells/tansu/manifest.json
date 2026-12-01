@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "7e862bc9f33cf47253e43ed107f1b6fd8cfa649cf3b58242e5f35c5e03f8592a",
-      "size": 3714,
+      "sha256": "d94b1543185b36b2a7025dbb8e945a9e7469d6fd93b1ea3113718c5229eb60e9",
+      "size": 4228,
       "source": "README.md"
     },
     {
@@ -38,8 +38,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "595a69f72a19709ff6961e996bdb5a85567316cf939abb75ee1798bbb0d299c9",
-      "size": 36912,
+      "sha256": "6eb9dab3c932038ce77885afde72c05c41679293850c196151f170de5e1ca572",
+      "size": 37087,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "d0d158bcdae436d0a890c95669035453a7f571c0b2445f6f9dc27941871cf9e1",
-      "size": 73655,
+      "sha256": "405f1bb57a85c1f2153008a552d16b48bf010ff198d5d16f821f99279f528899",
+      "size": 74014,
       "source": "data/keybindings.json"
     },
     {
@@ -65,6 +65,14 @@
       "sha256": "cdda1f675ac8f67d71038f413beb5423e940a672548ac4323412554416708b30",
       "size": 431,
       "source": "data/presets/tansu-default.json"
+    },
+    {
+      "destination": "data/presets/tansu-monochrome.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "83930d67995324ab5277d4858a3ece2f3e1cf6d16813376b1367aa40c8313535",
+      "size": 586,
+      "source": "data/presets/tansu-monochrome.json"
     },
     {
       "destination": "data/settings/tansu-settings.json",
@@ -102,8 +110,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "8b821486b9107cd6b38a1196a2b5e7e8b101bd0b356b731adfdd696e2b91d7a0",
-      "size": 3916,
+      "sha256": "f199cac0ae78ac64aa7dedf52989b508b1961b360d6ebcde3018f83cb3ea5b40",
+      "size": 4171,
       "source": "item.toml"
     },
     {
@@ -15606,8 +15614,8 @@
       "destination": "qml/modules/tansu/onScreenDisplay/RecordingIndicator.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5dc31b03580372fc3a683a30dd9dfb80bf46f4bed03b6ec655d362b642862934",
-      "size": 6384,
+      "sha256": "240a09b23ea23d190fa6f548fafc1f987b646b17856bbe686b2ec739ab741580",
+      "size": 6480,
       "source": "qml/modules/tansu/onScreenDisplay/RecordingIndicator.qml"
     },
     {
@@ -17830,7 +17838,7 @@
   "id": "tansu",
   "parts": {
     "bar": {
-      "bytes": 4266445,
+      "bytes": 4267214,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -19680,7 +19688,7 @@
       ]
     },
     "cheatsheet/tansu-cheatsheet": {
-      "bytes": 3665555,
+      "bytes": 3666324,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -21454,13 +21462,13 @@
       ]
     },
     "colorscheme/tansu-monochrome": {
-      "bytes": 142044,
+      "bytes": 142813,
       "files": [
         "data/colorschemes/tansu-monochrome.json"
       ]
     },
     "core": {
-      "bytes": 141198,
+      "bytes": 141967,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -21500,13 +21508,14 @@
       ]
     },
     "desktop": {
-      "bytes": 47200582,
+      "bytes": 47202567,
       "files": [
         "bin/migrate-settings",
         "data/KEYBINDINGS.md",
         "data/colorschemes/tansu-monochrome.json",
         "data/keybindings.json",
         "data/presets/tansu-default.json",
+        "data/presets/tansu-monochrome.json",
         "data/settings/tansu-settings.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
@@ -23698,7 +23707,7 @@
       ]
     },
     "desktopWidgets/tansu-widgets": {
-      "bytes": 4584609,
+      "bytes": 4585378,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -25531,7 +25540,7 @@
       ]
     },
     "dock/tansu-dock": {
-      "bytes": 3967065,
+      "bytes": 3967834,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -27336,7 +27345,7 @@
       ]
     },
     "launcher/tansu-phone": {
-      "bytes": 3981644,
+      "bytes": 3982413,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -29136,7 +29145,7 @@
       ]
     },
     "lockscreen/tansu-lock": {
-      "bytes": 3690402,
+      "bytes": 3691171,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -30914,7 +30923,7 @@
       ]
     },
     "notification/tansu-notification": {
-      "bytes": 3599740,
+      "bytes": 3600509,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -32687,7 +32696,7 @@
       ]
     },
     "osd/tansu-osd": {
-      "bytes": 3594829,
+      "bytes": 3595598,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -34460,7 +34469,7 @@
       ]
     },
     "overview/tansu-overview": {
-      "bytes": 955624,
+      "bytes": 956393,
       "files": [
         "bin/migrate-settings",
         "qml/compat/wm/Hyprland.qml",
@@ -34561,7 +34570,7 @@
       ]
     },
     "polkit/tansu-polkit": {
-      "bytes": 3580564,
+      "bytes": 3581333,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -36330,7 +36339,7 @@
       ]
     },
     "powerMenu/tansu-power": {
-      "bytes": 3604735,
+      "bytes": 3605504,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -38100,13 +38109,19 @@
       ]
     },
     "preset/tansu-default": {
-      "bytes": 141629,
+      "bytes": 142398,
       "files": [
         "data/presets/tansu-default.json"
       ]
     },
+    "preset/tansu-monochrome": {
+      "bytes": 142553,
+      "files": [
+        "data/presets/tansu-monochrome.json"
+      ]
+    },
     "recording/tansu-recording": {
-      "bytes": 3564699,
+      "bytes": 3565564,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -39874,13 +39889,13 @@
       ]
     },
     "settings/tansu-settings": {
-      "bytes": 149794,
+      "bytes": 150563,
       "files": [
         "data/settings/tansu-settings.json"
       ]
     },
     "wallpaperPicker/tansu-wallpapers": {
-      "bytes": 4216830,
+      "bytes": 4217599,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -42007,6 +42022,36 @@
           "file": "data/presets/tansu-default.json",
           "id": "tansu-default",
           "name": "Tansu"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "tansu",
+              "cheatsheet": "tansu-cheatsheet",
+              "dock": "tansu-dock",
+              "launcher": "tansu-phone",
+              "lockscreen": "tansu-lock",
+              "notification": "tansu-notification",
+              "osd": "tansu-osd",
+              "overview": "tansu-overview",
+              "polkit": "tansu-polkit",
+              "powerMenu": "tansu-power",
+              "recording": "tansu-recording",
+              "wallpaperPicker": "tansu-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "tansu-monochrome",
+              "windows": {
+                "activeBorder": "primary",
+                "inactiveBorder": "surfaceVariant"
+              }
+            }
+          },
+          "description": "SekaiPop's Monochrome theme: the complete Tansu desktop in neutral greys, the window borders in its accent and muted tones.",
+          "file": "data/presets/tansu-monochrome.json",
+          "id": "tansu-monochrome",
+          "name": "Tansu Monochrome"
         }
       ],
       "recording": [
@@ -42611,5 +42656,5 @@
       "notifications"
     ]
   },
-  "version": "3.0.0"
+  "version": "3.0.1"
 }

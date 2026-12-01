@@ -105,6 +105,18 @@ Command-line control follows the same rule. `ryoku-shell bar ...` is gone: QS Ba
 
 Name item IPC targets after the item. The build refuses targets Ryoku answers and `GlobalShortcut`s in Ryoku's `ryoku` appid ([items.md](items.md#names-ryoku-keeps)).
 
+### Super+. and `settingsWindow`
+
+Super+. (`ryoku-shell subshell-settings`) opens the settings of the subshell in use: `shell.json` `subshell`, else the item whose bar is worn. Pressing it again closes them. Ryoku opens, in order:
+
+1. the item's own window, `[shell] settingsWindow = "qml/settings/Main.qml"`, when it is installed;
+2. else the Hub's Subshell settings page for the item;
+3. for Orpheus, Kairos or no store subshell, the Hub's Subshells page.
+
+The window is a controller root, like a launcher's: it exposes `readonly property bool shown` and the functions `show(mon)`, `hide()` and `toggle(mon)`; `mon` is the selected monitor name and may be empty. It creates its own window, draws the upstream's settings UI as the upstream drew it, and reads and writes through the item's own config, the same files and keys its bar and Scene read. Ryoku loads it only when Super+. first opens it and unloads it after it hides, so it costs nothing until then. The lab checks the controller contract; the build checks that the file exists under `qml/` and is neither `entry` nor `barEntry`.
+
+`settingsWindow` belongs to the bar and the full desktop: the build adds it and every file it reaches to the `bar` part, and the `desktop` part holds every file. `shells.json` carries it in the item record as `settingsWindow`, resolved like `entry`, and empty while the item is packed or when a split install has neither its bar nor its desktop. Super+. is reserved for Ryoku: no item may bind it, and every `data/keybindings.json` records it as the `platform` row `shell.subshellSettings`.
+
 ## Contributions
 
 A contribution is a part Ryoku can use while the item is installed, even when another item is active. Selecting it puts the item in use (see the resource rule below). Its QML lives under `qml/`. [items.md](items.md#contributions) lists the kinds, their fields and the `qml/components/<kind>/<id>/` folder convention. A selection value is the contribution id; an empty selection means Ryoku's own.
@@ -130,7 +142,7 @@ A row with `windowManager` is a part written for one compositor: on any other co
 | `overview` | `designs.overview` | Super+Tab, `ryoku-shell overview`; with nothing selected Ryoku uses the compositor's own overview where it has one |
 | `powerMenu` | `designs.powerMenu` | `ryoku-shell power` |
 
-A wallpaper picker applies a wallpaper through Ryogami, with the `ryogami` verbs behind the helper in `shell.services`; it never renders the wallpaper itself. Super+, always opens Ryoku Hub, and no kind can take it.
+A wallpaper picker applies a wallpaper through Ryogami, with the `ryogami` verbs behind the helper in `shell.services`; it never renders the wallpaper itself. Super+, always opens Ryoku Hub and Super+. the active subshell's settings ([Settings](#settings)); no kind can take either.
 
 **Launcher.** The preview is visual only, sized `implicitWidth: 720`, `implicitHeight: 250`. It receives `settings` when it declares `property var settings`, and the Hub connects `signal editRequested(string key, var value)` when it is declared. Until the item is unpacked the Hub and launcher show the default variant.
 
@@ -160,7 +172,7 @@ For `osd`, `notification` and `sidebar`, the older flat `designs.*` store design
 
 Shapes are in [items.md](items.md#data-kinds); the manifest carries each file's content as `data`.
 
-- **`preset`**: Hub applies its `components` selections and its `settings`. Applying a complete subshell applies its `<item>-default` preset. It replaces `[shell.preset]`, which Ryoku still reads.
+- **`preset`**: Hub applies its `components` selections and its `settings`. Applying a complete subshell applies its `<item>-default` preset. It replaces `[shell.preset]`, which Ryoku still reads. A preset's `system` block is the one place a store item changes the user's own look: applying the preset sets window appearance, fonts, light or dark, the colour scheme and the wallpaper through Ryoku's own writers (keys the compositor cannot express are skipped, fonts that are not installed are skipped with a note). Ryoku first snapshots what the block touches, keeping the first snapshot across further applies, and Hub's "Restore my previous look" puts it back; choosing Ryoku's own colours or fonts in Appearance discards the snapshot. Port an upstream's whole theme system this way: the shell part in `settings` and `components`, the system part in `system`.
 - **`colorscheme`**: installing the item copies it into `dataHome/ryoku/themes/<id>`, where the colour-scheme picker lists it; removing the item deletes it.
 - **`settings`**: Hub renders the descriptor on its Subshell settings page. `store = "item"` reads and writes `~/.config/ryoku/subshells/<item>/settings.json`, which the item's own QML reads; `store = "shell"` writes `shell.json` `<prefix>.<key>` through the daemon. An embedded `entry` page follows the dock's options contract (`property string page`, `signal pageRequested(string)`, `property var config`) and imports only modules Hub has.
 

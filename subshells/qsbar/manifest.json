@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "015057f7e35c9948022667f55d08a11cee5f0a543a611deb1ec3a4a94fb70a23",
-      "size": 1784,
+      "sha256": "bd13304bc63308fb4f3dbe5cd8ffaa25e8a79e6596d61cbba957ec6a4920050e",
+      "size": 2097,
       "source": "PROVENANCE.txt"
     },
     {
@@ -30,16 +30,16 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "6e5c77e1e5405199b17ff8b014e7e017f7be6c767ad92c23d3599d5f85263bff",
-      "size": 8671,
+      "sha256": "8ef26a0a5129337c12c894ea8e90e7f8869e78866979bca5be57ad75d03b59ad",
+      "size": 8794,
       "source": "data/KEYBINDINGS.md"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "81ceec8fa357b3be0915e9104b2cbee22c30d414ba8b5c0f5797d10375fa2d97",
-      "size": 15288,
+      "sha256": "8afde6b20092bb8b486ce3911faf08153ec41242f7980c85e038f5e62d05f05c",
+      "size": 15556,
       "source": "data/keybindings.json"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "854882916bb5c9a749ed81d7cf19d74eafea6788191d0bcab7ec415b6d9e25fb",
-      "size": 1392,
+      "sha256": "51b8dae97b38a772c8ecd2958d7a851f27d31ac2f70cd4da2542e0a8a42f3936",
+      "size": 1403,
       "source": "item.toml"
     },
     {
@@ -102,8 +102,8 @@
       "destination": "qml/Theme.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0d5609abb1e4f15b1b57c749ac8bc16863c710b65eb7f9d0384a682f432f31b9",
-      "size": 163938,
+      "sha256": "9db79918bd6e7296c2390f51f7938192040be6119ddedfd2b0e05a1b4c0548cb",
+      "size": 159849,
       "source": "qml/Theme.qml"
     },
     {
@@ -782,8 +782,8 @@
       "destination": "qml/modules/ScreenRecordWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d9f34a15873059a81bec90723386b3b165dec2791683e5fff32a68b8cc77c690",
-      "size": 2479,
+      "sha256": "42f3f57c80df83ad0eb633160f6f702e7cc6b222b143aeeac2c6554f08d70f74",
+      "size": 2288,
       "source": "qml/modules/ScreenRecordWidget.qml"
     },
     {
@@ -1302,7 +1302,7 @@
   "id": "qsbar",
   "parts": {
     "bar": {
-      "bytes": 1445371,
+      "bytes": 1441415,
       "files": [
         "qml/BarPlugins.qml",
         "qml/BarSlot.qml",
@@ -1432,7 +1432,7 @@
       ]
     },
     "core": {
-      "bytes": 15102,
+      "bytes": 15426,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -1441,7 +1441,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4893819,
+      "bytes": 4890254,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1604,13 +1604,13 @@
       ]
     },
     "preset/qsbar-default": {
-      "bytes": 15204,
+      "bytes": 15528,
       "files": [
         "data/presets/qsbar-default.json"
       ]
     },
     "wallpaperPicker/qsbar-picker": {
-      "bytes": 132729,
+      "bytes": 133053,
       "files": [
         "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
         "qml/core/PickerRequest.qml",
@@ -1636,7 +1636,9 @@
     "frameHost": "primary",
     "lifecycle": {},
     "modules": [],
-    "owns": [],
+    "owns": [
+      "recording"
+    ],
     "ownsSetting": {},
     "provides": {
       "preset": [
@@ -1674,5 +1676,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.2.0"
+  "version": "1.3.0"
 }

@@ -13,6 +13,7 @@ singleton ClipboardService 1.0 ClipboardService.qml
 FocusGrab 1.0 FocusGrab.qml
 singleton FocusGrabManager 1.0 FocusGrabManager.qml
 singleton GameModeClient 1.0 GameModeClient.qml
+singleton GlobalShortcuts 1.0 GlobalShortcuts.qml
 singleton I18n 1.0 I18n.qml
 singleton MprisController 1.0 MprisController.qml
 singleton NetworkService 1.0 NetworkService.qml

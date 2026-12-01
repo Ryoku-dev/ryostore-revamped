@@ -19,8 +19,21 @@ QtObject {
 
     readonly property bool dark: Ryoku.Theme.dark
 
+    // A role Ryoku's palette carries, else `fallback`. With wallpaper colours
+    // Theme.role answers keys outside its 30 roles (background, the fixed and
+    // dim roles, inversePrimary) from Scheme's typed properties, which lack
+    // them, so it returns undefined; those come from the daemon's verbatim role
+    // set (colors.json, written for the current light or dark mode) instead.
     function role(key, fallback) {
-        return Ryoku.Theme.role(key, fallback);
+        const value = Ryoku.Theme.role(key, undefined);
+        if (value !== undefined && value !== null && String(value) !== "")
+            return value;
+        if (Ryoku.Theme.matchWallpaper) {
+            const raw = Ryoku.Scheme.roles[key];
+            if (typeof raw === "string" && raw.length > 0)
+                return raw;
+        }
+        return fallback;
     }
 
     // A fixed hue, harmonised toward primary by up to 15 degrees, at matugen's
@@ -42,6 +55,14 @@ QtObject {
 
     // Kept for compatibility: upstream regenerated app themes on this signal.
     signal fileChanged()
+    // Upstream's FileView signalled `loaded` after each palette reload, and
+    // canvases (the gradient stops editor) repaint on it; here a palette
+    // change is a change of its anchoring roles, coalesced to one signal.
+    signal loaded()
+    function paletteChanged() { Qt.callLater(root.loaded); }
+    onBackgroundChanged: root.paletteChanged()
+    onPrimaryChanged: root.paletteChanged()
+    onOverBackgroundChanged: root.paletteChanged()
 
     property color backgroundBase: root.role("background", Ryoku.Theme.surfaceContainerLowest)
     property color background: Config.oledMode ? "#000000" : root.backgroundBase
@@ -91,7 +112,7 @@ QtObject {
     property color overErrorContainer: Ryoku.Theme.onErrorContainer
 
     property color inverseOnSurface: Ryoku.Theme.inverseOnSurface
-    property color inversePrimary: root.role("inversePrimary", Qt.darker(Ryoku.Theme.primary, 1.8))
+    property color inversePrimary: root.role("inversePrimary", root.dark ? Qt.darker(Ryoku.Theme.primary, 1.8) : Qt.lighter(Ryoku.Theme.primary, 1.6))
     property color inverseSurface: Ryoku.Theme.inverseSurface
     property color outline: Ryoku.Theme.outline
     property color outlineVariant: Ryoku.Theme.outlineVariant

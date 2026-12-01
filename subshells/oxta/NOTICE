@@ -38,6 +38,22 @@ Third-party material
   Phosphor Icons (Helena Zhang and Tobias Fried), https://phosphoricons.com,
   MIT licence (qml/assets/fonts/phosphor/LICENSE). Ambxst's installer
   downloads the same release; this item ships it so the icons render.
+- Fonts the presets name, installed for the user with the item (sources and
+  checksums in PROVENANCE.txt), all unmodified and licensed under the SIL
+  Open Font License 1.1:
+  - Roboto Condensed and Roboto Mono, (c) 2011 The Roboto Project Authors
+    (https://github.com/googlefonts/roboto-classic), from Google Fonts:
+    data/fonts/RobotoCondensed-wght.ttf (data/fonts/OFL-RobotoCondensed.txt),
+    data/fonts/RobotoMono-wght.ttf (data/fonts/OFL-RobotoMono.txt).
+  - Terminus (TTF) 4.49.3, (c) 2010 Dimitar Toshkov Zhekov (Reserved Font
+    Name "Terminus Font") and (c) 2011-2023 Tilman Blumenbach (Reserved Font
+    Name "Terminus (TTF)"), https://files.ax86.net/terminus-ttf/:
+    data/fonts/TerminusTTF-*.ttf (data/fonts/OFL-Terminus.txt).
+  - Iosevka Nerd Font Mono, Iosevka (c) 2015-2023 Renzhi Li
+    (https://github.com/be5invis/Iosevka), patched by Nerd Fonts 3.5.1
+    (https://github.com/ryanoasis/nerd-fonts, MIT; its added glyph sets keep
+    their own licences, listed in the project's license-audit.md):
+    data/fonts/IosevkaNerdFontMono-Regular.ttf (data/fonts/OFL-Iosevka.txt).
 - qml/modules/services/Brightness.qml upstream was "From caelestia-dots/shell
   with modifications. License: GPLv3"
   (https://github.com/caelestia-dots/shell). The port replaces that file with

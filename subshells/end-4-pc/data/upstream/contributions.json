@@ -103,7 +103,104 @@
       "file": "data/colorschemes/end-4-pc-tokyonight-light.json"
     }
   ],
-  "preset": [],
+  "preset": [
+    {
+      "id": "end-4-pc-catppuccin",
+      "name": "Catppuccin",
+      "file": "data/presets/end-4-pc-catppuccin.json",
+      "description": "The Catppuccin theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-catppuccin-light",
+      "name": "Catppuccin Light",
+      "file": "data/presets/end-4-pc-catppuccin-light.json",
+      "description": "The Catppuccin Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-dracula",
+      "name": "Dracula",
+      "file": "data/presets/end-4-pc-dracula.json",
+      "description": "The Dracula theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-dracula-light",
+      "name": "Dracula Light",
+      "file": "data/presets/end-4-pc-dracula-light.json",
+      "description": "The Dracula Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-everforest",
+      "name": "Everforest",
+      "file": "data/presets/end-4-pc-everforest.json",
+      "description": "The Everforest theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-everforest-light",
+      "name": "Everforest Light",
+      "file": "data/presets/end-4-pc-everforest-light.json",
+      "description": "The Everforest Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/presets/end-4-pc-gruvbox.json",
+      "description": "The Gruvbox theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-gruvbox-light",
+      "name": "Gruvbox Light",
+      "file": "data/presets/end-4-pc-gruvbox-light.json",
+      "description": "The Gruvbox Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-nord",
+      "name": "Nord",
+      "file": "data/presets/end-4-pc-nord.json",
+      "description": "The Nord theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-nord-light",
+      "name": "Nord Light",
+      "file": "data/presets/end-4-pc-nord-light.json",
+      "description": "The Nord Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-onedark",
+      "name": "One Dark",
+      "file": "data/presets/end-4-pc-onedark.json",
+      "description": "The One Dark theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-onedark-light",
+      "name": "One Dark Light",
+      "file": "data/presets/end-4-pc-onedark-light.json",
+      "description": "The One Dark Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-rosepine",
+      "name": "Rosé Pine",
+      "file": "data/presets/end-4-pc-rosepine.json",
+      "description": "The Rosé Pine theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-rosepine-light",
+      "name": "Rosé Pine Light",
+      "file": "data/presets/end-4-pc-rosepine-light.json",
+      "description": "The Rosé Pine Light theme in light mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-tokyonight",
+      "name": "Tokyo Night",
+      "file": "data/presets/end-4-pc-tokyonight.json",
+      "description": "The Tokyo Night theme in dark mode: its colours across the desktop."
+    },
+    {
+      "id": "end-4-pc-tokyonight-light",
+      "name": "Tokyo Night Light",
+      "file": "data/presets/end-4-pc-tokyonight-light.json",
+      "description": "The Tokyo Night Light theme in light mode: its colours across the desktop."
+    }
+  ],
   "settings": [],
   "upstreamComponents": [
     {

@@ -17,30 +17,43 @@ Item {
     property bool active: false
     property real availableWidth: 0
     property real availableHeight: 0
-    readonly property string placement: Config.options.sidebar.position === "left" ? "left" : "right"
+    // ii's singletons build on an event-loop turn of their own (see PanelClaim);
+    // nothing here reads them before that.
+    readonly property bool ready: PanelHost.booted
+    readonly property string placement: root.ready && Config.options.sidebar.position === "left" ? "left" : "right"
 
     signal closeRequested()
 
-    implicitWidth: Appearance.sizes.sidebarWidth
+    implicitWidth: root.ready ? Appearance.sizes.sidebarWidth : 0
     implicitHeight: root.availableHeight
 
-    onActiveChanged: {
+    function syncOpen() {
         PanelHost.iiSidebarOpen = root.active;
-        if (GlobalStates.sidebarRightOpen !== root.active)
+        if (root.ready && GlobalStates.sidebarRightOpen !== root.active)
             GlobalStates.sidebarRightOpen = root.active;
     }
-    Component.onCompleted: PanelHost.boot()
+    onActiveChanged: root.syncOpen()
+    onReadyChanged: {
+        if (root.active)
+            root.syncOpen();
+    }
+    Component.onCompleted: {
+        if (!root.ready)
+            Qt.callLater(() => PanelHost.boot());
+    }
     Component.onDestruction: PanelHost.iiSidebarOpen = false
 
     Connections {
-        target: GlobalStates
+        target: root.ready ? GlobalStates : null
         function onSidebarRightOpenChanged() {
             if (!GlobalStates.sidebarRightOpen && root.active)
                 root.closeRequested();
         }
     }
 
-    SidebarDashboardContent {
+    Loader {
         anchors.fill: parent
+        active: root.ready
+        sourceComponent: SidebarDashboardContent {}
     }
 }

@@ -22,10 +22,6 @@ Item {
     property string label: ""
 
     readonly property string placement: "top"
-    property real reveal: root.shown ? 1 : 0
-    Behavior on reveal {
-        animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-    }
 
     readonly property string symbol: {
         if (root.kind === "volume")
@@ -36,25 +32,46 @@ Item {
             return "light_mode";
         return root.icon || "tune";
     }
-    readonly property string title: root.label !== "" ? root.label
-        : root.kind === "volume" ? Translation.tr("Volume")
-        : root.kind === "mic" ? Translation.tr("Microphone")
-        : root.kind === "brightness" ? Translation.tr("Brightness")
-        : ""
 
-    Component.onCompleted: PanelHost.boot()
+    // ii's singletons build on an event-loop turn of their own (see PanelClaim);
+    // the face, which reads them, loads once they have.
+    readonly property bool ready: PanelHost.booted
+    Component.onCompleted: {
+        if (!root.ready)
+            Qt.callLater(() => PanelHost.boot());
+    }
 
-    implicitWidth: indicator.implicitWidth
-    implicitHeight: indicator.implicitHeight
+    implicitWidth: face.item ? face.item.implicitWidth : 0
+    implicitHeight: face.item ? face.item.implicitHeight : 0
 
-    OsdValueIndicator {
-        id: indicator
+    Loader {
+        id: face
         anchors.horizontalCenter: parent.horizontalCenter
-        y: -(1 - root.reveal) * (implicitHeight + 12)
-        opacity: root.reveal
-        value: root.maxValue > 0 ? Math.max(0, root.value / root.maxValue) : 0
-        maxLimit: Math.max(1, root.maxValue > 0 ? root.value / root.maxValue : 1)
-        icon: root.symbol
-        name: root.title
+        active: root.ready
+        sourceComponent: Item {
+            id: body
+            implicitWidth: indicator.implicitWidth
+            implicitHeight: indicator.implicitHeight
+
+            property real reveal: root.shown ? 1 : 0
+            Behavior on reveal {
+                animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
+            }
+            readonly property string title: root.label !== "" ? root.label
+                : root.kind === "volume" ? Translation.tr("Volume")
+                : root.kind === "mic" ? Translation.tr("Microphone")
+                : root.kind === "brightness" ? Translation.tr("Brightness")
+                : ""
+
+            OsdValueIndicator {
+                id: indicator
+                y: -(1 - body.reveal) * (implicitHeight + 12)
+                opacity: body.reveal
+                value: root.maxValue > 0 ? Math.max(0, root.value / root.maxValue) : 0
+                maxLimit: Math.max(1, root.maxValue > 0 ? root.value / root.maxValue : 1)
+                icon: root.symbol
+                name: body.title
+            }
+        }
     }
 }

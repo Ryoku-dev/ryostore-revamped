@@ -38,6 +38,11 @@
       "reason": "No 2 s poll: connect/disconnect sounds follow Ryoku's BtLink connected edges, and the sorted device lists follow device add/remove, connected, paired and name changes.",
       "replaces": "services/BluetoothStatus.qml",
       "target": "qml/services/BluetoothStatus.qml"
+    },
+    {
+      "reason": "Ryoku's Recorder keeps the capture: upstream's record.sh command line (toggle, --pause, --fullscreen/--region/--window, --sound, --mic) becomes ryoku-shell record calls; pause or resume follows the Recorder's own state (ryoku-shell record status).",
+      "replaces": "scripts/videos/record.sh",
+      "target": "data/scripts/videos/record.sh"
     }
   ],
   "bindingSources": [],
@@ -55,6 +60,28 @@
       "extractor": "ii-m3-themes",
       "from": "defaults/themes/*.json",
       "local": "data/defaults/themes/*.json"
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "ii-m3-themes",
+      "from": "defaults/themes/*.json",
+      "local": "data/defaults/themes/*.json",
+      "components": {
+        "bar": "ii-p3drovfx",
+        "dock": "ii-p3drovfx-dock",
+        "launcher": "ii-p3drovfx-search",
+        "overview": "ii-p3drovfx-overview",
+        "clipboard": "ii-p3drovfx-clipboard",
+        "sidebar": "ii-p3drovfx-dashboard",
+        "osd": "ii-p3drovfx-osd",
+        "notification": "ii-p3drovfx-notification",
+        "cheatsheet": "ii-p3drovfx-cheatsheet",
+        "powerMenu": "ii-p3drovfx-session",
+        "wallpaperPicker": "ii-p3drovfx-wallpapers",
+        "polkit": "ii-p3drovfx-polkit",
+        "lockscreen": "ii-p3drovfx-lock",
+        "recording": "ii-p3drovfx-recording"
+      }
     }
   ],
   "enabled": true,
@@ -119,6 +146,10 @@
     {
       "from": "scripts/anki/**",
       "to": "data/scripts/anki/**"
+    },
+    {
+      "from": "scripts/audio/**",
+      "to": "data/scripts/audio/**"
     },
     {
       "from": "scripts/budslink/**",

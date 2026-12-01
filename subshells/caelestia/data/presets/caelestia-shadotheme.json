@@ -1,0 +1,10 @@
+{
+  "components": {
+    "recording": "caelestia-recording"
+  },
+  "settings": {},
+  "system": {
+    "mode": "dark",
+    "colorscheme": "caelestia-shadotheme"
+  }
+}

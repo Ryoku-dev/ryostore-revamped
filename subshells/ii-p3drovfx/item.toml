@@ -1,7 +1,7 @@
 #:schema ../../schema/item.schema.json
 id = "ii-p3drovfx"
 name = "ii-p3drovfx"
-version = "1.0.0"
+version = "1.1.0"
 summary = "P3DROVFX's illogical-impulse desktop, part by part"
 description = """P3DROVFX's fork of end-4's illogical-impulse (ii), on Ryoku: the Material 3 bar and vertical bar, dynamic island, dock, Overview and search, both sidebars, cheatsheet, session screen, wallpaper selector, OSD, notifications, polkit prompt, lock screen and the ii desktop widget library. Each part can be chosen on its own; the default preset brings the whole desktop. Colours follow Ryoku's palette."""
 license = "GPL-3.0-only AND Apache-2.0 AND MIT"
@@ -22,7 +22,9 @@ entry = "qml/extras/Main.qml"
 barEntry = "qml/components/bar/ii-p3drovfx/Main.qml"
 standaloneBar = true
 frameHost = "primary"
-owns = []
+# The bar's record indicator (and the island, when it is on) draws the recording
+# itself, so Ryoku's recording island stays closed while ii's bar is active.
+owns = ["recording"]
 subshellOwns = []
 modules = []
 # ii's bar and its full-desktop extras call Hyprland directly; the widgets,
@@ -135,6 +137,13 @@ name = "ii authentication"
 description = "ii's polkit prompt on Ryoku's polkit agent."
 entry = "qml/components/polkit/ii-p3drovfx-polkit/Main.qml"
 include = ["qml/modules/ii/polkit/Polkit.qml", "qml/modules/ii/overview/*Panel.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
+
+[[provides.recording]]
+id = "ii-p3drovfx-recording"
+name = "ii recording card"
+description = "The Dynamic Island's recording card under the top edge while a capture runs: the dot, the clock, draw, pause and Stop."
+entry = "qml/components/recording/ii-p3drovfx-recording/Main.qml"
+include = ["qml/modules/ii/dynamicIsland/activities/recording", "qml/modules/ii/overview/*Panel.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneWebcamPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneMicPage.qml", "qml/modules/ii/sidebarPolicies/phone/PhoneScrcpyPage.qml", "qml/services/*.py", "qml/modules/common/functions/EmailDetections.js", "data/scripts", "data/defaults", "qml/assets"]
 
 [[provides.lockscreen]]
 id = "ii-p3drovfx-lock"

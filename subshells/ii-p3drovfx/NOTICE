@@ -60,12 +60,14 @@ by tools/upstream.py status) classes each file. Ryoku-owned seams:
   `kdeconnect`, `phoneAlarm`, `phoneCall` and `wallpapers` (their services)
   are `ii-p3drovfx-phone`, `ii-p3drovfx-osd` and so on; the OSD settings
   preview calls the renamed target.
-- HyprlandData.qml, HyprlandConfigOption.qml and Appearance.qml (patched):
-  off Hyprland they run no hyprctl; the notification card, polkit prompt and
-  widgets load there too.
+- HyprlandData.qml, HyprlandConfigOption.qml, HyprlandSettings.qml and
+  Appearance.qml (patched): off Hyprland they run no hyprctl; the
+  notification card, polkit prompt and widgets load there too.
 - PanelHost.boot() builds ii's singletons on an event-loop turn of its own,
-  and the notification card and widget faces wait for it: ii's singletons
-  create each other in chains near QML's limit of ten nested creations.
+  and every entry waits for it: ii's singletons create each other in chains
+  near QML's limit of ten nested creations. A missing settings.json counts as
+  a first run (no 5 s grace), and the panels that only draw when opened are
+  created a moment after the bar, so a cold start fills the bar first.
 - qml/ryoku/, qml/components/bar/ii-p3drovfx/, qml/extras/ and qml/components/ are Ryoku's entries.
 
 Left out

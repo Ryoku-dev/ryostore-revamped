@@ -7,7 +7,7 @@ import "../../.."
 Scope {
     id: root
 
-    readonly property bool shown: GlobalStates.cheatsheetOpen
+    readonly property bool shown: PanelHost.booted && GlobalStates.cheatsheetOpen
 
     function show(mon) {
         GlobalStates.cheatsheetOpen = true;

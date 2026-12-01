@@ -212,6 +212,16 @@ Singleton {
             root.setWallpaper(root.wallpaperPaths[index]);
     }
 
+    // The settings window's wallpaper folder is Ryogami's paths.wallpaper;
+    // "" returns to Ryogami's default folder.
+    function setWallpaperDir(dir) {
+        const path = root.expandTilde(String(dir || "").trim());
+        if (path === root.configuredWallpaperDir)
+            return;
+        root.configuredWallpaperDir = path;
+        Quickshell.execDetached(["ryogami", "settings", "set", "paths.wallpaper", path]);
+    }
+
     // A Material scheme means wallpaper colours: Ryogami's matugen knob, and
     // Ryoku's Wallpaper theme when a fixed palette is applied.
     function setMatugenScheme(scheme) {

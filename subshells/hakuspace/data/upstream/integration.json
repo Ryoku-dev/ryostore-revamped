@@ -345,6 +345,30 @@
       "extractor": "hakuspace-accents",
       "from": "src/home/.config/quickshell/hakuspace/config/UiCatalog.js",
       "design": "src/home/.config/quickshell/hakuspace/config/Design.qml"
+    },
+    {
+      "extractor": "scheme-presets",
+      "schemes": "hakuspace-accents",
+      "from": "src/home/.config/quickshell/hakuspace/config/UiCatalog.js",
+      "schemeOptions": {
+        "design": "src/home/.config/quickshell/hakuspace/config/Design.qml"
+      },
+      "windows": {
+        "activeBorder": "primary"
+      },
+      "components": {
+        "bar": "hakuspace",
+        "launcher": "hakuspace-hakumenu",
+        "sidebar": "hakuspace-sidebar",
+        "clipboard": "hakuspace-clipboard",
+        "wallpaperPicker": "hakuspace-wallpaper",
+        "overview": "hakuspace-windows",
+        "powerMenu": "hakuspace-power",
+        "lockscreen": "hakuspace-lock",
+        "dock": "hakuspace-dock",
+        "osd": "hakuspace-osd",
+        "notification": "hakuspace-notification"
+      }
     }
   ]
 }

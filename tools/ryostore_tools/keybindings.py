@@ -13,6 +13,7 @@ RESERVED = {
     "SUPER+V": {"id": "shell.clipboard", "command": ["ryoku-shell", "clipboard"]},
     "SUPER+ESCAPE": {"id": "shell.quicksettings", "command": ["ryoku-shell", "quicksettings"]},
     "SUPER+COMMA": {"id": "shell.settings", "command": ["ryoku-shell", "hub", "open"]},
+    "SUPER+PERIOD": {"id": "shell.subshellSettings", "command": ["ryoku-shell", "subshell-settings"]},
 }
 # Every platform chord; an item may record but never bind one. Component kinds reach these routes through Ryoku.
 PLATFORM = RESERVED | {
@@ -57,7 +58,7 @@ def classify(ledger: dict) -> dict:
 
 
 def normalize_chord(chord: str) -> str:
-    aliases = {"MOD": "SUPER", "MOD4": "SUPER", "META": "SUPER", "WIN": "SUPER", "ESC": "ESCAPE", ",": "COMMA", "CONTROL": "CTRL"}
+    aliases = {"MOD": "SUPER", "MOD4": "SUPER", "META": "SUPER", "WIN": "SUPER", "ESC": "ESCAPE", ",": "COMMA", ".": "PERIOD", "CONTROL": "CTRL"}
     parts = [aliases.get(p.strip().upper(), p.strip().upper()) for p in chord.split("+") if p.strip()]
     modifiers = [p for p in ("SUPER", "CTRL", "ALT", "SHIFT") if p in parts]
     return "+".join(modifiers + [p for p in parts if p not in modifiers])

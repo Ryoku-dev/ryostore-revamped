@@ -11,6 +11,7 @@ PARTS = {
     "osd": "imi-osd",
     "polkit": "imi-polkit",
     "powerMenu": "imi-session",
+    "recording": "imi-recording",
 }
 CONTROLLER = ("readonly property bool shown", "function show(mon)", "function hide()",
               "function toggle(mon)", "function stateDump()")
