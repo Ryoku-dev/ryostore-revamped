@@ -628,6 +628,24 @@ Unported definitions below are audit findings, not working shortcut claims.
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| LEFT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RIGHT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RETURN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ENTER | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RETURN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ENTER | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RETURN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ENTER | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| LEFT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RIGHT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| UP | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| DOWN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | qs -c shell ipc call python settings | ported | IPC target &#x27;python&#x27; (settings, command), live while a Python part is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call python-osd show &lt;kind&gt; | ported | IPC target &#x27;python-osd&#x27; (show, display), live while a Python part is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
 
@@ -890,6 +908,48 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L74 `bindsym $mod+Shift+8 exec serpantinum msg workspace 8 move`; keys: dynamic (16dde0a80c1caef1)
 - L75 `bindsym $mod+Shift+9 exec serpantinum msg workspace 9 move`; keys: dynamic (d66e78b2b10c7fc0)
 - L76 `bindsym $mod+Shift+0 exec serpantinum msg workspace 10 move`; keys: dynamic (927c2c7e11eddf32)
+
+### qml/calendar/CalendarPopup.qml
+
+- L35 `Shortcut {`; keys: dynamic (779f387d381a1e22)
+- L36 `sequence: &quot;Left&quot;`; keys: LEFT (d7fc32f80dbe6bde)
+- L47 `Shortcut {`; keys: dynamic (23655131fac68ff4)
+- L48 `sequence: &quot;Right&quot;`; keys: RIGHT (35a31f4b6421368c)
+
+### qml/polkit/PythonPolkit.qml
+
+- L59 `Shortcut {`; keys: dynamic (15841198c725c84b)
+- L60 `sequence: &quot;Escape&quot;`; keys: ESCAPE (802981354c841869)
+
+### qml/reusables/display/focustimer/FocusPomodoroPanel.qml
+
+- L31 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (86642e515458d125)
+- L32 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (36625e7d61cb8de3)
+
+### qml/reusables/display/focustimer/FocusStopwatchPanel.qml
+
+- L29 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (a6c96add92053870)
+- L30 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (9a572d1e717ce073)
+
+### qml/reusables/display/focustimer/FocusTimerPanel.qml
+
+- L47 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Return&quot;; onActivated: root.toggle() }`; keys: RETURN (6c2ab9a61c619272)
+- L48 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab &amp;&amp; !root.isEditingTime; sequence: &quot;Enter&quot;; onActivated: root.toggle() }`; keys: ENTER (79c13c65407caff7)
+
+### qml/reusables/inputs/TimeSelector.qml
+
+- L120 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Left&quot;; onActivated: { root.activeSegment = Math.max(0, root.activeSegment - 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.switchSound); } }`; keys: LEFT (9b70fb93488768dd)
+- L121 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Right&quot;; onActivated: { let maxSeg = root.showSeconds ? 2 : 1; root.activeSegment = Math.min(maxSeg, root.activeSegment + 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.switchSound); } }`; keys: RIGHT (da06b503dca29ff8)
+- L122 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Up&quot;; onActivated: { root.adjustSegment(1); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.tickSound); } }`; keys: UP (d18280cf8baf408b)
+- L123 `Shortcut { enabled: root.enabled &amp;&amp; root.isActive &amp;&amp; !root.isEditing; sequence: &quot;Down&quot;; onActivated: { root.adjustSegment(-1); root.pulseActiveSegment(); if (typeof Sounds !== &quot;undefined&quot;) Sounds.playSfx(root.tickSound); } }`; keys: DOWN (47d3f7a14616f22b)
+
+### qml/singletons/system/Runtime.qml
+
+- L114 `IpcHandler {`; keys: dynamic (8ec11ff7d255f401)
+
+### qml/singletons/widgetcontrols/OsdController.qml
+
+- L230 `IpcHandler {`; keys: dynamic (fd028dded0ec8918)
 
 ### src/quickshell/Main.qml
 

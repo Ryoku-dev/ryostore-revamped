@@ -269,8 +269,37 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs -c shell ipc call hakuspace windowCommit | ported | Hyprland-only global shortcut (Quickshell.Hyprland), committed on key release; ported as the item verb &#x27;hakuspace windowCommit&#x27;. |
 | dynamic / unnamed | not ported | excluded | Hikai&#x27;s memory supervisor recycles its own Quickshell process; the item runs inside Ryoku&#x27;s shell and is not ported. |
 | dynamic / unnamed | qs -c shell ipc call hakuspace | ported | The item&#x27;s own IPC target (present while a HakuSpace part is loaded): tempNote, taskManager, notifications, windowNext, windowPrevious and windowCommit. Bind chords to them in Ryoku Settings › Keyboard shortcuts. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+LEFT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+RIGHT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
+
+### qml/components/shared/Utilities.qml
+
+- L53 `IpcHandler {`; keys: dynamic (2b8cedef56e27cfb)
+
+### qml/hakuspace/components/NavigationPanel.qml
+
+- L1368 `Shortcut {`; keys: dynamic (feec8b91a67360e9)
+- L1369 `sequence: StandardKey.Cancel`; keys: dynamic (004b3d71181602fc)
+
+### qml/hakuspace/components/hakumenu/HakuMenuRoot.qml
+
+- L84 `Shortcut {`; keys: dynamic (3ff43f9773cfc36c)
+- L85 `sequences: [&quot;Ctrl+Left&quot;, &quot;Alt+Left&quot;]`; keys: CTRL+LEFT / ALT+LEFT (acb163d419b5aed6)
+- L93 `Shortcut {`; keys: dynamic (d97dc1f29d7262ee)
+- L94 `sequences: [&quot;Ctrl+Right&quot;, &quot;Alt+Right&quot;]`; keys: CTRL+RIGHT / ALT+RIGHT (3b6e7c1568a14944)
+
+### qml/hakuspace/components/wallpaper/WallpaperBrowser.qml
+
+- L232 `Shortcut {`; keys: dynamic (3a5f1ab4e2904e3c)
+- L233 `sequence: &quot;Tab&quot;`; keys: TAB (4c1fd7730ad937bb)
 
 ### src/home/.config/hypr/config/keybinding.lua
 
@@ -345,6 +374,84 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L197 `hl.bind(mainMod .. &quot; + minus&quot;, function() zoom(-0.5) end)`; keys: SUPER+MINUS (61031d96f728f776)
 - L198 `hl.bind(mainMod .. &quot; + mouse:274&quot;, function() zoom(-0.5) end)`; keys: SUPER+MOUSE:274 (998d2ef17a8e73bc)
 - L199 `hl.bind(mainMod .. &quot; + SHIFT + mouse:274&quot;, function() zoom(0.5) end)`; keys: SUPER+SHIFT+MOUSE:274 (96fe9144e9db5ca4)
+
+### src/home/.config/mango/bind.conf
+
+- L11 `bind=SUPER+ALT,R,reload_config`; keys: SUPER+ALT+R (2c354dbe4d42e7f9)
+- L12 `bind=CTRL+ALT,Delete,quit`; keys: CTRL+ALT+DELETE (05df2fb625de1646)
+- L15 `bind=SUPER,Q,spawn,kitty`; keys: SUPER+Q (1c3404152d63fca4)
+- L16 `bind=SUPER,C,killclient`; keys: SUPER+C (effb8e1a3bc1d0a1)
+- L17 `bind=SUPER,E,spawn,xdg-open $HOME`; keys: SUPER+E (9196a405b69c9c52)
+- L18 `bind=SUPER,Space,spawn,$HOME/.local/bin/launcher.sh drun`; keys: SUPER+SPACE (c4151f015d9584bc)
+- L19 `bind=SUPER,B,spawn,$HOME/.local/bin/open_browser.sh`; keys: SUPER+B (0bab3a5c7f205216)
+- L20 `bind=SUPER,SLASH,spawn,$HOME/.local/bin/launcher.sh emoji`; keys: SUPER+SLASH (34455957a494492b)
+- L21 `bind=SUPER,R,spawn,$HOME/.local/bin/temp_note.sh`; keys: SUPER+R (a156555c71008280)
+- L22 `bind=SUPER,I,spawn,$HOME/.local/bin/settings_manager.sh`; keys: SUPER+I (12b7bf9e3f04293f)
+- L23 `bind=SUPER,N,spawn,$HOME/.local/bin/notif.sh toggle`; keys: SUPER+N (8f980368fef94e40)
+- L26 `bind=SUPER,V,spawn,$HOME/.local/bin/clipboard_menu.sh`; keys: SUPER+V (210d44d8610fb716)
+- L27 `bind=SUPER+SHIFT,V,spawn,$HOME/.local/bin/clipboard_menu.sh --wipe`; keys: SUPER+SHIFT+V (b6d9f3f14ffaa3fa)
+- L28 `bind=SUPER,K,spawn,$HOME/.local/bin/record.sh`; keys: SUPER+K (c9d01e8d8622cfcf)
+- L29 `bind=SUPER+SHIFT,K,spawn,$HOME/.local/bin/record.sh --select`; keys: SUPER+SHIFT+K (0ddbb005df646ad4)
+- L30 `bind=SUPER,TAB,spawn,$HOME/.local/bin/hakumenu.sh`; keys: SUPER+TAB (5f9f5edd1a750d69)
+- L31 `bind=SUPER,GRAVE,spawn,$HOME/.local/bin/navigation.sh toggle`; keys: SUPER+GRAVE (80a67630d6387aca)
+- L32 `bind=SUPER,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --simple`; keys: SUPER+Y (bb98fbe6de499a0f)
+- L33 `bind=SUPER+SHIFT,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --shell`; keys: SUPER+SHIFT+Y (7b1a58fb621995d0)
+- L34 `bind=SUPER+SHIFT,E,spawn,$HOME/.local/bin/exit.sh`; keys: SUPER+SHIFT+E (cae75de81d775565)
+- L35 `bind=SUPER+SHIFT,Q,spawn,$HOME/.local/bin/shutdown.sh`; keys: SUPER+SHIFT+Q (01c19150fb029939)
+- L37 `bind=SUPER,T,spawn,$HOME/.local/bin/cava_manager.sh`; keys: SUPER+T (1f6917f27cb18d4a)
+- L38 `bind=SUPER+SHIFT,T,spawn,$HOME/.local/bin/cava_manager.sh --position`; keys: SUPER+SHIFT+T (f0b4a15043fb8b47)
+- L39 `bind=SUPER,P,spawn,$HOME/.local/bin/screenshot.sh`; keys: SUPER+P (187190c66995e7a8)
+- L40 `bind=SUPER+SHIFT,P,spawn,$HOME/.local/bin/screenshot.sh --fullscreen`; keys: SUPER+SHIFT+P (4084afbe59d3885b)
+- L42 `bind=SUPER+SHIFT,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --cycle`; keys: SUPER+SHIFT+Z (f345006c6d11d2f1)
+- L43 `bind=SUPER,Z,spawn,$HOME/.local/bin/taskbar_manager.sh --toggle`; keys: SUPER+Z (e953d8d53642c740)
+- L44 `bind=SUPER+CTRL,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --toggle`; keys: SUPER+CTRL+Z (91fc4f2d3f644a23)
+- L47 `bind=ALT,TAB,toggleoverview,0`; keys: ALT+TAB (071f0442a363c235)
+- L48 `bind=SUPER,G,toggleoverview,1`; keys: SUPER+G (9540b0815660d0e9)
+- L50 `bind=SUPER,W,togglefloating`; keys: SUPER+W (16b4bbdcfcd8ace6)
+- L52 `bind=SUPER,D,switch_proportion_preset,`; keys: SUPER+D (f05e1f068d6ebbeb)
+- L54 `bind=SUPER,F,togglemaximizescreen,`; keys: SUPER+F (5cbad194be268ffe)
+- L55 `bind=SUPER+SHIFT,F,togglefullscreen,`; keys: SUPER+SHIFT+F (dbeb641d23d93f0c)
+- L56 `bind=ALT+SHIFT,F,togglefakefullscreen,`; keys: ALT+SHIFT+F (99dfe14935021a9a)
+- L58 `bind=SUPER,Left,focusdir,left`; keys: SUPER+LEFT (319fafb8eaf57f67)
+- L59 `bind=SUPER,Right,focusdir,right`; keys: SUPER+RIGHT (4a020b7d510a7bf0)
+- L60 `bind=SUPER,Up,focusdir,up`; keys: SUPER+UP (7978be82706e7126)
+- L61 `bind=SUPER,Down,focusdir,down`; keys: SUPER+DOWN (ad72e587d813569c)
+- L62 `bind=SUPER,A,focusdir,left`; keys: SUPER+A (e71b6ce86f2a6677)
+- L63 `bind=SUPER,S,focusdir,right`; keys: SUPER+S (712f9461765f7ed1)
+- L65 `bind=SUPER+SHIFT,A,exchange_client,left`; keys: SUPER+SHIFT+A (d833140c91cfa3cb)
+- L66 `bind=SUPER+SHIFT,S,exchange_client,right`; keys: SUPER+SHIFT+S (107ece003230bb17)
+- L68 `bind=SUPER,1,view,1,0`; keys: SUPER+1 (4e78d7656c0700c5)
+- L69 `bind=SUPER,2,view,2,0`; keys: SUPER+2 (ad3a65ea03275ebd)
+- L70 `bind=SUPER,3,view,3,0`; keys: SUPER+3 (1a9faee37198bdad)
+- L71 `bind=SUPER,4,view,4,0`; keys: SUPER+4 (f6d0cb45bd7a3b09)
+- L72 `bind=SUPER,5,view,5,0`; keys: SUPER+5 (11c771b52d821a8b)
+- L73 `bind=SUPER,6,view,6,0`; keys: SUPER+6 (55112ee4de4a1674)
+- L74 `bind=SUPER,7,view,7,0`; keys: SUPER+7 (5b4472260492439f)
+- L75 `bind=SUPER,8,view,8,0`; keys: SUPER+8 (5c8018fd50741edb)
+- L76 `bind=SUPER,9,view,9,0`; keys: SUPER+9 (2978b05eb6f21493)
+- L78 `bind=SUPER+SHIFT,1,tag,1,0`; keys: SUPER+SHIFT+1 (759f7c69dba17d6e)
+- L79 `bind=SUPER+SHIFT,2,tag,2,0`; keys: SUPER+SHIFT+2 (2a3bc9b557d99e47)
+- L80 `bind=SUPER+SHIFT,3,tag,3,0`; keys: SUPER+SHIFT+3 (d6bcd8210bd8dc1e)
+- L81 `bind=SUPER+SHIFT,4,tag,4,0`; keys: SUPER+SHIFT+4 (59d45027a950f67f)
+- L82 `bind=SUPER+SHIFT,5,tag,5,0`; keys: SUPER+SHIFT+5 (c086e07ad3069a98)
+- L83 `bind=SUPER+SHIFT,6,tag,6,0`; keys: SUPER+SHIFT+6 (63c05e038a5f8456)
+- L84 `bind=SUPER+SHIFT,7,tag,7,0`; keys: SUPER+SHIFT+7 (5766b00509ecb567)
+- L85 `bind=SUPER+SHIFT,8,tag,8,0`; keys: SUPER+SHIFT+8 (f059de9fccd0f346)
+- L86 `bind=SUPER+SHIFT,9,tag,9,0`; keys: SUPER+SHIFT+9 (e004098427f30a2b)
+- L89 `bind=SUPER+SHIFT,Left,focusmon,left`; keys: SUPER+SHIFT+LEFT (d36ecafd5054be50)
+- L90 `bind=SUPER+SHIFT,Right,focusmon,right`; keys: SUPER+SHIFT+RIGHT (801ddde488b0558d)
+- L91 `bind=SUPER+SHIFT,Up,focusmon,up`; keys: SUPER+SHIFT+UP (d264cf294e5ba9c7)
+- L92 `bind=SUPER+SHIFT,Down,focusmon,down`; keys: SUPER+SHIFT+DOWN (b02b2550906307c3)
+- L93 `bind=SUPER+ALT,Left,tagmon,left`; keys: SUPER+ALT+LEFT (d349b6ccb1ff1959)
+- L94 `bind=SUPER+ALT,Right,tagmon,right`; keys: SUPER+ALT+RIGHT (2e2d2bd065820ded)
+- L95 `bind=SUPER+ALT,Up,tagmon,up`; keys: SUPER+ALT+UP (90e750270a28ba7e)
+- L96 `bind=SUPER+ALT,Down,tagmon,down`; keys: SUPER+ALT+DOWN (56edb460a8583415)
+- L122 `bind=none,XF86AudioRaiseVolume,spawn,$HOME/.local/bin/level_control.sh volume-up`; keys: XF86AUDIORAISEVOLUME (ea23ae40d3ab7859)
+- L123 `bind=none,XF86AudioLowerVolume,spawn,$HOME/.local/bin/level_control.sh volume-down`; keys: XF86AUDIOLOWERVOLUME (41a7152f82af7c24)
+- L124 `bind=none,XF86AudioMute,spawn,$HOME/.local/bin/level_control.sh volume-mute`; keys: XF86AUDIOMUTE (f43767a454d2f7af)
+- L125 `bind=none,XF86AudioMicMute,spawn,$HOME/.local/bin/level_control.sh mic-mute`; keys: XF86AUDIOMICMUTE (88266d738f143828)
+- L126 `bind=none,XF86MonBrightnessUp,spawn,$HOME/.local/bin/level_control.sh brightness-up`; keys: XF86MONBRIGHTNESSUP (7601d2d6e86833bf)
+- L127 `bind=none,XF86MonBrightnessDown,spawn,$HOME/.local/bin/level_control.sh brightness-down`; keys: XF86MONBRIGHTNESSDOWN (1707e3d0b5574af9)
 
 ### src/home/.config/niri/keybinds.kdl
 
@@ -437,87 +544,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L119 `XF86MonBrightnessUp allow-when-locked=true { spawn-sh &quot;$HOME/.local/bin/level_control.sh brightness-up&quot;; }`; keys: dynamic (f15ed3214d709a9d)
 - L120 `XF86MonBrightnessDown allow-when-locked=true { spawn-sh &quot;$HOME/.local/bin/level_control.sh brightness-down&quot;; }`; keys: dynamic (a859f96ed30476b2)
 
-### src/home/.config/mango/bind.conf
+### src/home/.config/quickshell/hakuspace/components/MemoryMaintenanceHost.qml
 
-- L11 `bind=SUPER+ALT,R,reload_config`; keys: SUPER+ALT+R (2c354dbe4d42e7f9)
-- L12 `bind=CTRL+ALT,Delete,quit`; keys: CTRL+ALT+DELETE (05df2fb625de1646)
-- L15 `bind=SUPER,Q,spawn,kitty`; keys: SUPER+Q (1c3404152d63fca4)
-- L16 `bind=SUPER,C,killclient`; keys: SUPER+C (effb8e1a3bc1d0a1)
-- L17 `bind=SUPER,E,spawn,xdg-open $HOME`; keys: SUPER+E (9196a405b69c9c52)
-- L18 `bind=SUPER,Space,spawn,$HOME/.local/bin/launcher.sh drun`; keys: SUPER+SPACE (c4151f015d9584bc)
-- L19 `bind=SUPER,B,spawn,$HOME/.local/bin/open_browser.sh`; keys: SUPER+B (0bab3a5c7f205216)
-- L20 `bind=SUPER,SLASH,spawn,$HOME/.local/bin/launcher.sh emoji`; keys: SUPER+SLASH (34455957a494492b)
-- L21 `bind=SUPER,R,spawn,$HOME/.local/bin/temp_note.sh`; keys: SUPER+R (a156555c71008280)
-- L22 `bind=SUPER,I,spawn,$HOME/.local/bin/settings_manager.sh`; keys: SUPER+I (12b7bf9e3f04293f)
-- L23 `bind=SUPER,N,spawn,$HOME/.local/bin/notif.sh toggle`; keys: SUPER+N (8f980368fef94e40)
-- L26 `bind=SUPER,V,spawn,$HOME/.local/bin/clipboard_menu.sh`; keys: SUPER+V (210d44d8610fb716)
-- L27 `bind=SUPER+SHIFT,V,spawn,$HOME/.local/bin/clipboard_menu.sh --wipe`; keys: SUPER+SHIFT+V (b6d9f3f14ffaa3fa)
-- L28 `bind=SUPER,K,spawn,$HOME/.local/bin/record.sh`; keys: SUPER+K (c9d01e8d8622cfcf)
-- L29 `bind=SUPER+SHIFT,K,spawn,$HOME/.local/bin/record.sh --select`; keys: SUPER+SHIFT+K (0ddbb005df646ad4)
-- L30 `bind=SUPER,TAB,spawn,$HOME/.local/bin/hakumenu.sh`; keys: SUPER+TAB (5f9f5edd1a750d69)
-- L31 `bind=SUPER,GRAVE,spawn,$HOME/.local/bin/navigation.sh toggle`; keys: SUPER+GRAVE (80a67630d6387aca)
-- L32 `bind=SUPER,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --simple`; keys: SUPER+Y (bb98fbe6de499a0f)
-- L33 `bind=SUPER+SHIFT,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --shell`; keys: SUPER+SHIFT+Y (7b1a58fb621995d0)
-- L34 `bind=SUPER+SHIFT,E,spawn,$HOME/.local/bin/exit.sh`; keys: SUPER+SHIFT+E (cae75de81d775565)
-- L35 `bind=SUPER+SHIFT,Q,spawn,$HOME/.local/bin/shutdown.sh`; keys: SUPER+SHIFT+Q (01c19150fb029939)
-- L37 `bind=SUPER,T,spawn,$HOME/.local/bin/cava_manager.sh`; keys: SUPER+T (1f6917f27cb18d4a)
-- L38 `bind=SUPER+SHIFT,T,spawn,$HOME/.local/bin/cava_manager.sh --position`; keys: SUPER+SHIFT+T (f0b4a15043fb8b47)
-- L39 `bind=SUPER,P,spawn,$HOME/.local/bin/screenshot.sh`; keys: SUPER+P (187190c66995e7a8)
-- L40 `bind=SUPER+SHIFT,P,spawn,$HOME/.local/bin/screenshot.sh --fullscreen`; keys: SUPER+SHIFT+P (4084afbe59d3885b)
-- L42 `bind=SUPER+SHIFT,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --cycle`; keys: SUPER+SHIFT+Z (f345006c6d11d2f1)
-- L43 `bind=SUPER,Z,spawn,$HOME/.local/bin/taskbar_manager.sh --toggle`; keys: SUPER+Z (e953d8d53642c740)
-- L44 `bind=SUPER+CTRL,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --toggle`; keys: SUPER+CTRL+Z (91fc4f2d3f644a23)
-- L47 `bind=ALT,TAB,toggleoverview,0`; keys: ALT+TAB (071f0442a363c235)
-- L48 `bind=SUPER,G,toggleoverview,1`; keys: SUPER+G (9540b0815660d0e9)
-- L50 `bind=SUPER,W,togglefloating`; keys: SUPER+W (16b4bbdcfcd8ace6)
-- L52 `bind=SUPER,D,switch_proportion_preset,`; keys: SUPER+D (f05e1f068d6ebbeb)
-- L54 `bind=SUPER,F,togglemaximizescreen,`; keys: SUPER+F (5cbad194be268ffe)
-- L55 `bind=SUPER+SHIFT,F,togglefullscreen,`; keys: SUPER+SHIFT+F (dbeb641d23d93f0c)
-- L56 `bind=ALT+SHIFT,F,togglefakefullscreen,`; keys: ALT+SHIFT+F (99dfe14935021a9a)
-- L58 `bind=SUPER,Left,focusdir,left`; keys: SUPER+LEFT (319fafb8eaf57f67)
-- L59 `bind=SUPER,Right,focusdir,right`; keys: SUPER+RIGHT (4a020b7d510a7bf0)
-- L60 `bind=SUPER,Up,focusdir,up`; keys: SUPER+UP (7978be82706e7126)
-- L61 `bind=SUPER,Down,focusdir,down`; keys: SUPER+DOWN (ad72e587d813569c)
-- L62 `bind=SUPER,A,focusdir,left`; keys: SUPER+A (e71b6ce86f2a6677)
-- L63 `bind=SUPER,S,focusdir,right`; keys: SUPER+S (712f9461765f7ed1)
-- L65 `bind=SUPER+SHIFT,A,exchange_client,left`; keys: SUPER+SHIFT+A (d833140c91cfa3cb)
-- L66 `bind=SUPER+SHIFT,S,exchange_client,right`; keys: SUPER+SHIFT+S (107ece003230bb17)
-- L68 `bind=SUPER,1,view,1,0`; keys: SUPER+1 (4e78d7656c0700c5)
-- L69 `bind=SUPER,2,view,2,0`; keys: SUPER+2 (ad3a65ea03275ebd)
-- L70 `bind=SUPER,3,view,3,0`; keys: SUPER+3 (1a9faee37198bdad)
-- L71 `bind=SUPER,4,view,4,0`; keys: SUPER+4 (f6d0cb45bd7a3b09)
-- L72 `bind=SUPER,5,view,5,0`; keys: SUPER+5 (11c771b52d821a8b)
-- L73 `bind=SUPER,6,view,6,0`; keys: SUPER+6 (55112ee4de4a1674)
-- L74 `bind=SUPER,7,view,7,0`; keys: SUPER+7 (5b4472260492439f)
-- L75 `bind=SUPER,8,view,8,0`; keys: SUPER+8 (5c8018fd50741edb)
-- L76 `bind=SUPER,9,view,9,0`; keys: SUPER+9 (2978b05eb6f21493)
-- L78 `bind=SUPER+SHIFT,1,tag,1,0`; keys: SUPER+SHIFT+1 (759f7c69dba17d6e)
-- L79 `bind=SUPER+SHIFT,2,tag,2,0`; keys: SUPER+SHIFT+2 (2a3bc9b557d99e47)
-- L80 `bind=SUPER+SHIFT,3,tag,3,0`; keys: SUPER+SHIFT+3 (d6bcd8210bd8dc1e)
-- L81 `bind=SUPER+SHIFT,4,tag,4,0`; keys: SUPER+SHIFT+4 (59d45027a950f67f)
-- L82 `bind=SUPER+SHIFT,5,tag,5,0`; keys: SUPER+SHIFT+5 (c086e07ad3069a98)
-- L83 `bind=SUPER+SHIFT,6,tag,6,0`; keys: SUPER+SHIFT+6 (63c05e038a5f8456)
-- L84 `bind=SUPER+SHIFT,7,tag,7,0`; keys: SUPER+SHIFT+7 (5766b00509ecb567)
-- L85 `bind=SUPER+SHIFT,8,tag,8,0`; keys: SUPER+SHIFT+8 (f059de9fccd0f346)
-- L86 `bind=SUPER+SHIFT,9,tag,9,0`; keys: SUPER+SHIFT+9 (e004098427f30a2b)
-- L89 `bind=SUPER+SHIFT,Left,focusmon,left`; keys: SUPER+SHIFT+LEFT (d36ecafd5054be50)
-- L90 `bind=SUPER+SHIFT,Right,focusmon,right`; keys: SUPER+SHIFT+RIGHT (801ddde488b0558d)
-- L91 `bind=SUPER+SHIFT,Up,focusmon,up`; keys: SUPER+SHIFT+UP (d264cf294e5ba9c7)
-- L92 `bind=SUPER+SHIFT,Down,focusmon,down`; keys: SUPER+SHIFT+DOWN (b02b2550906307c3)
-- L93 `bind=SUPER+ALT,Left,tagmon,left`; keys: SUPER+ALT+LEFT (d349b6ccb1ff1959)
-- L94 `bind=SUPER+ALT,Right,tagmon,right`; keys: SUPER+ALT+RIGHT (2e2d2bd065820ded)
-- L95 `bind=SUPER+ALT,Up,tagmon,up`; keys: SUPER+ALT+UP (90e750270a28ba7e)
-- L96 `bind=SUPER+ALT,Down,tagmon,down`; keys: SUPER+ALT+DOWN (56edb460a8583415)
-- L122 `bind=none,XF86AudioRaiseVolume,spawn,$HOME/.local/bin/level_control.sh volume-up`; keys: XF86AUDIORAISEVOLUME (ea23ae40d3ab7859)
-- L123 `bind=none,XF86AudioLowerVolume,spawn,$HOME/.local/bin/level_control.sh volume-down`; keys: XF86AUDIOLOWERVOLUME (41a7152f82af7c24)
-- L124 `bind=none,XF86AudioMute,spawn,$HOME/.local/bin/level_control.sh volume-mute`; keys: XF86AUDIOMUTE (f43767a454d2f7af)
-- L125 `bind=none,XF86AudioMicMute,spawn,$HOME/.local/bin/level_control.sh mic-mute`; keys: XF86AUDIOMICMUTE (88266d738f143828)
-- L126 `bind=none,XF86MonBrightnessUp,spawn,$HOME/.local/bin/level_control.sh brightness-up`; keys: XF86MONBRIGHTNESSUP (7601d2d6e86833bf)
-- L127 `bind=none,XF86MonBrightnessDown,spawn,$HOME/.local/bin/level_control.sh brightness-down`; keys: XF86MONBRIGHTNESSDOWN (1707e3d0b5574af9)
-
-### src/home/hakucfg/wm/niri-custom.kdl
-
-- L20 `Mod+Return { spawn &quot;kitty&quot;; }`; keys: SUPER+RETURN (384a2d0d1a88318c)
+- L36 `IpcHandler {`; keys: dynamic (4cded0008f2d8cb5)
 
 ### src/home/.config/quickshell/hakuspace/ipc/MediaIpc.qml
 
@@ -556,10 +585,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L37 `GlobalShortcut {`; keys: dynamic (1661cd54a14c5aa2)
 - L42 `GlobalShortcut {`; keys: dynamic (2880a19f75170803)
 
-### src/home/.config/quickshell/hakuspace/components/MemoryMaintenanceHost.qml
+### src/home/hakucfg/wm/niri-custom.kdl
 
-- L36 `IpcHandler {`; keys: dynamic (4cded0008f2d8cb5)
-
-### qml/components/shared/Utilities.qml
-
-- L53 `IpcHandler {`; keys: dynamic (2b8cedef56e27cfb)
+- L20 `Mod+Return { spawn &quot;kitty&quot;; }`; keys: SUPER+RETURN (384a2d0d1a88318c)

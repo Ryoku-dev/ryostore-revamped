@@ -35,6 +35,22 @@
       "source": "bin/migrate-settings"
     },
     {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3827aa976ecc8e90f88841221fe560c6a7228969e82ad6324a5007842c5e17aa",
+      "size": 12103,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e39943452566af25c96cd268682f1eb2445d456f8fd3209dcad31071dc9d57d9",
+      "size": 24545,
+      "source": "data/keybindings.json"
+    },
+    {
       "destination": "data/presets/imi-default.json",
       "install": true,
       "mode": "0644",

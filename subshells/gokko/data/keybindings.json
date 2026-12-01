@@ -482,10 +482,92 @@
     {
       "inventory": [
         {
+          "chord": "SUPER+L",
+          "definition": "hl.bind(\"SUPER + L\", hl.dsp.exec_cmd(\"sh ~/.config/quickshell/MacLock/lock-via-ipc.sh\"))",
+          "id": "8b598a8087492e37",
+          "line": 4,
+          "source": "MacLock/hyprland.lua"
+        }
+      ],
+      "path": "MacLock/hyprland.lua",
+      "sha256": "730c699c26738fa41adc89ddca5d09015056d95d7303615f86ed63bf6b72b3fd"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+Z",
+          "definition": "hl.bind(\"SUPER + Z\",          hl.dsp.exec_cmd(qs .. \"settings toggle\"))",
+          "id": "c657d97bce05e5db",
+          "line": 15,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "hl.bind(\"SUPER + V\",          hl.dsp.exec_cmd(qs .. \"spotlight clipboard\"))",
+          "id": "4f7880df7a43e967",
+          "line": 16,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "SUPER+PERIOD",
+          "definition": "hl.bind(\"SUPER + period\",     hl.dsp.exec_cmd(qs .. \"spotlight emoji\"))",
+          "id": "84fb49d5dca7dbc5",
+          "line": 17,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "hl.bind(\"SUPER + Space\",      hl.dsp.exec_cmd(qs .. \"spotlight toggle\"))",
+          "id": "e565e07c63c170b1",
+          "line": 18,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "hl.bind(\"ALT + TAB\",          hl.dsp.exec_cmd(qs .. \"switcher next\"))",
+          "id": "6ac6fee71a5d3d02",
+          "line": 19,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "CTRL+ALT+W",
+          "definition": "hl.bind(\"CTRL + ALT + W\",     hl.dsp.exec_cmd(qs .. \"wallpapers toggle\"))",
+          "id": "b83796ca359da425",
+          "line": 20,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "PRINT",
+          "definition": "hl.bind(\"PRINT\",              hl.dsp.exec_cmd(qs .. \"screenshot region\"))",
+          "id": "253053078d33c471",
+          "line": 21,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "",
+          "definition": "hl.bind(k[1], hl.dsp.exec_cmd(k[2]), { locked = true, repeating = k[3] })",
+          "id": "05ad169323c01548",
+          "line": 45,
+          "source": "MacShell/macshell.lua"
+        },
+        {
+          "chord": "SUPER+L",
+          "definition": "hl.bind(\"SUPER + L\",          hl.dsp.exec_cmd(\"sh ~/.config/quickshell/MacLock/lock-via-ipc.sh\"))",
+          "id": "88ebc50406694e1d",
+          "line": 49,
+          "source": "MacShell/macshell.lua"
+        }
+      ],
+      "path": "MacShell/macshell.lua",
+      "sha256": "5cefac1baba7f3a7739adfa465431ebae74e781b3e1716a21c6beb7074f0fb9a"
+    },
+    {
+      "inventory": [
+        {
           "chord": "",
           "definition": "IpcHandler {",
           "id": "551f7514529f5471",
-          "line": 451,
+          "line": 489,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-settings"
         },
@@ -493,7 +575,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "c0259e5897bad061",
-          "line": 461,
+          "line": 499,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-clock"
         },
@@ -501,7 +583,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "460d68f395429a3b",
-          "line": 468,
+          "line": 506,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-about"
         },
@@ -509,7 +591,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "cbbeafedd7604d30",
-          "line": 474,
+          "line": 512,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-notifications"
         },
@@ -517,7 +599,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "08b6a037f8e12ce2",
-          "line": 486,
+          "line": 524,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-gaming"
         },
@@ -525,13 +607,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "4b1df2b71e528eba",
-          "line": 497,
+          "line": 535,
           "source": "qml/gokko/runtime/Runtime.qml",
           "target": "macshell-glass"
         }
       ],
       "path": "qml/gokko/runtime/Runtime.qml",
-      "sha256": "b69e3518e108cd0b0196543f908f14292c5ef2c4a10378c31e624be82b5ff727"
+      "sha256": "8f7af16f1e65587a0275103284a1ea699cbedaa153fea114fbd55e1152a7a28c"
     },
     {
       "inventory": [
@@ -670,7 +752,7 @@
         }
       ],
       "path": "qml/macshell/MacBar.qml",
-      "sha256": "1a8fd6ec81f8a46bb2a4eac3ec17e333f2afac6f9aa4423ea75f9efb483f05b1"
+      "sha256": "74a0ab9cace6c9e64cdee39048d3bb882774be6e8f007e05caca51551786d02e"
     },
     {
       "inventory": [
@@ -694,7 +776,7 @@
         }
       ],
       "path": "qml/macshell/MacDock.qml",
-      "sha256": "d047fcbdd8cf3fef3852a472b037a9b0bcdcb611a0aed367cfc00397e59b40e3"
+      "sha256": "b862084725de220245c23357dcd8933414f90d9b850f273bfd1baf9c5408a079"
     },
     {
       "inventory": [
@@ -730,88 +812,6 @@
       ],
       "path": "qml/macshell/MacWidgets.qml",
       "sha256": "42e15fd89291a15cd4c45c321a5dee849444f77371dd24398a7b15bf4c1ac944"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "SUPER+Z",
-          "definition": "hl.bind(\"SUPER + Z\",          hl.dsp.exec_cmd(qs .. \"settings toggle\"))",
-          "id": "c657d97bce05e5db",
-          "line": 15,
-          "source": "MacShell/macshell.lua"
-        },
-        {
-          "chord": "SUPER+V",
-          "definition": "hl.bind(\"SUPER + V\",          hl.dsp.exec_cmd(qs .. \"spotlight clipboard\"))",
-          "id": "4f7880df7a43e967",
-          "line": 16,
-          "source": "MacShell/macshell.lua"
-        },
-        {
-          "chord": "SUPER+PERIOD",
-          "definition": "hl.bind(\"SUPER + period\",     hl.dsp.exec_cmd(qs .. \"spotlight emoji\"))",
-          "id": "84fb49d5dca7dbc5",
-          "line": 17,
-          "source": "MacShell/macshell.lua"
-        },
-        {
-          "chord": "SUPER+SPACE",
-          "definition": "hl.bind(\"SUPER + Space\",      hl.dsp.exec_cmd(qs .. \"spotlight toggle\"))",
-          "id": "e565e07c63c170b1",
-          "line": 18,
-          "source": "MacShell/macshell.lua"
-        },
-        {
-          "chord": "ALT+TAB",
-          "definition": "hl.bind(\"ALT + TAB\",          hl.dsp.exec_cmd(qs .. \"switcher next\"))",
-          "id": "6ac6fee71a5d3d02",
-          "line": 19,
-          "source": "MacShell/macshell.lua"
-        },
-        {
-          "chord": "CTRL+ALT+W",
-          "definition": "hl.bind(\"CTRL + ALT + W\",     hl.dsp.exec_cmd(qs .. \"wallpapers toggle\"))",
-          "id": "b83796ca359da425",
-          "line": 20,
-          "source": "MacShell/macshell.lua"
-        },
-        {
-          "chord": "PRINT",
-          "definition": "hl.bind(\"PRINT\",              hl.dsp.exec_cmd(qs .. \"screenshot region\"))",
-          "id": "253053078d33c471",
-          "line": 21,
-          "source": "MacShell/macshell.lua"
-        },
-        {
-          "chord": "",
-          "definition": "hl.bind(k[1], hl.dsp.exec_cmd(k[2]), { locked = true, repeating = k[3] })",
-          "id": "05ad169323c01548",
-          "line": 45,
-          "source": "MacShell/macshell.lua"
-        },
-        {
-          "chord": "SUPER+L",
-          "definition": "hl.bind(\"SUPER + L\",          hl.dsp.exec_cmd(\"sh ~/.config/quickshell/MacLock/lock-via-ipc.sh\"))",
-          "id": "88ebc50406694e1d",
-          "line": 49,
-          "source": "MacShell/macshell.lua"
-        }
-      ],
-      "path": "MacShell/macshell.lua",
-      "sha256": "5cefac1baba7f3a7739adfa465431ebae74e781b3e1716a21c6beb7074f0fb9a"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "SUPER+L",
-          "definition": "hl.bind(\"SUPER + L\", hl.dsp.exec_cmd(\"sh ~/.config/quickshell/MacLock/lock-via-ipc.sh\"))",
-          "id": "8b598a8087492e37",
-          "line": 4,
-          "source": "MacLock/hyprland.lua"
-        }
-      ],
-      "path": "MacLock/hyprland.lua",
-      "sha256": "730c699c26738fa41adc89ddca5d09015056d95d7303615f86ed63bf6b72b3fd"
     }
   ]
 }

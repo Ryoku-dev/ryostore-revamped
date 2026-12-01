@@ -5006,6 +5006,167 @@
       "reason": "Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update.",
       "sourceId": "71db7aa9a2fc8fa6",
       "status": "unported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-779f387d381a1e22",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "779f387d381a1e22",
+      "status": "excluded"
+    },
+    {
+      "chord": "LEFT",
+      "command": [],
+      "id": "local-d7fc32f80dbe6bde",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d7fc32f80dbe6bde",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-23655131fac68ff4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "23655131fac68ff4",
+      "status": "excluded"
+    },
+    {
+      "chord": "RIGHT",
+      "command": [],
+      "id": "local-35a31f4b6421368c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "35a31f4b6421368c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-15841198c725c84b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "15841198c725c84b",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-802981354c841869",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "802981354c841869",
+      "status": "excluded"
+    },
+    {
+      "chord": "RETURN",
+      "command": [],
+      "id": "local-86642e515458d125",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "86642e515458d125",
+      "status": "excluded"
+    },
+    {
+      "chord": "ENTER",
+      "command": [],
+      "id": "local-36625e7d61cb8de3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "36625e7d61cb8de3",
+      "status": "excluded"
+    },
+    {
+      "chord": "RETURN",
+      "command": [],
+      "id": "local-a6c96add92053870",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a6c96add92053870",
+      "status": "excluded"
+    },
+    {
+      "chord": "ENTER",
+      "command": [],
+      "id": "local-9a572d1e717ce073",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9a572d1e717ce073",
+      "status": "excluded"
+    },
+    {
+      "chord": "RETURN",
+      "command": [],
+      "id": "local-6c2ab9a61c619272",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6c2ab9a61c619272",
+      "status": "excluded"
+    },
+    {
+      "chord": "ENTER",
+      "command": [],
+      "id": "local-79c13c65407caff7",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "79c13c65407caff7",
+      "status": "excluded"
+    },
+    {
+      "chord": "LEFT",
+      "command": [],
+      "id": "local-9b70fb93488768dd",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "9b70fb93488768dd",
+      "status": "excluded"
+    },
+    {
+      "chord": "RIGHT",
+      "command": [],
+      "id": "local-da06b503dca29ff8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "da06b503dca29ff8",
+      "status": "excluded"
+    },
+    {
+      "chord": "UP",
+      "command": [],
+      "id": "local-d18280cf8baf408b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d18280cf8baf408b",
+      "status": "excluded"
+    },
+    {
+      "chord": "DOWN",
+      "command": [],
+      "id": "local-47d3f7a14616f22b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "47d3f7a14616f22b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "python",
+        "settings"
+      ],
+      "id": "local-8ec11ff7d255f401",
+      "reason": "IPC target `python` (settings, command), live while a Python part is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "8ec11ff7d255f401",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "python-osd",
+        "show",
+        "<kind>"
+      ],
+      "id": "local-fd028dded0ec8918",
+      "reason": "IPC target `python-osd` (show, display), live while a Python part is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "fd028dded0ec8918",
+      "status": "ported"
     }
   ],
   "schema": 1,
@@ -6769,6 +6930,182 @@
       ],
       "path": "compositors/sway/configDir/keybinds",
       "sha256": "54bfe58811ed599a590da86b8b8fd4811f86202312a2e42f3a0fa352f80794b6"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "779f387d381a1e22",
+          "line": 35,
+          "source": "qml/calendar/CalendarPopup.qml"
+        },
+        {
+          "chord": "LEFT",
+          "definition": "sequence: \"Left\"",
+          "id": "d7fc32f80dbe6bde",
+          "line": 36,
+          "source": "qml/calendar/CalendarPopup.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "23655131fac68ff4",
+          "line": 47,
+          "source": "qml/calendar/CalendarPopup.qml"
+        },
+        {
+          "chord": "RIGHT",
+          "definition": "sequence: \"Right\"",
+          "id": "35a31f4b6421368c",
+          "line": 48,
+          "source": "qml/calendar/CalendarPopup.qml"
+        }
+      ],
+      "path": "qml/calendar/CalendarPopup.qml",
+      "sha256": "8f8e1177a4c4b350d1f85b3640a6a64af83000c06ceb0d3f26c1a2ce89f0d0ea"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "15841198c725c84b",
+          "line": 59,
+          "source": "qml/polkit/PythonPolkit.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "802981354c841869",
+          "line": 60,
+          "source": "qml/polkit/PythonPolkit.qml"
+        }
+      ],
+      "path": "qml/polkit/PythonPolkit.qml",
+      "sha256": "ca8e31650eceb40980189c0b0b0d99d168164c7d0928f96247ec88ee3b9f06ef"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "86642e515458d125",
+          "line": 31,
+          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml"
+        },
+        {
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "36625e7d61cb8de3",
+          "line": 32,
+          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml"
+        }
+      ],
+      "path": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml",
+      "sha256": "810fcf8a442ee4f010772765b7b2653485c1f2ed916a21a2abc7fcda74305777"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "a6c96add92053870",
+          "line": 29,
+          "source": "qml/reusables/display/focustimer/FocusStopwatchPanel.qml"
+        },
+        {
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "9a572d1e717ce073",
+          "line": 30,
+          "source": "qml/reusables/display/focustimer/FocusStopwatchPanel.qml"
+        }
+      ],
+      "path": "qml/reusables/display/focustimer/FocusStopwatchPanel.qml",
+      "sha256": "e2fa4621ade519123415a60024d99fc05d4b0af78ee064f6e532055144c69935"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "6c2ab9a61c619272",
+          "line": 47,
+          "source": "qml/reusables/display/focustimer/FocusTimerPanel.qml"
+        },
+        {
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "79c13c65407caff7",
+          "line": 48,
+          "source": "qml/reusables/display/focustimer/FocusTimerPanel.qml"
+        }
+      ],
+      "path": "qml/reusables/display/focustimer/FocusTimerPanel.qml",
+      "sha256": "54dfb12dac397bbcbea686e220cc76798a43845673870e74d0f3f8293972c1aa"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "LEFT",
+          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Left\"; onActivated: { root.activeSegment = Math.max(0, root.activeSegment - 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.switchSound); } }",
+          "id": "9b70fb93488768dd",
+          "line": 120,
+          "source": "qml/reusables/inputs/TimeSelector.qml"
+        },
+        {
+          "chord": "RIGHT",
+          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Right\"; onActivated: { let maxSeg = root.showSeconds ? 2 : 1; root.activeSegment = Math.min(maxSeg, root.activeSegment + 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.switchSound); } }",
+          "id": "da06b503dca29ff8",
+          "line": 121,
+          "source": "qml/reusables/inputs/TimeSelector.qml"
+        },
+        {
+          "chord": "UP",
+          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Up\"; onActivated: { root.adjustSegment(1); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.tickSound); } }",
+          "id": "d18280cf8baf408b",
+          "line": 122,
+          "source": "qml/reusables/inputs/TimeSelector.qml"
+        },
+        {
+          "chord": "DOWN",
+          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Down\"; onActivated: { root.adjustSegment(-1); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.tickSound); } }",
+          "id": "47d3f7a14616f22b",
+          "line": 123,
+          "source": "qml/reusables/inputs/TimeSelector.qml"
+        }
+      ],
+      "path": "qml/reusables/inputs/TimeSelector.qml",
+      "sha256": "ba993d46ccc42cfc341359784060fade4043a8a394596c6467d45d921a094a83"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "8ec11ff7d255f401",
+          "line": 114,
+          "source": "qml/singletons/system/Runtime.qml",
+          "target": "python"
+        }
+      ],
+      "path": "qml/singletons/system/Runtime.qml",
+      "sha256": "f332ae13572e15defa3836c1dc915bb564f49c5ea1fae0864f0e28a49a6eb8ce"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fd028dded0ec8918",
+          "line": 230,
+          "source": "qml/singletons/widgetcontrols/OsdController.qml",
+          "target": "python-osd"
+        }
+      ],
+      "path": "qml/singletons/widgetcontrols/OsdController.qml",
+      "sha256": "5218386df9533e84733cb44f620c5fba75f8d71de480b421fd4c0d925b012fa5"
     },
     {
       "inventory": [

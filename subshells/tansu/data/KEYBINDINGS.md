@@ -95,8 +95,41 @@ Unported definitions below are audit findings, not working shortcut claims.
 | CTRL+SHIFT+ESCAPE | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | SUPER+CTRL+ALT+SLASH | not ported | excluded | Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku&#x27;s provider catalogue. |
 | dynamic / unnamed | not ported | excluded | Bare-Super search shortcut under Quickshell&#x27;s appid; Ryoku installs no upstream keymap and opens Tansu Phone through its launcher route (Super+Space). The compat GlobalShortcut is inert. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | qs -c shell ipc call tansu toggle | ported | Tansu&#x27;s own target &#x27;tansu&#x27; (settings, toggle, show, hide). The name is computed so only the primary scene registers it and a second Tansu instance never collides; it is always &#x27;tansu&#x27; while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-wallpaperphone toggle | ported | IPC target &#x27;tansu-wallpaperphone&#x27; (toggle, show, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-quickpanel toggle | ported | IPC target &#x27;tansu-quickpanel&#x27; (toggle, show, hide, keepAwake), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-phone toggle | ported | IPC target &#x27;tansu-phone&#x27; (toggle, show, hide, go, back, home), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-launcherphone toggle | ported | IPC target &#x27;tansu-launcherphone&#x27; (toggle, show, hide, mode, toggleMode), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-applauncher toggle | ported | IPC target &#x27;tansu-applauncher&#x27; (toggle, show, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | not ported | excluded | Bare-Super search shortcut under Quickshell&#x27;s appid; Ryoku installs no upstream keymap and opens Tansu Phone through its launcher route (Super+Space). The compat GlobalShortcut is inert. |
+| dynamic / unnamed | qs -c shell ipc call tansu-wallpaperpicker toggle | ported | IPC target &#x27;tansu-wallpaperpicker&#x27; (toggle, show, hide, togglelock, wallhaven, showlock), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-settings toggle | ported | IPC target &#x27;tansu-settings&#x27; (toggle, show, hide, page), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-barlayout get | ported | IPC target &#x27;tansu-barlayout&#x27; (get, move, reset, clearall, movescreen, resetscreen), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-barposition set &lt;name&gt; | ported | IPC target &#x27;tansu-barposition&#x27; (set, cycle, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-barstyle set &lt;name&gt; | ported | IPC target &#x27;tansu-barstyle&#x27; (set, cycle, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-presets toggle | ported | IPC target &#x27;tansu-presets&#x27; (list, save, apply, remove, undo, undelete, rename, favorite, toggle, open), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-discord mute | ported | IPC target &#x27;tansu-discord&#x27; (mute, deafen, authorize, reconnect, focus, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-desktopedit toggle | ported | IPC target &#x27;tansu-desktopedit&#x27; (compactwindows, toggle, open, close), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-eq open | ported | IPC target &#x27;tansu-eq&#x27; (open, preset, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-focus toggle | ported | IPC target &#x27;tansu-focus&#x27; (toggle, enable, disable, status), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-gamemode toggle | ported | IPC target &#x27;tansu-gamemode&#x27; (toggle, enable, disable, status), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-osd volumeUp | ported | IPC target &#x27;tansu-osd&#x27; (volumeUp, volumeDown, toggleMute, toggleMicMute, brightnessUp, brightnessDown, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-updates refresh | ported | IPC target &#x27;tansu-updates&#x27; (refresh, run, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-privacy dump | ported | IPC target &#x27;tansu-privacy&#x27; (dump, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-region screenshot | ported | IPC target &#x27;tansu-region&#x27; (screenshot, save, record, recordSound, toggleRecord, stop, cancel), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-options get &lt;key&gt; | ported | IPC target &#x27;tansu-options&#x27; (get, set, reset), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-scale set &lt;monitor&gt; &lt;value&gt; | ported | IPC target &#x27;tansu-scale&#x27; (set, bump, reset, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-statusicons refresh | ported | IPC target &#x27;tansu-statusicons&#x27; (get, refresh), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call tansu-wallpaper random | ported | IPC target &#x27;tansu-wallpaper&#x27; (random, set, get, setmonitor, getmonitor, randommonitor, monitors, getfolder, setlock, getlock, setlockmonitor, getlockmonitor), live while Tansu is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
+
+### hypr/custom/keybinds.lua
+
+- L1 `hl.bind(&quot;CTRL+SUPER+ALT+Slash&quot;, hl.dsp.exec_cmd(&quot;xdg-open ~/.config/hypr/custom/keybinds.lua&quot;), {description = &quot;Shell (more): Edit user keybinds&quot;} )`; keys: SUPER+CTRL+ALT+SLASH (2711db74046d0254)
 
 ### hypr/hyprland/keybinds.lua
 
@@ -180,9 +213,97 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L314 `hl.bind(&quot;CTRL + SUPER + V&quot;, hl.dsp.exec_cmd(volumeMixer), { description = &quot;Apps: Volume mixer&quot; })`; keys: SUPER+CTRL+V (51d011c0c4948e2f)
 - L315 `hl.bind(&quot;CTRL + SHIFT + Escape&quot;, hl.dsp.exec_cmd(taskManager), { description = &quot;Apps: Task manager&quot; })`; keys: CTRL+SHIFT+ESCAPE (7dac0d1ecb7fa54c)
 
-### hypr/custom/keybinds.lua
+### qml/Scene.qml
 
-- L1 `hl.bind(&quot;CTRL+SUPER+ALT+Slash&quot;, hl.dsp.exec_cmd(&quot;xdg-open ~/.config/hypr/custom/keybinds.lua&quot;), {description = &quot;Shell (more): Edit user keybinds&quot;} )`; keys: SUPER+CTRL+ALT+SLASH (2711db74046d0254)
+- L86 `IpcHandler {`; keys: dynamic (c0237aaaf81f6e15)
+
+### qml/modules/tansu/launcher/LauncherPhone.qml
+
+- L529 `IpcHandler {`; keys: dynamic (5c629498943ae311)
+
+### qml/modules/tansu/quickPanel/QuickPanel.qml
+
+- L1120 `IpcHandler {`; keys: dynamic (96ddac224501e78f)
+- L1140 `IpcHandler {`; keys: dynamic (9d94f62c19552892)
+- L1171 `IpcHandler {`; keys: dynamic (f50d5f8044c94ba3)
+- L1203 `IpcHandler {`; keys: dynamic (7020b451d6716bf0)
+- L1227 `GlobalShortcut {`; keys: dynamic (fc24f8f938b6dda6)
+- L1237 `IpcHandler {`; keys: dynamic (e3aed9bf2ca06a67)
+- L1268 `IpcHandler {`; keys: dynamic (3e832adfbe2f5bfe)
+
+### qml/services/BarLayoutService.qml
+
+- L496 `IpcHandler {`; keys: dynamic (208e2351f89079e4)
+
+### qml/services/BarPositionService.qml
+
+- L121 `IpcHandler {`; keys: dynamic (17690c5f5efce3d5)
+
+### qml/services/BarStyleService.qml
+
+- L95 `IpcHandler {`; keys: dynamic (eaecd03f679e2141)
+
+### qml/services/DesktopPresetService.qml
+
+- L1262 `IpcHandler {`; keys: dynamic (ec3a58a6517d6b2c)
+
+### qml/services/DiscordVoiceService.qml
+
+- L246 `IpcHandler {`; keys: dynamic (6fab3a8ae069084d)
+
+### qml/services/EditMode.qml
+
+- L270 `IpcHandler {`; keys: dynamic (1938add6f5073435)
+
+### qml/services/EqualizerService.qml
+
+- L101 `IpcHandler {`; keys: dynamic (fd5c0a9bc1eb5b12)
+
+### qml/services/FilesStackService.qml
+
+- L474 `+ &quot;n=${f##*/}\n&quot;`; keys: dynamic (7a05af402deec6dc)
+- L475 `+ &quot;t=${f%/files/*}\n&quot;`; keys: dynamic (5d093ca04d33a8a6)
+- L482 `+ &quot;dir=${p%/*}\n&quot;`; keys: dynamic (c414ff52b6f3c2af)
+
+### qml/services/FocusService.qml
+
+- L179 `IpcHandler {`; keys: dynamic (ebe353accd5a9435)
+
+### qml/services/GameModeService.qml
+
+- L34 `IpcHandler {`; keys: dynamic (6a9a85f53b4f711f)
+
+### qml/services/OSDSource.qml
+
+- L133 `IpcHandler {`; keys: dynamic (4b0768b6a8f3b482)
+
+### qml/services/PackageUpdatesService.qml
+
+- L94 `IpcHandler {`; keys: dynamic (15df33627e6882ca)
+
+### qml/services/PrivacyService.qml
+
+- L185 `IpcHandler {`; keys: dynamic (56a5bde87d14f25f)
+
+### qml/services/RegionService.qml
+
+- L92 `IpcHandler {`; keys: dynamic (494dfaa73434cfe4)
+
+### qml/services/SettingsService.qml
+
+- L555 `IpcHandler {`; keys: dynamic (fba149ab5db9a17f)
+
+### qml/services/ShellScale.qml
+
+- L193 `IpcHandler {`; keys: dynamic (85225ba9b1756cb8)
+
+### qml/services/StatusIconsService.qml
+
+- L111 `IpcHandler {`; keys: dynamic (83f96c5521eb9a0d)
+
+### qml/services/WallpaperService.qml
+
+- L654 `IpcHandler {`; keys: dynamic (b01c5dd852d56c65)
 
 ### sekaipop/modules/sekai/quickPanel/QuickPanel.qml
 

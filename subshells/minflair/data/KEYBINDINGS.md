@@ -128,6 +128,17 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs -c shell ipc call minflair close &lt;widget&gt; | ported | Upstream&#x27;s &#x27;widgets.close&#x27;, renamed &#x27;minflair.close&#x27;. |
 | dynamic / unnamed | not ported | excluded | Upstream&#x27;s &#x27;osd&#x27; IPC target (showVolume, showMic, showBrightness, showMessage) was fed by its keybind scripts; Ryoku&#x27;s OSD feed drives minflair&#x27;s OSD instead, and &#x27;osd&#x27; is Ryoku&#x27;s own target. |
 | dynamic / unnamed | not ported | excluded | Upstream&#x27;s &#x27;lockScreen&#x27; IPC controller ran its own PAM helper; the lock screen is the minflair-lockscreen contribution inside Ryoku&#x27;s lock process. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| / | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+SHIFT+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+SHIFT+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | qs -c shell ipc call minflair toggle &lt;widgetId&gt; | ported | IPC target &#x27;minflair&#x27; (toggle, open, close), live while the minflair bar is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
 
@@ -247,3 +258,23 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### config/quickshell/shell.qml
 
+
+### qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml
+
+- L243 `Shortcut {`; keys: dynamic (c77c8cdd89db2368)
+- L244 `sequence: &quot;/&quot;`; keys: / (bd217b8a30469889)
+- L253 `Shortcut {`; keys: dynamic (8bb612588bc36af4)
+- L254 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (bb4d761564bb4ba5)
+- L269 `Shortcut {`; keys: dynamic (8040dd623c0a1e6b)
+- L270 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (549eb932e329906f)
+
+### qml/Modules/Settings/Settings.qml
+
+- L145 `Shortcut {`; keys: dynamic (ead761618864827b)
+- L146 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (633ea19e41db7487)
+- L158 `Shortcut {`; keys: dynamic (af18e07190daecd6)
+- L159 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (555edaab2060e4f9)
+
+### qml/bar/Main.qml
+
+- L43 `IpcHandler {`; keys: dynamic (d1eacee5e3336d79)

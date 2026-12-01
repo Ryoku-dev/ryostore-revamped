@@ -27,6 +27,22 @@
       "source": "README.md"
     },
     {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "922a5cc1d76efc7ba839419ead0f7d657bcdd67689041e8a7dc0d5bd78ff876b",
+      "size": 1369,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "07ca59b0c3ca9e3267ccec6b375409544d6299dbda1a6408e084aee4c2f8412f",
+      "size": 2104,
+      "source": "data/keybindings.json"
+    },
+    {
       "destination": "data/presets/ricelin-default.json",
       "install": true,
       "mode": "0644",

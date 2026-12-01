@@ -3023,6 +3023,22 @@
       "reason": "Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update.",
       "sourceId": "c911bf4c73d12b1c",
       "status": "unported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mpris",
+        "playPause"
+      ],
+      "id": "local-2b163cd768d629fe",
+      "reason": "IPC target `mpris` (pauseAll, playPause, previous, next, select), live while a Shima part that shows media is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "2b163cd768d629fe",
+      "status": "ported"
     }
   ],
   "schema": 1,
@@ -5375,6 +5391,20 @@
       ],
       "path": "modules/regionSelector/RegionSelectorRouter.qml",
       "sha256": "3814cde462ad223010abd55dd6f12642ae0e210a4d974cdc757519a3e038d11d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2b163cd768d629fe",
+          "line": 1556,
+          "source": "qml/inir/services/MprisController.qml",
+          "target": "mpris"
+        }
+      ],
+      "path": "qml/inir/services/MprisController.qml",
+      "sha256": "f7636e44dd0cbb14ee37ff5f3250b90f86e57abfe7afe4f532f665e3878d90e7"
     },
     {
       "inventory": [

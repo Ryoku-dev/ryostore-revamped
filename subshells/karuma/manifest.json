@@ -27,6 +27,22 @@
       "source": "README.md"
     },
     {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3fff510662d7ca4386456a0f059a55c92c4d82cb2f1f9305af4b394e385f0ac5",
+      "size": 2172,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e44173d00677a09fcb450e505624999eabe8fdf7a396e87616ed3915f34c1d75",
+      "size": 3560,
+      "source": "data/keybindings.json"
+    },
+    {
       "destination": "data/presets/karuma-default.json",
       "install": true,
       "mode": "0644",

@@ -284,6 +284,70 @@
       "reason": "GlobalShortcuts' IPC target (the `ambxst run <verb>` entry point) is not ported; each verb's decision is its own row above and Ryoku's routes reach the selected parts.",
       "sourceId": "83019a75064bc243",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8dd5cc945cb421c8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8dd5cc945cb421c8",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-e977c81e55cd339e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e977c81e55cd339e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-d46becebc8bfd8ea",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d46becebc8bfd8ea",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-fe4b00182356d528",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "fe4b00182356d528",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b4d5d78e614e7611",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b4d5d78e614e7611",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "local-c4d87e80ac2cd61c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c4d87e80ac2cd61c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-7348db72deab8d34",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "7348db72deab8d34",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+L",
+      "command": [],
+      "id": "local-0366b8480c65578f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0366b8480c65578f",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -330,6 +394,26 @@
       "inventory": [
         {
           "chord": "",
+          "definition": "Shortcut {",
+          "id": "8dd5cc945cb421c8",
+          "line": 113,
+          "source": "qml/components/wallpaperPicker/oxta-wallpapers/Main.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "e977c81e55cd339e",
+          "line": 114,
+          "source": "qml/components/wallpaperPicker/oxta-wallpapers/Main.qml"
+        }
+      ],
+      "path": "qml/components/wallpaperPicker/oxta-wallpapers/Main.qml",
+      "sha256": "166caeb27038e08cdd8376e77fe3bf95068551ae5c1f89556d74dbfc7f771193"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
           "definition": "property IpcHandler ipcHandler: IpcHandler {",
           "id": "dca8c68c9318b085",
           "line": 21,
@@ -339,6 +423,60 @@
       ],
       "path": "qml/modules/services/PomodoroIpc.qml",
       "sha256": "51846ec024e733f43200557f1c80b1f96ac070f617f00a93b0d15266b4a53ac7"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "d46becebc8bfd8ea",
+          "line": 525,
+          "source": "qml/modules/widgets/dashboard/Dashboard.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "fe4b00182356d528",
+          "line": 527,
+          "source": "qml/modules/widgets/dashboard/Dashboard.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "b4d5d78e614e7611",
+          "line": 536,
+          "source": "qml/modules/widgets/dashboard/Dashboard.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "c4d87e80ac2cd61c",
+          "line": 538,
+          "source": "qml/modules/widgets/dashboard/Dashboard.qml"
+        }
+      ],
+      "path": "qml/modules/widgets/dashboard/Dashboard.qml",
+      "sha256": "b828af6480eb4018234439117f9365ac5a164183a1d9934e94b8b38df745036d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "7348db72deab8d34",
+          "line": 17,
+          "source": "qml/modules/widgets/dashboard/widgets/NotificationHistory.qml"
+        },
+        {
+          "chord": "CTRL+L",
+          "definition": "sequence: \"Ctrl+L\"",
+          "id": "0366b8480c65578f",
+          "line": 18,
+          "source": "qml/modules/widgets/dashboard/widgets/NotificationHistory.qml"
+        }
+      ],
+      "path": "qml/modules/widgets/dashboard/widgets/NotificationHistory.qml",
+      "sha256": "edc4ce7ac97284e55d15482d49ef8d0a79764e62eefc64f6dcce8b28ab074b5e"
     }
   ]
 }

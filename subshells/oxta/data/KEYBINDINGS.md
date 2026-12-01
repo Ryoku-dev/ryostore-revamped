@@ -36,6 +36,14 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs -c shell ipc call pomodoro check | ported | PomodoroIpc&#x27;s IpcHandler target pomodoro (check, stop), live while the 0xta bar is loaded. |
 | dynamic / unnamed | qs -c shell ipc call pomodoro check | ported | PomodoroIpc&#x27;s IpcHandler target pomodoro (check, stop), live while the 0xta bar is loaded. |
 | dynamic / unnamed | not ported | excluded | GlobalShortcuts&#x27; IPC target (the &#x27;ambxst run &lt;verb&gt;&#x27; entry point) is not ported; each verb&#x27;s decision is its own row above and Ryoku&#x27;s routes reach the selected parts. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+SHIFT+TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+L | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
 
@@ -53,7 +61,23 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 - L21 `property IpcHandler ipcHandler: IpcHandler {`; keys: dynamic (c10ee271155a3504)
 
+### qml/components/wallpaperPicker/oxta-wallpapers/Main.qml
+
+- L113 `Shortcut {`; keys: dynamic (8dd5cc945cb421c8)
+- L114 `sequence: &quot;Escape&quot;`; keys: ESCAPE (e977c81e55cd339e)
+
 ### qml/modules/services/PomodoroIpc.qml
 
 - L21 `property IpcHandler ipcHandler: IpcHandler {`; keys: dynamic (dca8c68c9318b085)
 
+### qml/modules/widgets/dashboard/Dashboard.qml
+
+- L525 `Shortcut {`; keys: dynamic (d46becebc8bfd8ea)
+- L527 `sequence: &quot;Ctrl+Tab&quot;`; keys: CTRL+TAB (fe4b00182356d528)
+- L536 `Shortcut {`; keys: dynamic (b4d5d78e614e7611)
+- L538 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (c4d87e80ac2cd61c)
+
+### qml/modules/widgets/dashboard/widgets/NotificationHistory.qml
+
+- L17 `Shortcut {`; keys: dynamic (7348db72deab8d34)
+- L18 `sequence: &quot;Ctrl+L&quot;`; keys: CTRL+L (0366b8480c65578f)

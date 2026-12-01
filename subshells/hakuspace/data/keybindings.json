@@ -2243,10 +2243,170 @@
       "reason": "The item's own IPC target (present while a HakuSpace part is loaded): tempNote, taskManager, notifications, windowNext, windowPrevious and windowCommit. Bind chords to them in Ryoku Settings › Keyboard shortcuts.",
       "sourceId": "2b8cedef56e27cfb",
       "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-feec8b91a67360e9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "feec8b91a67360e9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-004b3d71181602fc",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "004b3d71181602fc",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-3ff43f9773cfc36c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3ff43f9773cfc36c",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+LEFT",
+      "command": [],
+      "id": "local-acb163d419b5aed6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "acb163d419b5aed6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-d97dc1f29d7262ee",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d97dc1f29d7262ee",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+RIGHT",
+      "command": [],
+      "id": "local-3b6e7c1568a14944",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3b6e7c1568a14944",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-3a5f1ab4e2904e3c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3a5f1ab4e2904e3c",
+      "status": "excluded"
+    },
+    {
+      "chord": "TAB",
+      "command": [],
+      "id": "local-4c1fd7730ad937bb",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "4c1fd7730ad937bb",
+      "status": "excluded"
     }
   ],
   "schema": 1,
   "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2b8cedef56e27cfb",
+          "line": 53,
+          "source": "qml/components/shared/Utilities.qml",
+          "target": "hakuspace"
+        }
+      ],
+      "path": "qml/components/shared/Utilities.qml",
+      "sha256": "618c5b2e852a7c234460c7d1071623ee474c4aff0d80299bb8fb524ff512283c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "feec8b91a67360e9",
+          "line": 1368,
+          "source": "qml/hakuspace/components/NavigationPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "sequence: StandardKey.Cancel",
+          "id": "004b3d71181602fc",
+          "line": 1369,
+          "source": "qml/hakuspace/components/NavigationPanel.qml"
+        }
+      ],
+      "path": "qml/hakuspace/components/NavigationPanel.qml",
+      "sha256": "6da5b1ec4a9989d2ab1c8f41a8a5948387b00dc50458a0772e26bf0b8fa82681"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "3ff43f9773cfc36c",
+          "line": 84,
+          "source": "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml"
+        },
+        {
+          "chord": "CTRL+LEFT",
+          "chords": [
+            "CTRL+LEFT",
+            "ALT+LEFT"
+          ],
+          "definition": "sequences: [\"Ctrl+Left\", \"Alt+Left\"]",
+          "id": "acb163d419b5aed6",
+          "line": 85,
+          "source": "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "d97dc1f29d7262ee",
+          "line": 93,
+          "source": "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml"
+        },
+        {
+          "chord": "CTRL+RIGHT",
+          "chords": [
+            "CTRL+RIGHT",
+            "ALT+RIGHT"
+          ],
+          "definition": "sequences: [\"Ctrl+Right\", \"Alt+Right\"]",
+          "id": "3b6e7c1568a14944",
+          "line": 94,
+          "source": "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml"
+        }
+      ],
+      "path": "qml/hakuspace/components/hakumenu/HakuMenuRoot.qml",
+      "sha256": "746d1619264a1cf2ff8cd5642a593f77824a523dc3a3bd0d886e657daf5f44d7"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "3a5f1ab4e2904e3c",
+          "line": 232,
+          "source": "qml/hakuspace/components/wallpaper/WallpaperBrowser.qml"
+        },
+        {
+          "chord": "TAB",
+          "definition": "sequence: \"Tab\"",
+          "id": "4c1fd7730ad937bb",
+          "line": 233,
+          "source": "qml/hakuspace/components/wallpaper/WallpaperBrowser.qml"
+        }
+      ],
+      "path": "qml/hakuspace/components/wallpaper/WallpaperBrowser.qml",
+      "sha256": "4618a5f7333107fb9c79a72ead133f5060fedf3dd357013e92e263bdc0020c60"
+    },
     {
       "inventory": [
         {
@@ -2749,6 +2909,537 @@
       ],
       "path": "src/home/.config/hypr/config/keybinding.lua",
       "sha256": "f7b60cdddee4033a9c07968a6d1fa363be4c8fe95d5d01376b9ecf0b7ac89bad"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+ALT+R",
+          "definition": "bind=SUPER+ALT,R,reload_config",
+          "id": "2c354dbe4d42e7f9",
+          "line": 11,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "CTRL+ALT+DELETE",
+          "definition": "bind=CTRL+ALT,Delete,quit",
+          "id": "05df2fb625de1646",
+          "line": 12,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+Q",
+          "definition": "bind=SUPER,Q,spawn,kitty",
+          "id": "1c3404152d63fca4",
+          "line": 15,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+C",
+          "definition": "bind=SUPER,C,killclient",
+          "id": "effb8e1a3bc1d0a1",
+          "line": 16,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+E",
+          "definition": "bind=SUPER,E,spawn,xdg-open $HOME",
+          "id": "9196a405b69c9c52",
+          "line": 17,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SPACE",
+          "definition": "bind=SUPER,Space,spawn,$HOME/.local/bin/launcher.sh drun",
+          "id": "c4151f015d9584bc",
+          "line": 18,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+B",
+          "definition": "bind=SUPER,B,spawn,$HOME/.local/bin/open_browser.sh",
+          "id": "0bab3a5c7f205216",
+          "line": 19,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SLASH",
+          "definition": "bind=SUPER,SLASH,spawn,$HOME/.local/bin/launcher.sh emoji",
+          "id": "34455957a494492b",
+          "line": 20,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+R",
+          "definition": "bind=SUPER,R,spawn,$HOME/.local/bin/temp_note.sh",
+          "id": "a156555c71008280",
+          "line": 21,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+I",
+          "definition": "bind=SUPER,I,spawn,$HOME/.local/bin/settings_manager.sh",
+          "id": "12b7bf9e3f04293f",
+          "line": 22,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+N",
+          "definition": "bind=SUPER,N,spawn,$HOME/.local/bin/notif.sh toggle",
+          "id": "8f980368fef94e40",
+          "line": 23,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+V",
+          "definition": "bind=SUPER,V,spawn,$HOME/.local/bin/clipboard_menu.sh",
+          "id": "210d44d8610fb716",
+          "line": 26,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+V",
+          "definition": "bind=SUPER+SHIFT,V,spawn,$HOME/.local/bin/clipboard_menu.sh --wipe",
+          "id": "b6d9f3f14ffaa3fa",
+          "line": 27,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+K",
+          "definition": "bind=SUPER,K,spawn,$HOME/.local/bin/record.sh",
+          "id": "c9d01e8d8622cfcf",
+          "line": 28,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+K",
+          "definition": "bind=SUPER+SHIFT,K,spawn,$HOME/.local/bin/record.sh --select",
+          "id": "0ddbb005df646ad4",
+          "line": 29,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+TAB",
+          "definition": "bind=SUPER,TAB,spawn,$HOME/.local/bin/hakumenu.sh",
+          "id": "5f9f5edd1a750d69",
+          "line": 30,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+GRAVE",
+          "definition": "bind=SUPER,GRAVE,spawn,$HOME/.local/bin/navigation.sh toggle",
+          "id": "80a67630d6387aca",
+          "line": 31,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+Y",
+          "definition": "bind=SUPER,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --simple",
+          "id": "bb98fbe6de499a0f",
+          "line": 32,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+Y",
+          "definition": "bind=SUPER+SHIFT,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --shell",
+          "id": "7b1a58fb621995d0",
+          "line": 33,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+E",
+          "definition": "bind=SUPER+SHIFT,E,spawn,$HOME/.local/bin/exit.sh",
+          "id": "cae75de81d775565",
+          "line": 34,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+Q",
+          "definition": "bind=SUPER+SHIFT,Q,spawn,$HOME/.local/bin/shutdown.sh",
+          "id": "01c19150fb029939",
+          "line": 35,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+T",
+          "definition": "bind=SUPER,T,spawn,$HOME/.local/bin/cava_manager.sh",
+          "id": "1f6917f27cb18d4a",
+          "line": 37,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+T",
+          "definition": "bind=SUPER+SHIFT,T,spawn,$HOME/.local/bin/cava_manager.sh --position",
+          "id": "f0b4a15043fb8b47",
+          "line": 38,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+P",
+          "definition": "bind=SUPER,P,spawn,$HOME/.local/bin/screenshot.sh",
+          "id": "187190c66995e7a8",
+          "line": 39,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+P",
+          "definition": "bind=SUPER+SHIFT,P,spawn,$HOME/.local/bin/screenshot.sh --fullscreen",
+          "id": "4084afbe59d3885b",
+          "line": 40,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+Z",
+          "definition": "bind=SUPER+SHIFT,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --cycle",
+          "id": "f345006c6d11d2f1",
+          "line": 42,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+Z",
+          "definition": "bind=SUPER,Z,spawn,$HOME/.local/bin/taskbar_manager.sh --toggle",
+          "id": "e953d8d53642c740",
+          "line": 43,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+CTRL+Z",
+          "definition": "bind=SUPER+CTRL,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --toggle",
+          "id": "91fc4f2d3f644a23",
+          "line": 44,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "ALT+TAB",
+          "definition": "bind=ALT,TAB,toggleoverview,0",
+          "id": "071f0442a363c235",
+          "line": 47,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+G",
+          "definition": "bind=SUPER,G,toggleoverview,1",
+          "id": "9540b0815660d0e9",
+          "line": 48,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+W",
+          "definition": "bind=SUPER,W,togglefloating",
+          "id": "16b4bbdcfcd8ace6",
+          "line": 50,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+D",
+          "definition": "bind=SUPER,D,switch_proportion_preset,",
+          "id": "f05e1f068d6ebbeb",
+          "line": 52,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+F",
+          "definition": "bind=SUPER,F,togglemaximizescreen,",
+          "id": "5cbad194be268ffe",
+          "line": 54,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+F",
+          "definition": "bind=SUPER+SHIFT,F,togglefullscreen,",
+          "id": "dbeb641d23d93f0c",
+          "line": 55,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "ALT+SHIFT+F",
+          "definition": "bind=ALT+SHIFT,F,togglefakefullscreen,",
+          "id": "99dfe14935021a9a",
+          "line": 56,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+LEFT",
+          "definition": "bind=SUPER,Left,focusdir,left",
+          "id": "319fafb8eaf57f67",
+          "line": 58,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+RIGHT",
+          "definition": "bind=SUPER,Right,focusdir,right",
+          "id": "4a020b7d510a7bf0",
+          "line": 59,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+UP",
+          "definition": "bind=SUPER,Up,focusdir,up",
+          "id": "7978be82706e7126",
+          "line": 60,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+DOWN",
+          "definition": "bind=SUPER,Down,focusdir,down",
+          "id": "ad72e587d813569c",
+          "line": 61,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+A",
+          "definition": "bind=SUPER,A,focusdir,left",
+          "id": "e71b6ce86f2a6677",
+          "line": 62,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+S",
+          "definition": "bind=SUPER,S,focusdir,right",
+          "id": "712f9461765f7ed1",
+          "line": 63,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+A",
+          "definition": "bind=SUPER+SHIFT,A,exchange_client,left",
+          "id": "d833140c91cfa3cb",
+          "line": 65,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+S",
+          "definition": "bind=SUPER+SHIFT,S,exchange_client,right",
+          "id": "107ece003230bb17",
+          "line": 66,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+1",
+          "definition": "bind=SUPER,1,view,1,0",
+          "id": "4e78d7656c0700c5",
+          "line": 68,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+2",
+          "definition": "bind=SUPER,2,view,2,0",
+          "id": "ad3a65ea03275ebd",
+          "line": 69,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+3",
+          "definition": "bind=SUPER,3,view,3,0",
+          "id": "1a9faee37198bdad",
+          "line": 70,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+4",
+          "definition": "bind=SUPER,4,view,4,0",
+          "id": "f6d0cb45bd7a3b09",
+          "line": 71,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+5",
+          "definition": "bind=SUPER,5,view,5,0",
+          "id": "11c771b52d821a8b",
+          "line": 72,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+6",
+          "definition": "bind=SUPER,6,view,6,0",
+          "id": "55112ee4de4a1674",
+          "line": 73,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+7",
+          "definition": "bind=SUPER,7,view,7,0",
+          "id": "5b4472260492439f",
+          "line": 74,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+8",
+          "definition": "bind=SUPER,8,view,8,0",
+          "id": "5c8018fd50741edb",
+          "line": 75,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+9",
+          "definition": "bind=SUPER,9,view,9,0",
+          "id": "2978b05eb6f21493",
+          "line": 76,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+1",
+          "definition": "bind=SUPER+SHIFT,1,tag,1,0",
+          "id": "759f7c69dba17d6e",
+          "line": 78,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+2",
+          "definition": "bind=SUPER+SHIFT,2,tag,2,0",
+          "id": "2a3bc9b557d99e47",
+          "line": 79,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+3",
+          "definition": "bind=SUPER+SHIFT,3,tag,3,0",
+          "id": "d6bcd8210bd8dc1e",
+          "line": 80,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+4",
+          "definition": "bind=SUPER+SHIFT,4,tag,4,0",
+          "id": "59d45027a950f67f",
+          "line": 81,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+5",
+          "definition": "bind=SUPER+SHIFT,5,tag,5,0",
+          "id": "c086e07ad3069a98",
+          "line": 82,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+6",
+          "definition": "bind=SUPER+SHIFT,6,tag,6,0",
+          "id": "63c05e038a5f8456",
+          "line": 83,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+7",
+          "definition": "bind=SUPER+SHIFT,7,tag,7,0",
+          "id": "5766b00509ecb567",
+          "line": 84,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+8",
+          "definition": "bind=SUPER+SHIFT,8,tag,8,0",
+          "id": "f059de9fccd0f346",
+          "line": 85,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+9",
+          "definition": "bind=SUPER+SHIFT,9,tag,9,0",
+          "id": "e004098427f30a2b",
+          "line": 86,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+LEFT",
+          "definition": "bind=SUPER+SHIFT,Left,focusmon,left",
+          "id": "d36ecafd5054be50",
+          "line": 89,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+RIGHT",
+          "definition": "bind=SUPER+SHIFT,Right,focusmon,right",
+          "id": "801ddde488b0558d",
+          "line": 90,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+UP",
+          "definition": "bind=SUPER+SHIFT,Up,focusmon,up",
+          "id": "d264cf294e5ba9c7",
+          "line": 91,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+SHIFT+DOWN",
+          "definition": "bind=SUPER+SHIFT,Down,focusmon,down",
+          "id": "b02b2550906307c3",
+          "line": 92,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+ALT+LEFT",
+          "definition": "bind=SUPER+ALT,Left,tagmon,left",
+          "id": "d349b6ccb1ff1959",
+          "line": 93,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+ALT+RIGHT",
+          "definition": "bind=SUPER+ALT,Right,tagmon,right",
+          "id": "2e2d2bd065820ded",
+          "line": 94,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+ALT+UP",
+          "definition": "bind=SUPER+ALT,Up,tagmon,up",
+          "id": "90e750270a28ba7e",
+          "line": 95,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "SUPER+ALT+DOWN",
+          "definition": "bind=SUPER+ALT,Down,tagmon,down",
+          "id": "56edb460a8583415",
+          "line": 96,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86AUDIORAISEVOLUME",
+          "definition": "bind=none,XF86AudioRaiseVolume,spawn,$HOME/.local/bin/level_control.sh volume-up",
+          "id": "ea23ae40d3ab7859",
+          "line": 122,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86AUDIOLOWERVOLUME",
+          "definition": "bind=none,XF86AudioLowerVolume,spawn,$HOME/.local/bin/level_control.sh volume-down",
+          "id": "41a7152f82af7c24",
+          "line": 123,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86AUDIOMUTE",
+          "definition": "bind=none,XF86AudioMute,spawn,$HOME/.local/bin/level_control.sh volume-mute",
+          "id": "f43767a454d2f7af",
+          "line": 124,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86AUDIOMICMUTE",
+          "definition": "bind=none,XF86AudioMicMute,spawn,$HOME/.local/bin/level_control.sh mic-mute",
+          "id": "88266d738f143828",
+          "line": 125,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSUP",
+          "definition": "bind=none,XF86MonBrightnessUp,spawn,$HOME/.local/bin/level_control.sh brightness-up",
+          "id": "7601d2d6e86833bf",
+          "line": 126,
+          "source": "src/home/.config/mango/bind.conf"
+        },
+        {
+          "chord": "XF86MONBRIGHTNESSDOWN",
+          "definition": "bind=none,XF86MonBrightnessDown,spawn,$HOME/.local/bin/level_control.sh brightness-down",
+          "id": "1707e3d0b5574af9",
+          "line": 127,
+          "source": "src/home/.config/mango/bind.conf"
+        }
+      ],
+      "path": "src/home/.config/mango/bind.conf",
+      "sha256": "bd64eac106c10ff3c3b3c83efd9a91574da699adb2c65f6246e18c2af21bd85c"
     },
     {
       "inventory": [
@@ -3375,546 +4066,16 @@
     {
       "inventory": [
         {
-          "chord": "SUPER+ALT+R",
-          "definition": "bind=SUPER+ALT,R,reload_config",
-          "id": "2c354dbe4d42e7f9",
-          "line": 11,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "CTRL+ALT+DELETE",
-          "definition": "bind=CTRL+ALT,Delete,quit",
-          "id": "05df2fb625de1646",
-          "line": 12,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+Q",
-          "definition": "bind=SUPER,Q,spawn,kitty",
-          "id": "1c3404152d63fca4",
-          "line": 15,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+C",
-          "definition": "bind=SUPER,C,killclient",
-          "id": "effb8e1a3bc1d0a1",
-          "line": 16,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+E",
-          "definition": "bind=SUPER,E,spawn,xdg-open $HOME",
-          "id": "9196a405b69c9c52",
-          "line": 17,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SPACE",
-          "definition": "bind=SUPER,Space,spawn,$HOME/.local/bin/launcher.sh drun",
-          "id": "c4151f015d9584bc",
-          "line": 18,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+B",
-          "definition": "bind=SUPER,B,spawn,$HOME/.local/bin/open_browser.sh",
-          "id": "0bab3a5c7f205216",
-          "line": 19,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SLASH",
-          "definition": "bind=SUPER,SLASH,spawn,$HOME/.local/bin/launcher.sh emoji",
-          "id": "34455957a494492b",
-          "line": 20,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+R",
-          "definition": "bind=SUPER,R,spawn,$HOME/.local/bin/temp_note.sh",
-          "id": "a156555c71008280",
-          "line": 21,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+I",
-          "definition": "bind=SUPER,I,spawn,$HOME/.local/bin/settings_manager.sh",
-          "id": "12b7bf9e3f04293f",
-          "line": 22,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+N",
-          "definition": "bind=SUPER,N,spawn,$HOME/.local/bin/notif.sh toggle",
-          "id": "8f980368fef94e40",
-          "line": 23,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+V",
-          "definition": "bind=SUPER,V,spawn,$HOME/.local/bin/clipboard_menu.sh",
-          "id": "210d44d8610fb716",
-          "line": 26,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+V",
-          "definition": "bind=SUPER+SHIFT,V,spawn,$HOME/.local/bin/clipboard_menu.sh --wipe",
-          "id": "b6d9f3f14ffaa3fa",
-          "line": 27,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+K",
-          "definition": "bind=SUPER,K,spawn,$HOME/.local/bin/record.sh",
-          "id": "c9d01e8d8622cfcf",
-          "line": 28,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+K",
-          "definition": "bind=SUPER+SHIFT,K,spawn,$HOME/.local/bin/record.sh --select",
-          "id": "0ddbb005df646ad4",
-          "line": 29,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+TAB",
-          "definition": "bind=SUPER,TAB,spawn,$HOME/.local/bin/hakumenu.sh",
-          "id": "5f9f5edd1a750d69",
-          "line": 30,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+GRAVE",
-          "definition": "bind=SUPER,GRAVE,spawn,$HOME/.local/bin/navigation.sh toggle",
-          "id": "80a67630d6387aca",
-          "line": 31,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+Y",
-          "definition": "bind=SUPER,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --simple",
-          "id": "bb98fbe6de499a0f",
-          "line": 32,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+Y",
-          "definition": "bind=SUPER+SHIFT,Y,spawn,$HOME/.local/bin/wallpaper_select.sh --shell",
-          "id": "7b1a58fb621995d0",
-          "line": 33,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+E",
-          "definition": "bind=SUPER+SHIFT,E,spawn,$HOME/.local/bin/exit.sh",
-          "id": "cae75de81d775565",
-          "line": 34,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+Q",
-          "definition": "bind=SUPER+SHIFT,Q,spawn,$HOME/.local/bin/shutdown.sh",
-          "id": "01c19150fb029939",
-          "line": 35,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+T",
-          "definition": "bind=SUPER,T,spawn,$HOME/.local/bin/cava_manager.sh",
-          "id": "1f6917f27cb18d4a",
-          "line": 37,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+T",
-          "definition": "bind=SUPER+SHIFT,T,spawn,$HOME/.local/bin/cava_manager.sh --position",
-          "id": "f0b4a15043fb8b47",
-          "line": 38,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+P",
-          "definition": "bind=SUPER,P,spawn,$HOME/.local/bin/screenshot.sh",
-          "id": "187190c66995e7a8",
-          "line": 39,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+P",
-          "definition": "bind=SUPER+SHIFT,P,spawn,$HOME/.local/bin/screenshot.sh --fullscreen",
-          "id": "4084afbe59d3885b",
-          "line": 40,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+Z",
-          "definition": "bind=SUPER+SHIFT,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --cycle",
-          "id": "f345006c6d11d2f1",
-          "line": 42,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+Z",
-          "definition": "bind=SUPER,Z,spawn,$HOME/.local/bin/taskbar_manager.sh --toggle",
-          "id": "e953d8d53642c740",
-          "line": 43,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+CTRL+Z",
-          "definition": "bind=SUPER+CTRL,Z,spawn,$HOME/.local/bin/statusbar_manager.sh --toggle",
-          "id": "91fc4f2d3f644a23",
-          "line": 44,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "ALT+TAB",
-          "definition": "bind=ALT,TAB,toggleoverview,0",
-          "id": "071f0442a363c235",
-          "line": 47,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+G",
-          "definition": "bind=SUPER,G,toggleoverview,1",
-          "id": "9540b0815660d0e9",
-          "line": 48,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+W",
-          "definition": "bind=SUPER,W,togglefloating",
-          "id": "16b4bbdcfcd8ace6",
-          "line": 50,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+D",
-          "definition": "bind=SUPER,D,switch_proportion_preset,",
-          "id": "f05e1f068d6ebbeb",
-          "line": 52,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+F",
-          "definition": "bind=SUPER,F,togglemaximizescreen,",
-          "id": "5cbad194be268ffe",
-          "line": 54,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+F",
-          "definition": "bind=SUPER+SHIFT,F,togglefullscreen,",
-          "id": "dbeb641d23d93f0c",
-          "line": 55,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "ALT+SHIFT+F",
-          "definition": "bind=ALT+SHIFT,F,togglefakefullscreen,",
-          "id": "99dfe14935021a9a",
-          "line": 56,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+LEFT",
-          "definition": "bind=SUPER,Left,focusdir,left",
-          "id": "319fafb8eaf57f67",
-          "line": 58,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+RIGHT",
-          "definition": "bind=SUPER,Right,focusdir,right",
-          "id": "4a020b7d510a7bf0",
-          "line": 59,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+UP",
-          "definition": "bind=SUPER,Up,focusdir,up",
-          "id": "7978be82706e7126",
-          "line": 60,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+DOWN",
-          "definition": "bind=SUPER,Down,focusdir,down",
-          "id": "ad72e587d813569c",
-          "line": 61,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+A",
-          "definition": "bind=SUPER,A,focusdir,left",
-          "id": "e71b6ce86f2a6677",
-          "line": 62,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+S",
-          "definition": "bind=SUPER,S,focusdir,right",
-          "id": "712f9461765f7ed1",
-          "line": 63,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+A",
-          "definition": "bind=SUPER+SHIFT,A,exchange_client,left",
-          "id": "d833140c91cfa3cb",
-          "line": 65,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+S",
-          "definition": "bind=SUPER+SHIFT,S,exchange_client,right",
-          "id": "107ece003230bb17",
-          "line": 66,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+1",
-          "definition": "bind=SUPER,1,view,1,0",
-          "id": "4e78d7656c0700c5",
-          "line": 68,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+2",
-          "definition": "bind=SUPER,2,view,2,0",
-          "id": "ad3a65ea03275ebd",
-          "line": 69,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+3",
-          "definition": "bind=SUPER,3,view,3,0",
-          "id": "1a9faee37198bdad",
-          "line": 70,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+4",
-          "definition": "bind=SUPER,4,view,4,0",
-          "id": "f6d0cb45bd7a3b09",
-          "line": 71,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+5",
-          "definition": "bind=SUPER,5,view,5,0",
-          "id": "11c771b52d821a8b",
-          "line": 72,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+6",
-          "definition": "bind=SUPER,6,view,6,0",
-          "id": "55112ee4de4a1674",
-          "line": 73,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+7",
-          "definition": "bind=SUPER,7,view,7,0",
-          "id": "5b4472260492439f",
-          "line": 74,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+8",
-          "definition": "bind=SUPER,8,view,8,0",
-          "id": "5c8018fd50741edb",
-          "line": 75,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+9",
-          "definition": "bind=SUPER,9,view,9,0",
-          "id": "2978b05eb6f21493",
-          "line": 76,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+1",
-          "definition": "bind=SUPER+SHIFT,1,tag,1,0",
-          "id": "759f7c69dba17d6e",
-          "line": 78,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+2",
-          "definition": "bind=SUPER+SHIFT,2,tag,2,0",
-          "id": "2a3bc9b557d99e47",
-          "line": 79,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+3",
-          "definition": "bind=SUPER+SHIFT,3,tag,3,0",
-          "id": "d6bcd8210bd8dc1e",
-          "line": 80,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+4",
-          "definition": "bind=SUPER+SHIFT,4,tag,4,0",
-          "id": "59d45027a950f67f",
-          "line": 81,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+5",
-          "definition": "bind=SUPER+SHIFT,5,tag,5,0",
-          "id": "c086e07ad3069a98",
-          "line": 82,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+6",
-          "definition": "bind=SUPER+SHIFT,6,tag,6,0",
-          "id": "63c05e038a5f8456",
-          "line": 83,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+7",
-          "definition": "bind=SUPER+SHIFT,7,tag,7,0",
-          "id": "5766b00509ecb567",
-          "line": 84,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+8",
-          "definition": "bind=SUPER+SHIFT,8,tag,8,0",
-          "id": "f059de9fccd0f346",
-          "line": 85,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+9",
-          "definition": "bind=SUPER+SHIFT,9,tag,9,0",
-          "id": "e004098427f30a2b",
-          "line": 86,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+LEFT",
-          "definition": "bind=SUPER+SHIFT,Left,focusmon,left",
-          "id": "d36ecafd5054be50",
-          "line": 89,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+RIGHT",
-          "definition": "bind=SUPER+SHIFT,Right,focusmon,right",
-          "id": "801ddde488b0558d",
-          "line": 90,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+UP",
-          "definition": "bind=SUPER+SHIFT,Up,focusmon,up",
-          "id": "d264cf294e5ba9c7",
-          "line": 91,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+SHIFT+DOWN",
-          "definition": "bind=SUPER+SHIFT,Down,focusmon,down",
-          "id": "b02b2550906307c3",
-          "line": 92,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+ALT+LEFT",
-          "definition": "bind=SUPER+ALT,Left,tagmon,left",
-          "id": "d349b6ccb1ff1959",
-          "line": 93,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+ALT+RIGHT",
-          "definition": "bind=SUPER+ALT,Right,tagmon,right",
-          "id": "2e2d2bd065820ded",
-          "line": 94,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+ALT+UP",
-          "definition": "bind=SUPER+ALT,Up,tagmon,up",
-          "id": "90e750270a28ba7e",
-          "line": 95,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "SUPER+ALT+DOWN",
-          "definition": "bind=SUPER+ALT,Down,tagmon,down",
-          "id": "56edb460a8583415",
-          "line": 96,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86AUDIORAISEVOLUME",
-          "definition": "bind=none,XF86AudioRaiseVolume,spawn,$HOME/.local/bin/level_control.sh volume-up",
-          "id": "ea23ae40d3ab7859",
-          "line": 122,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86AUDIOLOWERVOLUME",
-          "definition": "bind=none,XF86AudioLowerVolume,spawn,$HOME/.local/bin/level_control.sh volume-down",
-          "id": "41a7152f82af7c24",
-          "line": 123,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86AUDIOMUTE",
-          "definition": "bind=none,XF86AudioMute,spawn,$HOME/.local/bin/level_control.sh volume-mute",
-          "id": "f43767a454d2f7af",
-          "line": 124,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86AUDIOMICMUTE",
-          "definition": "bind=none,XF86AudioMicMute,spawn,$HOME/.local/bin/level_control.sh mic-mute",
-          "id": "88266d738f143828",
-          "line": 125,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86MONBRIGHTNESSUP",
-          "definition": "bind=none,XF86MonBrightnessUp,spawn,$HOME/.local/bin/level_control.sh brightness-up",
-          "id": "7601d2d6e86833bf",
-          "line": 126,
-          "source": "src/home/.config/mango/bind.conf"
-        },
-        {
-          "chord": "XF86MONBRIGHTNESSDOWN",
-          "definition": "bind=none,XF86MonBrightnessDown,spawn,$HOME/.local/bin/level_control.sh brightness-down",
-          "id": "1707e3d0b5574af9",
-          "line": 127,
-          "source": "src/home/.config/mango/bind.conf"
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "4cded0008f2d8cb5",
+          "line": 36,
+          "source": "src/home/.config/quickshell/hakuspace/components/MemoryMaintenanceHost.qml",
+          "target": "memory"
         }
       ],
-      "path": "src/home/.config/mango/bind.conf",
-      "sha256": "bd64eac106c10ff3c3b3c83efd9a91574da699adb2c65f6246e18c2af21bd85c"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "SUPER+RETURN",
-          "definition": "Mod+Return { spawn \"kitty\"; }",
-          "id": "384a2d0d1a88318c",
-          "line": 20,
-          "source": "src/home/hakucfg/wm/niri-custom.kdl"
-        }
-      ],
-      "path": "src/home/hakucfg/wm/niri-custom.kdl",
-      "sha256": "a98d0cba771684ea2038c78751bc54388b58a66792cc0958d44326bcbfab562e"
+      "path": "src/home/.config/quickshell/hakuspace/components/MemoryMaintenanceHost.qml",
+      "sha256": "ca1b75fc4a109c09df8f054c5093bb50b3bedd5245de8bc70aa019a8cb469562"
     },
     {
       "inventory": [
@@ -4125,30 +4286,15 @@
     {
       "inventory": [
         {
-          "chord": "",
-          "definition": "IpcHandler {",
-          "id": "4cded0008f2d8cb5",
-          "line": 36,
-          "source": "src/home/.config/quickshell/hakuspace/components/MemoryMaintenanceHost.qml",
-          "target": "memory"
+          "chord": "SUPER+RETURN",
+          "definition": "Mod+Return { spawn \"kitty\"; }",
+          "id": "384a2d0d1a88318c",
+          "line": 20,
+          "source": "src/home/hakucfg/wm/niri-custom.kdl"
         }
       ],
-      "path": "src/home/.config/quickshell/hakuspace/components/MemoryMaintenanceHost.qml",
-      "sha256": "ca1b75fc4a109c09df8f054c5093bb50b3bedd5245de8bc70aa019a8cb469562"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "IpcHandler {",
-          "id": "2b8cedef56e27cfb",
-          "line": 53,
-          "source": "qml/components/shared/Utilities.qml",
-          "target": "hakuspace"
-        }
-      ],
-      "path": "qml/components/shared/Utilities.qml",
-      "sha256": "618c5b2e852a7c234460c7d1071623ee474c4aff0d80299bb8fb524ff512283c"
+      "path": "src/home/hakucfg/wm/niri-custom.kdl",
+      "sha256": "a98d0cba771684ea2038c78751bc54388b58a66792cc0958d44326bcbfab562e"
     }
   ]
 }

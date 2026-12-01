@@ -381,6 +381,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | IF | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
+| dynamic / unnamed | qs -c shell ipc call mpris playPause | ported | IPC target &#x27;mpris&#x27; (pauseAll, playPause, previous, next, select), live while a Shima part that shows media is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
 
@@ -838,6 +839,10 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L57 `GlobalShortcut { name: &quot;regionRecord&quot;; description: &quot;Records the selected region&quot;; onPressed: root.record() }`; keys: dynamic (bcc35f7785871cb1)
 - L58 `GlobalShortcut { name: &quot;regionRecordWithSound&quot;; description: &quot;Records the selected region with the configured audio profile&quot;; onPressed: root.recordWithSound() }`; keys: dynamic (264ccd22e2c30622)
 - L59 `GlobalShortcut { name: &quot;regionMenu&quot;; description: &quot;Opens the unified snip menu&quot;; onPressed: root.menu() }`; keys: dynamic (5a0acc7dd42b4cee)
+
+### qml/inir/services/MprisController.qml
+
+- L1556 `IpcHandler {`; keys: dynamic (2b163cd768d629fe)
 
 ### services/AppSearch.qml
 

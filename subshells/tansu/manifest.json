@@ -38,8 +38,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "0ed09997ca9e060fb9d65be58a1a029f75c4c4499a69bceb366b05ba550f1eeb",
-      "size": 27088,
+      "sha256": "595a69f72a19709ff6961e996bdb5a85567316cf939abb75ee1798bbb0d299c9",
+      "size": 36912,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "37d5bc7db2f4d6a906f6abb4b1597975c6cce6e5daf0dd05d4bca5ab796eea75",
-      "size": 50149,
+      "sha256": "d0d158bcdae436d0a890c95669035453a7f571c0b2445f6f9dc27941871cf9e1",
+      "size": 73655,
       "source": "data/keybindings.json"
     },
     {

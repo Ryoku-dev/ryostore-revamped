@@ -27,6 +27,22 @@
       "source": "README.md"
     },
     {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "28935ac3c827825fbba941c68ac2935f15464d70d4303ab513c06f6d64420e10",
+      "size": 1184,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ba588c2445092ef5ca3872a4573a27f428f41ef70987a65087d40a5198d5161",
+      "size": 1917,
+      "source": "data/keybindings.json"
+    },
+    {
       "destination": "data/presets/lumania-default.json",
       "install": true,
       "mode": "0644",

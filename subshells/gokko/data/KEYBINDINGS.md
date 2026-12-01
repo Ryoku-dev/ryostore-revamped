@@ -53,14 +53,30 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ## Upstream definitions
 
+### MacLock/hyprland.lua
+
+- L4 `hl.bind(&quot;SUPER + L&quot;, hl.dsp.exec_cmd(&quot;sh ~/.config/quickshell/MacLock/lock-via-ipc.sh&quot;))`; keys: SUPER+L (8b598a8087492e37)
+
+### MacShell/macshell.lua
+
+- L15 `hl.bind(&quot;SUPER + Z&quot;,          hl.dsp.exec_cmd(qs .. &quot;settings toggle&quot;))`; keys: SUPER+Z (c657d97bce05e5db)
+- L16 `hl.bind(&quot;SUPER + V&quot;,          hl.dsp.exec_cmd(qs .. &quot;spotlight clipboard&quot;))`; keys: SUPER+V (4f7880df7a43e967)
+- L17 `hl.bind(&quot;SUPER + period&quot;,     hl.dsp.exec_cmd(qs .. &quot;spotlight emoji&quot;))`; keys: SUPER+PERIOD (84fb49d5dca7dbc5)
+- L18 `hl.bind(&quot;SUPER + Space&quot;,      hl.dsp.exec_cmd(qs .. &quot;spotlight toggle&quot;))`; keys: SUPER+SPACE (e565e07c63c170b1)
+- L19 `hl.bind(&quot;ALT + TAB&quot;,          hl.dsp.exec_cmd(qs .. &quot;switcher next&quot;))`; keys: ALT+TAB (6ac6fee71a5d3d02)
+- L20 `hl.bind(&quot;CTRL + ALT + W&quot;,     hl.dsp.exec_cmd(qs .. &quot;wallpapers toggle&quot;))`; keys: CTRL+ALT+W (b83796ca359da425)
+- L21 `hl.bind(&quot;PRINT&quot;,              hl.dsp.exec_cmd(qs .. &quot;screenshot region&quot;))`; keys: PRINT (253053078d33c471)
+- L45 `hl.bind(k[1], hl.dsp.exec_cmd(k[2]), { locked = true, repeating = k[3] })`; keys: dynamic (05ad169323c01548)
+- L49 `hl.bind(&quot;SUPER + L&quot;,          hl.dsp.exec_cmd(&quot;sh ~/.config/quickshell/MacLock/lock-via-ipc.sh&quot;))`; keys: SUPER+L (88ebc50406694e1d)
+
 ### qml/gokko/runtime/Runtime.qml
 
-- L451 `IpcHandler {`; keys: dynamic (551f7514529f5471)
-- L461 `IpcHandler {`; keys: dynamic (c0259e5897bad061)
-- L468 `IpcHandler {`; keys: dynamic (460d68f395429a3b)
-- L474 `IpcHandler {`; keys: dynamic (cbbeafedd7604d30)
-- L486 `IpcHandler {`; keys: dynamic (08b6a037f8e12ce2)
-- L497 `IpcHandler {`; keys: dynamic (4b1df2b71e528eba)
+- L489 `IpcHandler {`; keys: dynamic (551f7514529f5471)
+- L499 `IpcHandler {`; keys: dynamic (c0259e5897bad061)
+- L506 `IpcHandler {`; keys: dynamic (460d68f395429a3b)
+- L512 `IpcHandler {`; keys: dynamic (cbbeafedd7604d30)
+- L524 `IpcHandler {`; keys: dynamic (08b6a037f8e12ce2)
+- L535 `IpcHandler {`; keys: dynamic (4b1df2b71e528eba)
 
 ### qml/macshell/AboutApp.qml
 
@@ -100,19 +116,3 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L461 `+ &quot;if [ -n \&quot;$gp\&quot; ]; then jq -nc --arg p \&quot;$gp\&quot; &#x27;{plainLyrics:$p}&#x27;; &quot;`; keys: dynamic (2a37de494fe09919)
 - L462 `+ &quot;elif [ -n \&quot;$r\&quot; ]; then printf &#x27;%s&#x27; \&quot;$r\&quot;; else printf &#x27;{}&#x27;; fi&quot;,`; keys: dynamic (11b8a96f439a57a9)
 - L883 `IpcHandler {`; keys: dynamic (0c50c630b05b112b)
-
-### MacShell/macshell.lua
-
-- L15 `hl.bind(&quot;SUPER + Z&quot;,          hl.dsp.exec_cmd(qs .. &quot;settings toggle&quot;))`; keys: SUPER+Z (c657d97bce05e5db)
-- L16 `hl.bind(&quot;SUPER + V&quot;,          hl.dsp.exec_cmd(qs .. &quot;spotlight clipboard&quot;))`; keys: SUPER+V (4f7880df7a43e967)
-- L17 `hl.bind(&quot;SUPER + period&quot;,     hl.dsp.exec_cmd(qs .. &quot;spotlight emoji&quot;))`; keys: SUPER+PERIOD (84fb49d5dca7dbc5)
-- L18 `hl.bind(&quot;SUPER + Space&quot;,      hl.dsp.exec_cmd(qs .. &quot;spotlight toggle&quot;))`; keys: SUPER+SPACE (e565e07c63c170b1)
-- L19 `hl.bind(&quot;ALT + TAB&quot;,          hl.dsp.exec_cmd(qs .. &quot;switcher next&quot;))`; keys: ALT+TAB (6ac6fee71a5d3d02)
-- L20 `hl.bind(&quot;CTRL + ALT + W&quot;,     hl.dsp.exec_cmd(qs .. &quot;wallpapers toggle&quot;))`; keys: CTRL+ALT+W (b83796ca359da425)
-- L21 `hl.bind(&quot;PRINT&quot;,              hl.dsp.exec_cmd(qs .. &quot;screenshot region&quot;))`; keys: PRINT (253053078d33c471)
-- L45 `hl.bind(k[1], hl.dsp.exec_cmd(k[2]), { locked = true, repeating = k[3] })`; keys: dynamic (05ad169323c01548)
-- L49 `hl.bind(&quot;SUPER + L&quot;,          hl.dsp.exec_cmd(&quot;sh ~/.config/quickshell/MacLock/lock-via-ipc.sh&quot;))`; keys: SUPER+L (88ebc50406694e1d)
-
-### MacLock/hyprland.lua
-
-- L4 `hl.bind(&quot;SUPER + L&quot;, hl.dsp.exec_cmd(&quot;sh ~/.config/quickshell/MacLock/lock-via-ipc.sh&quot;))`; keys: SUPER+L (8b598a8087492e37)

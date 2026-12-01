@@ -233,7 +233,7 @@
       "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "2f8ddf9965997d98e9d02e54ff860adbc75975bab2b8ebb35b2596f1847797e8",
+      "manifestSha256": "137cfc6ba0adc9038c6918981cd4e1e81780d37d7ef3b5c45c1a874c04bace59",
       "metadata": {
         "standaloneBar": true
       },
@@ -301,7 +301,7 @@
       "downloadPaused": true,
       "id": "hakuspace",
       "manifest": "manifest.json",
-      "manifestSha256": "cd5e4b4f4909985142d649ee5d4e01bffcb877ec9fe5ff57d0af947c3f322a1b",
+      "manifestSha256": "5d5201f9d1678ce5cd7b294669133c1468d3afad1cf92c317e0e1596217b2902",
       "metadata": {
         "standaloneBar": true
       },
@@ -550,7 +550,7 @@
       "downloadPaused": true,
       "id": "imi",
       "manifest": "manifest.json",
-      "manifestSha256": "6a100192695f7a83b6f065e269b95eb1956d0c691879b0f0abddd36688fcb370",
+      "manifestSha256": "582fb1c60921728b8527ffb17866b1fe2728beb21004a4f5e442a85efe5a2455",
       "metadata": {
         "standaloneBar": true
       },
@@ -612,7 +612,7 @@
       "downloadPaused": true,
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "0585d028fbd8ce3211158fb97e983463fee933dcb840d1dd38486e539ed9b65b",
+      "manifestSha256": "23a219268b95b083c03d96a15c899326dd4819469cedfb9b8dd45b4a8ccd965b",
       "metadata": {
         "standaloneBar": true
       },
@@ -735,7 +735,7 @@
       "downloadPaused": true,
       "id": "karuma",
       "manifest": "manifest.json",
-      "manifestSha256": "e460379f527eccbe7275a27ac02851f0dffd1555f745ba5e5160c54da1449b89",
+      "manifestSha256": "49a0b24c13a0d8b7de43fa156b96f1712e0dcf6adbec49e5437b3921fcaf85d2",
       "metadata": {
         "standaloneBar": true
       },
@@ -782,7 +782,7 @@
       "downloadPaused": true,
       "id": "lumania",
       "manifest": "manifest.json",
-      "manifestSha256": "25846024d36926178f3faa28700f8095938358368bfdf79005cccb93d4998b94",
+      "manifestSha256": "6a3d0330c6a7ece00fd24b03759bed81b1396b261de306a24743478b4027a7e3",
       "metadata": {
         "standaloneBar": true
       },
@@ -831,7 +831,7 @@
       "downloadPaused": true,
       "id": "minflair",
       "manifest": "manifest.json",
-      "manifestSha256": "7b8d5587816a9b83299a483164212a8c14e02ff511e0c1521830b12278e0fc92",
+      "manifestSha256": "a63bd5586521fc13073fccb31d5857ff6c89552dabeaed4579c55d78cf528e28",
       "metadata": {
         "standaloneBar": true
       },
@@ -1032,7 +1032,7 @@
       "downloadPaused": true,
       "id": "oxta",
       "manifest": "manifest.json",
-      "manifestSha256": "7d5eb5d997bc07f8b86696cee71ad2be3b084cc8ff40a566b038ead534a22205",
+      "manifestSha256": "a52c5ee6a767e6fe2ac524aea2ad5a8e42f89dd5326e885c174c8671b82120e8",
       "metadata": {
         "standaloneBar": true
       },
@@ -1125,7 +1125,7 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "3eb44b33061ae252cb3005d3fe9eb80ad83daaaf51fa16c6952fba82236f131a",
+      "manifestSha256": "c2f220cf2097b51e4e9ff4ce9bad2276208305c91d78e32cf5b44b638344d4c1",
       "metadata": {
         "standaloneBar": true
       },
@@ -1283,7 +1283,7 @@
       "downloadPaused": true,
       "id": "qsbar",
       "manifest": "manifest.json",
-      "manifestSha256": "e4b0752c6e33a0ccd3f79db4b352429a820ea3cd7ae1f08f6e6960aaf87e554a",
+      "manifestSha256": "4eb573b70b83ecd261f25118c00750b73c46a8789cbf3652d99485e3f763f2bc",
       "metadata": {
         "standaloneBar": true
       },
@@ -1325,7 +1325,7 @@
       "downloadPaused": true,
       "id": "ricelin",
       "manifest": "manifest.json",
-      "manifestSha256": "67910a7511d33ee63191955d0946da6559a8c7ad933de1e64adf33b6bb910ef1",
+      "manifestSha256": "ec39a4767f8ac312228f04e3eb9b02c4803a8d63302e7c356a290967fa3d387b",
       "metadata": {
         "standaloneBar": true
       },
@@ -1431,7 +1431,7 @@
       "downloadPaused": true,
       "id": "tansu",
       "manifest": "manifest.json",
-      "manifestSha256": "a2dfe405b55c7caf23358f3c9136664cdc04ca7e11d50a5c67d507764d17f941",
+      "manifestSha256": "a0fe18e71f44d15f83c79f80c95100be594ae69717ab86031cbcf249bd341a2e",
       "metadata": {
         "standaloneBar": true
       },

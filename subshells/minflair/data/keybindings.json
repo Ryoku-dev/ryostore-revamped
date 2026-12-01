@@ -1078,6 +1078,103 @@
       "id": "ipc.lockScreen",
       "reason": "Upstream's `lockScreen` IPC controller ran its own PAM helper; the lock screen is the minflair-lockscreen contribution inside Ryoku's lock process.",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-c77c8cdd89db2368",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c77c8cdd89db2368",
+      "status": "excluded"
+    },
+    {
+      "chord": "/",
+      "command": [],
+      "id": "local-bd217b8a30469889",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "bd217b8a30469889",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8bb612588bc36af4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8bb612588bc36af4",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-bb4d761564bb4ba5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "bb4d761564bb4ba5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8040dd623c0a1e6b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8040dd623c0a1e6b",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "local-549eb932e329906f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "549eb932e329906f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ead761618864827b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ead761618864827b",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+TAB",
+      "command": [],
+      "id": "local-633ea19e41db7487",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "633ea19e41db7487",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-af18e07190daecd6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "af18e07190daecd6",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+TAB",
+      "command": [],
+      "id": "local-555edaab2060e4f9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "555edaab2060e4f9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "minflair",
+        "toggle",
+        "<widgetId>"
+      ],
+      "id": "local-d1eacee5e3336d79",
+      "reason": "IPC target `minflair` (toggle, open, close), live while the minflair bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "d1eacee5e3336d79",
+      "status": "ported"
     }
   ],
   "schema": 1,
@@ -1839,6 +1936,102 @@
       "inventory": [],
       "path": "config/quickshell/shell.qml",
       "sha256": "5a8516fc9a9203d159466ec890d2237445dfcf1e81bc12e30e5a3520b4efa803"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "c77c8cdd89db2368",
+          "line": 243,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "/",
+          "definition": "sequence: \"/\"",
+          "id": "bd217b8a30469889",
+          "line": 244,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "8bb612588bc36af4",
+          "line": 253,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "bb4d761564bb4ba5",
+          "line": 254,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "8040dd623c0a1e6b",
+          "line": 269,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "549eb932e329906f",
+          "line": 270,
+          "source": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml"
+        }
+      ],
+      "path": "qml/Modules/KeybindsCheatSheet/KeybindsCheatSheet.qml",
+      "sha256": "55c96040069d31d0aa3e3401b56e7bb43ce55b7d0a6d9b0425923b2389ab5f50"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "ead761618864827b",
+          "line": 145,
+          "source": "qml/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "CTRL+TAB",
+          "definition": "sequence: \"Ctrl+Tab\"",
+          "id": "633ea19e41db7487",
+          "line": 146,
+          "source": "qml/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "af18e07190daecd6",
+          "line": 158,
+          "source": "qml/Modules/Settings/Settings.qml"
+        },
+        {
+          "chord": "CTRL+SHIFT+TAB",
+          "definition": "sequence: \"Ctrl+Shift+Tab\"",
+          "id": "555edaab2060e4f9",
+          "line": 159,
+          "source": "qml/Modules/Settings/Settings.qml"
+        }
+      ],
+      "path": "qml/Modules/Settings/Settings.qml",
+      "sha256": "d1640dec1329724a14484a5c95faee98020083b1c950da618624ddc15cbb87f6"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d1eacee5e3336d79",
+          "line": 43,
+          "source": "qml/bar/Main.qml",
+          "target": "minflair"
+        }
+      ],
+      "path": "qml/bar/Main.qml",
+      "sha256": "5bf86f54b54149933edce94fa14e821e52eb45352303bb0a2221040d2935b163"
     }
   ]
 }

@@ -736,10 +736,460 @@
       "reason": "Bare-Super search shortcut under Quickshell's appid; Ryoku installs no upstream keymap and opens Tansu Phone through its launcher route (Super+Space). The compat GlobalShortcut is inert.",
       "sourceId": "b5490f876e33f5d8",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-7a05af402deec6dc",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "7a05af402deec6dc",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-5d093ca04d33a8a6",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5d093ca04d33a8a6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-c414ff52b6f3c2af",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c414ff52b6f3c2af",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu",
+        "toggle"
+      ],
+      "id": "local-c0237aaaf81f6e15",
+      "reason": "Tansu's own target `tansu` (settings, toggle, show, hide). The name is computed so only the primary scene registers it and a second Tansu instance never collides; it is always `tansu` while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "c0237aaaf81f6e15",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-wallpaperphone",
+        "toggle"
+      ],
+      "id": "local-5c629498943ae311",
+      "reason": "IPC target `tansu-wallpaperphone` (toggle, show, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "5c629498943ae311",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-quickpanel",
+        "toggle"
+      ],
+      "id": "local-96ddac224501e78f",
+      "reason": "IPC target `tansu-quickpanel` (toggle, show, hide, keepAwake), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "96ddac224501e78f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-phone",
+        "toggle"
+      ],
+      "id": "local-9d94f62c19552892",
+      "reason": "IPC target `tansu-phone` (toggle, show, hide, go, back, home), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "9d94f62c19552892",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-launcherphone",
+        "toggle"
+      ],
+      "id": "local-f50d5f8044c94ba3",
+      "reason": "IPC target `tansu-launcherphone` (toggle, show, hide, mode, toggleMode), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "f50d5f8044c94ba3",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-applauncher",
+        "toggle"
+      ],
+      "id": "local-7020b451d6716bf0",
+      "reason": "IPC target `tansu-applauncher` (toggle, show, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "7020b451d6716bf0",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-fc24f8f938b6dda6",
+      "reason": "Bare-Super search shortcut under Quickshell's appid; Ryoku installs no upstream keymap and opens Tansu Phone through its launcher route (Super+Space). The compat GlobalShortcut is inert.",
+      "sourceId": "fc24f8f938b6dda6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-wallpaperpicker",
+        "toggle"
+      ],
+      "id": "local-e3aed9bf2ca06a67",
+      "reason": "IPC target `tansu-wallpaperpicker` (toggle, show, hide, togglelock, wallhaven, showlock), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "e3aed9bf2ca06a67",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-settings",
+        "toggle"
+      ],
+      "id": "local-3e832adfbe2f5bfe",
+      "reason": "IPC target `tansu-settings` (toggle, show, hide, page), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "3e832adfbe2f5bfe",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-barlayout",
+        "get"
+      ],
+      "id": "local-208e2351f89079e4",
+      "reason": "IPC target `tansu-barlayout` (get, move, reset, clearall, movescreen, resetscreen), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "208e2351f89079e4",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-barposition",
+        "set",
+        "<name>"
+      ],
+      "id": "local-17690c5f5efce3d5",
+      "reason": "IPC target `tansu-barposition` (set, cycle, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "17690c5f5efce3d5",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-barstyle",
+        "set",
+        "<name>"
+      ],
+      "id": "local-eaecd03f679e2141",
+      "reason": "IPC target `tansu-barstyle` (set, cycle, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "eaecd03f679e2141",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-presets",
+        "toggle"
+      ],
+      "id": "local-ec3a58a6517d6b2c",
+      "reason": "IPC target `tansu-presets` (list, save, apply, remove, undo, undelete, rename, favorite, toggle, open), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "ec3a58a6517d6b2c",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-discord",
+        "mute"
+      ],
+      "id": "local-6fab3a8ae069084d",
+      "reason": "IPC target `tansu-discord` (mute, deafen, authorize, reconnect, focus, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "6fab3a8ae069084d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-desktopedit",
+        "toggle"
+      ],
+      "id": "local-1938add6f5073435",
+      "reason": "IPC target `tansu-desktopedit` (compactwindows, toggle, open, close), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "1938add6f5073435",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-eq",
+        "open"
+      ],
+      "id": "local-fd5c0a9bc1eb5b12",
+      "reason": "IPC target `tansu-eq` (open, preset, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "fd5c0a9bc1eb5b12",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-focus",
+        "toggle"
+      ],
+      "id": "local-ebe353accd5a9435",
+      "reason": "IPC target `tansu-focus` (toggle, enable, disable, status), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "ebe353accd5a9435",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-gamemode",
+        "toggle"
+      ],
+      "id": "local-6a9a85f53b4f711f",
+      "reason": "IPC target `tansu-gamemode` (toggle, enable, disable, status), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "6a9a85f53b4f711f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-osd",
+        "volumeUp"
+      ],
+      "id": "local-4b0768b6a8f3b482",
+      "reason": "IPC target `tansu-osd` (volumeUp, volumeDown, toggleMute, toggleMicMute, brightnessUp, brightnessDown, hide), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "4b0768b6a8f3b482",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-updates",
+        "refresh"
+      ],
+      "id": "local-15df33627e6882ca",
+      "reason": "IPC target `tansu-updates` (refresh, run, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "15df33627e6882ca",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-privacy",
+        "dump"
+      ],
+      "id": "local-56a5bde87d14f25f",
+      "reason": "IPC target `tansu-privacy` (dump, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "56a5bde87d14f25f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-region",
+        "screenshot"
+      ],
+      "id": "local-494dfaa73434cfe4",
+      "reason": "IPC target `tansu-region` (screenshot, save, record, recordSound, toggleRecord, stop, cancel), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "494dfaa73434cfe4",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-options",
+        "get",
+        "<key>"
+      ],
+      "id": "local-fba149ab5db9a17f",
+      "reason": "IPC target `tansu-options` (get, set, reset), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "fba149ab5db9a17f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-scale",
+        "set",
+        "<monitor>",
+        "<value>"
+      ],
+      "id": "local-85225ba9b1756cb8",
+      "reason": "IPC target `tansu-scale` (set, bump, reset, get), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "85225ba9b1756cb8",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-statusicons",
+        "refresh"
+      ],
+      "id": "local-83f96c5521eb9a0d",
+      "reason": "IPC target `tansu-statusicons` (get, refresh), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "83f96c5521eb9a0d",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "tansu-wallpaper",
+        "random"
+      ],
+      "id": "local-b01c5dd852d56c65",
+      "reason": "IPC target `tansu-wallpaper` (random, set, get, setmonitor, getmonitor, randommonitor, monitors, getfolder, setlock, getlock, setlockmonitor, getlockmonitor), live while Tansu is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "b01c5dd852d56c65",
+      "status": "ported"
     }
   ],
   "schema": 1,
   "sources": [
+    {
+      "inventory": [
+        {
+          "chord": "SUPER+CTRL+ALT+SLASH",
+          "definition": "hl.bind(\"CTRL+SUPER+ALT+Slash\", hl.dsp.exec_cmd(\"xdg-open ~/.config/hypr/custom/keybinds.lua\"), {description = \"Shell (more): Edit user keybinds\"} )",
+          "id": "2711db74046d0254",
+          "line": 1,
+          "source": "hypr/custom/keybinds.lua"
+        }
+      ],
+      "path": "hypr/custom/keybinds.lua",
+      "sha256": "403a37bacf49035eca01e2855e98eb42aca4649a228819a35d67a8a3f31ac2c8"
+    },
     {
       "inventory": [
         {
@@ -1302,15 +1752,357 @@
     {
       "inventory": [
         {
-          "chord": "SUPER+CTRL+ALT+SLASH",
-          "definition": "hl.bind(\"CTRL+SUPER+ALT+Slash\", hl.dsp.exec_cmd(\"xdg-open ~/.config/hypr/custom/keybinds.lua\"), {description = \"Shell (more): Edit user keybinds\"} )",
-          "id": "2711db74046d0254",
-          "line": 1,
-          "source": "hypr/custom/keybinds.lua"
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "c0237aaaf81f6e15",
+          "line": 86,
+          "source": "qml/Scene.qml",
+          "target": "root.primary ? \"tansu\" : \"\""
         }
       ],
-      "path": "hypr/custom/keybinds.lua",
-      "sha256": "403a37bacf49035eca01e2855e98eb42aca4649a228819a35d67a8a3f31ac2c8"
+      "path": "qml/Scene.qml",
+      "sha256": "ce6cd9cad8a0a7a818f6c3da99c1305f0b9d19d21e84d3116ef0aae76420d86c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "5c629498943ae311",
+          "line": 529,
+          "source": "qml/modules/tansu/launcher/LauncherPhone.qml",
+          "target": "tansu-wallpaperphone"
+        }
+      ],
+      "path": "qml/modules/tansu/launcher/LauncherPhone.qml",
+      "sha256": "437b95db09c9a0fc48fe9d1567a7766892170b5bf87fdcb01cfae422c6067348"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "96ddac224501e78f",
+          "line": 1120,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-quickpanel"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "9d94f62c19552892",
+          "line": 1140,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-phone"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "f50d5f8044c94ba3",
+          "line": 1171,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-launcherphone"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "7020b451d6716bf0",
+          "line": 1203,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-applauncher"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut {",
+          "id": "fc24f8f938b6dda6",
+          "line": 1227,
+          "name": "searchToggleRelease",
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "e3aed9bf2ca06a67",
+          "line": 1237,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-wallpaperpicker"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "3e832adfbe2f5bfe",
+          "line": 1268,
+          "source": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+          "target": "tansu-settings"
+        }
+      ],
+      "path": "qml/modules/tansu/quickPanel/QuickPanel.qml",
+      "sha256": "accbfd561209e8ad14480c85b0cfc0c1d1e30c1ddfdc7dd28eba321b2e57de86"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "208e2351f89079e4",
+          "line": 496,
+          "source": "qml/services/BarLayoutService.qml",
+          "target": "tansu-barlayout"
+        }
+      ],
+      "path": "qml/services/BarLayoutService.qml",
+      "sha256": "d078db7028980fb729906f66633e51c863e0fcb2b60ab034bb074e1a96041b6d"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "17690c5f5efce3d5",
+          "line": 121,
+          "source": "qml/services/BarPositionService.qml",
+          "target": "tansu-barposition"
+        }
+      ],
+      "path": "qml/services/BarPositionService.qml",
+      "sha256": "f6b92adaaadb416dc162a3f425a91ad7eb04fdb9a6c7055fb692777cd94943d1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "eaecd03f679e2141",
+          "line": 95,
+          "source": "qml/services/BarStyleService.qml",
+          "target": "tansu-barstyle"
+        }
+      ],
+      "path": "qml/services/BarStyleService.qml",
+      "sha256": "3d729eb982964847ceeaff99d8eee8fd1529d10d80c7864e0cebd5e7dd16a597"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ec3a58a6517d6b2c",
+          "line": 1262,
+          "source": "qml/services/DesktopPresetService.qml",
+          "target": "tansu-presets"
+        }
+      ],
+      "path": "qml/services/DesktopPresetService.qml",
+      "sha256": "2b586f70c6ec0f14d180dec773f46bc28d25fa01bf408434286275e8ad0a5bb3"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "6fab3a8ae069084d",
+          "line": 246,
+          "source": "qml/services/DiscordVoiceService.qml",
+          "target": "tansu-discord"
+        }
+      ],
+      "path": "qml/services/DiscordVoiceService.qml",
+      "sha256": "320fc0fe41bd14bae2e7b5c64c1f5009ee5ef58b19971740dcad6529f13fb169"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "1938add6f5073435",
+          "line": 270,
+          "source": "qml/services/EditMode.qml",
+          "target": "tansu-desktopedit"
+        }
+      ],
+      "path": "qml/services/EditMode.qml",
+      "sha256": "6c5cbc60157f7e23b07c0cf2c8c37949f085864d1ad8a33705831225282ed527"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fd5c0a9bc1eb5b12",
+          "line": 101,
+          "source": "qml/services/EqualizerService.qml",
+          "target": "tansu-eq"
+        }
+      ],
+      "path": "qml/services/EqualizerService.qml",
+      "sha256": "f7ff7b4e97326d851bddcc66ea99ea38d9edadae4949e79494b7d85fdb45127c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "+ \"n=${f##*/}\\n\"",
+          "id": "7a05af402deec6dc",
+          "line": 474,
+          "source": "qml/services/FilesStackService.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"t=${f%/files/*}\\n\"",
+          "id": "5d093ca04d33a8a6",
+          "line": 475,
+          "source": "qml/services/FilesStackService.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"dir=${p%/*}\\n\"",
+          "id": "c414ff52b6f3c2af",
+          "line": 482,
+          "source": "qml/services/FilesStackService.qml"
+        }
+      ],
+      "path": "qml/services/FilesStackService.qml",
+      "sha256": "42b5d372b519af256ddcacb0e535e317a2e2eb1453aeaddd5cd63b5e8d12d04c"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ebe353accd5a9435",
+          "line": 179,
+          "source": "qml/services/FocusService.qml",
+          "target": "tansu-focus"
+        }
+      ],
+      "path": "qml/services/FocusService.qml",
+      "sha256": "8dad8a8a4bcf5721382e962b6cdc9cc1cfe3330cb3027cc76c982796d06b2ae4"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "6a9a85f53b4f711f",
+          "line": 34,
+          "source": "qml/services/GameModeService.qml",
+          "target": "tansu-gamemode"
+        }
+      ],
+      "path": "qml/services/GameModeService.qml",
+      "sha256": "299ab9fd14cd64351f076bb59d0686ca11eb1068a917ca4d1e218741663fbba1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "4b0768b6a8f3b482",
+          "line": 133,
+          "source": "qml/services/OSDSource.qml",
+          "target": "tansu-osd"
+        }
+      ],
+      "path": "qml/services/OSDSource.qml",
+      "sha256": "99cb58b74e14ec95bde6cb5e272210e5de1bb998a95b1e54463c1a6e5c7ee02e"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "15df33627e6882ca",
+          "line": 94,
+          "source": "qml/services/PackageUpdatesService.qml",
+          "target": "tansu-updates"
+        }
+      ],
+      "path": "qml/services/PackageUpdatesService.qml",
+      "sha256": "8aafa32667ad21bf0abc31ec6d207b41430ae4da4258b2c437a518babce59da5"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "56a5bde87d14f25f",
+          "line": 185,
+          "source": "qml/services/PrivacyService.qml",
+          "target": "tansu-privacy"
+        }
+      ],
+      "path": "qml/services/PrivacyService.qml",
+      "sha256": "d76d23ba95ce1a51f9c2f801b4fae83c834ce9c54f6f15ba3c430bbbeb1284f0"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "494dfaa73434cfe4",
+          "line": 92,
+          "source": "qml/services/RegionService.qml",
+          "target": "tansu-region"
+        }
+      ],
+      "path": "qml/services/RegionService.qml",
+      "sha256": "0ad278f0728b599fccde40dd9f69f9f82f3df6ee9515f925cc6dc6db828c8f02"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fba149ab5db9a17f",
+          "line": 555,
+          "source": "qml/services/SettingsService.qml",
+          "target": "tansu-options"
+        }
+      ],
+      "path": "qml/services/SettingsService.qml",
+      "sha256": "8d19058620fd910933014da9b808f4ff113b7869c5fd2bdc1d7430786ed6c8fd"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "85225ba9b1756cb8",
+          "line": 193,
+          "source": "qml/services/ShellScale.qml",
+          "target": "tansu-scale"
+        }
+      ],
+      "path": "qml/services/ShellScale.qml",
+      "sha256": "8055ede7cbe88d9b63945b138d46680b672f7b197170d96f697f1f2007b030bc"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "83f96c5521eb9a0d",
+          "line": 111,
+          "source": "qml/services/StatusIconsService.qml",
+          "target": "tansu-statusicons"
+        }
+      ],
+      "path": "qml/services/StatusIconsService.qml",
+      "sha256": "49c6dbf071573a5d081adb57cfbbab10c4d9bc3af1a517cbe091804e76639d93"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "b01c5dd852d56c65",
+          "line": 654,
+          "source": "qml/services/WallpaperService.qml",
+          "target": "tansu-wallpaper"
+        }
+      ],
+      "path": "qml/services/WallpaperService.qml",
+      "sha256": "abf8c114b787ce68fc1c901fa1312b8f9ad7c8a9ae98283dbe4678b3420a15f8"
     },
     {
       "inventory": [
