@@ -41,8 +41,11 @@ def main():
             source=Path(__file__).with_name("capture.qml").read_text()
             for path,alias in (("qml","Imi"),("qml/shared/common","Options"),("qml/dock","Design"),("qml/shared/services","Services")):
                 source=source.replace('import "../'+path+'" as '+alias,'import "file://'+str(item/path)+'" as '+alias)
-            names=["full","bar","dock"] if mode=="subshell" else [mode]
-            creates="\n".join('create("'+str(item/"qml"/("Scene.qml" if name=="full" else name+"/Main.qml"))+'", "'+name+'");' for name in names)
+            # The full subshell is the imi-default preset: the extras Scene, the bar,
+            # the dock and the session screen part.
+            entries={"full":"Scene.qml","session":"components/powerMenu/imi-session/Main.qml"}
+            names=["full","bar","dock","session"] if mode=="subshell" else [mode]
+            creates="\n".join('create("'+str(item/"qml"/entries.get(name,name+"/Main.qml"))+'", "'+name+'");' for name in names)
             qml.write_text(source.replace('// CREATE_ENTRIES',creates))
             log=case/"qs.log"
             qs=desktop.shell_process([args.quickshell,"-p",str(qml),"--no-color"],log,env=env)

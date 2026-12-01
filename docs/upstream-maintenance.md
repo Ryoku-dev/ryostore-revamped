@@ -231,7 +231,11 @@ Definitions are classed by where they come from:
 - A QML `GlobalShortcut`, `CustomShortcut` or `IpcHandler` definition needs a
   decision: record a working command or remap, or explain a deliberate
   exclusion. `unported` blocks acceptance, and a new one in an upstream update
-  is a conflict.
+  is a conflict. Wrapper and qualified types count too: any type whose name
+  ends in `GlobalShortcut`, `CustomShortcut` or `IpcHandler`, such as ii's
+  `CompositorGlobalShortcut`, `BusIpcHandler` or `Hyprland.GlobalShortcut`.
+  Each row records the shortcut's `name` or the IPC `target`, in any
+  declaration form, including `property IpcHandler h: IpcHandler { ... }`.
 
 JSON alone is not proof that a command or registration works. Verify both with
 native provider tests.

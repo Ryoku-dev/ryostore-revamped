@@ -22,6 +22,9 @@ PROTECTED_SETTINGS = tuple(_PLATFORM["protectedSettings"])
 RYOKU_IPC_TARGETS = frozenset(_PLATFORM["ipcTargets"])
 RYOKU_SHORTCUT_APPID = _PLATFORM["shortcuts"]["appid"]
 RYOKU_SHORTCUTS = frozenset(_PLATFORM["shortcuts"]["names"])
+# Desktop widget prefixes: Ryoku's own widgets, and prefix starts one item owns.
+RYOKU_WIDGET_PREFIXES = frozenset(_PLATFORM["widgetPrefixes"]["ryoku"])
+OWNED_WIDGET_PREFIXES = dict(_PLATFORM["widgetPrefixes"]["owned"])
 
 
 def protected_setting(key: str) -> bool:

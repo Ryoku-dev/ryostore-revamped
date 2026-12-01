@@ -14,24 +14,32 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "aa3537b904090fe2fbc7865fd13aed5cf4d5be18b470807610cecf2540359575",
-      "size": 1463,
+      "sha256": "7702ccf7be62454906d2811776db2b720aac5d0bf8b6e26d72953b7687550c06",
+      "size": 1562,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "a2ec401189b2c6adde91039e4b9618468d0d73b8c1831cbad75b856510c2166b",
-      "size": 5564,
+      "sha256": "bb6950493fa2313622612b5b47859785b033f8cc391725eda256631ab47c7b3b",
+      "size": 5741,
       "source": "README.md"
+    },
+    {
+      "destination": "data/presets/sukunabikona-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bc4d0dbcbbcee8c1a237a45e426aa04a8812428587415324ebe537130b02bc92",
+      "size": 70,
+      "source": "data/presets/sukunabikona-default.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "56e1deef8a32ad0e3f811d996f91503baeda054f4c4f395f86b19545db63f80c",
-      "size": 959,
+      "sha256": "c708348e3e1221b81e772b70d39b02e8c0ea21d3a835a098d8206d303adba136",
+      "size": 1130,
       "source": "item.toml"
     },
     {
@@ -110,8 +118,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "a1d4da0a5313ee6d6362dbdf1270208688010370994c6d9dcb39ecb054683aaf",
-      "size": 2038,
+      "sha256": "132c97d62261c4c95404453b99e4725f2b1bf53b191de60e17390f9cb836b36c",
+      "size": 3001,
       "source": "tests/test_components.py"
     }
   ],
@@ -122,7 +130,6 @@
       "screenshots/rail.webp",
       "screenshots/compact.webp"
     ],
-    "componentsOnly": true,
     "entry": "qml/bar/Main.qml",
     "env": {},
     "frameHost": "each",
@@ -130,7 +137,21 @@
     "modules": [],
     "owns": [],
     "ownsSetting": {},
-    "provides": {},
+    "provides": {
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "sukunabikona"
+            },
+            "settings": {}
+          },
+          "file": "data/presets/sukunabikona-default.json",
+          "id": "sukunabikona-default",
+          "name": "Sukunabikona"
+        }
+      ]
+    },
     "runtime": {},
     "settings": {
       "args": [],
@@ -140,5 +161,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.1.2"
+  "version": "1.2.0"
 }

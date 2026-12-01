@@ -40,6 +40,31 @@
     "services/VPN.qml",
     "services/Weather.qml"
   ],
+  "derive": [
+    {
+      "extractor": "component-folders",
+      "from": "modules",
+      "local": "qml/modules",
+      "folders": {
+        "launcher": "launcher",
+        "lock": "lockscreen",
+        "notifications": "notification",
+        "osd": "osd",
+        "session": "powerMenu",
+        "sidebar": "sidebar"
+      },
+      "ignore": {
+        "areapicker": "Ryoshot owns region and screen capture.",
+        "background": "Ryogami owns the wallpaper surface and engine.",
+        "bar": "The frame's bar, part of the Scene.",
+        "dashboard": "A drawer of the frame opened from the bar; Ryoku has no dashboard kind.",
+        "drawers": "The frame window that holds every panel.",
+        "nexus": "The settings app.",
+        "utilities": "Quick toggles, recorder and keep-awake cards: a drawer of the frame.",
+        "windowinfo": "The window information popup of the bar."
+      }
+    }
+  ],
   "enabled": false,
   "exceptions": {},
   "excluded": {

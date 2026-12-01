@@ -4,48 +4,64 @@ import Quickshell
 import Quickshell.Io
 
 /**
- * Shared session flags persisted to a small JSON file and watched for external
- * change, so every Ricelin daemon (pill, lock) reads and writes the same
- * Do-Not-Disturb and Keep-Awake state live without a second notification server
- * or idle inhibitor. Toggling in one surface updates the others on the next file
- * event, and the state survives a daemon restart.
+ * Ricelin's flags, persisted to two small JSON files and watched for external
+ * change, so every Ricelin surface reads and writes the same values live.
+ *
+ *   state        ~/.local/state/ricelin/flags.json: Do-Not-Disturb, Keep-Awake,
+ *                game mode and the bookkeeping behind them, which survive a
+ *                restart but are not preferences
+ *   preferences  ~/.config/ryoku/subshells/ricelin/settings.json: the item's
+ *                settings file, which Ryoku Hub's Subshell settings page also
+ *                edits (data/settings/ricelin-settings.json)
+ *
+ * Preferences used to live in flags.json. The first run without settings.json
+ * copies flags.json there once (atomically, never over an existing file); the
+ * state keys keep reading flags.json, which keeps its old preference values.
  */
 Singleton {
     id: root
 
-    property alias dnd: adapter.dnd
-    property alias keepAwake: adapter.keepAwake
-    property alias time12h: adapter.time12h
-    property alias clockSeconds: adapter.clockSeconds
-    property alias showGlyphs: adapter.showGlyphs
-    property alias wallpaperDir: adapter.wallpaperDir
-    property alias randomScope: adapter.randomScope
-    property alias uiScale: adapter.uiScale
-    property alias reduceMotion: adapter.reduceMotion
-    property alias uiFont: adapter.uiFont
-    property alias pillOpacity: adapter.pillOpacity
-    property alias topGap: adapter.topGap
-    property alias appGap: adapter.appGap
-    property alias recordCountdown: adapter.recordCountdown
-    property alias recordDir: adapter.recordDir
-    property alias recordFps: adapter.recordFps
-    property alias recordQuality: adapter.recordQuality
-    property alias recordCursor: adapter.recordCursor
-    property alias recordMic: adapter.recordMic
-    property alias recordDesktop: adapter.recordDesktop
-    property alias recordClearedBefore: adapter.recordClearedBefore
-    property alias weatherMigrated: adapter.weatherMigrated
-    property alias weatherCity: adapter.weatherCity
-    property alias musicViz: adapter.musicViz
-    property alias gameMode: adapter.gameMode
-    property alias gamePrevDnd: adapter.gamePrevDnd
-    property alias gamePrevViz: adapter.gamePrevViz
-    property alias gamePrevAwake: adapter.gamePrevAwake
-    property alias gamePrevProfile: adapter.gamePrevProfile
+    property alias dnd: session.dnd
+    property alias keepAwake: session.keepAwake
+    property alias recordClearedBefore: session.recordClearedBefore
+    property alias weatherMigrated: session.weatherMigrated
+    property alias weatherCity: session.weatherCity
+    property alias gameMode: session.gameMode
+    property alias gamePrevDnd: session.gamePrevDnd
+    property alias gamePrevViz: session.gamePrevViz
+    property alias gamePrevAwake: session.gamePrevAwake
+    property alias gamePrevProfile: session.gamePrevProfile
+
+    property alias time12h: prefs.time12h
+    property alias clockSeconds: prefs.clockSeconds
+    property alias showGlyphs: prefs.showGlyphs
+    property alias wallpaperDir: prefs.wallpaperDir
+    property alias randomScope: prefs.randomScope
+    property alias uiScale: prefs.uiScale
+    property alias reduceMotion: prefs.reduceMotion
+    property alias uiFont: prefs.uiFont
+    property alias pillOpacity: prefs.pillOpacity
+    property alias topGap: prefs.topGap
+    property alias appGap: prefs.appGap
+    property alias recordCountdown: prefs.recordCountdown
+    property alias recordDir: prefs.recordDir
+    property alias recordFps: prefs.recordFps
+    property alias recordQuality: prefs.recordQuality
+    property alias recordCursor: prefs.recordCursor
+    property alias recordMic: prefs.recordMic
+    property alias recordDesktop: prefs.recordDesktop
+    property alias musicViz: prefs.musicViz
+
+    readonly property string statePath: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/ricelin/flags.json"
+    readonly property string settingsPath: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/ryoku/subshells/ricelin/settings.json"
+
+    // true from the first missing settings.json until its one-time copy is done
+    property bool migrating: false
+    property bool migrationTried: false
 
     FileView {
-        id: file
-        path: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/ricelin/flags.json"
+        id: stateFile
+        path: root.statePath
         blockLoading: true
         watchChanges: true
         printErrors: false
@@ -58,9 +74,69 @@ Singleton {
         }
 
         JsonAdapter {
-            id: adapter
+            id: session
             property bool dnd: false
             property bool keepAwake: false
+            property real recordClearedBefore: 0
+            property bool weatherMigrated: false
+            property string weatherCity: ""
+            property bool gameMode: false
+            property bool gamePrevDnd: false
+            property bool gamePrevViz: false
+            property bool gamePrevAwake: false
+            property string gamePrevProfile: ""
+
+            // The preferences as flags.json held them before settings.json:
+            // read back and written unchanged, so a state write never drops
+            // them (an older Ricelin still finds them) and the one-time copy
+            // always has them. Nothing reads or edits them here.
+            property bool time12h: false
+            property bool clockSeconds: false
+            property bool showGlyphs: true
+            property string wallpaperDir: ""
+            property string randomScope: "all"
+            property real uiScale: 1.0
+            property bool reduceMotion: false
+            property string uiFont: ""
+            property real pillOpacity: 1.0
+            property real topGap: 1.0
+            property real appGap: 1.0
+            property int recordCountdown: 5
+            property string recordDir: ""
+            property int recordFps: 60
+            property string recordQuality: "high"
+            property bool recordCursor: true
+            property bool recordMic: true
+            property bool recordDesktop: true
+            property bool musicViz: true
+        }
+    }
+
+    FileView {
+        id: settingsFile
+        path: root.settingsPath
+        blockLoading: true
+        watchChanges: true
+        printErrors: false
+
+        onFileChanged: reload()
+        // an edit made while the old file is being copied over would create
+        // settings.json first and stop the copy; it lands with the reload instead
+        onAdapterUpdated: if (!root.migrating) writeAdapter()
+        onLoadFailed: function(error) {
+            if (error !== FileViewError.FileNotFound)
+                return;
+            if (!root.migrationTried) {
+                root.migrationTried = true;
+                root.migrating = true;
+                Qt.callLater(() => migrate.running = true);
+                return;
+            }
+            writeAdapter();
+        }
+
+        JsonAdapter {
+            id: prefs
             property bool time12h: false
             property bool clockSeconds: false
             property bool showGlyphs: true
@@ -83,15 +159,23 @@ Singleton {
             property bool recordCursor: true
             property bool recordMic: true
             property bool recordDesktop: true
-            property real recordClearedBefore: 0
-            property bool weatherMigrated: false
-            property string weatherCity: ""
             property bool musicViz: true
-            property bool gameMode: false
-            property bool gamePrevDnd: false
-            property bool gamePrevViz: false
-            property bool gamePrevAwake: false
-            property string gamePrevProfile: ""
+        }
+    }
+
+    // Copies the old flags.json to settings.json only when settings.json is
+    // absent: a hard link of a finished copy, so the new file appears whole or
+    // not at all and an existing one is never replaced. flags.json stays.
+    Process {
+        id: migrate
+        command: ["sh", "-c",
+            "old=\"$1\"; new=\"$2\"; mkdir -p \"${new%/*}\" || exit 1; "
+            + "[ -e \"$new\" ] && exit 0; [ -f \"$old\" ] || exit 0; tmp=\"$new.migrate.$$\"; "
+            + "cp \"$old\" \"$tmp\" && ln \"$tmp\" \"$new\" 2>/dev/null; rm -f \"$tmp\"",
+            "sh", root.statePath, root.settingsPath]
+        onExited: {
+            root.migrating = false;
+            settingsFile.reload();
         }
     }
 }

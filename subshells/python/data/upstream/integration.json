@@ -1,6 +1,10 @@
 {
   "adapters": [
     {
+      "reason": "Ryoku per-kind wrappers: each hosts one Serpantinum part unchanged through Ryoku's component contract for its kind.",
+      "target": "qml/components/**"
+    },
+    {
       "reason": "Ryoku adapter (protected in schema 1).",
       "target": "qml/Scene.qml"
     },
@@ -149,6 +153,46 @@
     {
       "extractor": "json-palettes",
       "from": "src/assets/themes/*.json"
+    },
+    {
+      "extractor": "component-folders",
+      "from": "src/quickshell",
+      "local": "qml",
+      "folders": {
+        "clipboard": "clipboard",
+        "lock": "lockscreen",
+        "notifications": "notification",
+        "polkit": "polkit",
+        "syspanel": "sidebar",
+        "wallpaper": "wallpaperPicker"
+      },
+      "ignore": {
+        "agents": "Ryoku's AI usage popup for the bar, not a desktop part.",
+        "assets": "Fonts, sounds, languages and themes; the themes become colour schemes.",
+        "bar": "The bar itself, selected by the item id.",
+        "calendar": "A bar popup in the panels window, opened from the bar.",
+        "components": "Ryoku's per-kind wrappers around the folders mapped here.",
+        "desktop": "Ryoku's desktop-widget host; the widgets come from widgets/.",
+        "dock": "The dock contribution python.",
+        "guide": "The settings window, opened through [shell.settings].",
+        "idle": "Idle handling stays Ryoku's.",
+        "launcher": "The launcher contribution python.",
+        "media": "A bar popup in the panels window, opened from the bar.",
+        "network": "A bar popup in the panels window, opened from the bar.",
+        "panels": "Ryoku's host for Serpantinum's panels window (Main.qml).",
+        "popouts": "The OSD (wrapped as python-osd), the tray menu and the music popout of the bar.",
+        "quickactions": "The floating quick actions of the complete subshell's Scene.",
+        "reusables": "Shared controls.",
+        "screenshot": "Ryoshot owns screen capture.",
+        "scripts": "Helper scripts.",
+        "serp": "Serpantinum's own start-up splash.",
+        "shaders": "Shaders shared by the panels.",
+        "singletons": "Shared services and controllers.",
+        "volume": "A bar popup in the panels window, opened from the bar.",
+        "watchers": "Helper scripts the bar's controllers run.",
+        "whatsnew": "Serpantinum's release notes window.",
+        "widgets": "Desktop widgets, derived into the roster."
+      }
     }
   ],
   "enabled": true,

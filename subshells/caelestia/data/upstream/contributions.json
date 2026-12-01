@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "colorscheme": [],
+  "preset": [],
+  "settings": [],
+  "upstreamComponents": [
+    {
+      "kind": "launcher",
+      "id": "caelestia-launcher",
+      "name": "Launcher",
+      "description": "",
+      "folder": "modules/launcher",
+      "entry": null
+    },
+    {
+      "kind": "notification",
+      "id": "caelestia-notifications",
+      "name": "Notifications",
+      "description": "",
+      "folder": "modules/notifications",
+      "entry": null
+    },
+    {
+      "kind": "osd",
+      "id": "caelestia-osd",
+      "name": "Osd",
+      "description": "",
+      "folder": "modules/osd",
+      "entry": null
+    },
+    {
+      "kind": "powerMenu",
+      "id": "caelestia-session",
+      "name": "Session",
+      "description": "",
+      "folder": "modules/session",
+      "entry": null
+    },
+    {
+      "kind": "sidebar",
+      "id": "caelestia-sidebar",
+      "name": "Sidebar",
+      "description": "",
+      "folder": "modules/sidebar",
+      "entry": null
+    }
+  ]
+}

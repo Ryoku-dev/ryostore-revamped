@@ -30,8 +30,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "2436adc0f47032c54cdba28213f57b2d115a116130ff856e42a8dd419c4e2f7f",
-      "size": 7457,
+      "sha256": "fb4f218a7f89fdf715170e7e14e6dbd4774ebe3b68199903b97ffdcb9aa8ecb0",
+      "size": 8880,
       "source": "README.md"
     },
     {
@@ -83,12 +83,404 @@
       "source": "data/KEYBINDINGS.md"
     },
     {
+      "destination": "data/colorschemes/iris-angel-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "879f3c63c4a37f1841b4bdf7eb2216b15e37f6eba2b16081edd544250e339b15",
+      "size": 425,
+      "source": "data/colorschemes/iris-angel-light.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-angel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a79f614bddd4ed84c01a90ec51793ac8a7d14d13d385659c3f9d1df2930a613",
+      "size": 424,
+      "source": "data/colorschemes/iris-angel.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-ayu.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "52f53e911546a7f525412b47762f6a1141bbcf4ac0e0c857df6977e9dafe5f8b",
+      "size": 424,
+      "source": "data/colorschemes/iris-ayu.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-catppuccin-frappe.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ff1d8815fd18ade5203ccb42f79ace25ec2799c77d9a40949ec0e5baa45b0ff",
+      "size": 424,
+      "source": "data/colorschemes/iris-catppuccin-frappe.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-catppuccin-latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f139121b70d2d56605395902e618cd766223933a2c6fbb865070a54e3792052b",
+      "size": 425,
+      "source": "data/colorschemes/iris-catppuccin-latte.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-catppuccin-macchiato.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30e2ae851ae12decf02c7d26d22379621a586a46cb982764e13d8626b8d24369",
+      "size": 424,
+      "source": "data/colorschemes/iris-catppuccin-macchiato.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-catppuccin-mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "688cda8fda101a1401488382325b00a9bebdc31a00fb65873ec9c7ad0bb14461",
+      "size": 424,
+      "source": "data/colorschemes/iris-catppuccin-mocha.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-cobalt2.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0967fc94c8c4f0c9bf35032c3ec8f62bf4e20c95d8e30f5bdab0ecb623bc460e",
+      "size": 424,
+      "source": "data/colorschemes/iris-cobalt2.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-crush-charm.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8e6ebb362d3fa76ea81dd0421369f5b5674e026863a3de1a80f8a4e0ff045762",
+      "size": 424,
+      "source": "data/colorschemes/iris-crush-charm.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-cursor.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55a70dfac2db7f617617cb80498a9e1b57a0a2a79755dbdbed8cd15ac82dc53f",
+      "size": 424,
+      "source": "data/colorschemes/iris-cursor.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "967c37cd5f2180ed31769c71bae633df7c077ef413fd53ad3c9382c0f9a558e2",
+      "size": 424,
+      "source": "data/colorschemes/iris-dracula.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d1c0483cd92c691a6ddacafc3ee04ef3497835099598b277bc7208f17a7644e7",
+      "size": 424,
+      "source": "data/colorschemes/iris-everforest.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-fields-of-the-shire-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "16d1c47022aed5c38e82931e321d76f4fb6fa74e08e8e95c5bfc3b30a0cdb82d",
+      "size": 425,
+      "source": "data/colorschemes/iris-fields-of-the-shire-light.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-fields-of-the-shire.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ec1a4bff7dacfd437c6bbf4180413edd9f34d1853c41af8ddb57754c211838de",
+      "size": 424,
+      "source": "data/colorschemes/iris-fields-of-the-shire.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-flexoki.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e7b1fd9ede22116676fd742f520e1f4e784ccb1d400ae34de237673361f9168",
+      "size": 424,
+      "source": "data/colorschemes/iris-flexoki.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-github-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9e7e1189dd9e1f4df696c1cd2aa54e8d9060573ec65bc774c64a8e287f2a9d8d",
+      "size": 424,
+      "source": "data/colorschemes/iris-github-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-gruvbox-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ac28e3aac61fd6fd5c152e783c2fb9c5bf6dea9a3d91c764eadce31d371cf4c7",
+      "size": 424,
+      "source": "data/colorschemes/iris-gruvbox-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-gruvbox-material.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d6b61e262781ff70fb229ec0cd574540c94c42839d2359ae0fec51946543c373",
+      "size": 424,
+      "source": "data/colorschemes/iris-gruvbox-material.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-iris-ink.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "04fc0bc0e89909fda6c5919d9e5c9b9b2e35c639b3d1c01982a57f7ac25518aa",
+      "size": 425,
+      "source": "data/colorschemes/iris-iris-ink.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-kanagawa-dragon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8d1c88810f1a6f03f2e6b783409dbc906c79b1f2f948e4c9c91f32a0c83d405c",
+      "size": 424,
+      "source": "data/colorschemes/iris-kanagawa-dragon.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1c15b25a4538bad76665f30aa516ccca26ffe2ad642483e0286a586b63ea8618",
+      "size": 424,
+      "source": "data/colorschemes/iris-kanagawa.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-lucent-orng.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "75556eb035959085f4996667fd8a9480ee31f28f331fe6577e188621b2d2cd82",
+      "size": 424,
+      "source": "data/colorschemes/iris-lucent-orng.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-material-black.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ef4c68312d6decd0759f2476e2e97d2becb9502f8f970819f6059242d8fd9683",
+      "size": 424,
+      "source": "data/colorschemes/iris-material-black.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-material-ocean.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8da846b80b0e008355b4161df8f852b135dbadc6b8d89c9f6ce8e6dafcd68850",
+      "size": 424,
+      "source": "data/colorschemes/iris-material-ocean.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-matrix.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3206b3d5fedb630cc8443ce782f75f59a61303c0eef4c4fba1a72f72eb493bb1",
+      "size": 424,
+      "source": "data/colorschemes/iris-matrix.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-mercury.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fbe1323d1a7f50ab66720dd94fc8e951f68a9c73be8b06024c9cf608db3e0ef0",
+      "size": 424,
+      "source": "data/colorschemes/iris-mercury.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-monokai-pro.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d22608e6ba1305ac6192740f6256fb4a55a7a5ab58a70f78b6de3213329e2894",
+      "size": 424,
+      "source": "data/colorschemes/iris-monokai-pro.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-monokai.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ea855d88118b4cea2086091cb900c5517d9bcf1d5f9be923bed487eb107ca18",
+      "size": 424,
+      "source": "data/colorschemes/iris-monokai.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-nightowl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "18df6949f22d2969fca0973deed32dbf5d26f2fd50a10fa3dcd37ec29d049944",
+      "size": 424,
+      "source": "data/colorschemes/iris-nightowl.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "987ece7ba722012d8547b3e1f4efc4b09a73a15c04b8d3c0bafb4068f870d5eb",
+      "size": 424,
+      "source": "data/colorschemes/iris-nord.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-one-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d842af89bbea954d807116973f95e4ab28e55fdb1627bff29a8b6bd95228279",
+      "size": 424,
+      "source": "data/colorschemes/iris-one-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-orng.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3d856af296c30c0baa3e76c3cff0e305420ff2f0fe17f1b5954f269791e1765",
+      "size": 424,
+      "source": "data/colorschemes/iris-orng.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-osaka-jade.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "20c014fba701a1cf5b579cbac73f28e436b27208202c08eeea6cb1b998abb1d3",
+      "size": 424,
+      "source": "data/colorschemes/iris-osaka-jade.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-palenight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ff8bcf53ca21be669751d3d41dca42504a24047e657f48ae1b1fe1ec38d08434",
+      "size": 424,
+      "source": "data/colorschemes/iris-palenight.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-regalia-ivory.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ff53a391a330f3e5640a273bd86bcfb75580415621cc832215d4d834d41e63a8",
+      "size": 425,
+      "source": "data/colorschemes/iris-regalia-ivory.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-regalia.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3876eebe846c233e15c0775e3814b35957176db9d61a8e41ee3d5b19837d367f",
+      "size": 424,
+      "source": "data/colorschemes/iris-regalia.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-rose-pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d263bcd22f524a4ebee6c340e9093c8282a821b5a521458f7c9b47dc8e9138ae",
+      "size": 424,
+      "source": "data/colorschemes/iris-rose-pine.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-sakura.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2aeb0f1eac3f5cd67e4a72f3025af5977510ef6bcd52681f7203f87bafd23fe9",
+      "size": 425,
+      "source": "data/colorschemes/iris-sakura.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-samurai.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a2091cbd6329751f69c176a5a918ffde0952705701f9391f0f17569f409dce8b",
+      "size": 424,
+      "source": "data/colorschemes/iris-samurai.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-solarized-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "94e79c984f4fe4345ccc3ff6dd94bc86ea5df85ab4dee34e066ba7c75547319c",
+      "size": 424,
+      "source": "data/colorschemes/iris-solarized-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-synthwave84.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f1d8b0150f06b3e70423ab44100ad0767376f6d22b02e006b68e91cf86de90d",
+      "size": 424,
+      "source": "data/colorschemes/iris-synthwave84.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-tokyo-night.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fa5948ce63e329af99eaf2d8f60833e5d9f2f6b8374b2112d76c0e6a176fbe7d",
+      "size": 424,
+      "source": "data/colorschemes/iris-tokyo-night.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-vercel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f6bc428d3f78740e497b1487c90428ff5c85c85d30dc9b424e42de6b7fae580d",
+      "size": 424,
+      "source": "data/colorschemes/iris-vercel.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-vesper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "36c43c6f5db84a9193e446f885bd6b3568e29b088ae9c538a9374de131150c5d",
+      "size": 424,
+      "source": "data/colorschemes/iris-vesper.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-vitesse-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e0012f22b00cdc18fc9211555d98b303d4d868cdb8d7382f7d72cca35e1ffe82",
+      "size": 424,
+      "source": "data/colorschemes/iris-vitesse-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-vitesse-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5bc72b7e3601f7774072d84f50e53e3c06ea0bad230866efcd9075e923110741",
+      "size": 425,
+      "source": "data/colorschemes/iris-vitesse-light.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-zen-garden.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a53448efb363146047bb84edc7e4ec12c88d43028c3464a8dd997a2dabca4d98",
+      "size": 424,
+      "source": "data/colorschemes/iris-zen-garden.json"
+    },
+    {
+      "destination": "data/colorschemes/iris-zenburn.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ea366cb9d656f557d882c4755bfebdf0668c81944b0451247e11c7fe6934756f",
+      "size": 424,
+      "source": "data/colorschemes/iris-zenburn.json"
+    },
+    {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
       "sha256": "74489b32b51c4798404cf610b9cea98b7a14c4217f4eaa84f5d47d4151dfbc8f",
       "size": 228330,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/iris-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8aa6eefe972aa0ab0765dc8d30a6e896e66b1741d08a213252088600a3260271",
+      "size": 227,
+      "source": "data/presets/iris-default.json"
     },
     {
       "destination": "data/runtime/runtime-files.txt",
@@ -131,19 +523,27 @@
       "source": "data/upstream/contrib-overrides.json"
     },
     {
+      "destination": "data/upstream/contributions.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e08176edd27ea4dffdf514ef8037f8b5180db85cab59daf2a2bfa198947b272",
+      "size": 6248,
+      "source": "data/upstream/contributions.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ae4ff2540ef53ee8ece2965ba69c13dc7613e9d673e779df2c47f2b25b678b81",
-      "size": 110176,
+      "sha256": "cdb32d012c291e650e78624443c119665a02f2d9c152470f74b81bbd9d82fd4e",
+      "size": 110337,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "cf94d341837016ac5677283888041604a2acad1df74ba7bb28db1efc390de586",
-      "size": 2471,
+      "sha256": "86f5286fa17476637466b1d0da86b40dccaf2650696df5be90e63638034228d1",
+      "size": 2770,
       "source": "item.toml"
     },
     {
@@ -169,6 +569,70 @@
       "sha256": "8f4ea9012f9fc87b4c186cd9b7b39ab923731d5783b3c3626a8f8af3c3c93941",
       "size": 508,
       "source": "qml/bar/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/iris-cheatsheet/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3c1433136b08014c591ed34d78e0af5940a1778a97eb4fdc0650f2fc29b2d2c8",
+      "size": 1874,
+      "source": "qml/components/cheatsheet/iris-cheatsheet/Main.qml"
+    },
+    {
+      "destination": "qml/components/cheatsheet/iris-cheatsheet/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c86401406f1cf38a13c5db9b91b22ed87331131bba2f5b8471173cc45fa33ba",
+      "size": 145,
+      "source": "qml/components/cheatsheet/iris-cheatsheet/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/iris-onscreendisplay/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "20340c11972bffebb3c64f1723d3d7a17083803a9b781683a735d2b95996b7b1",
+      "size": 1162,
+      "source": "qml/components/osd/iris-onscreendisplay/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/iris-onscreendisplay/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "03a5e7ecf257aa617ed12ef67024bf1993f9ea12ae814c7dee295e1af309734f",
+      "size": 163,
+      "source": "qml/components/osd/iris-onscreendisplay/component.toml"
+    },
+    {
+      "destination": "qml/components/polkit/iris-polkit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9da89b26039e0492547ed8bf214e1006228b1d1d3f5927721f5a1fe57738243a",
+      "size": 1031,
+      "source": "qml/components/polkit/iris-polkit/Main.qml"
+    },
+    {
+      "destination": "qml/components/polkit/iris-polkit/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "03b364597ea5076c0e5e067e8dd7b5895e0596c0fb24a3ecd78baea341835d9c",
+      "size": 130,
+      "source": "qml/components/polkit/iris-polkit/component.toml"
+    },
+    {
+      "destination": "qml/components/powerMenu/iris-session/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "259b947e0a4a5a4d53643940f11ced1fd546d52bc5d001be63f5db77c8d4db58",
+      "size": 2004,
+      "source": "qml/components/powerMenu/iris-session/Main.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/iris-session/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5c14c3c818937ed97615dc51fa7d69f3a66b3697b62ce33460c0afe3078a8a97",
+      "size": 162,
+      "source": "qml/components/powerMenu/iris-session/component.toml"
     },
     {
       "destination": "qml/desktop/IrisCanvasProvider.qml",
@@ -478,8 +942,8 @@
       "destination": "qml/inir/RyokuRuntime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c2ae98d245fde3217870fb8f6939909e8d8d8f0aba0e5aea4c56538c1e18f00c",
-      "size": 1857,
+      "sha256": "674f8670b6ad748ce73596e1aaae36341978ad6e5fe8428799e52dc2b4d56e11",
+      "size": 2849,
       "source": "qml/inir/RyokuRuntime.qml"
     },
     {
@@ -4201,6 +4665,14 @@
       "sha256": "6ef8d41fee5fae739f6e8f88deabe60763562b3b1378f9bf2df2279010ae4d43",
       "size": 9670,
       "source": "qml/inir/modules/common/Persistent.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/ThemePresets.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "23a20d531f83cbb4d4f2f770a452bfa125ab05abee4b62847f236a5faa4aa3cd",
+      "size": 153356,
+      "source": "qml/inir/modules/common/ThemePresets.qml"
     },
     {
       "destination": "qml/inir/modules/common/functions/ColorUtils.qml",
@@ -9000,6 +9472,1120 @@
       "launcher": "spotlight"
     },
     "provides": {
+      "cheatsheet": [
+        {
+          "description": "iNiR's shortcuts sheet, listing Ryoku's own key bindings.",
+          "entry": "qml/components/cheatsheet/iris-cheatsheet/Main.qml",
+          "id": "iris-cheatsheet",
+          "name": "Shima"
+        }
+      ],
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#f0a090",
+              "mOnError": "#2a1410",
+              "mOnPrimary": "#2a1c0e",
+              "mOnSecondary": "#1e1a14",
+              "mOnSurface": "#e6dfd6",
+              "mOnSurfaceVariant": "#c8c0b4",
+              "mOnTertiary": "#141820",
+              "mOutline": "#5c5466",
+              "mPrimary": "#e8b882",
+              "mSecondary": "#d4c4aa",
+              "mShadow": "#000000",
+              "mSurface": "#08070a",
+              "mSurfaceVariant": "#2a2630",
+              "mTertiary": "#b8c4d8"
+            }
+          },
+          "file": "data/colorschemes/iris-angel.json",
+          "id": "iris-angel",
+          "name": "Angel"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#b04030",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#1c1a18",
+              "mOnSurfaceVariant": "#4a4640",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#8a8078",
+              "mPrimary": "#9a6830",
+              "mSecondary": "#7a6a50",
+              "mShadow": "#000000",
+              "mSurface": "#fdfaf6",
+              "mSurfaceVariant": "#e0d8ce",
+              "mTertiary": "#506478"
+            }
+          },
+          "file": "data/colorschemes/iris-angel-light.json",
+          "id": "iris-angel-light",
+          "name": "Angel Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff3333",
+              "mOnError": "#0f1419",
+              "mOnPrimary": "#0f1419",
+              "mOnSecondary": "#0f1419",
+              "mOnSurface": "#e6e1cf",
+              "mOnSurfaceVariant": "#b3b1ad",
+              "mOnTertiary": "#0f1419",
+              "mOutline": "#5c6773",
+              "mPrimary": "#ffb454",
+              "mSecondary": "#39bae6",
+              "mShadow": "#000000",
+              "mSurface": "#0f1419",
+              "mSurfaceVariant": "#303a45",
+              "mTertiary": "#f07178"
+            }
+          },
+          "file": "data/colorschemes/iris-ayu.json",
+          "id": "iris-ayu",
+          "name": "Ayu"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e78284",
+              "mOnError": "#303446",
+              "mOnPrimary": "#303446",
+              "mOnSecondary": "#303446",
+              "mOnSurface": "#c6d0f5",
+              "mOnSurfaceVariant": "#a5adce",
+              "mOnTertiary": "#303446",
+              "mOutline": "#737994",
+              "mPrimary": "#8aadf4",
+              "mSecondary": "#f4b8e4",
+              "mShadow": "#000000",
+              "mSurface": "#303446",
+              "mSurfaceVariant": "#626880",
+              "mTertiary": "#81c8be"
+            }
+          },
+          "file": "data/colorschemes/iris-catppuccin-frappe.json",
+          "id": "iris-catppuccin-frappe",
+          "name": "Catppuccin Frappe"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d20f39",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#4c4f69",
+              "mOnSurfaceVariant": "#5c5f77",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#8c8fa1",
+              "mPrimary": "#8839ef",
+              "mSecondary": "#ea76cb",
+              "mShadow": "#000000",
+              "mSurface": "#eff1f5",
+              "mSurfaceVariant": "#ccd0da",
+              "mTertiary": "#179299"
+            }
+          },
+          "file": "data/colorschemes/iris-catppuccin-latte.json",
+          "id": "iris-catppuccin-latte",
+          "name": "Catppuccin Latte"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ed8796",
+              "mOnError": "#24273a",
+              "mOnPrimary": "#24273a",
+              "mOnSecondary": "#24273a",
+              "mOnSurface": "#cad3f5",
+              "mOnSurfaceVariant": "#939ab7",
+              "mOnTertiary": "#24273a",
+              "mOutline": "#6e738d",
+              "mPrimary": "#8aadf4",
+              "mSecondary": "#f5bde6",
+              "mShadow": "#000000",
+              "mSurface": "#24273a",
+              "mSurfaceVariant": "#5b6078",
+              "mTertiary": "#8bd5ca"
+            }
+          },
+          "file": "data/colorschemes/iris-catppuccin-macchiato.json",
+          "id": "iris-catppuccin-macchiato",
+          "name": "Catppuccin Macchiato"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#1e1e2e",
+              "mOnPrimary": "#1e1e2e",
+              "mOnSecondary": "#1e1e2e",
+              "mOnSurface": "#cdd6f4",
+              "mOnSurfaceVariant": "#bac2de",
+              "mOnTertiary": "#1e1e2e",
+              "mOutline": "#6c7086",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#f5c2e7",
+              "mShadow": "#000000",
+              "mSurface": "#1e1e2e",
+              "mSurfaceVariant": "#45475a",
+              "mTertiary": "#94e2d5"
+            }
+          },
+          "file": "data/colorschemes/iris-catppuccin-mocha.json",
+          "id": "iris-catppuccin-mocha",
+          "name": "Catppuccin Mocha"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff0088",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#193549",
+              "mOnSecondary": "#193549",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#adb7c9",
+              "mOnTertiary": "#193549",
+              "mOutline": "#1f4662",
+              "mPrimary": "#0088ff",
+              "mSecondary": "#9a5feb",
+              "mShadow": "#000000",
+              "mSurface": "#193549",
+              "mSurfaceVariant": "#1f4662",
+              "mTertiary": "#2affdf"
+            }
+          },
+          "file": "data/colorschemes/iris-cobalt2.json",
+          "id": "iris-cobalt2",
+          "name": "Cobalt2"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eb4268",
+              "mOnError": "#fffaf1",
+              "mOnPrimary": "#fffaf1",
+              "mOnSecondary": "#201f26",
+              "mOnSurface": "#ecebf0",
+              "mOnSurfaceVariant": "#bfbcc8",
+              "mOnTertiary": "#201f26",
+              "mOutline": "#605f6b",
+              "mPrimary": "#6b50ff",
+              "mSecondary": "#ff60ff",
+              "mShadow": "#000000",
+              "mSurface": "#201f26",
+              "mSurfaceVariant": "#3a3943",
+              "mTertiary": "#68ffd6"
+            }
+          },
+          "file": "data/colorschemes/iris-crush-charm.json",
+          "id": "iris-crush-charm",
+          "name": "Crush Charm"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e34671",
+              "mOnError": "#181818",
+              "mOnPrimary": "#181818",
+              "mOnSecondary": "#181818",
+              "mOnSurface": "#e4e4e4",
+              "mOnSurfaceVariant": "#a0a0a0",
+              "mOnTertiary": "#181818",
+              "mOutline": "#505050",
+              "mPrimary": "#88c0d0",
+              "mSecondary": "#81a1c1",
+              "mShadow": "#000000",
+              "mSurface": "#181818",
+              "mSurfaceVariant": "#3a3a3a",
+              "mTertiary": "#82d2ce"
+            }
+          },
+          "file": "data/colorschemes/iris-cursor.json",
+          "id": "iris-cursor",
+          "name": "Cursor"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5555",
+              "mOnError": "#282a36",
+              "mOnPrimary": "#282a36",
+              "mOnSecondary": "#282a36",
+              "mOnSurface": "#f8f8f2",
+              "mOnSurfaceVariant": "#bd93f9",
+              "mOnTertiary": "#282a36",
+              "mOutline": "#6272a4",
+              "mPrimary": "#bd93f9",
+              "mSecondary": "#ff79c6",
+              "mShadow": "#000000",
+              "mSurface": "#282a36",
+              "mSurfaceVariant": "#6272a4",
+              "mTertiary": "#8be9fd"
+            }
+          },
+          "file": "data/colorschemes/iris-dracula.json",
+          "id": "iris-dracula",
+          "name": "Dracula"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e67e80",
+              "mOnError": "#2d353b",
+              "mOnPrimary": "#2d353b",
+              "mOnSecondary": "#2d353b",
+              "mOnSurface": "#d3c6aa",
+              "mOnSurfaceVariant": "#9da9a0",
+              "mOnTertiary": "#2d353b",
+              "mOutline": "#859289",
+              "mPrimary": "#a7c080",
+              "mSecondary": "#dbbc7f",
+              "mShadow": "#000000",
+              "mSurface": "#2d353b",
+              "mSurfaceVariant": "#475258",
+              "mTertiary": "#d699b6"
+            }
+          },
+          "file": "data/colorschemes/iris-everforest.json",
+          "id": "iris-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#b34d3b",
+              "mOnError": "#ebe0d1",
+              "mOnPrimary": "#1b1815",
+              "mOnSecondary": "#1b1815",
+              "mOnSurface": "#ebe0d1",
+              "mOnSurfaceVariant": "#a89888",
+              "mOnTertiary": "#ebe0d1",
+              "mOutline": "#6a5e52",
+              "mPrimary": "#7a8a5a",
+              "mSecondary": "#c47a3a",
+              "mShadow": "#000000",
+              "mSurface": "#1b1815",
+              "mSurfaceVariant": "#332d28",
+              "mTertiary": "#5a6d7a"
+            }
+          },
+          "file": "data/colorschemes/iris-fields-of-the-shire.json",
+          "id": "iris-fields-of-the-shire",
+          "name": "Fields of the Shire"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#9a3528",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#2c2820",
+              "mOnSurfaceVariant": "#5a5348",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#8a7e70",
+              "mPrimary": "#5a6b3a",
+              "mSecondary": "#8a5a2a",
+              "mShadow": "#000000",
+              "mSurface": "#f9f5eb",
+              "mSurfaceVariant": "#e3dfd5",
+              "mTertiary": "#3a5a6a"
+            }
+          },
+          "file": "data/colorschemes/iris-fields-of-the-shire-light.json",
+          "id": "iris-fields-of-the-shire-light",
+          "name": "Fields of the Shire Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d14d41",
+              "mOnError": "#100f0f",
+              "mOnPrimary": "#100f0f",
+              "mOnSecondary": "#100f0f",
+              "mOnSurface": "#cecdc3",
+              "mOnSurfaceVariant": "#b7b5ac",
+              "mOnTertiary": "#100f0f",
+              "mOutline": "#6f6e69",
+              "mPrimary": "#da702c",
+              "mSecondary": "#4385be",
+              "mShadow": "#000000",
+              "mSurface": "#100f0f",
+              "mSurfaceVariant": "#403e3c",
+              "mTertiary": "#8b7ec8"
+            }
+          },
+          "file": "data/colorschemes/iris-flexoki.json",
+          "id": "iris-flexoki",
+          "name": "Flexoki"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f85149",
+              "mOnError": "#0d1117",
+              "mOnPrimary": "#0d1117",
+              "mOnSecondary": "#0d1117",
+              "mOnSurface": "#c9d1d9",
+              "mOnSurfaceVariant": "#8b949e",
+              "mOnTertiary": "#0d1117",
+              "mOutline": "#30363d",
+              "mPrimary": "#58a6ff",
+              "mSecondary": "#bc8cff",
+              "mShadow": "#000000",
+              "mSurface": "#0d1117",
+              "mSurfaceVariant": "#30363d",
+              "mTertiary": "#39c5cf"
+            }
+          },
+          "file": "data/colorschemes/iris-github-dark.json",
+          "id": "iris-github-dark",
+          "name": "GitHub Dark"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fb4934",
+              "mOnError": "#1d2021",
+              "mOnPrimary": "#1d2021",
+              "mOnSecondary": "#1d2021",
+              "mOnSurface": "#ebdbb2",
+              "mOnSurfaceVariant": "#a89984",
+              "mOnTertiary": "#1d2021",
+              "mOutline": "#7c6f64",
+              "mPrimary": "#fabd2f",
+              "mSecondary": "#83a598",
+              "mShadow": "#000000",
+              "mSurface": "#1d2021",
+              "mSurfaceVariant": "#3c3836",
+              "mTertiary": "#d3869b"
+            }
+          },
+          "file": "data/colorschemes/iris-gruvbox-dark.json",
+          "id": "iris-gruvbox-dark",
+          "name": "Gruvbox Dark"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ea6962",
+              "mOnError": "#1d2021",
+              "mOnPrimary": "#1d2021",
+              "mOnSecondary": "#1d2021",
+              "mOnSurface": "#d4be98",
+              "mOnSurfaceVariant": "#bdae93",
+              "mOnTertiary": "#1d2021",
+              "mOutline": "#7c6f64",
+              "mPrimary": "#e78a4e",
+              "mSecondary": "#a9b665",
+              "mShadow": "#000000",
+              "mSurface": "#1d2021",
+              "mSurfaceVariant": "#3c3836",
+              "mTertiary": "#7daea3"
+            }
+          },
+          "file": "data/colorschemes/iris-gruvbox-material.json",
+          "id": "iris-gruvbox-material",
+          "name": "Gruvbox Material"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#b5382a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#26231f",
+              "mOnSurfaceVariant": "#4a463f",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#7b766b",
+              "mPrimary": "#3f5f8a",
+              "mSecondary": "#4a7c66",
+              "mShadow": "#000000",
+              "mSurface": "#dcd7ca",
+              "mSurfaceVariant": "#cfc9bb",
+              "mTertiary": "#a8505f"
+            }
+          },
+          "file": "data/colorschemes/iris-iris-ink.json",
+          "id": "iris-iris-ink",
+          "name": "iRiS Ink"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e82424",
+              "mOnError": "#1f1f28",
+              "mOnPrimary": "#1f1f28",
+              "mOnSecondary": "#1f1f28",
+              "mOnSurface": "#dcd7ba",
+              "mOnSurfaceVariant": "#c8c093",
+              "mOnTertiary": "#1f1f28",
+              "mOutline": "#727169",
+              "mPrimary": "#7e9cd8",
+              "mSecondary": "#7fb4ca",
+              "mShadow": "#000000",
+              "mSurface": "#1f1f28",
+              "mSurfaceVariant": "#54546d",
+              "mTertiary": "#957fb8"
+            }
+          },
+          "file": "data/colorschemes/iris-kanagawa.json",
+          "id": "iris-kanagawa",
+          "name": "Kanagawa"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#c4746e",
+              "mOnError": "#181616",
+              "mOnPrimary": "#181616",
+              "mOnSecondary": "#181616",
+              "mOnSurface": "#c5c9c5",
+              "mOnSurfaceVariant": "#a6a69c",
+              "mOnTertiary": "#181616",
+              "mOutline": "#737c73",
+              "mPrimary": "#8ba4b0",
+              "mSecondary": "#8ea4a2",
+              "mShadow": "#000000",
+              "mSurface": "#181616",
+              "mSurfaceVariant": "#625e5a",
+              "mTertiary": "#a292a3"
+            }
+          },
+          "file": "data/colorschemes/iris-kanagawa-dragon.json",
+          "id": "iris-kanagawa-dragon",
+          "name": "Kanagawa Dragon"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e06c75",
+              "mOnError": "#0a0a0a",
+              "mOnPrimary": "#0a0a0a",
+              "mOnSecondary": "#0a0a0a",
+              "mOnSurface": "#eeeeee",
+              "mOnSurfaceVariant": "#808080",
+              "mOnTertiary": "#0a0a0a",
+              "mOutline": "#ec5b2b",
+              "mPrimary": "#ec5b2b",
+              "mSecondary": "#ee7948",
+              "mShadow": "#000000",
+              "mSurface": "#0a0a0a",
+              "mSurfaceVariant": "#282828",
+              "mTertiary": "#fff7f1"
+            }
+          },
+          "file": "data/colorschemes/iris-lucent-orng.json",
+          "id": "iris-lucent-orng",
+          "name": "Lucent Orng"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#cf6679",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#e0e0e0",
+              "mOnSurfaceVariant": "#b0b0b0",
+              "mOnTertiary": "#000000",
+              "mOutline": "#5a5a5a",
+              "mPrimary": "#a0a0a0",
+              "mSecondary": "#8a8a8a",
+              "mShadow": "#000000",
+              "mSurface": "#000000",
+              "mSurfaceVariant": "#2a2a2a",
+              "mTertiary": "#909090"
+            }
+          },
+          "file": "data/colorschemes/iris-material-black.json",
+          "id": "iris-material-black",
+          "name": "Material Black"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f07178",
+              "mOnError": "#263238",
+              "mOnPrimary": "#263238",
+              "mOnSecondary": "#263238",
+              "mOnSurface": "#eeffff",
+              "mOnSurfaceVariant": "#90a4ae",
+              "mOnTertiary": "#263238",
+              "mOutline": "#546e7a",
+              "mPrimary": "#82aaff",
+              "mSecondary": "#c792ea",
+              "mShadow": "#000000",
+              "mSurface": "#263238",
+              "mSurfaceVariant": "#546e7a",
+              "mTertiary": "#89ddff"
+            }
+          },
+          "file": "data/colorschemes/iris-material-ocean.json",
+          "id": "iris-material-ocean",
+          "name": "Material Ocean"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff0000",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#00ff41",
+              "mOnSurfaceVariant": "#008f11",
+              "mOnTertiary": "#000000",
+              "mOutline": "#003b00",
+              "mPrimary": "#00ff41",
+              "mSecondary": "#008f11",
+              "mShadow": "#00ff41",
+              "mSurface": "#000000",
+              "mSurfaceVariant": "#1f1f1f",
+              "mTertiary": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/iris-matrix.json",
+          "id": "iris-matrix",
+          "name": "Matrix"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fc92b4",
+              "mOnError": "#171721",
+              "mOnPrimary": "#171721",
+              "mOnSecondary": "#171721",
+              "mOnSurface": "#dddde5",
+              "mOnSurfaceVariant": "#9d9da8",
+              "mOnTertiary": "#171721",
+              "mOutline": "#636375",
+              "mPrimary": "#8da4f5",
+              "mSecondary": "#a7b6f8",
+              "mShadow": "#000000",
+              "mSurface": "#171721",
+              "mSurfaceVariant": "#363644",
+              "mTertiary": "#77becf"
+            }
+          },
+          "file": "data/colorschemes/iris-mercury.json",
+          "id": "iris-mercury",
+          "name": "Mercury"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f92672",
+              "mOnError": "#272822",
+              "mOnPrimary": "#272822",
+              "mOnSecondary": "#272822",
+              "mOnSurface": "#f8f8f2",
+              "mOnSurfaceVariant": "#cfcfc2",
+              "mOnTertiary": "#272822",
+              "mOutline": "#75715e",
+              "mPrimary": "#66d9ef",
+              "mSecondary": "#ae81ff",
+              "mShadow": "#000000",
+              "mSurface": "#272822",
+              "mSurfaceVariant": "#75715e",
+              "mTertiary": "#a6e22e"
+            }
+          },
+          "file": "data/colorschemes/iris-monokai.json",
+          "id": "iris-monokai",
+          "name": "Monokai"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff6188",
+              "mOnError": "#2d2a2e",
+              "mOnPrimary": "#2d2a2e",
+              "mOnSecondary": "#2d2a2e",
+              "mOnSurface": "#fcfcfa",
+              "mOnSurfaceVariant": "#c1c0c0",
+              "mOnTertiary": "#2d2a2e",
+              "mOutline": "#939293",
+              "mPrimary": "#ffd866",
+              "mSecondary": "#ff6188",
+              "mShadow": "#000000",
+              "mSurface": "#2d2a2e",
+              "mSurfaceVariant": "#727072",
+              "mTertiary": "#78dce8"
+            }
+          },
+          "file": "data/colorschemes/iris-monokai-pro.json",
+          "id": "iris-monokai-pro",
+          "name": "Monokai Pro"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ef5350",
+              "mOnError": "#011627",
+              "mOnPrimary": "#011627",
+              "mOnSecondary": "#011627",
+              "mOnSurface": "#d6deeb",
+              "mOnSurfaceVariant": "#89a4bb",
+              "mOnTertiary": "#011627",
+              "mOutline": "#5f7e97",
+              "mPrimary": "#82aaff",
+              "mSecondary": "#7fdbca",
+              "mShadow": "#000000",
+              "mSurface": "#011627",
+              "mSurfaceVariant": "#5f7e97",
+              "mTertiary": "#c792ea"
+            }
+          },
+          "file": "data/colorschemes/iris-nightowl.json",
+          "id": "iris-nightowl",
+          "name": "Night Owl"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#bf616a",
+              "mOnError": "#2e3440",
+              "mOnPrimary": "#2e3440",
+              "mOnSecondary": "#2e3440",
+              "mOnSurface": "#eceff4",
+              "mOnSurfaceVariant": "#d8dee9",
+              "mOnTertiary": "#2e3440",
+              "mOutline": "#7b88a1",
+              "mPrimary": "#88c0d0",
+              "mSecondary": "#81a1c1",
+              "mShadow": "#000000",
+              "mSurface": "#2e3440",
+              "mSurfaceVariant": "#4c566a",
+              "mTertiary": "#b48ead"
+            }
+          },
+          "file": "data/colorschemes/iris-nord.json",
+          "id": "iris-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e06c75",
+              "mOnError": "#282c34",
+              "mOnPrimary": "#282c34",
+              "mOnSecondary": "#282c34",
+              "mOnSurface": "#abb2bf",
+              "mOnSurfaceVariant": "#818691",
+              "mOnTertiary": "#282c34",
+              "mOutline": "#5c6370",
+              "mPrimary": "#61afef",
+              "mSecondary": "#c678dd",
+              "mShadow": "#000000",
+              "mSurface": "#282c34",
+              "mSurfaceVariant": "#4b5059",
+              "mTertiary": "#56b6c2"
+            }
+          },
+          "file": "data/colorschemes/iris-one-dark.json",
+          "id": "iris-one-dark",
+          "name": "One Dark"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e06c75",
+              "mOnError": "#0a0a0a",
+              "mOnPrimary": "#0a0a0a",
+              "mOnSecondary": "#0a0a0a",
+              "mOnSurface": "#eeeeee",
+              "mOnSurfaceVariant": "#808080",
+              "mOnTertiary": "#0a0a0a",
+              "mOutline": "#484848",
+              "mPrimary": "#ec5b2b",
+              "mSecondary": "#ee7948",
+              "mShadow": "#000000",
+              "mSurface": "#0a0a0a",
+              "mSurfaceVariant": "#282828",
+              "mTertiary": "#fff7f1"
+            }
+          },
+          "file": "data/colorschemes/iris-orng.json",
+          "id": "iris-orng",
+          "name": "Orng"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5345",
+              "mOnError": "#111c18",
+              "mOnPrimary": "#111c18",
+              "mOnSecondary": "#111c18",
+              "mOnSurface": "#c1c497",
+              "mOnSurfaceVariant": "#9aa88a",
+              "mOnTertiary": "#111c18",
+              "mOutline": "#53685b",
+              "mPrimary": "#2dd5b7",
+              "mSecondary": "#d2689c",
+              "mShadow": "#000000",
+              "mSurface": "#111c18",
+              "mSurfaceVariant": "#3d4a44",
+              "mTertiary": "#549e6a"
+            }
+          },
+          "file": "data/colorschemes/iris-osaka-jade.json",
+          "id": "iris-osaka-jade",
+          "name": "Osaka Jade"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f07178",
+              "mOnError": "#292d3e",
+              "mOnPrimary": "#292d3e",
+              "mOnSecondary": "#292d3e",
+              "mOnSurface": "#a6accd",
+              "mOnSurfaceVariant": "#8796b0",
+              "mOnTertiary": "#292d3e",
+              "mOutline": "#676e95",
+              "mPrimary": "#82aaff",
+              "mSecondary": "#c792ea",
+              "mShadow": "#000000",
+              "mSurface": "#292d3e",
+              "mSurfaceVariant": "#676e95",
+              "mTertiary": "#89ddff"
+            }
+          },
+          "file": "data/colorschemes/iris-palenight.json",
+          "id": "iris-palenight",
+          "name": "Palenight"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#9a363b",
+              "mOnError": "#fff1ea",
+              "mOnPrimary": "#15110a",
+              "mOnSecondary": "#120f0a",
+              "mOnSurface": "#f1e8d8",
+              "mOnSurfaceVariant": "#b7ad9d",
+              "mOnTertiary": "#fff1ea",
+              "mOutline": "#5f5b55",
+              "mPrimary": "#c8a45d",
+              "mSecondary": "#9d865d",
+              "mShadow": "#000000",
+              "mSurface": "#101217",
+              "mSurfaceVariant": "#21262e",
+              "mTertiary": "#9a363b"
+            }
+          },
+          "file": "data/colorschemes/iris-regalia.json",
+          "id": "iris-regalia",
+          "name": "Regalia"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#8d3a31",
+              "mOnError": "#fff1ea",
+              "mOnPrimary": "#fff9ef",
+              "mOnSecondary": "#fff9ef",
+              "mOnSurface": "#18130e",
+              "mOnSurfaceVariant": "#6a5b48",
+              "mOnTertiary": "#fff1ea",
+              "mOutline": "#756a58",
+              "mPrimary": "#745126",
+              "mSecondary": "#6a4c2a",
+              "mShadow": "#000000",
+              "mSurface": "#e7dbc6",
+              "mSurfaceVariant": "#d8c7ad",
+              "mTertiary": "#672019"
+            }
+          },
+          "file": "data/colorschemes/iris-regalia-ivory.json",
+          "id": "iris-regalia-ivory",
+          "name": "Regalia Ivory"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eb6f92",
+              "mOnError": "#191724",
+              "mOnPrimary": "#191724",
+              "mOnSecondary": "#191724",
+              "mOnSurface": "#e0def4",
+              "mOnSurfaceVariant": "#908caa",
+              "mOnTertiary": "#191724",
+              "mOutline": "#6e6a86",
+              "mPrimary": "#c4a7e7",
+              "mSecondary": "#eb6f92",
+              "mShadow": "#000000",
+              "mSurface": "#191724",
+              "mSurfaceVariant": "#524f67",
+              "mTertiary": "#31748f"
+            }
+          },
+          "file": "data/colorschemes/iris-rose-pine.json",
+          "id": "iris-rose-pine",
+          "name": "Rosé Pine"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#c44040",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#4a3f3f",
+              "mOnSurfaceVariant": "#5c5050",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#9a8a8a",
+              "mPrimary": "#d4869c",
+              "mSecondary": "#c9a0a0",
+              "mShadow": "#000000",
+              "mSurface": "#fef9f3",
+              "mSurfaceVariant": "#e8dcd0",
+              "mTertiary": "#8faa8f"
+            }
+          },
+          "file": "data/colorschemes/iris-sakura.json",
+          "id": "iris-sakura",
+          "name": "Sakura"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff4444",
+              "mOnError": "#0f0f0f",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#0f0f0f",
+              "mOnSurface": "#e8e4e0",
+              "mOnSurfaceVariant": "#c0b8b0",
+              "mOnTertiary": "#0f0f0f",
+              "mOutline": "#6b6560",
+              "mPrimary": "#c41e3a",
+              "mSecondary": "#8b8589",
+              "mShadow": "#000000",
+              "mSurface": "#0f0f0f",
+              "mSurfaceVariant": "#333333",
+              "mTertiary": "#d4af37"
+            }
+          },
+          "file": "data/colorschemes/iris-samurai.json",
+          "id": "iris-samurai",
+          "name": "Samurai"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#dc322f",
+              "mOnError": "#002b36",
+              "mOnPrimary": "#002b36",
+              "mOnSecondary": "#002b36",
+              "mOnSurface": "#93a1a1",
+              "mOnSurfaceVariant": "#839496",
+              "mOnTertiary": "#002b36",
+              "mOutline": "#586e75",
+              "mPrimary": "#268bd2",
+              "mSecondary": "#2aa198",
+              "mShadow": "#000000",
+              "mSurface": "#002b36",
+              "mSurfaceVariant": "#586e75",
+              "mTertiary": "#d33682"
+            }
+          },
+          "file": "data/colorschemes/iris-solarized-dark.json",
+          "id": "iris-solarized-dark",
+          "name": "Solarized Dark"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fe4450",
+              "mOnError": "#262335",
+              "mOnPrimary": "#262335",
+              "mOnSecondary": "#262335",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#b0b8e6",
+              "mOnTertiary": "#262335",
+              "mOutline": "#616eb3",
+              "mPrimary": "#36f9f6",
+              "mSecondary": "#ff7edb",
+              "mShadow": "#000000",
+              "mSurface": "#262335",
+              "mSurfaceVariant": "#495495",
+              "mTertiary": "#b084eb"
+            }
+          },
+          "file": "data/colorschemes/iris-synthwave84.json",
+          "id": "iris-synthwave84",
+          "name": "Synthwave '84"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f7768e",
+              "mOnError": "#1a1b26",
+              "mOnPrimary": "#1a1b26",
+              "mOnSecondary": "#1a1b26",
+              "mOnSurface": "#c0caf5",
+              "mOnSurfaceVariant": "#a9b1d6",
+              "mOnTertiary": "#1a1b26",
+              "mOutline": "#565f89",
+              "mPrimary": "#7aa2f7",
+              "mSecondary": "#bb9af7",
+              "mShadow": "#000000",
+              "mSurface": "#1a1b26",
+              "mSurfaceVariant": "#414868",
+              "mTertiary": "#7dcfff"
+            }
+          },
+          "file": "data/colorschemes/iris-tokyo-night.json",
+          "id": "iris-tokyo-night",
+          "name": "Tokyo Night"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e5484d",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#ededed",
+              "mOnSurfaceVariant": "#a1a1a1",
+              "mOnTertiary": "#000000",
+              "mOutline": "#454545",
+              "mPrimary": "#0070f3",
+              "mSecondary": "#52a8ff",
+              "mShadow": "#000000",
+              "mSurface": "#000000",
+              "mSurfaceVariant": "#292929",
+              "mTertiary": "#8e4ec6"
+            }
+          },
+          "file": "data/colorschemes/iris-vercel.json",
+          "id": "iris-vercel",
+          "name": "Vercel"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff8080",
+              "mOnError": "#101010",
+              "mOnPrimary": "#101010",
+              "mOnSecondary": "#101010",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#a0a0a0",
+              "mOnTertiary": "#101010",
+              "mOutline": "#404040",
+              "mPrimary": "#ffc799",
+              "mSecondary": "#99ffe4",
+              "mShadow": "#000000",
+              "mSurface": "#101010",
+              "mSurfaceVariant": "#333333",
+              "mTertiary": "#a0a0a0"
+            }
+          },
+          "file": "data/colorschemes/iris-vesper.json",
+          "id": "iris-vesper",
+          "name": "Vesper"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#cb7676",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#dbd7ca",
+              "mOnSurfaceVariant": "#a0a0a0",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#494b43",
+              "mPrimary": "#4d9375",
+              "mSecondary": "#6394bf",
+              "mShadow": "#000000",
+              "mSurface": "#121212",
+              "mSurfaceVariant": "#2c2c2c",
+              "mTertiary": "#d9739f"
+            }
+          },
+          "file": "data/colorschemes/iris-vitesse-dark.json",
+          "id": "iris-vitesse-dark",
+          "name": "Vitesse Dark"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#ab5959",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#393a34",
+              "mOnSurfaceVariant": "#6e6e6e",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#999999",
+              "mPrimary": "#1c6b48",
+              "mSecondary": "#296aa3",
+              "mShadow": "#000000",
+              "mSurface": "#ffffff",
+              "mSurfaceVariant": "#e0e0e0",
+              "mTertiary": "#a13865"
+            }
+          },
+          "file": "data/colorschemes/iris-vitesse-light.json",
+          "id": "iris-vitesse-light",
+          "name": "Vitesse Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#c07070",
+              "mOnError": "#1a1e1a",
+              "mOnPrimary": "#1a1e1a",
+              "mOnSecondary": "#1a1e1a",
+              "mOnSurface": "#d5dcd5",
+              "mOnSurfaceVariant": "#b0b8b0",
+              "mOnTertiary": "#1a1e1a",
+              "mOutline": "#6a756a",
+              "mPrimary": "#7a9a7a",
+              "mSecondary": "#9a9080",
+              "mShadow": "#000000",
+              "mSurface": "#1a1e1a",
+              "mSurfaceVariant": "#404540",
+              "mTertiary": "#8a9aa0"
+            }
+          },
+          "file": "data/colorschemes/iris-zen-garden.json",
+          "id": "iris-zen-garden",
+          "name": "Zen Garden"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#cc9393",
+              "mOnError": "#3f3f3f",
+              "mOnPrimary": "#3f3f3f",
+              "mOnSecondary": "#3f3f3f",
+              "mOnSurface": "#dcdccc",
+              "mOnSurfaceVariant": "#bfbfbf",
+              "mOnTertiary": "#3f3f3f",
+              "mOutline": "#7f7f7f",
+              "mPrimary": "#8cd0d3",
+              "mSecondary": "#dc8cc3",
+              "mShadow": "#000000",
+              "mSurface": "#3f3f3f",
+              "mSurfaceVariant": "#5f5f5f",
+              "mTertiary": "#93e0e3"
+            }
+          },
+          "file": "data/colorschemes/iris-zenburn.json",
+          "id": "iris-zenburn",
+          "name": "Zenburn"
+        }
+      ],
       "desktopWidgets": [
         {
           "id": "inir",
@@ -9293,6 +10879,49 @@
             "screenshots/launcher/calculator.png"
           ]
         }
+      ],
+      "osd": [
+        {
+          "description": "iNiR's iRiS on-screen display for volume, microphone, brightness and media.",
+          "entry": "qml/components/osd/iris-onscreendisplay/Main.qml",
+          "id": "iris-onscreendisplay",
+          "name": "Shima"
+        }
+      ],
+      "polkit": [
+        {
+          "description": "iNiR's iRiS administrator password prompt.",
+          "entry": "qml/components/polkit/iris-polkit/Main.qml",
+          "id": "iris-polkit",
+          "name": "Shima"
+        }
+      ],
+      "powerMenu": [
+        {
+          "description": "iNiR's iRiS session screen: lock, suspend, log out, restart and shut down.",
+          "entry": "qml/components/powerMenu/iris-session/Main.qml",
+          "id": "iris-session",
+          "name": "Shima"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "cheatsheet": "iris-cheatsheet",
+              "dock": "shima",
+              "launcher": "spotlight",
+              "osd": "iris-onscreendisplay",
+              "polkit": "iris-polkit",
+              "powerMenu": "iris-session"
+            },
+            "settings": {}
+          },
+          "description": "The complete Shima desktop: its bar, dock, Spotlight, OSD, session screen, shortcuts sheet and password prompt.",
+          "file": "data/presets/iris-default.json",
+          "id": "iris-default",
+          "name": "Shima"
+        }
       ]
     },
     "runtime": {
@@ -9315,5 +10944,5 @@
       "windowClose"
     ]
   },
-  "version": "2.35.0"
+  "version": "2.36.0"
 }

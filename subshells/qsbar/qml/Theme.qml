@@ -798,22 +798,18 @@ Item {
         }
     }
 
+    // The image picker is the wallpaper picker part `qsbar-picker`
+    // (qml/components/wallpaperPicker/qsbar-picker/), not a bar popup. The bar
+    // asks Ryoku's wallpaper-picker route for it, so whichever picker is
+    // selected answers; PickerRequest carries the mode to qsbar's own picker.
+    // The route toggles, as the bar's button did.
     function openImagePicker(mode, screen) {
-        if (imagePickerVisible && imagePickerMode !== mode)
-            imagePickerVisible = false
-        if (screen && screen.name !== "") activatePopupScreen(screen)
-        else activateFocusedPopupScreen()
-        mediaBrowserVisible = false
-        imagePickerMode = mode
-        imagePickerVisible = true
+        closePopups()
+        PickerRequest.mode = mode
+        Ryoku.ShellState.requestSurfaceActive("wallpaper-picker", screen && screen.name ? screen.name : "")
     }
 
     function toggleImagePicker(mode, screen) {
-        if (imagePickerVisible && imagePickerMode === mode) {
-            imagePickerVisible = false
-            return
-        }
-
         openImagePicker(mode, screen)
     }
 

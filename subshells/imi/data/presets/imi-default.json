@@ -1,0 +1,11 @@
+{
+  "components": {
+    "bar": "imi",
+    "dock": "ii",
+    "notification": "imi-notification",
+    "osd": "imi-osd",
+    "polkit": "imi-polkit",
+    "powerMenu": "imi-session"
+  },
+  "settings": {}
+}

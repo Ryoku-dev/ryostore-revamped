@@ -1,7 +1,8 @@
 """Behaviour checks: direct compositor calls, ungated repeating Timers and self-restarting Processes.
 
 The checks read the item's QML, JavaScript and scripts without running anything. A finding is a
-problem unless the item declares the matching `requires.windowManager` (compositor calls only) or
+problem unless the item declares the matching `requires.windowManager` (compositor calls only), a
+part gated on that compositor lists the file in its `paths` (compositor calls only), or
 `tools/behaviour-allowlist.json` lists it with a reviewed reason.
 """
 
@@ -12,7 +13,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
-from typing import Any
+from typing import Any, Sequence
 
 
 ALLOWLIST = Path("tools") / "behaviour-allowlist.json"
@@ -84,19 +85,56 @@ class Finding:
     detail: str
 
 
+@dataclass(frozen=True)
+class PathGate:
+    """A part limited to one compositor: compositor calls of that family are allowed in the files its globs match."""
+    window_manager: str
+    patterns: tuple[str, ...]
+
+    def allows(self, finding: Finding) -> bool:
+        return finding.check == "compositor" and finding.key == self.window_manager and any(
+            path_matches(pattern, finding.file) for pattern in self.patterns
+        )
+
+
+def _glob_regex(pattern: str) -> re.Pattern[str]:
+    """`*` and `?` stay inside one path segment; a `**` segment spans any number of segments."""
+    parts = pattern.split("/")
+    regex: list[str] = []
+    for index, part in enumerate(parts):
+        last = index == len(parts) - 1
+        if part == "**":
+            regex.append(".*" if last else "(?:[^/]+/)*")
+            continue
+        regex.append("".join("[^/]*" if ch == "*" else "[^/]" if ch == "?" else re.escape(ch) for ch in part))
+        if not last:
+            regex.append("/")
+    return re.compile("".join(regex))
+
+
+def path_matches(pattern: str, relative: str) -> bool:
+    """True when the glob matches the item-relative file or one of its parent folders."""
+    regex = _glob_regex(pattern)
+    parts = relative.split("/")
+    return any(regex.fullmatch("/".join(parts[:end])) for end in range(1, len(parts) + 1))
+
+
 _C_TOKENS = re.compile(
     r"(?P<line>//[^\n]*)"
     r"|(?P<block>/\*.*?(?:\*/|\Z))"
     r"|(?P<string>\"(?:\\.|[^\"\\\n])*\"?|'(?:\\.|[^'\\\n])*'?|`(?:\\.|[^`\\])*`?)"
-    # a regex literal follows an operator or an opening bracket, never a value
-    r"|(?<=[(,=:\[!&|?{};])(?P<regex>[ \t]*/(?![/*])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/)",
+    # a regex literal follows an operator, an opening bracket or a keyword, never a value; a character
+    # class may hold quotes and `/`
+    r"|(?:(?<=[(,=:\[!&|?{};])|(?<=\breturn)|(?<=\btypeof)|(?<=\bcase))"
+    r"(?P<regex>[ \t]*/(?![/*])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n\[])+/)",
     re.DOTALL,
 )
 _NOT_NEWLINE = re.compile(r"[^\n]")
 
 
 def _mask_c_like(text: str) -> tuple[str, str]:
-    """Return (code, masked): comments blanked in both; string and regex bodies also blanked in masked.
+    """Return (code, masked): comments blanked in both; string and regex bodies also blanked in masked, and
+    regex bodies in code too (a pattern names a command; it never runs one).
 
     Newlines and offsets are preserved, so positions in either map to lines in the source."""
     code: list[str] = []
@@ -116,8 +154,9 @@ def _mask_c_like(text: str) -> tuple[str, str]:
             opener = token.index(token.lstrip()[0]) + 1 if match.lastgroup == "regex" else 1
             closes = token.endswith(token[opener - 1]) and len(token) > opener
             inner_end = len(token) - 1 if closes else len(token)
-            code.append(token)
-            masked.append(token[:opener] + _NOT_NEWLINE.sub(" ", token[opener:inner_end]) + token[inner_end:])
+            blanked = token[:opener] + _NOT_NEWLINE.sub(" ", token[opener:inner_end]) + token[inner_end:]
+            code.append(blanked if match.lastgroup == "regex" else token)
+            masked.append(blanked)
         position = end
     code.append(text[position:])
     masked.append(text[position:])
@@ -476,7 +515,10 @@ def load_allowlist(repo_root: Path) -> list[dict[str, Any]]:
     return value["entries"]
 
 
-def behaviour_problems(label: str, window_manager: str, findings: list[Finding], allowlist: list[dict[str, Any]]) -> list[str]:
+def behaviour_problems(
+    label: str, window_manager: str, findings: list[Finding], allowlist: list[dict[str, Any]],
+    gates: Sequence[PathGate] = (),
+) -> list[str]:
     """Problems for one item; `label` is `<category>/<id>`. Allowlist entries for it that match nothing are problems too."""
     entries = {(entry["check"], entry["file"], entry["key"]): entry for entry in allowlist if entry["item"] == label}
     used: set[tuple[str, str, str]] = set()
@@ -485,6 +527,8 @@ def behaviour_problems(label: str, window_manager: str, findings: list[Finding],
         identity = (finding.check, finding.file, finding.key)
         if finding.check == "compositor" and finding.key == window_manager:
             continue
+        if any(gate.allows(finding) for gate in gates):
+            continue
         if identity in entries:
             used.add(identity)
             continue
@@ -492,7 +536,8 @@ def behaviour_problems(label: str, window_manager: str, findings: list[Finding],
         if finding.check == "compositor":
             problems.append(
                 f"{where}: calls {finding.key} directly ({finding.detail}); declare requires.windowManager = \"{finding.key}\", "
-                f"use the Wm facade, or gate the call on the running compositor and list "
+                f"gate the part that reaches it on {finding.key} and list the file in its paths, use the Wm facade, "
+                f"or gate the call on the running compositor and list "
                 f"{{\"item\": \"{label}\", \"check\": \"compositor\", \"file\": \"{finding.file}\", \"key\": \"{finding.key}\"}} "
                 f"with a reason in {ALLOWLIST.as_posix()}"
             )

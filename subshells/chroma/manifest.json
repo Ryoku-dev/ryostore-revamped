@@ -14,24 +14,32 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "dbe169ba06291416e2396104df1f470b14a8e1634cdc12092adc9ad4764f80ca",
-      "size": 1145,
+      "sha256": "4307a07b7c094ba0fd5381d66ac6bb130d7d60dd336cc8c6c274d9bc0585157a",
+      "size": 1238,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "07900b073ea4f1aaf22be0daa3c5ea2dfe326c60f38b15148138575b2d2e6cf3",
-      "size": 4173,
+      "sha256": "005164e709e8e5111a35cda22d078079c6ab6f6dc05e8269433425bf0e2487ab",
+      "size": 4326,
       "source": "README.md"
+    },
+    {
+      "destination": "data/presets/chroma-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9a7a7ec1ddc2dc5250700eba0fd52167487828b0ace4ccf1ac594f35f540cae1",
+      "size": 64,
+      "source": "data/presets/chroma-default.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "1c456467c50616785e5678cc6d287d4a1c50782e3cbd7df52dc6d059301f4deb",
-      "size": 938,
+      "sha256": "2b8a345f729865ee906b4807b12879cf5108d27348212bedb62624a01b8533e8",
+      "size": 1070,
       "source": "item.toml"
     },
     {
@@ -158,8 +166,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "a1d4da0a5313ee6d6362dbdf1270208688010370994c6d9dcb39ecb054683aaf",
-      "size": 2038,
+      "sha256": "132c97d62261c4c95404453b99e4725f2b1bf53b191de60e17390f9cb836b36c",
+      "size": 3001,
       "source": "tests/test_components.py"
     }
   ],
@@ -171,7 +179,6 @@
       "screenshots/light.webp",
       "screenshots/workspaces.webp"
     ],
-    "componentsOnly": true,
     "entry": "qml/bar/Main.qml",
     "env": {},
     "frameHost": "each",
@@ -179,7 +186,21 @@
     "modules": [],
     "owns": [],
     "ownsSetting": {},
-    "provides": {},
+    "provides": {
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "chroma"
+            },
+            "settings": {}
+          },
+          "file": "data/presets/chroma-default.json",
+          "id": "chroma-default",
+          "name": "Chroma"
+        }
+      ]
+    },
     "runtime": {},
     "settings": {
       "args": [],
@@ -189,5 +210,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.1.1"
+  "version": "1.2.0"
 }

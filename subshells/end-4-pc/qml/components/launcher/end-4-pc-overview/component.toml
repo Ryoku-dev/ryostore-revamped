@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "end-4-PC search"
+description = "end-4-PC's overview search: apps, commands, math, clipboard, emoji and web results above the workspace grid."
+screenshots = []

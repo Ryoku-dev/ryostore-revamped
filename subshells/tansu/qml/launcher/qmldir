@@ -1,2 +1,4 @@
 module tansu.launcher
-LauncherFace 1.0 LauncherFace.qml
+LauncherWindow 1.0 LauncherWindow.qml
+Main 1.0 Main.qml
+Preview 1.0 Preview.qml

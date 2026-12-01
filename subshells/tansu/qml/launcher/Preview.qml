@@ -1,12 +1,16 @@
 import QtQuick
 import Quickshell
-import "../shared/phone"
+import "../services"
+import "../modules/tansu/launcher"
+import "../modules/tansu/phone"
 
+// Hub preview of the Tansu Phone launcher: a small, inert phone app drawer.
 Item {
     id: root
     implicitWidth: 720
     implicitHeight: 250
     clip: true
+    AppSource { id: apps }
     PhoneBody {
         id: phone
         scale: 0.18
@@ -20,6 +24,7 @@ Item {
             x: -phone.screenInset
             y: -phone.screenInset
             enabled: false
+            source: apps
             visibleReach: phone.faceHeight
             visibleBottom: phone.faceHeight
         }

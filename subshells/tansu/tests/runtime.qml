@@ -4,8 +4,8 @@ import Quickshell
 import Quickshell.Io
 import Ryoku.Ui.Singletons as Platform
 import shell.services as Host
-import "../qml/shared/services" as Services
-import "../qml/shared/common" as Common
+import "../qml/services" as Services
+import "../qml/modules/common" as Common
 
 Scope {
     id: test

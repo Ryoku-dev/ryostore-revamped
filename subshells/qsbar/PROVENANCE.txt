@@ -10,3 +10,13 @@ wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d62350
 with a matugen dry-run palette; no fake UI, compositing or retouching. Original
 raw PNGs, real layer snapshots and logs remain at the artifact paths in those
 JSON files. New downloads stay paused pending actual measurements and owner test.
+
+2026-11-30 Component decomposition (1.2.0)
+The image picker panels (panels/ImageCarousel{Panel,Hearthstone,Carousel}.qml)
+left VariantRoot.qml and became the wallpaperPicker contribution
+`qsbar-picker` (qml/components/wallpaperPicker/qsbar-picker/Main.qml), in the
+style `qsbar.pickerStyle` selects. panels/PickerRoot.qml supplies the fields the
+panels read from Theme (palette, seal colour, paths, picker state) from the
+same qsbar settings and Ryoku palette. Theme.openImagePicker now asks Ryoku's
+wallpaper-picker route, carrying the requested mode in core/PickerRequest.qml.
+`componentsOnly` is dropped and `qsbar-default` selects the bar and the picker.

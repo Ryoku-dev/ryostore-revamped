@@ -1,8 +1,10 @@
 # Nomarchy
 
+Based on Omarchy by 37signals LLC and Omarchy contributors (https://github.com/basecamp/omarchy).
+
 Nomarchy adapts the [Omarchy](https://github.com/basecamp/omarchy) quattro shell to Ryoku's compositor-neutral platform. It preserves the configurable bar, system panels, application/command menu, notifications, OSD, reminders and plugin host. Its public item ID remains `nomarchy`.
 
-Version 1.1.0 is a modular subshell. Choosing it in Desktop > Subshells sets `subshell = "nomarchy"` and applies its independent bar and `nomarchy` launcher preset. Choosing its bar alone changes `barStyle`. It supplies no dock, so its preset preserves the independently selected dock. Downloads remain paused for fresh resource measurements and owner testing; older records are unchanged.
+Version 1.2.0 is a modular subshell. Choosing it in Desktop > Subshells sets `subshell = "nomarchy"` and applies its independent bar and the `nomarchy-default` preset, which selects the `nomarchy` launcher, the `nomarchy-system` power menu, the `nomarchy-notifications` card and the `nomarchy-osd` OSD. Choosing its bar alone changes `barStyle`. It supplies no dock, so its preset preserves the independently selected dock. Downloads remain paused for fresh resource measurements and owner testing; older records are unchanged.
 
 ## Components and folders
 
@@ -13,7 +15,8 @@ Version 1.1.0 is a modular subshell. Choosing it in Desktop > Subshells sets `su
 | `qml/bar/Settings.qml` | Explicit bar-settings menu, opened through `nomarchy settings`; it does not load the application launcher. |
 | `qml/launcher/Main.qml` | Independent searchable application/command menu with `show`, `hide`, `toggle` and `stateDump`. |
 | `qml/launcher/Preview.qml` | Service-free contribution preview. |
-| `qml/nomarchy/Runtime.qml` | Shared, reference-counted host and app library; one host when bar and full extras are selected together. |
+| `qml/nomarchy/Runtime.qml` | Shared, reference-counted host and app library; one host when bar and full extras are selected together. Parts chosen on their own prepare the private settings and library without the host, and it keeps the standalone OSD. |
+| `qml/components/<kind>/<id>/` | Per-kind wrappers that host one Omarchy plugin unchanged: `osd/nomarchy-osd` (the OSD plugin, fed Ryoku's readings in the payload `omarchy-osd` builds), `notification/nomarchy-notifications` (the presentational `NotificationCard`) and `powerMenu/nomarchy-system` (the command menu at its System route). The OSD and card stand down while the complete subshell's host shows its own. |
 | `qml/Host.qml` | Plugin discovery, isolated plugin APIs, native IPC and lifecycle ownership. |
 | `qml/nomarchy/Commons/`, `qml/nomarchy/Ui/` | Shared item modules, imported as `nomarchy.Commons` and `nomarchy.Ui`. |
 | `qml/plugins/`, `qml/services/` | First-party plugins and their service APIs. |
@@ -22,6 +25,8 @@ Version 1.1.0 is a modular subshell. Choosing it in Desktop > Subshells sets `su
 | `tests/`, `screenshots/` | Contract, migration, packed and native tests; actual native media and provenance. |
 
 The full entry does not instantiate a bar or application menu. The bar's menu button requests Ryoku's selected launcher; choosing another launcher changes that button's destination. The standalone launcher only acquires the app library and private data preparation. Replacing the bar leaves full-choice notifications and OSD active, and teardown destroys the host's detached plugin services.
+
+Omarchy's image picker is not offered as a wallpaper picker yet: it lists and thumbnails folders with its own script and leaves applying the image to its caller, while a Ryoku picker applies through Ryogami. Omarchy's clipboard, lock and polkit plugins are not ported; the upstream bot lists them as component candidates.
 
 Colours follow `shell.services.Theme` live. Ordinary kit surfaces use the platform's `StyleRect` and canonical logical cuts, adapting to Lithic, Material, Adwaita and Fluent. The old theme menu now opens Ryoku's global Style settings. Retained legacy theme files support helper compatibility; they do not select a separate desktop palette.
 

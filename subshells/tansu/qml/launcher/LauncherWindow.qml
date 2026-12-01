@@ -1,9 +1,12 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import "../shared/common"
-import "../shared/phone"
+import "../services"
+import "../modules/tansu/launcher"
+import "../modules/tansu/phone"
 
+// One monitor's phone app drawer: upstream's LauncherFace in a PhoneBody, on an
+// overlay surface that closes on a click outside the phone.
 PanelWindow {
     id: win
     anchors { top: true; bottom: true; left: true; right: true }
@@ -14,8 +17,17 @@ PanelWindow {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     signal closeRequested()
     readonly property string query: drawer.query
-    readonly property int resultCount: drawer.results.length
+    readonly property int resultCount: drawer.searching ? drawer.drawerEntries.length : 0
     function search(text) { drawer.setText(text); }
+
+    AppSource {
+        id: apps
+    }
+
+    SystemClock {
+        id: clock
+        precision: SystemClock.Minutes
+    }
 
     MouseArea {
         anchors.fill: parent
@@ -34,23 +46,26 @@ PanelWindow {
             scale: placement.fit
             transformOrigin: Item.TopLeft
             renderScale: placement.fit
-            windowShown: win.visible
             yaw: 16
             pitch: 6
             LauncherFace {
                 id: drawer
                 x: -phone.screenInset
                 y: -phone.screenInset
+                source: apps
                 renderScale: phone.renderScale
                 visibleBottom: phone.faceHeight
                 visibleReach: phone.faceHeight
                 screenName: win.screen ? win.screen.name : ""
+                clockText: Qt.formatTime(clock.date, "hh:mmAP")
+                dateText: Qt.formatDate(clock.date, "ddd, d  MMM")
                 onAppActivated: app => {
                     win.closeRequested();
-                    if (app && typeof app.execute === "function") app.execute();
+                    apps.launch(app);
                 }
                 onCloseRequested: win.closeRequested()
                 onDoneRequested: win.closeRequested()
+                Component.onCompleted: drawer.focusSearch()
             }
         }
     }

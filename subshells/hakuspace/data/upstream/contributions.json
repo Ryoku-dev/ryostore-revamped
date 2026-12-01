@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "colorscheme": [
+    {
+      "id": "hakuspace-slate-blue",
+      "name": "HakuSpace Slate Blue",
+      "file": "data/colorschemes/hakuspace-slate-blue.json"
+    },
+    {
+      "id": "hakuspace-green",
+      "name": "HakuSpace Green",
+      "file": "data/colorschemes/hakuspace-green.json"
+    },
+    {
+      "id": "hakuspace-peach",
+      "name": "HakuSpace Peach",
+      "file": "data/colorschemes/hakuspace-peach.json"
+    },
+    {
+      "id": "hakuspace-yellow",
+      "name": "HakuSpace Yellow",
+      "file": "data/colorschemes/hakuspace-yellow.json"
+    },
+    {
+      "id": "hakuspace-pink",
+      "name": "HakuSpace Pink",
+      "file": "data/colorschemes/hakuspace-pink.json"
+    },
+    {
+      "id": "hakuspace-white",
+      "name": "HakuSpace White",
+      "file": "data/colorschemes/hakuspace-white.json"
+    },
+    {
+      "id": "hakuspace-grey",
+      "name": "HakuSpace Grey",
+      "file": "data/colorschemes/hakuspace-grey.json"
+    }
+  ],
+  "preset": [],
+  "settings": [],
+  "upstreamComponents": []
+}

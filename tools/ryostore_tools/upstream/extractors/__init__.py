@@ -1,5 +1,9 @@
 """Static extractors behind `derive`: each reads upstream source, never runs it."""
-from . import components, ii_widgets, inir_widgets, macshell_widgets, palettes, presets, serpantinum
+from . import (
+    ambxst_colour_schemes, ambxst_config_settings, ambxst_preset_dirs, components, end4pc_widgets, hakuspace_accents,
+    ii_named_schemes,
+    ii_themes, ii_widgets, inir_themes, inir_widgets, macshell_widgets, minflair_theme, palettes, presets, serpantinum,
+)
 
 EXTRACTORS = {
     "ii-widgets-registry": ii_widgets,
@@ -9,4 +13,13 @@ EXTRACTORS = {
     "json-palettes": palettes,
     "json-presets": presets,
     "component-folders": components,
+    "minflair-theme": minflair_theme,
+    "ii-m3-themes": ii_themes,
+    "end4pc-widgets-loader": end4pc_widgets,
+    "ii-named-schemes": ii_named_schemes,
+    "ambxst-colour-schemes": ambxst_colour_schemes,
+    "ambxst-preset-dirs": ambxst_preset_dirs,
+    "ambxst-config-settings": ambxst_config_settings,
+    "inir-theme-presets": inir_themes,
+    "hakuspace-accents": hakuspace_accents,
 }

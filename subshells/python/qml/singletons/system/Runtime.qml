@@ -13,9 +13,22 @@ Item {
     property int dockUsers: 0
     property int launcherUsers: 0
     property int subshellUsers: 0
+    // Parts selected on their own in Hub (qml/components/<kind>/python-*):
+    // each counts here while Ryoku holds it, so the item stays in use.
+    property int componentUsers: 0
+    property int osdUsers: 0
     readonly property bool barActive: barUsers > 0
     readonly property bool subshellActive: subshellUsers > 0
-    readonly property bool inUse: barUsers + dockUsers + launcherUsers + subshellUsers > 0
+    readonly property bool inUse: barUsers + dockUsers + launcherUsers + subshellUsers + componentUsers > 0
+
+    function acquire(part) {
+        componentUsers++;
+        if (part === "osd") osdUsers++;
+    }
+    function release(part) {
+        componentUsers = Math.max(0, componentUsers - 1);
+        if (part === "osd") osdUsers = Math.max(0, osdUsers - 1);
+    }
     readonly property var panels: panelLoader.item
     readonly property var dockMenu: dockMenuLoader.item
     readonly property var settingsHost: settings
@@ -85,6 +98,11 @@ Item {
         id: dockMenuLoader
         active: runtime.dockUsers > 0
         sourceComponent: DockAppMenu {}
+    }
+    // The OSD selected on its own: the bar's Popouts draws it while the bar is up.
+    Loader {
+        active: runtime.osdUsers > 0 && !runtime.barActive
+        sourceComponent: Osd {}
     }
     Connections {
         target: Ryoku.ShellState

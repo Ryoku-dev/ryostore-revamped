@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "colorscheme": [
+    {
+      "id": "iris-angel",
+      "name": "Angel",
+      "file": "data/colorschemes/iris-angel.json"
+    },
+    {
+      "id": "iris-angel-light",
+      "name": "Angel Light",
+      "file": "data/colorschemes/iris-angel-light.json"
+    },
+    {
+      "id": "iris-regalia",
+      "name": "Regalia",
+      "file": "data/colorschemes/iris-regalia.json"
+    },
+    {
+      "id": "iris-regalia-ivory",
+      "name": "Regalia Ivory",
+      "file": "data/colorschemes/iris-regalia-ivory.json"
+    },
+    {
+      "id": "iris-catppuccin-mocha",
+      "name": "Catppuccin Mocha",
+      "file": "data/colorschemes/iris-catppuccin-mocha.json"
+    },
+    {
+      "id": "iris-catppuccin-latte",
+      "name": "Catppuccin Latte",
+      "file": "data/colorschemes/iris-catppuccin-latte.json"
+    },
+    {
+      "id": "iris-iris-ink",
+      "name": "iRiS Ink",
+      "file": "data/colorschemes/iris-iris-ink.json"
+    },
+    {
+      "id": "iris-material-black",
+      "name": "Material Black",
+      "file": "data/colorschemes/iris-material-black.json"
+    },
+    {
+      "id": "iris-gruvbox-material",
+      "name": "Gruvbox Material",
+      "file": "data/colorschemes/iris-gruvbox-material.json"
+    },
+    {
+      "id": "iris-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/iris-nord.json"
+    },
+    {
+      "id": "iris-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/colorschemes/iris-kanagawa.json"
+    },
+    {
+      "id": "iris-kanagawa-dragon",
+      "name": "Kanagawa Dragon",
+      "file": "data/colorschemes/iris-kanagawa-dragon.json"
+    },
+    {
+      "id": "iris-samurai",
+      "name": "Samurai",
+      "file": "data/colorschemes/iris-samurai.json"
+    },
+    {
+      "id": "iris-tokyo-night",
+      "name": "Tokyo Night",
+      "file": "data/colorschemes/iris-tokyo-night.json"
+    },
+    {
+      "id": "iris-sakura",
+      "name": "Sakura",
+      "file": "data/colorschemes/iris-sakura.json"
+    },
+    {
+      "id": "iris-zen-garden",
+      "name": "Zen Garden",
+      "file": "data/colorschemes/iris-zen-garden.json"
+    },
+    {
+      "id": "iris-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/iris-everforest.json"
+    },
+    {
+      "id": "iris-ayu",
+      "name": "Ayu",
+      "file": "data/colorschemes/iris-ayu.json"
+    },
+    {
+      "id": "iris-catppuccin-macchiato",
+      "name": "Catppuccin Macchiato",
+      "file": "data/colorschemes/iris-catppuccin-macchiato.json"
+    },
+    {
+      "id": "iris-matrix",
+      "name": "Matrix",
+      "file": "data/colorschemes/iris-matrix.json"
+    },
+    {
+      "id": "iris-one-dark",
+      "name": "One Dark",
+      "file": "data/colorschemes/iris-one-dark.json"
+    },
+    {
+      "id": "iris-gruvbox-dark",
+      "name": "Gruvbox Dark",
+      "file": "data/colorschemes/iris-gruvbox-dark.json"
+    },
+    {
+      "id": "iris-crush-charm",
+      "name": "Crush Charm",
+      "file": "data/colorschemes/iris-crush-charm.json"
+    },
+    {
+      "id": "iris-catppuccin-frappe",
+      "name": "Catppuccin Frappe",
+      "file": "data/colorschemes/iris-catppuccin-frappe.json"
+    },
+    {
+      "id": "iris-dracula",
+      "name": "Dracula",
+      "file": "data/colorschemes/iris-dracula.json"
+    },
+    {
+      "id": "iris-solarized-dark",
+      "name": "Solarized Dark",
+      "file": "data/colorschemes/iris-solarized-dark.json"
+    },
+    {
+      "id": "iris-monokai-pro",
+      "name": "Monokai Pro",
+      "file": "data/colorschemes/iris-monokai-pro.json"
+    },
+    {
+      "id": "iris-rose-pine",
+      "name": "Rosé Pine",
+      "file": "data/colorschemes/iris-rose-pine.json"
+    },
+    {
+      "id": "iris-synthwave84",
+      "name": "Synthwave '84",
+      "file": "data/colorschemes/iris-synthwave84.json"
+    },
+    {
+      "id": "iris-nightowl",
+      "name": "Night Owl",
+      "file": "data/colorschemes/iris-nightowl.json"
+    },
+    {
+      "id": "iris-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/colorschemes/iris-cobalt2.json"
+    },
+    {
+      "id": "iris-github-dark",
+      "name": "GitHub Dark",
+      "file": "data/colorschemes/iris-github-dark.json"
+    },
+    {
+      "id": "iris-vercel",
+      "name": "Vercel",
+      "file": "data/colorschemes/iris-vercel.json"
+    },
+    {
+      "id": "iris-zenburn",
+      "name": "Zenburn",
+      "file": "data/colorschemes/iris-zenburn.json"
+    },
+    {
+      "id": "iris-mercury",
+      "name": "Mercury",
+      "file": "data/colorschemes/iris-mercury.json"
+    },
+    {
+      "id": "iris-flexoki",
+      "name": "Flexoki",
+      "file": "data/colorschemes/iris-flexoki.json"
+    },
+    {
+      "id": "iris-cursor",
+      "name": "Cursor",
+      "file": "data/colorschemes/iris-cursor.json"
+    },
+    {
+      "id": "iris-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/colorschemes/iris-material-ocean.json"
+    },
+    {
+      "id": "iris-palenight",
+      "name": "Palenight",
+      "file": "data/colorschemes/iris-palenight.json"
+    },
+    {
+      "id": "iris-osaka-jade",
+      "name": "Osaka Jade",
+      "file": "data/colorschemes/iris-osaka-jade.json"
+    },
+    {
+      "id": "iris-monokai",
+      "name": "Monokai",
+      "file": "data/colorschemes/iris-monokai.json"
+    },
+    {
+      "id": "iris-vesper",
+      "name": "Vesper",
+      "file": "data/colorschemes/iris-vesper.json"
+    },
+    {
+      "id": "iris-orng",
+      "name": "Orng",
+      "file": "data/colorschemes/iris-orng.json"
+    },
+    {
+      "id": "iris-lucent-orng",
+      "name": "Lucent Orng",
+      "file": "data/colorschemes/iris-lucent-orng.json"
+    },
+    {
+      "id": "iris-fields-of-the-shire",
+      "name": "Fields of the Shire",
+      "file": "data/colorschemes/iris-fields-of-the-shire.json"
+    },
+    {
+      "id": "iris-fields-of-the-shire-light",
+      "name": "Fields of the Shire Light",
+      "file": "data/colorschemes/iris-fields-of-the-shire-light.json"
+    },
+    {
+      "id": "iris-vitesse-dark",
+      "name": "Vitesse Dark",
+      "file": "data/colorschemes/iris-vitesse-dark.json"
+    },
+    {
+      "id": "iris-vitesse-light",
+      "name": "Vitesse Light",
+      "file": "data/colorschemes/iris-vitesse-light.json"
+    }
+  ],
+  "preset": [],
+  "settings": [],
+  "upstreamComponents": []
+}

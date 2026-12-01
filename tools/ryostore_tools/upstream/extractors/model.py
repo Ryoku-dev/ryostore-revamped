@@ -46,6 +46,16 @@ class Preset:
     stem: str
     name: str
     settings: dict
+    description: str = ""
+    components: dict = field(default_factory=dict)  # set by derive from the entry's `components`
+
+
+@dataclass
+class Settings:
+    """One settings descriptor (`data/settings/<id>.json`)."""
+    stem: str
+    name: str
+    descriptor: dict
 
 
 @dataclass
@@ -63,6 +73,7 @@ class Extraction:
     palettes: list[Palette] | None = None
     presets: list[Preset] | None = None
     components: list[Component] | None = None
+    settings: list[Settings] | None = None
     warnings: list[str] = field(default_factory=list)
 
 

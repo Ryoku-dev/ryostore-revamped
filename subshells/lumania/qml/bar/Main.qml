@@ -9,14 +9,17 @@ import Ryoku.Ui.Singletons
 import ".."
 import "../components"
 import "../island"
-import "../power"
 import "../tray"
 import "../workspaces"
 import "../control"
-import "../wallpaper"
 import "../search"
 import "../settings"
+import "../shared"
 
+// The frame and the notches that belong to it. The power notch and the
+// wallpaper filmstrip are separate parts (qml/components/powerMenu/ and
+// qml/components/wallpaperPicker/), drawn while they are selected; the
+// lumania-default preset selects them with this frame.
 Scope {
   id: root
 
@@ -26,35 +29,20 @@ Scope {
   readonly property string screenName: root.screen ? String(root.screen.name) : ""
   readonly property string fontFamily: Platform.Theme.designFont("Adwaita Sans, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif")
 
-  readonly property bool fullscreen: root.screenName !== "" && Wm.outputHasFullscreen(root.screenName)
-
-  readonly property bool hasOpenApps: {
-    if (root.screenName === "") return false
-    const all = Wm.workspaces || []
-    for (let i = 0; i < all.length; i++) {
-      const w = all[i]
-      if (w.special) continue
-      if (w.output && String(w.output) !== root.screenName) continue
-      if (Number(w.windows || 0) > 0) return true
-    }
-    return false
-  }
-
-  readonly property bool isFocusedScreen: root.screenName === "" || Wm.focusedOutput === ""
-    || String(Wm.focusedOutput) === root.screenName
+  FrameScreen { id: facts; screenName: root.screenName }
+  readonly property bool fullscreen: facts.fullscreen
+  readonly property bool hasOpenApps: facts.hasOpenApps
 
   GlobalState { id: global }
   FrameConfig { id: cfg; settings: global.settings }
 
   property alias controlsPinned: controlCenter.isPinned
   property bool controlOpen: false
-  property bool wallpaperOpen: false
   property bool settingsOpen: false
 
   onFullscreenChanged: {
     if (root.fullscreen) {
       root.controlOpen = false
-      root.wallpaperOpen = false
       root.settingsOpen = false
     }
   }
@@ -138,44 +126,6 @@ Scope {
       fontFamily: root.fontFamily
       hasOpenApps: root.hasOpenApps
       showNotifications: cfg.islandNotifications
-    }
-  }
-
-  PanelWindow {
-    id: powerWindow
-    screen: root.screen
-
-    visible: !root.fullscreen
-    anchors {
-      top: true
-      left: true
-      right: true
-    }
-    implicitHeight: Math.ceil(powerNotch.baseHeight + 8)
-    color: "transparent"
-    surfaceFormat.opaque: false
-    WlrLayershell.namespace: "ryoku-lumania-power"
-    WlrLayershell.layer: WlrLayer.Overlay
-    exclusionMode: ExclusionMode.Ignore
-
-    mask: Region {
-      Region { item: powerNotch.maskItem }
-      Region { item: powerNotch.wakeItem }
-    }
-
-    PowerNotch {
-      id: powerNotch
-      anchors.top: parent.top
-      anchors.left: parent.left
-      anchors.leftMargin: cfg.borderThickness + cfg.topLeftRadius
-        + cfg.powerNotchLeftMargin
-      frameConfig: cfg
-      borderThickness: cfg.borderThickness
-      notchColor: cfg.activeBorderColor
-      textColor: cfg.activeTextColor
-      mutedColor: cfg.mutedColor
-      fontFamily: root.fontFamily
-      hasOpenApps: root.hasOpenApps
     }
   }
 
@@ -453,47 +403,6 @@ Scope {
       frameConfig: cfg
       fontFamily: root.fontFamily
       onCloseRequested: root.settingsOpen = false
-    }
-  }
-
-  PanelWindow {
-    id: wallpaperWindow
-    screen: root.screen
-
-    visible: !root.fullscreen
-    anchors {
-      top: true
-      bottom: true
-      left: true
-      right: true
-    }
-    color: "transparent"
-    surfaceFormat.opaque: false
-    WlrLayershell.namespace: "ryoku-lumania-wallpaper"
-    WlrLayershell.layer: WlrLayer.Overlay
-    exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.keyboardFocus: (wallpaperStrip.isOpenEffective && root.isFocusedScreen)
-      ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-
-    mask: Region {
-      Region { item: wallpaperStrip.maskItem }
-      Region { item: wallpaperStrip.backdropItem }
-      Region { item: wallpaperStrip.wakeItem }
-    }
-
-    WallpaperStrip {
-      id: wallpaperStrip
-      anchors.fill: parent
-      frameConfig: cfg
-      borderThickness: cfg.borderThickness
-      notchColor: cfg.activeBorderColor
-      textColor: cfg.activeTextColor
-      mutedColor: cfg.mutedColor
-      fontFamily: root.fontFamily
-      hasOpenApps: root.hasOpenApps
-      isOpen: root.wallpaperOpen
-      onOpenRequested: root.wallpaperOpen = true
-      onCloseRequested: root.wallpaperOpen = false
     }
   }
 }

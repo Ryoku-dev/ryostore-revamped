@@ -1,6 +1,6 @@
 id = "karuma"
 name = "Karuma"
-version = "1.1.2"
+version = "1.2.0"
 summary = "Paper-and-ink adaptive bar"
 description = "A configurable Ryoku bar with a paper-and-ink surface, movable modules, kanji workspaces, media and tray integration, quick settings, profiles, and an adaptive side rail."
 license = "MIT"
@@ -18,7 +18,6 @@ downloadPauseReason = "karuma v2 migration awaits fresh resource measurements an
 screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/quick.webp", "screenshots/settings.webp"]
 
 [shell]
-componentsOnly = true
 standaloneBar = true
 barScreenshots = ["screenshots/bar.webp", "screenshots/quick.webp", "screenshots/settings.webp"]
 entry = "qml/bar/Main.qml"
@@ -30,3 +29,16 @@ modules = []
 ipc = "karuma"
 call = "openSettings"
 args = []
+
+# The quick settings sheet (sidebar, karuma-quick) is found from its folder
+# under qml/components/.
+
+[[provides.settings]]
+id = "karuma-settings"
+name = "Karuma"
+file = "data/settings/karuma-settings.json"
+
+[[provides.preset]]
+id = "karuma-default"
+name = "Karuma"
+file = "data/presets/karuma-default.json"

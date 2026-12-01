@@ -14,16 +14,16 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "484d7c9eb39678d336f6a370e20cf92d5b00de0b8bcb64ffa359d91d6558db3e",
-      "size": 1331,
+      "sha256": "6644b60bde3e48178ffd4f14ab2ae59831857d72db8f5df16a3c120e3827f70f",
+      "size": 2290,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "a0eba9e22fb6cd2335515f2536a705e77d46df3a3601bbafa02981ff661c2054",
-      "size": 7343,
+      "sha256": "cbc9ac5a47b422b99b446e92ea5426822b561c33ff4e66688d0628f4df7e5099",
+      "size": 9139,
       "source": "README.md"
     },
     {
@@ -35,11 +35,19 @@
       "source": "bin/migrate-settings"
     },
     {
+      "destination": "data/presets/imi-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "13dbec0fc8802f5efc5b320b56c5dc8caf310814170710ffa31c626374438fed",
+      "size": 201,
+      "source": "data/presets/imi-default.json"
+    },
+    {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "b0d52612d96049e0e02be6df084cc2a13fd360a29625fdb7bcdb34ee8dae8c5a",
-      "size": 1809,
+      "sha256": "da40fd8c0c1ccd52909b215dcd45bde5135cd221fec27168c88e9673d0af4e01",
+      "size": 2267,
       "source": "item.toml"
     },
     {
@@ -70,8 +78,8 @@
       "destination": "qml/Scene.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a5ca8cdcad93745f1c8e25466736ccad43df73a3436b8fd14fa00221c6721305",
-      "size": 2502,
+      "sha256": "1868222e80bd7e12c87b621188e15347a45405931554484d3d0413ea975da968",
+      "size": 2607,
       "source": "qml/Scene.qml"
     },
     {
@@ -2966,8 +2974,8 @@
       "destination": "qml/bar/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d39d9d1153287ef59f9eb173755751a0fefcf86cac1179ebdc2c1e1b291250bd",
-      "size": 1242,
+      "sha256": "9617467f18942cd4f3488556e54f27e1a2e42118f9b801211000bb198f453e63",
+      "size": 1560,
       "source": "qml/bar/Main.qml"
     },
     {
@@ -3366,8 +3374,8 @@
       "destination": "qml/bar/island/core/IslandPolicy.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "049f89eef53c3f923580da16065184ca78f3f12bae6e5434c858a133e496d4f6",
-      "size": 19575,
+      "sha256": "5524de7cdf26c8f8176065f15386f30d2310fdf2391cb258eda62916c3966a2d",
+      "size": 19781,
       "source": "qml/bar/island/core/IslandPolicy.qml"
     },
     {
@@ -5937,6 +5945,70 @@
       "sha256": "a61f7a835c75b2067e88d12b33e13529c857ec1814f61406fa9e348f1b66211c",
       "size": 34142,
       "source": "qml/bar/widgets/workspaces/Workspaces.qml"
+    },
+    {
+      "destination": "qml/components/notification/imi-notification/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2858a099a7323e9b797b5854d6650b6a250b0e772db88101de65bdb1d1722977",
+      "size": 2050,
+      "source": "qml/components/notification/imi-notification/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/imi-notification/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "baf23fe5c4861fad3f3e877ebdd59d216b2340d4c70b41b3392bb61d53684bd3",
+      "size": 267,
+      "source": "qml/components/notification/imi-notification/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/imi-osd/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0a051f9e8792ab812ed12cdc08b6b0003148bb54ddc6ffbf10400d6b1a516e5f",
+      "size": 3702,
+      "source": "qml/components/osd/imi-osd/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/imi-osd/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f9ce92447a51750817c1df2e6d9a7b7f3508da26c09df6d158abff626d63bfa6",
+      "size": 206,
+      "source": "qml/components/osd/imi-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/polkit/imi-polkit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "09af287feb48d2162371fd17ac7f75d15d7b912f673d106fc420fa6179d38fa0",
+      "size": 622,
+      "source": "qml/components/polkit/imi-polkit/Main.qml"
+    },
+    {
+      "destination": "qml/components/polkit/imi-polkit/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "56f127e34f83ff967eaa057add88fe0682591b0131e8e06d48ff7f3b6757b941",
+      "size": 163,
+      "source": "qml/components/polkit/imi-polkit/component.toml"
+    },
+    {
+      "destination": "qml/components/powerMenu/imi-session/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "82f63e034691256b5de92ed7f72323d72d7638cc6aa8a2394f1f1dc308e2dae3",
+      "size": 1239,
+      "source": "qml/components/powerMenu/imi-session/Main.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/imi-session/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "492073c36dbb58283a4ef5268b6f0e1a29991be5b2e0edd8ac3caea4962a9643",
+      "size": 273,
+      "source": "qml/components/powerMenu/imi-session/component.toml"
     },
     {
       "destination": "qml/defaults/dependencies.json",
@@ -9934,8 +10006,8 @@
       "destination": "qml/shared/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ab1a0028da408c4c213e44eb3a5eb415cf69d7957edb0d49de4708232233cd55",
-      "size": 2348,
+      "sha256": "debc3ede379f1cdcc38c2819d9f8f8f0c5620fa1368b1a76674e884c6f4b51cf",
+      "size": 3651,
       "source": "qml/shared/Runtime.qml"
     },
     {
@@ -16110,8 +16182,8 @@
       "destination": "qml/shared/services/Notifications.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0c750d4f09fe5420988b621378c15a8084f2d9f15aea77d9c330066e550e7f19",
-      "size": 24244,
+      "sha256": "e897eb323673ab74abd2288c8ccfb41a3824f13ac07e9b4cf15f14355ddd6768",
+      "size": 24489,
       "source": "qml/shared/services/Notifications.qml"
     },
     {
@@ -17374,8 +17446,8 @@
       "destination": "tests/capture_check.py",
       "install": true,
       "mode": "0644",
-      "sha256": "fcf91c9f346feb922bbe49e086caa45174a08408aa5a110e0396ac14c25a16f4",
-      "size": 5961,
+      "sha256": "a0ee008e877a689d130adcbb421eff617aee93b0ccc8e40bf9ce3e04419ce122",
+      "size": 6187,
       "source": "tests/capture_check.py"
     },
     {
@@ -17427,6 +17499,14 @@
       "source": "tests/runtime_check.py"
     },
     {
+      "destination": "tests/test_components.py",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f7766f890c02991bb7d2d2af54a4d1b66a121e6bf6766b10ba9fe5e044a63371",
+      "size": 2374,
+      "source": "tests/test_components.py"
+    },
+    {
       "destination": "tests/test_settings_migration.py",
       "install": true,
       "mode": "0644",
@@ -17462,9 +17542,6 @@
       "osd"
     ],
     "ownsSetting": {},
-    "preset": {
-      "dock": "ii"
-    },
     "provides": {
       "dock": [
         {
@@ -17478,6 +17555,63 @@
             "screenshots/dock/islands.webp"
           ]
         }
+      ],
+      "notification": [
+        {
+          "description": "Imi's notification card, with the app header, expandable text, actions and swipe to dismiss, in Ryoku's notification column.",
+          "entry": "qml/components/notification/imi-notification/Main.qml",
+          "id": "imi-notification",
+          "name": "Imi Card",
+          "screenshots": [
+            "screenshots/bar/notification.webp"
+          ]
+        }
+      ],
+      "osd": [
+        {
+          "description": "Imi's volume, microphone and brightness pill at the top of the screen, as its value pill or its Material indicator.",
+          "entry": "qml/components/osd/imi-osd/Main.qml",
+          "id": "imi-osd",
+          "name": "Imi Pill"
+        }
+      ],
+      "polkit": [
+        {
+          "description": "Imi's full-screen administrator password prompt over a dimmed desktop.",
+          "entry": "qml/components/polkit/imi-polkit/Main.qml",
+          "id": "imi-polkit",
+          "name": "Imi Prompt"
+        }
+      ],
+      "powerMenu": [
+        {
+          "description": "Imi's full-screen session menu: lock, sleep, log out, OLED saver, hibernate, shut down, reboot and reboot to firmware settings.",
+          "entry": "qml/components/powerMenu/imi-session/Main.qml",
+          "id": "imi-session",
+          "name": "Imi Session",
+          "screenshots": [
+            "screenshots/subshell/session.webp"
+          ]
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "imi",
+              "dock": "ii",
+              "notification": "imi-notification",
+              "osd": "imi-osd",
+              "polkit": "imi-polkit",
+              "powerMenu": "imi-session"
+            },
+            "settings": {}
+          },
+          "description": "Imi's bar, dock, notification card, pill, password prompt and session screen with the full-desktop extras.",
+          "file": "data/presets/imi-default.json",
+          "id": "imi-default",
+          "name": "Imi"
+        }
       ]
     },
     "runtime": {},
@@ -17487,10 +17621,7 @@
       "hubEditor": "",
       "ipc": "imi"
     },
-    "standaloneBar": true,
-    "subshellOwns": [
-      "polkit"
-    ]
+    "standaloneBar": true
   },
-  "version": "2.1.2"
+  "version": "2.2.0"
 }

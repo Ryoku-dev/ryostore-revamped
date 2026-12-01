@@ -24,7 +24,9 @@ PLATFORM = RESERVED | {
 KEYMAP_REASON = "Ryoku never installs upstream compositor keymaps; window-management defaults stay in Ryoku's provider catalogue."
 LOCAL_REASON = "In-window shortcut or script line; it registers no global chord and ships with its file."
 SCRIPT_SOURCES = (".qml", ".js", ".mjs")
-GLOBAL_DEFINITION = re.compile(r"\b(?:GlobalShortcut|CustomShortcut|IpcHandler)\b")
+# Wrapper types count too: any type whose name ends in GlobalShortcut, CustomShortcut or IpcHandler
+# (`CompositorGlobalShortcut`, `BusIpcHandler`, `Hyprland.GlobalShortcut`).
+GLOBAL_DEFINITION = re.compile(r"\b\w*(?:GlobalShortcut|CustomShortcut|IpcHandler)\b")
 
 
 def compositor_keymap(path: str) -> bool:
@@ -61,13 +63,86 @@ def normalize_chord(chord: str) -> str:
     return "+".join(modifiers + [p for p in parts if p not in modifiers])
 
 
+DECLARATIONS = re.compile(r"\b\w*(GlobalShortcut|CustomShortcut|IpcHandler)\s*\{")
+DECLARED = {"GlobalShortcut": "name", "CustomShortcut": "name", "IpcHandler": "target"}
+SHORTCUT_OBJECT = re.compile(r"\b(?:\w*GlobalShortcut|\w*CustomShortcut|Shortcut)\s*\{")
+
+
+def _block_end(text: str, start: int) -> int:
+    """Index just past the `}` closing the `{` at `start`, skipping strings and comments."""
+    depth, index = 0, start
+    while index < len(text):
+        char = text[index]
+        if char in "\"'`":
+            index += 1
+            while index < len(text) and text[index] != char:
+                index += 2 if text[index] == "\\" else 1
+        elif text.startswith("//", index):
+            index = text.find("\n", index)
+            index = len(text) if index < 0 else index
+        elif text.startswith("/*", index):
+            index = text.find("*/", index + 2)
+            index = len(text) if index < 0 else index + 1
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return index + 1
+        index += 1
+    return len(text)
+
+
+def _own_text(body: str) -> str:
+    """A block's body without its nested blocks, so a child's `name:` or `target:` is not the parent's."""
+    result, index = [], 1
+    while index < len(body) - 1:
+        char = body[index]
+        if char == "{":
+            index += _block_end(body[index:], 0)
+            continue
+        if body.startswith(("//", "/*"), index):
+            end = body.find("\n" if body[index + 1] == "/" else "*/", index + 2)
+            index = len(body) - 1 if end < 0 else end + (0 if body[index + 1] == "/" else 2)
+            continue
+        if char in "\"'`":
+            end = index + 1
+            while end < len(body) and body[end] != char:
+                end += 2 if body[end] == "\\" else 1
+            result.append(body[index:end + 1])
+            index = end + 1
+            continue
+        result.append(char)
+        index += 1
+    return "".join(result)
+
+
+def declarations(text: str) -> dict[int, dict]:
+    """Line -> the global shortcut `name` or IPC `target` declared by the object opening there, in any
+    declaration form: a bare object, a property binding (`property IpcHandler h: IpcHandler { ... }`) or a
+    list element. A value that is not a string literal is kept as written, for review."""
+    found = {}
+    for match in DECLARATIONS.finditer(text):
+        line = text.count("\n", 0, match.start()) + 1
+        if line in found:
+            continue
+        brace = match.end() - 1
+        body = _own_text(text[brace:brace + _block_end(text[brace:], 0)])
+        field = DECLARED[match[1]]
+        value = re.search(rf"(?:^|[\s;{{]){field}\s*:\s*(\"[^\"\n]*\"|'[^'\n]*'|[^;\n}}]+)", body)
+        raw = value[1].strip() if value else ""
+        found[line] = {field: raw[1:-1] if raw[:1] in "\"'" and raw[-1:] == raw[:1] else raw}
+    return found
+
+
 def binding_inventory(path: str, data: bytes) -> list[dict]:
     if b"\0" in data:
         return []
     text = data.decode("utf-8", errors="replace")
     rows = []
     occurrences = {}
-    has_shortcuts = bool(re.search(r"\b(?:GlobalShortcut|CustomShortcut|Shortcut)\s*\{", text))
+    has_shortcuts = bool(SHORTCUT_OBJECT.search(text))
+    declared = declarations(text) if path.endswith(SCRIPT_SOURCES) else {}
     variables = dict(re.findall(r"(?m)^\s*set\s+(\$\w+)\s+(\S+)\s*$", text))
     sequence_chords = {}
     for match in re.finditer(r'''\bsequences?\s*:\s*(\[[^\]]*\]|"[^"\n]*"|'[^'\n]*')''', text):
@@ -77,7 +152,7 @@ def binding_inventory(path: str, data: bytes) -> list[dict]:
         stripped = line.strip()
         if not stripped or stripped.startswith(("//", "#", "--")):
             continue
-        qml_binding = re.search(r"\b(?:GlobalShortcut|CustomShortcut|Shortcut)\s*\{", stripped) or (has_shortcuts and re.search(r"\bsequences?\s*:", stripped))
+        qml_binding = number in declared or SHORTCUT_OBJECT.search(stripped) or (has_shortcuts and re.search(r"\bsequences?\s*:", stripped))
         sway = re.match(r"bind(?:sym|code)\s+((?:--\S+\s+)*)(\S+)", stripped)
         mango = re.match(r"bind\w*\s*=\s*([^,]*),\s*([^,]*),", stripped)
         is_binding = bool(sway or mango) or any(term in stripped for term in ("hl.bind(", "o.bind(")) or bool(qml_binding) or bool(re.match(r"[\w+.,:-]+(?:\s+[^{}]*)?\s*\{", stripped) and ("+" in stripped.split()[0] or stripped.startswith(("Print", "XF86"))))
@@ -109,6 +184,7 @@ def binding_inventory(path: str, data: bytes) -> list[dict]:
         occurrence = occurrences.get(stripped, 0)
         occurrences[stripped] = occurrence + 1
         record = {"id": hashlib.sha256((path + "\0" + stripped + "\0" + str(occurrence)).encode()).hexdigest()[:16], "source": path, "line": number, "chord": chord, "definition": stripped}
+        record.update(declared.get(number, {}))
         if len(chords) > 1:
             record["chords"] = chords
         rows.append(record)

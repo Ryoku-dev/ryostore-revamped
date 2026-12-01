@@ -95,3 +95,13 @@ wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d62350
 with a matugen dry-run palette; no fake UI, compositing or retouching. Original
 raw PNGs, real layer snapshots and logs remain at the artifact paths in those
 JSON files. New downloads stay paused pending actual measurements and owner test.
+
+1.4.0 (2026-11-30) component split: the pill's clipboard, wallpaper strip,
+power, keybinds, volume/brightness flash and toast became separately selectable
+desktop parts (ricelin-clipboard, ricelin-wallpaper, ricelin-power,
+ricelin-keybinds, ricelin-osd, ricelin-toast), with the ricelin-default preset
+selecting them all and the ricelin-settings descriptor for Ryoku Hub. The overlay
+moved from bar/Main.qml into PillOverlay.qml unchanged in behaviour.
+Preferences moved from ~/.local/state/ricelin/flags.json to
+~/.config/ryoku/subshells/ricelin/settings.json by a one-time, no-clobber copy;
+flags.json is left with its values. No new captures were made for these parts.

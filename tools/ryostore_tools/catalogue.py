@@ -9,7 +9,7 @@ import re
 import tomllib
 from typing import Any
 
-from .behaviour import BehaviourError, behaviour_problems, compositor_findings, load_allowlist, scanned_files, timer_process_findings, unknown_allowlist_items
+from .behaviour import BehaviourError, PathGate, behaviour_problems, compositor_findings, load_allowlist, path_matches, scanned_files, timer_process_findings, unknown_allowlist_items
 from .collisions import platform_name_problems
 from .datakinds import CHECKS as DATA_CHECKS
 from .images import preview_problem
@@ -17,7 +17,7 @@ from .imports import reserved
 from .layout import layout_problems
 from . import measurements
 from .measurements import MeasurementError
-from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES
+from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, RYOKU_WIDGET_PREFIXES
 from .security import SecurityError, payload_files, safe_relative, screen_item
 from .keybindings import item_keybinding_problems
 
@@ -36,11 +36,15 @@ TOP_LEVEL_KEYS = {
     "downloadPaused", "downloadPauseReason", "shell", "provides", "lifecycle", "runtime",
 }
 ORIGINS = {"upstream", "ryoku-original"}
-# provides row fields by family; data kinds name a JSON `file` (settings may embed a page `entry` instead)
-COMMON_FIELDS = frozenset({"id", "name", "description", "entry", "preview", "screenshots", "options", "requiresRuntime"})
-WIDGET_FIELDS = frozenset({"id", "name", "description", "roster", "widget", "options", "screenshots", "requiresRuntime"})
-DATA_FIELDS = frozenset({"id", "name", "description", "file", "entry", "screenshots"})
-COMPONENT_FIELDS = frozenset({"name", "description", "preview", "screenshots", "options", "requiresRuntime"})
+# provides row fields by family; data kinds name a JSON `file` (settings may embed a page `entry` instead).
+# Any row may limit itself to one compositor (`windowManager`) and name the files only it reaches (`paths`).
+GATE_FIELDS = frozenset({"windowManager", "paths"})
+COMMON_FIELDS = frozenset({"id", "name", "description", "entry", "preview", "screenshots", "options", "requiresRuntime"}) | GATE_FIELDS
+WIDGET_FIELDS = frozenset({"id", "name", "description", "roster", "widget", "options", "screenshots", "requiresRuntime"}) | GATE_FIELDS
+DATA_FIELDS = frozenset({"id", "name", "description", "file", "entry", "screenshots"}) | GATE_FIELDS
+COMPONENT_FIELDS = frozenset({"name", "description", "preview", "screenshots", "options", "requiresRuntime"}) | GATE_FIELDS
+# gate globs name files the compositor lint scans
+GATE_PATH_ROOTS = ("qml", "bin")
 COMPONENTS_DIR = "qml/components"
 DERIVED_CONTRIBUTIONS = "data/upstream/contributions.json"
 DERIVED_FIELDS = ("id", "name", "description", "file")
@@ -89,6 +93,7 @@ class _Item:
         self.label = f"{category}/{directory.name}"
         self.toml = f"{self.label}/item.toml"
         self.upstream_tracked = False
+        self.shared_compositor_paths: list[str] = []
 
     def table(self, owner: dict[str, Any], field: str, *, optional: bool = False) -> dict[str, Any]:
         value = owner.get(field)
@@ -171,6 +176,12 @@ class _Item:
                 raise _error(label, f"[{index}].id", "expected ^[A-Za-z][A-Za-z0-9_-]*$")
             if not isinstance(record.get("sizes"), list):
                 raise _error(label, f"[{index}].sizes", "expected an array")
+            prefix = record["prefix"]
+            if prefix in RYOKU_WIDGET_PREFIXES:
+                raise _error(label, f"[{index}].prefix", f"{prefix!r} is one of Ryoku's own widgets; prefix it with the item id")
+            for start, owner in OWNED_WIDGET_PREFIXES.items():
+                if prefix.startswith(start) and self.directory.name != owner:
+                    raise _error(label, f"[{index}].prefix", f"{start}* prefixes belong to {owner}")
         return records
 
     def data_file(self, kind: str, relative: str) -> Any:
@@ -202,9 +213,10 @@ class _Item:
         missing = sorted(required - set(row))
         if missing:
             raise _error(source, sub(missing[0]), "missing required field")
-        for key in allowed - {"screenshots", "requiresRuntime"}:
+        for key in allowed - {"screenshots", "requiresRuntime", "paths"}:
             if key in row:
                 self.string(row, key, label=field, source=source)
+        self.gate_paths(row, "windowManager", "paths", field, source)
         if not ID_PATTERN.fullmatch(row["id"]):
             raise _error(source, sub("id"), "invalid id; expected ^[a-z][a-z0-9-]{1,30}$")
         if not isinstance(row.get("requiresRuntime", False), bool):
@@ -236,6 +248,64 @@ class _Item:
                     raise _error(source, sub("file"), "expected a JSON file")
                 normalized["data"] = self.data_file(kind, row["file"])
         return normalized
+
+    def globs(self, owner: dict[str, Any], key: str, field: str, source: str) -> list[str]:
+        """Item-relative globs the compositor lint matches against scanned files."""
+        name = f"{field}.{key}" if field else key
+        patterns = self.strings(owner, key, optional=True, label=field, source=source)
+        for index, pattern in enumerate(patterns):
+            if not safe_relative(pattern) or pattern.split("/", 1)[0] not in GATE_PATH_ROOTS:
+                raise _error(source, f"{name}[{index}]", "expected an item-relative glob under qml/ or bin/ (`*`, `?`, `**`)")
+        return patterns
+
+    def gate_paths(self, owner: dict[str, Any], gate_key: str, paths_key: str, field: str, source: str) -> list[str]:
+        """The globs under `paths_key`, which need the compositor gate `gate_key` beside them."""
+        if paths_key in owner and gate_key not in owner:
+            raise _error(source, f"{field}.{paths_key}" if field else paths_key, f"needs {gate_key}; paths only widen a compositor gate")
+        return self.globs(owner, paths_key, field, source)
+
+    def part_gates(self, shell: dict[str, Any], window_manager: str, files: list[tuple[str, Path]]) -> list[PathGate]:
+        """Compositor gates on parts: each gated row, and [shell] barWindowManager for the bar and full desktop.
+        A gate's globs must each match a file, and never a file an ungated part loads. [shell]
+        sharedCompositorPaths name files both kinds of part load, whose calls of a gated compositor
+        degrade to no-ops elsewhere; they need at least one gate."""
+        gated: list[tuple[str, str, list[str]]] = []  # (field, window manager, globs)
+        ungated: list[str] = []
+        for kind, rows in shell["provides"].items():
+            for row in rows:
+                if "windowManager" in row:
+                    gated.append((f"provides.{kind}.{row['id']}", row["windowManager"], row.get("paths", [])))
+                else:
+                    ungated.extend(row[key] for key in ("entry", "preview", "widget", "options", "roster", "file") if key in row)
+        if "barWindowManager" in shell:
+            gated.append(("shell.bar", shell["barWindowManager"], shell.get("barPaths", [])))
+        else:
+            ungated.extend(path for path in (shell["entry"], shell.get("barEntry")) if path)
+        if window_manager and gated:
+            raise _error(self.toml, "requires.windowManager", f"already limits the whole item; drop it or the gate on {gated[0][0]}")
+        relatives = [relative for relative, _ in files]
+
+        def matched(field: str, pattern: str) -> list[str]:
+            found = [relative for relative in relatives if path_matches(pattern, relative)]
+            if not found:
+                raise _error(self.toml, field, f"{pattern!r} matches no file in the item")
+            return found
+
+        gates: list[PathGate] = []
+        for owner, manager, patterns in gated:
+            field = "shell.barPaths" if owner == "shell.bar" else f"{owner}.paths"
+            for pattern in patterns:
+                shared = next((relative for relative in matched(field, pattern) if any(relative == path or relative.startswith(f"{path}/") for path in ungated)), None)
+                if shared is not None:
+                    raise _error(self.toml, field, f"{pattern!r} matches {shared}, which a part without this gate loads; list shared files in shell.sharedCompositorPaths")
+            gates.append(PathGate(manager, tuple(patterns)))
+        if self.shared_compositor_paths:
+            if not gated:
+                raise _error(self.toml, "shell.sharedCompositorPaths", "needs a part gated on a compositor (a row's windowManager or shell.barWindowManager)")
+            for pattern in self.shared_compositor_paths:
+                matched("shell.sharedCompositorPaths", pattern)
+            gates.extend(PathGate(manager, tuple(self.shared_compositor_paths)) for manager in sorted({manager for _, manager, _ in gated}))
+        return gates
 
     def discovered(self) -> list[tuple[str, dict[str, Any]]]:
         """Rows from the folder convention qml/components/<kind>/<id>/Main.qml (+ component.toml)."""
@@ -336,7 +406,13 @@ class _Item:
 
     def shell(self, metadata: dict[str, Any]) -> dict[str, Any]:
         shell = self.table(metadata, "shell")
-        self.known_keys(shell, {"entry", "barEntry", "barScreenshots", "subshellOwns", "frameHost", "owns", "ownsSetting", "env", "modules", "settings", "standaloneBar", "componentsOnly", "preset"}, "shell")
+        self.known_keys(shell, {"entry", "barEntry", "barScreenshots", "subshellOwns", "frameHost", "owns", "ownsSetting", "env", "modules", "settings", "standaloneBar", "componentsOnly", "preset", "barWindowManager", "barPaths", "sharedCompositorPaths"}, "shell")
+        bar_window_manager = self.string(shell, "barWindowManager", optional=True, label="shell")
+        if "barWindowManager" in shell and not bar_window_manager.strip():
+            raise _error(self.toml, "shell.barWindowManager", "expected a non-empty string")
+        bar_paths = self.gate_paths(shell, "barWindowManager", "barPaths", "shell", self.toml)
+        # build-time only: the manifest does not carry it
+        self.shared_compositor_paths = self.globs(shell, "sharedCompositorPaths", "shell", self.toml)
         bar_screenshots = self.strings(shell, "barScreenshots", optional=True, label="shell")
         for screenshot in bar_screenshots:
             self.path("shell.barScreenshots", screenshot, under="screenshots")
@@ -451,6 +527,10 @@ class _Item:
             result["subshellOwns"] = subshell_owns
         if preset:
             result["preset"] = dict(preset)
+        if bar_window_manager:
+            result["barWindowManager"] = bar_window_manager
+        if bar_paths:
+            result["barPaths"] = bar_paths
         return result
 
     def derived_freshness(self) -> tuple[list[str], list[str]]:
@@ -564,11 +644,12 @@ class _Item:
         screen_item(self.directory, self.label, files, gate)
         problems.extend(platform_name_problems(self.label, files))
         if shell_block is not None:
+            gates = self.part_gates(shell_block, window_manager, files)
             sources = scanned_files(self.directory, files)
             problems.extend(behaviour_problems(
                 self.label, window_manager,
                 compositor_findings(sources) + timer_process_findings(sources),
-                load_allowlist(self.repo_root),
+                load_allowlist(self.repo_root), gates,
             ))
         manifest: dict[str, Any] = {
             "schema": 1,
@@ -679,6 +760,15 @@ def generate_category(
                 owner = owners.setdefault((kind, contribution_id), item.item_id)
                 if owner != item.item_id:
                     errors.append(f"{category}/{item.item_id}: provides.{kind} id {contribution_id!r} is already provided by {category}/{owner}; ids are unique per kind across the store")
+    prefixes: dict[str, str] = {}
+    for item in built:
+        for widget_set in json.loads(item.manifest_bytes).get("shell", {}).get("provides", {}).get("desktopWidgets", []):
+            where = f"{category}/{item.item_id} {widget_set['id']}"
+            for record in widget_set["rosterRecords"]:
+                owner = prefixes.get(record["prefix"])
+                if owner is not None:
+                    errors.append(f"{where}: widget prefix {record['prefix']!r} is also used by {owner}; prefixes are unique across the store")
+                prefixes.setdefault(record["prefix"], where)
     if errors:
         raise CatalogueError("\n".join(errors))
     if notes is not None:

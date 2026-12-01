@@ -114,5 +114,30 @@
   ],
   "preset": [],
   "settings": [],
-  "upstreamComponents": []
+  "upstreamComponents": [
+    {
+      "kind": "wallpaperPicker",
+      "id": "nomarchy-image-picker",
+      "name": "Image picker",
+      "description": "Image-grid selector overlay used for wallpapers, themes, and any other directory of images",
+      "folder": "shell/plugins/image-picker",
+      "entry": null
+    },
+    {
+      "kind": "notification",
+      "id": "nomarchy-notifications",
+      "name": "Notifications",
+      "description": "Notification daemon, popups, DND, and history",
+      "folder": "shell/plugins/notifications",
+      "entry": "qml/components/notification/nomarchy-notifications/Main.qml"
+    },
+    {
+      "kind": "osd",
+      "id": "nomarchy-osd",
+      "name": "On-screen display",
+      "description": "Quickshell volume, brightness, and status overlays.",
+      "folder": "shell/plugins/osd",
+      "entry": "qml/components/osd/nomarchy-osd/Main.qml"
+    }
+  ]
 }

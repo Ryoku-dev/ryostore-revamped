@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Nomarchy"
+description = "Omarchy's System menu: lock, suspend, log out, reboot and shut down."

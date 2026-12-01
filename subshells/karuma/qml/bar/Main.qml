@@ -271,6 +271,17 @@ Item {
         root.openSheet(key, screenName);
     }
 
+    // 設 opens Karuma's own quick settings sheet while karuma-quick is the chosen
+    // quick settings; any other choice opens through Ryoku's route (Super+Escape).
+    function toggleQuick(screenName) {
+        const chosen = Shell.Shells.selected("sidebar");
+        if (chosen === null || chosen.item !== "karuma") {
+            Shell.ShellState.requestSurfaceActive("sidebar-left", screenName || "");
+            return;
+        }
+        root.toggleSheet("quick", screenName);
+    }
+
     function openPluginPanel(id, api, screenName) {
         id = String(id || "")
         if (!id.length) {
@@ -1086,7 +1097,7 @@ Item {
                                     else root.mediaAction(name)
                                 }
                                 onClockClicked: root.toggleSheet("time", panel.modelData.name)
-                                onQuickClicked: root.toggleSheet("quick", panel.modelData.name)
+                                onQuickClicked: root.toggleQuick(panel.modelData.name)
                                 onStatusAction: (name, how) => root.statusAction(name, how, panel.modelData.name)
                                 onInboxAction: how => { if (how === "click") root.toggleSheet("notices", panel.modelData.name) }
                                 onIndicatorAction: (key, how) => {
@@ -1118,7 +1129,7 @@ Item {
                                     else root.mediaAction(name)
                                 }
                                 onClockClicked: root.toggleSheet("time", panel.modelData.name)
-                                onQuickClicked: root.toggleSheet("quick", panel.modelData.name)
+                                onQuickClicked: root.toggleQuick(panel.modelData.name)
                                 onStatusAction: (name, how) => root.statusAction(name, how, panel.modelData.name)
                                 onInboxAction: how => { if (how === "click") root.toggleSheet("notices", panel.modelData.name) }
                                 onIndicatorAction: (key, how) => {

@@ -1,0 +1,3 @@
+PanelClaim 1.0 PanelClaim.qml
+singleton PanelHost 1.0 PanelHost.qml
+singleton RyokuHost 1.0 RyokuHost.qml

@@ -14,16 +14,16 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "0b57a426d3edc8dc5bfac88da422bed68c54fd770ce70650120563ca964daa42",
-      "size": 1009,
+      "sha256": "0e583147b2e1c2f0660acf2a8540529d39dbab20331c0d78de6a08bfe34e5004",
+      "size": 1669,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "9695e3d4826432f44bdcb821b6b7a4664137e88280dfb792c7d6c0def5f4a19d",
-      "size": 9579,
+      "sha256": "a739e76991afd881f3dde44809002ce8c7b74997bb4fa83ed924aaaf7a77ec01",
+      "size": 10814,
       "source": "README.md"
     },
     {
@@ -43,11 +43,19 @@
       "source": "data/keybindings.json"
     },
     {
+      "destination": "data/presets/qsbar-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "88af41aa0fc3fcfff098d55b2b143e31d1b5fa07a13ae2d7f3390b670c481566",
+      "size": 102,
+      "source": "data/presets/qsbar-default.json"
+    },
+    {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "ab1ad731e19110025ed64a11041537966c91b30546749d91e69dc095f9eaa74a",
-      "size": 1059,
+      "sha256": "57a073f7e0230e926c73a3c2694db93b0617adc923db9bee511bfe5654ad4f85",
+      "size": 1369,
       "source": "item.toml"
     },
     {
@@ -94,16 +102,16 @@
       "destination": "qml/Theme.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3eea3889d0d0c5e7a3eb27e0b0df74f57b2bc79cca89eb7eb2c8812b9bbfc228",
-      "size": 163865,
+      "sha256": "0d5609abb1e4f15b1b57c749ac8bc16863c710b65eb7f9d0384a682f432f31b9",
+      "size": 163938,
       "source": "qml/Theme.qml"
     },
     {
       "destination": "qml/VariantRoot.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "24f92f7bebf5444eba4bab1750e53e57c429b8992a83522b4e8a55d4f8727819",
-      "size": 10251,
+      "sha256": "b53b2fcfaf3eaae2f8777320352844c725551404c679ba4ee88788e069f7a3d7",
+      "size": 10065,
       "source": "qml/VariantRoot.qml"
     },
     {
@@ -217,6 +225,22 @@
       "sha256": "befaba7ac8be2653c2cf7845f3359fe8009535c060667f817f9bd4d04a86f542",
       "size": 42,
       "source": "qml/components/qmldir"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd741ff945204e7a6f69ff4e38543af3c6fd025d2615f6a5c57a8972ecbb67a4",
+      "size": 1551,
+      "source": "qml/components/wallpaperPicker/qsbar-picker/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/qsbar-picker/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "98699c955756138eed8b27b8638f3143cf322afddf38e2c77e4e99254b588e0f",
+      "size": 259,
+      "source": "qml/components/wallpaperPicker/qsbar-picker/component.toml"
     },
     {
       "destination": "qml/controlcenter/CcHead.qml",
@@ -443,6 +467,14 @@
       "source": "qml/core/IpcRouter.qml"
     },
     {
+      "destination": "qml/core/PickerRequest.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "968fb7c006a184dc8e1681ba0448e4f42c75825346ada80d97359820ce35b830",
+      "size": 499,
+      "source": "qml/core/PickerRequest.qml"
+    },
+    {
       "destination": "qml/core/SettingsIpc.qml",
       "install": true,
       "mode": "0644",
@@ -462,8 +494,8 @@
       "destination": "qml/core/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "8bfc17c72ff45824582d13af12b3d845877462757f5e40460c15d6a6fc6ef949",
-      "size": 78,
+      "sha256": "00a8d524fd42954d92b1b014eff7cf9dce1a3b637412707d7829f4ffd7710d23",
+      "size": 124,
       "source": "qml/core/qmldir"
     },
     {
@@ -1027,6 +1059,14 @@
       "source": "qml/panels/NotificationPanel.qml"
     },
     {
+      "destination": "qml/panels/PickerRoot.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c94dd356bda4ef849d2dfaa4d9039888a43cec379404bf8a088354642ade57f5",
+      "size": 3415,
+      "source": "qml/panels/PickerRoot.qml"
+    },
+    {
       "destination": "qml/panels/PluginPanel.qml",
       "install": true,
       "mode": "0644",
@@ -1102,8 +1142,8 @@
       "destination": "qml/panels/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "2d0d2f929451257a0719a06ab9e5c2e83fa9edac600316a1db11a41edc4578ee",
-      "size": 982,
+      "sha256": "f385562e4af93d6b27b11aefde93e39467654c2c06a2dd70ac1af9f7dc1d89fa",
+      "size": 1008,
       "source": "qml/panels/qmldir"
     },
     {
@@ -1254,8 +1294,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "a1d4da0a5313ee6d6362dbdf1270208688010370994c6d9dcb39ecb054683aaf",
-      "size": 2038,
+      "sha256": "909c9df56c72a6fb0439f6b0eed7f394e916a8f291230e50c717af89bc5951a9",
+      "size": 2955,
       "source": "tests/test_components.py"
     }
   ],
@@ -1267,7 +1307,6 @@
       "screenshots/settings.webp",
       "screenshots/layout.webp"
     ],
-    "componentsOnly": true,
     "entry": "qml/bar/Main.qml",
     "env": {},
     "frameHost": "primary",
@@ -1275,7 +1314,31 @@
     "modules": [],
     "owns": [],
     "ownsSetting": {},
-    "provides": {},
+    "provides": {
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "qsbar",
+              "wallpaperPicker": "qsbar-picker"
+            },
+            "settings": {}
+          },
+          "description": "The bar with its image picker as the wallpaper picker.",
+          "file": "data/presets/qsbar-default.json",
+          "id": "qsbar-default",
+          "name": "QS Bar"
+        }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "QS Bar's image picker as a wallpaper picker, in the style its settings choose: the tanzaku filmstrip, the hearthstone hand or the carousel. A pick goes to Ryogami.",
+          "entry": "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
+          "id": "qsbar-picker",
+          "name": "QS Bar Picker"
+        }
+      ]
+    },
     "runtime": {},
     "settings": {
       "args": [
@@ -1287,5 +1350,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.1.2"
+  "version": "1.2.0"
 }

@@ -14,24 +14,32 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "5063b0bce54d293fd4865ab9594c068dd9bf2c4926d428d092bfcb6311b5088c",
-      "size": 1135,
+      "sha256": "7f8b3f7f894188d74b0b26e78805d578bd8682e6254a8350cbc1e893483f69bb",
+      "size": 1227,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "0e41ca2d441c8fbbeda8ac1d3d8061253ff02ba098b668d6941f61192b821d2e",
-      "size": 3779,
+      "sha256": "372b50367e6c7c89bdf347891af2275b8d9648e6f5bba4d3753f72c53de08290",
+      "size": 3928,
       "source": "README.md"
+    },
+    {
+      "destination": "data/presets/orbit-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "18e5102f1b892c6dfc2599bea02d9fc0bc5d8ab2f96308f9f2c8347b38b095e0",
+      "size": 63,
+      "source": "data/presets/orbit-default.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "3ca4a4ba8af1d7ac93bd072379eb97dadcbdc47d97adb9140b119fbdc3d1174a",
-      "size": 918,
+      "sha256": "19c58647e8ea96a2b9c50421d572b5c8347e9875ea112b797dc895bbdbc287a0",
+      "size": 1077,
       "source": "item.toml"
     },
     {
@@ -214,8 +222,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "a1d4da0a5313ee6d6362dbdf1270208688010370994c6d9dcb39ecb054683aaf",
-      "size": 2038,
+      "sha256": "132c97d62261c4c95404453b99e4725f2b1bf53b191de60e17390f9cb836b36c",
+      "size": 3001,
       "source": "tests/test_components.py"
     }
   ],
@@ -227,7 +235,6 @@
       "screenshots/network.webp",
       "screenshots/audio.webp"
     ],
-    "componentsOnly": true,
     "entry": "qml/bar/Main.qml",
     "env": {},
     "frameHost": "each",
@@ -235,7 +242,21 @@
     "modules": [],
     "owns": [],
     "ownsSetting": {},
-    "provides": {},
+    "provides": {
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "orbit"
+            },
+            "settings": {}
+          },
+          "file": "data/presets/orbit-default.json",
+          "id": "orbit-default",
+          "name": "Orbit"
+        }
+      ]
+    },
     "runtime": {},
     "settings": {
       "args": [],
@@ -245,5 +266,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.1.2"
+  "version": "1.2.0"
 }

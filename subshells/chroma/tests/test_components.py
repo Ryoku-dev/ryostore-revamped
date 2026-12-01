@@ -39,6 +39,24 @@ class ComponentContract(unittest.TestCase):
         for path in paths:
             self.assertTrue((ITEM / path).is_file(), path)
 
+    def test_default_preset_selects_every_part(self):
+        metadata = tomllib.loads((ITEM / "item.toml").read_text())
+        item = metadata["id"]
+        provides = metadata.get("provides", {})
+        default = {row["id"]: row for row in provides.get("preset", [])}[f"{item}-default"]
+        preset = json.loads((ITEM / default["file"]).read_text())
+        parts = {"bar": item}
+        for kind, rows in provides.items():
+            if kind not in {"preset", "settings", "colorscheme"}:
+                self.assertEqual(len(rows), 1, kind)
+                parts[kind] = rows[0]["id"]
+        for entry in sorted((ITEM / "qml/components").glob("*/*/Main.qml")):
+            self.assertNotIn(entry.parent.parent.name, parts)
+            parts[entry.parent.parent.name] = entry.parent.name
+        self.assertEqual(preset["components"], parts)
+        self.assertEqual(preset["settings"], {})
+        self.assertNotIn("componentsOnly", metadata["shell"])
+
 
 if __name__ == "__main__":
     unittest.main()

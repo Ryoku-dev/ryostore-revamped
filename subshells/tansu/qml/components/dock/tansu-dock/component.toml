@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Dock"
+description = "Tansu's keycap dock with folders, the files stack, the shelf, media and timer cards, magnification and auto-hide."

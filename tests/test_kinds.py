@@ -3,11 +3,12 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import unittest
 
 from test_build import REPO_ROOT, TreeTest, edit_toml, write
 from ryostore_tools.catalogue import generate_category
-from ryostore_tools.platform import KIND_FAMILIES, OWNED_SURFACES, PLATFORM_FILE
+from ryostore_tools.platform import KIND_FAMILIES, OWNED_SURFACES, PLATFORM_FILE, RYOKU_WIDGET_PREFIXES
 
 
 RYOKU_ROOT = Path(os.environ.get("RYOKU_ROOT", REPO_ROOT.parent / "hyperion"))
@@ -51,8 +52,48 @@ class KindsMirrorTests(unittest.TestCase):
     def test_platform_file_lists_the_ii_widget_imports(self) -> None:
         modules = json.loads(PLATFORM_FILE.read_text())["modules"]
         for module in ("stage.modules.common.functions", "stage.modules.common.models",
-                       "stage.modules.common.widgets.widgetCanvas", "stage.modules.common.media"):
+                       "stage.modules.common.widgets.widgetCanvas"):
             self.assertIn(module, modules)
+
+    def test_ryoku_widget_prefixes_are_reserved(self) -> None:
+        config = RYOKU_ROOT / "ryoku/shell/quickshell/shell/modules/desktop/Singletons/Config.qml"
+        if not config.is_file():
+            self.skipTest(f"Ryoku checkout not found at {RYOKU_ROOT}; set RYOKU_ROOT")
+        builtin = set(re.findall(r"property bool ([a-z][A-Za-z0-9]*)Enabled\b", config.read_text()))
+        self.assertTrue(builtin)
+        self.assertLessEqual(builtin, RYOKU_WIDGET_PREFIXES)
+
+
+class WidgetPrefixTests(TreeTest):
+    def widgets(self, item_id: str, prefixes: list[str], set_id: str = "") -> Path:
+        item = self.tree.add("subshells", item_id)
+        write(item / "qml/Widget.qml", "import QtQuick\nItem {}\n")
+        roster = [{"id": f"w{index}", "prefix": prefix, "label": prefix, "kind": "card", "sizes": ["m"]} for index, prefix in enumerate(prefixes)]
+        write(item / "data/roster.json", json.dumps(roster))
+        edit_toml(item, tail=f'\n[[provides.desktopWidgets]]\nid = "{set_id or item_id}"\nroster = "data/roster.json"\nwidget = "qml/Widget.qml"\n')
+        return item
+
+    def test_item_prefixes_pass(self) -> None:
+        self.widgets("paper", ["paperClock", "paperNotes"])
+        self.widgets("ii-p3drovfx", ["iiClock"])
+        self.assertEqual(len(self.registry("subshells")["subshells"]), 2)
+
+    def test_ryoku_widget_prefixes_are_refused(self) -> None:
+        self.widgets("paper", ["paperClock", "clock"])
+        self.assertFails("subshells", r"data/roster.json:\[1\].prefix: 'clock' is one of Ryoku's own widgets")
+
+    def test_ii_prefixes_belong_to_ii_p3drovfx(self) -> None:
+        self.widgets("paper", ["iiClock"])
+        self.assertFails("subshells", r"data/roster.json:\[0\].prefix: ii\* prefixes belong to ii-p3drovfx")
+
+    def test_prefixes_are_unique_across_the_store(self) -> None:
+        self.widgets("first", ["sharedClock"])
+        self.widgets("second", ["sharedClock"], "second-set")
+        self.assertFails("subshells", r"subshells/second second-set: widget prefix 'sharedClock' is also used by subshells/first first")
+
+    def test_prefixes_are_unique_within_an_item(self) -> None:
+        self.widgets("paper", ["paperClock", "paperClock"])
+        self.assertFails("subshells", r"subshells/paper paper: widget prefix 'paperClock' is also used by subshells/paper paper")
 
 
 class KindTests(TreeTest):

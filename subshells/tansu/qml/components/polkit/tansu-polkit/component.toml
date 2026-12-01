@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Password Prompt"
+description = "Tansu's administrator password card, answered through Ryoku's polkit agent."

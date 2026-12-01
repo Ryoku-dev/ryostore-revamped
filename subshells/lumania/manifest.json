@@ -14,24 +14,32 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "2bc8677cc938be025b4925ee626e2e319878b1bf9431c08f1b036c499957d2ff",
-      "size": 2451,
+      "sha256": "ff83dcb9a73d33b8721793f1c4ab34c8daeac1417c90cf95468dd25d8c271618",
+      "size": 3166,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "ce4777a072e82fe9b8d736883fa7f821adbebbfc52bb6786f50a5e8827f8e453",
-      "size": 5328,
+      "sha256": "ba1240ec37425e0d62690104a14d774b22420449976bf02d799ad7c99f20b9b7",
+      "size": 6808,
       "source": "README.md"
+    },
+    {
+      "destination": "data/presets/lumania-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "65bf71bfc2850fc1bb0e3165816c574ecc2e5b2d0cc03abcbecc33b97d1a049c",
+      "size": 144,
+      "source": "data/presets/lumania-default.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "2d176e0b20b1f3ab0ebe9e05eb7a3a137abadbf2cba896a3bbad8c7f4022e1b2",
-      "size": 1040,
+      "sha256": "9b082cbdcbb8b76337985c734e1f96668b23f2c0f6c665a12e9c9ca1d071417a",
+      "size": 1456,
       "source": "item.toml"
     },
     {
@@ -62,8 +70,8 @@
       "destination": "qml/bar/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f555e3cb685e1d7a8ed7bb40a8caa644cd9935ff47b22c76d881ff3ca0591390",
-      "size": 13188,
+      "sha256": "c875dab21b7067cb374bbdd0dc04a36de011b28e4804eb47895bcfb1948d2e72",
+      "size": 10782,
       "source": "qml/bar/Main.qml"
     },
     {
@@ -81,6 +89,38 @@
       "sha256": "1591682751e7f264a5dab99ee59b33f83fe19c080f5430b67c073a7932fdba7d",
       "size": 3438,
       "source": "qml/components/FrameCorner.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/lumania-power/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "46f48abdd5488e68a39e709dff7bbc14cd32104eb5ca8da115ef5ac362d4d3b5",
+      "size": 3053,
+      "source": "qml/components/powerMenu/lumania-power/Main.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/lumania-power/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "38b0dfa7b961958c18f30d6ff0c10f72ad6b9633f5a8ad374010be21f8c44aab",
+      "size": 285,
+      "source": "qml/components/powerMenu/lumania-power/component.toml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/lumania-wallpapers/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e9a765b59a92340252792c1dab7137fb5e4cf4be636a852bd95f432d71efe9f0",
+      "size": 3190,
+      "source": "qml/components/wallpaperPicker/lumania-wallpapers/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/lumania-wallpapers/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "23d30c6c5faa558f4f670d302e56a6808432b1cb6f90f055ee0e6c043eabe4a7",
+      "size": 249,
+      "source": "qml/components/wallpaperPicker/lumania-wallpapers/component.toml"
     },
     {
       "destination": "qml/control/ControlCenter.qml",
@@ -126,8 +166,8 @@
       "destination": "qml/power/PowerNotch.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a8d64f75731b6cd4b958ee4cd580c9e1e743c92eac9850e4183b5f0f2ebbb809",
-      "size": 10434,
+      "sha256": "595680aafa2248cd685dcb36a3724edb7a606824c6d0670ab60638383c0467f4",
+      "size": 10614,
       "source": "qml/power/PowerNotch.qml"
     },
     {
@@ -193,6 +233,14 @@
       "sha256": "b74625e3483e9bfa6f82841b0874ce4abda97188d4c6917e04e0e6184eaaf8e1",
       "size": 5824,
       "source": "qml/settings/SettingsPanel.qml"
+    },
+    {
+      "destination": "qml/shared/FrameScreen.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "85fa4f3e39d016b737e7ecd7775da9e90129a1a4ef12308796ded51e01e7ba55",
+      "size": 938,
+      "source": "qml/shared/FrameScreen.qml"
     },
     {
       "destination": "qml/tray/TrayMenu.qml",
@@ -294,8 +342,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "a1d4da0a5313ee6d6362dbdf1270208688010370994c6d9dcb39ecb054683aaf",
-      "size": 2038,
+      "sha256": "dc59af13c67d0fa6b5cf89ce2744834364d7e4176b85b3dbe7fb56da71e2d068",
+      "size": 3137,
       "source": "tests/test_components.py"
     }
   ],
@@ -308,7 +356,6 @@
       "screenshots/settings.webp",
       "screenshots/workspaces.webp"
     ],
-    "componentsOnly": true,
     "entry": "qml/bar/Main.qml",
     "env": {},
     "frameHost": "each",
@@ -316,7 +363,40 @@
     "modules": [],
     "owns": [],
     "ownsSetting": {},
-    "provides": {},
+    "provides": {
+      "powerMenu": [
+        {
+          "description": "Lock, log out, suspend, restart and power off in a notch at the top left of each screen. It tucks under the edge while windows are open and lifts on hover or from Ryoku's power route.",
+          "entry": "qml/components/powerMenu/lumania-power/Main.qml",
+          "id": "lumania-power",
+          "name": "Lumania Power Notch"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "lumania",
+              "powerMenu": "lumania-power",
+              "wallpaperPicker": "lumania-wallpapers"
+            },
+            "settings": {}
+          },
+          "description": "The frame with its power notch and wallpaper filmstrip.",
+          "file": "data/presets/lumania-default.json",
+          "id": "lumania-default",
+          "name": "Lumania"
+        }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "The Ryogami wallpaper filmstrip in a notch at the bottom centre of each screen. It opens on hover or with Super+W and applies a pick through Ryogami.",
+          "entry": "qml/components/wallpaperPicker/lumania-wallpapers/Main.qml",
+          "id": "lumania-wallpapers",
+          "name": "Lumania Filmstrip"
+        }
+      ]
+    },
     "runtime": {},
     "settings": {
       "args": [],
@@ -326,5 +406,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.1.1"
+  "version": "1.2.0"
 }

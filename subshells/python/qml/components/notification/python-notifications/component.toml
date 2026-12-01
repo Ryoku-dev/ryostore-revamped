@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Python"
+description = "Serpantinum's notification card: app header, swipe to dismiss, expandable body and actions."

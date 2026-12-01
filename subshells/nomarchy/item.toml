@@ -1,14 +1,15 @@
 id = "nomarchy"
 name = "Nomarchy"
-version = "1.1.1"
+version = "1.2.0"
 summary = "Omarchy's plugin-driven bar and panels adapted to Ryoku"
-description = "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform."
+description = "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own."
 downloadPaused = true
 downloadPauseReason = "Updated modular subshell awaits fresh resource measurements and owner testing."
 license = "MIT"
 authors = ["37signals LLC and Omarchy contributors", "Noctalia contributors", "Ryoku Team"]
 tags = ["bar", "panels", "plugins", "notifications"]
 upstream = "https://github.com/basecamp/omarchy"
+origin = "upstream"
 accent = "#c75a2b"
 surface = "#000000"
 preview = "preview.webp"
@@ -35,6 +36,12 @@ description = "Omarchy's searchable application and command menu, on its own."
 entry = "qml/launcher/Main.qml"
 preview = "qml/launcher/Preview.qml"
 screenshots = ["screenshots/launcher/launcher.png", "screenshots/launcher/apps.png", "screenshots/launcher/search.png"]
+
+[[provides.preset]]
+id = "nomarchy-default"
+name = "Nomarchy"
+description = "The complete Nomarchy desktop: its bar, menu, System power menu, notification card and OSD."
+file = "data/presets/nomarchy-default.json"
 
 [shell.ownsSetting]
 notifications = "nomarchy.notifications"

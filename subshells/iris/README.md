@@ -1,8 +1,10 @@
 # Shima
 
+Based on iNiR by snowarch and iNiR contributors (https://github.com/snowarch/iNiR), with the iRiS family from inir-hub (https://github.com/snowarch/inir-hub).
+
 Shima adapts [iNiR](https://github.com/snowarch/iNiR) by snowarch and its contributors to Ryoku. The integrated desktop uses the iRiS island panel family. The public item ID remains `iris`; dock `shima`, launcher `spotlight`, widget collection `inir`, QML imports and daemon-owned `inir.*` settings retain their compatibility names.
 
-Version 2.34.0 is a modular subshell. Choosing the complete desktop sets `subshell = "iris"` and selects its bar, dock and launcher through the platform preset. Choosing only its bar changes `barStyle`. Each contribution also runs with another bar, launcher or subshell. Downloads remain paused for fresh resource measurements and owner testing; older measurements have not been relabelled.
+Version 2.36.0 is a modular subshell. Choosing the complete desktop sets `subshell = "iris"` and applies the `iris-default` preset, which selects its dock, Spotlight, OSD, session screen, shortcuts sheet and password prompt; Ryoku selects its bar. Choosing only its bar changes `barStyle`. Each contribution also runs with another bar, launcher or subshell. Downloads remain paused for fresh resource measurements and owner testing; older measurements have not been relabelled.
 
 ## Components and folders
 
@@ -13,13 +15,18 @@ Version 2.34.0 is a modular subshell. Choosing the complete desktop sets `subshe
 | `qml/dock/Dock.qml` | Independent Shima dock and app menu. It paints its own canonical surface without the bar; with the Shima bar it joins that bar's field. |
 | `qml/launcher/Main.qml` | Independent Spotlight surface with `show`, `hide`, `toggle`, `stateDump` and clipboard IPC. |
 | `qml/desktop/Widget.qml` | Adapter for the 22 actual widgets in `qml/desktop/roster.json`; options live alongside it. |
-| `qml/inir/RyokuRuntime.qml` | Reference-counted shared panels. Bar and full entries compose one notification/OSD renderer. |
+| `qml/inir/RyokuRuntime.qml` | Reference-counted shared panels. Bar and full entries compose one notification/OSD renderer; parts chosen on their own boot its state without the panel set, and it hosts the standalone OSD. |
+| `qml/components/<kind>/<id>/` | Per-kind wrappers that host one iRiS part unchanged: `osd/iris-onscreendisplay` (`IrisOSD`), `powerMenu/iris-session` (`IrisSessionScreen`), `cheatsheet/iris-cheatsheet` (`Cheatsheet`) and `polkit/iris-polkit` (`IrisPolkit`). Each stands down while the bar's or the complete subshell's panel set already holds that part. |
 | `qml/inir/` | Vendored iNiR modules, assets, services and scripts, retaining the `inir.*` import URI. |
 | `bin/migrate-settings` | Atomic, no-overwrite legacy private-file copies. |
 | `data/runtime/`, `bin/runtime-*` | Pinned, opt-in legacy upstream runtime and its verified installation/start hooks. |
 | `tests/`, `screenshots/` | Contract, migration, native and packed checks; actual native media and provenance. |
 
 The full entry does not instantiate its bar, dock, Spotlight or desktop widgets. Ryoku composes the preset and hosts independently selected components. The bar and dock request the selected launcher through `ShellState`; they never create an embedded Spotlight. The full-only policy surfaces remain active when another bar replaces Shima's bar.
+
+The iRiS notification banners, sidebars, control centre and wallpaper picker are not offered on their own yet. The banners are one column window without a separate card, the sidebars are their own edge windows, and the control centre and wallpaper picker grow out of the bar's island field; Ryoku's per-kind hosts expect a card or panel content instead. iNiR's lock screen is not ported.
+
+iNiR's theme presets become colour schemes. `qml/inir/modules/common/ThemePresets.qml` is carried unchanged (imports renamed) as their source for the `inir-theme-presets` extractor; no `qmldir` lists it, so Shima never loads it and never writes a palette. The wallpaper and custom presets are not fixed palettes and give no scheme.
 
 Ordinary surfaces use the shared `shell.barkit.StyleRect`, including canonical content clipping. Colours and logical corner tokens follow `shell.services.Theme` and source Ui tokens live across Lithic, Material, Adwaita and Fluent. The island's fused field, meters, avatars and other geometric/data primitives retain their geometry. Appearance opens Ryoku's global Style settings; Shima does not own a separate desktop palette.
 

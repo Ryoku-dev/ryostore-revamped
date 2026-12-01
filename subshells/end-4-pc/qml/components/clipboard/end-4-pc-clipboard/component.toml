@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "end-4-PC clipboard"
+description = "end-4-PC's clipboard search: the overview field on its clipboard prefix, with image previews and pins."
+screenshots = []

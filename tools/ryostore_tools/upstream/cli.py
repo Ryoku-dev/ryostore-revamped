@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import posixpath
 import re
 import subprocess
 import sys
@@ -15,7 +16,7 @@ from .apply import apply_plan
 from .github import GitHub
 from .merge import plan_update
 from .model import (ANNOUNCEMENT, CANDIDATE, CONFIG, CONFLICTS, DIVERGENCE, LOCK, Integration, UpstreamError, glob_match,
-                    json_bytes, load_conflicts, load_lock, local_path, lock_value)
+                    json_bytes, load_conflicts, load_lock, local_path, lock_value, safe_glob)
 from .report import local_commits, markdown, record
 from .repository import advance_branch, check_policy, commit_candidate, preflight_outputs, publication_pending
 from .source import GitSource
@@ -60,6 +61,34 @@ def write_item(item: Path, relative: str, data: bytes | None) -> None:
     path.write_bytes(data)
 
 
+def derive_inputs(entries, paths) -> set[str]:
+    """The upstream files the extractors may read: every path an entry string names exactly or by glob, everything
+    under a named folder, and, for a named file, everything beside and below it (extractors check sibling faces,
+    widget folders and manifests). `paths` are item-relative upstream paths."""
+    paths = set(paths)
+    every = {d for p in paths for d in _parents(p)}
+    globs, prefixes = [], []
+    for entry in entries if isinstance(entries, list) else []:
+        for value in entry.values() if isinstance(entry, dict) else ():
+            if not isinstance(value, str) or ":" in value or not safe_glob(value.rstrip("/")):
+                continue
+            value = value.rstrip("/")
+            if "*" in value:
+                globs.append(value)
+            elif value in paths:
+                parent = posixpath.dirname(value)
+                prefixes.append(parent + "/" if parent else None)
+                globs.append(value)
+            elif value in every:
+                prefixes.append(value + "/")
+    return {p for p in paths if any(glob_match(g, p) is not None for g in globs) or any(x and p.startswith(x) for x in prefixes)}
+
+
+def _parents(path: str):
+    while (path := posixpath.dirname(path)):
+        yield path
+
+
 def upstream_new(item: Path, integration: Integration, sources: dict) -> tuple[list[str], list[str]]:
     """Run the static extractors on the primary upstream's head, for the PR's "New: ..." list."""
     entries = integration.raw.get("derive")
@@ -68,11 +97,16 @@ def upstream_new(item: Path, integration: Integration, sources: dict) -> tuple[l
     from .derive import derive
     primary = integration.primary
     source = sources[primary.repo]
-    patterns = [v for e in entries if isinstance(e, dict) for v in e.values() if isinstance(v, str) and "/" in v] if isinstance(entries, list) else []
-    wanted = {p for p in source.files(source.head) if any(glob_match(pattern, primary.item_path(p) or "") is not None for pattern in patterns)} if patterns else None
+    tree = {primary.item_path(p): p for p in source.files(source.head)}
+    tree.pop(None, None)
+    wanted = {tree[p] for p in derive_inputs(entries, tree)}
     with tempfile.TemporaryDirectory(prefix="ryoku-upstream-tree-") as folder:
+        root = Path(folder)
+        source.extract(source.head, root, wanted)
+        if primary.subdir:
+            root = root / primary.subdir
         try:
-            result = derive(item, integration.raw, source.extract(source.head, Path(folder), wanted), write=False)
+            result = derive(item, integration.raw, root, write=False)
         except (UpstreamError, ValueError, OSError, KeyError) as error:
             return [], [f"Derive on upstream head failed: {error}"]
     return list(result.get("new", [])), [f"Derive on upstream head: {w}" for w in result.get("warnings", [])]

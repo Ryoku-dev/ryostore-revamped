@@ -11,7 +11,7 @@ import unittest
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
-from ryostore_tools.behaviour import _mask_c_like, _strip_hash_comments, compositor_findings, timer_process_findings
+from ryostore_tools.behaviour import _mask_c_like, _strip_hash_comments, compositor_findings, path_matches, timer_process_findings
 from ryostore_tools.catalogue import CatalogueError, build, generate_category
 from measurement_fixture import write_measurement
 from scaffold_fixture import scaffold
@@ -59,6 +59,22 @@ class CompositorTests(unittest.TestCase):
         self.assertEqual(compositor_findings(qml("// hyprctl dispatch\n/* niri msg */\nText { text: \"niri\" }\n")), [])
         self.assertEqual(compositor_findings(script("#!/bin/sh\n# hyprctl reload\necho done\n")), [])
         self.assertEqual(compositor_findings(qml("Item { readonly property string hint: \"Hyprland or niri\" }\n")), [])
+
+    def test_regex_literals_name_commands_without_calling_them(self) -> None:
+        text = (
+            "function stripWrappers(c) {\n"
+            "    c = c.replace(/^\\s*(?:sh|bash|zsh|fish)\\s+-l?c\\s+(['\"])([\\s\\S]*)\\1\\s*$/, \"$2\");\n"
+            "    c = c.replace(/^\\s*hyprctl\\s+dispatch\\s+exec\\s+/, \"\");\n"
+            "    if (/[/'\"]hyprctl/.test(c)) return /niri\\s+msg/.exec(c);\n"
+            "    return c;\n"
+            "}\n"
+        )
+        self.assertEqual(compositor_findings(qml(text)), [])
+        code, masked = _mask_c_like(text)
+        self.assertEqual((len(code), code.count("\n")), (len(text), text.count("\n")))
+        self.assertIn('"$2"', code)
+        called = text + 'Process { command: ["hyprctl", "reload"] }\n'
+        self.assertEqual(keys(compositor_findings(qml(called))), [("compositor", "hyprland")])
 
 
 class TimerTests(unittest.TestCase):
@@ -183,6 +199,135 @@ class GateTests(unittest.TestCase):
             generate_category(self.root, "subshells")
         self.scene.write_text(self.scene.read_text().replace("running: true }", "running: parent.visible }", 1))
         generate_category(self.root, "subshells")
+
+
+class PathGlobTests(unittest.TestCase):
+    def test_globs_match_files_and_folders(self) -> None:
+        self.assertTrue(path_matches("qml/hypr/**", "qml/hypr/a/b.qml"))
+        self.assertTrue(path_matches("qml/hypr", "qml/hypr/a/b.qml"))
+        self.assertTrue(path_matches("qml/**/Clients.qml", "qml/Clients.qml"))
+        self.assertTrue(path_matches("qml/**/Clients.qml", "qml/a/b/Clients.qml"))
+        self.assertTrue(path_matches("qml/a?c.qml", "qml/abc.qml"))
+        self.assertTrue(path_matches("qml/*/Main.qml", "qml/dock/Main.qml"))
+        self.assertFalse(path_matches("qml/*.qml", "qml/a/b.qml"))
+        self.assertFalse(path_matches("qml/hyp", "qml/hypr/a.qml"))
+        self.assertFalse(path_matches("qml/a.qml", "qml/aXqml"))
+
+
+class PartGateTests(unittest.TestCase):
+    """A part gated on a compositor: the lint allows that compositor's calls in the files its paths name."""
+
+    DOCK = "qml/components/dock/parts-dock"
+
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        shutil.copytree(REPO_ROOT / "schema", self.root / "schema")
+        (self.root / "subshells").mkdir()
+        self.item = scaffold(self.root, "parts")
+        self.toml = self.item / "item.toml"
+        self.toml.write_text(self.toml.read_text().replace('listed = false\n', ''))
+        write_measurement(self.root, "parts", "0.1.0")
+        self.call_hyprland(self.item / self.DOCK / "Main.qml")
+        helper = self.item / "qml/hypr/Clients.qml"
+        helper.parent.mkdir()
+        helper.write_text('import QtQuick\nQtObject { readonly property string tool: "hyprctl" }\n')
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    @staticmethod
+    def call_hyprland(path: Path) -> None:
+        text = path.read_text()
+        brace = text.index("{\n")
+        path.write_text(text[:brace + 2] + '    readonly property string hyprTool: "hyprctl"\n' + text[brace + 2:])
+
+    def gate_dock(self, text: str) -> None:
+        component = self.item / self.DOCK / "component.toml"
+        component.write_text(component.read_text() + text)
+
+    def shell(self, text: str) -> None:
+        self.toml.write_text(self.toml.read_text().replace("barScreenshots = []\n", f"barScreenshots = []\n{text}", 1))
+
+    def built(self) -> tuple[dict, dict]:
+        outputs = generate_category(self.root, "subshells")
+        manifest = json.loads(outputs[self.item / "manifest.json"])
+        registry = json.loads(outputs[self.root / "subshells/registry.json"])["subshells"][0]
+        return manifest, registry
+
+    def test_gated_part_passes_and_reaches_the_manifest_only(self) -> None:
+        with self.assertRaisesRegex(CatalogueError, f"{self.DOCK}/Main.qml:\\d+: calls hyprland directly"):
+            generate_category(self.root, "subshells")
+        self.gate_dock('windowManager = "hyprland"\n')
+        with self.assertRaisesRegex(CatalogueError, "list the file in its paths"):
+            generate_category(self.root, "subshells")
+        self.gate_dock(f'paths = ["{self.DOCK}", "qml/hypr/**"]\n')
+        self.toml.write_text(self.toml.read_text().replace(
+            'file = "data/settings/parts-settings.json"\n', 'file = "data/settings/parts-settings.json"\nwindowManager = "hyprland"\n', 1))
+        manifest, registry = self.built()
+        dock = manifest["shell"]["provides"]["dock"][0]
+        self.assertEqual((dock["windowManager"], dock["paths"]), ("hyprland", [self.DOCK, "qml/hypr/**"]))
+        self.assertEqual(manifest["shell"]["provides"]["settings"][0]["windowManager"], "hyprland")
+        self.assertNotIn("windowManager", manifest["shell"]["provides"]["launcher"][0])
+        # the item stays installable everywhere; the registry keeps ids only
+        self.assertNotIn("windowManager", registry)
+        self.assertEqual(registry["provides"]["dock"], ["parts-dock"])
+
+    def test_a_gate_on_another_compositor_still_fails(self) -> None:
+        self.gate_dock(f'windowManager = "niri"\npaths = ["{self.DOCK}", "qml/hypr"]\n')
+        with self.assertRaisesRegex(CatalogueError, "calls hyprland directly"):
+            generate_category(self.root, "subshells")
+
+    def test_paths_need_a_window_manager_and_safe_globs(self) -> None:
+        self.gate_dock(f'paths = ["{self.DOCK}"]\n')
+        with self.assertRaisesRegex(CatalogueError, r"component.toml:paths: needs windowManager"):
+            generate_category(self.root, "subshells")
+        component = self.item / self.DOCK / "component.toml"
+        component.write_text(component.read_text().replace("paths =", 'windowManager = "hyprland"\npaths =').replace(self.DOCK, "data/x"))
+        with self.assertRaisesRegex(CatalogueError, r"paths\[0\]: expected an item-relative glob under qml/ or bin/"):
+            generate_category(self.root, "subshells")
+
+    def test_globs_match_a_file_and_never_an_ungated_part(self) -> None:
+        self.gate_dock('windowManager = "hyprland"\npaths = ["qml/nothing/*.qml"]\n')
+        with self.assertRaisesRegex(CatalogueError, r"provides.dock.parts-dock.paths: 'qml/nothing/\*.qml' matches no file"):
+            generate_category(self.root, "subshells")
+        component = self.item / self.DOCK / "component.toml"
+        component.write_text(component.read_text().replace("qml/nothing/*.qml", "qml/components"))
+        with self.assertRaisesRegex(CatalogueError, r"'qml/components' matches qml/components/launcher/parts-launcher/\w+.qml, which a part without this gate loads"):
+            generate_category(self.root, "subshells")
+
+    def test_item_level_window_manager_excludes_part_gates(self) -> None:
+        self.toml.write_text(self.toml.read_text().replace("\n[shell]", '\n[requires]\nwindowManager = "hyprland"\n\n[shell]', 1))
+        self.gate_dock('windowManager = "hyprland"\n')
+        with self.assertRaisesRegex(CatalogueError, r"requires.windowManager: already limits the whole item; drop it or the gate on provides.dock.parts-dock"):
+            generate_category(self.root, "subshells")
+
+    def test_bar_gate_covers_the_bar_and_full_desktop(self) -> None:
+        self.gate_dock(f'windowManager = "hyprland"\npaths = ["{self.DOCK}", "qml/hypr"]\n')
+        self.call_hyprland(self.item / "qml/bar/Main.qml")
+        with self.assertRaisesRegex(CatalogueError, "qml/bar/Main.qml:\\d+: calls hyprland directly"):
+            generate_category(self.root, "subshells")
+        self.shell('barPaths = ["qml/bar"]\n')
+        with self.assertRaisesRegex(CatalogueError, "shell.barPaths: needs barWindowManager"):
+            generate_category(self.root, "subshells")
+        self.shell('barWindowManager = "hyprland"\n')
+        manifest, registry = self.built()
+        self.assertEqual((manifest["shell"]["barWindowManager"], manifest["shell"]["barPaths"]), ("hyprland", ["qml/bar"]))
+        self.assertNotIn("windowManager", registry)
+
+    def test_shared_compositor_paths_need_a_gated_part(self) -> None:
+        self.call_hyprland(self.item / "qml/shared/LauncherBody.qml")
+        self.gate_dock(f'windowManager = "hyprland"\npaths = ["{self.DOCK}", "qml/hypr"]\n')
+        with self.assertRaisesRegex(CatalogueError, "qml/shared/LauncherBody.qml:\\d+: calls hyprland directly"):
+            generate_category(self.root, "subshells")
+        self.shell('sharedCompositorPaths = ["qml/shared/*.qml"]\n')
+        manifest, _registry = self.built()
+        self.assertNotIn("sharedCompositorPaths", manifest["shell"])
+        component = self.item / self.DOCK / "component.toml"
+        component.write_text(component.read_text().replace('windowManager = "hyprland"\n', "").replace(
+            f'paths = ["{self.DOCK}", "qml/hypr"]\n', ""))
+        with self.assertRaisesRegex(CatalogueError, "shell.sharedCompositorPaths: needs a part gated on a compositor"):
+            generate_category(self.root, "subshells")
 
 
 if __name__ == "__main__":

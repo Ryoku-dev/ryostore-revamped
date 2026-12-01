@@ -4,7 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// User-owned Karuma profile library. A profile is the complete style.json
+// User-owned Karuma profile library. A profile is the complete settings.json
 // document, including unknown future keys, so export/apply never silently drops
 // settings introduced by a newer Karuma build.
 Item {

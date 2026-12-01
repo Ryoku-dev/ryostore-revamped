@@ -21,6 +21,9 @@ Mixer Mixer.qml
 MusicBars MusicBars.qml
 Osd Osd.qml
 Pill Pill.qml
+PillCard PillCard.qml
+PillOverlay PillOverlay.qml
+PillPart PillPart.qml
 PillSurface PillSurface.qml
 Power Power.qml
 Recorder Recorder.qml

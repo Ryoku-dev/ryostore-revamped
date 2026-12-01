@@ -27,10 +27,13 @@
     "stage.modules.ii.editMode",
     "stage.modules.common.functions",
     "stage.modules.common.models",
-    "stage.modules.common.widgets.widgetCanvas",
-    "stage.modules.common.media"
+    "stage.modules.common.widgets.widgetCanvas"
   ],
   "reserved": "qs",
+  "widgetPrefixes": {
+    "ryoku": ["aio", "calendar", "clock", "dayprogress", "music", "notes", "shape", "stats", "visualizer", "weather"],
+    "owned": {"ii": "ii-p3drovfx"}
+  },
   "kinds": [
     {"id": "bar", "family": "bar"},
     {"id": "dock", "family": "surface"},
@@ -116,12 +119,15 @@
       "Config",
       "Designs",
       "Devices",
+      "Dictation",
+      "DiscordVoice",
       "Dock",
       "DockPreview",
       "DockProducts",
       "Equalizer",
       "Events",
       "Flags",
+      "GameBarStore",
       "Holidays",
       "Icons",
       "KeyboardLayout",
@@ -140,6 +146,7 @@
       "Polkit",
       "PowerProfiles",
       "Presence",
+      "PreviewHold",
       "Recorder",
       "Scheme",
       "ScreenTime",
@@ -161,6 +168,7 @@
       "Updates",
       "Visualizer",
       "VoiceBars",
+      "WallpaperApply",
       "Weather",
       "WeatherFormat"
     ]

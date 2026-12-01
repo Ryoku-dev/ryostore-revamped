@@ -23,3 +23,18 @@ derivation and shares no code with that version.
 Fonts and other asset-specific licences remain beside the assets. Preview
 images are actual isolated native captures; screenshots/README.md records
 the test background and capture method. They are not upstream screenshots.
+
+Imi 2.2.0 component decomposition (2026-11-30).
+The upstream is recorded as ii-p3drovfx by P3DROVFX
+(https://github.com/P3DROVFX/ii-p3drovfx), GPL-3.0. The session screen
+(extras/sessionScreen) and the password prompt (extras/polkit) left Scene.qml
+and became the powerMenu part `imi-session` and the polkit part `imi-polkit`.
+The OSD value pill (bar/feedback/osd OsdValueIndicator and
+OsdMaterialValueIndicator) and the notification group card
+(shared/common/widgets/NotificationGroup.qml) are also offered as the osd part
+`imi-osd` and the notification part `imi-notification`, drawn in Ryoku's OSD
+window and notification column. The bar keeps its full OSD and popups while
+nothing or Imi's own design is selected for those kinds (shared/Runtime.qml
+barDraws), and Imi's Notifications service releases host toasts only then.
+Each part lives in qml/components/<kind>/<id>/Main.qml; imi-default selects
+them all with the bar, the dock and the extras Scene.

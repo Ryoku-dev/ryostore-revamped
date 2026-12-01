@@ -14,24 +14,32 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "9fa1f16a1265d573ef2a8d8b4063385feadba099f563c9abe4bcae861cba8c0b",
-      "size": 4935,
+      "sha256": "6835fa089f2221320ff47c6866e8faa80fb4b41b0ddaa1d27846aa956759006c",
+      "size": 5570,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "25d9bdf53b180d283392ec4e5b81f6ab3d23b52d01ca3bb2e938f1ec0047949c",
-      "size": 8561,
+      "sha256": "77cf93713426dd6989e4b2bb4f89371cbe5d1a43a1dba9e73bb9077ea1a9bf71",
+      "size": 9691,
       "source": "README.md"
+    },
+    {
+      "destination": "data/presets/dynamic-island-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f5cf5a368e008c22af2e0a0531141f55990efa36dca3c97c92c91860f75a5e3",
+      "size": 151,
+      "source": "data/presets/dynamic-island-default.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "f1031aa019ed2897b717a7469aedf5c305f592e79f4c612b9e5ab14a578ed93f",
-      "size": 1555,
+      "sha256": "9ceea6b33c057440c11d1783cc7de2e6d4b86938efd25577c94c391279db38ab",
+      "size": 1868,
       "source": "item.toml"
     },
     {
@@ -214,8 +222,8 @@
       "destination": "qml/Notifs.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6bbcef443dc0fbeb9edf81402287a7552855f4154526035e5b728b5f582cb0f1",
-      "size": 10785,
+      "sha256": "64509ae2f067f25d32e27fccd7584129ce38b0791c376f8c4e7f208f9ff8a142",
+      "size": 11467,
       "source": "qml/Notifs.qml"
     },
     {
@@ -329,6 +337,22 @@
       "sha256": "994cfd0c9b0091bb1f28c87330463e858fc12449e316b95d6f6c7d2199fbcef2",
       "size": 1099,
       "source": "qml/bar/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/dynamic-island-banner/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "41c73b49ecc1c1485bebb109a0715c48fd4d2d61d77ce0ba8ac86ab99e291cb2",
+      "size": 1968,
+      "source": "qml/components/notification/dynamic-island-banner/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/dynamic-island-banner/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3d8a2f0f3b480a5b3d7ecb49eb56e9b5c1e1da08208307760103b492e71fbd49",
+      "size": 256,
+      "source": "qml/components/notification/dynamic-island-banner/component.toml"
     },
     {
       "destination": "qml/launcher/Content.qml",
@@ -454,8 +478,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "a1d4da0a5313ee6d6362dbdf1270208688010370994c6d9dcb39ecb054683aaf",
-      "size": 2038,
+      "sha256": "5e2c833d2b52c9dc8551905d4a495e34908d028ae0734397ee1d8af083acd922",
+      "size": 2750,
       "source": "tests/test_components.py"
     }
   ],
@@ -468,7 +492,6 @@
       "screenshots/timer.webp",
       "screenshots/settings.webp"
     ],
-    "componentsOnly": true,
     "entry": "qml/bar/Main.qml",
     "env": {},
     "frameHost": "each",
@@ -488,6 +511,30 @@
             "screenshots/launcher-search.webp"
           ]
         }
+      ],
+      "notification": [
+        {
+          "description": "The Dynamic Island glass banner, one card per notification in Ryoku's notification column. Swipe up or sideways to put it away, pull down to expand its actions.",
+          "entry": "qml/components/notification/dynamic-island-banner/Main.qml",
+          "id": "dynamic-island-banner",
+          "name": "Island Banner"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "dynamic-island",
+              "launcher": "dynamic-island",
+              "notification": "dynamic-island-banner"
+            },
+            "settings": {}
+          },
+          "description": "The island bar, its glass notification banners and Island Search together.",
+          "file": "data/presets/dynamic-island-default.json",
+          "id": "dynamic-island-default",
+          "name": "Dynamic Island"
+        }
       ]
     },
     "runtime": {},
@@ -499,5 +546,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.1.1"
+  "version": "1.2.0"
 }

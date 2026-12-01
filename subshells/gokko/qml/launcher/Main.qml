@@ -1,35 +1,35 @@
 import QtQuick
-import Quickshell
 import gokko
 
+// MacShell's Spotlight as a Ryoku launcher. Spotlight lives on MacBar's
+// per-output windows and opens on the focused output; "home" closes it from
+// any panel, as its own key does.
 Item {
     id: launcher
 
-    readonly property bool shown: !!Runtime.launcher && Runtime.launcher.launcherOpenRequested
+    readonly property bool shown: !!Runtime.bar && Runtime.bar.hostPop === "spot"
 
     function show(mon) {
-        Runtime.launcher.launcherMonitor = mon || "";
-        Runtime.launcher.launcherOpenRequested = true;
+        if (Runtime.bar && !launcher.shown)
+            Runtime.bar.spotOpen("home");
     }
 
     function hide() {
-        if (Runtime.launcher)
-            Runtime.launcher.launcherOpenRequested = false;
-
+        if (Runtime.bar && launcher.shown)
+            Runtime.bar.spotOpen("home");
     }
 
     function toggle(mon) {
-        if (shown)
-            hide();
+        if (launcher.shown)
+            launcher.hide();
         else
-            show(mon);
+            launcher.show(mon);
     }
 
     function stateDump() {
         return JSON.stringify({
-            "shown": shown,
-            "monitor": Runtime.launcher.launcherMonitor,
-            "query": Runtime.launcher.launcherQuery
+            "shown": launcher.shown,
+            "spotlight": !!Runtime.bar && Runtime.bar.spotlightEnabled
         });
     }
 
@@ -37,27 +37,9 @@ Item {
     height: 0
     Component.onCompleted: Runtime.launcherUsers++
     Component.onDestruction: {
-        hide();
+        launcher.hide();
         Qt.callLater(function() {
             Runtime.launcherUsers--;
         });
     }
-
-    Connections {
-        function onLauncherDismissed() {
-            launcher.hide();
-        }
-
-        target: Runtime.launcher
-    }
-
-    Variants {
-        model: Runtime.launcher ? Quickshell.screens : []
-
-        SpotlightWindow {
-            controller: Runtime.launcher
-        }
-
-    }
-
 }

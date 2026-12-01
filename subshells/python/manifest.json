@@ -14,16 +14,16 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "de801e06bfd7ebafddb32ce61a36a9ae8b49e69947f26fcc2f5a7825ebd831cf",
-      "size": 3928,
+      "sha256": "19ea511c648a30a5104e2f8b56f6811e70bf63f8a006210af591747267e4b1ea",
+      "size": 4272,
       "source": "NOTICE"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "865805f1928d184402dfe1f7483203935299e36f3c054c4d0533a693fd53fd42",
-      "size": 9215,
+      "sha256": "faaa6defb7702019de648e887e6b69195583430643bd8436e59d53e9b1bc33fe",
+      "size": 10295,
       "source": "README.md"
     },
     {
@@ -35,12 +35,772 @@
       "source": "data/KEYBINDINGS.md"
     },
     {
+      "destination": "data/colorschemes/python-alexandrite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "57a214a74050016f42c121613236769be07520b071286c88a49c8cefa024183d",
+      "size": 424,
+      "source": "data/colorschemes/python-alexandrite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-amber.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4cc5b41a9efbf94eeb0a9fc871d350b301253846b5582ec3ca3bc4574fecf018",
+      "size": 424,
+      "source": "data/colorschemes/python-amber.json"
+    },
+    {
+      "destination": "data/colorschemes/python-amethyst.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5717819c0606a6908e38ed28c7623af82b17d90a2505706a50be254f076e90e1",
+      "size": 424,
+      "source": "data/colorschemes/python-amethyst.json"
+    },
+    {
+      "destination": "data/colorschemes/python-ametrine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7226f6bdc4778456d459b6a7b691fea4aca8e4aa271abbdb81ef77326e266b63",
+      "size": 424,
+      "source": "data/colorschemes/python-ametrine.json"
+    },
+    {
+      "destination": "data/colorschemes/python-andromeda.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9377de08c487c5c335343ffc7c04869effdbf3daa7d96bd8a653714def026067",
+      "size": 424,
+      "source": "data/colorschemes/python-andromeda.json"
+    },
+    {
+      "destination": "data/colorschemes/python-aquamarine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "43fa3930e1eb4c393210a173c26146fc6861164b6b3a561b9b861404ad7b8d28",
+      "size": 424,
+      "source": "data/colorschemes/python-aquamarine.json"
+    },
+    {
+      "destination": "data/colorschemes/python-aventurine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "664ab37687b2edfd8c285144740a690dee1f309959c0fcc97321b979aff7654f",
+      "size": 424,
+      "source": "data/colorschemes/python-aventurine.json"
+    },
+    {
+      "destination": "data/colorschemes/python-ayu-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "00afe0be9c0e8f3c6e95346310fee31793eab9a6a9b4d856551bdec702b4b5f5",
+      "size": 424,
+      "source": "data/colorschemes/python-ayu-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/python-ayu-mirage.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "787ef5f7bb57e78ef1f61aa88ef1b2d20456eb6573166f0b0ef808dc1f3e2e09",
+      "size": 424,
+      "source": "data/colorschemes/python-ayu-mirage.json"
+    },
+    {
+      "destination": "data/colorschemes/python-benitoite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a9b7fb6eb22a4ba7448693468fed867e9c1c5b2a37fc678e54d7e17582424113",
+      "size": 424,
+      "source": "data/colorschemes/python-benitoite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-beryl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f066c07faf1a83a1b95ad1c89227847655d70df87ff5b0f02d885436df1084e",
+      "size": 424,
+      "source": "data/colorschemes/python-beryl.json"
+    },
+    {
+      "destination": "data/colorschemes/python-bloodstone.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4a129cc29bec48729a3ea4fe32388b6c9d99dded21f03a24ca5febec5276b49c",
+      "size": 424,
+      "source": "data/colorschemes/python-bloodstone.json"
+    },
+    {
+      "destination": "data/colorschemes/python-bronze.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1082c0026e63f7e277b5279955428ea174f21850478811a073fedb102dab0d7e",
+      "size": 424,
+      "source": "data/colorschemes/python-bronze.json"
+    },
+    {
+      "destination": "data/colorschemes/python-carbonfox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6e12979e9fdab24a3cf950bda608a88672c3439aa70081606c501edff35217e5",
+      "size": 424,
+      "source": "data/colorschemes/python-carbonfox.json"
+    },
+    {
+      "destination": "data/colorschemes/python-carnelian.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e95f373f81cdcd3dedf8b4c1ddc9eb065dcc0f342443caf3b632d0ff1af28d70",
+      "size": 424,
+      "source": "data/colorschemes/python-carnelian.json"
+    },
+    {
+      "destination": "data/colorschemes/python-charoite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6ad5000c6b9ab55e37afc718f2810d43be3a26fee6086f9d4a7f7558a8fc31fc",
+      "size": 424,
+      "source": "data/colorschemes/python-charoite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-chrysocolla.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "553580d87ab937f6d9ee8d89a4dc86e67d6facc625f2804a05c5f6582c56d66d",
+      "size": 424,
+      "source": "data/colorschemes/python-chrysocolla.json"
+    },
+    {
+      "destination": "data/colorschemes/python-citrine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b91519746537e0b427840383848f9224b770689f4cb65cbd512500d65dd36cbe",
+      "size": 424,
+      "source": "data/colorschemes/python-citrine.json"
+    },
+    {
+      "destination": "data/colorschemes/python-cobalt2.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cca860d33dc4f1d1d703ab42fbfb884de1a7aca066efd140acd44a73f4c26328",
+      "size": 424,
+      "source": "data/colorschemes/python-cobalt2.json"
+    },
+    {
+      "destination": "data/colorschemes/python-copper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b241364355bac84a4f5cf2700a61ca34a8255469e61695555b21b95348732291",
+      "size": 424,
+      "source": "data/colorschemes/python-copper.json"
+    },
+    {
+      "destination": "data/colorschemes/python-coral.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b618830f8e42a22427c20013f35295c3d347f3b92bc0ccdfb129bc4e3ea70342",
+      "size": 424,
+      "source": "data/colorschemes/python-coral.json"
+    },
+    {
+      "destination": "data/colorschemes/python-cyberpunk.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8d0d0c9163098287c27dd9717b68ddf19a5ee791a03ef72f3663bc46b4b4046",
+      "size": 424,
+      "source": "data/colorschemes/python-cyberpunk.json"
+    },
+    {
+      "destination": "data/colorschemes/python-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de42657692924353be9fe434ddebb4a948af5b260f1292871e99d6ee43101881",
+      "size": 424,
+      "source": "data/colorschemes/python-dracula.json"
+    },
+    {
+      "destination": "data/colorschemes/python-duskfox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "be5467128dc4bbfc93e73e8d089687eed9a96cb1a1ab570e98d3f04687cab6d5",
+      "size": 424,
+      "source": "data/colorschemes/python-duskfox.json"
+    },
+    {
+      "destination": "data/colorschemes/python-emerald.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3ab88c653572fc6c7f01f89e267fb3cd9458e36aa389d3c6bd61e60d8bf262b",
+      "size": 424,
+      "source": "data/colorschemes/python-emerald.json"
+    },
+    {
+      "destination": "data/colorschemes/python-espresso.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc947116440b9ee2b387970cd7a3e0953af01c93a919d7b8e924e4ec4cf62056",
+      "size": 424,
+      "source": "data/colorschemes/python-espresso.json"
+    },
+    {
+      "destination": "data/colorschemes/python-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b58fffdd455f78496fd8184391556e3f440442f96c1bf71987d5a4d3dcced92c",
+      "size": 424,
+      "source": "data/colorschemes/python-everforest.json"
+    },
+    {
+      "destination": "data/colorschemes/python-flexoki-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ab296628d2062e3fdf0cae539b03ac6b5f1bd113253fe7ec6ab21e74888f4ecd",
+      "size": 424,
+      "source": "data/colorschemes/python-flexoki-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/python-flexoki-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e39ceb455ec2a24e517e7645ea37cac2dc66b47fdc0d0c2cde317770d1007dd",
+      "size": 425,
+      "source": "data/colorschemes/python-flexoki-light.json"
+    },
+    {
+      "destination": "data/colorschemes/python-frappe.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "66d081de233bc6c6f359fcd3908032455ca541bc8825c52506858b9f4d019d6f",
+      "size": 424,
+      "source": "data/colorschemes/python-frappe.json"
+    },
+    {
+      "destination": "data/colorschemes/python-garnet.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "040f5dd8fd90cbc924c111e93d33c33a670c832f8ddeb4bd78dd1fd1a2e6ba3f",
+      "size": 424,
+      "source": "data/colorschemes/python-garnet.json"
+    },
+    {
+      "destination": "data/colorschemes/python-github-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8f2604fc69bae1605ac55800e9579b4b3b75d154aa99734ea232f79cb4ed7241",
+      "size": 424,
+      "source": "data/colorschemes/python-github-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/python-github-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3622877e59f5a5a221f7793fa65ca184d8973a07fd9823dc4b2376f2faee8651",
+      "size": 425,
+      "source": "data/colorschemes/python-github-light.json"
+    },
+    {
+      "destination": "data/colorschemes/python-gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "759f533078365bd72969ff54a4190694d3235884f2afb9eafb69b79c81696bc7",
+      "size": 424,
+      "source": "data/colorschemes/python-gruvbox.json"
+    },
+    {
+      "destination": "data/colorschemes/python-heliodor.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "58cfcd339b6c0c0a41e1e797b45fa111e9f80b6de6c9e80f2c45083cbe68aa2f",
+      "size": 424,
+      "source": "data/colorschemes/python-heliodor.json"
+    },
+    {
+      "destination": "data/colorschemes/python-hematite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9fe85182eddddd272872157c2eb076ac4b197ecbb819214b659c08a4800b3d12",
+      "size": 424,
+      "source": "data/colorschemes/python-hematite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-horizon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e000ca478955a8ecd074dd23f1a6ece7d0303d2e5425a4b7633916b02a9ba590",
+      "size": 424,
+      "source": "data/colorschemes/python-horizon.json"
+    },
+    {
+      "destination": "data/colorschemes/python-iolite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b49a366d72c6d211011da9d891c5d6aae06bb0671b56b5aca437e7bd59c9ca1b",
+      "size": 424,
+      "source": "data/colorschemes/python-iolite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-jade.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55b08d3ba761e9795aa1366ebe0374a924c296a2d1341348ff8a895dadea5e1d",
+      "size": 424,
+      "source": "data/colorschemes/python-jade.json"
+    },
+    {
+      "destination": "data/colorschemes/python-jasper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "14543e8b8baa74267d5b0ea19c2b9caac3c88066aa6bd61d6ce77364f26af9d9",
+      "size": 424,
+      "source": "data/colorschemes/python-jasper.json"
+    },
+    {
+      "destination": "data/colorschemes/python-kanagawa-dragon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c88a09d814d3c3dfa050a295a33a96cdb58322548970fa668bec67522ee204b",
+      "size": 424,
+      "source": "data/colorschemes/python-kanagawa-dragon.json"
+    },
+    {
+      "destination": "data/colorschemes/python-kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d5ddcbe5f0cdc4653ba4f5c35df0c96f4feb21c6ec118cb0ec5b40ac5853c2b",
+      "size": 424,
+      "source": "data/colorschemes/python-kanagawa.json"
+    },
+    {
+      "destination": "data/colorschemes/python-kunzite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c8b9f12227f69e6c7ea693de8e71eb8d8f40b80a9cc40fdf0d980dc7a187bc9b",
+      "size": 424,
+      "source": "data/colorschemes/python-kunzite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-lapis.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fafe3f31541997767d363066c12b51d6e6931bb93c62e660eb932aa7d0eab77e",
+      "size": 424,
+      "source": "data/colorschemes/python-lapis.json"
+    },
+    {
+      "destination": "data/colorschemes/python-larimar.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "830fd46d02b2f8f439d468cc103eb8bf9169f7ea7ed595ee33a780589f3adf7b",
+      "size": 424,
+      "source": "data/colorschemes/python-larimar.json"
+    },
+    {
+      "destination": "data/colorschemes/python-latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b4a39e9c987a2f6fe18f2d6ac018fd82cbd223d752f9b7c4f239ac07ecfa7742",
+      "size": 425,
+      "source": "data/colorschemes/python-latte.json"
+    },
+    {
+      "destination": "data/colorschemes/python-macchiato.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9a4a5a657961d2522bb3d0cbe72aca2b561cbc0c9d1f352286f373bd6ae0283e",
+      "size": 424,
+      "source": "data/colorschemes/python-macchiato.json"
+    },
+    {
+      "destination": "data/colorschemes/python-malachite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42a7e0fed735d0c4baf404e0d5b22571c729267e92e293d59862dac6ce079528",
+      "size": 424,
+      "source": "data/colorschemes/python-malachite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-mariana.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "07633b212a5c03d0c031fcd0d3c19e304cf5121153558101970e4125321eaf50",
+      "size": 424,
+      "source": "data/colorschemes/python-mariana.json"
+    },
+    {
+      "destination": "data/colorschemes/python-material-darker.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a5a656791922d3776ec5cb0c8310a21288d012fb65397dcbec5e6b451d8737a4",
+      "size": 424,
+      "source": "data/colorschemes/python-material-darker.json"
+    },
+    {
+      "destination": "data/colorschemes/python-material-ocean.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "67db89369e85e55e7b14e6343713022d77e3ec34e58509eb771ca9aff8cce5b6",
+      "size": 424,
+      "source": "data/colorschemes/python-material-ocean.json"
+    },
+    {
+      "destination": "data/colorschemes/python-mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a611ebe21fe2da41da4ad989087b9db8148176890159e9a4faa97894913f4cb0",
+      "size": 424,
+      "source": "data/colorschemes/python-mocha.json"
+    },
+    {
+      "destination": "data/colorschemes/python-monokai.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1731a3591d70113cb1231ce2f34ec5badcbb2406705d3ae99b937d913e290926",
+      "size": 424,
+      "source": "data/colorschemes/python-monokai.json"
+    },
+    {
+      "destination": "data/colorschemes/python-moonstone.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d17c054e9e3af9d708cad98b83f940bfe176994e8d1b1e213bd30776bfe6b437",
+      "size": 424,
+      "source": "data/colorschemes/python-moonstone.json"
+    },
+    {
+      "destination": "data/colorschemes/python-morganite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "148b1566da33ad4d56629df04cf8f69d662abee0778ec5317d70b275ddbe6cdd",
+      "size": 424,
+      "source": "data/colorschemes/python-morganite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-night-owl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "64bbdb7e99d699e07e4aacbec9c92db49c2f8d461f72d70b96f636fa0d9fdca9",
+      "size": 424,
+      "source": "data/colorschemes/python-night-owl.json"
+    },
+    {
+      "destination": "data/colorschemes/python-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6edb33f75b16f06d585bbfe9ab630e3b8e5b6ab53b151eb9878c50b2788bf360",
+      "size": 424,
+      "source": "data/colorschemes/python-nord.json"
+    },
+    {
+      "destination": "data/colorschemes/python-obsidian.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a0f03183e773552f7bd3e8c4fe7f9cd3af77e626690f9d5995b872b370076b69",
+      "size": 424,
+      "source": "data/colorschemes/python-obsidian.json"
+    },
+    {
+      "destination": "data/colorschemes/python-one-dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "94ffcaaff4939c8170d28b0373b018a7dcb51a02c66c513bd9a266496a3899f3",
+      "size": 424,
+      "source": "data/colorschemes/python-one-dark.json"
+    },
+    {
+      "destination": "data/colorschemes/python-onyx.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d8fad7948e8767be70f999d0364dfd80c8025b02c9a890174359303ff23eeb30",
+      "size": 424,
+      "source": "data/colorschemes/python-onyx.json"
+    },
+    {
+      "destination": "data/colorschemes/python-opal.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e9f3647c9bd8ff1e887054aa59e81d6de7aa28b2fa24c4f8d702fde5f6bb114",
+      "size": 424,
+      "source": "data/colorschemes/python-opal.json"
+    },
+    {
+      "destination": "data/colorschemes/python-palenight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e8c72bf862efec52342a1b66f76b600acda167151c7c6a80afc330b43ab93638",
+      "size": 424,
+      "source": "data/colorschemes/python-palenight.json"
+    },
+    {
+      "destination": "data/colorschemes/python-panda.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c9d82472c164f4e07457e129fb1a3b94aa6d5a9ddd36c608a88dfdb79bf0b31",
+      "size": 424,
+      "source": "data/colorschemes/python-panda.json"
+    },
+    {
+      "destination": "data/colorschemes/python-papercolor-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7fa302a44353f24c8d280ac3d1cce5c6fad11ab5088f3b2761c492befe5ae2c6",
+      "size": 425,
+      "source": "data/colorschemes/python-papercolor-light.json"
+    },
+    {
+      "destination": "data/colorschemes/python-pearl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "66987154994c41b3c7c54dbe7849995db7671e73a62c9eaa46198ba03e62d0ed",
+      "size": 425,
+      "source": "data/colorschemes/python-pearl.json"
+    },
+    {
+      "destination": "data/colorschemes/python-peridot.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f2b0567e386708880c7d20c6d06126314e3bc7cdd488d823008135ec74033230",
+      "size": 424,
+      "source": "data/colorschemes/python-peridot.json"
+    },
+    {
+      "destination": "data/colorschemes/python-platinum.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "64173c48b8f51495f8c45feac2c77a1a7f50af22d4dc90c0190447996f290926",
+      "size": 424,
+      "source": "data/colorschemes/python-platinum.json"
+    },
+    {
+      "destination": "data/colorschemes/python-poimandres.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "70383bc4ac7cd342915eaddd47bee39e52f9fb0b2b7d112759a91085fc940cc6",
+      "size": 424,
+      "source": "data/colorschemes/python-poimandres.json"
+    },
+    {
+      "destination": "data/colorschemes/python-pyrite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c52dfdbc2e8010d5df88cbf207ce3f3b34c5585470ff9e209307658156714498",
+      "size": 424,
+      "source": "data/colorschemes/python-pyrite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-quartz.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6953a063dc1078bdea54ac4a25c2705b8db283740f5f32b2c8e4be4591952cff",
+      "size": 424,
+      "source": "data/colorschemes/python-quartz.json"
+    },
+    {
+      "destination": "data/colorschemes/python-rhodochrosite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bfd84fbdb8bc1219acf8c8c3c6c59f45e0ab5a67882eed4575a2622d9e5b34ef",
+      "size": 424,
+      "source": "data/colorschemes/python-rhodochrosite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-rhodonite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f06fc966f315c7ad305a159a77f89798ae7410a0d36c2d4b3571291aae304ead",
+      "size": 424,
+      "source": "data/colorschemes/python-rhodonite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-rose-pine-dawn.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "165fc8dbc19fea7bd6a07acfacebd07f773e0ca6ae3a0530fb0bb6709e59bc24",
+      "size": 425,
+      "source": "data/colorschemes/python-rose-pine-dawn.json"
+    },
+    {
+      "destination": "data/colorschemes/python-rose-pine-moon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1c9be507e9c1332a18e389db79c449245483d7dc829cf7916fbee41afd6602d6",
+      "size": 424,
+      "source": "data/colorschemes/python-rose-pine-moon.json"
+    },
+    {
+      "destination": "data/colorschemes/python-rose-pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d89a195258ced55474857f6b11e3c3321a98f8ada653547c222e28044f34f3a",
+      "size": 424,
+      "source": "data/colorschemes/python-rose-pine.json"
+    },
+    {
+      "destination": "data/colorschemes/python-ruby.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "71678bd2758142652c6623f094e21d5d71596608bd3cd64c69b4c1f79f0155cb",
+      "size": 424,
+      "source": "data/colorschemes/python-ruby.json"
+    },
+    {
+      "destination": "data/colorschemes/python-sapphire.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "44424acb2677764952c4be88c488089867c899950a20a6c2e3841649fd15d527",
+      "size": 424,
+      "source": "data/colorschemes/python-sapphire.json"
+    },
+    {
+      "destination": "data/colorschemes/python-shades-of-purple.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "00c9ab9531a9baa56f90a91a3536a0f6548dfe05ed7b210c32d543ad7e632f3a",
+      "size": 424,
+      "source": "data/colorschemes/python-shades-of-purple.json"
+    },
+    {
+      "destination": "data/colorschemes/python-solarized.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "10ec8bd08952743608dca5fe364039ac6287cf48602817253904af302ffe7b78",
+      "size": 424,
+      "source": "data/colorschemes/python-solarized.json"
+    },
+    {
+      "destination": "data/colorschemes/python-sphene.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9ef06f02ae7dafcf8867b6d1998962f1978d6c82e572ed1fb10ecf89ac8d35ae",
+      "size": 424,
+      "source": "data/colorschemes/python-sphene.json"
+    },
+    {
+      "destination": "data/colorschemes/python-spinel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "33b0981f74cc87bc5ad4c22e40ff51c21eac3de6a2634b6a3d9b722ed57a6296",
+      "size": 424,
+      "source": "data/colorschemes/python-spinel.json"
+    },
+    {
+      "destination": "data/colorschemes/python-sugilite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dea9bf76782fa64896c2648d8dfe2cbfee344534436f70d59129c426a3e3c00a",
+      "size": 424,
+      "source": "data/colorschemes/python-sugilite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-sunburst.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c63b516e74a2f88adc4149e2a7188fb136851e707f1d9c8afabcb4d4d3e11904",
+      "size": 424,
+      "source": "data/colorschemes/python-sunburst.json"
+    },
+    {
+      "destination": "data/colorschemes/python-sunstone.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "22532a0f3a2ac4f58133bf1ebe1455da574dccf56daa0ce10026a776bf1d885b",
+      "size": 424,
+      "source": "data/colorschemes/python-sunstone.json"
+    },
+    {
+      "destination": "data/colorschemes/python-synthwave-84.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ffa1e8338adb58d4d87dfda5f37d448ed24ab6b50f8d39ac7ce7cd29ddce2b3",
+      "size": 424,
+      "source": "data/colorschemes/python-synthwave-84.json"
+    },
+    {
+      "destination": "data/colorschemes/python-tanzanite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cef3b76036abc365938ecd4f871f8fa270ffb479a6d6a621321a77b61e8f5971",
+      "size": 424,
+      "source": "data/colorschemes/python-tanzanite.json"
+    },
+    {
+      "destination": "data/colorschemes/python-titanium.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30900880dd1e445ed404052e847b709944ef3dc76b57f344cd9217fba0b30363",
+      "size": 424,
+      "source": "data/colorschemes/python-titanium.json"
+    },
+    {
+      "destination": "data/colorschemes/python-tokyo-storm.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2df5c049e7735a82f51f0a4f52e480ccccc3c567bc56503a262f01a46f631d7c",
+      "size": 424,
+      "source": "data/colorschemes/python-tokyo-storm.json"
+    },
+    {
+      "destination": "data/colorschemes/python-tokyo.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc404218fa8e17b54252866959a9ab8ee71390662908855c6693372afcf4dee7",
+      "size": 424,
+      "source": "data/colorschemes/python-tokyo.json"
+    },
+    {
+      "destination": "data/colorschemes/python-topaz.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "58071063633844448f5a4b470cc1eb8f05ef23a0617b40eac72061238c7a24cb",
+      "size": 424,
+      "source": "data/colorschemes/python-topaz.json"
+    },
+    {
+      "destination": "data/colorschemes/python-tourmaline.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c83597593595fd57ae8dea89009439bf9485d2d1ebc57e319ccb6705c8cadb30",
+      "size": 424,
+      "source": "data/colorschemes/python-tourmaline.json"
+    },
+    {
+      "destination": "data/colorschemes/python-turquoise.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f01f8276361be401b51467a4ca8daccdd39587eb5e7422dac3c505fca4b835c4",
+      "size": 424,
+      "source": "data/colorschemes/python-turquoise.json"
+    },
+    {
+      "destination": "data/colorschemes/python-vesper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12433bc956f19190663fabcea31748be612f050a33672043a81b526effe4a239",
+      "size": 424,
+      "source": "data/colorschemes/python-vesper.json"
+    },
+    {
+      "destination": "data/colorschemes/python-zircon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "34b27353f2b9b58965e71dfc279750f592d6e6eaedbb6d33e02dd418295468cc",
+      "size": 424,
+      "source": "data/colorschemes/python-zircon.json"
+    },
+    {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
       "sha256": "70443ac7a2cda4056be58b149cc30226dbcca05ab03dafc511111b8b2c7d54d6",
       "size": 371845,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/python-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b83e2b299e648325eabb3470d5c795c4222843b4e64897d26c4f5a240a115e81",
+      "size": 225,
+      "source": "data/presets/python-default.json"
     },
     {
       "destination": "data/upstream/contrib-overrides.json",
@@ -51,19 +811,27 @@
       "source": "data/upstream/contrib-overrides.json"
     },
     {
+      "destination": "data/upstream/contributions.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ac29a43d7b4914f726e887f37efd9c253e4731527164578407a02be2829d2b9",
+      "size": 12638,
+      "source": "data/upstream/contributions.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a97740c64892346129b24446ee1cbd3485ab5062f7da2477ef3f26c6ee414b1d",
-      "size": 35820,
+      "sha256": "ca8387eeed0d61ce32c57d7309741a2273349f42967205dcbef9c308898ff7c0",
+      "size": 38048,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "32d82ede0372eb1660ce93f495d9c6de34188e4ed0aba5144fe766a54e355932",
-      "size": 2095,
+      "sha256": "5b82ff6a54df50249b99dc560ef4bba570fdea30781e8101a6f50b15a5e50c5a",
+      "size": 2438,
       "source": "item.toml"
     },
     {
@@ -1003,6 +1771,774 @@
       "source": "qml/assets/sounds/tutorial/tip_guide.wav"
     },
     {
+      "destination": "qml/assets/themes/Alexandrite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "615aff4e036a9e37bbf56d7bd7be60e73ea5501c5694650b32755ceeeca38cc7",
+      "size": 623,
+      "source": "qml/assets/themes/Alexandrite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Amber.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8d407fdef66b4da66758b15d9bbf4246163fa22cde55bdee61420c5a9836512a",
+      "size": 617,
+      "source": "qml/assets/themes/Amber.json"
+    },
+    {
+      "destination": "qml/assets/themes/Amethyst.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4d2f0dd9442b5291443a68433ebe40445c58b9a2fbe5548e2095408aa85c8c39",
+      "size": 620,
+      "source": "qml/assets/themes/Amethyst.json"
+    },
+    {
+      "destination": "qml/assets/themes/Ametrine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a47ea2cc4e60b7350d306a507436e72b95dd5497e5fcb622c69033f390c57b9",
+      "size": 620,
+      "source": "qml/assets/themes/Ametrine.json"
+    },
+    {
+      "destination": "qml/assets/themes/Andromeda.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bd04531c99434895ce44fe1b89c7240d704883ed3efdf430b5d56410aceb5e73",
+      "size": 595,
+      "source": "qml/assets/themes/Andromeda.json"
+    },
+    {
+      "destination": "qml/assets/themes/Aquamarine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3214bdf5412d097b5f12ea4d8a5bdb0d63db2a7f79c6eef7c9552acf963b27c4",
+      "size": 622,
+      "source": "qml/assets/themes/Aquamarine.json"
+    },
+    {
+      "destination": "qml/assets/themes/Aventurine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "64c8461a8b2bf52ffbcf3923ee5eda090c12487571c56b918538925666d20fee",
+      "size": 622,
+      "source": "qml/assets/themes/Aventurine.json"
+    },
+    {
+      "destination": "qml/assets/themes/Ayu Dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fd7a2f976941bb52e5d7db67f4410617fa1b391306bd569733b75676351861d0",
+      "size": 594,
+      "source": "qml/assets/themes/Ayu Dark.json"
+    },
+    {
+      "destination": "qml/assets/themes/Ayu Mirage.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d7b0238e1917882247cd24e65a9269171a8c65d23a4fb19594b5f9673b9eba2c",
+      "size": 596,
+      "source": "qml/assets/themes/Ayu Mirage.json"
+    },
+    {
+      "destination": "qml/assets/themes/Benitoite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6107c5d9ae6fca406f8099085d640b018974251cb3c3e74200aadfc3811a4a1f",
+      "size": 621,
+      "source": "qml/assets/themes/Benitoite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Beryl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "23cb8e49536c862a7f0996cd72cce6c07956069241a0c63bc6c2a5f0d3d5368b",
+      "size": 617,
+      "source": "qml/assets/themes/Beryl.json"
+    },
+    {
+      "destination": "qml/assets/themes/Bloodstone.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "43e53b59dcc9a34152b8f587d40f0460c0c3027c703505a4f9391a0f2b0d5692",
+      "size": 622,
+      "source": "qml/assets/themes/Bloodstone.json"
+    },
+    {
+      "destination": "qml/assets/themes/Bronze.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "acf086d56d482dcc273c29511fd4e9a6fb066a68f411a7fe72f2893e50300bec",
+      "size": 618,
+      "source": "qml/assets/themes/Bronze.json"
+    },
+    {
+      "destination": "qml/assets/themes/Carbonfox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f0006960d5e0c9889467b7a61668c91255b77b93664847e0c9d765efb932132",
+      "size": 595,
+      "source": "qml/assets/themes/Carbonfox.json"
+    },
+    {
+      "destination": "qml/assets/themes/Carnelian.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7a6bd96f9b592925cac5920709345161775756038c8d1402903c39a23d2ba76a",
+      "size": 621,
+      "source": "qml/assets/themes/Carnelian.json"
+    },
+    {
+      "destination": "qml/assets/themes/Charoite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f56137d66a1cd247899cee39bc00df1f7f9ef6dfd8615a9bcf7302433b01e990",
+      "size": 620,
+      "source": "qml/assets/themes/Charoite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Chrysocolla.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42e1bd99a983c5c7921fa8f3af2eb3c1d22242f4f3d9f370fea49372116d51cb",
+      "size": 623,
+      "source": "qml/assets/themes/Chrysocolla.json"
+    },
+    {
+      "destination": "qml/assets/themes/Citrine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "94928e40d7f5120c343f39c9065da3985bcbd24cd8c004e776cf09e1b90295ff",
+      "size": 619,
+      "source": "qml/assets/themes/Citrine.json"
+    },
+    {
+      "destination": "qml/assets/themes/Cobalt2.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce4841d703535aef4cd0b75858257e3809fed695faf590a38818d3a2857d4528",
+      "size": 593,
+      "source": "qml/assets/themes/Cobalt2.json"
+    },
+    {
+      "destination": "qml/assets/themes/Copper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d8fbbb7968fb5c1b98ae00804aa0640bf5fe542c77ee422e21bfff610a479e48",
+      "size": 618,
+      "source": "qml/assets/themes/Copper.json"
+    },
+    {
+      "destination": "qml/assets/themes/Coral.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4598d9ddf8910153b03c18504b2cd16d14ce6acf9c2eb84b079c6646c8e2dcdb",
+      "size": 617,
+      "source": "qml/assets/themes/Coral.json"
+    },
+    {
+      "destination": "qml/assets/themes/Cyberpunk.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "22e7200b69320b1ed4946a4c592e55a3c7eaea006f429e7327ef84679cc14a68",
+      "size": 595,
+      "source": "qml/assets/themes/Cyberpunk.json"
+    },
+    {
+      "destination": "qml/assets/themes/Dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2d8553ef6f7bcab353292b46db8bb3fe338f9330adce0ed98ad862e58c902fcd",
+      "size": 593,
+      "source": "qml/assets/themes/Dracula.json"
+    },
+    {
+      "destination": "qml/assets/themes/DustFox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2cd73e20f6f1abcb4340b68e74ff2802c5d9b536e2548701f1e7e79c239cc39c",
+      "size": 593,
+      "source": "qml/assets/themes/DustFox.json"
+    },
+    {
+      "destination": "qml/assets/themes/Emerald.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e4a39aefee2656e8eee835169b66993b24594664b93c2adc5b3a9a3c3e41381c",
+      "size": 619,
+      "source": "qml/assets/themes/Emerald.json"
+    },
+    {
+      "destination": "qml/assets/themes/Espresso.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb82350dc0989a790627368b5f7e53b87563437320073dd73b43cf122ece2001",
+      "size": 594,
+      "source": "qml/assets/themes/Espresso.json"
+    },
+    {
+      "destination": "qml/assets/themes/Everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "07970f5358325ecdf478fb7469ff2d30fd34ee01db63dc93494e9675005607c3",
+      "size": 596,
+      "source": "qml/assets/themes/Everforest.json"
+    },
+    {
+      "destination": "qml/assets/themes/Flexoki Dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d8cbef9eb6cb75283a76e42b4d4ee359706b331aeebbcd465d036453af0635e",
+      "size": 598,
+      "source": "qml/assets/themes/Flexoki Dark.json"
+    },
+    {
+      "destination": "qml/assets/themes/Flexoki Light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3ed4f6ea0611495a0c73e93acc46aa5a1bdf2fe5e054e7daf009f26f19be2676",
+      "size": 599,
+      "source": "qml/assets/themes/Flexoki Light.json"
+    },
+    {
+      "destination": "qml/assets/themes/Frappe.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9e0d317453a176f1487f72f27095b7a5c4c5e0a96576fe64976ab1aba1fbbd85",
+      "size": 592,
+      "source": "qml/assets/themes/Frappe.json"
+    },
+    {
+      "destination": "qml/assets/themes/Garnet.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ac35aad7a0609c967e29466157207e3d066a33a4d4cdfafc87b762152fd3df60",
+      "size": 618,
+      "source": "qml/assets/themes/Garnet.json"
+    },
+    {
+      "destination": "qml/assets/themes/GitHub Dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f774cbcd9411251a9f7839c759bf5faf3d68b83b52b4e228a9b6647e2b98d4bc",
+      "size": 597,
+      "source": "qml/assets/themes/GitHub Dark.json"
+    },
+    {
+      "destination": "qml/assets/themes/GitHub Light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c02f9000f128b65a454477aa0304b61f53aa38d559558c285618ac3cdcb3922a",
+      "size": 598,
+      "source": "qml/assets/themes/GitHub Light.json"
+    },
+    {
+      "destination": "qml/assets/themes/Gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92ae4f02cb3d12b56d6ae64e2c4f12809bf895f165af7da1cdefc6f5e0c8b080",
+      "size": 593,
+      "source": "qml/assets/themes/Gruvbox.json"
+    },
+    {
+      "destination": "qml/assets/themes/Heliodor.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "260a06c13b3c1b54c55eaac47a7e80bfd6e468cac685614b69904e79176acd68",
+      "size": 620,
+      "source": "qml/assets/themes/Heliodor.json"
+    },
+    {
+      "destination": "qml/assets/themes/Hematite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af8e1101e3fa544b2df09ffbd22981b8e9fd7f9792d1e16316df22b1f796c58b",
+      "size": 620,
+      "source": "qml/assets/themes/Hematite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Horizon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b3474b476ea55ab30dc7d40b8d1f68d0189f92f8a24a1e39aada9080c9bac2b8",
+      "size": 593,
+      "source": "qml/assets/themes/Horizon.json"
+    },
+    {
+      "destination": "qml/assets/themes/Iolite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "902bb2d13bec95ebe4ac5de5959cc1fff248370ba9c30706654b81b2962c5fb0",
+      "size": 618,
+      "source": "qml/assets/themes/Iolite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Jade.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "88cd00891ac672e06f2f9d319e3f41fecd67007f69ca45035916ded4434cc68f",
+      "size": 616,
+      "source": "qml/assets/themes/Jade.json"
+    },
+    {
+      "destination": "qml/assets/themes/Jasper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a0d45fcbffe2eb8041daa27dceb399357190961a8ea2ea44a7352ea854b198b7",
+      "size": 618,
+      "source": "qml/assets/themes/Jasper.json"
+    },
+    {
+      "destination": "qml/assets/themes/Kanagawa Dragon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "afce04d2fe12c9e4caf976283d0bf71c17dea414d143ea0094ce361b42d2dc97",
+      "size": 601,
+      "source": "qml/assets/themes/Kanagawa Dragon.json"
+    },
+    {
+      "destination": "qml/assets/themes/Kanagawa.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b5375f1f4a65870bbd64c99964c8ca7d392c8130aff6e2afa7595dff9870dc78",
+      "size": 594,
+      "source": "qml/assets/themes/Kanagawa.json"
+    },
+    {
+      "destination": "qml/assets/themes/Kunzite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a9d35d7f1dcd4365360b507b4363224325d1addd6e58c7ccb9dab7dfb50aa5d7",
+      "size": 619,
+      "source": "qml/assets/themes/Kunzite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Lapis.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12ce12ee0b0bf177d613b0644b4630fd53a789ac11906095250a1ca034b48b58",
+      "size": 617,
+      "source": "qml/assets/themes/Lapis.json"
+    },
+    {
+      "destination": "qml/assets/themes/Larimar.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "32d230b7337b6fa40706ff3fc9a54fc257645ca5887df5161c782f1970aa81a1",
+      "size": 619,
+      "source": "qml/assets/themes/Larimar.json"
+    },
+    {
+      "destination": "qml/assets/themes/Latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "463e0b5b886c20303a9b8234b1e1a560e6212328a8e0281f780a33c4f0527903",
+      "size": 591,
+      "source": "qml/assets/themes/Latte.json"
+    },
+    {
+      "destination": "qml/assets/themes/Macchiato.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4a3eeefb18fed16e6949d8e2ee21ba6bf0fddced922425b55c44dad507f84d2b",
+      "size": 595,
+      "source": "qml/assets/themes/Macchiato.json"
+    },
+    {
+      "destination": "qml/assets/themes/Malachite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "48474a2234d893491ca9fd426f621c45fb2039f1e8a2ca7b19b5a2463047571c",
+      "size": 621,
+      "source": "qml/assets/themes/Malachite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Mariana.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a4b73caa27fffbed1231c0becb8eb02baede24e50e9042728e368822a7742aff",
+      "size": 593,
+      "source": "qml/assets/themes/Mariana.json"
+    },
+    {
+      "destination": "qml/assets/themes/Material Darker.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4a245f68af68e7e00712482a4a204597a20b737ed5c1829e1a4e31874548c915",
+      "size": 601,
+      "source": "qml/assets/themes/Material Darker.json"
+    },
+    {
+      "destination": "qml/assets/themes/Material Ocean.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "356d673a76503c58198a679e7dd555b0ee630c7a21a044d8ae5587d9833917e2",
+      "size": 600,
+      "source": "qml/assets/themes/Material Ocean.json"
+    },
+    {
+      "destination": "qml/assets/themes/Matugen.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6c0eb5872c5f88ba2eb12f6f6f973015d4df805ff5de34846b1b81fc84449722",
+      "size": 45,
+      "source": "qml/assets/themes/Matugen.json"
+    },
+    {
+      "destination": "qml/assets/themes/Mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c76ff65a37fd9a2392324742ebca1ed45e7a318852ddd9da1aa5645ed5c8e20d",
+      "size": 591,
+      "source": "qml/assets/themes/Mocha.json"
+    },
+    {
+      "destination": "qml/assets/themes/Monokai.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "545fb4ec42c93bbf59c6b2dd82325f134fcf59e3300891676e0a2040bb664d65",
+      "size": 593,
+      "source": "qml/assets/themes/Monokai.json"
+    },
+    {
+      "destination": "qml/assets/themes/Moonstone.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7db31aeadc53779b43098af23d21824cb2f19117e9b4e697c7dcee6f68d6750d",
+      "size": 621,
+      "source": "qml/assets/themes/Moonstone.json"
+    },
+    {
+      "destination": "qml/assets/themes/Morganite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ddb8242365f19cbfbad2746c5908d12e9a3bbf9f2d8a3284d3d0daa6a5585629",
+      "size": 621,
+      "source": "qml/assets/themes/Morganite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Night Owl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9f9d2d0b0cfcd866b5ff427990dc9ec663b94d3db27d58ca4fd7cc5081cff8d6",
+      "size": 595,
+      "source": "qml/assets/themes/Night Owl.json"
+    },
+    {
+      "destination": "qml/assets/themes/Nightfox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "source": "qml/assets/themes/Nightfox.json"
+    },
+    {
+      "destination": "qml/assets/themes/Nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "531c6e545e24c82cd73f6ecd8b9d9816402e1c3bb05292ab607e780c44a7c3d9",
+      "size": 590,
+      "source": "qml/assets/themes/Nord.json"
+    },
+    {
+      "destination": "qml/assets/themes/Obsidian.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "10956084bdaf45d29dfc9a2448ed417c0aeb7c26da268cb1ae622b7089eaa524",
+      "size": 620,
+      "source": "qml/assets/themes/Obsidian.json"
+    },
+    {
+      "destination": "qml/assets/themes/One Dark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "efdf2cb8b0ca1f11dc1cc055bdae26f0d8f727808f4600cc4e6c9acc036a2fea",
+      "size": 594,
+      "source": "qml/assets/themes/One Dark.json"
+    },
+    {
+      "destination": "qml/assets/themes/Onyx.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b5322481be8cffa2df9c749ee11e96d4fe632e9c0fdcc79013c2593371b96fa",
+      "size": 616,
+      "source": "qml/assets/themes/Onyx.json"
+    },
+    {
+      "destination": "qml/assets/themes/Opal.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42ce63a9c6187dcd1809aa6c2af035946837a811833c1a5be97ec001a2653982",
+      "size": 616,
+      "source": "qml/assets/themes/Opal.json"
+    },
+    {
+      "destination": "qml/assets/themes/Palenight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8abb9a60334b8714ee50349e9569b2d9a6cb154af371a1a65e8bc0e1ab2b128b",
+      "size": 595,
+      "source": "qml/assets/themes/Palenight.json"
+    },
+    {
+      "destination": "qml/assets/themes/Panda.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "41cc0167fb380a46aa426ee52e6fc0343ca1c9b644ef16df0d9a20a1dceefacc",
+      "size": 591,
+      "source": "qml/assets/themes/Panda.json"
+    },
+    {
+      "destination": "qml/assets/themes/PaperColor Light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8c1582ccf6f58fdf3b3a52249884b2a96f45ced39d0d6f3d72e47400be74b7fd",
+      "size": 602,
+      "source": "qml/assets/themes/PaperColor Light.json"
+    },
+    {
+      "destination": "qml/assets/themes/Pearl.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "86b97e0088355518b1a6e3afa3eaf2496bf291c89da4586b32ce650bfb78f18c",
+      "size": 617,
+      "source": "qml/assets/themes/Pearl.json"
+    },
+    {
+      "destination": "qml/assets/themes/Peridot.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e7ca22bef09586bccfbc3feeb8fccac0c5500f9847b5dd830592407286573a6",
+      "size": 619,
+      "source": "qml/assets/themes/Peridot.json"
+    },
+    {
+      "destination": "qml/assets/themes/Platinum.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6752af3cade99a8a15dee3b7971d58dcf06b02bd6244a306a9f1895f45fef3dd",
+      "size": 620,
+      "source": "qml/assets/themes/Platinum.json"
+    },
+    {
+      "destination": "qml/assets/themes/Poimandres.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "679b4fc8e2dbc427e2699c432702ac62f648cb4ea9fb35d46b661296e1f14bc0",
+      "size": 596,
+      "source": "qml/assets/themes/Poimandres.json"
+    },
+    {
+      "destination": "qml/assets/themes/Pyrite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f96dfa3d0b8558c7c5ecf871eb4a36857b9ff35c194be8e72909d514180520ec",
+      "size": 618,
+      "source": "qml/assets/themes/Pyrite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Quartz.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "01db0576728b16ac672d3c97198ef4a20199e0d3f6a8d8a52fb0921a0e4853de",
+      "size": 618,
+      "source": "qml/assets/themes/Quartz.json"
+    },
+    {
+      "destination": "qml/assets/themes/Rhodochrosite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c12f65e9e4c39005b858ae9a57f0e5a7a95f969b14dd2fc55bfc2ad1eda96b8f",
+      "size": 625,
+      "source": "qml/assets/themes/Rhodochrosite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Rhodonite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12156204bc9de1cfd769d8e01fbe4dc0bd6f2f7446a37588fb02bca712397dda",
+      "size": 621,
+      "source": "qml/assets/themes/Rhodonite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Rose Pine Dawn.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9ffe29ba752b1aff277146860e087a8474dc51b6ae8da6e624465bbb785bcc44",
+      "size": 600,
+      "source": "qml/assets/themes/Rose Pine Dawn.json"
+    },
+    {
+      "destination": "qml/assets/themes/Rose Pine Moon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "65b0b0b6c55eed4c138eba7d1fad832cf7cb6a3edcc675c3d22a96dfcd4ec92f",
+      "size": 600,
+      "source": "qml/assets/themes/Rose Pine Moon.json"
+    },
+    {
+      "destination": "qml/assets/themes/Rose Pine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "778d59f2fec3cdecd51dde042e3bf2656ae0bca5de5544138ce4b4743e8faf66",
+      "size": 595,
+      "source": "qml/assets/themes/Rose Pine.json"
+    },
+    {
+      "destination": "qml/assets/themes/Ruby.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9cdd07e8029d50c562b6877e55f6b29fc5923676b37e7ca79113efe920e2cbe0",
+      "size": 616,
+      "source": "qml/assets/themes/Ruby.json"
+    },
+    {
+      "destination": "qml/assets/themes/Sapphire.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "970e4cfb1a487ef4074f207617ea1ebe11d3096012abbff3f66777e6cd5c7578",
+      "size": 620,
+      "source": "qml/assets/themes/Sapphire.json"
+    },
+    {
+      "destination": "qml/assets/themes/Shades of Purple.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d3dbbe034f0f67df294560ca2229c2b2addeb9f719caa7832fcaa1dbe02d102",
+      "size": 602,
+      "source": "qml/assets/themes/Shades of Purple.json"
+    },
+    {
+      "destination": "qml/assets/themes/Solarized.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af782e5532e009c8244437a1678f0177930cb19a10554e71c8028821272c38ff",
+      "size": 595,
+      "source": "qml/assets/themes/Solarized.json"
+    },
+    {
+      "destination": "qml/assets/themes/Sphene.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fea03ec4a04eed3cb4e58a476779a175d7fe2845cc09dd1cd82d03a6d1ca93f0",
+      "size": 618,
+      "source": "qml/assets/themes/Sphene.json"
+    },
+    {
+      "destination": "qml/assets/themes/Spinel.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bbebbaad568d2028beb7b6567d0278e7b691e62f775d43ae4f5fbfaca070014e",
+      "size": 618,
+      "source": "qml/assets/themes/Spinel.json"
+    },
+    {
+      "destination": "qml/assets/themes/Sugilite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d5fa96ac861dca2d47185de818de6b0be505a95733e010eed3d753a14a6e91f9",
+      "size": 620,
+      "source": "qml/assets/themes/Sugilite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Sunburst.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "86fa75ba0c05dafb61a3affaab6003cea445259d55c94a67e8c9b7a603612c87",
+      "size": 620,
+      "source": "qml/assets/themes/Sunburst.json"
+    },
+    {
+      "destination": "qml/assets/themes/Sunstone.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "97ee740e0beafca79ce58e4a9ce59ed424911d083437498cf509743607faeba3",
+      "size": 620,
+      "source": "qml/assets/themes/Sunstone.json"
+    },
+    {
+      "destination": "qml/assets/themes/SynthWave '84.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3678e6b587ac354125c008b045a3fefe4b4b18771711fab8ccc6ee187c555fd2",
+      "size": 599,
+      "source": "qml/assets/themes/SynthWave '84.json"
+    },
+    {
+      "destination": "qml/assets/themes/Tanzanite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "01d013992993b2deb5a1972109bdb8c9739aedb95d8fceaf858393d8c9ce51cf",
+      "size": 621,
+      "source": "qml/assets/themes/Tanzanite.json"
+    },
+    {
+      "destination": "qml/assets/themes/Titanium.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d9e29d787fb0b321faf7f3408e714e3e7f7328c59c1e2ef371a41ca353f4dfef",
+      "size": 620,
+      "source": "qml/assets/themes/Titanium.json"
+    },
+    {
+      "destination": "qml/assets/themes/Tokyo Storm.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fad676ffbce80da8f8fd4a921a8de98966d0c63396b60438fd54bc36526a3272",
+      "size": 597,
+      "source": "qml/assets/themes/Tokyo Storm.json"
+    },
+    {
+      "destination": "qml/assets/themes/Tokyo.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "549c8262aafdf640e519e6d14da71841e2cbb805769d92fed90b3f08a6de49fd",
+      "size": 591,
+      "source": "qml/assets/themes/Tokyo.json"
+    },
+    {
+      "destination": "qml/assets/themes/Topaz.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1bd777ff7ee6ba0ab59ff345522bc45d1388765c46da626f6e166d8a1c147c3c",
+      "size": 617,
+      "source": "qml/assets/themes/Topaz.json"
+    },
+    {
+      "destination": "qml/assets/themes/Tourmaline.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "efb5dacd9a22b0eec6958f1426e1de0c23c63886e4c93cb00e5475496b159ffb",
+      "size": 622,
+      "source": "qml/assets/themes/Tourmaline.json"
+    },
+    {
+      "destination": "qml/assets/themes/Turquoise.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f470a963793c628f6f2cade769cfd8f4f7cc1b0712197dd2dbc7acbb9d92b70",
+      "size": 621,
+      "source": "qml/assets/themes/Turquoise.json"
+    },
+    {
+      "destination": "qml/assets/themes/Vesper.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c99acc5885fa7eb7bbb374586cb59d5c94260820d96fa31cb1cceeff43ed7a2",
+      "size": 592,
+      "source": "qml/assets/themes/Vesper.json"
+    },
+    {
+      "destination": "qml/assets/themes/Zircon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "517ed086caa1e264b5b909aa923a9fdb6fab35fb1994d29a4e264a9b601a7acc",
+      "size": 618,
+      "source": "qml/assets/themes/Zircon.json"
+    },
+    {
       "destination": "qml/assets/tutorial.json",
       "install": true,
       "mode": "0755",
@@ -1257,6 +2793,70 @@
       "sha256": "8f8e1177a4c4b350d1f85b3640a6a64af83000c06ceb0d3f26c1a2ce89f0d0ea",
       "size": 49956,
       "source": "qml/calendar/CalendarPopup.qml"
+    },
+    {
+      "destination": "qml/components/notification/python-notifications/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "413914ed53656ce1ece581970cb526f711e869b9e5d801d125e0f6217a5a4413",
+      "size": 3089,
+      "source": "qml/components/notification/python-notifications/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/python-notifications/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a1b49ba953e39d6f850b4482b21a6fb597e12872d2f403f9e12ef46d7d3d9677",
+      "size": 180,
+      "source": "qml/components/notification/python-notifications/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/python-osd/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d538c56bff97b23d6dd62c157b79734fce238fd5876808ae9a532c2fd70c75be",
+      "size": 2105,
+      "source": "qml/components/osd/python-osd/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/python-osd/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3f7f6861379d0c5957aed4972d37d6edebfafe168ba3abc138abd3521504942b",
+      "size": 166,
+      "source": "qml/components/osd/python-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/polkit/python-polkit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d224c6421998e8c1980d7e0ae9de382e01773ff3eefa5b8545a226562baaac6f",
+      "size": 714,
+      "source": "qml/components/polkit/python-polkit/Main.qml"
+    },
+    {
+      "destination": "qml/components/polkit/python-polkit/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "56e7c6e2bc3bb24f0353e4d4a95b002842000fcb030dc3c2dfa1880ec292f267",
+      "size": 154,
+      "source": "qml/components/polkit/python-polkit/component.toml"
+    },
+    {
+      "destination": "qml/components/sidebar/python-syspanel/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe8ffad890280bdac39b46d4731fbe59e0118310eb9216116ab9d8623f3b8030",
+      "size": 1687,
+      "source": "qml/components/sidebar/python-syspanel/Main.qml"
+    },
+    {
+      "destination": "qml/components/sidebar/python-syspanel/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6fdbbe24377f7d9dc0d918b38c614fc20358ed1a6e336185dc786e17d4297b31",
+      "size": 200,
+      "source": "qml/components/sidebar/python-syspanel/component.toml"
     },
     {
       "destination": "qml/desktop/PythonFaceProvider.qml",
@@ -3190,8 +4790,8 @@
       "destination": "qml/singletons/system/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cfc188ccfb9fa905dc33e76fc1df68a60480b00d7b5da45725709a2edbc520e4",
-      "size": 3357,
+      "sha256": "f332ae13572e15defa3836c1dc915bb564f49c5ea1fae0864f0e28a49a6eb8ce",
+      "size": 4041,
       "source": "qml/singletons/system/Runtime.qml"
     },
     {
@@ -3912,6 +5512,2170 @@
       "launcher": "python"
     },
     "provides": {
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0b090e",
+              "mOnPrimary": "#0b090e",
+              "mOnSecondary": "#0b090e",
+              "mOnSurface": "#f2f0f8",
+              "mOnSurfaceVariant": "#c1bbd9",
+              "mOnTertiary": "#0b090e",
+              "mOutline": "#7c6f9a",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0b090e",
+              "mSurface": "#16131c",
+              "mSurfaceVariant": "#292435",
+              "mTertiary": "#f5c2e7"
+            }
+          },
+          "file": "data/colorschemes/python-alexandrite.json",
+          "id": "python-alexandrite",
+          "name": "Alexandrite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0f0904",
+              "mOnPrimary": "#0f0904",
+              "mOnSecondary": "#0f0904",
+              "mOnSurface": "#fdeae0",
+              "mOnSurfaceVariant": "#e0b497",
+              "mOnTertiary": "#0f0904",
+              "mOutline": "#a66432",
+              "mPrimary": "#f38ba8",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0f0904",
+              "mSurface": "#1f1208",
+              "mSurfaceVariant": "#3b2210",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-amber.json",
+          "id": "python-amber",
+          "name": "Amber"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0a050a",
+              "mOnPrimary": "#0a050a",
+              "mOnSecondary": "#0a050a",
+              "mOnSurface": "#f4e8fc",
+              "mOnSurfaceVariant": "#cdbadc",
+              "mOnTertiary": "#0a050a",
+              "mOutline": "#6e4e7b",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0a050a",
+              "mSurface": "#170f1a",
+              "mSurfaceVariant": "#25172b",
+              "mTertiary": "#f5c2e7"
+            }
+          },
+          "file": "data/colorschemes/python-amethyst.json",
+          "id": "python-amethyst",
+          "name": "Amethyst"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0c080c",
+              "mOnPrimary": "#0c080c",
+              "mOnSecondary": "#0c080c",
+              "mOnSurface": "#fcecf8",
+              "mOnSurfaceVariant": "#dcabcf",
+              "mOnTertiary": "#0c080c",
+              "mOutline": "#91608c",
+              "mPrimary": "#b862d9",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0c080c",
+              "mSurface": "#1c121b",
+              "mSurfaceVariant": "#332031",
+              "mTertiary": "#d9a838"
+            }
+          },
+          "file": "data/colorschemes/python-ametrine.json",
+          "id": "python-ametrine",
+          "name": "Ametrine"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff628c",
+              "mOnError": "#14151a",
+              "mOnPrimary": "#14151a",
+              "mOnSecondary": "#14151a",
+              "mOnSurface": "#d5ced9",
+              "mOnSurfaceVariant": "#746f77",
+              "mOnTertiary": "#14151a",
+              "mOutline": "#5a6375",
+              "mPrimary": "#c74ded",
+              "mSecondary": "#00e8c6",
+              "mShadow": "#14151a",
+              "mSurface": "#23262e",
+              "mSurfaceVariant": "#2b303b",
+              "mTertiary": "#f39c12"
+            }
+          },
+          "file": "data/colorschemes/python-andromeda.json",
+          "id": "python-andromeda",
+          "name": "Andromeda"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fab387",
+              "mOnError": "#070d10",
+              "mOnPrimary": "#070d10",
+              "mOnSecondary": "#070d10",
+              "mOnSurface": "#e8f5fb",
+              "mOnSurfaceVariant": "#b3d2e6",
+              "mOnTertiary": "#070d10",
+              "mOutline": "#568ea9",
+              "mPrimary": "#b4befe",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#070d10",
+              "mSurface": "#0f1b21",
+              "mSurfaceVariant": "#1c323d",
+              "mTertiary": "#94e2d5"
+            }
+          },
+          "file": "data/colorschemes/python-aquamarine.json",
+          "id": "python-aquamarine",
+          "name": "Aquamarine"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fab387",
+              "mOnError": "#060c09",
+              "mOnPrimary": "#060c09",
+              "mOnSecondary": "#060c09",
+              "mOnSurface": "#e8fceb",
+              "mOnSurfaceVariant": "#badcb3",
+              "mOnTertiary": "#060c09",
+              "mOutline": "#4e916c",
+              "mPrimary": "#94e2d5",
+              "mSecondary": "#68b8a0",
+              "mShadow": "#060c09",
+              "mSurface": "#0e1a14",
+              "mSurfaceVariant": "#193325",
+              "mTertiary": "#f9e2af"
+            }
+          },
+          "file": "data/colorschemes/python-aventurine.json",
+          "id": "python-aventurine",
+          "name": "Aventurine"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff3333",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#e6e1cf",
+              "mOnSurfaceVariant": "#5c6773",
+              "mOnTertiary": "#000000",
+              "mOutline": "#5c6773",
+              "mPrimary": "#d2a6ff",
+              "mSecondary": "#95e6cb",
+              "mShadow": "#000000",
+              "mSurface": "#0f1419",
+              "mSurfaceVariant": "#14191f",
+              "mTertiary": "#ffb454"
+            }
+          },
+          "file": "data/colorschemes/python-ayu-dark.json",
+          "id": "python-ayu-dark",
+          "name": "Ayu Dark"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff3333",
+              "mOnError": "#141824",
+              "mOnPrimary": "#141824",
+              "mOnSecondary": "#141824",
+              "mOnSurface": "#cbccc6",
+              "mOnSurfaceVariant": "#707a8a",
+              "mOnTertiary": "#141824",
+              "mOutline": "#5c6773",
+              "mPrimary": "#d4bfff",
+              "mSecondary": "#95e6cb",
+              "mShadow": "#141824",
+              "mSurface": "#1f2430",
+              "mSurfaceVariant": "#232834",
+              "mTertiary": "#ffae57"
+            }
+          },
+          "file": "data/colorschemes/python-ayu-mirage.json",
+          "id": "python-ayu-mirage",
+          "name": "Ayu Mirage"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#b4befe",
+              "mOnError": "#040813",
+              "mOnPrimary": "#040813",
+              "mOnSecondary": "#040813",
+              "mOnSurface": "#e6eefe",
+              "mOnSurfaceVariant": "#a0bcfa",
+              "mOnTertiary": "#040813",
+              "mOutline": "#4163c8",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#040813",
+              "mSurface": "#0a1126",
+              "mSurfaceVariant": "#14224d",
+              "mTertiary": "#89b4fa"
+            }
+          },
+          "file": "data/colorschemes/python-benitoite.json",
+          "id": "python-benitoite",
+          "name": "Benitoite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fab387",
+              "mOnError": "#090e0b",
+              "mOnPrimary": "#090e0b",
+              "mOnSecondary": "#090e0b",
+              "mOnSurface": "#eff8f2",
+              "mOnSurfaceVariant": "#b8d7c4",
+              "mOnTertiary": "#090e0b",
+              "mOutline": "#629276",
+              "mPrimary": "#89dceb",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#090e0b",
+              "mSurface": "#121c16",
+              "mSurfaceVariant": "#213328",
+              "mTertiary": "#f9e2af"
+            }
+          },
+          "file": "data/colorschemes/python-beryl.json",
+          "id": "python-beryl",
+          "name": "Beryl"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e64553",
+              "mOnError": "#0a0d0b",
+              "mOnPrimary": "#0a0d0b",
+              "mOnSecondary": "#0a0d0b",
+              "mOnSurface": "#f0f6f2",
+              "mOnSurfaceVariant": "#bacdbf",
+              "mOnTertiary": "#0a0d0b",
+              "mOutline": "#6e8b79",
+              "mPrimary": "#89dceb",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0a0d0b",
+              "mSurface": "#141a16",
+              "mSurfaceVariant": "#253029",
+              "mTertiary": "#f9e2af"
+            }
+          },
+          "file": "data/colorschemes/python-bloodstone.json",
+          "id": "python-bloodstone",
+          "name": "Bloodstone"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0d0a06",
+              "mOnPrimary": "#0d0a06",
+              "mOnSecondary": "#0d0a06",
+              "mOnSurface": "#fcf6eb",
+              "mOnSurfaceVariant": "#dcc8a8",
+              "mOnTertiary": "#0d0a06",
+              "mOutline": "#876c48",
+              "mPrimary": "#f38ba8",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0d0a06",
+              "mSurface": "#1a140d",
+              "mSurfaceVariant": "#2f2417",
+              "mTertiary": "#b88235"
+            }
+          },
+          "file": "data/colorschemes/python-bronze.json",
+          "id": "python-bronze",
+          "name": "Bronze"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ee5396",
+              "mOnError": "#0a0a0a",
+              "mOnPrimary": "#0a0a0a",
+              "mOnSecondary": "#0a0a0a",
+              "mOnSurface": "#f2f4f8",
+              "mOnSurfaceVariant": "#7b8496",
+              "mOnTertiary": "#0a0a0a",
+              "mOutline": "#6f6f6f",
+              "mPrimary": "#be95ff",
+              "mSecondary": "#3ddbd9",
+              "mShadow": "#0a0a0a",
+              "mSurface": "#161616",
+              "mSurfaceVariant": "#262626",
+              "mTertiary": "#33b1ff"
+            }
+          },
+          "file": "data/colorschemes/python-carbonfox.json",
+          "id": "python-carbonfox",
+          "name": "Carbonfox"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0a0402",
+              "mOnPrimary": "#0a0402",
+              "mOnSecondary": "#0a0402",
+              "mOnSurface": "#fce2d6",
+              "mOnSurfaceVariant": "#dca289",
+              "mOnTertiary": "#0a0402",
+              "mOutline": "#8c4524",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0a0402",
+              "mSurface": "#1a0b06",
+              "mSurfaceVariant": "#31160b",
+              "mTertiary": "#eba0ac"
+            }
+          },
+          "file": "data/colorschemes/python-carnelian.json",
+          "id": "python-carnelian",
+          "name": "Carnelian"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#09040f",
+              "mOnPrimary": "#09040f",
+              "mOnSecondary": "#09040f",
+              "mOnSurface": "#f3e6fc",
+              "mOnSurfaceVariant": "#c59be6",
+              "mOnTertiary": "#09040f",
+              "mOutline": "#7841a3",
+              "mPrimary": "#8b3fd9",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#09040f",
+              "mSurface": "#160a21",
+              "mSurfaceVariant": "#2a143d",
+              "mTertiary": "#cba6f7"
+            }
+          },
+          "file": "data/colorschemes/python-charoite.json",
+          "id": "python-charoite",
+          "name": "Charoite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fab387",
+              "mOnError": "#040b0a",
+              "mOnPrimary": "#040b0a",
+              "mOnSecondary": "#040b0a",
+              "mOnSurface": "#e3fcf7",
+              "mOnSurfaceVariant": "#9cdccf",
+              "mOnTertiary": "#040b0a",
+              "mOutline": "#3f9186",
+              "mPrimary": "#89b4fa",
+              "mSecondary": "#2ebfa5",
+              "mShadow": "#040b0a",
+              "mSurface": "#091a18",
+              "mSurfaceVariant": "#13332f",
+              "mTertiary": "#89dceb"
+            }
+          },
+          "file": "data/colorschemes/python-chrysocolla.json",
+          "id": "python-chrysocolla",
+          "name": "Chrysocolla"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0f0e05",
+              "mOnPrimary": "#0f0e05",
+              "mOnSecondary": "#0f0e05",
+              "mOnSurface": "#fdf9e0",
+              "mOnSurfaceVariant": "#e2d79c",
+              "mOnTertiary": "#0f0e05",
+              "mOutline": "#ada047",
+              "mPrimary": "#f38ba8",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0f0e05",
+              "mSurface": "#1f1c0a",
+              "mSurfaceVariant": "#3b3513",
+              "mTertiary": "#f9e2af"
+            }
+          },
+          "file": "data/colorschemes/python-citrine.json",
+          "id": "python-citrine",
+          "name": "Citrine"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff0000",
+              "mOnError": "#0c1a25",
+              "mOnPrimary": "#0c1a25",
+              "mOnSecondary": "#0c1a25",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#8099b0",
+              "mOnTertiary": "#0c1a25",
+              "mOutline": "#4a82a8",
+              "mPrimary": "#fb94ff",
+              "mSecondary": "#80ffea",
+              "mShadow": "#0c1a25",
+              "mSurface": "#193549",
+              "mSurfaceVariant": "#1f425b",
+              "mTertiary": "#ff9d00"
+            }
+          },
+          "file": "data/colorschemes/python-cobalt2.json",
+          "id": "python-cobalt2",
+          "name": "Cobalt2"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#b8542c",
+              "mOnError": "#0e0805",
+              "mOnPrimary": "#0e0805",
+              "mOnSecondary": "#0e0805",
+              "mOnSurface": "#fbeee8",
+              "mOnSurfaceVariant": "#dcb3a2",
+              "mOnTertiary": "#0e0805",
+              "mOutline": "#9a6145",
+              "mPrimary": "#f38ba8",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0e0805",
+              "mSurface": "#1e120c",
+              "mSurfaceVariant": "#361f15",
+              "mTertiary": "#d9774e"
+            }
+          },
+          "file": "data/colorschemes/python-copper.json",
+          "id": "python-copper",
+          "name": "Copper"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0f0809",
+              "mOnPrimary": "#0f0809",
+              "mOnSecondary": "#0f0809",
+              "mOnSurface": "#fce5e8",
+              "mOnSurfaceVariant": "#dcb0b6",
+              "mOnTertiary": "#0f0809",
+              "mOutline": "#a35862",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0f0809",
+              "mSurface": "#1f1012",
+              "mSurfaceVariant": "#3b1e22",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-coral.json",
+          "id": "python-coral",
+          "name": "Coral"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff0055",
+              "mOnError": "#050506",
+              "mOnPrimary": "#050506",
+              "mOnSecondary": "#050506",
+              "mOnSurface": "#00f0ff",
+              "mOnSurfaceVariant": "#d0006f",
+              "mOnTertiary": "#050506",
+              "mOutline": "#4d4d6c",
+              "mPrimary": "#e600ff",
+              "mSecondary": "#00f0ff",
+              "mShadow": "#050506",
+              "mSurface": "#101014",
+              "mSurfaceVariant": "#1a1a24",
+              "mTertiary": "#ffb800"
+            }
+          },
+          "file": "data/colorschemes/python-cyberpunk.json",
+          "id": "python-cyberpunk",
+          "name": "Cyberpunk"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5555",
+              "mOnError": "#191a21",
+              "mOnPrimary": "#191a21",
+              "mOnSecondary": "#191a21",
+              "mOnSurface": "#f8f8f2",
+              "mOnSurfaceVariant": "#6272a4",
+              "mOnTertiary": "#191a21",
+              "mOutline": "#6272a4",
+              "mPrimary": "#bd93f9",
+              "mSecondary": "#8be9fd",
+              "mShadow": "#191a21",
+              "mSurface": "#282a36",
+              "mSurfaceVariant": "#44475a",
+              "mTertiary": "#ffb86c"
+            }
+          },
+          "file": "data/colorschemes/python-dracula.json",
+          "id": "python-dracula",
+          "name": "Dracula"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eb6f92",
+              "mOnError": "#141224",
+              "mOnPrimary": "#141224",
+              "mOnSecondary": "#141224",
+              "mOnSurface": "#e0def4",
+              "mOnSurfaceVariant": "#817c9c",
+              "mOnTertiary": "#141224",
+              "mOutline": "#56526e",
+              "mPrimary": "#c4a7e7",
+              "mSecondary": "#9ccfd8",
+              "mShadow": "#141224",
+              "mSurface": "#232136",
+              "mSurfaceVariant": "#2a283e",
+              "mTertiary": "#ea9a97"
+            }
+          },
+          "file": "data/colorschemes/python-duskfox.json",
+          "id": "python-duskfox",
+          "name": "Duskfox"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fab387",
+              "mOnError": "#050a07",
+              "mOnPrimary": "#050a07",
+              "mOnSecondary": "#050a07",
+              "mOnSurface": "#e8fce8",
+              "mOnSurfaceVariant": "#badcba",
+              "mOnTertiary": "#050a07",
+              "mOutline": "#4e7b5e",
+              "mPrimary": "#89dceb",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#050a07",
+              "mSurface": "#0f1a14",
+              "mSurfaceVariant": "#172b20",
+              "mTertiary": "#f9e2af"
+            }
+          },
+          "file": "data/colorschemes/python-emerald.json",
+          "id": "python-emerald",
+          "name": "Emerald"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e76f51",
+              "mOnError": "#120d06",
+              "mOnPrimary": "#120d06",
+              "mOnSecondary": "#120d06",
+              "mOnSurface": "#eddcd2",
+              "mOnSurfaceVariant": "#a89386",
+              "mOnTertiary": "#120d06",
+              "mOutline": "#7a644b",
+              "mPrimary": "#b5838d",
+              "mSecondary": "#2a9d8f",
+              "mShadow": "#120d06",
+              "mSurface": "#221a0f",
+              "mSurfaceVariant": "#312618",
+              "mTertiary": "#f4a261"
+            }
+          },
+          "file": "data/colorschemes/python-espresso.json",
+          "id": "python-espresso",
+          "name": "Espresso"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e67e80",
+              "mOnError": "#1e2326",
+              "mOnPrimary": "#1e2326",
+              "mOnSecondary": "#1e2326",
+              "mOnSurface": "#d3c6aa",
+              "mOnSurfaceVariant": "#859289",
+              "mOnTertiary": "#1e2326",
+              "mOutline": "#859289",
+              "mPrimary": "#d699b6",
+              "mSecondary": "#83c092",
+              "mShadow": "#1e2326",
+              "mSurface": "#2b3339",
+              "mSurfaceVariant": "#323c41",
+              "mTertiary": "#e69875"
+            }
+          },
+          "file": "data/colorschemes/python-everforest.json",
+          "id": "python-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d14d41",
+              "mOnError": "#282726",
+              "mOnPrimary": "#282726",
+              "mOnSecondary": "#282726",
+              "mOnSurface": "#cecdc3",
+              "mOnSurfaceVariant": "#878580",
+              "mOnTertiary": "#282726",
+              "mOutline": "#403e3c",
+              "mPrimary": "#ce5d97",
+              "mSecondary": "#3aa99f",
+              "mShadow": "#282726",
+              "mSurface": "#100f0f",
+              "mSurfaceVariant": "#1c1b1a",
+              "mTertiary": "#da702c"
+            }
+          },
+          "file": "data/colorschemes/python-flexoki-dark.json",
+          "id": "python-flexoki-dark",
+          "name": "Flexoki Dark"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#af3029",
+              "mOnError": "#e6e4d9",
+              "mOnPrimary": "#e6e4d9",
+              "mOnSecondary": "#e6e4d9",
+              "mOnSurface": "#100f0f",
+              "mOnSurfaceVariant": "#706f6c",
+              "mOnTertiary": "#e6e4d9",
+              "mOutline": "#cecdc3",
+              "mPrimary": "#a02f6f",
+              "mSecondary": "#24837b",
+              "mShadow": "#e6e4d9",
+              "mSurface": "#fffcf0",
+              "mSurfaceVariant": "#f2f0e5",
+              "mTertiary": "#da702c"
+            }
+          },
+          "file": "data/colorschemes/python-flexoki-light.json",
+          "id": "python-flexoki-light",
+          "name": "Flexoki Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e78284",
+              "mOnError": "#232634",
+              "mOnPrimary": "#232634",
+              "mOnSecondary": "#232634",
+              "mOnSurface": "#c6d0f5",
+              "mOnSurfaceVariant": "#a5adce",
+              "mOnTertiary": "#232634",
+              "mOutline": "#737994",
+              "mPrimary": "#ca9ee6",
+              "mSecondary": "#81c8be",
+              "mShadow": "#232634",
+              "mSurface": "#303446",
+              "mSurfaceVariant": "#414559",
+              "mTertiary": "#ef9f76"
+            }
+          },
+          "file": "data/colorschemes/python-frappe.json",
+          "id": "python-frappe",
+          "name": "Frappe"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0a0204",
+              "mOnPrimary": "#0a0204",
+              "mOnSecondary": "#0a0204",
+              "mOnSurface": "#fae3e6",
+              "mOnSurfaceVariant": "#d698a2",
+              "mOnTertiary": "#0a0204",
+              "mOutline": "#8e2b36",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0a0204",
+              "mSurface": "#170608",
+              "mSurfaceVariant": "#2e0d10",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-garnet.json",
+          "id": "python-garnet",
+          "name": "Garnet"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f85149",
+              "mOnError": "#010409",
+              "mOnPrimary": "#010409",
+              "mOnSecondary": "#010409",
+              "mOnSurface": "#c9d1d9",
+              "mOnSurfaceVariant": "#8b949e",
+              "mOnTertiary": "#010409",
+              "mOutline": "#484f58",
+              "mPrimary": "#bc8cff",
+              "mSecondary": "#39c5cf",
+              "mShadow": "#010409",
+              "mSurface": "#0d1117",
+              "mSurfaceVariant": "#161b22",
+              "mTertiary": "#f0883e"
+            }
+          },
+          "file": "data/colorschemes/python-github-dark.json",
+          "id": "python-github-dark",
+          "name": "GitHub Dark"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#cf222e",
+              "mOnError": "#eaeef2",
+              "mOnPrimary": "#eaeef2",
+              "mOnSecondary": "#eaeef2",
+              "mOnSurface": "#1f2328",
+              "mOnSurfaceVariant": "#656d76",
+              "mOnTertiary": "#eaeef2",
+              "mOutline": "#9ca3af",
+              "mPrimary": "#8250df",
+              "mSecondary": "#1b7c83",
+              "mShadow": "#eaeef2",
+              "mSurface": "#ffffff",
+              "mSurfaceVariant": "#f3f4f6",
+              "mTertiary": "#bc4c00"
+            }
+          },
+          "file": "data/colorschemes/python-github-light.json",
+          "id": "python-github-light",
+          "name": "GitHub Light"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fb4934",
+              "mOnError": "#1b1b1b",
+              "mOnPrimary": "#1b1b1b",
+              "mOnSecondary": "#1b1b1b",
+              "mOnSurface": "#ebdbb2",
+              "mOnSurfaceVariant": "#a89984",
+              "mOnTertiary": "#1b1b1b",
+              "mOutline": "#7c6f64",
+              "mPrimary": "#d3869b",
+              "mSecondary": "#8ec07c",
+              "mShadow": "#1b1b1b",
+              "mSurface": "#282828",
+              "mSurfaceVariant": "#3c3836",
+              "mTertiary": "#fe8019"
+            }
+          },
+          "file": "data/colorschemes/python-gruvbox.json",
+          "id": "python-gruvbox",
+          "name": "Gruvbox"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0f0d04",
+              "mOnPrimary": "#0f0d04",
+              "mOnSecondary": "#0f0d04",
+              "mOnSurface": "#fdfbe6",
+              "mOnSurfaceVariant": "#e2d99b",
+              "mOnTertiary": "#0f0d04",
+              "mOutline": "#a18d38",
+              "mPrimary": "#f38ba8",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0f0d04",
+              "mSurface": "#1f1b0a",
+              "mSurfaceVariant": "#383113",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-heliodor.json",
+          "id": "python-heliodor",
+          "name": "Heliodor"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0a090a",
+              "mOnPrimary": "#0a090a",
+              "mOnSecondary": "#0a090a",
+              "mOnSurface": "#f2f1f4",
+              "mOnSurfaceVariant": "#bebcc4",
+              "mOnTertiary": "#0a090a",
+              "mOutline": "#726d7c",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0a090a",
+              "mSurface": "#141315",
+              "mSurfaceVariant": "#262429",
+              "mTertiary": "#f5c2e7"
+            }
+          },
+          "file": "data/colorschemes/python-hematite.json",
+          "id": "python-hematite",
+          "name": "Hematite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e95678",
+              "mOnError": "#0f1015",
+              "mOnPrimary": "#0f1015",
+              "mOnSecondary": "#0f1015",
+              "mOnSurface": "#e6e6e6",
+              "mOnSurfaceVariant": "#6c6f93",
+              "mOnTertiary": "#0f1015",
+              "mOutline": "#494d66",
+              "mPrimary": "#b877db",
+              "mSecondary": "#25b0bc",
+              "mShadow": "#0f1015",
+              "mSurface": "#1c1e26",
+              "mSurfaceVariant": "#232530",
+              "mTertiary": "#f09483"
+            }
+          },
+          "file": "data/colorschemes/python-horizon.json",
+          "id": "python-horizon",
+          "name": "Horizon"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f5c2e7",
+              "mOnError": "#060713",
+              "mOnPrimary": "#060713",
+              "mOnSecondary": "#060713",
+              "mOnSurface": "#eaeafe",
+              "mOnSurfaceVariant": "#a5a8eb",
+              "mOnTertiary": "#060713",
+              "mOutline": "#525ac8",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#060713",
+              "mSurface": "#0e0f26",
+              "mSurfaceVariant": "#1c1f4c",
+              "mTertiary": "#b4befe"
+            }
+          },
+          "file": "data/colorschemes/python-iolite.json",
+          "id": "python-iolite",
+          "name": "Iolite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fab387",
+              "mOnError": "#060d09",
+              "mOnPrimary": "#060d09",
+              "mOnSecondary": "#060d09",
+              "mOnSurface": "#e5f7ed",
+              "mOnSurfaceVariant": "#b1d4c2",
+              "mOnTertiary": "#060d09",
+              "mOutline": "#458c67",
+              "mPrimary": "#89dceb",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#060d09",
+              "mSurface": "#0c1a13",
+              "mSurfaceVariant": "#162e21",
+              "mTertiary": "#f9e2af"
+            }
+          },
+          "file": "data/colorschemes/python-jade.json",
+          "id": "python-jade",
+          "name": "Jade"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d95338",
+              "mOnError": "#0e0705",
+              "mOnPrimary": "#0e0705",
+              "mOnSecondary": "#0e0705",
+              "mOnSurface": "#fcece8",
+              "mOnSurfaceVariant": "#dcaba2",
+              "mOnTertiary": "#0e0705",
+              "mOutline": "#945341",
+              "mPrimary": "#eba0ac",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0e0705",
+              "mSurface": "#1e110d",
+              "mSurfaceVariant": "#361b14",
+              "mTertiary": "#e87a5d"
+            }
+          },
+          "file": "data/colorschemes/python-jasper.json",
+          "id": "python-jasper",
+          "name": "Jasper"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e82424",
+              "mOnError": "#16161d",
+              "mOnPrimary": "#16161d",
+              "mOnSecondary": "#16161d",
+              "mOnSurface": "#dcd7ba",
+              "mOnSurfaceVariant": "#727169",
+              "mOnTertiary": "#16161d",
+              "mOutline": "#7e9cd8",
+              "mPrimary": "#957fb8",
+              "mSecondary": "#6a9589",
+              "mShadow": "#16161d",
+              "mSurface": "#1f1f28",
+              "mSurfaceVariant": "#2a2a37",
+              "mTertiary": "#ffa066"
+            }
+          },
+          "file": "data/colorschemes/python-kanagawa.json",
+          "id": "python-kanagawa",
+          "name": "Kanagawa"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#c4746e",
+              "mOnError": "#0d0c0c",
+              "mOnPrimary": "#0d0c0c",
+              "mOnSecondary": "#0d0c0c",
+              "mOnSurface": "#c5c9c5",
+              "mOnSurfaceVariant": "#7a8382",
+              "mOnTertiary": "#0d0c0c",
+              "mOutline": "#625e5a",
+              "mPrimary": "#938aa9",
+              "mSecondary": "#7aa89f",
+              "mShadow": "#0d0c0c",
+              "mSurface": "#181616",
+              "mSurfaceVariant": "#221f22",
+              "mTertiary": "#e6238b"
+            }
+          },
+          "file": "data/colorschemes/python-kanagawa-dragon.json",
+          "id": "python-kanagawa-dragon",
+          "name": "Kanagawa Dragon"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0d060a",
+              "mOnPrimary": "#0d060a",
+              "mOnSecondary": "#0d060a",
+              "mOnSurface": "#fceaf6",
+              "mOnSurfaceVariant": "#dca5cb",
+              "mOnTertiary": "#0d060a",
+              "mOutline": "#9c4d87",
+              "mPrimary": "#f081c9",
+              "mSecondary": "#89dceb",
+              "mShadow": "#0d060a",
+              "mSurface": "#1d0f19",
+              "mSurfaceVariant": "#36192e",
+              "mTertiary": "#f5c2e7"
+            }
+          },
+          "file": "data/colorschemes/python-kunzite.json",
+          "id": "python-kunzite",
+          "name": "Kunzite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#b4befe",
+              "mOnError": "#040814",
+              "mOnPrimary": "#040814",
+              "mOnSecondary": "#040814",
+              "mOnSurface": "#eaf0fe",
+              "mOnSurfaceVariant": "#a8bdec",
+              "mOnTertiary": "#040814",
+              "mOutline": "#4165dc",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#040814",
+              "mSurface": "#0a1128",
+              "mSurfaceVariant": "#152251",
+              "mTertiary": "#89dceb"
+            }
+          },
+          "file": "data/colorschemes/python-lapis.json",
+          "id": "python-lapis",
+          "name": "Lapis"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#b4befe",
+              "mOnError": "#040a0c",
+              "mOnPrimary": "#040a0c",
+              "mOnSecondary": "#040a0c",
+              "mOnSurface": "#e6f9fc",
+              "mOnSurfaceVariant": "#a0dbe6",
+              "mOnTertiary": "#040a0c",
+              "mOutline": "#42829c",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#42c8d9",
+              "mShadow": "#040a0c",
+              "mSurface": "#0a181c",
+              "mSurfaceVariant": "#152d36",
+              "mTertiary": "#89dceb"
+            }
+          },
+          "file": "data/colorschemes/python-larimar.json",
+          "id": "python-larimar",
+          "name": "Larimar"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d20f39",
+              "mOnError": "#dce0e8",
+              "mOnPrimary": "#dce0e8",
+              "mOnSecondary": "#dce0e8",
+              "mOnSurface": "#4c4f69",
+              "mOnSurfaceVariant": "#6c6f85",
+              "mOnTertiary": "#dce0e8",
+              "mOutline": "#9ca0b0",
+              "mPrimary": "#8839ef",
+              "mSecondary": "#179299",
+              "mShadow": "#dce0e8",
+              "mSurface": "#eff1f5",
+              "mSurfaceVariant": "#ccd0da",
+              "mTertiary": "#fe640b"
+            }
+          },
+          "file": "data/colorschemes/python-latte.json",
+          "id": "python-latte",
+          "name": "Latte"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ed8796",
+              "mOnError": "#181926",
+              "mOnPrimary": "#181926",
+              "mOnSecondary": "#181926",
+              "mOnSurface": "#cad3f5",
+              "mOnSurfaceVariant": "#a5adcb",
+              "mOnTertiary": "#181926",
+              "mOutline": "#6e738d",
+              "mPrimary": "#c6a0f6",
+              "mSecondary": "#8bd5ca",
+              "mShadow": "#181926",
+              "mSurface": "#24273a",
+              "mSurfaceVariant": "#363a4f",
+              "mTertiary": "#f5a97f"
+            }
+          },
+          "file": "data/colorschemes/python-macchiato.json",
+          "id": "python-macchiato",
+          "name": "Macchiato"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fab387",
+              "mOnError": "#050f0b",
+              "mOnPrimary": "#050f0b",
+              "mOnSecondary": "#050f0b",
+              "mOnSurface": "#e0fcf0",
+              "mOnSurfaceVariant": "#aae0c7",
+              "mOnTertiary": "#050f0b",
+              "mOutline": "#3eb380",
+              "mPrimary": "#89dceb",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#050f0b",
+              "mSurface": "#0a1f16",
+              "mSurfaceVariant": "#133b2a",
+              "mTertiary": "#f9e2af"
+            }
+          },
+          "file": "data/colorschemes/python-malachite.json",
+          "id": "python-malachite",
+          "name": "Malachite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ec5f67",
+              "mOnError": "#1e2228",
+              "mOnPrimary": "#1e2228",
+              "mOnSecondary": "#1e2228",
+              "mOnSurface": "#d8dee9",
+              "mOnSurfaceVariant": "#8695a7",
+              "mOnTertiary": "#1e2228",
+              "mOutline": "#687685",
+              "mPrimary": "#c594c5",
+              "mSecondary": "#5fb3b3",
+              "mShadow": "#1e2228",
+              "mSurface": "#303841",
+              "mSurfaceVariant": "#3b444e",
+              "mTertiary": "#f9ae58"
+            }
+          },
+          "file": "data/colorschemes/python-mariana.json",
+          "id": "python-mariana",
+          "name": "Mariana"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5370",
+              "mOnError": "#121212",
+              "mOnPrimary": "#121212",
+              "mOnSecondary": "#121212",
+              "mOnSurface": "#eeffff",
+              "mOnSurfaceVariant": "#616161",
+              "mOnTertiary": "#121212",
+              "mOutline": "#545454",
+              "mPrimary": "#c792ea",
+              "mSecondary": "#89ddff",
+              "mShadow": "#121212",
+              "mSurface": "#212121",
+              "mSurfaceVariant": "#292929",
+              "mTertiary": "#f78c6c"
+            }
+          },
+          "file": "data/colorschemes/python-material-darker.json",
+          "id": "python-material-darker",
+          "name": "Material Darker"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5370",
+              "mOnError": "#040507",
+              "mOnPrimary": "#040507",
+              "mOnSecondary": "#040507",
+              "mOnSurface": "#8f93a2",
+              "mOnSurfaceVariant": "#464b5d",
+              "mOnTertiary": "#040507",
+              "mOutline": "#4b526d",
+              "mPrimary": "#c792ea",
+              "mSecondary": "#89ddff",
+              "mShadow": "#040507",
+              "mSurface": "#0f111a",
+              "mSurfaceVariant": "#181b28",
+              "mTertiary": "#f78c6c"
+            }
+          },
+          "file": "data/colorschemes/python-material-ocean.json",
+          "id": "python-material-ocean",
+          "name": "Material Ocean"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#11111b",
+              "mOnPrimary": "#11111b",
+              "mOnSecondary": "#11111b",
+              "mOnSurface": "#cdd6f4",
+              "mOnSurfaceVariant": "#a6adc8",
+              "mOnTertiary": "#11111b",
+              "mOutline": "#6c7086",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#11111b",
+              "mSurface": "#1e1e2e",
+              "mSurfaceVariant": "#313244",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-mocha.json",
+          "id": "python-mocha",
+          "name": "Mocha"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f92672",
+              "mOnError": "#171814",
+              "mOnPrimary": "#171814",
+              "mOnSecondary": "#171814",
+              "mOnSurface": "#f8f8f2",
+              "mOnSurfaceVariant": "#75715e",
+              "mOnTertiary": "#171814",
+              "mOutline": "#75715e",
+              "mPrimary": "#ae81ff",
+              "mSecondary": "#a6e22e",
+              "mShadow": "#171814",
+              "mSurface": "#272822",
+              "mSurfaceVariant": "#3e3d32",
+              "mTertiary": "#fd971f"
+            }
+          },
+          "file": "data/colorschemes/python-monokai.json",
+          "id": "python-monokai",
+          "name": "Monokai"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f5c2e7",
+              "mOnError": "#0c0d0f",
+              "mOnPrimary": "#0c0d0f",
+              "mOnSecondary": "#0c0d0f",
+              "mOnSurface": "#f6f8fb",
+              "mOnSurfaceVariant": "#c7ceda",
+              "mOnTertiary": "#0c0d0f",
+              "mOutline": "#7e889d",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0c0d0f",
+              "mSurface": "#181a1f",
+              "mSurfaceVariant": "#2c3039",
+              "mTertiary": "#74c7ec"
+            }
+          },
+          "file": "data/colorschemes/python-moonstone.json",
+          "id": "python-moonstone",
+          "name": "Moonstone"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e85d88",
+              "mOnError": "#0c0608",
+              "mOnPrimary": "#0c0608",
+              "mOnSecondary": "#0c0608",
+              "mOnSurface": "#fce8f0",
+              "mOnSurfaceVariant": "#dca2ba",
+              "mOnTertiary": "#0c0608",
+              "mOutline": "#8c4f68",
+              "mPrimary": "#fca3c4",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0c0608",
+              "mSurface": "#1c1014",
+              "mSurfaceVariant": "#331a24",
+              "mTertiary": "#f38ba8"
+            }
+          },
+          "file": "data/colorschemes/python-morganite.json",
+          "id": "python-morganite",
+          "name": "Morganite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ef5350",
+              "mOnError": "#010a12",
+              "mOnPrimary": "#010a12",
+              "mOnSecondary": "#010a12",
+              "mOnSurface": "#d6deeb",
+              "mOnSurfaceVariant": "#637777",
+              "mOnTertiary": "#010a12",
+              "mOutline": "#5f7e97",
+              "mPrimary": "#c792ea",
+              "mSecondary": "#7fdbca",
+              "mShadow": "#010a12",
+              "mSurface": "#011627",
+              "mSurfaceVariant": "#0b2942",
+              "mTertiary": "#f78c6c"
+            }
+          },
+          "file": "data/colorschemes/python-night-owl.json",
+          "id": "python-night-owl",
+          "name": "Night Owl"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#bf616a",
+              "mOnError": "#1f242d",
+              "mOnPrimary": "#1f242d",
+              "mOnSecondary": "#1f242d",
+              "mOnSurface": "#d8dee9",
+              "mOnSurfaceVariant": "#d8dee9",
+              "mOnTertiary": "#1f242d",
+              "mOutline": "#606c80",
+              "mPrimary": "#b48ead",
+              "mSecondary": "#8fbcbb",
+              "mShadow": "#1f242d",
+              "mSurface": "#2e3440",
+              "mSurfaceVariant": "#3b4252",
+              "mTertiary": "#d08770"
+            }
+          },
+          "file": "data/colorschemes/python-nord.json",
+          "id": "python-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#a0a0a0",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSecondary": "#000000",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#a0a0a0",
+              "mOnTertiary": "#000000",
+              "mOutline": "#5a5a5a",
+              "mPrimary": "#d0d0d0",
+              "mSecondary": "#c0c0c0",
+              "mShadow": "#000000",
+              "mSurface": "#000000",
+              "mSurfaceVariant": "#1a1a1a",
+              "mTertiary": "#cccccc"
+            }
+          },
+          "file": "data/colorschemes/python-obsidian.json",
+          "id": "python-obsidian",
+          "name": "Obsidian"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e06c75",
+              "mOnError": "#181a1f",
+              "mOnPrimary": "#181a1f",
+              "mOnSecondary": "#181a1f",
+              "mOnSurface": "#abb2bf",
+              "mOnSurfaceVariant": "#8b93a3",
+              "mOnTertiary": "#181a1f",
+              "mOutline": "#7f8696",
+              "mPrimary": "#c678dd",
+              "mSecondary": "#56b6c2",
+              "mShadow": "#181a1f",
+              "mSurface": "#282c34",
+              "mSurfaceVariant": "#3e4451",
+              "mTertiary": "#d19a66"
+            }
+          },
+          "file": "data/colorschemes/python-one-dark.json",
+          "id": "python-one-dark",
+          "name": "One Dark"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#070709",
+              "mOnPrimary": "#070709",
+              "mOnSecondary": "#070709",
+              "mOnSurface": "#eeeff2",
+              "mOnSurfaceVariant": "#b8bbc2",
+              "mOnTertiary": "#070709",
+              "mOutline": "#5a5a6a",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#070709",
+              "mSurface": "#0f0f12",
+              "mSurfaceVariant": "#1d1d22",
+              "mTertiary": "#cba6f7"
+            }
+          },
+          "file": "data/colorschemes/python-onyx.json",
+          "id": "python-onyx",
+          "name": "Onyx"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f9e2af",
+              "mOnError": "#0a0c0e",
+              "mOnPrimary": "#0a0c0e",
+              "mOnSecondary": "#0a0c0e",
+              "mOnSurface": "#f4f9fc",
+              "mOnSurfaceVariant": "#bdcdd6",
+              "mOnTertiary": "#0a0c0e",
+              "mOutline": "#637d91",
+              "mPrimary": "#b4befe",
+              "mSecondary": "#89b4fa",
+              "mShadow": "#0a0c0e",
+              "mSurface": "#14181a",
+              "mSurfaceVariant": "#222c33",
+              "mTertiary": "#f5c2e7"
+            }
+          },
+          "file": "data/colorschemes/python-opal.json",
+          "id": "python-opal",
+          "name": "Opal"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f07178",
+              "mOnError": "#1c1f2b",
+              "mOnPrimary": "#1c1f2b",
+              "mOnSecondary": "#1c1f2b",
+              "mOnSurface": "#a6accd",
+              "mOnSurfaceVariant": "#676e95",
+              "mOnTertiary": "#1c1f2b",
+              "mOutline": "#676e95",
+              "mPrimary": "#c792ea",
+              "mSecondary": "#89ddff",
+              "mShadow": "#1c1f2b",
+              "mSurface": "#292d3e",
+              "mSurfaceVariant": "#434758",
+              "mTertiary": "#f78c6c"
+            }
+          },
+          "file": "data/colorschemes/python-palenight.json",
+          "id": "python-palenight",
+          "name": "Palenight"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff2d55",
+              "mOnError": "#191a1b",
+              "mOnPrimary": "#191a1b",
+              "mOnSecondary": "#191a1b",
+              "mOnSurface": "#e6e6e6",
+              "mOnSurfaceVariant": "#676b6f",
+              "mOnTertiary": "#191a1b",
+              "mOutline": "#686c70",
+              "mPrimary": "#b084eb",
+              "mSecondary": "#19f9d8",
+              "mShadow": "#191a1b",
+              "mSurface": "#292a2b",
+              "mSurfaceVariant": "#343537",
+              "mTertiary": "#ffb86c"
+            }
+          },
+          "file": "data/colorschemes/python-panda.json",
+          "id": "python-panda",
+          "name": "Panda"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#d70000",
+              "mOnError": "#d0d0d0",
+              "mOnPrimary": "#d0d0d0",
+              "mOnSecondary": "#d0d0d0",
+              "mOnSurface": "#444444",
+              "mOnSurfaceVariant": "#878787",
+              "mOnTertiary": "#d0d0d0",
+              "mOutline": "#a8a8a8",
+              "mPrimary": "#8700af",
+              "mSecondary": "#00a8a8",
+              "mShadow": "#d0d0d0",
+              "mSurface": "#eeeeee",
+              "mSurfaceVariant": "#e4e4e4",
+              "mTertiary": "#d75f00"
+            }
+          },
+          "file": "data/colorschemes/python-papercolor-light.json",
+          "id": "python-papercolor-light",
+          "name": "PaperColor Light"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#666666",
+              "mOnError": "#ebebeb",
+              "mOnPrimary": "#ebebeb",
+              "mOnSecondary": "#ebebeb",
+              "mOnSurface": "#1a1a1a",
+              "mOnSurfaceVariant": "#4d4d4d",
+              "mOnTertiary": "#ebebeb",
+              "mOutline": "#999999",
+              "mPrimary": "#4d4d4d",
+              "mSecondary": "#4d4d4d",
+              "mShadow": "#ebebeb",
+              "mSurface": "#fcfcfc",
+              "mSurfaceVariant": "#e0e0e0",
+              "mTertiary": "#4d4d4d"
+            }
+          },
+          "file": "data/colorschemes/python-pearl.json",
+          "id": "python-pearl",
+          "name": "Pearl"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0a0e06",
+              "mOnPrimary": "#0a0e06",
+              "mOnSecondary": "#0a0e06",
+              "mOnSurface": "#eef8e0",
+              "mOnSurfaceVariant": "#c5d9ac",
+              "mOnTertiary": "#0a0e06",
+              "mOutline": "#6d9445",
+              "mPrimary": "#94e2d5",
+              "mSecondary": "#89dceb",
+              "mShadow": "#0a0e06",
+              "mSurface": "#141c0c",
+              "mSurfaceVariant": "#243216",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-peridot.json",
+          "id": "python-peridot",
+          "name": "Peridot"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ef9a9a",
+              "mOnError": "#0c0d0e",
+              "mOnPrimary": "#0c0d0e",
+              "mOnSecondary": "#0c0d0e",
+              "mOnSurface": "#f5f8fa",
+              "mOnSurfaceVariant": "#c2c9d1",
+              "mOnTertiary": "#0c0d0e",
+              "mOutline": "#727b8a",
+              "mPrimary": "#d1c4e9",
+              "mSecondary": "#b2dfdb",
+              "mShadow": "#0c0d0e",
+              "mSurface": "#181a1c",
+              "mSurfaceVariant": "#2a2d33",
+              "mTertiary": "#d1c4e9"
+            }
+          },
+          "file": "data/colorschemes/python-platinum.json",
+          "id": "python-platinum",
+          "name": "Platinum"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d0679d",
+              "mOnError": "#0e1017",
+              "mOnPrimary": "#0e1017",
+              "mOnSecondary": "#0e1017",
+              "mOnSurface": "#a6accd",
+              "mOnSurfaceVariant": "#767c9d",
+              "mOnTertiary": "#0e1017",
+              "mOutline": "#50587c",
+              "mPrimary": "#fcc5e4",
+              "mSecondary": "#5fb3a1",
+              "mShadow": "#0e1017",
+              "mSurface": "#1b1e2b",
+              "mSurfaceVariant": "#25293a",
+              "mTertiary": "#f07178"
+            }
+          },
+          "file": "data/colorschemes/python-poimandres.json",
+          "id": "python-poimandres",
+          "name": "Poimandres"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0d0b06",
+              "mOnPrimary": "#0d0b06",
+              "mOnSecondary": "#0d0b06",
+              "mOnSurface": "#fcf8e8",
+              "mOnSurfaceVariant": "#dccd9d",
+              "mOnTertiary": "#0d0b06",
+              "mOutline": "#8e7f48",
+              "mPrimary": "#f38ba8",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0d0b06",
+              "mSurface": "#1b180d",
+              "mSurfaceVariant": "#312b18",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-pyrite.json",
+          "id": "python-pyrite",
+          "name": "Pyrite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0e0c0f",
+              "mOnPrimary": "#0e0c0f",
+              "mOnSecondary": "#0e0c0f",
+              "mOnSurface": "#fdf8fd",
+              "mOnSurfaceVariant": "#e2cae5",
+              "mOnTertiary": "#0e0c0f",
+              "mOutline": "#85708a",
+              "mPrimary": "#f5c2e7",
+              "mSecondary": "#89dceb",
+              "mShadow": "#0e0c0f",
+              "mSurface": "#1b181c",
+              "mSurfaceVariant": "#2f2631",
+              "mTertiary": "#f38ba8"
+            }
+          },
+          "file": "data/colorschemes/python-quartz.json",
+          "id": "python-quartz",
+          "name": "Quartz"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f57396",
+              "mOnError": "#100608",
+              "mOnPrimary": "#100608",
+              "mOnSecondary": "#100608",
+              "mOnSurface": "#fce5eb",
+              "mOnSurfaceVariant": "#dc9cb0",
+              "mOnTertiary": "#100608",
+              "mOutline": "#ad4963",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#100608",
+              "mSurface": "#210d12",
+              "mSurfaceVariant": "#3d1822",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-rhodochrosite.json",
+          "id": "python-rhodochrosite",
+          "name": "Rhodochrosite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#c23868",
+              "mOnError": "#0f060a",
+              "mOnPrimary": "#0f060a",
+              "mOnSecondary": "#0f060a",
+              "mOnSurface": "#fce8f0",
+              "mOnSurfaceVariant": "#dc9fb8",
+              "mOnTertiary": "#0f060a",
+              "mOutline": "#a14c6d",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0f060a",
+              "mSurface": "#1f0f15",
+              "mSurfaceVariant": "#3b1926",
+              "mTertiary": "#f38ba8"
+            }
+          },
+          "file": "data/colorschemes/python-rhodonite.json",
+          "id": "python-rhodonite",
+          "name": "Rhodonite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eb6f92",
+              "mOnError": "#191724",
+              "mOnPrimary": "#191724",
+              "mOnSecondary": "#191724",
+              "mOnSurface": "#e0def4",
+              "mOnSurfaceVariant": "#908caa",
+              "mOnTertiary": "#191724",
+              "mOutline": "#403d52",
+              "mPrimary": "#c4a7e7",
+              "mSecondary": "#9ccfd8",
+              "mShadow": "#191724",
+              "mSurface": "#191724",
+              "mSurfaceVariant": "#26233a",
+              "mTertiary": "#ea9a97"
+            }
+          },
+          "file": "data/colorschemes/python-rose-pine.json",
+          "id": "python-rose-pine",
+          "name": "Rose Pine"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#b4637a",
+              "mOnError": "#e8ded5",
+              "mOnPrimary": "#e8ded5",
+              "mOnSecondary": "#e8ded5",
+              "mOnSurface": "#575279",
+              "mOnSurfaceVariant": "#797593",
+              "mOnTertiary": "#e8ded5",
+              "mOutline": "#9893a5",
+              "mPrimary": "#907aa9",
+              "mSecondary": "#56949f",
+              "mShadow": "#e8ded5",
+              "mSurface": "#faf4ed",
+              "mSurfaceVariant": "#f4ede8",
+              "mTertiary": "#ea9d34"
+            }
+          },
+          "file": "data/colorschemes/python-rose-pine-dawn.json",
+          "id": "python-rose-pine-dawn",
+          "name": "Rose Pine Dawn"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eb6f92",
+              "mOnError": "#151421",
+              "mOnPrimary": "#151421",
+              "mOnSecondary": "#151421",
+              "mOnSurface": "#e0def4",
+              "mOnSurfaceVariant": "#908caa",
+              "mOnTertiary": "#151421",
+              "mOutline": "#6e6a86",
+              "mPrimary": "#c4a7e7",
+              "mSecondary": "#9ccfd8",
+              "mShadow": "#151421",
+              "mSurface": "#232136",
+              "mSurfaceVariant": "#2a283e",
+              "mTertiary": "#ea9a97"
+            }
+          },
+          "file": "data/colorschemes/python-rose-pine-moon.json",
+          "id": "python-rose-pine-moon",
+          "name": "Rose Pine Moon"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0a0506",
+              "mOnPrimary": "#0a0506",
+              "mOnSecondary": "#0a0506",
+              "mOnSurface": "#fce8ea",
+              "mOnSurfaceVariant": "#dcbabf",
+              "mOnTertiary": "#0a0506",
+              "mOutline": "#7b4e54",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0a0506",
+              "mSurface": "#1a0f11",
+              "mSurfaceVariant": "#2b171a",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-ruby.json",
+          "id": "python-ruby",
+          "name": "Ruby"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#b4befe",
+              "mOnError": "#05070b",
+              "mOnPrimary": "#05070b",
+              "mOnSecondary": "#05070b",
+              "mOnSurface": "#e8f0fc",
+              "mOnSurfaceVariant": "#bac8dc",
+              "mOnTertiary": "#05070b",
+              "mOutline": "#4e5f7b",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#05070b",
+              "mSurface": "#0f141f",
+              "mSurfaceVariant": "#1a2333",
+              "mTertiary": "#89dceb"
+            }
+          },
+          "file": "data/colorschemes/python-sapphire.json",
+          "id": "python-sapphire",
+          "name": "Sapphire"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff628c",
+              "mOnError": "#181733",
+              "mOnPrimary": "#181733",
+              "mOnSecondary": "#181733",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#a599e9",
+              "mOnTertiary": "#181733",
+              "mOutline": "#8077cf",
+              "mPrimary": "#fad000",
+              "mSecondary": "#00e5ff",
+              "mShadow": "#181733",
+              "mSurface": "#2d2b55",
+              "mSurfaceVariant": "#3b376d",
+              "mTertiary": "#ff9d00"
+            }
+          },
+          "file": "data/colorschemes/python-shades-of-purple.json",
+          "id": "python-shades-of-purple",
+          "name": "Shades of Purple"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#dc322f",
+              "mOnError": "#00151c",
+              "mOnPrimary": "#00151c",
+              "mOnSecondary": "#00151c",
+              "mOnSurface": "#839496",
+              "mOnSurfaceVariant": "#586e75",
+              "mOnTertiary": "#00151c",
+              "mOutline": "#586e75",
+              "mPrimary": "#6c71c4",
+              "mSecondary": "#2aa198",
+              "mShadow": "#00151c",
+              "mSurface": "#002b36",
+              "mSurfaceVariant": "#073642",
+              "mTertiary": "#cb4b16"
+            }
+          },
+          "file": "data/colorschemes/python-solarized.json",
+          "id": "python-solarized",
+          "name": "Solarized"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0b0e04",
+              "mOnPrimary": "#0b0e04",
+              "mOnSecondary": "#0b0e04",
+              "mOnSurface": "#f3fce3",
+              "mOnSurfaceVariant": "#c8dc9a",
+              "mOnTertiary": "#0b0e04",
+              "mOutline": "#809c38",
+              "mPrimary": "#94e2d5",
+              "mSecondary": "#89dceb",
+              "mShadow": "#0b0e04",
+              "mSurface": "#181d09",
+              "mSurfaceVariant": "#2c3612",
+              "mTertiary": "#f9e2af"
+            }
+          },
+          "file": "data/colorschemes/python-sphene.json",
+          "id": "python-sphene",
+          "name": "Sphene"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0e060a",
+              "mOnPrimary": "#0e060a",
+              "mOnSecondary": "#0e060a",
+              "mOnSurface": "#fdf0f7",
+              "mOnSurfaceVariant": "#e0afca",
+              "mOnTertiary": "#0e060a",
+              "mOutline": "#9c507c",
+              "mPrimary": "#f5c2e7",
+              "mSecondary": "#89dceb",
+              "mShadow": "#0e060a",
+              "mSurface": "#1c0d15",
+              "mSurfaceVariant": "#36192a",
+              "mTertiary": "#f38ba8"
+            }
+          },
+          "file": "data/colorschemes/python-spinel.json",
+          "id": "python-spinel",
+          "name": "Spinel"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0c040d",
+              "mOnPrimary": "#0c040d",
+              "mOnSecondary": "#0c040d",
+              "mOnSurface": "#f8e6fc",
+              "mOnSurfaceVariant": "#d3a2e0",
+              "mOnTertiary": "#0c040d",
+              "mOutline": "#88429b",
+              "mPrimary": "#b84dd9",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0c040d",
+              "mSurface": "#1a0b1d",
+              "mSurfaceVariant": "#311538",
+              "mTertiary": "#f5c2e7"
+            }
+          },
+          "file": "data/colorschemes/python-sugilite.json",
+          "id": "python-sugilite",
+          "name": "Sugilite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5500",
+              "mOnError": "#100c04",
+              "mOnPrimary": "#100c04",
+              "mOnSecondary": "#100c04",
+              "mOnSurface": "#fdfae6",
+              "mOnSurfaceVariant": "#e0d39b",
+              "mOnTertiary": "#100c04",
+              "mOutline": "#a37f37",
+              "mPrimary": "#f38ba8",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#100c04",
+              "mSurface": "#21190a",
+              "mSurfaceVariant": "#3b2c12",
+              "mTertiary": "#ff9100"
+            }
+          },
+          "file": "data/colorschemes/python-sunburst.json",
+          "id": "python-sunburst",
+          "name": "Sunburst"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f38ba8",
+              "mOnError": "#0f0a08",
+              "mOnPrimary": "#0f0a08",
+              "mOnSecondary": "#0f0a08",
+              "mOnSurface": "#fdeae3",
+              "mOnSurfaceVariant": "#e3b8a8",
+              "mOnTertiary": "#0f0a08",
+              "mOutline": "#a47061",
+              "mPrimary": "#f5c2e7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0f0a08",
+              "mSurface": "#1f1411",
+              "mSurfaceVariant": "#3b2620",
+              "mTertiary": "#fab387"
+            }
+          },
+          "file": "data/colorschemes/python-sunstone.json",
+          "id": "python-sunstone",
+          "name": "Sunstone"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fe4450",
+              "mOnError": "#171423",
+              "mOnPrimary": "#171423",
+              "mOnSecondary": "#171423",
+              "mOnSurface": "#f0eff1",
+              "mOnSurfaceVariant": "#848bbd",
+              "mOnTertiary": "#171423",
+              "mOutline": "#7a5c9f",
+              "mPrimary": "#ff7edb",
+              "mSecondary": "#36f9f6",
+              "mShadow": "#171423",
+              "mSurface": "#262335",
+              "mSurfaceVariant": "#34294f",
+              "mTertiary": "#f28705"
+            }
+          },
+          "file": "data/colorschemes/python-synthwave-84.json",
+          "id": "python-synthwave-84",
+          "name": "SynthWave '84"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f5c2e7",
+              "mOnError": "#080813",
+              "mOnPrimary": "#080813",
+              "mOnSecondary": "#080813",
+              "mOnSurface": "#eff0fe",
+              "mOnSurfaceVariant": "#b6b9eb",
+              "mOnTertiary": "#080813",
+              "mOutline": "#6363c8",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#080813",
+              "mSurface": "#101026",
+              "mSurfaceVariant": "#21214c",
+              "mTertiary": "#cba6f7"
+            }
+          },
+          "file": "data/colorschemes/python-tanzanite.json",
+          "id": "python-tanzanite",
+          "name": "Tanzanite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#d98880",
+              "mOnError": "#08090a",
+              "mOnPrimary": "#08090a",
+              "mOnSecondary": "#08090a",
+              "mOnSurface": "#f0f2f5",
+              "mOnSurfaceVariant": "#b3b9c2",
+              "mOnTertiary": "#08090a",
+              "mOutline": "#636c7a",
+              "mPrimary": "#b0a8b8",
+              "mSecondary": "#8cb3b0",
+              "mShadow": "#08090a",
+              "mSurface": "#141619",
+              "mSurfaceVariant": "#22262b",
+              "mTertiary": "#a2b5cd"
+            }
+          },
+          "file": "data/colorschemes/python-titanium.json",
+          "id": "python-titanium",
+          "name": "Titanium"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f7768e",
+              "mOnError": "#15161e",
+              "mOnPrimary": "#15161e",
+              "mOnSecondary": "#15161e",
+              "mOnSurface": "#c0caf5",
+              "mOnSurfaceVariant": "#a9b1d6",
+              "mOnTertiary": "#15161e",
+              "mOutline": "#414868",
+              "mPrimary": "#bb9af7",
+              "mSecondary": "#2ac3de",
+              "mShadow": "#15161e",
+              "mSurface": "#1a1b26",
+              "mSurfaceVariant": "#292e42",
+              "mTertiary": "#ff9e64"
+            }
+          },
+          "file": "data/colorschemes/python-tokyo.json",
+          "id": "python-tokyo",
+          "name": "Tokyo"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f7768e",
+              "mOnError": "#1d202f",
+              "mOnPrimary": "#1d202f",
+              "mOnSecondary": "#1d202f",
+              "mOnSurface": "#c0caf5",
+              "mOnSurfaceVariant": "#a9b1d6",
+              "mOnTertiary": "#1d202f",
+              "mOutline": "#565f89",
+              "mPrimary": "#bb9af7",
+              "mSecondary": "#2ac3de",
+              "mShadow": "#1d202f",
+              "mSurface": "#24283b",
+              "mSurfaceVariant": "#292e42",
+              "mTertiary": "#ff9e64"
+            }
+          },
+          "file": "data/colorschemes/python-tokyo-storm.json",
+          "id": "python-tokyo-storm",
+          "name": "Tokyo Storm"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0a0805",
+              "mOnPrimary": "#0a0805",
+              "mOnSecondary": "#0a0805",
+              "mOnSurface": "#fcf4e8",
+              "mOnSurfaceVariant": "#dccdba",
+              "mOnTertiary": "#0a0805",
+              "mOutline": "#7b6e4e",
+              "mPrimary": "#f38ba8",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#0a0805",
+              "mSurface": "#1a170f",
+              "mSurfaceVariant": "#2b2517",
+              "mTertiary": "#f9e2af"
+            }
+          },
+          "file": "data/colorschemes/python-topaz.json",
+          "id": "python-topaz",
+          "name": "Topaz"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#eba0ac",
+              "mOnError": "#0d080d",
+              "mOnPrimary": "#0d080d",
+              "mOnSecondary": "#0d080d",
+              "mOnSurface": "#fbf2fc",
+              "mOnSurfaceVariant": "#dcb6df",
+              "mOnTertiary": "#0d080d",
+              "mOutline": "#8c5f94",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#89dceb",
+              "mShadow": "#0d080d",
+              "mSurface": "#1a101b",
+              "mSurfaceVariant": "#311f34",
+              "mTertiary": "#f38ba8"
+            }
+          },
+          "file": "data/colorschemes/python-tourmaline.json",
+          "id": "python-tourmaline",
+          "name": "Tourmaline"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fab387",
+              "mOnError": "#060d0e",
+              "mOnPrimary": "#060d0e",
+              "mOnSecondary": "#060d0e",
+              "mOnSurface": "#e5f7fa",
+              "mOnSurfaceVariant": "#acdbe2",
+              "mOnTertiary": "#060d0e",
+              "mOutline": "#498f98",
+              "mPrimary": "#b4befe",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#060d0e",
+              "mSurface": "#0c1a1c",
+              "mSurfaceVariant": "#173135",
+              "mTertiary": "#89dceb"
+            }
+          },
+          "file": "data/colorschemes/python-turquoise.json",
+          "id": "python-turquoise",
+          "name": "Turquoise"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f5a191",
+              "mOnError": "#050505",
+              "mOnPrimary": "#050505",
+              "mOnSecondary": "#050505",
+              "mOnSurface": "#ffffff",
+              "mOnSurfaceVariant": "#8b8b8b",
+              "mOnTertiary": "#050505",
+              "mOutline": "#505050",
+              "mPrimary": "#caabf7",
+              "mSecondary": "#99ffe4",
+              "mShadow": "#050505",
+              "mSurface": "#101010",
+              "mSurfaceVariant": "#1c1c1c",
+              "mTertiary": "#ffcfa8"
+            }
+          },
+          "file": "data/colorschemes/python-vesper.json",
+          "id": "python-vesper",
+          "name": "Vesper"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#b4befe",
+              "mOnError": "#090b0e",
+              "mOnPrimary": "#090b0e",
+              "mOnSecondary": "#090b0e",
+              "mOnSurface": "#f0f5fa",
+              "mOnSurfaceVariant": "#b8c9da",
+              "mOnTertiary": "#090b0e",
+              "mOutline": "#67819c",
+              "mPrimary": "#cba6f7",
+              "mSecondary": "#94e2d5",
+              "mShadow": "#090b0e",
+              "mSurface": "#12171c",
+              "mSurfaceVariant": "#222c36",
+              "mTertiary": "#89dceb"
+            }
+          },
+          "file": "data/colorschemes/python-zircon.json",
+          "id": "python-zircon",
+          "name": "Zircon"
+        }
+      ],
       "desktopWidgets": [
         {
           "id": "python",
@@ -4136,6 +7900,57 @@
             "screenshots/launcher/calculator.png"
           ]
         }
+      ],
+      "notification": [
+        {
+          "description": "Serpantinum's notification card: app header, swipe to dismiss, expandable body and actions.",
+          "entry": "qml/components/notification/python-notifications/Main.qml",
+          "id": "python-notifications",
+          "name": "Python"
+        }
+      ],
+      "osd": [
+        {
+          "description": "Serpantinum's volume, microphone and brightness pop-up, in its own placement.",
+          "entry": "qml/components/osd/python-osd/Main.qml",
+          "id": "python-osd",
+          "name": "Python"
+        }
+      ],
+      "polkit": [
+        {
+          "description": "Serpantinum's administrator password prompt over a dimmed screen.",
+          "entry": "qml/components/polkit/python-polkit/Main.qml",
+          "id": "python-polkit",
+          "name": "Python"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "dock": "python",
+              "launcher": "python",
+              "notification": "python-notifications",
+              "osd": "python-osd",
+              "polkit": "python-polkit",
+              "sidebar": "python-syspanel"
+            },
+            "settings": {}
+          },
+          "description": "The complete Python desktop: its bar, dock, launcher, OSD, notification card, system panel and password prompt.",
+          "file": "data/presets/python-default.json",
+          "id": "python-default",
+          "name": "Python"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "Serpantinum's system panel: battery, sliders, quick actions, notifications and power actions in one side sheet.",
+          "entry": "qml/components/sidebar/python-syspanel/Main.qml",
+          "id": "python-syspanel",
+          "name": "Python"
+        }
       ]
     },
     "runtime": {},
@@ -4150,5 +7965,5 @@
       "polkit"
     ]
   },
-  "version": "1.2.0"
+  "version": "1.3.0"
 }

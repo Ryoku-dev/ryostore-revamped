@@ -210,9 +210,12 @@ Singleton {
     }
 
     // Ownership. Each of these suppresses a standalone popup elsewhere in the shell, so
-    // they must be read from here rather than re-derived.
+    // they must be read from here rather than re-derived. Notifications and the OSD
+    // stay with the bar only while no other item's design is selected for them.
     readonly property bool ownsNotifications: root.enabled && root.widgetEnabled("notification")
+        && Lifecycle.Runtime.barDraws("notification")
     readonly property bool ownsOsd: root.enabled && root.widgetEnabled("osd")
+        && Lifecycle.Runtime.barDraws("osd")
     readonly property bool ownsModeFlash: root.enabled
     readonly property bool ownsBluetoothPopup: root.enabled && root.widgetEnabled("bluetooth")
     readonly property bool ownsKeyboardPopup: root.enabled && root.widgetEnabled("keyboard")

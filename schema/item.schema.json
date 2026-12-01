@@ -158,6 +158,18 @@
           "$ref": "#/$defs/qmlPath",
           "description": "Independent bar entry; shell.entry then hosts only the complete subshell's extra services and surfaces."
         },
+        "barWindowManager": {
+          "$ref": "#/$defs/windowManager",
+          "description": "Limits the bar (barEntry, or entry with standaloneBar) and the full-desktop entry to one Ryoku window-manager provider; the item's other parts stay available everywhere. Never with requires.windowManager."
+        },
+        "barPaths": {
+          "$ref": "#/$defs/gatePaths",
+          "description": "Files only the gated bar and full desktop reach; the compositor lint allows barWindowManager's calls in them."
+        },
+        "sharedCompositorPaths": {
+          "$ref": "#/$defs/gatePaths",
+          "description": "Files both gated and ungated parts load whose calls of a gated compositor degrade to no-ops elsewhere; the compositor lint allows calls of every compositor a part is gated on in them. Needs a gated row or barWindowManager. Build-time only."
+        },
         "subshellOwns": {
           "type": "array",
           "uniqueItems": true,
@@ -302,6 +314,11 @@
           "default": false,
           "description": "The item supplies independent components only, without a full desktop preset."
         }
+      },
+      "dependentRequired": {
+        "barPaths": [
+          "barWindowManager"
+        ]
       }
     },
     "provides": {
@@ -424,6 +441,33 @@
       "type": "string",
       "minLength": 1
     },
+    "windowManager": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A Ryoku window-manager provider name (`ryoku wm use <name>`).",
+      "examples": [
+        "hyprland",
+        "niri",
+        "wayfire"
+      ]
+    },
+    "gatePaths": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/ or bin/ (`*` and `?` within a segment, `**` across segments); a glob naming a folder covers every file under it. Each must match a file, and none may match a file an ungated part loads.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
+    },
+    "partGate": {
+      "description": "Shared by every contribution row: windowManager limits only this part to one compositor (it is unavailable and never loads elsewhere); paths names the files only this part reaches. Never with requires.windowManager.",
+      "dependentRequired": {
+        "paths": [
+          "windowManager"
+        ]
+      }
+    },
     "path": {
       "type": "string",
       "minLength": 1,
@@ -482,8 +526,16 @@
         "requiresRuntime": {
           "type": "boolean",
           "description": "the item's [lifecycle], [runtime] and [shell.env] apply while this contribution is selected"
+        },
+        "windowManager": {
+          "$ref": "#/$defs/windowManager",
+          "description": "limits this part alone to one compositor"
+        },
+        "paths": {
+          "$ref": "#/$defs/gatePaths"
         }
-      }
+      },
+      "$ref": "#/$defs/partGate"
     },
     "dataFile": {
       "type": "object",
@@ -512,8 +564,16 @@
         },
         "screenshots": {
           "$ref": "#/$defs/screenshotList"
+        },
+        "windowManager": {
+          "$ref": "#/$defs/windowManager",
+          "description": "limits this part alone to one compositor"
+        },
+        "paths": {
+          "$ref": "#/$defs/gatePaths"
         }
-      }
+      },
+      "$ref": "#/$defs/partGate"
     },
     "desktopWidgets": {
       "type": "object",
@@ -547,8 +607,16 @@
         },
         "requiresRuntime": {
           "type": "boolean"
+        },
+        "windowManager": {
+          "$ref": "#/$defs/windowManager",
+          "description": "limits this part alone to one compositor"
+        },
+        "paths": {
+          "$ref": "#/$defs/gatePaths"
         }
-      }
+      },
+      "$ref": "#/$defs/partGate"
     },
     "qmlPath": {
       "type": "string",

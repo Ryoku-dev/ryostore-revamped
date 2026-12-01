@@ -52,12 +52,22 @@ Singleton {
     readonly property int count: list.length
     property bool seeded: false
 
+    // The island draws banners itself while its own bar is loaded, unless
+    // another notification design is selected: that one draws in the shell's
+    // notification column, so the toast stays in the shell's queue for it.
+    // With this item's own `dynamic-island-banner` card selected alongside the
+    // bar, the island keeps its stacked banners, as upstream draws them.
+    readonly property var selectedDesign: Shell.Shells.selected("notification")
+    readonly property bool takesBanners: Runtime.barUsers > 0
+        && (root.selectedDesign === null || root.selectedDesign.item === "dynamic-island")
+
     function receive(n) {
         const t = Object.assign({}, times);
         t[n.id] = Date.now();
         times = t;
+        if (Runtime.barUsers === 0) return;
         const critical = n.urgency === NotificationUrgency.Critical;
-        if (Config.s.notifications) {
+        if (Config.s.notifications && root.takesBanners) {
             // take the toast away from the shell's own popup queue
             Shell.Notifs.removePopup(n);
             const silenced = dnd && !(critical && Config.s.dndAllowCritical);

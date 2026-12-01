@@ -106,7 +106,7 @@ assert launch["variant"] == "gokko-spotlight" and launch["hiddenApps"] == ["pres
 state["barStyle"] = "orpheus"
 shell.write_text(json.dumps(state))
 run("internal", "shells-sync")
-assert record()["inUse"] and "widgets" in json.loads(index_path.read_text())["activeOwns"]
+assert record()["inUse"] and "dock" in json.loads(index_path.read_text())["activeOwns"]
 run("remove", "subshells", "gokko")
 state, launch = json.loads(shell.read_text()), json.loads(launcher.read_text())
 assert state["subshell"] == "" and state["barStyle"] == "orpheus"
@@ -116,7 +116,7 @@ assert not unpacked.exists()
 assert not (home / ".local/state/ryoku/store/qml/gokko").exists()
 result = {"pausedInstallRejected": True, "packedWhileInactive": True,
           "launcherOnlyPrepared": True, "fullPresetApplied": True,
-          "mixedBarKeepsWidgets": True, "removalPreservesOtherChoices": True,
+          "mixedBarKeepsParts": True, "removalPreservesOtherChoices": True,
           "payloadRoot": str(payload)}
 (base / "result.json").write_text(json.dumps(result, indent=2) + "\n")
 print("PASS: install, packing, preset, mixing and removal; payload:", payload)

@@ -11,6 +11,14 @@
       "source": "LICENSE"
     },
     {
+      "destination": "NOTICE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0d5f9b14d6554ac8bc3adb97c6af21cb51ea0242521621d9038999ba267d85f1",
+      "size": 809,
+      "source": "NOTICE"
+    },
+    {
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
@@ -22,8 +30,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "1223344471840a0f8b8b1d05332489d45820bfa0c26a2d1687fe320cfd2113c4",
-      "size": 2360,
+      "sha256": "36712553b16fe5a9e2d58d93cf7e6501ed554313ba7a205242c1156133ebf0d5",
+      "size": 3148,
       "source": "README.md"
     },
     {
@@ -43,19 +51,35 @@
       "source": "data/keybindings.json"
     },
     {
+      "destination": "data/presets/caelestia-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9d6874071c0b81bf86cdd11e5a304ff0711ecf037f94b7db7eda7511b85e7369",
+      "size": 41,
+      "source": "data/presets/caelestia-default.json"
+    },
+    {
+      "destination": "data/upstream/contributions.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4066acf794582ce64372be328228fbe1c3181acf6d65e3fe07a9aad2a8cd54cf",
+      "size": 996,
+      "source": "data/upstream/contributions.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "74888dc4f72f364cc02faead00fab221ac83be77e919dd4b2b65509634de6d8a",
-      "size": 5137,
+      "sha256": "a2621cbca436ea720ec9642e28bc41aefa61ac02602de4eb8e3b039f476351fa",
+      "size": 6049,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "169aff18c7715bcae5573124684e5ccc25f9913b082963e8ebdd63de3a022a33",
-      "size": 828,
+      "sha256": "b8c7a0536e160a7d05c2a254f93830feadf1bba852879ed7d3d3859dbe15da88",
+      "size": 1077,
       "source": "item.toml"
     },
     {
@@ -3208,7 +3232,20 @@
       "osd"
     ],
     "ownsSetting": {},
-    "provides": {},
+    "provides": {
+      "preset": [
+        {
+          "data": {
+            "components": {},
+            "settings": {}
+          },
+          "description": "The complete Caelestia frame. Its parts live in one frame window and are not offered on their own yet.",
+          "file": "data/presets/caelestia-default.json",
+          "id": "caelestia-default",
+          "name": "Caelestia"
+        }
+      ]
+    },
     "runtime": {},
     "settings": {
       "args": [],
@@ -3217,5 +3254,5 @@
       "ipc": ""
     }
   },
-  "version": "2.0.1"
+  "version": "2.1.0"
 }

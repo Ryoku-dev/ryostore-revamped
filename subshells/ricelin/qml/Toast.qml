@@ -20,6 +20,9 @@ Item {
     property bool live: true
     required property var notif
 
+    // the body was clicked: the app was raised and the toast is done
+    signal activated()
+
     readonly property bool critical: notif.urgency === NotificationUrgency.Critical
     readonly property var acts: notif.actions.filter(function(a) { return a.text.length > 0; })
 
@@ -45,6 +48,7 @@ Item {
         onClicked: {
             Notifs.activateNotif(root.notif);
             Notifs.removePopup(root.notif);
+            root.activated();
         }
     }
 

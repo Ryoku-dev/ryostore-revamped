@@ -1,0 +1,344 @@
+{
+  "bindings": [
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "shell.wallpaper",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "shell.clipboard",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+ESCAPE",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "shell.quicksettings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+COMMA",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "shell.settings",
+      "reason": "Owned by Ryoku; do not register or replace it in a subshell.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER",
+      "command": [
+        "ryoku-shell",
+        "launcher"
+      ],
+      "id": "ambxst.launcher",
+      "reason": "Ambxst opens the launcher on a Super tap; Ryoku's launcher route is Super+Space, which opens 0xta's launcher when it is selected. No tap bind is installed.",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SPACE",
+      "command": [
+        "ryoku-shell",
+        "launcher"
+      ],
+      "id": "ambxst.launcher.route",
+      "reason": "Ryoku's launcher route; reaches 0xta's launcher when it is selected.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+D",
+      "command": [
+        "ryoku-shell",
+        "quicksettings"
+      ],
+      "id": "ambxst.dashboard",
+      "reason": "Dashboard maps to the sidebar (control menu) route, which opens 0xta's widgets when selected. Add the chord in Settings > Windows > Keyboard shortcuts.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+A",
+      "command": [
+        "ryoku-shell",
+        "ask"
+      ],
+      "id": "ambxst.assistant",
+      "reason": "Ryoku Ask replaces Ambxst's AI assistant.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+V",
+      "command": [
+        "ryoku-shell",
+        "clipboard"
+      ],
+      "id": "ambxst.clipboard",
+      "reason": "Ambxst's clipboard chord is Ryoku's clipboard route; it opens 0xta's clipboard when selected.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+PERIOD",
+      "command": [],
+      "id": "ambxst.emoji",
+      "reason": "Emoji is a launcher mode; Ryoku's launcher route takes no mode argument yet.",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+N",
+      "command": [],
+      "id": "ambxst.notes",
+      "reason": "The notes mode writes files from QML and is not ported.",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+T",
+      "command": [],
+      "id": "ambxst.tmux",
+      "reason": "The tmux mode runs tmux from QML and is not ported.",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+W",
+      "command": [
+        "ryogami",
+        "wallpaper",
+        "ui"
+      ],
+      "id": "ambxst.wallpapers",
+      "reason": "Ambxst bound wallpapers to Super+comma, which always opens Hub; remapped onto Ryoku's wallpaper route, which opens 0xta's picker when selected.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+SHIFT+C",
+      "command": [
+        "ryoku-shell",
+        "hub",
+        "open"
+      ],
+      "id": "ambxst.config",
+      "reason": "Settings open in Hub, which renders 0xta's settings page.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+L",
+      "command": [
+        "ryoku-shell",
+        "lock"
+      ],
+      "id": "ambxst.lockscreen",
+      "reason": "Ryoku's lock route; 0xta's lock screen loads inside Ryoku's lock process when selected.",
+      "status": "platform"
+    },
+    {
+      "chord": "SUPER+TAB",
+      "command": [
+        "ryoku-shell",
+        "overview"
+      ],
+      "id": "ambxst.overview",
+      "reason": "Ryoku's overview route; opens 0xta's overview when selected.",
+      "status": "platform"
+    },
+    {
+      "chord": "",
+      "command": [
+        "ryoku-shell",
+        "power"
+      ],
+      "id": "ambxst.powermenu",
+      "reason": "Ambxst bound the power menu to Super+Escape, Ryoku's control menu; it is reached with ryoku-shell power instead. Add a chord in Settings if wanted.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+S",
+      "command": [
+        "ryoku-shell",
+        "screenshot"
+      ],
+      "id": "ambxst.tools",
+      "reason": "The tools menu hands off to Ryoku's capture.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+SHIFT+S",
+      "command": [
+        "ryoku-shell",
+        "screenshot"
+      ],
+      "id": "ambxst.screenshot",
+      "reason": "Screenshots are Ryoku Capture's.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+SHIFT+R",
+      "command": [
+        "ryoku-cmd-record"
+      ],
+      "id": "ambxst.screenrecord",
+      "reason": "Recording is Ryoku Recorder's.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+SHIFT+A",
+      "command": [
+        "ryoku-cmd-google-lens"
+      ],
+      "id": "ambxst.lens",
+      "reason": "Visual search is Ryoku's own capture command.",
+      "status": "ported"
+    },
+    {
+      "chord": "SUPER+ALT+B",
+      "command": [],
+      "id": "ambxst.reload",
+      "reason": "Ryoku supervises and reloads the shell.",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+CTRL+ALT+B",
+      "command": [],
+      "id": "ambxst.quit",
+      "reason": "Ryoku supervises the shell; quitting it is not an item action.",
+      "status": "excluded"
+    },
+    {
+      "chord": "SUPER+SHIFT+B",
+      "command": [],
+      "id": "ambxst.bar",
+      "reason": "Bar pinning is the bar's own pin button; no route toggles an item's bar.",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ambxst.media",
+      "reason": "media-* verbs: Ryoku's media keys drive MPRIS.",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ambxst.brightness",
+      "reason": "brightness-* verbs: Ryoku's brightness keys and OSD own brightness.",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ambxst.window-management",
+      "reason": "Ambxst's custom binds (close, float, fullscreen, ...) are Hyprland dispatchers; window management stays in Ryoku's provider catalogue.",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "pomodoro",
+        "check"
+      ],
+      "id": "oxta.pomodoro",
+      "reason": "PomodoroIpc's IpcHandler target pomodoro (check, stop), live while the 0xta bar is loaded.",
+      "sourceId": "dca8c68c9318b085",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "pomodoro",
+        "check"
+      ],
+      "id": "oxta.pomodoro.upstream-c10ee271155a3504",
+      "reason": "PomodoroIpc's IpcHandler target pomodoro (check, stop), live while the 0xta bar is loaded.",
+      "sourceId": "c10ee271155a3504",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ambxst.ipc",
+      "reason": "GlobalShortcuts' IPC target (the `ambxst run <verb>` entry point) is not ported; each verb's decision is its own row above and Ryoku's routes reach the selected parts.",
+      "sourceId": "83019a75064bc243",
+      "status": "excluded"
+    }
+  ],
+  "schema": 1,
+  "sources": [
+    {
+      "inventory": [],
+      "path": "config/Config.qml",
+      "sha256": "1e8cc88806432b8b71ef26f0647a5404715667df0948cd29dd3f15a5f7324eb7"
+    },
+    {
+      "inventory": [],
+      "path": "config/KeybindActions.js",
+      "sha256": "f1bfe922eca55289813c973fe2e0f4e676f0226fb428691948f6837b1d755bf1"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "property IpcHandler ipcHandler: IpcHandler {",
+          "id": "83019a75064bc243",
+          "line": 102,
+          "source": "modules/services/GlobalShortcuts.qml",
+          "target": "ambxst"
+        }
+      ],
+      "path": "modules/services/GlobalShortcuts.qml",
+      "sha256": "3a1da6cf2bf04bb6e90bbe3c7cd4ca716c007f03045ac688fe6edf2ef7cb8e40"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "property IpcHandler ipcHandler: IpcHandler {",
+          "id": "c10ee271155a3504",
+          "line": 21,
+          "source": "modules/services/PomodoroIpc.qml",
+          "target": "pomodoro"
+        }
+      ],
+      "path": "modules/services/PomodoroIpc.qml",
+      "sha256": "51846ec024e733f43200557f1c80b1f96ac070f617f00a93b0d15266b4a53ac7"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "property IpcHandler ipcHandler: IpcHandler {",
+          "id": "dca8c68c9318b085",
+          "line": 21,
+          "source": "qml/modules/services/PomodoroIpc.qml",
+          "target": "pomodoro"
+        }
+      ],
+      "path": "qml/modules/services/PomodoroIpc.qml",
+      "sha256": "51846ec024e733f43200557f1c80b1f96ac070f617f00a93b0d15266b4a53ac7"
+    }
+  ]
+}

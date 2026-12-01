@@ -290,12 +290,8 @@ def _interpret(tokens: list[Token], text: str) -> object:
     return Expr(text[tokens[0].start:tokens[-1].end])
 
 
-def read_property(text: str, name: str) -> object:
-    """The literal value of the QML `property var <name>`, which must appear once."""
-    matches = list(re.finditer(rf"(?m)^[ \t]*(?:readonly[ \t]+)?property[ \t]+var[ \t]+{re.escape(name)}[ \t]*:", text))
-    if len(matches) != 1:
-        raise LiteralError(f"expected exactly one `property var {name}`, found {len(matches)}")
-    parser = _Parser(text, matches[0].end())
+def _read_at(text: str, offset: int, name: str) -> object:
+    parser = _Parser(text, offset)
     try:
         token = parser.lexer.peek()
         if token is not None and _is(token, "punct", "("):
@@ -311,3 +307,20 @@ def read_property(text: str, name: str) -> object:
     if not isinstance(value, (dict, list)):
         raise LiteralError(f"`{name}` is not an object or array literal")
     return value
+
+
+def read_property(text: str, name: str) -> object:
+    """The literal value of the QML `property var <name>`, which must appear once."""
+    matches = list(re.finditer(rf"(?m)^[ \t]*(?:readonly[ \t]+)?property[ \t]+var[ \t]+{re.escape(name)}[ \t]*:", text))
+    if len(matches) != 1:
+        raise LiteralError(f"expected exactly one `property var {name}`, found {len(matches)}")
+    return _read_at(text, matches[0].end(), name)
+
+
+def read_var(text: str, name: str) -> object:
+    """The literal value of a top-level JavaScript `var|let|const <name> = ...`
+    (a `.pragma library` data file), which must appear once."""
+    matches = list(re.finditer(rf"(?m)^(?:var|let|const)[ \t]+{re.escape(name)}[ \t]*=", text))
+    if len(matches) != 1:
+        raise LiteralError(f"expected exactly one top-level `var {name} =`, found {len(matches)}")
+    return _read_at(text, matches[0].end(), name)

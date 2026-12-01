@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "b8e6e88798cfc97b74bd746feb920d12b3c95b582666a5ec0bc66965cbe7e988",
-      "size": 6843,
+      "sha256": "b22080c74437beea020781e71941d484002d5edb40f2104ada09be6caf028a32",
+      "size": 7938,
       "source": "README.md"
     },
     {
@@ -1347,6 +1347,14 @@
       "source": "data/keybindings.json"
     },
     {
+      "destination": "data/presets/nomarchy-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e7c00ac3ba096d3fa9bb78807bac89113c6d0f100e906057eda8e08ce4d9cfe2",
+      "size": 180,
+      "source": "data/presets/nomarchy-default.json"
+    },
+    {
       "destination": "data/themes/catppuccin-latte/colors.toml",
       "install": true,
       "mode": "0644",
@@ -1710,24 +1718,24 @@
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3aa02e745575acbdf99566d7548f88dcb0b280fd45429229b46bae6c85a1a72e",
-      "size": 2998,
+      "sha256": "690291b7886ff610338954155d3f98af5ab1a4e07acce63713b1151649c73ade",
+      "size": 3868,
       "source": "data/upstream/contributions.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3a60af9a42b623ac984426053bf4332278b8e8f858cc7c06ac96c9f8fb1a2fa3",
-      "size": 15494,
+      "sha256": "f686b8a5d696c5e69b9cebb2dd81c371d880152b4522a49919391ae688506970",
+      "size": 16887,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "2013017d32f67999375604bcdea55655f8f70f33ecefaee709c0fcedca2db43e",
-      "size": 1830,
+      "sha256": "3d9e9ff436fbef9dba60c523b2c7cc2dc032515fa7f25d9aa6f0bf78d7557d25",
+      "size": 2153,
       "source": "item.toml"
     },
     {
@@ -1769,6 +1777,54 @@
       "sha256": "33b18f106a461a64b9b4822889be2c5081c566c6b05e7a0d1e8c7729b20a1877",
       "size": 385,
       "source": "qml/bar/Settings.qml"
+    },
+    {
+      "destination": "qml/components/notification/nomarchy-notifications/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d8eaaf553bb2a00adaf3f6f229d095a6595620924392bcb4bfed2db4fc211dd2",
+      "size": 3001,
+      "source": "qml/components/notification/nomarchy-notifications/Main.qml"
+    },
+    {
+      "destination": "qml/components/notification/nomarchy-notifications/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ebc7c74cd420f53627d992eed4b3320a19a6ca63e4115c8a931a8c74d01d5d35",
+      "size": 125,
+      "source": "qml/components/notification/nomarchy-notifications/component.toml"
+    },
+    {
+      "destination": "qml/components/osd/nomarchy-osd/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f4a5c304b7d92c18790d0447da2b266179cb42e6535d71505acba647becce366",
+      "size": 2277,
+      "source": "qml/components/osd/nomarchy-osd/Main.qml"
+    },
+    {
+      "destination": "qml/components/osd/nomarchy-osd/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "21f9bcc42adf069d2b76ed752865a55348491a2ff2b34126474780d2edf497aa",
+      "size": 184,
+      "source": "qml/components/osd/nomarchy-osd/component.toml"
+    },
+    {
+      "destination": "qml/components/powerMenu/nomarchy-system/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b9dbed09c0c23b7eec3b137fc458b8a5fca9dd1af5676a0dd218a7ab94bedeb1",
+      "size": 1898,
+      "source": "qml/components/powerMenu/nomarchy-system/Main.qml"
+    },
+    {
+      "destination": "qml/components/powerMenu/nomarchy-system/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6bc7f7e822f525f2c7f2460412c4970f3838b98362685b6fc49d7d211201e1fe",
+      "size": 159,
+      "source": "qml/components/powerMenu/nomarchy-system/component.toml"
     },
     {
       "destination": "qml/launcher/Main.qml",
@@ -1854,8 +1910,8 @@
       "destination": "qml/nomarchy/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fa9bceb01f331b4c20ac7bb7dfe4e9a8d6b023ff17675a86ea0e1e548941e99d",
-      "size": 2796,
+      "sha256": "3fc2cf1d8b3da8a8da106a921b91e5428d5a31cb444ce31b501bb616dbfaf133",
+      "size": 4023,
       "source": "qml/nomarchy/Runtime.qml"
     },
     {
@@ -4059,6 +4115,47 @@
             "screenshots/launcher/search.png"
           ]
         }
+      ],
+      "notification": [
+        {
+          "description": "Omarchy's notification toast card.",
+          "entry": "qml/components/notification/nomarchy-notifications/Main.qml",
+          "id": "nomarchy-notifications",
+          "name": "Nomarchy"
+        }
+      ],
+      "osd": [
+        {
+          "description": "Omarchy's volume, microphone and brightness overlay: a glyph, a level bar and the percentage.",
+          "entry": "qml/components/osd/nomarchy-osd/Main.qml",
+          "id": "nomarchy-osd",
+          "name": "Nomarchy"
+        }
+      ],
+      "powerMenu": [
+        {
+          "description": "Omarchy's System menu: lock, suspend, log out, reboot and shut down.",
+          "entry": "qml/components/powerMenu/nomarchy-system/Main.qml",
+          "id": "nomarchy-system",
+          "name": "Nomarchy"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "launcher": "nomarchy",
+              "notification": "nomarchy-notifications",
+              "osd": "nomarchy-osd",
+              "powerMenu": "nomarchy-system"
+            },
+            "settings": {}
+          },
+          "description": "The complete Nomarchy desktop: its bar, menu, System power menu, notification card and OSD.",
+          "file": "data/presets/nomarchy-default.json",
+          "id": "nomarchy-default",
+          "name": "Nomarchy"
+        }
       ]
     },
     "runtime": {},
@@ -4074,5 +4171,5 @@
       "osd"
     ]
   },
-  "version": "1.1.1"
+  "version": "1.2.0"
 }

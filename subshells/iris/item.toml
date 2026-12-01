@@ -1,14 +1,15 @@
 id = "iris"
 name = "Shima"
-version = "2.35.0"
+version = "2.36.0"
 summary = "Island bar, Shima dock, Spotlight and widgets for Ryoku"
-description = "Shima adapts iNiR's island panels as a modular subshell, with independently selectable bar, dock, Spotlight and desktop widgets."
+description = "Shima adapts iNiR's island panels as a modular subshell, with independently selectable bar, dock, Spotlight, desktop widgets, OSD, session screen, shortcuts sheet and password prompt."
 downloadPaused = true
 downloadPauseReason = "Updated modular subshell awaits fresh resource measurements and owner testing."
 license = "GPL-3.0-only"
 authors = ["snowarch and iNiR contributors", "Ryoku Team"]
 tags = ["panels", "widgets", "music", "visualizer"]
 upstream = "https://github.com/snowarch/iNiR"
+origin = "upstream"
 accent = "#c75a2b"
 surface = "#000000"
 preview = "preview.webp"
@@ -60,6 +61,12 @@ id = "inir"
 roster = "qml/desktop/roster.json"
 widget = "qml/desktop/Widget.qml"
 options = "qml/desktop/options"
+
+[[provides.preset]]
+id = "iris-default"
+name = "Shima"
+description = "The complete Shima desktop: its bar, dock, Spotlight, OSD, session screen, shortcuts sheet and password prompt."
+file = "data/presets/iris-default.json"
 
 [runtime]
 check = "bin/runtime-wanted"

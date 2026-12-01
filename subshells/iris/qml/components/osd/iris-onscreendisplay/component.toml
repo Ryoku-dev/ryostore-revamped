@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Shima"
+description = "iNiR's iRiS on-screen display for volume, microphone, brightness and media."

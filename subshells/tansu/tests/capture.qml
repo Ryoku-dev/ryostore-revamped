@@ -5,7 +5,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Ryoku.Ui.Singletons as Platform
 import shell.services as Host
-import "../qml/shared/services" as Services
+import "../qml/services" as Services
 
 Scope {
     id: capture

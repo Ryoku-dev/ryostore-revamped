@@ -1,302 +1,520 @@
 pragma Singleton
+
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import shell.services as Ryoku
-import gokko
+import "../../macshell"
+import "../../macshell/CaptureGate.js" as CaptureGate
 
-Scope {
+// Gokko's stand-in for MacShell's shell.qml: the one shared hub MacBar, MacDock,
+// ClockApp and AboutApp read through their `hub` property. It keeps upstream's
+// member names and capture gating, but reads windows through the Wm-backed
+// Hyprland facade, the wallpaper from Ryogami, notifications from Ryoku's
+// server, and colours and light/dark from Ryoku Settings. Each part loads only
+// while one of Gokko's entries uses it.
+Singleton {
+    id: hub
 
-    id: runtime
+    // ── who uses which part (entries count themselves in and out) ──
+    property int barUsers: 0
+    property int dockUsers: 0
+    property int dockShown: 0
+    property int launcherUsers: 0
+    property int clipboardUsers: 0
+    property int sidebarUsers: 0
+    property int wallpaperUsers: 0
+    property int switcherUsers: 0
+    property int osdUsers: 0
+    property int fullUsers: 0
+    property bool settingsRequested: false
 
-    property var monData: []
-    property var glassClients: []
-    // Wallpaper Engine entries may be project directories rather than images.
-    // Resolve their preview without treating the directory as an Image source.
+    readonly property bool spotlightWanted: launcherUsers > 0 || clipboardUsers > 0
+    // Parts drawn on MacBar's per-screen windows that are not the bar itself.
+    readonly property bool layerWanted: sidebarUsers > 0 || wallpaperUsers > 0 || switcherUsers > 0 || osdUsers > 0
+    readonly property bool barWanted: barUsers > 0 || dockUsers > 0 || spotlightWanted || layerWanted || fullUsers > 0 || settingsRequested
+
+    // ── the parts, under the names MacShell's files use ──
+    readonly property var bar: barLoader.item
+    readonly property var dock: dockLoader.item
+    readonly property var clock: clockLoader.item
+    readonly property var about: aboutLoader.item
+    readonly property var widgets: null
+    readonly property var desktop: null
+    function openSettings(pane) {
+        hub.settingsRequested = true;
+        if (hub.dock)
+            hub.dock.openPrefs(pane);
+    }
+
+    FontLoader { id: uiFontLoader; source: Qt.resolvedUrl("../../macshell/assets/fonts/OpenRunde-Regular.otf") }
+    FontLoader { id: uiBoldFontLoader; source: Qt.resolvedUrl("../../macshell/assets/fonts/OpenRunde-Semibold.otf") }
+    readonly property string boldFontFamily: uiBoldFontLoader.status === FontLoader.Ready ? uiBoldFontLoader.name : "Open Runde Semibold"
+
+    // ── the wallpaper the glass refracts: Ryogami's, resolved to a still image ──
     readonly property string wallpaperInput: String(Ryoku.Session.wallpaper || "")
     readonly property string wallpaperResolver: decodeURIComponent(
         String(Qt.resolvedUrl("../../../bin/resolve-wallpaper.sh")).replace(/^file:\/\//, ""))
-    property string posterPath: ""
-    readonly property string hostWallpaper: posterPath
-    // Niri can blur the actual animated desktop through ext-background-effect.
-    // Do not sample a Steam Workshop folder or substitute a low-res poster.
-    readonly property bool nativeBackdrop: macWm.provider === "niri"
-    readonly property var wallpaperMap: hostWallpaper === "" ? ({})
-        : ({ "wallpaper.default": hostWallpaper })
+    property string hostWallpaper: ""
+    readonly property var wallpaperMap: hub.hostWallpaper === "" ? ({}) : ({ "wallpaper.default": hub.hostWallpaper })
+    // MacShell asks for a fresh lookup; Ryogami's wallpaper is already followed live.
+    function refreshWallpaper() {
+    }
     function resolvePoster() {
-        if (posterProc.running) posterProc.running = false;
-        if (wallpaperInput === "") { posterPath = ""; return; }
-        // Do not emit an empty wallpaper map between Ryogami updates:
-        // every glass surface stays on the last resolved image until ready.
-        posterProc.command = ["sh", wallpaperResolver, wallpaperInput, Ryoku.Session.livePoster];
+        if (posterProc.running)
+            posterProc.running = false;
+        if (hub.wallpaperInput === "") {
+            hub.hostWallpaper = "";
+            return;
+        }
+        posterProc.command = ["sh", hub.wallpaperResolver, hub.wallpaperInput, Ryoku.Session.livePoster];
         posterProc.running = true;
     }
-    onWallpaperInputChanged: resolvePoster()
-    Component.onCompleted: resolvePoster()
+    onWallpaperInputChanged: hub.resolvePoster()
+    Component.onCompleted: hub.resolvePoster()
     Process {
         id: posterProc
         stdout: StdioCollector {
-            onStreamFinished: {
-                const path = text.trim().split("\n")[0] || "";
-                runtime.posterPath = path;
-                if (Quickshell.env("RYOKU_MACSHELL_PROBE"))
-                    console.log("MACSHELL_POSTER " + (path || "MISSING"));
-            }
+            onStreamFinished: hub.hostWallpaper = text.trim().split("\n")[0] || ""
         }
         stderr: StdioCollector {
-            onStreamFinished: if (text.trim() !== "") console.warn(text.trim())
+            onStreamFinished: if (text.trim() !== "") console.warn("[gokko] wallpaper:", text.trim())
         }
     }
-    readonly property string boldFontFamily: uiBoldFontLoader.status === FontLoader.Ready ? uiBoldFontLoader.name : "Open Runde Semibold"
-
-    // the single settings window lives in MacDock.qml; everything else reaches it through here
-    readonly property var bar: barLoader.item
-    readonly property var dock: dockLoader.item
-    property var widgets: null
-    property var clock: clockLoader.item
-    readonly property var about: aboutApp
-    function openSettings(pane) { settingsRequested = true; dockLoader.item.openPrefs(pane); }
-    property bool settingsRequested: false
 
     // set by MacBar / MacDock (Binding elements) when their glass needs live data
     property bool barWantsGeo: false
     property bool dockWantsGeo: false
-    property bool launcherWantsGeo: false
     property bool barWantsWallpaper: false
     property bool dockWantsWallpaper: false
     property bool widgetsWantWallpaper: false
 
-    // ── screen recording / screen sharing: the window captures sit out ──
-    // A recorder (wf-recorder, a screen share) and the glass's live ScreencopyViews all pull frames from Hyprland at the same
-    // time. With dozens of captures running, the compositor cut the Wayland connection ("invalid object NN") and the shell
-    // crashed. While something records, the glass keeps its last frames (and refreshes slowly, only while a popover is open);
-    // live capture resumes 1.5 s after the recording ends, spread over 0.6 s.
+    // ── screen recording / screen sharing: the window captures sit out (upstream shell.qml) ──
     property bool captureQuiet: false
-    readonly property bool wantQuiet: bar ? (bar.recording || bar.recRun || bar.privacy.share.length > 0) : false
-    onWantQuietChanged: { if (wantQuiet) { quietRelease.stop(); captureQuiet = true; } else quietRelease.restart(); }
-    Timer { id: quietRelease; interval: 1500; onTriggered: runtime.captureQuiet = false }
-
-    // ── capture hold: the Dock's window PREVIEWS (thumbnails) are not captured while windows are being opened / closed ──
-    // (Liquid Glass backdrops are NOT affected: they capture exactly as in the older version, see tlFor below.)
-    // Crash: opening / closing many windows quickly ended with
-    //   wl_display#1: error 0: invalid object NNN
-    // (WAYLAND_DEBUG showed a hyprland_toplevel_export_frame_v1 destroyed by the shell while it was still in flight, i.e. before
-    // Hyprland answered ready / failed; the compositor then killed the whole Wayland connection.)
-    // Two stages, so an in-flight frame is never aborted:
-    //   stage 1 (captureHold): live capture stops, the current frame finishes;
-    //   stage 2 (captureCut, 0.5 s later): the capture source is released. A short hold never reaches stage 2.
-    // The hold starts on every openwindow / closewindow and ends 1.2 s after the last one; the previews then resume.
-    // windowCapture = false (Dock Preferences, or  qs -c <config> ipc call glass captures false) switches the window previews off.
-    readonly property bool windowCapture: dock ? dock.windowCapture : false      // Dock Preferences -> "Live window capture" (saved in macdock/settings.json)
-    property bool churn: false
-    readonly property bool captureHold: churn || !windowCapture || (bar ? bar.gaming : false)
-    // Liquid Glass: only stage 1, and only while windows open / close. Live capture pauses (the glass keeps its last frame, the capture
-    // source stays attached, so nothing goes blank), then resumes. Not tied to the previews switch, never cut.
-    readonly property bool glassHold: churn || (bar ? bar.gaming : false)
-    property bool captureCut: false
-    // Dock previews no longer pause as a whole while windows open / close (that froze every preview for ~1.5 s):
-    // only the CLOSING window's own preview stops its live capture, the moment Hyprland announces the close
-    // (before the toplevel is destroyed, so no frame is ever aborted in flight). Everything else keeps running.
-    readonly property bool previewHold: !windowCapture || (bar ? bar.gaming : false)
-    property var closingWins: ({})
-    onCaptureHoldChanged: { if (captureHold) cutDelay.restart(); else { cutDelay.stop(); captureCut = false; } }
-    Timer { id: cutDelay; interval: 500; onTriggered: runtime.captureCut = true }
-    Timer { id: closingForget; interval: 3000; onTriggered: runtime.closingWins = ({}) }
-    Timer { id: churnRelease; interval: 1200; onTriggered: runtime.churn = false }
-    // forget admission records of windows that no longer exist (the table grew by one entry per window ever opened)
-    function tlPrune() {
-        var ts = macWm.toplevels.values, live = {}, k;
-        for (var i = 0; i < ts.length; i++) live[ts[i].address] = true;
-        for (k in tlState.ready) if (!live[k]) delete tlState.ready[k];
-    }
-
-
-    // window + monitor geometry for the Liquid Glass backdrops
-
-    // Fast (90 ms, exactly as before) while windows are opening / moving / being dragged, relaxed (250 ms) once
-    // nothing has changed for 1.5 s. Every poll spawns three processes, so an idle desktop now costs ~1/4 of before.
-    property bool geoHot: true
-    property string lastActive: ""
-    property string geoLast: ""
-    Timer { id: geoCool; interval: 1500; onTriggered: runtime.geoHot = false }
-    Connections {
-        target: macWm
-        function onRawEvent(event) {
-            if (event.name === "openwindow" || event.name === "closewindow") { runtime.churn = true; churnRelease.restart(); }
-            if (event.name === "closewindow") {
-                var cw = {}, a = String(event.data).replace(/^0x/, "");
-                for (var k in runtime.closingWins) cw[k] = true;
-                cw[a] = true;
-                runtime.closingWins = cw;
-                closingForget.restart();
-            }
-            // titles changing (terminals, browsers, players do it all the time) move nothing on screen
-            var en = event.name;
-            if (en === "windowtitle" || en === "windowtitlev2" || en === "activewindow") return;
-            // our own window previews / screen captures announce themselves as "screencast": not a change
-            if (en === "screencast" || en === "screencastv2") return;
-            // workspace switch, window moved to another workspace / monitor, fullscreen, float toggle, special workspace:
-            // refresh monitors + windows NOW so the glass (and smart hide) follow within a frame, not on the next poll
-            if (en === "workspace" || en === "workspacev2" || en === "focusedmon" || en === "focusedmonv2" || en === "activespecial" || en === "activespecialv2"
-                || en === "moveworkspace" || en === "moveworkspacev2" || en === "movewindow" || en === "movewindowv2" || en === "fullscreen"
-                || en === "changefloatingmode" || en === "openwindow" || en === "closewindow") {
-                try { macWm.refreshMonitors(); macWm.refreshToplevels(); } catch (err) { }
-            }
-            // focus only matters when it moves to ANOTHER window (titles changing re-send the same one)
-            if (en === "activewindowv2") { if (event.data === runtime.lastActive) return; runtime.lastActive = event.data; }
-            runtime.geoHot = true; geoCool.restart(); tlDebounce.restart();
+    readonly property bool wantQuiet: hub.bar ? (hub.bar.recording || hub.bar.recRun || hub.bar.privacy.share.length > 0) : false
+    onWantQuietChanged: {
+        if (wantQuiet) {
+            quietRelease.stop();
+            captureQuiet = true;
+        } else {
+            quietRelease.restart();
         }
+    }
+    Timer { id: quietRelease; interval: 1500; onTriggered: hub.captureQuiet = false }
+
+    readonly property bool gaming: hub.bar ? hub.bar.gaming : false
+    readonly property bool windowCapture: hub.dock ? hub.dock.windowCapture : false
+    property bool churn: false
+    readonly property bool captureHold: churn || !windowCapture || gaming
+    readonly property bool glassHold: (churn && Quickshell.env("MACSHELL_CHURNPAUSE") !== "0") || storm || preClose || gaming
+    property bool captureCut: false
+    property bool storm: false
+    Timer {
+        interval: 250
+        repeat: true
+        running: hub.barWantsGeo || hub.dockWantsGeo
+        onTriggered: {
+            if (CaptureGate.recentFails(2000) >= 5) {
+                stormEnd.restart();
+                if (!hub.storm)
+                    hub.storm = true;
+            }
+        }
+    }
+    Timer { id: stormEnd; interval: 1200; onTriggered: hub.storm = false }
+    readonly property bool barHold: preClose || gaming || (churn && Quickshell.env("MACSHELL_CHURNPAUSE") === "1")
+    readonly property bool previewHold: !windowCapture || storm || preClose || gaming
+    property var closingWins: ({})
+    onCaptureHoldChanged: {
+        if (captureHold) {
+            cutDelay.restart();
+        } else {
+            cutDelay.stop();
+            captureCut = false;
+        }
+    }
+    Timer { id: cutDelay; interval: 500; onTriggered: hub.captureCut = true }
+    Timer { id: closingForget; interval: 3000; onTriggered: hub.closingWins = ({}) }
+    Timer { id: churnRelease; interval: 350; onTriggered: hub.churn = false }
+
+    // ── closing on purpose: go quiet first, then close ──
+    property bool preClose: false
+    property var preCloseQueue: []
+    Timer {
+        id: preCloseT
+        interval: 150
+        onTriggered: {
+            const queue = hub.preCloseQueue;
+            hub.preCloseQueue = [];
+            for (let i = 0; i < queue.length; i++) {
+                try {
+                    queue[i]();
+                } catch (err) {
+                    console.log("[macshell] close:", err);
+                }
+            }
+            preCloseDone.restart();
+        }
+    }
+    Timer { id: preCloseDone; interval: 250; onTriggered: if (hub.preCloseQueue.length === 0) hub.preClose = false }
+    function closeQuietly(fn) {
+        hub.preClose = true;
+        preCloseDone.stop();
+        const queue = hub.preCloseQueue.slice();
+        queue.push(fn);
+        hub.preCloseQueue = queue;
+        preCloseT.restart();
     }
 
     // ── window capture gate (shared by the Menu Bar and the Dock glass) ──
-    // A window is only handed to a ScreencopyView 0.2 s after it appeared (shorter than the open animation, so nobody sees it),
-    // and windows that appear together (opening a batch of apps, a game launcher...) are admitted ONE EVERY 110 ms instead of
-    // all at once. Hyprland answers every live capture with a frame request; starting a dozen of them in the same instant
-    // while a screen recorder is also pulling frames is what made the compositor drop frames and the Wayland connection
-    // die ("invalid object NN"). Short-lived dialogs that close while their first frame is in flight are covered by the 0.2 s.
     property int tlTick: 0
-    property var tlState: ({ ready: {}, last: 0, next: 0 })     // plain bookkeeping: mutated inside bindings WITHOUT notifying (no binding loop)
-    Timer { id: tlYoung; onTriggered: { runtime.tlState.next = 0; runtime.tlTick++; } }
-    Timer { id: tlDebounce; interval: 120; onTriggered: { runtime.tlPrune(); runtime.tlSeed(); runtime.tlTick++; } }
+    property var tlState: ({ "ready": {}, "last": 0, "next": 0 })
+    Timer { id: tlYoung; onTriggered: { hub.tlState.next = 0; hub.tlTick++; } }
+    Timer { id: tlDebounce; interval: 120; onTriggered: { hub.tlPrune(); hub.tlSeed(); hub.tlTick++; } }
     function tlArm() {
-        var st = tlState, d = st.next - Date.now();
+        const d = hub.tlState.next - Date.now();
         tlYoung.interval = Math.max(10, d) + 15;
         tlYoung.restart();
     }
-    // Windows are admitted the moment Hyprland first lists them (not the first time their workspace becomes visible), so switching to a
-    // workspace whose windows are already open captures them AT ONCE instead of after the 0.2 s "young window" delay.
+    function tlPrune() {
+        const ts = Hyprland.toplevels.values, live = {};
+        for (let i = 0; i < ts.length; i++)
+            live[ts[i].address] = true;
+        for (const k in hub.tlState.ready)
+            if (!live[k])
+                delete hub.tlState.ready[k];
+    }
     function tlSeed() {
-        var ts = macWm.toplevels.values, st = tlState, now = Date.now();
-        for (var i = 0; i < ts.length; i++) {
-            var a = ts[i].address;
-            if (st.ready[a] === undefined) { st.ready[a] = Math.max(now + 200, st.last + 110); st.last = st.ready[a]; }
+        const ts = Hyprland.toplevels.values, st = hub.tlState, now = Date.now();
+        for (let i = 0; i < ts.length; i++) {
+            const a = ts[i].address;
+            if (st.ready[a] === undefined) {
+                st.ready[a] = Math.max(now + 100, st.last + 70);
+                st.last = st.ready[a];
+            }
         }
     }
     function tlFor(addr) {
-        var a = String(addr).replace(/^0x/, "");
-        var ts = macWm.toplevels.values;
-        for (var i = 0; i < ts.length; i++) {
-            if (ts[i].address !== a) continue;
-            var st = tlState, now = Date.now();
+        const a = String(addr).replace(/^0x/, "");
+        const ts = Hyprland.toplevels.values;
+        for (let i = 0; i < ts.length; i++) {
+            if (ts[i].address !== a)
+                continue;
+            const st = hub.tlState, now = Date.now();
             if (st.ready[a] === undefined) {
-                st.ready[a] = Math.max(now + 200, st.last + 110);
+                st.ready[a] = Math.max(now + 100, st.last + 70);
                 st.last = st.ready[a];
             }
             if (st.ready[a] > now) {
-                if (st.next === 0 || st.ready[a] < st.next) { st.next = st.ready[a]; Qt.callLater(tlArm); }
+                if (st.next === 0 || st.ready[a] < st.next) {
+                    st.next = st.ready[a];
+                    Qt.callLater(hub.tlArm);
+                }
                 return null;
             }
             return ts[i].wayland;
         }
         return null;
     }
-    // Fallback path (hyprctl, three processes per poll). Only used while the fast path below is not available.
 
-
-    // Fast path: ask Hyprland over Quickshell's own IPC socket (no process spawns), so the glass follows windows every
-    // ~16 ms while they open / move / resize and the backdrop is real-time. Falls back to the hyprctl poller above
-    // when this Quickshell build can't provide the data.
-    property bool ipcOk: false
-    property bool ipcBroken: false
-    function ipcPoll() {
-        var ts, ms, i, o, m, cl = [], mo = [];
-        try {
-            ts = macWm.toplevels.values;
-            ms = macWm.monitors.values;
-            for (i = 0; i < ts.length; i++) { o = ts[i].lastIpcObject; if (o && o.address !== undefined) cl.push(o); }
-            for (i = 0; i < ms.length; i++) { m = ms[i].lastIpcObject; if (m && m.name !== undefined) mo.push(m); }
-            macWm.refreshToplevels();      // the answer lands in lastIpcObject and is read on the next tick
-            macWm.refreshMonitors();
-        } catch (err) { ipcBroken = true; ipcOk = false; return; }
-        if (mo.length === 0 || (ts.length > 0 && cl.length === 0)) { ipcOk = false; return; }
-        ipcOk = true;
-        tlSeed();
-        // fingerprint the GEOMETRY only: a window retitling itself (a terminal, a browser tab, a player) is no
-        // reason to wake the 60 Hz path — that kept it hot (and the main thread busy) the whole time
-        var gk = [], j, c;
-        for (j = 0; j < cl.length; j++) {
-            c = cl[j];
-            gk.push([c.address, c.at, c.size, c.workspace ? c.workspace.id : 0, c.monitor, c.floating, c.fullscreen, c.mapped, c.hidden]);
+    // ── window + monitor geometry for the Liquid Glass backdrops ──
+    // Wm streams its state, so the geometry is re-read when it changes instead
+    // of being polled; the fingerprint keeps a retitled window from re-syncing
+    // every backdrop.
+    property var monData: []
+    property var glassClients: []
+    property string geoLast: ""
+    property string lastActive: ""
+    readonly property bool geoWanted: hub.barWantsGeo || hub.dockWantsGeo
+    onGeoWantedChanged: if (geoWanted) hub.kickGeo()
+    function readGeometry() {
+        if (!hub.geoWanted)
+            return;
+        const ts = Hyprland.toplevels.values, ms = Hyprland.monitors.values, cl = [], mo = [];
+        for (let i = 0; i < ts.length; i++) {
+            const o = ts[i].lastIpcObject;
+            if (o && o.address !== undefined)
+                cl.push(o);
         }
-        var mk = [];
-        for (j = 0; j < mo.length; j++) mk.push([mo[j].name, mo[j].x, mo[j].y, mo[j].width, mo[j].height, mo[j].scale, mo[j].activeWorkspace ? mo[j].activeWorkspace.id : 0, mo[j].specialWorkspace ? mo[j].specialWorkspace.id : 0]);
-        var key = JSON.stringify([mk, gk]);
-        if (key === geoLast) return;
-        geoLast = key;
-        geoHot = true; geoCool.restart();
-        monData = mo;
-        glassClients = cl;
+        for (let i = 0; i < ms.length; i++) {
+            const m = ms[i].lastIpcObject;
+            if (m && m.name !== undefined)
+                mo.push(m);
+        }
+        hub.tlSeed();
+        let key = "";
+        for (const m of mo)
+            key += m.name + "," + m.x + "," + m.y + "," + m.width + "," + m.height + "," + m.scale + ","
+                + (m.activeWorkspace ? m.activeWorkspace.id : 0) + ";";
+        key += "|";
+        for (const c of cl)
+            key += c.address + "," + c.at + "," + c.size + "," + (c.workspace ? c.workspace.id : 0) + ","
+                + c.monitor + "," + (c.floating ? 1 : 0) + "," + c.fullscreen + ";";
+        if (key === hub.geoLast)
+            return;
+        hub.geoLast = key;
+        hub.monData = mo;
+        hub.glassClients = cl;
     }
-    // Re-read monitors + windows right now (the bar changed size, so every tiled window just moved) and keep re-reading for a moment
-    // while Hyprland settles, even when nothing is polling at the time. Forgets the last fingerprint so the result is always applied.
     function kickGeo() {
-        geoLast = ""; geoHot = true; geoCool.restart(); tlDebounce.restart();
-        kickPass = 0; kickT.restart();
+        hub.geoLast = "";
+        tlDebounce.restart();
+        Qt.callLater(hub.readGeometry);
     }
-    property int kickPass: 0
-    Timer {
-        id: kickT; interval: 120; repeat: true
-        onTriggered: {
-            runtime.kickPass++;
-            if (runtime.ipcOk && !runtime.ipcBroken) runtime.ipcPoll();
-            else if (macWm.ready) runtime.ipcPoll();
-            if (runtime.kickPass >= 6) kickT.stop();
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) {
+            const en = event.name;
+            if (en === "openwindow" || en === "closewindow") {
+                hub.churn = true;
+                churnRelease.restart();
+            }
+            if (en === "closewindow") {
+                const cw = {}, a = String(event.data).replace(/^0x/, "");
+                for (const k in hub.closingWins)
+                    cw[k] = true;
+                cw[a] = true;
+                hub.closingWins = cw;
+                closingForget.restart();
+            }
+            if (en === "windowtitlev2")
+                return;
+            if (en === "activewindowv2") {
+                if (event.data === hub.lastActive)
+                    return;
+                hub.lastActive = event.data;
+            }
+            tlDebounce.restart();
+            Qt.callLater(hub.readGeometry);
         }
     }
-    Timer {
-        // fast (60 Hz) for 1.5 s after any window event, otherwise a relaxed 2.5 Hz check (idle CPU)
-        interval: runtime.geoHot ? 16 : 400
-        repeat: true
-        running: (runtime.barWantsGeo || runtime.dockWantsGeo || runtime.launcherWantsGeo) && macWm.ready
-        triggeredOnStart: true
-        onTriggered: runtime.ipcPoll()
+
+    // ── Ryoku drives these MacShell settings while Gokko is in use ──
+    // `heldSettings` keeps each file's own values, so MacShell's save writes
+    // them back instead of Ryoku's.
+    property var heldSettings: ({})
+    property var heldDockSettings: ({})
+    readonly property var barDefaults: ({
+        "barEnabled": true, "spotlightEnabled": true, "ccEnabled": true, "notificationsEnabled": true, "launcher": "",
+        "accent": "#0a84ff", "darkMode": true, "appearanceMode": "dark", "wallpaperPath": "",
+        "nightOn": false, "keepAwake": false, "dnd": false
+    })
+    readonly property var dockDefaults: ({
+        "dockEnabled": true, "accent": "#0A84FF", "darkMode": true, "appearanceMode": "dark", "wallpaperPath": ""
+    })
+    function held(json, defaults) {
+        const out = {};
+        let saved = {};
+        try {
+            saved = JSON.parse(json) || {};
+        } catch (e) {
+            saved = {};
+        }
+        for (const k in defaults)
+            out[k] = saved[k] !== undefined ? saved[k] : defaults[k];
+        return out;
+    }
+    FileView {
+        path: Quickshell.env("HOME") + "/.config/macbar/settings.json"
+        blockLoading: true
+        printErrors: false
+        onLoaded: hub.heldSettings = hub.held(text(), hub.barDefaults)
+        onLoadFailed: hub.heldSettings = hub.held("{}", hub.barDefaults)
+    }
+    FileView {
+        path: Quickshell.env("HOME") + "/.config/macdock/settings.json"
+        blockLoading: true
+        printErrors: false
+        onLoaded: hub.heldDockSettings = hub.held(text(), hub.dockDefaults)
+        onLoadFailed: hub.heldDockSettings = hub.held("{}", hub.dockDefaults)
     }
 
-    onHostWallpaperChanged: {
-        if (Quickshell.env("RYOKU_MACSHELL_PROBE"))
-            console.log("MACSHELL_HOST_WALLPAPER " + hostWallpaper);
+    readonly property var barHolds: ({
+        "barEnabled": hub.barUsers > 0,
+        "spotlightEnabled": hub.spotlightWanted,
+        "launcher": hub.launcherUsers > 0 ? "" : "ryoku-shell launcher",
+        "ccEnabled": hub.barUsers > 0 || hub.sidebarUsers > 0,
+        "notificationsEnabled": hub.barUsers > 0,
+        "osdReady": hub.osdUsers > 0,
+        "accent": String(Ryoku.Theme.primary),
+        "darkMode": Ryoku.Theme.dark,
+        "appearanceMode": Ryoku.Theme.dark ? "dark" : "light",
+        "wallpaperPath": hub.hostWallpaper,
+        "nightOn": Ryoku.Nightlight.on,
+        "keepAwake": Ryoku.Flags.keepAwake,
+        "dnd": Ryoku.Flags.dnd
+    })
+    readonly property var dockHolds: ({
+        "dockEnabled": hub.dockUsers > 0 && hub.dockShown > 0,
+        "accent": String(Ryoku.Theme.primary),
+        "darkMode": Ryoku.Theme.dark,
+        "appearanceMode": Ryoku.Theme.dark ? "dark" : "light",
+        "wallpaperPath": hub.hostWallpaper
+    })
+    onBarChanged: hub.hold(hub.bar, hub.barHolds)
+    onDockChanged: hub.hold(hub.dock, hub.dockHolds)
+    // Applied from creation on, so MacShell's own load is re-held key by key
+    // and nothing it would have shown for a frame appears.
+    function hold(target, holds) {
+        if (!target)
+            return;
+        for (const k in holds) {
+            if (k === "wallpaperPath" && holds[k] === "")
+                continue;
+            if (String(target[k]) !== String(holds[k]))
+                target[k] = holds[k];
+        }
+    }
+    function holdAll() {
+        hub.hold(hub.bar, hub.barHolds);
+        hub.hold(hub.dock, hub.dockHolds);
+    }
+    onBarHoldsChanged: hub.hold(hub.bar, hub.barHolds)
+    onDockHoldsChanged: hub.hold(hub.dock, hub.dockHolds)
+    Connections {
+        target: hub.bar
+        ignoreUnknownSignals: true
+        function onSettingsReadyChanged() { hub.holdAll(); }
+        function onBarEnabledChanged() { hub.holdAll(); }
+        function onSpotlightEnabledChanged() { hub.holdAll(); }
+        function onLauncherChanged() { hub.holdAll(); }
+        function onCcEnabledChanged() { hub.holdAll(); }
+        function onNotificationsEnabledChanged() { hub.holdAll(); }
+        function onOsdReadyChanged() { hub.holdAll(); }
+        function onAccentChanged() { hub.holdAll(); }
+        function onDarkModeChanged() { hub.holdAll(); }
+        function onAppearanceModeChanged() { hub.holdAll(); }
+        function onWallpaperPathChanged() { hub.holdAll(); }
+        function onNightOnChanged() { hub.holdAll(); }
+        function onKeepAwakeChanged() { hub.holdAll(); }
+        function onDndChanged() { hub.holdAll(); }
+    }
+    Connections {
+        target: hub.dock
+        ignoreUnknownSignals: true
+        function onSettingsReadyChanged() { hub.holdAll(); }
+        function onDockEnabledChanged() { hub.holdAll(); }
+        function onAccentChanged() { hub.holdAll(); }
+        function onDarkModeChanged() { hub.holdAll(); }
+        function onAppearanceModeChanged() { hub.holdAll(); }
+        function onWallpaperPathChanged() { hub.holdAll(); }
     }
 
+    // ── notifications: Ryoku keeps the server; the bar draws what arrives ──
+    property var bridgedNotifications: ({})
+    readonly property double bridgeStartedAt: Date.now()
+    function syncNotifications() {
+        if (!hub.bar || hub.barUsers === 0 || !hub.bar.notificationsEnabled)
+            return;
+        const tracked = Ryoku.Notifs.tracked || [];
+        for (const n of tracked) {
+            const key = String(n.id);
+            if (hub.bridgedNotifications[key])
+                continue;
+            hub.bridgedNotifications[key] = true;
+            if (Number(Ryoku.Notifs.arrivalMs[n.id] || 0) >= hub.bridgeStartedAt)
+                hub.bar.notifReceive(n);
+        }
+    }
+    Connections {
+        target: Ryoku.Notifs
+        function onTrackedChanged() { hub.syncNotifications(); }
+    }
 
-    property int barUsers: 0
-    property int dockUsers: 0
-    property int fullUsers: 0
-    readonly property bool barActive: barUsers > 0
-    readonly property bool dockActive: dockUsers > 0
-    readonly property bool fullActive: fullUsers > 0
-    WmBridge { id: macWm }
-    property int launcherUsers: 0
-    readonly property var launcher: launcherLoader.item
-    readonly property var glass: sharedGlass
-    GlassShader { id: sharedGlass }
-    Loader { id: barLoader; active: runtime.barActive || runtime.fullActive; sourceComponent: BarModel { hub: runtime } }
-    Loader { id: dockLoader; active: runtime.dockActive || runtime.fullActive || runtime.settingsRequested; sourceComponent: DockModel { hub: runtime } }
-    Loader { id: launcherLoader; active: runtime.launcherUsers > 0; sourceComponent: LauncherModel { hub: runtime } }
-    FontLoader { id: uiFontLoader; source: Qt.resolvedUrl("../assets/fonts/OpenRunde-Regular.otf") }
-    FontLoader { id: uiBoldFontLoader; source: Qt.resolvedUrl("../assets/fonts/OpenRunde-Semibold.otf") }
+    // ── the parts ──
+    Loader {
+        id: barLoader
+        active: hub.barWanted
+        sourceComponent: MacBar { hub: hub }
+    }
+    Loader {
+        id: dockLoader
+        active: hub.dockUsers > 0 || hub.settingsRequested
+        sourceComponent: MacDock { hub: hub; bar: hub.bar }
+    }
     Loader {
         id: clockLoader
-        active: runtime.fullActive || runtime.barActive
-        sourceComponent: ClockApp { hub: runtime }
+        active: hub.barUsers > 0 && hub.bar !== null
+        sourceComponent: ClockApp {
+            id: clockApp
+            hub: hub
+            appEnabled: clockApp.manualOverride ? clockApp.manualVal : hub.bar.clockAppEnabled
+        }
     }
-    AboutApp { id: aboutApp; hub: runtime }
+    Loader {
+        id: aboutLoader
+        active: hub.barUsers > 0
+        sourceComponent: AboutApp { hub: hub }
+    }
+
+    // ── upstream shell.qml's IPC, prefixed so it never meets another item's ──
     IpcHandler {
         target: "macshell-settings"
-        function open(): void { runtime.openSettings("general"); }
-        function toggle(): void { runtime.openSettings("general"); }
-        function pane(id: string): void { runtime.openSettings(id); }
+        function open(): void { hub.openSettings("general"); }
+        function toggle(): void {
+            hub.settingsRequested = true;
+            if (hub.dock)
+                hub.dock.togglePrefs("general");
+        }
+        function pane(id: string): void { hub.openSettings(id); }
     }
     IpcHandler {
         target: "macshell-clock"
-        function open(): void { if (runtime.clock) runtime.clock.open(); }
-        function tab(name: string): void { if (runtime.clock) runtime.clock.open(name); }
-        function stop(): void { if (runtime.clock) runtime.clock.stopRing(); }
-        function snooze(): void { if (runtime.clock) runtime.clock.snooze(); }
+        function open(): void { if (hub.clock) hub.clock.open(); }
+        function tab(name: string): void { if (hub.clock) hub.clock.open(name); }
+        function stop(): void { if (hub.clock) hub.clock.stopRing(); }
+        function snooze(): void { if (hub.clock) hub.clock.snooze(); }
     }
     IpcHandler {
         target: "macshell-about"
-        function open(): void { aboutApp.open(); }
-        function close(): void { aboutApp.close(); }
-        function toggle(): void { aboutApp.toggle(); }
+        function open(): void { if (hub.about) hub.about.open(); }
+        function close(): void { if (hub.about) hub.about.close(); }
+        function toggle(): void { if (hub.about) hub.about.toggle(); }
+    }
+    IpcHandler {
+        target: "macshell-notifications"
+        function open(): void { if (hub.bar) hub.bar.notifPopRequest(true); }
+        function close(): void { if (hub.bar) hub.bar.notifPopRequest(false); }
+        function clear(): void { if (hub.bar) hub.bar.notifClearAnimated(); }
+        function dismiss(id: int): void {
+            if (!hub.bar)
+                return;
+            hub.bar.notifDelete(id);
+            hub.bar.notifUnread = Math.max(0, hub.bar.notifUnread - 1);
+        }
+    }
+    IpcHandler {
+        target: "macshell-gaming"
+        function toggle(): void { if (hub.bar) hub.bar.gamingMode = !hub.bar.gaming; }
+        function on(): void { if (hub.bar) hub.bar.gamingMode = true; }
+        function off(): void {
+            if (!hub.bar)
+                return;
+            hub.bar.gamingMode = false;
+            hub.bar.gamingAutoActive = false;
+        }
+    }
+    IpcHandler {
+        target: "macshell-glass"
+        function captures(on: bool): void { if (hub.dock) hub.dock.windowCapture = on; }
+    }
+
+    // The dock window MacDock made for one output, for the dock contract's `surface`.
+    function dockSurfaceFor(name) {
+        const d = hub.dock;
+        if (!d)
+            return null;
+        const kids = d.data || d.children || [];
+        for (let i = 0; i < kids.length; i++) {
+            const instances = kids[i] && kids[i].instances;
+            if (!instances)
+                continue;
+            for (let j = 0; j < instances.length; j++) {
+                const w = instances[j];
+                if (w && w.screen && w.screen.name === name)
+                    return w;
+            }
+        }
+        return null;
     }
 }

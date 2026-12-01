@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "roster": {
+    "file": "qml/widgets/roster.json",
+    "widgets": [
+      "weather",
+      "calendar",
+      "clock",
+      "player",
+      "image"
+    ]
+  },
+  "colorscheme": [],
+  "preset": [],
+  "settings": [],
+  "upstreamComponents": []
+}

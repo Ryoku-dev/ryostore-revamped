@@ -8,14 +8,12 @@ import "shared/common"
 import "bar/island/core"
 import "extras/sidebarPolicies"
 import "extras/sidebarDashboard"
-import "extras/sessionScreen"
 import "extras/mediaControls"
 import "extras/bluetoothConnectionPopup"
 import "extras/bluetoothPairing"
 import "extras/modeFlashPopup"
 import "extras/alarmRingingPopup"
 import "extras/timerAlertPopup"
-import "extras/polkit"
 import "extras/screenCorners"
 import "extras/wrappedFrame"
 import "extras/modes"
@@ -39,7 +37,9 @@ Scope {
     SidebarPolicies {}
     SidebarDashboard {}
 
-    SessionScreen {}
+    // The session screen and the password prompt are separate parts
+    // (components/powerMenu/imi-session, components/polkit/imi-polkit), which
+    // imi-default selects with this bundle.
     MediaControls {}
 
     Loader {
@@ -61,7 +61,6 @@ Scope {
     }
     ScreenCorners {}
 
-    Polkit {}
     Loader {
         active: scene.usingWrappedFrame
         sourceComponent: WrappedFrame {}

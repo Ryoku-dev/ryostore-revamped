@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Cheatsheet"
+description = "Tansu's cork board of shortcut notes."

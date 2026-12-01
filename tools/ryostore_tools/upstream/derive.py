@@ -6,8 +6,14 @@ offline, deterministic path `build.py` checks); with one they read the upstream
 checkout so the bot can list what is new. Outputs:
 
 - the roster file of the item's `[[provides.desktopWidgets]]` row;
-- `data/colorschemes/<id>.json` and `data/presets/<id>.json`;
+- `data/colorschemes/<id>.json` (a scheme's dark and light palettes merge into
+  one file), `data/presets/<id>.json` and `data/settings/<id>.json`;
 - `data/upstream/contributions.json`, which the build turns into provides rows.
+
+Every entry may `rename` derived data (upstream name or stem -> new stem). A
+preset entry may carry `components` (kind -> contribution id), which every
+preset it derives selects, and a preset stem that already starts with the item
+id loses that prefix, so upstream "<item> Default" becomes `<item>-default`.
 
 `data/upstream/contrib-overrides.json` holds the hand-written labels, gloss and
 prefixes that upstream does not carry; they win over derived values.
@@ -18,8 +24,10 @@ import fnmatch
 import json
 from pathlib import Path
 import re
+from types import SimpleNamespace
 import tomllib
 
+from ..platform import KIND_FAMILIES
 from .extractors import EXTRACTORS
 from .extractors.model import DeriveError, NotMaterialised, check_keys, slug, text
 from .model import Integration, safe_path
@@ -28,16 +36,19 @@ CONTRIBUTIONS = "data/upstream/contributions.json"
 OVERRIDES = "data/upstream/contrib-overrides.json"
 CONTRIBUTION_ID = re.compile(r"[a-z][a-z0-9-]{1,30}")
 WIDGET_ID = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")
-ENTRY_KEYS = {"extractor", "from", "local"}
+ENTRY_KEYS = {"extractor", "from", "local", "rename"}
 ROSTER_ENTRY_KEYS = {"prefix", "widgets"}
+PRESET_ENTRY_KEYS = {"components"}
 ROSTER_ORDER = ("id", "prefix", "label", "icon", "gloss", "kind", "sizes")
 OVERRIDE_FIELDS = {
     "desktopWidgets": {"label": str, "gloss": str, "prefix": str, "icon": str, "kind": str, "sizes": list},
     "colorscheme": {"name": str, "description": str},
     "preset": {"name": str, "description": str},
+    "settings": {"name": str, "description": str},
 }
 # Output name -> contributions.json section holding the rows it produces.
-SECTIONS = {"colorscheme": "colorscheme", "preset": "preset", "components": "upstreamComponents"}
+SECTIONS = {"colorscheme": "colorscheme", "preset": "preset", "settings": "settings", "components": "upstreamComponents"}
+DATA_FOLDERS = ("data/colorschemes/", "data/presets/", "data/settings/")
 
 
 class Source:
@@ -186,6 +197,31 @@ def _contribution_id(item: str, stem: str, label: str, seen: set[str]) -> str:
     return value
 
 
+def _rename(entry: dict, label: str) -> dict[str, str]:
+    table = entry.get("rename", {})
+    if not isinstance(table, dict):
+        raise DeriveError(f"{label}.rename: expected an object of upstream name or stem -> stem")
+    result = {}
+    for key, value in table.items():
+        stem = slug(value) if isinstance(value, str) else ""
+        if not stem:
+            raise DeriveError(f"{label}.rename.{key}: expected a non-empty stem")
+        result[key] = stem
+    return result
+
+
+def _selection(entry: dict, label: str) -> dict[str, str]:
+    table = entry.get("components", {})
+    if not isinstance(table, dict):
+        raise DeriveError(f"{label}.components: expected an object of kind -> contribution id")
+    for kind, contribution in table.items():
+        if KIND_FAMILIES.get(kind) in (None, "data"):
+            raise DeriveError(f"{label}.components.{kind}: not a component kind")
+        if not isinstance(contribution, str):
+            raise DeriveError(f"{label}.components.{kind}: expected a contribution id, or \"\" for Ryoku's own")
+    return dict(table)
+
+
 def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None, *, write: bool = True) -> dict:
     """Regenerate the derived contributions. Returns `roster` (records or None),
     `colorschemes`, `presets`, `settings`, `components` (rows), `new`, `warnings`
@@ -211,7 +247,7 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
     source = Source(item_dir, integration, upstream_tree)
 
     widgets: list[tuple] = []
-    palettes, presets, components = [], [], []
+    palettes, presets, settings, components = [], [], [], []
     pending: set[str] = set()
     roster_file = None
     ran = False
@@ -221,8 +257,10 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
         if name not in EXTRACTORS:
             raise DeriveError(f"{label}: unknown extractor {name!r}")
         module = EXTRACTORS[name]
-        check_keys(entry, ENTRY_KEYS | module.ENTRY_KEYS | (ROSTER_ENTRY_KEYS if module.OUTPUT == "roster" else set()),
-                   label, {"extractor", "from"})
+        extra = ROSTER_ENTRY_KEYS if module.OUTPUT == "roster" else PRESET_ENTRY_KEYS if module.OUTPUT == "preset" else set()
+        check_keys(entry, ENTRY_KEYS | module.ENTRY_KEYS | extra, label, {"extractor", "from"})
+        rename = _rename(entry, label)
+        selection = _selection(entry, label)
         for key in ("from", "local", "prefix", "widgets"):
             if key in entry:
                 text(entry[key], f"{label}.{key}")
@@ -239,6 +277,18 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
             continue
         ran = True
         result["warnings"].extend(extraction.warnings)
+        renamed: set[str] = set()
+        for value in [*(extraction.palettes or []), *(extraction.presets or []), *(extraction.settings or [])]:
+            key = value.name if value.name in rename else value.stem if value.stem in rename else None
+            if key is not None:
+                renamed.add(key)
+                value.stem = rename[key]
+        for key in sorted(set(rename) - renamed):
+            result["warnings"].append(f"{label}.rename.{key}: matches no derived name or stem")
+        for preset in extraction.presets or []:
+            if preset.stem.startswith(item + "-"):
+                preset.stem = preset.stem[len(item) + 1:]
+            preset.components = dict(selection)
         prefix = entry.get("prefix", _camel(item)[:1].lower() + _camel(item)[1:])
         for widget in extraction.widgets or []:
             reason = _excluded(exclusions, widget.id, widget.path, widget.path + "/")
@@ -248,6 +298,7 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
                 widgets.append((widget, prefix))
         for kept, found, names in ((palettes, extraction.palettes, lambda p: (p.stem, p.name)),
                                    (presets, extraction.presets, lambda p: (p.stem, p.name)),
+                                   (settings, extraction.settings, lambda s: (s.stem, s.name)),
                                    (components, extraction.components, lambda c: (c.folder, c.path, c.path + "/"))):
             for value in found or []:
                 reason = _excluded(exclusions, *names(value))
@@ -305,8 +356,9 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
             contribution = _contribution_id(item, value.stem, f"{output} {value.name!r}", seen)
             override = table.get(contribution, {})
             row = {"id": contribution, "name": override.get("name", value.name), "file": f"data/{folder}/{contribution}.json"}
-            if "description" in override:
-                row["description"] = override["description"]
+            description = override.get("description", getattr(value, "description", ""))
+            if description:
+                row["description"] = description
             outputs[row["file"]] = _dump(content(value))
             rows.append(row)
             if contribution not in before:
@@ -315,9 +367,16 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
             result["warnings"].append(f"{OVERRIDES}: {section}.{key} matches no derived {section}")
         return rows
 
-    contributions["colorscheme"] = data_rows("colorscheme", "colorschemes", palettes, lambda p: {p.mode: p.colors})
-    contributions["preset"] = data_rows("preset", "presets", presets, lambda p: {"components": {}, "settings": p.settings})
-    contributions["settings"] = []
+    schemes: dict[str, SimpleNamespace] = {}
+    for palette in palettes:  # a scheme's dark and light palettes share one stem and one file
+        scheme = schemes.setdefault(palette.stem, SimpleNamespace(stem=palette.stem, name=palette.name, blocks={}))
+        if palette.mode in scheme.blocks:
+            raise DeriveError(f"colorscheme {palette.name!r}: duplicate derived {palette.mode} palette for {item}-{palette.stem!r}")
+        scheme.blocks[palette.mode] = palette.colors
+    contributions["colorscheme"] = data_rows("colorscheme", "colorschemes", list(schemes.values()),
+                                             lambda s: {mode: s.blocks[mode] for mode in ("dark", "light") if mode in s.blocks})
+    contributions["preset"] = data_rows("preset", "presets", presets, lambda p: {"components": p.components, "settings": p.settings})
+    contributions["settings"] = data_rows("settings", "settings", settings, lambda s: s.descriptor)
 
     if "components" in pending:
         contributions["upstreamComponents"] = list(previous.get("upstreamComponents", []))
@@ -336,6 +395,7 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
 
     result["colorschemes"] = contributions["colorscheme"]
     result["presets"] = contributions["preset"]
+    result["settings"] = contributions["settings"]
     result["components"] = contributions["upstreamComponents"]
     result["new"] = new
     outputs[CONTRIBUTIONS] = _dump(contributions)
@@ -349,14 +409,14 @@ def derive(item_dir: Path, integration: dict, upstream_tree: Path | None = None,
         current = path.read_bytes() if path.is_file() else None
         if current == content:
             continue
-        if current is not None and relative.startswith(("data/colorschemes/", "data/presets/")) and relative not in derived_before:
+        if current is not None and relative.startswith(DATA_FOLDERS) and relative not in derived_before:
             raise DeriveError(f"{relative}: exists and was not derived; refusing to overwrite it")
         result["changed"].append(relative)
         if write:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content)
     for relative in stale:
-        if not relative.startswith(("data/colorschemes/", "data/presets/", "data/settings/")):
+        if not relative.startswith(DATA_FOLDERS):
             raise DeriveError(f"{CONTRIBUTIONS}: {relative!r} is not a derived data file")
         path = _item_path(item_dir, relative)
         if path.is_file():

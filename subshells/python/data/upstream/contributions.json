@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "colorscheme": [
+    {
+      "id": "python-alexandrite",
+      "name": "Alexandrite",
+      "file": "data/colorschemes/python-alexandrite.json"
+    },
+    {
+      "id": "python-amber",
+      "name": "Amber",
+      "file": "data/colorschemes/python-amber.json"
+    },
+    {
+      "id": "python-amethyst",
+      "name": "Amethyst",
+      "file": "data/colorschemes/python-amethyst.json"
+    },
+    {
+      "id": "python-ametrine",
+      "name": "Ametrine",
+      "file": "data/colorschemes/python-ametrine.json"
+    },
+    {
+      "id": "python-andromeda",
+      "name": "Andromeda",
+      "file": "data/colorschemes/python-andromeda.json"
+    },
+    {
+      "id": "python-aquamarine",
+      "name": "Aquamarine",
+      "file": "data/colorschemes/python-aquamarine.json"
+    },
+    {
+      "id": "python-aventurine",
+      "name": "Aventurine",
+      "file": "data/colorschemes/python-aventurine.json"
+    },
+    {
+      "id": "python-ayu-dark",
+      "name": "Ayu Dark",
+      "file": "data/colorschemes/python-ayu-dark.json"
+    },
+    {
+      "id": "python-ayu-mirage",
+      "name": "Ayu Mirage",
+      "file": "data/colorschemes/python-ayu-mirage.json"
+    },
+    {
+      "id": "python-benitoite",
+      "name": "Benitoite",
+      "file": "data/colorschemes/python-benitoite.json"
+    },
+    {
+      "id": "python-beryl",
+      "name": "Beryl",
+      "file": "data/colorschemes/python-beryl.json"
+    },
+    {
+      "id": "python-bloodstone",
+      "name": "Bloodstone",
+      "file": "data/colorschemes/python-bloodstone.json"
+    },
+    {
+      "id": "python-bronze",
+      "name": "Bronze",
+      "file": "data/colorschemes/python-bronze.json"
+    },
+    {
+      "id": "python-carbonfox",
+      "name": "Carbonfox",
+      "file": "data/colorschemes/python-carbonfox.json"
+    },
+    {
+      "id": "python-carnelian",
+      "name": "Carnelian",
+      "file": "data/colorschemes/python-carnelian.json"
+    },
+    {
+      "id": "python-charoite",
+      "name": "Charoite",
+      "file": "data/colorschemes/python-charoite.json"
+    },
+    {
+      "id": "python-chrysocolla",
+      "name": "Chrysocolla",
+      "file": "data/colorschemes/python-chrysocolla.json"
+    },
+    {
+      "id": "python-citrine",
+      "name": "Citrine",
+      "file": "data/colorschemes/python-citrine.json"
+    },
+    {
+      "id": "python-cobalt2",
+      "name": "Cobalt2",
+      "file": "data/colorschemes/python-cobalt2.json"
+    },
+    {
+      "id": "python-copper",
+      "name": "Copper",
+      "file": "data/colorschemes/python-copper.json"
+    },
+    {
+      "id": "python-coral",
+      "name": "Coral",
+      "file": "data/colorschemes/python-coral.json"
+    },
+    {
+      "id": "python-cyberpunk",
+      "name": "Cyberpunk",
+      "file": "data/colorschemes/python-cyberpunk.json"
+    },
+    {
+      "id": "python-dracula",
+      "name": "Dracula",
+      "file": "data/colorschemes/python-dracula.json"
+    },
+    {
+      "id": "python-duskfox",
+      "name": "Duskfox",
+      "file": "data/colorschemes/python-duskfox.json"
+    },
+    {
+      "id": "python-emerald",
+      "name": "Emerald",
+      "file": "data/colorschemes/python-emerald.json"
+    },
+    {
+      "id": "python-espresso",
+      "name": "Espresso",
+      "file": "data/colorschemes/python-espresso.json"
+    },
+    {
+      "id": "python-everforest",
+      "name": "Everforest",
+      "file": "data/colorschemes/python-everforest.json"
+    },
+    {
+      "id": "python-flexoki-dark",
+      "name": "Flexoki Dark",
+      "file": "data/colorschemes/python-flexoki-dark.json"
+    },
+    {
+      "id": "python-flexoki-light",
+      "name": "Flexoki Light",
+      "file": "data/colorschemes/python-flexoki-light.json"
+    },
+    {
+      "id": "python-frappe",
+      "name": "Frappe",
+      "file": "data/colorschemes/python-frappe.json"
+    },
+    {
+      "id": "python-garnet",
+      "name": "Garnet",
+      "file": "data/colorschemes/python-garnet.json"
+    },
+    {
+      "id": "python-github-dark",
+      "name": "GitHub Dark",
+      "file": "data/colorschemes/python-github-dark.json"
+    },
+    {
+      "id": "python-github-light",
+      "name": "GitHub Light",
+      "file": "data/colorschemes/python-github-light.json"
+    },
+    {
+      "id": "python-gruvbox",
+      "name": "Gruvbox",
+      "file": "data/colorschemes/python-gruvbox.json"
+    },
+    {
+      "id": "python-heliodor",
+      "name": "Heliodor",
+      "file": "data/colorschemes/python-heliodor.json"
+    },
+    {
+      "id": "python-hematite",
+      "name": "Hematite",
+      "file": "data/colorschemes/python-hematite.json"
+    },
+    {
+      "id": "python-horizon",
+      "name": "Horizon",
+      "file": "data/colorschemes/python-horizon.json"
+    },
+    {
+      "id": "python-iolite",
+      "name": "Iolite",
+      "file": "data/colorschemes/python-iolite.json"
+    },
+    {
+      "id": "python-jade",
+      "name": "Jade",
+      "file": "data/colorschemes/python-jade.json"
+    },
+    {
+      "id": "python-jasper",
+      "name": "Jasper",
+      "file": "data/colorschemes/python-jasper.json"
+    },
+    {
+      "id": "python-kanagawa-dragon",
+      "name": "Kanagawa Dragon",
+      "file": "data/colorschemes/python-kanagawa-dragon.json"
+    },
+    {
+      "id": "python-kanagawa",
+      "name": "Kanagawa",
+      "file": "data/colorschemes/python-kanagawa.json"
+    },
+    {
+      "id": "python-kunzite",
+      "name": "Kunzite",
+      "file": "data/colorschemes/python-kunzite.json"
+    },
+    {
+      "id": "python-lapis",
+      "name": "Lapis",
+      "file": "data/colorschemes/python-lapis.json"
+    },
+    {
+      "id": "python-larimar",
+      "name": "Larimar",
+      "file": "data/colorschemes/python-larimar.json"
+    },
+    {
+      "id": "python-latte",
+      "name": "Latte",
+      "file": "data/colorschemes/python-latte.json"
+    },
+    {
+      "id": "python-macchiato",
+      "name": "Macchiato",
+      "file": "data/colorschemes/python-macchiato.json"
+    },
+    {
+      "id": "python-malachite",
+      "name": "Malachite",
+      "file": "data/colorschemes/python-malachite.json"
+    },
+    {
+      "id": "python-mariana",
+      "name": "Mariana",
+      "file": "data/colorschemes/python-mariana.json"
+    },
+    {
+      "id": "python-material-darker",
+      "name": "Material Darker",
+      "file": "data/colorschemes/python-material-darker.json"
+    },
+    {
+      "id": "python-material-ocean",
+      "name": "Material Ocean",
+      "file": "data/colorschemes/python-material-ocean.json"
+    },
+    {
+      "id": "python-mocha",
+      "name": "Mocha",
+      "file": "data/colorschemes/python-mocha.json"
+    },
+    {
+      "id": "python-monokai",
+      "name": "Monokai",
+      "file": "data/colorschemes/python-monokai.json"
+    },
+    {
+      "id": "python-moonstone",
+      "name": "Moonstone",
+      "file": "data/colorschemes/python-moonstone.json"
+    },
+    {
+      "id": "python-morganite",
+      "name": "Morganite",
+      "file": "data/colorschemes/python-morganite.json"
+    },
+    {
+      "id": "python-night-owl",
+      "name": "Night Owl",
+      "file": "data/colorschemes/python-night-owl.json"
+    },
+    {
+      "id": "python-nord",
+      "name": "Nord",
+      "file": "data/colorschemes/python-nord.json"
+    },
+    {
+      "id": "python-obsidian",
+      "name": "Obsidian",
+      "file": "data/colorschemes/python-obsidian.json"
+    },
+    {
+      "id": "python-one-dark",
+      "name": "One Dark",
+      "file": "data/colorschemes/python-one-dark.json"
+    },
+    {
+      "id": "python-onyx",
+      "name": "Onyx",
+      "file": "data/colorschemes/python-onyx.json"
+    },
+    {
+      "id": "python-opal",
+      "name": "Opal",
+      "file": "data/colorschemes/python-opal.json"
+    },
+    {
+      "id": "python-palenight",
+      "name": "Palenight",
+      "file": "data/colorschemes/python-palenight.json"
+    },
+    {
+      "id": "python-panda",
+      "name": "Panda",
+      "file": "data/colorschemes/python-panda.json"
+    },
+    {
+      "id": "python-papercolor-light",
+      "name": "PaperColor Light",
+      "file": "data/colorschemes/python-papercolor-light.json"
+    },
+    {
+      "id": "python-pearl",
+      "name": "Pearl",
+      "file": "data/colorschemes/python-pearl.json"
+    },
+    {
+      "id": "python-peridot",
+      "name": "Peridot",
+      "file": "data/colorschemes/python-peridot.json"
+    },
+    {
+      "id": "python-platinum",
+      "name": "Platinum",
+      "file": "data/colorschemes/python-platinum.json"
+    },
+    {
+      "id": "python-poimandres",
+      "name": "Poimandres",
+      "file": "data/colorschemes/python-poimandres.json"
+    },
+    {
+      "id": "python-pyrite",
+      "name": "Pyrite",
+      "file": "data/colorschemes/python-pyrite.json"
+    },
+    {
+      "id": "python-quartz",
+      "name": "Quartz",
+      "file": "data/colorschemes/python-quartz.json"
+    },
+    {
+      "id": "python-rhodochrosite",
+      "name": "Rhodochrosite",
+      "file": "data/colorschemes/python-rhodochrosite.json"
+    },
+    {
+      "id": "python-rhodonite",
+      "name": "Rhodonite",
+      "file": "data/colorschemes/python-rhodonite.json"
+    },
+    {
+      "id": "python-rose-pine-dawn",
+      "name": "Rose Pine Dawn",
+      "file": "data/colorschemes/python-rose-pine-dawn.json"
+    },
+    {
+      "id": "python-rose-pine-moon",
+      "name": "Rose Pine Moon",
+      "file": "data/colorschemes/python-rose-pine-moon.json"
+    },
+    {
+      "id": "python-rose-pine",
+      "name": "Rose Pine",
+      "file": "data/colorschemes/python-rose-pine.json"
+    },
+    {
+      "id": "python-ruby",
+      "name": "Ruby",
+      "file": "data/colorschemes/python-ruby.json"
+    },
+    {
+      "id": "python-sapphire",
+      "name": "Sapphire",
+      "file": "data/colorschemes/python-sapphire.json"
+    },
+    {
+      "id": "python-shades-of-purple",
+      "name": "Shades of Purple",
+      "file": "data/colorschemes/python-shades-of-purple.json"
+    },
+    {
+      "id": "python-solarized",
+      "name": "Solarized",
+      "file": "data/colorschemes/python-solarized.json"
+    },
+    {
+      "id": "python-sphene",
+      "name": "Sphene",
+      "file": "data/colorschemes/python-sphene.json"
+    },
+    {
+      "id": "python-spinel",
+      "name": "Spinel",
+      "file": "data/colorschemes/python-spinel.json"
+    },
+    {
+      "id": "python-sugilite",
+      "name": "Sugilite",
+      "file": "data/colorschemes/python-sugilite.json"
+    },
+    {
+      "id": "python-sunburst",
+      "name": "Sunburst",
+      "file": "data/colorschemes/python-sunburst.json"
+    },
+    {
+      "id": "python-sunstone",
+      "name": "Sunstone",
+      "file": "data/colorschemes/python-sunstone.json"
+    },
+    {
+      "id": "python-synthwave-84",
+      "name": "SynthWave '84",
+      "file": "data/colorschemes/python-synthwave-84.json"
+    },
+    {
+      "id": "python-tanzanite",
+      "name": "Tanzanite",
+      "file": "data/colorschemes/python-tanzanite.json"
+    },
+    {
+      "id": "python-titanium",
+      "name": "Titanium",
+      "file": "data/colorschemes/python-titanium.json"
+    },
+    {
+      "id": "python-tokyo-storm",
+      "name": "Tokyo Storm",
+      "file": "data/colorschemes/python-tokyo-storm.json"
+    },
+    {
+      "id": "python-tokyo",
+      "name": "Tokyo",
+      "file": "data/colorschemes/python-tokyo.json"
+    },
+    {
+      "id": "python-topaz",
+      "name": "Topaz",
+      "file": "data/colorschemes/python-topaz.json"
+    },
+    {
+      "id": "python-tourmaline",
+      "name": "Tourmaline",
+      "file": "data/colorschemes/python-tourmaline.json"
+    },
+    {
+      "id": "python-turquoise",
+      "name": "Turquoise",
+      "file": "data/colorschemes/python-turquoise.json"
+    },
+    {
+      "id": "python-vesper",
+      "name": "Vesper",
+      "file": "data/colorschemes/python-vesper.json"
+    },
+    {
+      "id": "python-zircon",
+      "name": "Zircon",
+      "file": "data/colorschemes/python-zircon.json"
+    }
+  ],
+  "preset": [],
+  "settings": [],
+  "upstreamComponents": [
+    {
+      "kind": "notification",
+      "id": "python-notifications",
+      "name": "Notifications",
+      "description": "",
+      "folder": "src/quickshell/notifications",
+      "entry": "qml/components/notification/python-notifications/Main.qml"
+    },
+    {
+      "kind": "polkit",
+      "id": "python-polkit",
+      "name": "Polkit",
+      "description": "",
+      "folder": "src/quickshell/polkit",
+      "entry": "qml/components/polkit/python-polkit/Main.qml"
+    },
+    {
+      "kind": "sidebar",
+      "id": "python-syspanel",
+      "name": "Syspanel",
+      "description": "",
+      "folder": "src/quickshell/syspanel",
+      "entry": "qml/components/sidebar/python-syspanel/Main.qml"
+    }
+  ]
+}

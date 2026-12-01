@@ -17,3 +17,5 @@ wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d62350
 with a matugen dry-run palette; no fake UI, compositing or retouching. Original
 raw PNGs, real layer snapshots and logs remain at the artifact paths in those
 JSON files. New downloads stay paused pending actual measurements and owner test.
+
+1.2.0 (2026-11-30): chroma-default preset added; it selects this bar, the item's only part.

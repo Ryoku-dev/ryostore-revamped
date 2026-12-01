@@ -23,7 +23,9 @@ That keeps Chroma a bar style rather than a second shell embedded inside Ryoku.
 
 Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
 selected launcher through `ShellState`; this item never creates a sibling dock
-or launcher as a side effect. There is no full-desktop preset or extra Scene.
+or launcher as a side effect. Chroma has no other desktop part, so its
+`chroma-default` preset (`data/presets/chroma-default.json`), applied when the
+whole subshell is chosen, selects this bar alone. There is no extra Scene.
 
 Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
 `shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
@@ -78,6 +80,6 @@ The dated result and limitations are recorded in
 aethctl, chroma-shell (MIT), including the signal-strip visual language.
 
 This item now shares the `subshells/` catalogue with full presets. Its
-`componentsOnly` declaration keeps the bar and any real launcher independently
-selectable. Capture ledgers retain the paths, hashes and timestamps from the
+`chroma-default` preset is the complete subshell: the bar, which stays
+independently selectable. Capture ledgers retain the paths, hashes and timestamps from the
 original native runs before the folder move; the images were not recaptured.

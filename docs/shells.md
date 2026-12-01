@@ -26,7 +26,7 @@ An item may import, by URI:
 
 - Qt's own modules: every URI starting with `Qt` (`QtQuick`, `QtQml`, `Qt5Compat.GraphicalEffects`, `Qt.labs.platform`, ...);
 - every URI starting with `Quickshell`;
-- the Ryoku platform: `shell.services`, `shell.barkit`, `shell.modules.stage.frame`, `stage`, `Ryoku.Ui`, `Ryoku.Ui.Singletons`, `Ryoku.Blobs`, `Ryoku.PluginKit`, `Ryoku.FrameBars`, `Lithic`, and the `stage.*` modules listed in `tools/platform.json` (`stage.modules.common`, `.draw`, `.functions`, `.models`, `.media`, `.widgets`, `.widgets.widgetCanvas`, `stage.services`, `stage.modules.ii.editMode`);
+- the Ryoku platform: `shell.services`, `shell.barkit`, `shell.modules.stage.frame`, `stage`, `Ryoku.Ui`, `Ryoku.Ui.Singletons`, `Ryoku.Blobs`, `Ryoku.PluginKit`, `Ryoku.FrameBars`, `Lithic`, and the `stage.*` modules listed in `tools/platform.json` (`stage.modules.common`, `.draw`, `.functions`, `.models`, `.widgets`, `.widgets.widgetCanvas`, `stage.services`, `stage.modules.ii.editMode`);
 - its own modules: a folder under `qml/<module>` for every root named in `[shell] modules` (`import inir.modules.iris.style` needs `modules = ["inir"]` and the folder `qml/inir/modules/iris/style/`);
 - system modules named exactly in `[requires] qmlModules`.
 
@@ -102,6 +102,8 @@ An entry only draws. Its data comes from `shell.services` and the daemon's topic
 
 A row with `requiresRuntime = true` makes the item's `[lifecycle]`, `[runtime]` and `[shell.env]` apply while that contribution is selected, as they do for the active bar. Any surface, controller or lock row may name an `options` page; it follows the dock's options contract below.
 
+A row with `windowManager` is a part written for one compositor: on any other compositor Hub and `shells-require` treat it as unavailable and Ryoku never loads it, while the item's other parts keep working. `[shell] barWindowManager` does the same for the bar and the full desktop. Its `paths` (or `barPaths`) name the files only that part reaches, where the build allows that compositor's direct calls ([items.md](items.md#compositor-gates-on-parts)).
+
 ### Controllers
 
 `launcher`, `clipboard`, `wallpaperPicker`, `cheatsheet`, `overview` and `powerMenu`. The entry receives no injected properties. Its root exposes readonly `bool shown` and functions `show(mon)`, `hide()`, `toggle(mon)` and `stateDump()`; `mon` is the selected monitor name and may be empty. Ryoku calls them from the kind's route:
@@ -163,7 +165,9 @@ Shapes are in [items.md](items.md#data-kinds); the manifest carries each file's 
 | `bool ryokuStyle` | `<prefix>Style` is `"ryoku"` (the default) |
 | `var optionOverrides` | parsed `<prefix>Opts` |
 
-Its `implicitWidth` and `implicitHeight` size the slot. A widget loads only while its `<prefix>Enabled` key is on and the item is unpacked. Option pages live in `options` as `<Prefix>Options.qml` (prefix with its first letter capitalised); their roots declare `property string widget` and `property var config`, and sections are `MenuSection` items with `ryoSection: true`. Widget code reads keys with `config.get(key, config.writeMonitor)` and writes them with `config.set`, `config.setMany` or `config.setLive`, never `config[key]`. Prefixes must not collide with Ryoku's own widget keys: `clock`, `calendar`, `music`, `aio`, `stats`, `weather`, `notes`, `dayprogress`, `shape`, `visualizer` and `ii*`.
+Its `implicitWidth` and `implicitHeight` size the slot. A widget loads only while its `<prefix>Enabled` key is on and the item is unpacked. Option pages live in `options` as `<Prefix>Options.qml` (prefix with its first letter capitalised); their roots declare `property string widget` and `property var config`, and sections are `MenuSection` items with `ryoSection: true`. Widget code reads keys with `config.get(key, config.writeMonitor)` and writes them with `config.set`, `config.setMany` or `config.setLive`, never `config[key]`.
+
+Every widget prefix is unique across the whole store; start it with the item id (`irisClock`, `pythonCpu`). Ryoku's own widget prefixes stay reserved: `clock`, `calendar`, `music`, `aio`, `stats`, `weather`, `notes`, `dayprogress`, `shape` and `visualizer`. Prefixes starting with `ii` belong to the `ii-p3drovfx` item. `tools/build.py` enforces all three rules from `tools/platform.json` `widgetPrefixes`.
 
 ## Environment
 

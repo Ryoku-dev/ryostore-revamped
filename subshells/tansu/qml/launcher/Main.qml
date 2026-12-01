@@ -1,7 +1,11 @@
 import QtQuick
 import Quickshell
-import "../shared/services"
+import "../services"
 
+// The Tansu Phone launcher on its own: Ryoku's launcher route (Super+Space)
+// drives this controller. It owns no bar, quick panel or notification host; it
+// opens the phone app drawer (upstream's Apps screen, LauncherFace.qml) in a
+// standalone phone on the selected monitor.
 Scope {
     id: root
     property bool open: false
@@ -15,7 +19,7 @@ Scope {
         return Quickshell.screens[0] ?? null;
     }
     function show(mon) {
-        if (PhoneLink.panel) PhoneLink.panel.dismissForSurface();
+        if (PhoneLink.panel) PhoneLink.panel.close();
         root.targetScreen = root.screenFor(mon);
         root.open = true;
     }

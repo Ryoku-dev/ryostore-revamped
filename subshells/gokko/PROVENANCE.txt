@@ -1,11 +1,15 @@
-Ryoku Gokko integration: aethctl
-Based on: https://github.com/0-ss/MacShell
-Pinned starting revision: d4f8500c41577ab7d056470a7931392786ed0300
-Upstream work, shaders and assets retain their original attribution.
-Ryoku core integration is maintained separately from this Store subshell.
-Screenshots: captured from this organized Gokko candidate on a private 1920x1080 desktop. Standalone images load only their matching entry and use direct grim region capture. Original neutral backdrop: tests/capture-wallpaper.svg. No mockups or compositing. Cover preview.webp is an encoded copy of the full desktop capture. See tests/README.md for reproduction and capture-runtime compatibility.
-0.4.2: ports the Ryostore Gokko 0.3.5/0.3.6 fixes (Ryoku-dev/ryostore#222, #224 by zSnowww): no crash when an output is unplugged or re-plugged (the output snapshot only feeds a backdrop in its own window, per-screen geometry comes from a hotplug-safe ScreenGeom); Bluetooth connected/paired detection on BlueZ 5.87+; Control Center Wi-Fi and Bluetooth tiles open their lists; Forget Network (Known Networks / Nearby Networks) and Forget Device with inline confirmation in Settings.
-0.4.0: separates full-bundle extras, bar, dock and Spotlight entrypoints; organizes models, views, settings pages, helpers and assets within one Store package. Shared settings have one writer. Optional icon activation never installs dependencies. Awaiting owner acceptance and fresh resource measurements.
-Niri output snapshot reference: MacShell 1.0.5 (bef9fc4d20cedd570c1a9a9fb72f548fe4571936)
-0.3.3: the menu-bar magnifier delegates to Ryoku's selected launcher; the old Spotlight UI now ships separately as a launcher.
-0.3.2: the bar's system tray now renders the daemon-owned shell.services Tray frame and the native BarKit tray menu (same lifecycle as Ricelin/Obi/Nacre) instead of Quickshell's SystemTray. Closed apps disappear from the bar instead of piling up as duplicates, and a restarted app can reappear. Native left/right click and scroll are kept; the custom glass tray popover and the unsupported middle-click secondary activation were removed.
+Ryoku Gokko integration: Ryoku Team (aethctl, earlier releases)
+Based on: https://github.com/0-ss/MacShell by Rickky (0-ss)
+Pinned revision: a4144b3db29f9c075545524efc268e6f66e77ba5 (tracked by the upstream bot through data/upstream/integration.json)
+0.5.0: re-adopts MacShell file for file at a4144b3 (54 upstream commits since d4f8500). Each part is its own component:
+bar, dock, Spotlight launcher, clipboard, Control Center (control menu), window switcher (overview), wallpaper picker,
+volume/brightness popup, MacLock lock screen and five desktop widgets. Compositor access goes through a Hyprland-named
+facade over Ryoku's Wm; session, wallpaper, Night Shift, Keep Awake, Do Not Disturb and updates go to their Ryoku owners.
+Kept from 0.4.x (Ryoku-dev/ryostore#222 and #224 by zSnowww), as patches on MacShell's files: the BlueZ 5.87+ Bluetooth
+detection fix (MacBar.qml); Forget Network and Forget Device with inline confirmation in Settings > Wi-Fi and Bluetooth
+(MacDock.qml), now through Ryoku's network service and BlueZ instead of nmcli/bluetoothctl; and hotplug-safe per-screen
+geometry (ScreenGeom, used by MacBar's glass backdrop and MacDock's windows) so unplugging a monitor never resizes a
+window that is being torn down. MacShell itself now gives each window its own glass backdrop, which covers the rest of
+that crash fix. The Control Center's Wi-Fi and Bluetooth tiles open their lists, which keep their own on/off
+switches (MacBar.qml), as 0.4.2 did.
+0.4.2 and earlier: see git history; screenshots/ are 0.4.1 captures.

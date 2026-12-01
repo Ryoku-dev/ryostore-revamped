@@ -1,0 +1,36 @@
+#:schema ../../schema/item.schema.json
+id = "oxta"
+name = "0xta"
+version = "0.1.0"
+summary = "Ambxst's unified bar, island and dock, in Ryoku colours"
+description = """Based on Ambxst by Axenide (https://github.com/Axenide/Ambxst). One unified panel per screen: the bar with its workspaces, tray, clock and pomodoro, the island that morphs into the launcher, dashboard and tools, and the dock, in Ambxst's gradient and halftone styles over Ryoku's palette. Its bar works on its own beside other designs, and its parts can be picked one by one."""
+license = "AGPL-3.0-only"
+authors = ["Axenide"]
+tags = ["subshell", "top", "island", "notch", "dock", "unified", "halftone", "customizable"]
+upstream = "https://github.com/Axenide/Ambxst"
+accent = "#ffb3ae"
+surface = "#1a1111"
+preview = "preview.webp"
+official = true
+screenshots = []
+downloadPaused = true
+downloadPauseReason = "0xta is being ported part by part; its preview is a placeholder until a native capture, and it waits for native checks, resource measurements and owner acceptance."
+
+[shell]
+entry = "qml/bar/Main.qml"
+standaloneBar = true
+frameHost = "each"
+owns = []
+modules = []
+
+[[provides.lockscreen]]
+id = "oxta-lockscreen"
+name = "0xta lock screen"
+description = "Ambxst's lock screen: the zoomed, blurred wallpaper, the split League Gothic clock, the music player and the avatar password pill that shakes on a wrong password. Signs in through Ryoku's lock."
+entry = "qml/components/lockscreen/oxta-lockscreen/Main.qml"
+
+[[provides.wallpaperPicker]]
+id = "oxta-wallpapers"
+name = "0xta wallpapers"
+description = "Ambxst's wallpaper grid with type and folder filters, per-screen mode, palette tint and the Material scheme selector, over Ryogami's library. Ryogami applies the choice."
+entry = "qml/components/wallpaperPicker/oxta-wallpapers/Main.qml"

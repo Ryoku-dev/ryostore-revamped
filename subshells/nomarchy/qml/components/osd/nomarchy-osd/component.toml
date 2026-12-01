@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Nomarchy"
+description = "Omarchy's volume, microphone and brightness overlay: a glyph, a level bar and the percentage."

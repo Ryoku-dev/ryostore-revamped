@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Shima"
+description = "iNiR's shortcuts sheet, listing Ryoku's own key bindings."

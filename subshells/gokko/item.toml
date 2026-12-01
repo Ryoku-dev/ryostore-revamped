@@ -1,33 +1,29 @@
 id = "gokko"
 name = "Gokko"
-version = "0.4.2"
+version = "0.5.0"
 summary = "macOS-inspired Liquid Glass subshell"
-description = """macOS-inspired Ryoku subshell with Control Center, Dock and desktop widgets."""
+description = """Based on MacShell by Rickky (0-ss). Menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets, each selectable on its own."""
 license = "MIT"
-authors = ["aethctl"]
+authors = ["Rickky (0-ss)", "aethctl", "Ryoku Team"]
 tags = ["subshell", "top", "macos", "liquid-glass", "dock", "widgets"]
 upstream = "https://github.com/0-ss/MacShell"
+origin = "upstream"
 accent = "#9db4fd"
 surface = "#19171f"
 preview = "preview.webp"
 official = true
 screenshots = ["screenshots/subshell/desktop.png", "screenshots/subshell/control-center.png", "screenshots/subshell/widgets.png"]
 downloadPaused = true
-downloadPauseReason = "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance."
+downloadPauseReason = "0.5.0 re-adopts MacShell a4144b3 file for file; it awaits a nested-compositor load check, new native images, version-matched resource measurements and owner acceptance."
 
 [shell]
 entry = "qml/Scene.qml"
 barEntry = "qml/bar/Main.qml"
 barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/control-center.png", "screenshots/bar/calendar.png"]
-subshellOwns = ["widgets"]
 standaloneBar = true
 frameHost = "primary"
 owns = ["notifications", "notificationSound"]
 modules = ["gokko"]
-
-[shell.preset]
-dock = "gokko-dock"
-launcher = "gokko-spotlight"
 
 [shell.settings]
 ipc = "macshell-settings"
@@ -37,12 +33,63 @@ args = []
 [[provides.dock]]
 id = "gokko-dock"
 name = "Gokko Dock"
+description = "MacShell's Dock with magnification, Liquid Glass and window previews."
 screenshots = ["screenshots/dock/desktop.png", "screenshots/dock/hover.png", "screenshots/dock/compact.png"]
 entry = "qml/dock/Main.qml"
 
 [[provides.launcher]]
 id = "gokko-spotlight"
 name = "Gokko Spotlight"
+description = "MacShell's Spotlight: apps, files, actions, clipboard and emoji."
 screenshots = ["screenshots/launcher/home.png", "screenshots/launcher/apps.png", "screenshots/launcher/emoji.png"]
 entry = "qml/launcher/Main.qml"
 preview = "qml/launcher/Preview.qml"
+
+[[provides.clipboard]]
+id = "gokko-clipboard"
+name = "Gokko Clipboard"
+description = "Spotlight opened on its clipboard history."
+entry = "qml/components/clipboard/gokko-clipboard/Main.qml"
+
+[[provides.sidebar]]
+id = "gokko-control-center"
+name = "Gokko Control Center"
+description = "MacShell's Control Center with its tiles, sliders and Now Playing."
+entry = "qml/components/sidebar/gokko-control-center/Main.qml"
+
+[[provides.wallpaperPicker]]
+id = "gokko-wallpapers"
+name = "Gokko Wallpapers"
+description = "MacShell's Liquid Glass wallpaper picker; Ryogami applies the choice."
+entry = "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml"
+
+[[provides.overview]]
+id = "gokko-switcher"
+name = "Gokko Window Switcher"
+description = "MacShell's app switcher: each press moves to the next app."
+entry = "qml/components/overview/gokko-switcher/Main.qml"
+
+[[provides.osd]]
+id = "gokko-osd"
+name = "Gokko Volume and Brightness"
+description = "MacShell's volume and brightness popup."
+entry = "qml/components/osd/gokko-osd/Main.qml"
+
+[[provides.lockscreen]]
+id = "gokko-lock"
+name = "Gokko Lock Screen"
+description = "MacLock's lock screen inside Ryoku's lock."
+entry = "qml/components/lockscreen/gokko-lock/Main.qml"
+
+[[provides.desktopWidgets]]
+id = "gokko-widgets"
+name = "Gokko Widgets"
+description = "MacShell's weather, calendar, clock, player and picture widgets."
+roster = "qml/widgets/roster.json"
+widget = "qml/widgets/Widget.qml"
+
+[[provides.preset]]
+id = "gokko-default"
+name = "Gokko"
+description = "Every Gokko part together, as MacShell runs."
+file = "data/presets/gokko-default.json"

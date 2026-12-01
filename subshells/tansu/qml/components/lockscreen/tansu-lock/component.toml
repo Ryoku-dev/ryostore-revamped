@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Lock Screen"
+description = "Tansu's lock screen: the default face or the Calendar poster, with music and lyrics."

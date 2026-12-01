@@ -1,0 +1,4 @@
+#:schema ../../../../../../schema/component.schema.json
+
+name = "Tansu Wallpapers"
+description = "Tansu's wallpaper wheel and gallery on the landscape phone, with Wallhaven search; applies through Ryogami."

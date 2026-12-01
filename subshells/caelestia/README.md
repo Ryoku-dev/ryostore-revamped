@@ -1,11 +1,16 @@
 # Caelestia
 
+Based on Caelestia shell by the caelestia-dots contributors (https://github.com/caelestia-dots/shell).
+
 A faithful plain-QML port of the [Caelestia shell](https://github.com/caelestia-dots/shell) for Ryoku. It carries the upstream framed bar, popouts, dashboard, launcher, Nexus settings, session menu, sidebar, notifications and OSD from revision `b51fdb35ca7a14ac5a49e0d94fc5de2d79756aed`.
 
 Caelestia keeps its Material 3 layout and motion while Ryoku supplies compositor-neutral workspace and window state on Hyprland, niri and Wayfire. Ryoku also remains the owner of wallpaper, capture, lock, palette and session actions.
 
 The previous catalogue paused downloads with the reason "Delisted due to issues and bugs."
 
+## Parts on their own
+
+Applying the complete subshell applies the `caelestia-default` preset. It selects nothing beyond the Scene yet, because no Caelestia part is offered on its own. Every panel (OSD, notifications, session menu, sidebar, launcher) is a drawer of one frame window: it needs the frame's per-screen `ScreenState` and is drawn against the frame's shared background. The port's notification service also runs its own notification server instead of reading Ryoku's. These have to be repaired before a part can run outside the frame. `data/upstream/integration.json` maps the upstream module folders to their kinds, so the upstream bot lists them as component candidates.
 
 ## Open surfaces
 

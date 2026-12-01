@@ -1,6 +1,10 @@
 {
   "adapters": [
     {
+      "reason": "Ryoku per-kind wrappers: each hosts one Omarchy plugin unchanged through Ryoku's component contract for its kind.",
+      "target": "qml/components/**"
+    },
+    {
       "reason": "Ryoku adapter (protected in schema 1).",
       "target": "qml/Scene.qml"
     },
@@ -100,6 +104,32 @@
     {
       "extractor": "json-palettes",
       "from": "themes/*/colors.toml"
+    },
+    {
+      "extractor": "component-folders",
+      "from": "shell/plugins",
+      "manifest": "manifest.json",
+      "folders": {
+        "clipboard": "clipboard",
+        "dock": "dock",
+        "image-picker": "wallpaperPicker",
+        "lock": "lockscreen",
+        "notifications": "notification",
+        "osd": "osd",
+        "polkit": "polkit"
+      },
+      "ignore": {
+        "agents": "A bar widget panel (AI usage), part of the bar.",
+        "background": "Ryogami owns the wallpaper surface.",
+        "bar": "The bar itself, selected by the item id.",
+        "dev-gallery": "A developer reference panel, not a desktop part.",
+        "emojis": "An emoji overlay summoned from the menu; Ryoku has no emoji kind.",
+        "local-models": "A bar widget panel (local AI models), part of the bar.",
+        "menu": "The launcher contribution nomarchy, and at its System route the power menu nomarchy-system.",
+        "panels": "The bar's widget panels (audio, network, power, clock and the rest), part of the bar.",
+        "reminders": "A reminder overlay summoned from the menu; Ryoku has no reminder kind.",
+        "services": "Battery and media services the bar and OSD read."
+      }
     }
   ],
   "enabled": true,

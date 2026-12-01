@@ -1,6 +1,6 @@
 id = "ricelin"
 name = "Ricelin"
-version = "1.3.2"
+version = "1.4.0"
 summary = "A sleek, customizable pill-style bar for Ryoku."
 description = "Ricelin is a modern pill-style bar focused on clean visuals, smooth animations, dynamic theming, and extensive customization. It integrates with Ryoku and supports dynamic colors."
 license = "MIT"
@@ -18,7 +18,6 @@ downloadPauseReason = "ricelin v2 migration awaits fresh resource measurements a
 screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/expanded.webp", "screenshots/calendar.webp", "screenshots/settings.webp"]
 
 [shell]
-componentsOnly = true
 standaloneBar = true
 barScreenshots = ["screenshots/bar.webp", "screenshots/expanded.webp", "screenshots/calendar.webp", "screenshots/settings.webp"]
 entry = "qml/bar/Main.qml"
@@ -37,3 +36,16 @@ id = "ricelin"
 name = "Ricelin Search"
 entry = "qml/launcher/Main.qml"
 preview = "qml/launcher/Preview.qml"
+
+# The clipboard, wallpaper strip, power, keybinds, flash and toast parts are
+# found from their folders under qml/components/.
+
+[[provides.settings]]
+id = "ricelin-settings"
+name = "Ricelin"
+file = "data/settings/ricelin-settings.json"
+
+[[provides.preset]]
+id = "ricelin-default"
+name = "Ricelin"
+file = "data/presets/ricelin-default.json"

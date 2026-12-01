@@ -59,8 +59,8 @@ def main():
                 installed = Path("/usr/share/applications") / filename
                 if installed.exists(): (apps / filename).symlink_to(installed)
             source = Path(__file__).with_name("runtime.qml").read_text()
-            source = source.replace('import "../qml/shared/services" as Services', 'import "file://' + str(item / "qml/shared/services") + '" as Services')
-            source = source.replace('import "../qml/shared/common" as Common', 'import "file://' + str(item / "qml/shared/common") + '" as Common')
+            source = source.replace('import "../qml/services" as Services', 'import "file://' + str(item / "qml/services") + '" as Services')
+            source = source.replace('import "../qml/modules/common" as Common', 'import "file://' + str(item / "qml/modules/common") + '" as Common')
             entries = []
             for name in MODES[mode]:
                 path = item / "qml" / ("Scene.qml" if name == "extras" else "bar/Main.qml" if name.startswith("bar") else name + "/Main.qml")
@@ -103,7 +103,7 @@ def main():
             errors = [line for line in log.read_text().splitlines() if any(word in line for word in
                       ("TANSU_FAIL", "ReferenceError:", "TypeError:", "Binding loop detected", "Cannot assign to", "is not a type"))]
             if errors or qs.returncode: raise RuntimeError(str(log) + "\n" + "\n".join(errors)[-6000:])
-            saved = json.loads((config / "subshells/tansu/config.json").read_text())
+            saved = json.loads((config / "subshells/tansu/settings.json").read_text())
             assert saved["future"] == {"preserved": True} and saved["time.use24h"] is False
             if mode == "wallpaper-routing":
                 calls = [json.loads(line) for line in commands.read_text().splitlines()]

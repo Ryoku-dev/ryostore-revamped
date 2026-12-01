@@ -39,6 +39,20 @@ class ComponentContract(unittest.TestCase):
         for path in paths:
             self.assertTrue((ITEM / path).is_file(), path)
 
+    def test_default_preset_selects_every_part(self):
+        metadata = tomllib.loads((ITEM / "item.toml").read_text())
+        self.assertNotIn("componentsOnly", metadata["shell"])
+        preset = json.loads((ITEM / "data/presets/qsbar-default.json").read_text())
+        self.assertEqual(preset["components"], {"bar": "qsbar", "wallpaperPicker": "qsbar-picker"})
+        entry = (ITEM / "qml/components/wallpaperPicker/qsbar-picker/Main.qml").read_text()
+        for member in ("readonly property bool shown", "function show(mon)", "function hide()",
+                       "function toggle(mon)", "function stateDump()"):
+            self.assertIn(member, entry)
+        bar = (ITEM / "qml/VariantRoot.qml").read_text()
+        for panel in ("ImageCarouselPanel", "ImageCarouselHearthstone", "ImageCarouselCarousel"):
+            self.assertIn(panel + " ", entry)
+            self.assertNotIn(panel + " ", bar)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,42 +1,98 @@
 """Tansu's public component and compatibility contract."""
+import json
 from pathlib import Path
+import re
 import tomllib
 import unittest
 
 ITEM = Path(__file__).resolve().parents[1]
+QML = ITEM / "qml"
+COMPONENTS = {
+    "dock": "tansu-dock",
+    "osd": "tansu-osd",
+    "notification": "tansu-notification",
+    "polkit": "tansu-polkit",
+    "lockscreen": "tansu-lock",
+    "overview": "tansu-overview",
+    "cheatsheet": "tansu-cheatsheet",
+    "recording": "tansu-recording",
+    "powerMenu": "tansu-power",
+    "wallpaperPicker": "tansu-wallpapers",
+}
+CONTROLLERS = {"overview", "cheatsheet", "powerMenu", "wallpaperPicker"}
+RYOKU_TARGETS = {"shell", "desktop", "visualizer", "stage-settings", "keypresses", "camera", "phone", "hub", "kit"}
+
+
+def code(path):
+    """The file without comments or regular-expression literals (upstream labels and notes, never run)."""
+    text = path.read_text(errors="replace")
+    if path.suffix == ".sh":
+        return re.sub(r"(?m)^\s*#.*$", "", text)
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    text = re.sub(r"(?m)(^|[^:\"'\\])//[^\n]*", r"\1", text)
+    return re.sub(r"([(,=]\s*)/(?:\\.|[^/\n])+/[a-z]*", r"\1", text)
 
 
 class ComponentContract(unittest.TestCase):
     def setUp(self):
         self.item = tomllib.loads((ITEM / "item.toml").read_text())
 
-    def test_only_real_components_are_declared(self):
+    def test_entries_exist_and_the_bar_stands_alone(self):
         shell = self.item["shell"]
         self.assertEqual(shell["barEntry"], "qml/bar/Main.qml")
         self.assertNotEqual(shell["entry"], shell["barEntry"])
         self.assertTrue(shell["standaloneBar"])
-        self.assertEqual(shell["owns"], [])
         self.assertEqual(shell["subshellOwns"], ["notifications"])
         self.assertTrue(shell["settings"]["requiresSubshell"])
-        self.assertEqual(set(self.item["provides"]), {"launcher"})
         launcher, = self.item["provides"]["launcher"]
-        self.assertEqual(shell["preset"], {"launcher": launcher["id"]})
         for entry in (shell["entry"], shell["barEntry"], launcher["entry"], launcher["preview"]):
             self.assertTrue((ITEM / entry).is_file(), entry)
+
+    def test_every_part_has_a_component_folder(self):
+        for kind, ident in COMPONENTS.items():
+            folder = QML / "components" / kind / ident
+            self.assertTrue((folder / "Main.qml").is_file(), ident)
+            self.assertTrue((folder / "component.toml").is_file(), ident)
+
+    def test_controllers_follow_the_controller_contract(self):
+        for kind in CONTROLLERS:
+            text = (QML / "components" / kind / COMPONENTS[kind] / "Main.qml").read_text()
+            self.assertIn("readonly property bool shown", text, kind)
+            for function in ("show(mon)", "hide()", "toggle(mon)", "stateDump()"):
+                self.assertIn("function " + function, text, f"{kind} {function}")
+        launcher = (QML / "launcher/Main.qml").read_text()
+        for function in ("show(mon)", "hide()", "toggle(mon)", "stateDump()"):
+            self.assertIn("function " + function, launcher)
+
+    def test_default_preset_selects_every_part(self):
+        preset = json.loads((ITEM / "data/presets/tansu-default.json").read_text())
+        expected = dict(COMPONENTS, bar="tansu", launcher="tansu-phone")
+        self.assertEqual(preset["components"], expected)
+        self.assertEqual(preset["settings"], {})
 
     def test_downloads_wait_for_current_measurements_and_owner(self):
         self.assertTrue(self.item.get("downloadPaused"))
         self.assertIn("measurements", self.item["downloadPauseReason"])
         self.assertIn("owner", self.item["downloadPauseReason"])
+        self.assertTrue(self.item.get("official"))
+        self.assertNotIn("requires", self.item)
 
-    def test_the_existing_settings_file_has_one_owner(self):
-        owners = [path for path in (ITEM / "qml").rglob("*.qml")
-                  if "FileView {" in path.read_text() and '"/ryoku/subshells/tansu/config.json"' in path.read_text()]
-        self.assertEqual(owners, [ITEM / "qml/shared/services/SettingsService.qml"])
+    def test_ipc_targets_never_take_ryoku_names(self):
+        for path in QML.rglob("*.qml"):
+            for block in re.findall(r"IpcHandler\s*\{[^{}]*?\btarget:([^\n]*)", path.read_text()):
+                for target in re.findall(r'"([^"]*)"', block):
+                    if target:
+                        self.assertNotIn(target, RYOKU_TARGETS, path)
+
+    def test_no_compositor_calls_outside_the_wm_facade(self):
+        for path in list(QML.rglob("*.qml")) + list(QML.rglob("*.js")) + list(QML.rglob("*.sh")):
+            if "compat/wm" in path.as_posix():
+                continue
+            self.assertNotRegex(code(path), r"\bhyprctl\b|^\s*import\s+Quickshell\.Hyprland\b|NIRI_SOCKET|systemctl", path)
 
     def test_component_imports_do_not_reach_sibling_entries(self):
-        bar = (ITEM / "qml/bar/Main.qml").read_text()
-        launcher = (ITEM / "qml/launcher/Main.qml").read_text()
+        bar = (QML / "bar/Main.qml").read_text()
+        launcher = (QML / "launcher/Main.qml").read_text()
         self.assertNotIn("QuickPanel {", bar)
         self.assertNotIn("LauncherFace {", bar)
         self.assertNotIn("QuickPanel {", launcher)

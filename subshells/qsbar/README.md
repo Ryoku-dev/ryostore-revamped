@@ -1,5 +1,7 @@
 # QS Bar
 
+Based on Quickshell Rise by HANCORE-linux (https://github.com/HANCORE-linux/quickshell-dots).
+
 QS Bar is Ryoku's port of [Quickshell Rise](https://github.com/HANCORE-linux/quickshell-dots) by HANCORE-linux. It keeps the upstream bar forms, widgets, panels, settings window, and draggable layout while using Ryoku's compositor-neutral services, palette, shell settings, and plugin host.
 
 The item loads only while `barStyle` is `qsbar`. Its entry point is `qml/bar/Main.qml`; `frameHost = "primary"` makes Ryoku host it once, on the primary output, and the scene creates one bar per output.
@@ -90,9 +92,31 @@ Quickshell Rise is copyright 2026 HANCORE-linux and released under the MIT Licen
 
 `qml/bar/Main.qml` owns the bar host. `VariantRoot.qml`, `BarSlot.qml`, `core/`, `modules/`, `panels/` and `controlcenter/` implement its layouts, widgets and popouts. The form called Dock is a bar form; the universal app dock remains a separate platform selection.
 
-Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
-selected launcher through `ShellState`; this item never creates a sibling dock
-or launcher as a side effect. There is no full-desktop preset or extra Scene.
+Each part is selectable on its own:
+
+| Kind | Id | Entry |
+|---|---|---|
+| bar | `qsbar` | `qml/bar/Main.qml` |
+| wallpaperPicker | `qsbar-picker` (QS Bar Picker) | `qml/components/wallpaperPicker/qsbar-picker/Main.qml` |
+| preset | `qsbar-default` | `data/presets/qsbar-default.json` |
+
+Desktop > Subshells > QS Bar applies `qsbar-default`: the bar with its image
+picker as the wallpaper picker. Selecting only the bar changes only `barStyle`.
+
+The image picker (`panels/ImageCarouselPanel.qml`, `ImageCarouselHearthstone.qml`,
+`ImageCarouselCarousel.qml`) is the wallpaper picker part, in the style the
+settings window chooses (`qsbar.pickerStyle`). `panels/PickerRoot.qml` gives the
+panels the fields they read from the bar's Theme, from the same `qsbar`
+settings and Ryoku palette, so the picker runs without the bar. Super+W reaches
+it through Ryogami's hand-off to `ryoku-shell wallpaper-picker`. The bar's
+wallpaper button and the `picker` IPC calls (`wallpaper`, `theme`) go through
+the same route, so whichever wallpaper picker is selected answers; the mode they
+ask for reaches qsbar's own picker through `core/PickerRequest.qml`. A pick goes
+to Ryogami. The screenshot and video browsers stay bar popups.
+
+Launcher buttons request Ryoku's selected launcher through `ShellState`; this
+item never creates a sibling dock or launcher as a side effect. There is no
+extra Scene.
 
 Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
 `shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
@@ -146,7 +170,7 @@ The dated result and limitations are recorded in
 
 HANCORE-linux, Quickshell Rise / quickshell-dots (MIT); Ryoku integration by Ryoku Team.
 
-This item now shares the `subshells/` catalogue with full presets. Its
-`componentsOnly` declaration keeps the bar and any real launcher independently
-selectable. Capture ledgers retain the paths, hashes and timestamps from the
-original native runs before the folder move; the images were not recaptured.
+This item shares the `subshells/` catalogue with full presets: its bar and
+image picker are each selectable, and `qsbar-default` applies them together.
+Capture ledgers retain the paths, hashes and timestamps from the original
+native runs before the folder move; the images were not recaptured.

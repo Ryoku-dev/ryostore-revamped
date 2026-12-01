@@ -1,0 +1,3 @@
+#:schema ../../../../../../schema/component.schema.json
+name = "Shima"
+description = "iNiR's iRiS administrator password prompt."

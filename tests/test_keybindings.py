@@ -7,8 +7,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.keybinding_review import contribution_problems
-from ryostore_tools.keybindings import (KEYMAP_REASON, PLATFORM, RESERVED, classify, ledger_problems, binding_inventory, normalize_chord,
-                                        reviewed_source)
+from ryostore_tools.keybindings import (KEYMAP_REASON, PLATFORM, RESERVED, classify, ledger_problems, binding_inventory, needs_decision,
+                                        normalize_chord, reviewed_source)
 
 
 class KeybindingTests(unittest.TestCase):
@@ -121,6 +121,56 @@ class KeybindingTests(unittest.TestCase):
         self.assertIn("platform chord", " ".join(ledger_problems(ledger)))
         ledger["bindings"][-1].update(status="excluded", command=[])
         self.assertEqual(ledger_problems(ledger), [])
+
+    def test_ipc_targets_are_inventoried_in_every_declaration_form(self):
+        content = b"""Item {
+    property IpcHandler ipcHandler: IpcHandler { target: "pomodoro"; function toggle() {} }
+    IpcHandler {
+        id: settings
+        // target: "commented"
+        function open(page: string): void { console.log("{") }
+        target: 'settings'
+    }
+    BusIpcHandler { target: root.busName }
+    readonly property list<QtObject> handlers: [
+        IpcHandler { target: "listed" }
+    ]
+}
+"""
+        rows = binding_inventory("Shell.qml", content)
+        self.assertEqual([r.get("target") for r in rows], ["pomodoro", "settings", "root.busName", "listed"])
+        self.assertEqual([r["line"] for r in rows], [2, 3, 9, 11])
+        self.assertTrue(all(needs_decision("Shell.qml", r["definition"]) for r in rows))
+
+    def test_global_shortcut_names_are_inventoried(self):
+        content = b'Scope {\n GlobalShortcut {\n  name: "launcherToggle"\n  onPressed: root.toggle()\n }\n CustomShortcut { name: "session"; description: "Session" }\n Shortcut { sequence: "Ctrl+Q" }\n}\n'
+        rows = binding_inventory("Shortcuts.qml", content)
+        self.assertEqual([(r["line"], r.get("name")) for r in rows], [(2, "launcherToggle"), (6, "session"), (7, None)])
+
+    def test_nested_object_name_is_not_its_parents(self):
+        rows = binding_inventory("Panel.qml", b'IpcHandler {\n Timer { name: "inner"; target: "inner" }\n target: "outer"\n}\n')
+        self.assertEqual(rows[0]["target"], "outer")
+
+    def test_wrapper_and_qualified_types_are_inventoried(self):
+        content = b"""Scope {
+    CompositorGlobalShortcut {
+        name: "workspaceNumber"
+        onPressed: root.show()
+    }
+    Hyprland.GlobalShortcut { name: "overview" }
+    ShellIpcHandler { target: "panels" }
+    Shortcut { sequence: "Ctrl+Q" }
+    KeyboardShortcutHint { text: "not a registration" }
+}
+"""
+        rows = binding_inventory("Shortcuts.qml", content)
+        self.assertEqual([(r["line"], r.get("name") or r.get("target")) for r in rows], [(2, "workspaceNumber"), (6, "overview"), (7, "panels"), (8, None)])
+        self.assertEqual([needs_decision("Shortcuts.qml", r["definition"]) for r in rows], [True, True, True, False])
+
+    def test_keymaps_do_not_gain_declaration_fields(self):
+        rows = binding_inventory("binds.kdl", b'Mod+T { spawn "term"; }\n')
+        self.assertNotIn("target", rows[0])
+        self.assertNotIn("name", rows[0])
 
 
 class CategoryMoveShortcutTests(unittest.TestCase):

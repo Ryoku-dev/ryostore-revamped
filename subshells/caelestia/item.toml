@@ -1,12 +1,13 @@
 id = "caelestia"
 name = "Caelestia"
-version = "2.0.1"
+version = "2.1.0"
 summary = "Framed Material 3 shell"
 description = """The Caelestia shell's framed bar, dock, dashboard, session menu, sidebar and OSD, in plain QML, with its own settings panel."""
 license = "GPL-3.0-only"
 authors = ["lhen"]
 tags = ["subshell", "left", "framed", "material3", "dashboard", "dock", "customizable"]
 upstream = "https://github.com/caelestia-dots/shell"
+origin = "upstream"
 accent = "#b4befe"
 surface = "#2c2c3f"
 preview = "preview.webp"
@@ -25,3 +26,9 @@ entry = "qml/Scene.qml"
 frameHost = "primary"
 owns = ["notifications", "osd"]
 modules = []
+
+[[provides.preset]]
+id = "caelestia-default"
+name = "Caelestia"
+description = "The complete Caelestia frame. Its parts live in one frame window and are not offered on their own yet."
+file = "data/presets/caelestia-default.json"

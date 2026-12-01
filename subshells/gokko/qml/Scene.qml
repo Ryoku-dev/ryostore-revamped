@@ -1,9 +1,11 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import shell.services as Ryoku
 import gokko
 
+// The complete Gokko desktop's extras: MacShell's icon theme while the whole
+// subshell is selected (bin/gokko-icons.py activates an installed WhiteSur and
+// restores only what it changed). The parts themselves are separate entries.
 Item {
     id: scene
 
@@ -14,27 +16,13 @@ Item {
     height: 0
     Component.onCompleted: {
         Runtime.fullUsers++;
-        Runtime.widgets = widgets;
-        Ryoku.Shells.desktopCanvas = widgets;
         icons.running = true;
     }
     Component.onDestruction: {
-        if (Ryoku.Shells.desktopCanvas === widgets)
-            Ryoku.Shells.desktopCanvas = null;
-
-        if (Runtime.widgets === widgets)
-            Runtime.widgets = null;
-
         Qt.callLater(function() {
             Runtime.fullUsers--;
         });
         Quickshell.execDetached(["python3", scene.iconHook, "restore"]);
-    }
-
-    DesktopWidgets {
-        id: widgets
-
-        hub: Runtime
     }
 
     Process {
@@ -42,10 +30,8 @@ Item {
 
         command: ["python3", scene.iconHook, "activate"]
         onExited: (code, status) => {
-            if (code === 0)
+            if (code === 0 && Runtime.dock)
                 Runtime.dock.rebuild();
-
         }
     }
-
 }

@@ -1,6 +1,10 @@
 {
   "adapters": [
     {
+      "reason": "Ryoku per-kind wrappers: each hosts one iNiR iRiS part unchanged through Ryoku's component contract for its kind.",
+      "target": "qml/components/**"
+    },
+    {
       "reason": "Ryoku adapter (protected in schema 1).",
       "target": "qml/Scene.qml"
     },
@@ -172,6 +176,10 @@
       "extractor": "inir-widgets-list",
       "from": "modules/shared/background/widgets/widgets.list",
       "prefix": "iris"
+    },
+    {
+      "extractor": "inir-theme-presets",
+      "from": "modules/common/ThemePresets.qml"
     }
   ],
   "enabled": true,
@@ -381,7 +389,6 @@
     "modules/common/NerdIconMap.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/SidebarGeometry.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/StylePresets.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "modules/common/ThemePresets.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/ToastManager.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/functions/ObjectUtils.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/functions/md5.js": "Not vendored in this baseline; see the reported diff before deciding to port it.",

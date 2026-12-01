@@ -51,7 +51,7 @@ Anything else fails the build. So do symlinks, special files, compiled executabl
 | Field | Meaning |
 |---|---|
 | `packageManagers` | editions the item runs on: `pacman`, `dnf`, `xbps`; omit for every edition |
-| `windowManager` | the window manager the item is written for, by its Ryoku provider name (`hyprland`, `niri`, `wayfire`); omit for any. Required when the item calls that compositor directly ([review.md](review.md#behaviour-checks)) |
+| `windowManager` | the window manager the item is written for, by its Ryoku provider name (`hyprland`, `niri`, `wayfire`); omit for any. It limits the whole item: the Store does not offer it on another compositor. Required when the item calls that compositor directly ([review.md](review.md#behaviour-checks)), unless only some parts do; gate those parts instead ([Compositor gates on parts](#compositor-gates-on-parts)) |
 | `reason` | shown when a gate blocks |
 | `qmlModules` | exact system QML module URIs imported beyond the platform list, for example `org.kde.syntaxhighlighting`; never `qs` |
 
@@ -66,6 +66,8 @@ All items require `[shell]`:
 | `subshellOwns` | optional owned surfaces belonging to full-subshell extras; requires `barEntry` |
 | `componentsOnly` | `true` when the package supplies independent components without a full desktop preset; requires `standaloneBar`, excludes `barEntry`, `subshellOwns`, `preset` and subshell-only settings |
 | `standaloneBar` | opt into Appearance > Bar after the bar works independently |
+| `barWindowManager`, `barPaths` | optional compositor gate on the bar and `entry` (the full desktop), with the files only they reach; see [Compositor gates on parts](#compositor-gates-on-parts) |
+| `sharedCompositorPaths` | optional globs for files gated and ungated parts both load, whose calls of a gated compositor do nothing elsewhere; see [Compositor gates on parts](#compositor-gates-on-parts) |
 | `preset` | optional legacy table selecting this item's declared `dock` and `launcher` contribution ids when the full subshell is applied. New items use a `default` preset instead (below); Ryoku still reads this table |
 | `frameHost` | `each`: one Scene per monitor; `primary`: one Scene on the primary output |
 | `owns` | surfaces the item draws itself while active: `notifications` (banners), `notificationSound`, `osd`, `polkit`, `dock`, `widgets`, `cheatsheet` (shortcuts sheet), `windowClose`, `recording` (the recording indicator) ([shells.md](shells.md#surfaces-an-item-owns) explains each) |
@@ -113,8 +115,48 @@ Declare a contribution as an array of tables, `[[provides.<kind>]]`:
 | `options` | surface, controller, lock: a QML settings page; `desktopWidgets`: a folder | optional, under `qml/` |
 | `requiresRuntime` | surface, controller, lock, `desktopWidgets` | optional `true` when the item's `[lifecycle]`, `[runtime]` and `[shell.env]` must run while this contribution is selected |
 | `roster`, `widget` | `desktopWidgets` | the JSON array of widget records and the widget root under `qml/` |
+| `windowManager` | all | optional; limits this part alone to one compositor, by Ryoku provider name |
+| `paths` | all, with `windowManager` | optional globs for the files only this part reaches |
 
-Roster records need `id` (`^[A-Za-z][A-Za-z0-9_-]*$`), `prefix`, `label`, `kind` and `sizes`.
+Roster records need `id` (`^[A-Za-z][A-Za-z0-9_-]*$`), `prefix`, `label`, `kind` and `sizes`. A `prefix` is unique across the store, is never one of Ryoku's own widgets, and starts with `ii` only in `ii-p3drovfx` ([shells.md](shells.md#desktop-widgets)).
+
+### Compositor gates on parts
+
+When only some parts of an item call a compositor directly, gate those parts
+instead of the whole item. A row with `windowManager` is unavailable in Hub and
+in `shells-require` on any other compositor and never loads there; the item and
+its other parts stay installable everywhere. `[shell] barWindowManager` gates the
+bar (`barEntry`, or `entry` with `standaloneBar`) and the full desktop (`entry`)
+the same way. `requires.windowManager` still limits the whole item, so an item
+declares it or part gates, never both.
+
+`paths` (on a row) and `barPaths` (in `[shell]`) are item-relative globs under
+`qml/` or `bin/`: `*` and `?` stay within one folder, a `**` segment spans
+folders, and a glob naming a folder covers every file under it. The build allows
+the gate's compositor calls in the files they match. Each glob must match a file
+and may not match a file an ungated part declares (its `entry`, `preview`,
+`widget`, `options` or `roster`; the bar's `entry` and `barEntry` while the bar is
+ungated). Files that gated and ungated parts both load, such as a compositor
+service that does nothing on another compositor, go in `[shell]
+sharedCompositorPaths`; the build allows calls of every gated compositor there,
+and needs at least one gated part. The manifest carries `windowManager`, `paths`,
+`barWindowManager` and `barPaths`; `sharedCompositorPaths` is only checked at
+build time.
+
+```toml
+[shell]
+barEntry = "qml/bar/Main.qml"
+barWindowManager = "hyprland"
+barPaths = ["qml/bar", "qml/modules/sidebar*"]
+sharedCompositorPaths = ["qml/services/Hyprland*.qml"]
+
+[[provides.overview]]
+id = "ii-p3drovfx-overview"
+name = "ii overview"
+entry = "qml/components/overview/ii-p3drovfx-overview/Main.qml"
+windowManager = "hyprland"
+paths = ["qml/components/overview/ii-p3drovfx-overview", "qml/modules/overview/**"]
+```
 
 ### Component folders
 
@@ -122,8 +164,8 @@ A folder `qml/components/<kind>/<id>/` holding `Main.qml` is a contribution of
 that kind without any `item.toml` row, for every kind except the bar,
 `desktopWidgets` and the data kinds. The folder name is the id and `Main.qml` is
 the entry. An optional `component.toml` beside it sets `name` (default: the id
-in title case), `description`, `preview`, `screenshots`, `options` and
-`requiresRuntime`, with item-relative paths like `item.toml`. Start it with
+in title case), `description`, `preview`, `screenshots`, `options`,
+`requiresRuntime`, `windowManager` and `paths`, with item-relative paths like `item.toml`. Start it with
 `#:schema ../../../../../../schema/component.schema.json`. A hand-written
 `[[provides.<kind>]]` row with the same id wins. Other folders under
 `qml/components/` are ordinary item code.

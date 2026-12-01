@@ -32,6 +32,30 @@
     },
     "requiresRuntime": {
       "type": "boolean"
+    },
+    "windowManager": {
+      "type": "string",
+      "minLength": 1,
+      "description": "limits this part alone to one Ryoku window-manager provider (`ryoku wm use <name>`); it is unavailable and never loads elsewhere. Never with the item's requires.windowManager.",
+      "examples": [
+        "hyprland",
+        "niri",
+        "wayfire"
+      ]
+    },
+    "paths": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/ or bin/ (`*` and `?` within a segment, `**` across segments) for files only this part reaches; the compositor lint allows windowManager's calls in them. A glob naming a folder covers every file under it.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
     }
+  },
+  "dependentRequired": {
+    "paths": [
+      "windowManager"
+    ]
   }
 }

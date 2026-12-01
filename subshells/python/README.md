@@ -1,5 +1,7 @@
 # Python
 
+Based on Serpantinum by ilyamiro (https://github.com/ilyamiro/serpantinum).
+
 Python is the Serpantinum desktop shell by ilyamiro, adapted to run as a Ryoku subshell. It keeps Serpantinum's bars, panels, guide, launcher, dock and desktop faces while Ryoku supplies compositor state, settings storage, wallpaper, capture, lock, updates and the shared system services.
 
 The port tracks Serpantinum 2.3.1 at commit `3619689`, plus the media module's hide-when-idle option from commit `b4e470a`. The copied code is AGPL-3.0-or-later; see `LICENSE` and `NOTICE`.
@@ -20,9 +22,28 @@ The media module carries Serpantinum's later **Hide when nothing is playing** op
 ## Component boundaries
 
 The full subshell is recorded as `subshell = "python"`; its independently
-selected bar is `barStyle = "python"`. Applying the full preset chooses the
-Python dock and launcher too. Their existing ids remain `python`, so existing
-independent selections survive this reorganization.
+selected bar is `barStyle = "python"`. Applying the full subshell applies the
+`python-default` preset, which selects every Python part below. The dock and
+launcher ids remain `python`, so existing independent selections survive this
+reorganization.
+
+Each part can also be chosen alone in Hub. The folders under
+`qml/components/<kind>/<id>/` wrap Serpantinum's own files without changing
+them:
+
+| Kind | Id | Wraps |
+|---|---|---|
+| osd | `python-osd` | `popouts/Osd.qml`, fed through `OsdController` |
+| notification | `python-notifications` | the `notifications/types/*.qml` card |
+| sidebar | `python-syspanel` | `syspanel/SystemPanel.qml` |
+| polkit | `python-polkit` | `polkit/PythonPolkit.qml` |
+
+A wrapper stands down while the part of the complete subshell that already
+draws it is running (the bar's Popouts and popup window, the Scene's prompt),
+so selecting everything still draws each surface once. Serpantinum's themes
+(`qml/assets/themes`) become colour schemes. Serpantinum's clipboard, wallpaper
+picker and lock screen are not ported yet; the upstream bot lists them as
+component candidates.
 
 `Scene.qml` owns only full-subshell extras: the policy prompt and optional quick
 action rail. `bar/Main.qml` owns the bars, notifications, OSD and bar popouts.
@@ -49,6 +70,7 @@ python/
 ├── preview.webp
 ├── qml/
 │   ├── Scene.qml             # full-subshell extras only
+│   ├── components/           # per-kind wrappers: osd, notification, sidebar, polkit
 │   ├── qmldir                # shared component and service exports
 │   ├── bar/
 │   │   ├── Main.qml          # independent bar entry
@@ -80,7 +102,7 @@ python/
 │   ├── popouts/              # bar popout implementations
 │   ├── calendar/, media/, network/, volume/
 │   ├── notifications/, syspanel/
-│   ├── assets/               # licensed translations, sounds, shaders
+│   ├── assets/               # licensed translations, sounds, shaders, themes
 │   └── scripts/, watchers/   # focused helpers and gated hardware readers
 ├── screenshots/              # real captures grouped by selected component
 └── tests/                    # package contracts, native runtime and capture

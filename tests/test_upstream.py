@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from ryostore_tools.keybindings import RESERVED
-from ryostore_tools.upstream.cli import tracked_items
+from ryostore_tools.upstream.cli import derive_inputs, tracked_items, upstream_new
 from ryostore_tools.upstream.merge import merge_bytes, plan_update
 from ryostore_tools.upstream.model import CONFLICTS, LOCK, Integration, UpstreamError, conflict_problems
 from ryostore_tools.upstream.source import blob_id
@@ -379,6 +379,47 @@ class UpstreamTests(unittest.TestCase):
                                    "qml/Extra.qml": "ryoku-only", "qml/Host.qml": "adapter", "qml/Gone.qml": "dropped",
                                    "qml/widgets/Clock.qml": "unverified"})
         self.assertFalse(report["linesCounted"])
+
+    # Derive on upstream head
+
+    def test_derive_inputs_cover_folders_files_and_globs(self):
+        tree = ["modules/dock/Dock.qml", "modules/dock/manifest.json", "modules/lock/Lock.qml", "modulesExtra/A.qml",
+                "src/widgets/WidgetRegistry.qml", "src/widgets/faces/clock/Clock.qml", "src/languages/en.json", "src/languages/de.json",
+                "assets/colors/nord/dark.json", "assets/colors/nord/deep/x.json", "assets/presets/calm/bar.json",
+                "shell.qml", "README.md", "unrelated/File.qml"]
+        entries = [{"extractor": "component-folders", "from": "modules", "local": "qml/modules", "folders": {"dock": "dock"}},
+                   {"extractor": "serpantinum-widget-registry", "from": "src/widgets/WidgetRegistry.qml", "translations": "src/languages/en.json"},
+                   {"extractor": "ambxst-colour-schemes", "from": "assets/colors/*/*.json"},
+                   {"extractor": "ambxst-preset-dirs", "from": "assets/presets/*/*.json", "prefix": "x"},
+                   {"extractor": "other", "from": "shell.qml"},
+                   {"extractor": "second", "from": "example/hub:widgets/A.qml"}]
+        self.assertEqual(derive_inputs(entries, tree), {
+            "modules/dock/Dock.qml", "modules/dock/manifest.json", "modules/lock/Lock.qml",
+            "src/widgets/WidgetRegistry.qml", "src/widgets/faces/clock/Clock.qml", "src/languages/en.json", "src/languages/de.json",
+            "assets/colors/nord/dark.json", "assets/presets/calm/bar.json", "shell.qml"})
+
+    def test_component_folders_on_upstream_head_list_new_components(self):
+        head = {"modules/dock/Dock.qml": b"Item {}\n", "modules/dock/manifest.json": b'{"name": "Dock", "description": "A dock."}',
+                "modules/bar/Bar.qml": b"Item {}\n", "README.md": b"x"}
+
+        class Head:
+            def __init__(self):
+                self.head = HEAD
+
+            def files(self, revision):
+                return {path: ("100644", blob_id(data)) for path, data in head.items()}
+
+            def extract(self, revision, destination, wanted):
+                for path in wanted:
+                    (destination / path).parent.mkdir(parents=True, exist_ok=True)
+                    (destination / path).write_bytes(head[path])
+                return destination
+
+        self.config["derive"] = [{"extractor": "component-folders", "from": "modules", "manifest": "manifest.json",
+                                  "folders": {"dock": "dock"}, "ignore": {"bar": "The bar is the item's bar entry."}}]
+        new, warnings = upstream_new(self.item, Integration.parse(self.config), {REPO: Head()})
+        self.assertFalse([w for w in warnings if "failed" in w], warnings)
+        self.assertTrue(any("Dock" in entry or "dock" in entry for entry in new), new)
 
     def test_list_names_every_item_tracking_an_upstream(self):
         for name, config in (("tracked", self.config), ("original", dict(self.config, origin="ryoku-original", upstreams=[], rules=[]))):
