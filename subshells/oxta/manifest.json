@@ -3795,14 +3795,6 @@
       "source": "qml/version"
     },
     {
-      "destination": "tests/__pycache__/oxta_gen.cpython-314.pyc",
-      "install": true,
-      "mode": "0644",
-      "sha256": "d5143f561494fd81aec55988a0ae1705b5d83c8c5ef91501f3fbb624784f8e26",
-      "size": 19007,
-      "source": "tests/__pycache__/oxta_gen.cpython-314.pyc"
-    },
-    {
       "destination": "tests/oxta_gen.py",
       "install": true,
       "mode": "0755",
@@ -4195,7 +4187,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4133335,
+      "bytes": 4114328,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/oxta-ayu.json",
@@ -4663,7 +4655,6 @@
         "qml/modules/widgets/tools/ToolsMenuView.qml",
         "qml/modules/widgets/tools/qmldir",
         "qml/version",
-        "tests/__pycache__/oxta_gen.cpython-314.pyc",
         "tests/oxta_gen.py"
       ]
     },

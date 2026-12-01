@@ -35,14 +35,6 @@
       "source": "README.md"
     },
     {
-      "destination": "bin/__pycache__/gokko-icons.cpython-314.pyc",
-      "install": true,
-      "mode": "0644",
-      "sha256": "31bbbec648e1e8e8de38ef16826effb0314384311d8e89deade67a69e3b0e2c4",
-      "size": 19828,
-      "source": "bin/__pycache__/gokko-icons.cpython-314.pyc"
-    },
-    {
       "destination": "bin/gokko-icons.py",
       "install": true,
       "mode": "0644",
@@ -1543,9 +1535,8 @@
       ]
     },
     "desktop": {
-      "bytes": 8784221,
+      "bytes": 8764393,
       "files": [
-        "bin/__pycache__/gokko-icons.cpython-314.pyc",
         "bin/gokko-icons.py",
         "data/KEYBINDINGS.md",
         "data/keybindings.json",

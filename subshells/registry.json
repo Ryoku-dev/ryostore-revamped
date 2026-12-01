@@ -535,7 +535,7 @@
       "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "c59ccf0196407b42c7655ef638a99e3018b9d0cca29db984179863b09ef396f6",
+      "manifestSha256": "5ee75bdea6cbb936a0cd15ebd1ba4db5730e2915c1f7cbc851836aa644b98608",
       "metadata": {
         "standaloneBar": true
       },
@@ -554,8 +554,8 @@
           "name": "Gokko Clipboard"
         },
         "desktop": {
-          "bytes": 8784221,
-          "files": 173,
+          "bytes": 8764393,
+          "files": 172,
           "name": "Gokko"
         },
         "desktopWidgets/gokko-widgets": {
@@ -3566,7 +3566,7 @@
       "downloadPaused": true,
       "id": "oxta",
       "manifest": "manifest.json",
-      "manifestSha256": "76d9e034d870f6472ddd90260e0276beb0ba54a9f6829d49d4b68c747a2bf120",
+      "manifestSha256": "a92066a210a998897eca23171c0efa8bc5d262c13d17a57ed0bdee8e0f2fec8c",
       "metadata": {
         "standaloneBar": true
       },
@@ -3644,8 +3644,8 @@
           "name": "Yoru"
         },
         "desktop": {
-          "bytes": 4133335,
-          "files": 476,
+          "bytes": 4114328,
+          "files": 475,
           "name": "0xta"
         },
         "dock/oxta-dock": {
