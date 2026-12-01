@@ -110,8 +110,8 @@
       "destination": "qml/Scene.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "69e425f87ba38fa03d6e868ae2192c5cb7f52ca96a1177d5f1ed5a7d1f77fd8f",
-      "size": 3392,
+      "sha256": "ce6cd9cad8a0a7a818f6c3da99c1305f0b9d19d21e84d3116ef0aae76420d86c",
+      "size": 3416,
       "source": "qml/Scene.qml"
     },
     {
@@ -13558,8 +13558,8 @@
       "destination": "qml/compat/wm/Hyprland.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "472276c6a45539150f40b45d00c8d7f6d4f925ed296993483c9a9c1147685314",
-      "size": 7375,
+      "sha256": "d74b07afece73b2f17df67e6cb7d270a8f474a1b0213a5231c670844abbdd036",
+      "size": 7702,
       "source": "qml/compat/wm/Hyprland.qml"
     },
     {
@@ -13614,8 +13614,8 @@
       "destination": "qml/components/desktopWidgets/tansu-widgets/Widget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ec6719efe0181c8ea8fba913989b1b680a7f7f4571e42fef2755aee9d1993428",
-      "size": 12158,
+      "sha256": "6686dc115e57c9f9fed75c18788eb9190036ea6e9fbd7655ce5fc2cedbc77a34",
+      "size": 12407,
       "source": "qml/components/desktopWidgets/tansu-widgets/Widget.qml"
     },
     {
@@ -13654,8 +13654,8 @@
       "destination": "qml/components/lockscreen/tansu-lock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "81c481eec057650c252ffc9c09faf700345eabf49930fe326268b186edb95137",
-      "size": 1137,
+      "sha256": "40c3f08e992fa669d589bd548f24029cb9d421b154de6e56b733aa9884126c41",
+      "size": 1109,
       "source": "qml/components/lockscreen/tansu-lock/Main.qml"
     },
     {
@@ -13774,8 +13774,8 @@
       "destination": "qml/components/powerMenu/tansu-power/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a2f9e993a2e6fa5fb08298f6d5c25787f5f51308fae94f102e421cfaac36d1e6",
-      "size": 3822,
+      "sha256": "2c721841b2015e036007caa3d8c3633bd7152a384f276765082a32f975593018",
+      "size": 4192,
       "source": "qml/components/powerMenu/tansu-power/Main.qml"
     },
     {
@@ -14390,8 +14390,8 @@
       "destination": "qml/modules/tansu/bar/Bar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "434f1f916dc3bcc1f54824dd288c48cd2c1e55def48ce4d0963ce1a0ca44958e",
-      "size": 53329,
+      "sha256": "81704b84c23e2ee162f8f37b42bfc729c44d45541cba48f177fe1611e2c4d120",
+      "size": 52415,
       "source": "qml/modules/tansu/bar/Bar.qml"
     },
     {
@@ -14598,8 +14598,8 @@
       "destination": "qml/modules/tansu/bar/Status_Bar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "78077f4272f9a5c69079f80e3754204aa3ede8906d61d4f7d9c0b8c0a86d8fc4",
-      "size": 59356,
+      "sha256": "ac6431042b88b93bd146f9d3ddd2c2129c2da244af672a95c5f55d9327f1b97d",
+      "size": 57698,
       "source": "qml/modules/tansu/bar/Status_Bar.qml"
     },
     {
@@ -14918,8 +14918,8 @@
       "destination": "qml/modules/tansu/dock/Dock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3372d3affcf0fbb5abc37925530c0458757e40b24763cd1012823dd91e9464b1",
-      "size": 161821,
+      "sha256": "3ce5b2f770853a636683dd6037cf7f133ee79563363db324fa173920e439d12d",
+      "size": 161839,
       "source": "qml/modules/tansu/dock/Dock.qml"
     },
     {
@@ -15126,8 +15126,8 @@
       "destination": "qml/modules/tansu/editMode/EditChrome.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ab076fe9dab4bcf240ff36a09a974674bd555fe44e8f85fd538d9894f7acf942",
-      "size": 15876,
+      "sha256": "578caabe6477bf2969ee5bafad0f153b8393af34d3ea5f787b6d7875e02f3a2c",
+      "size": 15802,
       "source": "qml/modules/tansu/editMode/EditChrome.qml"
     },
     {
@@ -15438,8 +15438,8 @@
       "destination": "qml/modules/tansu/lock/LockHost.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "beb873b11a41decc45f4b5dd42c8f736306c3826e785136507a2a629514b2261",
-      "size": 3125,
+      "sha256": "24f8c7e3d48c2b7cb06d0762ffe5216f2961cc60ba30de4ca5daf910c73f5d0b",
+      "size": 3244,
       "source": "qml/modules/tansu/lock/LockHost.qml"
     },
     {
@@ -15806,8 +15806,8 @@
       "destination": "qml/modules/tansu/quickPanel/QuickPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3faf6cc8c120ba6127a0bf2f592e1c92e743a61776e4cdb67de1e045a35a8c1a",
-      "size": 152500,
+      "sha256": "accbfd561209e8ad14480c85b0cfc0c1d1e30c1ddfdc7dd28eba321b2e57de86",
+      "size": 151674,
       "source": "qml/modules/tansu/quickPanel/QuickPanel.qml"
     },
     {
@@ -16670,8 +16670,8 @@
       "destination": "qml/services/FocusService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "97375d23c094b4dbc9fb0aa9be3ab533ce276d0d0c461bd83486e0af4ee7c50a",
-      "size": 6628,
+      "sha256": "8dad8a8a4bcf5721382e962b6cdc9cc1cfe3330cb3027cc76c982796d06b2ae4",
+      "size": 7344,
       "source": "qml/services/FocusService.qml"
     },
     {

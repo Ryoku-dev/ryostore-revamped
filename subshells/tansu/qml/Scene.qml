@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "services"
+import "modules/common"
 import "modules/tansu/quickPanel"
 import "modules/tansu/notificationPopup"
 import "modules/tansu/framing"

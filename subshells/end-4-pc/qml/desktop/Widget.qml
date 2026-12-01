@@ -43,6 +43,10 @@ Item {
 
     readonly property int screenW: root.screen ? root.screen.width : 1920
     readonly property int screenH: root.screen ? root.screen.height : 1080
+    // The canvas a face lays out against. Upstream's visualizer spans its
+    // screen's whole bottom edge; in a slot it is one widget among the others,
+    // so it lays out against a third of the screen's width.
+    readonly property int canvasW: root.faceId === "visualizer" ? Math.round(root.screenW / 3) : root.screenW
     readonly property real s: root.scaleCfg > 0 ? root.scaleCfg : 1
 
     implicitWidth: (face.item ? face.item.implicitWidth || face.item.width : 240) * root.s
@@ -60,9 +64,9 @@ Item {
                 return;
             }
             face.setSource(faceUrl, {
-                screenWidth: root.screenW,
+                screenWidth: root.canvasW,
                 screenHeight: root.screenH,
-                scaledScreenWidth: root.screenW,
+                scaledScreenWidth: root.canvasW,
                 scaledScreenHeight: root.screenH,
                 wallpaperScale: 1,
                 wallpaperItem: null
@@ -70,4 +74,14 @@ Item {
         }
         Component.onCompleted: load()
     }
+    // Faces bind x/y to upstream's own canvas placement (the visualizer sits at
+    // the screen's bottom edge, a centred clock at the screen's middle). The
+    // slot places the widget, so the face stays at the slot's origin.
+    Binding { target: face.item; property: "x"; value: 0; when: face.item !== null }
+    Binding { target: face.item; property: "y"; value: 0; when: face.item !== null }
+    // The screen arrives after the face is built; keep its canvas current.
+    Binding { target: face.item; property: "screenWidth"; value: root.canvasW; when: face.item !== null }
+    Binding { target: face.item; property: "scaledScreenWidth"; value: root.canvasW; when: face.item !== null }
+    Binding { target: face.item; property: "screenHeight"; value: root.screenH; when: face.item !== null }
+    Binding { target: face.item; property: "scaledScreenHeight"; value: root.screenH; when: face.item !== null }
 }

@@ -3,7 +3,6 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 import "../services"
-import "./NotificationDelegate.qml"
 
 ListView {
     id: root

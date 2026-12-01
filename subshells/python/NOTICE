@@ -67,3 +67,7 @@ prompt as separate parts. The wrappers in qml/components/ are Ryoku adapters
 that host the ported files unchanged. It also carries Serpantinum's theme files
 (src/assets/themes at commit 3619689, unchanged, in qml/assets/themes/), which
 Ryoku turns into colour schemes.
+
+IPC targets Ryoku answers itself carry the item's prefix: the OSD controller's
+`osd` target (qml/singletons/widgetcontrols/OsdController.qml) is
+`python-osd`, and the guide's OSD preview button calls it there.

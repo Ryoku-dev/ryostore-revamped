@@ -46,6 +46,8 @@ Item {
 
     // False while the picture is still being made (and until the look exists).
     readonly property bool wallpaperReady: face.item ? face.item.wallpaperReady : false
+    // The look itself (LockSurface or LockCalendar), which reads the keys.
+    readonly property Item look: face.item
 
     Loader {
         id: face

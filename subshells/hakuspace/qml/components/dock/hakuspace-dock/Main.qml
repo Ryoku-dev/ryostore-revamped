@@ -12,9 +12,11 @@ Item {
     required property var screen
     property bool surfaceVisible: true
     property bool stageEditing: false
-    // Upstream's bottom dock window (the one marked bottomChromeHost).
-    readonly property var surface: {
-        var dock = loader.item
+    // Upstream's bottom dock window (the one marked bottomChromeHost), found
+    // once the DockBar is built: its windows sit in `data`, which cannot be
+    // bound to.
+    property var surface: null
+    function findSurface(dock) {
         if (!dock) return null
         for (var i = 0; i < dock.data.length; ++i)
             if (dock.data[i] && dock.data[i].bottomChromeHost === true) return dock.data[i]
@@ -30,5 +32,6 @@ Item {
         sourceComponent: Component {
             Components.DockBar { modelData: root.screen }
         }
+        onItemChanged: root.surface = root.findSurface(loader.item)
     }
 }

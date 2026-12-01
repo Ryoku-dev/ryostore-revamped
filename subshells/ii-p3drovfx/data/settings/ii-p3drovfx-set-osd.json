@@ -158,7 +158,7 @@
           "key": "osd.indicators.pills",
           "control": "toggle",
           "default": true,
-          "detail": "Pills sent by scripts: `qs -c ii ipc call osd pill <icon> <label> <on|off|\"\">`",
+          "detail": "Pills sent by scripts: `qs -c shell ipc call ii-p3drovfx-osd pill <icon> <label> <on|off|\"\">`",
           "section": "osd-indicators"
         },
         {

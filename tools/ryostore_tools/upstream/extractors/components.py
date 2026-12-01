@@ -31,8 +31,11 @@ def extract(source, entry: dict) -> Extraction:
     root = source.directory(origin, entry.get("local"))
     present = sorted(p.name for p in root.iterdir() if p.is_dir())
     result = Extraction(components=[])
-    for folder in sorted(set(folders) - set(present)):
-        result.warnings.append(f"{join(origin, folder)}: mapped component folder is missing")
+    # The item vendors only the folders it ports, so a mapped folder missing from
+    # the item is normal; missing upstream it means upstream dropped or renamed it.
+    if source.tree is not None:
+        for folder in sorted(set(folders) - set(present)):
+            result.warnings.append(f"{join(origin, folder)}: mapped component folder is missing upstream")
     for folder in present:
         if folder in ignore:
             continue

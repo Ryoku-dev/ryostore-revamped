@@ -526,8 +526,8 @@
       "destination": "qml/Toast.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "65409e4f358d39f771afe38fbdd0aa8d3245f1e847e0f283161a6b66e7d1adda",
-      "size": 7239,
+      "sha256": "64d4edd1af0ccc73412737bbeebdfa0e0f6a4a841354400a77e9b0cf81f36ce6",
+      "size": 7342,
       "source": "qml/Toast.qml"
     },
     {

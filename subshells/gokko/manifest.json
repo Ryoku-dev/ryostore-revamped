@@ -102,8 +102,8 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b120f04721508fe011ca1d1df29ff3e6f1f50e1d85cfc6f3eccd9ab81831b68e",
-      "size": 15691,
+      "sha256": "a44f91fe2c6181a3849f62e4567458e60abc656ed49a1309c0bc3c536eeb7822",
+      "size": 15692,
       "source": "data/upstream/divergence.json"
     },
     {
@@ -126,8 +126,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "920c00e30695d585861c9b9f5e76dfb03483b32da8bd64a5eca8af2f36cb3ae0",
-      "size": 3523,
+      "sha256": "e198403d15464eb824e3e155ca780edf4a4748fe78ab9c0bf65226ef3e38c469",
+      "size": 3535,
       "source": "item.toml"
     },
     {
@@ -158,16 +158,16 @@
       "destination": "qml/components/clipboard/gokko-clipboard/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a23226d98f179306dfc27f8ae53757dd965803566152db2b93bbdf8ebe93fef0",
-      "size": 973,
+      "sha256": "aec7861280ab669ac2c8c2f12ebb08cdf768ab8fc207dd085e0c30e2457dc8f3",
+      "size": 1023,
       "source": "qml/components/clipboard/gokko-clipboard/Main.qml"
     },
     {
       "destination": "qml/components/lockscreen/gokko-lock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d82de7b170ad0ff8d6b5d9330666e0166cb3e0c24f0e5e42af9ffe763abcabb4",
-      "size": 4566,
+      "sha256": "b7da73699658ed145c5ac976c99a11a736e78631c034e888d0d3ceed8795d07d",
+      "size": 4833,
       "source": "qml/components/lockscreen/gokko-lock/Main.qml"
     },
     {
@@ -182,24 +182,24 @@
       "destination": "qml/components/overview/gokko-switcher/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "38f9dc027dfec949fd77848faf05319fe4e52ab7fcb50151e4842ff076aaa4aa",
-      "size": 993,
+      "sha256": "285c0e33ac6e486c75bbbb240b4aaeaddf88883accc8fb0e8a002805b3f07ae8",
+      "size": 1068,
       "source": "qml/components/overview/gokko-switcher/Main.qml"
     },
     {
       "destination": "qml/components/sidebar/gokko-control-center/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d1b2915fa106c2cdee871bc6c7e4d7f472aef6a920786bcbe8715cd8a2082541",
-      "size": 1277,
+      "sha256": "0bd3c21e3d4b5638d977ac91656ccaa90a8ad229f84a578d47201f4be2427ae4",
+      "size": 1384,
       "source": "qml/components/sidebar/gokko-control-center/Main.qml"
     },
     {
       "destination": "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0d6d893ab852cd86b05faf393d356e967de1e7d3d49d1224f4f187a9d5f43c66",
-      "size": 1001,
+      "sha256": "54142b7bb1148f47d2c99ff3fe6440d9633f7fda6f471a7eb88f93149f4646d2",
+      "size": 1067,
       "source": "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml"
     },
     {
@@ -222,8 +222,8 @@
       "destination": "qml/gokko/runtime/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b69e3518e108cd0b0196543f908f14292c5ef2c4a10378c31e624be82b5ff727",
-      "size": 20712,
+      "sha256": "8f7af16f1e65587a0275103284a1ea699cbedaa153fea114fbd55e1152a7a28c",
+      "size": 22979,
       "source": "qml/gokko/runtime/Runtime.qml"
     },
     {
@@ -238,8 +238,8 @@
       "destination": "qml/launcher/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2e69a0eaf02fe9f7e588dbd81b845f2745ac7bf924075957349741639a7fe416",
-      "size": 1101,
+      "sha256": "ca357a5a86d55b481613c757ad612ad56cb5ded06395e7235b9397cc3ac2839d",
+      "size": 1200,
       "source": "qml/launcher/Main.qml"
     },
     {
@@ -678,16 +678,16 @@
       "destination": "qml/macshell/MacBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1e676cca3fb61d250917b25e6223690f832b6666a42ddf6cb7c65495ad5be2a0",
-      "size": 653421,
+      "sha256": "74a0ab9cace6c9e64cdee39048d3bb882774be6e8f007e05caca51551786d02e",
+      "size": 653483,
       "source": "qml/macshell/MacBar.qml"
     },
     {
       "destination": "qml/macshell/MacDock.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d047fcbdd8cf3fef3852a472b037a9b0bcdcb611a0aed367cfc00397e59b40e3",
-      "size": 373455,
+      "sha256": "b862084725de220245c23357dcd8933414f90d9b850f273bfd1baf9c5408a079",
+      "size": 373616,
       "source": "qml/macshell/MacDock.qml"
     },
     {
@@ -1401,7 +1401,8 @@
     "frameHost": "primary",
     "lifecycle": {},
     "modules": [
-      "gokko"
+      "gokko",
+      "macshell"
     ],
     "owns": [
       "notifications",

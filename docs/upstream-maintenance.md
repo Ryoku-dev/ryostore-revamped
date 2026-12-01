@@ -56,6 +56,9 @@ Each port has `data/upstream/integration.json` (schema 2):
   - `imports:qs->relative:qml` turns `import qs.a.b` into the quoted directory
     import of `qml/a/b`, relative to the file.
   - `imports:QtQuick@6.11` adds a version to a bare `import QtQuick`.
+  - `imports:drop-same-folder-qml` removes a quoted import of one `.qml` file in
+    the same folder, such as `import "./Card.qml"`. Same-folder types resolve
+    on their own, and such an import fails when Ryoku loads the file.
 - `adapters` are port files that Ryoku owns, such as entry points, service
   bridges and `qmldir` files. `target` is a glob. An upstream change to an
   adapter's source is a PR warning; the adapter is never merged. An adapter may
@@ -317,6 +320,8 @@ and malformed files. Nothing is dropped silently. These are warnings instead:
 - a registry entry without its face file;
 - a face folder without a registry entry;
 - an upstream folder that is neither mapped nor ignored;
+- on a bot run only, a mapped folder that upstream no longer has (the item tree
+  carries just the folders it ports, so a build does not warn about the others);
 - an empty or wallpaper-generated palette.
 
 Names in `identityExclusions` are left out with a warning. Shima excludes the
@@ -346,7 +351,8 @@ wins over derived values:
 ```
 
 Widget overrides take `label`, `gloss`, `prefix`, `icon`, `kind` (`face` or
-`canvas`) and `sizes`. Colour scheme and preset overrides take `name` and
+`canvas`), `sizes` and `style` (`ryoku` or `original`, the look the widget starts
+in; see `docs/shells.md`). Colour scheme and preset overrides take `name` and
 `description`. Any other field fails the run, and an override that matches
 nothing is a warning.
 

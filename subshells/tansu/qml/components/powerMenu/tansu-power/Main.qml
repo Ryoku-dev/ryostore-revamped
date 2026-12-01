@@ -100,7 +100,12 @@ Scope {
 
                 PowerMenu {
                     id: rail
-                    open: root.open
+                    // The rail pops its keys out when `open` turns true; built
+                    // already open they would stay tucked away, so it opens a
+                    // beat after it is made, like the bar's popups.
+                    property bool ready: false
+                    Component.onCompleted: Qt.callLater(() => rail.ready = true)
+                    open: root.open && rail.ready
                     onDismissRequested: root.hide()
                     onPowerOffRequested: root.run("shutdown")
                     onRebootRequested: root.run("reboot")

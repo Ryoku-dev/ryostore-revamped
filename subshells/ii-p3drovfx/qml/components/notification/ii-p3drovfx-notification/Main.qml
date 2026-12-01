@@ -17,9 +17,16 @@ Item {
     property string position: ""
     property bool showImages: true
 
+    // ii's singletons pull each other in at creation through chains close to the
+    // ten nested creations QML allows; one first touched from inside this card's
+    // creation fails for good (Translation did: "Property 'tr' ... is not a
+    // function"). PanelHost.boot() builds them on an event-loop turn of its own,
+    // and the card waits for it.
+    readonly property bool ready: PanelHost.booted
+
     readonly property var wrapper: {
         const n = root.notification;
-        if (!n)
+        if (!n || !root.ready)
             return null;
         const id = n.id + Notifications.idOffset;
         return Notifications.list.find(item => item && item.notificationId === id) ?? null;
@@ -32,18 +39,33 @@ Item {
     }) : null
 
     Component.onCompleted: {
-        PanelHost.boot();
-        Notifications.list;
+        if (!root.ready)
+            Qt.callLater(() => PanelHost.boot());
     }
 
-    implicitWidth: card.implicitWidth
-    implicitHeight: root.group ? card.implicitHeight : 0
+    // The card the one-slot Repeater below holds.
+    property Item card: null
 
-    NotificationGroup {
-        id: card
-        width: parent.width
-        visible: root.group !== null
-        popup: true
-        notificationGroup: root.group
+    implicitWidth: root.card ? root.card.implicitWidth : 0
+    implicitHeight: root.group && root.card ? root.card.implicitHeight : 0
+
+    // Upstream draws NotificationGroup as a list delegate and reads the
+    // delegate's `index` (stacking order, swipe neighbours); a one-slot
+    // Repeater gives this lone card that context, as index 0.
+    Repeater {
+        model: root.ready ? 1 : 0
+
+        NotificationGroup {
+            id: card
+            width: root.width
+            visible: root.group !== null
+            popup: true
+            notificationGroup: root.group
+            Component.onCompleted: root.card = card
+            Component.onDestruction: {
+                if (root.card === card)
+                    root.card = null;
+            }
+        }
     }
 }

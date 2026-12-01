@@ -18,12 +18,14 @@ Item {
     signal closeRequested()
 
     function sync() {
-        if (!Runtime.bar)
-            return;
-        if (sidebar.active && !sidebar.open)
-            Runtime.bar.ccRequest(true);
-        else if (!sidebar.active && sidebar.open)
-            Runtime.bar.ccRequest(false);
+        const want = sidebar.active;
+        Runtime.withBar("sidebar", bar => {
+            const open = bar.hostPop === "cc";
+            if (want && !open)
+                bar.ccRequest(true);
+            else if (!want && open)
+                bar.ccRequest(false);
+        });
     }
 
     width: 0
@@ -35,8 +37,10 @@ Item {
         Qt.callLater(sidebar.sync);
     }
     Component.onDestruction: {
-        if (sidebar.open && Runtime.bar)
-            Runtime.bar.ccRequest(false);
+        Runtime.withBar("sidebar", bar => {
+            if (bar.hostPop === "cc")
+                bar.ccRequest(false);
+        });
         Qt.callLater(function() {
             Runtime.sidebarUsers--;
         });

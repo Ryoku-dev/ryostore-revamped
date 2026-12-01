@@ -215,7 +215,7 @@ Singleton {
     }
 
     IpcHandler {
-        target: "phoneAlarm"
+        target: "ii-p3drovfx-phoneAlarm"
         function refresh(): void {
             root.refresh();
         }

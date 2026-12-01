@@ -5016,7 +5016,9 @@ Scope {
     Timer { id: pruneTimer; interval: 8200; onTriggered: root.rebuild() }
 
     // ───────────── UI ─────────────
+    readonly property var dockWindows: dockVariants.instances    // Ryoku: each output's Dock window, for the dock contract's `surface`
     Variants {
+        id: dockVariants
         model: (root.settingsReady && root.dockEnabled) ? Quickshell.screens : []
 
         PanelWindow {

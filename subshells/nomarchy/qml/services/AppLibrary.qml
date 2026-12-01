@@ -170,7 +170,7 @@ Item {
     launchDelay.stop()
     launchTimeout.stop()
     if (root.launchOsdOpen) {
-      Util.execArgv(["omarchy-shell", "osd", "close"])
+      Util.execArgv(["omarchy-shell", "nomarchy-osd", "close"])
       root.launchOsdOpen = false
     }
   }
@@ -241,7 +241,7 @@ Item {
     onTriggered: {
       if (root.toplevelCount() > root.launchToplevelCount || ToplevelManager.activeToplevel !== root.launchActiveToplevel) return
       root.launchOsdOpen = true
-      Util.execArgv(["omarchy-shell", "osd", "show", JSON.stringify({ icon: "󱓞", message: root.launchOsdMessage, duration: 0 })])
+      Util.execArgv(["omarchy-shell", "nomarchy-osd", "show", JSON.stringify({ icon: "󱓞", message: root.launchOsdMessage, duration: 0 })])
     }
   }
 

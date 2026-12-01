@@ -249,6 +249,23 @@ class DeriveTests(unittest.TestCase):
         with self.assertRaisesRegex(DeriveError, "widgets.types.visualizer"):
             derive(self.item, integration, self.upstream, write=False)
 
+    def test_override_style_lands_after_sizes_and_is_checked(self):
+        write(self.upstream, "w/WidgetRegistry.qml", SERPANTINUM_REGISTRY)
+        write(self.upstream, "en.json", json.dumps(
+            {"widgets": {"types": {"visualizer": "Visualizer"}}, "quickactions": {"systemusage": {"cpu": "CPU"}}}))
+        for face in ("visualizer/VisualizerFace.qml", "usage/CpuFace.qml"):
+            write(self.upstream, f"w/faces/{face}")
+        integration = {"derive": [{"extractor": "serpantinum-widget-registry", "from": "w/WidgetRegistry.qml",
+                                   "translations": "en.json", "prefix": "python"}]}
+        self.overrides({"desktopWidgets": {"cpu": {"style": "original"}}})
+        result = derive(self.item, integration, self.upstream, write=False)
+        cpu = next(r for r in result["roster"] if r["id"] == "cpu")
+        self.assertEqual(cpu["style"], "original")
+        self.assertEqual(list(cpu)[-1], "style")
+        self.overrides({"desktopWidgets": {"cpu": {"style": "fancy"}}})
+        with self.assertRaisesRegex(DeriveError, "cpu.style: expected ryoku or original"):
+            derive(self.item, integration, self.upstream, write=False)
+
     def test_inir_list_offline_writes_and_is_idempotent(self):
         write(self.item, "qml/widgets/widgets.list", INIR_LIST)
         for folder in ("weather", "clock", "worldClock", "mascot", "instrument"):
@@ -368,6 +385,22 @@ class DeriveTests(unittest.TestCase):
         entry["folders"]["lock"] = "preset"
         with self.assertRaisesRegex(DeriveError, "not a component kind"):
             derive(self.item, {"derive": [entry]}, self.upstream, write=False)
+
+    def test_missing_mapped_folder_warns_only_upstream(self):
+        write(self.upstream, "shell/plugins/clipboard/Clipboard.qml")
+        write(self.item, "qml/plugins/clipboard/Clipboard.qml")
+        entry = {"extractor": "component-folders", "from": "shell/plugins",
+                 "folders": {"clipboard": "clipboard", "osd": "osd", "lock": "lockscreen"}}
+        upstream = derive(self.item, {"derive": [entry]}, self.upstream, write=False)
+        self.assertEqual([w for w in upstream["warnings"] if "missing" in w], [
+            "shell/plugins/lock: mapped component folder is missing upstream",
+            "shell/plugins/osd: mapped component folder is missing upstream",
+        ])
+        local = dict(entry, local="qml/plugins")
+        first = derive(self.item, {"derive": [local]}, None, write=False)
+        self.assertEqual(first["warnings"], [])
+        self.assertEqual([c["id"] for c in first["components"]], ["demo-clipboard"])
+        self.assertEqual(derive(self.item, {"derive": [local]}, None, write=False), first)
 
     def test_rejects_unknown_extractors_and_keys(self):
         for entry in ({"extractor": "guess", "from": "x"}, {"extractor": "json-palettes", "from": "x", "prefix": "demo"},

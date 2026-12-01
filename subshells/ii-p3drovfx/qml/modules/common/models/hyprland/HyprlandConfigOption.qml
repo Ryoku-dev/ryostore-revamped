@@ -23,6 +23,7 @@ NestableObject {
     }
 
     function fetch() {
+        if (!HyprlandData.onHyprland) return; // Ryoku: no hyprctl on other compositors
         fetchProc.command = fetchProc.baseCommand.concat([root.key]);
         fetchProc.running = true;
     }

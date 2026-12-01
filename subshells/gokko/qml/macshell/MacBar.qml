@@ -4981,7 +4981,7 @@ Scope {
             // whole bar (icons and text included). Mapped from the start (declared before the bar) it stays under it. With the
             // fill off it shrinks to 1 px and stays fully transparent, so nothing is blurred.
             visible: true
-            readonly property bool fillOn: root.barBgOpacity > 0.001
+            readonly property bool fillOn: root.barEnabled && root.barBgOpacity > 0.001
             anchors { left: true; right: true; top: true }
             implicitHeight: fillOn ? root.barH : 1
             color: "transparent"
@@ -5660,14 +5660,14 @@ Scope {
                     id: maskItem
                     x: 0; y: 0
                     width: ui.width
-                    height: (ui.pop !== "" && ui.pop !== "spot") ? ui.height : root.barH
+                    height: (ui.pop !== "" && ui.pop !== "spot") ? ui.height : (root.barEnabled ? root.barH : 0)
                 }
 
                 // Liquid Glass menu bar strip: the bar itself refracts the live backdrop (wallpaper + windows), like the popovers.
                 // Settings → Menu Bar → "Liquid Glass bar". Sits under every bar item.
                 LGlass {
                     id: barGlassStrip
-                    visible: root.barGlass && root.liquidActive
+                    visible: root.barEnabled && root.barGlass && root.liquidActive
                     x: 0; y: 0
                     width: ui.width
                     height: root.barH

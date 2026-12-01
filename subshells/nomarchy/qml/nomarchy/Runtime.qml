@@ -2,9 +2,6 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import ".." as Backend
-import "../services" as Services
-import "../plugins/osd" as OsdPlugin
 import shell.services as Ryoku
 
 Singleton {
@@ -31,7 +28,14 @@ Singleton {
     property bool settingsOpen: false
     function openSettings() { settingsOpen = true; if (settingsLoader.item) settingsLoader.item.open('{"menu":"style.bar"}') }
     property bool settingsReady: false
-    readonly property string itemPath: String(Qt.resolvedUrl("../..")).replace(/^file:\/\//, "")
+    // Ryoku reaches this module through its link in $XDG_STATE_HOME/ryoku/store/qml,
+    // where "../" resolves beside the link rather than in this item, so the item's
+    // other files load from the folder the store index names. A module imported
+    // straight from the item (its tests) has no index record and resolves locally.
+    readonly property var storeRecord: Ryoku.Shells.item("nomarchy")
+    readonly property string itemPath: storeRecord && storeRecord.dir ? String(storeRecord.dir)
+        : Ryoku.Shells.indexRead ? String(Qt.resolvedUrl("../..")).replace(/^file:\/\//, "") : ""
+    readonly property string qmlRoot: itemPath === "" ? "" : "file://" + itemPath + "/qml"
     readonly property string directory: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/ryoku/subshells/nomarchy"
 
     onBarActiveChanged: if (!barActive) settingsOpen = false
@@ -59,7 +63,7 @@ Singleton {
     }
     Process {
         command: ["env", "RYOKU_ITEM_DIR=" + runtime.itemPath, "RYOKU_ITEM_ID=nomarchy", runtime.itemPath + "/bin/activate", "--prepare"]
-        running: runtime.active && !runtime.settingsReady
+        running: runtime.active && !runtime.settingsReady && runtime.itemPath !== ""
         onExited: (code, status) => {
             runtime.settingsReady = code === 0
             if (code !== 0) console.error("Nomarchy could not prepare its private settings")
@@ -68,26 +72,25 @@ Singleton {
     Loader {
         id: settingsLoader
         active: runtime.barActive && runtime.settingsReady && runtime.settingsOpen
-        source: Qt.resolvedUrl("../bar/Settings.qml")
+        source: runtime.qmlRoot + "/bar/Settings.qml"
     }
     Loader {
         id: library
         active: runtime.active && runtime.settingsReady
-        sourceComponent: Services.AppLibrary {}
+        source: runtime.qmlRoot + "/services/AppLibrary.qml"
     }
     Loader {
         id: hostLoader
         active: (runtime.barActive || runtime.fullActive) && runtime.settingsReady
-        sourceComponent: Backend.Host {
-            barEnabled: runtime.barActive
-            extrasEnabled: runtime.fullActive
-            appLibrary: runtime.appLibrary
-            userConfigPath: runtime.directory + "/shell.json"
-        }
+        source: runtime.qmlRoot + "/Host.qml"
     }
+    Binding { when: hostLoader.item !== null; target: hostLoader.item; property: "barEnabled"; value: runtime.barActive }
+    Binding { when: hostLoader.item !== null; target: hostLoader.item; property: "extrasEnabled"; value: runtime.fullActive }
+    Binding { when: hostLoader.item !== null; target: hostLoader.item; property: "appLibrary"; value: runtime.appLibrary }
+    Binding { when: hostLoader.item !== null; target: hostLoader.item; property: "userConfigPath"; value: runtime.directory + "/shell.json" }
     Loader {
         id: osdLoader
         active: runtime.osdUsers > 0 && runtime.settingsReady && !runtime.hostShowsOsd
-        sourceComponent: OsdPlugin.Osd {}
+        source: runtime.qmlRoot + "/plugins/osd/Osd.qml"
     }
 }

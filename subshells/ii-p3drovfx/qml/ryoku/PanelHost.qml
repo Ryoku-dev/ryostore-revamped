@@ -27,11 +27,15 @@ Singleton {
     property bool iiSidebarOpen: false
 
     // Upstream's shell.qml first paint: Appearance gets the palette before a panel draws.
+    // That first touch also builds ii's singleton graph; `booted` flips after it, so
+    // what waits on it (the notification card) never starts that build itself.
+    property bool _booting: false
     function boot() {
-        if (root.booted)
+        if (root.booted || root._booting)
             return;
-        root.booted = true;
+        root._booting = true;
         MaterialThemeLoader.reapplyTheme();
+        root.booted = true;
     }
 
     // `path` is relative to the item's qml/ folder, as upstream's shellPath() was to its root.

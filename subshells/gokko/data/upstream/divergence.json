@@ -274,12 +274,12 @@
     },
     "qml/macshell/MacBar.qml": {
       "class": "patched",
-      "lines": 139,
+      "lines": 145,
       "upstream": "MacShell/MacBar.qml"
     },
     "qml/macshell/MacDock.qml": {
       "class": "patched",
-      "lines": 98,
+      "lines": 100,
       "upstream": "MacShell/MacDock.qml"
     },
     "qml/macshell/MacWidgets.qml": {
@@ -545,7 +545,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 253,
+  "patchedLines": 261,
   "revisions": {
     "0-ss/MacShell": "a4144b3db29f9c075545524efc268e6f66e77ba5"
   },

@@ -727,7 +727,7 @@ GuideTab {
                     accentColor: ThemeBackend.mauve
                     textColor: ThemeBackend.crust
                     cornerRadius: ThemeBackend.borderRadius
-                    onClicked: Quickshell.execDetached(["qs", "-c", "shell", "ipc", "call", "osd", "display", "volume"])
+                    onClicked: Quickshell.execDetached(["qs", "-c", "shell", "ipc", "call", "python-osd", "display", "volume"])
                 }
             }
         }

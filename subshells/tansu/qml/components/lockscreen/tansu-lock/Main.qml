@@ -11,6 +11,11 @@ Item {
     property var screen: null
     property var lock: null
 
+    // Upstream reads the keys in the look itself (LockSurface or LockCalendar,
+    // typing into LockContext). Ready once that look holds the focus of its
+    // Loader and the Loader holds it here, so this surface's keys reach it.
+    readonly property bool lockReady: !!host.look && host.look.focus && host.look.parent.focus
+
     focus: true
 
     LockContext {
@@ -26,15 +31,5 @@ Item {
         uiScale: ShellScale.forScreen(root.screen)
         screenName: root.screen ? root.screen.name : ""
         live: true
-    }
-
-    // Upstream draws its password field and types into LockContext itself.
-    // This mirror is the field in TextInput form, which Ryoku's lock host
-    // looks for before it trusts a lock design; it never takes input.
-    TextInput {
-        visible: false
-        enabled: false
-        echoMode: TextInput.Password
-        text: ctx.currentText
     }
 }

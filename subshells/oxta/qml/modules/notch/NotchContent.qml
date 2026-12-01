@@ -13,7 +13,6 @@ import "../components"
 import "../widgets/launcher"
 import "../bar/workspaces"
 import "../../config"
-import "./NotchNotificationView.qml"
 
 Item {
     id: root

@@ -3,6 +3,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Ryoku.Ui.Singletons
+import stage as Stage
+import shell.modules.stage.Singletons as StageCfg
 import "../modules/common/functions/FocusMath.js" as FM
 
 // Ryoku adapter for upstream's FocusService (Desktop Focus Mode): the facts come from
@@ -12,7 +14,9 @@ import "../modules/common/functions/FocusMath.js" as FM
 // in FocusMath.js and the public API is upstream's.
 //
 // Two things live here, kept apart on purpose:
-//   1. VISIBILITY: which monitor's widgets should be on screen (hiddenOn).
+//   1. VISIBILITY: which monitor's widgets should be on screen (hiddenOn). Ryoku's
+//      desktop hosts the faces; each face's `slotHidden` follows this, so the whole slot
+//      leaves with it.
 //   2. SUSPENSION: what a widget that is not on screen may stop doing (the switches);
 //      each widget decides what they mean for it through its FocusGate.
 //
@@ -38,8 +42,16 @@ Singleton {
 
     readonly property bool editing: EditMode.active || EditMode.screenName !== ""
 
+    // Ryoku's own desktop editing (Edit Widgets, or the Stage Editor composing a monitor)
+    // counts like Tansu's Edit Desktop: a hidden widget comes back so it can be arranged.
+    // (editModeMonitor keeps the last edited monitor after Edit Mode closes; editMode says it is open.)
+    function hostEditing(screenName) {
+        return (Stage.GlobalStates.editMode && Stage.GlobalStates.editModeMonitor === screenName)
+            || StageCfg.StageSession.onMonitor(screenName)
+    }
+
     function hiddenOn(screenName) {
-        if (!root.enabled || root.editing || !screenName)
+        if (!root.enabled || root.editing || !screenName || root.hostEditing(screenName))
             return false
         const s = root.screens[screenName]
         return !!s && s.hidden

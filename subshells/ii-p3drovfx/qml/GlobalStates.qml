@@ -2542,7 +2542,7 @@ Singleton {
     }
 
     IpcHandler {
-        target: "osd"
+        target: "ii-p3drovfx-osd"
 
         function trigger(): void {
             root.osdCurrentIndicator = "volume";

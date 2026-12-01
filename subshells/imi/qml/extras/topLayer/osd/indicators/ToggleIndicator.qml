@@ -9,7 +9,7 @@ import QtQuick.Layouts
 
 /**
  * An on/off pill: Caps Lock, Num Lock, the microphone, or anything a script sends with
- * `qs -c ii ipc call osd pill <icon> <label> <on|off|"">` (GlobalStates.osdPill).
+ * `qs -c ii ipc call imi-osd pill <icon> <label> <on|off|"">` (GlobalStates.osdPill).
  *
  * Same frame as OsdConnectValueIndicator - icon shape, middle panel, value shape, 380x72 -
  * so the island keeps its size when it moves between a slider and a pill. "on" fills the

@@ -26,6 +26,7 @@ Singleton {
     }
 
     onWindowRoundingChanged: {
+        if (!HyprlandData.onHyprland) return;
         if (Config.ready) {
             Quickshell.execDetached(["hyprctl", "eval", "hl.config({ decoration = { rounding = " + windowRounding + " } })"]);
         }
@@ -273,6 +274,7 @@ Singleton {
     }
 
     function pushBorderColor(): void {
+        if (!HyprlandData.onHyprland) return;
         let colorStr = root.activeBorderColor.toString();
         let rgb = "";
         if (colorStr.startsWith("#")) {
@@ -286,6 +288,7 @@ Singleton {
     }
 
     function pushBorderSize(): void {
+        if (!HyprlandData.onHyprland) return;
         Quickshell.execDetached(["hyprctl", "eval", "hl.config({ general = { border_size = " + (root.borderless ? "0" : root.borderWidth) + " } })"]);
     }
 
@@ -330,6 +333,7 @@ Singleton {
     readonly property string compositorBlurMode: Config.options.appearance.blur?.mode ?? "live"
     readonly property bool compositorBlurOff: root.compositorBlurMode === "off"
     onCompositorBlurOffChanged: {
+        if (!HyprlandData.onHyprland) return;
         if (Config.ready && !root.compositorBlurOff)
             Quickshell.execDetached(["sh", "-c", "hyprctl getoption animations:enabled -j | grep -qE '\"(int|bool)\": *(0|false)' "
                 + "|| hyprctl eval 'hl.config({ decoration = { blur = { enabled = true } } })'"]);
@@ -358,6 +362,7 @@ Singleton {
         interval: 50
         repeat: false
         onTriggered: {
+            if (!HyprlandData.onHyprland) return;
             if (!Config.ready || (!root._blurUpdatePending && !root._blurLayerRulesPending) || hyprlandBlurProcess.running)
                 return;
             const script = (root._blurUpdatePending ? root.blurConfigScript : "")
@@ -638,6 +643,7 @@ Singleton {
     }
 
     function applyHyprlandRules() {
+        if (!HyprlandData.onHyprland) return;
         if (!Config.ready || root._isApplyingRules)
             return;
         root._isApplyingRules = true;
@@ -691,6 +697,7 @@ Singleton {
             + Math.max(0, Config.options?.tablet?.windows?.splitHandleSpacing ?? 4))
         : root.gapsIn
     onEffectiveGapsInChanged: {
+        if (!HyprlandData.onHyprland) return;
         if (Config.ready) {
             Quickshell.execDetached(["hyprctl", "eval", "hl.config({ general = { gaps_in = '" + root.effectiveGapsIn + "' } })"]);
         }
@@ -698,6 +705,7 @@ Singleton {
 
     property int gapsOut: Config.options.appearance.gapsOut ?? 5
     onGapsOutChanged: {
+        if (!HyprlandData.onHyprland) return;
         if (Config.ready) {
             Quickshell.execDetached(["hyprctl", "eval", "hl.config({ general = { gaps_out = '" + gapsOut + "' } })"]);
         }

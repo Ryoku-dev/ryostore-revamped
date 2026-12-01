@@ -20,7 +20,7 @@ case $name in
     icon='' message='' progress='' duration=''
     while (($#)); do case $1 in -i|--icon) icon=${2:-}; shift 2;; -m|--message) message=${2:-}; shift 2;; -p|--progress) progress=${2:-}; shift 2;; -d|--duration) duration=${2:-}; shift 2;; *) printf 'omarchy-osd: unknown option %s\n' "$1" >&2; exit 2;; esac; done
     payload=$(jq -cn --arg icon "$icon" --arg message "$message" --arg value "$progress" --arg progressText "${progress:+$progress%}" --arg max 100 --arg duration "$duration" '{icon:$icon,message:$message,value:$value,progressText:$progressText,max:$max,duration:$duration}')
-    exec omarchy-shell -q osd show "$payload"
+    exec omarchy-shell -q nomarchy-osd show "$payload"
     ;;
   omarchy-notification-send)
     urgency=low icon='' timeout=-1 replace='' print_id=0 glyph=''

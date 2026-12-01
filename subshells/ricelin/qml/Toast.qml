@@ -23,8 +23,10 @@ Item {
     // the body was clicked: the app was raised and the toast is done
     signal activated()
 
-    readonly property bool critical: notif.urgency === NotificationUrgency.Critical
-    readonly property var acts: notif.actions.filter(function(a) { return a.text.length > 0; })
+    // A card still leaving outlives its notification, which the server deletes
+    // once it is closed; notif then reads null.
+    readonly property bool critical: notif?.urgency === NotificationUrgency.Critical
+    readonly property var acts: notif ? notif.actions.filter(function(a) { return a.text.length > 0; }) : []
 
     implicitHeight: Math.max(iconTile.height, col.implicitHeight)
 
@@ -38,7 +40,7 @@ Item {
 
     Timer {
         interval: Math.max(300, root.deadline - Date.now())
-        running: root.deadline > 0 && root.live && root.notif.urgency !== NotificationUrgency.Critical
+        running: root.deadline > 0 && root.live && root.notif !== null && !root.critical
         onTriggered: Notifs.removePopup(root.notif)
     }
 
@@ -66,7 +68,7 @@ Item {
         Image {
             id: toastImg
             anchors.fill: parent
-            anchors.margins: root.notif.image ? 0 : 6 * root.s
+            anchors.margins: root.notif?.image ? 0 : 6 * root.s
             source: Notifs.iconFor(root.notif)
             sourceSize.width: 56
             sourceSize.height: 56
@@ -120,7 +122,7 @@ Item {
 
         Text {
             width: parent.width
-            text: (root.notif.appName && root.notif.appName.length) ? root.notif.appName : "System"
+            text: root.notif?.appName || "System"
             color: Theme.dim
             font.family: Theme.font
             font.pixelSize: 8.5 * root.s
@@ -159,7 +161,7 @@ Item {
 
             Text {
                 width: parent.width - (root.critical ? 13 * root.s : 0)
-                text: root.notif.summary
+                text: root.notif?.summary ?? ""
                 color: Theme.cream
                 font.family: Theme.font
                 font.pixelSize: 11.5 * root.s
@@ -171,8 +173,8 @@ Item {
 
         Text {
             width: parent.width
-            visible: root.notif.body.length > 0
-            text: root.notif.body
+            visible: (root.notif?.body ?? "").length > 0
+            text: root.notif?.body ?? ""
             color: Theme.dim
             font.family: Theme.font
             font.pixelSize: 10.5 * root.s

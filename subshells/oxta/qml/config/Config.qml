@@ -33,7 +33,7 @@ import "defaults/workspaces.js" as WorkspacesDefaults
 Singleton {
     id: root
 
-    readonly property string prefix: "oxta"
+    readonly property string settingsPrefix: "oxta"
     property string version: "0.0.0"
 
     FileView {
@@ -95,7 +95,7 @@ Singleton {
 
     // The stored value of a key, when it has the default's type.
     function storedValue(path, fallback) {
-        const value = RyokuUi.ShellSettings.get(root.prefix + "." + path, undefined);
+        const value = RyokuUi.ShellSettings.get(root.settingsPrefix + "." + path, undefined);
         if (value === undefined || value === null)
             return fallback;
         if (Array.isArray(fallback))
@@ -133,9 +133,9 @@ Singleton {
         if (root.syncing || root.pauseAutoSave || !root.ready || root.lockProcess)
             return;
         const plain = value !== null && typeof value === "object" ? JSON.parse(JSON.stringify(value)) : value;
-        if (root.same(RyokuUi.ShellSettings.get(root.prefix + "." + path, undefined), plain))
+        if (root.same(RyokuUi.ShellSettings.get(root.settingsPrefix + "." + path, undefined), plain))
             return;
-        RyokuUi.ShellSettings.patch(root.prefix + "." + path, plain);
+        RyokuUi.ShellSettings.patch(root.settingsPrefix + "." + path, plain);
     }
 
     // Write every key of a domain that differs from shell.json (in-place list edits).

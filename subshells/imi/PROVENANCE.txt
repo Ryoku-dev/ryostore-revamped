@@ -38,3 +38,8 @@ nothing or Imi's own design is selected for those kinds (shared/Runtime.qml
 barDraws), and Imi's Notifications service releases host toasts only then.
 Each part lives in qml/components/<kind>/<id>/Main.qml; imi-default selects
 them all with the bar, the dock and the extras Scene.
+
+IPC targets Ryoku answers itself carry the item's prefix: `osd`
+(GlobalStates.qml) is `imi-osd` and `desktopIcons`
+(shared/shortcuts/DesktopShortcuts.qml) is `imi-desktopIcons`; the OSD settings
+preview and the documented pill calls use the renamed target.

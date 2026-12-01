@@ -42,6 +42,8 @@ GATE_FIELDS = frozenset({"windowManager", "paths"})
 COMMON_FIELDS = frozenset({"id", "name", "description", "entry", "preview", "screenshots", "options", "requiresRuntime"}) | GATE_FIELDS
 WIDGET_FIELDS = frozenset({"id", "name", "description", "roster", "widget", "options", "screenshots", "requiresRuntime"}) | GATE_FIELDS
 DATA_FIELDS = frozenset({"id", "name", "description", "file", "entry", "screenshots"}) | GATE_FIELDS
+# a roster record's optional `style`: the look its widget starts in until the user picks one
+ROSTER_STYLES = ("ryoku", "original")
 COMPONENT_FIELDS = frozenset({"name", "description", "preview", "screenshots", "options", "requiresRuntime"}) | GATE_FIELDS
 # gate globs name files the compositor lint scans
 GATE_PATH_ROOTS = ("qml", "bin")
@@ -176,6 +178,8 @@ class _Item:
                 raise _error(label, f"[{index}].id", "expected ^[A-Za-z][A-Za-z0-9_-]*$")
             if not isinstance(record.get("sizes"), list):
                 raise _error(label, f"[{index}].sizes", "expected an array")
+            if "style" in record and record["style"] not in ROSTER_STYLES:
+                raise _error(label, f"[{index}].style", "expected \"ryoku\" or \"original\"")
             prefix = record["prefix"]
             if prefix in RYOKU_WIDGET_PREFIXES:
                 raise _error(label, f"[{index}].prefix", f"{prefix!r} is one of Ryoku's own widgets; prefix it with the item id")

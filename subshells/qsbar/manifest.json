@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "0e583147b2e1c2f0660acf2a8540529d39dbab20331c0d78de6a08bfe34e5004",
-      "size": 1669,
+      "sha256": "593fd466ef76320b910295cf1b0172040eae121ab997c8276148d55bfe7615f6",
+      "size": 1767,
       "source": "PROVENANCE.txt"
     },
     {
@@ -462,8 +462,8 @@
       "destination": "qml/core/IpcRouter.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "be3624d5834ed2d9046b497fcdee60db021721b535b39ae8389fc826673ff1d9",
-      "size": 3780,
+      "sha256": "e3c247b89fda3e5d400d80368fed83ae8d54e31c5219308b4f625459b0aaa2ea",
+      "size": 3786,
       "source": "qml/core/IpcRouter.qml"
     },
     {

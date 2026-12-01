@@ -65,6 +65,10 @@ Item {
         visualizer: VisualizerService
     })[adapter.faceId] ?? null
 
+    // Desktop Focus Mode hides the face (its FocusGate); Ryoku's desktop then fades the
+    // whole slot with it, plate included, instead of leaving an empty plate.
+    readonly property bool slotHidden: FocusService.hiddenOn(adapter.screenName)
+
     readonly property string screenName: adapter.screen ? adapter.screen.name : ""
 
     // ===== the face =====

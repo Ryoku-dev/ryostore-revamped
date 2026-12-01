@@ -5,8 +5,8 @@
 // this one stays out of the way while that Scene is up.
 import QtQuick
 import Quickshell
-import "../../../.."
-import "../../../../polkit" as Policy
+import "../../.."
+import "../../../polkit" as Policy
 
 Scope {
     id: root

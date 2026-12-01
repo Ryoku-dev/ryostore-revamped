@@ -20,7 +20,7 @@ SHA = re.compile(r"[0-9a-f]{40}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 REPOSITORY = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*/[A-Za-z0-9][A-Za-z0-9_.-]*")
 MODULE = r"[A-Za-z_][A-Za-z0-9_.]*"
-TRANSFORM = re.compile(rf"imports:({MODULE})(?:->(?:({MODULE})|relative:([A-Za-z0-9_./-]+))|@([0-9]+(?:\.[0-9]+)?))")
+TRANSFORM = re.compile(rf"imports:(?:(drop-same-folder-qml)|({MODULE})(?:->(?:({MODULE})|relative:([A-Za-z0-9_./-]+))|@([0-9]+(?:\.[0-9]+)?)))")
 TARGET_ROOTS = ("qml/", "bin/", "data/")
 FIELDS = {"schema", "enabled", "reason", "origin", "upstreams", "rules", "exceptions", "excluded", "adapters",
           "identityExclusions", "bindingSources"}

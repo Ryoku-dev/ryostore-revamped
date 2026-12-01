@@ -6,7 +6,7 @@
 // popup window draws the banners and this card stays empty.
 import QtQuick
 import shell.services as Ryoku
-import "../../../.."
+import "../../.."
 
 Item {
     id: root
@@ -65,9 +65,9 @@ Item {
         active: !root.ownBanners && root.row !== null
         source: {
             const app = String(root.row?.appName ?? "").toLowerCase();
-            if (app === "weather") return "../../../../notifications/types/Weather.qml";
-            if (app === "screenshot" || app === "screen recorder") return "../../../../notifications/types/Screenshot.qml";
-            return "../../../../notifications/types/Default.qml";
+            if (app === "weather") return "../../../notifications/types/Weather.qml";
+            if (app === "screenshot" || app === "screen recorder") return "../../../notifications/types/Screenshot.qml";
+            return "../../../notifications/types/Default.qml";
         }
         onLoaded: {
             // Ryoku already sounded this notification.

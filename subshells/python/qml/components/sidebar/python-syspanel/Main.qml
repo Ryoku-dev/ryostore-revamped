@@ -5,8 +5,8 @@
 // intro and exit. The root stands in for that window: the panel asks
 // `masterWindow.switchWidget("hidden")` to close.
 import QtQuick
-import "../../../.."
-import "../../../../syspanel" as Syspanel
+import "../../.."
+import "../../../syspanel" as Syspanel
 
 Item {
     id: masterWindow

@@ -10,13 +10,17 @@ Item {
     readonly property bool shown: !!Runtime.bar && Runtime.bar.hostPop === "spot"
 
     function show(mon) {
-        if (Runtime.bar && !launcher.shown)
-            Runtime.bar.spotOpen("home");
+        Runtime.withBar("launcher", bar => {
+            if (bar.hostPop !== "spot")
+                bar.spotOpen("home");
+        });
     }
 
     function hide() {
-        if (Runtime.bar && launcher.shown)
-            Runtime.bar.spotOpen("home");
+        Runtime.withBar("launcher", bar => {
+            if (bar.hostPop === "spot")
+                bar.spotOpen("home");
+        });
     }
 
     function toggle(mon) {

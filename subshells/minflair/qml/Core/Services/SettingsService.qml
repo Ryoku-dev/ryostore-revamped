@@ -62,6 +62,9 @@ Item {
 
     readonly property string configDir: (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/ryoku/subshells/minflair"
     readonly property string legacyPath: Quickshell.env("HOME") + "/.cache/quickshell/settings_prefs.json"
+    // A FileView that is not preloaded ignores reload() until it has loaded
+    // once, so the legacy file is read by giving it its path.
+    property bool readLegacy: false
     readonly property var ownKeys: ["clipboardMaxItems", "githubUsername", "musicPlayer", "musicPlayerCommand", "launcherBrowser", "quoteCategory", "clock24h", "clockSeconds", "clockShowDate", "barStyle", "islandRightMode", "islandShowWorkspaces", "islandShowTray", "islandSinglePill", "numberOfWorkspaces"]
     readonly property var lookKeys: ["enableAnimations", "animationSpeedFactor", "hyprShadow", "hyprShadowRange", "hyprShadowRenderPower", "wpResizeMode", "wpCropGravity"]
     property bool _applying: false
@@ -226,7 +229,7 @@ Item {
         }
         onLoadFailed: (error) => {
             if (error === FileViewError.FileNotFound && !settingsService.settingsLoaded)
-                legacyFile.reload();
+                settingsService.readLegacy = true;
             else
                 settingsService.finishLoad();
         }
@@ -237,9 +240,8 @@ Item {
     FileView {
         id: legacyFile
 
-        path: settingsService.legacyPath
+        path: settingsService.readLegacy ? settingsService.legacyPath : ""
         printErrors: false
-        preload: false
         onLoaded: {
             const prefs = settingsService.parse(text());
             settingsService.applyPrefs(prefs);

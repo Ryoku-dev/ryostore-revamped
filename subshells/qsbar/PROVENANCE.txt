@@ -20,3 +20,6 @@ panels read from Theme (palette, seal colour, paths, picker state) from the
 same qsbar settings and Ryoku palette. Theme.openImagePicker now asks Ryoku's
 wallpaper-picker route, carrying the requested mode in core/PickerRequest.qml.
 `componentsOnly` is dropped and `qsbar-default` selects the bar and the picker.
+
+The bar's `theme` IPC target (core/IpcRouter.qml), which Ryoku answers itself,
+is `qsbar-theme`.

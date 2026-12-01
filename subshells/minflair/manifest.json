@@ -86,8 +86,8 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "893fbfa62cb9ef7d59ee53a2917419baa4dc36e74fb58cfb28c771f2b202177e",
-      "size": 10337,
+      "sha256": "a1f192ffc0f1da52afe2c3aff9e9bfadb52cba4edfeb3a154d68ff7bf4554a0b",
+      "size": 10626,
       "source": "data/upstream/integration.json"
     },
     {
@@ -430,8 +430,8 @@
       "destination": "qml/Core/Services/PomodoroService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "868d65e88d0b70e01caddf748d0a502c4d90a5eb2d9462f4a7a618997b548ee5",
-      "size": 12283,
+      "sha256": "7c725647cf22fa5b49e43166afa33c06cc740e0148f8ea9eb1de7248880d1bfb",
+      "size": 12250,
       "source": "qml/Core/Services/PomodoroService.qml"
     },
     {
@@ -454,16 +454,16 @@
       "destination": "qml/Core/Services/SettingsService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "750e8f252dfb07319173fecc8b5c4b182a64ec1317e5fe4c399bdf8642087b77",
-      "size": 10590,
+      "sha256": "225cb8f53a8fc8badfcc71cb12eebf23b50f70f89565c596c127da26514ca396",
+      "size": 10791,
       "source": "qml/Core/Services/SettingsService.qml"
     },
     {
       "destination": "qml/Core/Services/SystemInfoService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d75309aeb01750ee5769a1245453a8a7ef5b3fc7c3b60106674beb6d48338fcd",
-      "size": 4077,
+      "sha256": "7714577a7a5b317df1735036402c9910afbc8058f4f387d96abba37f378f493b",
+      "size": 3946,
       "source": "qml/Core/Services/SystemInfoService.qml"
     },
     {
@@ -478,8 +478,8 @@
       "destination": "qml/Core/Services/UpdateService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d472f25e7a7c5cd31c0a245e8a73f37210871127c985a80fb1e9f00d8f515e9b",
-      "size": 2078,
+      "sha256": "8be289bb67206a55c858f133b5af119c0c8ea2d13a846a4e9ef3f749f3913b8c",
+      "size": 1800,
       "source": "qml/Core/Services/UpdateService.qml"
     },
     {
@@ -555,6 +555,14 @@
       "source": "qml/Core/Windows/AppWindow.qml"
     },
     {
+      "destination": "qml/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ae057d6da700f48140bcd68d505179cd069c462992cf3175bd4661990aaede0",
+      "size": 2784,
+      "source": "qml/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml"
+    },
+    {
       "destination": "qml/Core/Windows/OverlayStyles/IslandOverlayStyle.qml",
       "install": true,
       "mode": "0644",
@@ -566,16 +574,16 @@
       "destination": "qml/Core/Windows/OverlayStyles/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "fdcb09ead3addd29253f18a777abd9f6570bca3091fcf2516a264726a7fd8c30",
-      "size": 46,
+      "sha256": "c58c3663ffd76f60fddb3a16d95ce82a3744e6e4d28ac7d87b24a832dbeb108b",
+      "size": 96,
       "source": "qml/Core/Windows/OverlayStyles/qmldir"
     },
     {
       "destination": "qml/Core/Windows/OverlayWindow.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4ecabb53645330cfa3494e8244c7d80a77b4ff872b45adefbaf9d2991f20e4ee",
-      "size": 9338,
+      "sha256": "34d6b294d169e02033e10824f040290ecbb30c70ab645442023148c30ffc79a6",
+      "size": 9459,
       "source": "qml/Core/Windows/OverlayWindow.qml"
     },
     {
@@ -3038,8 +3046,8 @@
       "destination": "qml/components/sidebar/minflair-controlcenter/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9532e486891d1b541abb2d2b3595fa4f9e232a90fc9b1a0581e9800c0e567abe",
-      "size": 1397,
+      "sha256": "049bcb9521d0db708ef600fbe34d776d1f0015b9a18ad722e5525a368909695f",
+      "size": 3315,
       "source": "qml/components/sidebar/minflair-controlcenter/Main.qml"
     },
     {

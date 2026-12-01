@@ -364,7 +364,7 @@ Singleton {
     }
 
     IpcHandler {
-        target: "phoneCall"
+        target: "ii-p3drovfx-phoneCall"
 
         /** Simulate a call for testing: state is ringing, talking, missedCall or idle. */
         function simulate(state: string, number: string, contact: string): void {

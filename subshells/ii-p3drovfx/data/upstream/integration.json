@@ -42,7 +42,7 @@
   ],
   "bindingSources": [],
   "budget": {
-    "maxPatchedLines": 400
+    "maxPatchedLines": 420
   },
   "derive": [
     {
@@ -761,8 +761,8 @@
       "to": "qml/services/*"
     },
     {
-      "from": "services/modes/*",
-      "to": "qml/services/modes/*"
+      "from": "services/modes/**",
+      "to": "qml/services/modes/**"
     },
     {
       "from": "end-4/rounded-polygon-qmljs:**",

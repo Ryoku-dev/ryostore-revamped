@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import shell.services as Services
+import "../ryoku"
 import "../modules/ii/background/widgets"
 
 // The ii-p3drovfx desktopWidgets entry: one instance per roster record. Ryoku's
@@ -31,7 +32,12 @@ Item {
     // into its generic layer, which would clip them to the face's box.
     readonly property bool managesOwnEffects: true
 
-    readonly property url faceUrl: adapter.faceId.length > 0 ? WidgetsRegistry.getQmlPath(adapter.faceId) : ""
+    // ii's singletons (DateTime, Appearance, the registry) build each other in
+    // chains near QML's limit of ten nested creations; one first touched from
+    // inside this slot's creation fails for good and the clocks read nothing.
+    // PanelHost.boot() builds them on an event-loop turn of its own first.
+    readonly property bool ready: PanelHost.booted
+    readonly property url faceUrl: adapter.ready && adapter.faceId.length > 0 ? WidgetsRegistry.getQmlPath(adapter.faceId) : ""
     // Compiled off the main thread: a face pulls in a deep tree of its own.
     readonly property Component faceComp: adapter.faceUrl.toString().length > 0
         ? Qt.createComponent(adapter.faceUrl, Component.Asynchronous) : null
@@ -85,7 +91,11 @@ Item {
     }
 
     onFaceCompChanged: adapter.create()
-    Component.onCompleted: adapter.create()
+    Component.onCompleted: {
+        if (!adapter.ready)
+            Qt.callLater(() => PanelHost.boot());
+        adapter.create();
+    }
 
     Connections {
         target: adapter.faceComp

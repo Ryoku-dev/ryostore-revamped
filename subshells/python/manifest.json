@@ -14,8 +14,8 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "19ea511c648a30a5104e2f8b56f6811e70bf63f8a006210af591747267e4b1ea",
-      "size": 4272,
+      "sha256": "5e18d143696a7690bfcad9eed832b7ab020428b9e531ab1bd86774a4ca3a9f03",
+      "size": 4483,
       "source": "NOTICE"
     },
     {
@@ -2798,8 +2798,8 @@
       "destination": "qml/components/notification/python-notifications/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "413914ed53656ce1ece581970cb526f711e869b9e5d801d125e0f6217a5a4413",
-      "size": 3089,
+      "sha256": "41bb2cdcf22f681c8aa502889f909110be119f5db8dfb8034eaf67f838416518",
+      "size": 3077,
       "source": "qml/components/notification/python-notifications/Main.qml"
     },
     {
@@ -2814,8 +2814,8 @@
       "destination": "qml/components/osd/python-osd/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d538c56bff97b23d6dd62c157b79734fce238fd5876808ae9a532c2fd70c75be",
-      "size": 2105,
+      "sha256": "99e4e10f8474f81c80d89575a48fac4773f318436cc9716883624fa6c57e46e7",
+      "size": 2102,
       "source": "qml/components/osd/python-osd/Main.qml"
     },
     {
@@ -2830,8 +2830,8 @@
       "destination": "qml/components/polkit/python-polkit/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d224c6421998e8c1980d7e0ae9de382e01773ff3eefa5b8545a226562baaac6f",
-      "size": 714,
+      "sha256": "62dcb3fd3c5d2b6fcd7bed0e591992d933b73683f2b9aead018d13ec2d96d10e",
+      "size": 708,
       "source": "qml/components/polkit/python-polkit/Main.qml"
     },
     {
@@ -2846,8 +2846,8 @@
       "destination": "qml/components/sidebar/python-syspanel/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fe8ffad890280bdac39b46d4731fbe59e0118310eb9216116ab9d8623f3b8030",
-      "size": 1687,
+      "sha256": "0fdbb2ded652c300926fd6ce5aaecf57b0f6cb3881ba7aecd8a7c7ecf5989bbc",
+      "size": 1681,
       "source": "qml/components/sidebar/python-syspanel/Main.qml"
     },
     {
@@ -3174,8 +3174,8 @@
       "destination": "qml/guide/OnScreenDisplayTab.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "54ff59c91b1dda4a2ee5b15132ff3f38a260eb16f99dab346a9a5d28c3de7c78",
-      "size": 39064,
+      "sha256": "42329ec7efa0b8ab1cc5b44822d1b485984aaa5f11873d491348f49052911cf6",
+      "size": 39071,
       "source": "qml/guide/OnScreenDisplayTab.qml"
     },
     {
@@ -3998,8 +3998,8 @@
       "destination": "qml/polkit/PythonPolkit.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "db62ddc29b25662cbf177a3f8d1b06782e7e6dc58d1ea982cbb945706235a80b",
-      "size": 7074,
+      "sha256": "ca8e31650eceb40980189c0b0b0d99d168164c7d0928f96247ec88ee3b9f06ef",
+      "size": 7345,
       "source": "qml/polkit/PythonPolkit.qml"
     },
     {
@@ -4846,8 +4846,8 @@
       "destination": "qml/singletons/widgetcontrols/OsdController.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8027902e703dd1457a419b1facd535e1ed10017b8181393e5ac9b6be7227b392",
-      "size": 8567,
+      "sha256": "5218386df9533e84733cb44f620c5fba75f8d71de480b421fd4c0d925b012fa5",
+      "size": 8574,
       "source": "qml/singletons/widgetcontrols/OsdController.qml"
     },
     {

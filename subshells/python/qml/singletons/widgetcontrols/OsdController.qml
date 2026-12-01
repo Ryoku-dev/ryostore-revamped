@@ -228,7 +228,7 @@ Item {
     }
 
     IpcHandler {
-        target: "osd"
+        target: "python-osd"
 
         function show(kind: string): void {
             controller.show(kind);

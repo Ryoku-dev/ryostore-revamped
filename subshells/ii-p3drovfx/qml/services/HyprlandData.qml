@@ -129,6 +129,7 @@ Singleton {
 
     // Internals
 
+    readonly property bool onHyprland: (Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE") ?? "") !== "" // Ryoku: no hyprctl elsewhere
     property bool _windowListNeedsUpdate: false
     property bool _monitorsNeedsUpdate: false
     property bool _layersNeedsUpdate: false
@@ -137,6 +138,7 @@ Singleton {
     property string _activeWindowAddress: ""
 
     function updateWindowList() {
+        if (!root.onHyprland) return;
         if (getClients.running) {
             root._windowListNeedsUpdate = true;
         } else {
@@ -145,6 +147,7 @@ Singleton {
     }
 
     function updateLayers() {
+        if (!root.onHyprland) return;
         if (getLayers.running) {
             root._layersNeedsUpdate = true;
         } else {
@@ -153,6 +156,7 @@ Singleton {
     }
 
     function updateMonitors() {
+        if (!root.onHyprland) return;
         if (getMonitors.running) {
             root._monitorsNeedsUpdate = true;
         } else {
@@ -161,6 +165,7 @@ Singleton {
     }
 
     function updateWorkspaces() {
+        if (!root.onHyprland) return;
         if (getWorkspaces.running) {
             root._workspacesNeedsUpdate = true;
         } else {
@@ -478,6 +483,7 @@ Singleton {
     }
 
     function syncWorkspaceMap() {
+        if (!root.onHyprland) return;
         if (!Config.ready || !Config.options.bar.workspaces.useWorkspaceMap) return;
         root._workspaceMapSyncPending = root.holdWorkspaceMapSync;
         if (root.holdWorkspaceMapSync) return;
@@ -503,6 +509,7 @@ Singleton {
     // Hyprland's watcher. Now: nothing happens when the line is already there, and a real
     // change rewrites the file in place.
     function syncWorkspaceGroupSize(shown) {
+        if (!root.onHyprland) return;
         const n = parseInt(shown) || 10;
         const script = `f="$HOME/.config/hypr/custom/variables.lua"; line="workspaceGroupSize = ${n}"; `
             // Create only when missing: `touch` opens the file for writing, and the close

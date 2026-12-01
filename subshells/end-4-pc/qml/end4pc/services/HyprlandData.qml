@@ -59,7 +59,7 @@ Singleton {
         return null;
     }
     // HyprlandMonitor objects carry every field upstream reads off these records.
-    readonly property var monitors: Hyprland.monitors
+    readonly property var monitors: Hyprland.monitors.values
     // Ryoku does not publish layer surfaces; readers fall back to their guesses.
     readonly property var layers: ({})
 

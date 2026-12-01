@@ -19,7 +19,7 @@ Item {
             GlobalStates.osdVolumeOpen = true;
             GlobalStates.osdInteraction();
         }
-        Quickshell.execDetached(["qs", "-c", "ii", "ipc", "call", "osd", "trigger"]);
+        Quickshell.execDetached(["qs", "-c", "ii", "ipc", "call", "imi-osd", "trigger"]);
     }
 
     ContentPage {

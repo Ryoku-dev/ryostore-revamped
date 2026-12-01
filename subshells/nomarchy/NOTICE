@@ -45,3 +45,7 @@ preferences without replacing canonical files. See README.md for the entry map.
 
 No Omarchy trademark, logo or endorsement is claimed. Omarchy is not responsible
 for this modified port.
+
+The Omarchy OSD's `osd` IPC target (plugins/osd/Osd.qml), which Ryoku answers
+itself, is `nomarchy-osd`; the omarchy-shell helpers and the app library's
+launch feedback call it there.

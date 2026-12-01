@@ -125,6 +125,18 @@ class UpstreamTests(unittest.TestCase):
                          b"import QtQuick 6.11\nimport QtQuick.Layouts\nimport QtQuick 2.15\n")
         self.assertEqual(transform(["imports:qs->inir"], "bin/run", b"import qs.services\n"), b"import qs.services\n")
 
+    def test_same_folder_file_imports_are_dropped(self):
+        source = (b'import QtQuick\nimport "./Card.qml"\nimport \'Row.qml\';\nimport "../shared/Other.qml"\n'
+                  b'import "./Alias.qml" as A\nimport "./components"\nimport "./Clock.qml" // local\nItem {}\n')
+        self.assertEqual(transform(["imports:drop-same-folder-qml"], "qml/panels/Panel.qml", source),
+                         b'import QtQuick\nimport "../shared/Other.qml"\nimport "./Alias.qml" as A\nimport "./components"\nItem {}\n')
+        self.config["transform"] = ["imports:qs->oxta", "imports:drop-same-folder-qml"]
+        result = self.plan(Source({"src/Clock.qml": b'import "./Face.qml"\nimport qs.config\nText { text: "a" }\n'},
+                                  {"src/Clock.qml": b'import "./Face.qml"\nimport qs.config\nText { text: "b" }\n'}),
+                           b'import oxta.config\nText { text: "a" }\n')
+        self.assertEqual(result.conflicts, [])
+        self.assertEqual(result.writes["qml/Clock.qml"], b'import oxta.config\nText { text: "b" }\n')
+
     def test_rule_transform_replaces_the_default(self):
         self.config["transform"] = ["imports:qs->inir"]
         self.config["rules"] = [{"from": "src/raw/**", "to": "qml/raw/**", "transform": []}, {"from": "src/**", "to": "qml/**"}]

@@ -9,18 +9,21 @@ Item {
     readonly property bool shown: !!Runtime.bar && Runtime.bar.swOpen
 
     function show(mon) {
-        if (Runtime.bar && !switcher.shown)
-            Runtime.bar.swNext(1);
+        Runtime.withBar("overview", bar => {
+            if (!bar.swOpen)
+                bar.swNext(1);
+        });
     }
 
     function hide() {
-        if (Runtime.bar && switcher.shown)
-            Runtime.bar.swCancel();
+        Runtime.withBar("overview", bar => {
+            if (bar.swOpen)
+                bar.swCancel();
+        });
     }
 
     function toggle(mon) {
-        if (Runtime.bar)
-            Runtime.bar.swNext(1);
+        Runtime.withBar("overview", bar => bar.swNext(1));
     }
 
     function stateDump() {

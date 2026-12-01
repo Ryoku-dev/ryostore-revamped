@@ -2,6 +2,7 @@ pragma Singleton
 import Quickshell
 import QtQuick 6.11
 import Ryoku.Ui.Singletons
+import nomarchy
 
 // Shared utility helpers used across plugins. Pure functions only - no
 // state. Anything stateful belongs on Color, Style, or a service.
@@ -55,7 +56,7 @@ QtObject {
     return "'" + String(value || "").replace(/'/g, "'\\''") + "'"
   }
 
-  readonly property string runner: String(Qt.resolvedUrl("../../../bin/run-local")).replace(/^file:\/\//, "")
+  readonly property string runner: Runtime.itemPath + "/bin/run-local"
 
   function execDetached(command) {
     Quickshell.execDetached([root.runner, "--command", command])

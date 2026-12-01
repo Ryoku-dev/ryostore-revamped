@@ -71,7 +71,7 @@ All items require `[shell]`:
 | `preset` | optional legacy table selecting this item's declared `dock` and `launcher` contribution ids when the full subshell is applied. New items use a `default` preset instead (below); Ryoku still reads this table |
 | `frameHost` | `each`: one Scene per monitor; `primary`: one Scene on the primary output |
 | `owns` | surfaces the item draws itself while active: `notifications` (banners), `notificationSound`, `osd`, `polkit`, `dock`, `widgets`, `cheatsheet` (shortcuts sheet), `windowClose`, `recording` (the recording indicator) ([shells.md](shells.md#surfaces-an-item-owns) explains each) |
-| `modules` | module roots under `qml/` exposed while in use; each needs `qml/<module>/qmldir`; never `qs` |
+| `modules` | module roots under `qml/` exposed while in use; each needs `qml/<module>/qmldir`; never `qs`. Each is linked as `store/qml/<module>`, so list every folder a module file reaches with `..` too, or import it by URI ([shells.md](shells.md#relative-imports-inside-a-module)) |
 
 `[shell.ownsSetting]` is optional: it maps an owned surface to a dotted `shell.json` key (`notifications = "python.general.notifications"`), and the ownership lapses while that key is `false`. Every surface in it must be in `owns` or `subshellOwns`; every key matches `^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$`. The manifest carries it as `shell.ownsSetting`.
 
@@ -188,11 +188,17 @@ file is stale; regenerate it with `tools/upstream.py`.
 ### Names Ryoku keeps
 
 An item runs inside Ryoku's shell process, so it may not register an
-`IpcHandler` or `BusIpcHandler` target that Ryoku answers (`shell`, `desktop`,
-`visualizer`, `stage-settings`, `keypresses`, `camera`, `phone`, `hub`, `kit`),
-including either branch of a conditional target. Prefix targets with the item
-id. A `GlobalShortcut` keeps Quickshell's default appid: the `ryoku` appid holds
-Ryoku's own shortcuts. Both lists live in `tools/platform.json`.
+`IpcHandler` or `BusIpcHandler` target that Ryoku answers, including either
+branch of a conditional target and handlers declared through the item's own
+wrapper component (a `ShellIpc.qml` whose root object is an `IpcHandler`).
+Ryoku keeps `shell`, `desktop`, `desktopIcons`, `visualizer`, `stage-settings`,
+`keypresses`, `camera`, `phone`, `phoneAlarm`, `phoneCall`, `kdeconnect`,
+`osd`, `battery-alerts-native`, `theme`, `wallpapers`, `orpheus`, `kairos`,
+`hub`, `kit`, `ryopin` and `reload-cover`. Prefix targets with the item id
+(`ii-p3drovfx-osd`, not `osd`). A `GlobalShortcut` keeps Quickshell's default
+appid: the `ryoku` appid holds Ryoku's own shortcuts. Both lists live in
+`tools/platform.json`; `tests/test_kinds.py` checks the IPC list against every
+handler in a Ryoku checkout (`RYOKU_ROOT`, default `../hyperion`).
 
 ## Subshell example
 

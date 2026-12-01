@@ -23,7 +23,7 @@ barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/control-center
 standaloneBar = true
 frameHost = "primary"
 owns = ["notifications", "notificationSound"]
-modules = ["gokko"]
+modules = ["gokko", "macshell"]
 
 [shell.settings]
 ipc = "macshell-settings"

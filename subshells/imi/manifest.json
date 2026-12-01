@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "6644b60bde3e48178ffd4f14ab2ae59831857d72db8f5df16a3c120e3827f70f",
-      "size": 2290,
+      "sha256": "be60a7e2e1f5481bcb10a3781c6ee45bb4d3d6c0eeaa9b21c153c920c5bf76b5",
+      "size": 2548,
       "source": "PROVENANCE.txt"
     },
     {
@@ -46,8 +46,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "da40fd8c0c1ccd52909b215dcd45bde5135cd221fec27168c88e9673d0af4e01",
-      "size": 2267,
+      "sha256": "d8be5fde1fb356e3ec224cda62cfdac217e9aa923ef7991af89d614e05d83791",
+      "size": 2357,
       "source": "item.toml"
     },
     {
@@ -70,16 +70,16 @@
       "destination": "qml/GlobalStates.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3057f83b5849a192388f7d922c13e7f6af317525d3ecfd688b4b4c99f3dabb7d",
-      "size": 150542,
+      "sha256": "93846be13d5fd8dd55e440be67a81cf53781815e1692d8f441ff6ad41d60fdc2",
+      "size": 150550,
       "source": "qml/GlobalStates.qml"
     },
     {
       "destination": "qml/Scene.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1868222e80bd7e12c87b621188e15347a45405931554484d3d0413ea975da968",
-      "size": 2607,
+      "sha256": "d6901158c60e164f4831aff70d5448cee2b3db694f8d2e0634ed3985d76412f9",
+      "size": 3181,
       "source": "qml/Scene.qml"
     },
     {
@@ -8966,8 +8966,8 @@
       "destination": "qml/extras/topLayer/osd/indicators/ToggleIndicator.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "eb5d4a79a421fedc05ba9f62eaf655ffa8fad7b67f905a219adcfd73af2aed53",
-      "size": 3914,
+      "sha256": "cdd4fd9ad83512b35737a3e270c88c99d3f5aacc0b809567000c05e088cad1e2",
+      "size": 3918,
       "source": "qml/extras/topLayer/osd/indicators/ToggleIndicator.qml"
     },
     {
@@ -9230,8 +9230,8 @@
       "destination": "qml/settings/configs/OverlaysConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f5f853e9194b65c97a2d7ac26c72221fd61b80db0c6ca41bca3f92292b76863e",
-      "size": 26933,
+      "sha256": "ad8b4ac2c7fc7d2dc66857233a43da4878d0f2262bbc2b85d64584fd1b99b4f5",
+      "size": 26937,
       "source": "qml/settings/configs/OverlaysConfig.qml"
     },
     {
@@ -9710,8 +9710,8 @@
       "destination": "qml/settings/configs/widgets/OsdIndicatorsConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a2334b11923559a46343fc0a5e3bed5340e7fa5b6f4292f45bf0d05d94778529",
-      "size": 8215,
+      "sha256": "f3af7bbe7eb5ac9a9b34ba675bba8036a7df2f7721df7d7e512acc39b90fecd7",
+      "size": 8219,
       "source": "qml/settings/configs/widgets/OsdIndicatorsConfig.qml"
     },
     {
@@ -9726,8 +9726,8 @@
       "destination": "qml/settings/configs/widgets/OsdPreviewCard.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5c1cb71ca4547c7b62e186313ddee941d1fb252f65a4024cafea204588aa9583",
-      "size": 13893,
+      "sha256": "9bdd2acb1d2defbc83f5fdf84787548c836a3c81c9baf0692becc1ad98caa5ee",
+      "size": 13897,
       "source": "qml/settings/configs/widgets/OsdPreviewCard.qml"
     },
     {
@@ -10278,8 +10278,8 @@
       "destination": "qml/shared/common/Config.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "74bc4be817b2f3f9ed680c69fc86df9a7461e8628b37200d04dfbe589b04f948",
-      "size": 453839,
+      "sha256": "01fe93ced7e87e5b1c09ed144db671f156c5e9617c249ddd5c5c50b579ed4b1f",
+      "size": 453843,
       "source": "qml/shared/common/Config.qml"
     },
     {
@@ -17286,8 +17286,8 @@
       "destination": "qml/shared/shortcuts/DesktopShortcuts.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b09e5ff43e2db86072b5c78e20d87cb1b63132f7629e3ccf26d7de3e8c1cb420",
-      "size": 79914,
+      "sha256": "89de2a58f60800fe50b24b8a78b7556be0ee85a5b9515caa73618c43361ea659",
+      "size": 79922,
       "source": "qml/shared/shortcuts/DesktopShortcuts.qml"
     },
     {

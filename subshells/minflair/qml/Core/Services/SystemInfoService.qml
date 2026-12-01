@@ -97,11 +97,6 @@ Item {
 
     property bool _lastPlugged: false
 
-    onPerformanceIntervalChanged: {
-        if (SettingsService.settingsLoaded)
-            SettingsService.saveSettings();
-
-    }
     onIsPluggedInChanged: updatePowerState()
     onBatteryStatusChanged: updatePowerState()
     onBatteryLevelChanged: updatePowerState()

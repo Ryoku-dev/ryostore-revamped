@@ -8,7 +8,7 @@ import QtQuick
 import Quickshell
 import Ryoku.Ui.Singletons
 import shell.services as Ryoku
-import "../../../.."
+import "../../.."
 
 Item {
     id: root

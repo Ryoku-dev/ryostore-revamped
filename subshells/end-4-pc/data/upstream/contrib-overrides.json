@@ -6,7 +6,8 @@
       "icon": "graphic_eq",
       "gloss": "視覚",
       "kind": "canvas",
-      "sizes": []
+      "sizes": [],
+      "style": "original"
     },
     "customImage": {
       "label": "Custom image",

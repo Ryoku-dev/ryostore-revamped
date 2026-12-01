@@ -10,14 +10,15 @@ import "../.."
 // Ryoku's Wm facade so it works on every compositor Ryoku runs. Monitor and
 // workspace objects are created once per output name and workspace id and
 // updated in place, so typed `property HyprlandMonitor` bindings keep one
-// object. monitors, workspaces and toplevels are arrays that also answer
-// `.values`, the ObjectModel shape upstream reads.
+// object. monitors, workspaces and toplevels are models with `values`, the
+// ObjectModel shape upstream reads. (A `var` property copies an array and
+// drops any own member, so an array cannot carry `values` itself.)
 Singleton {
     id: root
 
-    property var monitors: root._values([])
-    property var workspaces: root._values([])
-    property var toplevels: root._values([])
+    readonly property ScriptModel monitors: ScriptModel {}
+    readonly property ScriptModel workspaces: ScriptModel {}
+    readonly property ScriptModel toplevels: ScriptModel {}
     property HyprlandMonitor focusedMonitor: null
     property HyprlandWorkspace focusedWorkspace: null
     readonly property var activeToplevel: {
@@ -240,11 +241,6 @@ Singleton {
         return null;
     }
 
-    function _values(list) {
-        list.values = list;
-        return list;
-    }
-
     readonly property var _monitorIds: ({ byName: ({}), next: 0 })
     property var _monitorObjects: ({})
     property var _workspaceObjects: ({})
@@ -371,11 +367,11 @@ Singleton {
                 m.activeWorkspace = root._workspaceObjects[String(outs[i].activeWorkspace || "")] || null;
         }
 
-        if (!root._sameList(root.monitors, monitors))
-            root.monitors = root._values(monitors);
-        if (!root._sameList(root.workspaces, workspaces))
-            root.workspaces = root._values(workspaces);
-        root.toplevels = root._values(toplevels);
+        if (!root._sameList(root.monitors.values, monitors))
+            root.monitors.values = monitors;
+        if (!root._sameList(root.workspaces.values, workspaces))
+            root.workspaces.values = workspaces;
+        root.toplevels.values = toplevels;
 
         let focused = focusedName ? root._monitor(focusedName) : (monitors.length > 0 ? monitors[0] : null);
         if (!focused && Quickshell.screens.length > 0)

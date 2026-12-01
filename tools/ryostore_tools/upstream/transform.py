@@ -3,6 +3,9 @@
 - `imports:qs->inir` renames a module prefix (`import qs.a` becomes `import inir.a`).
 - `imports:qs->relative:qml` turns `import qs.a.b` into the quoted directory import of `qml/a/b`, relative to the target file.
 - `imports:QtQuick@6.11` adds a version to a bare `import QtQuick`.
+- `imports:drop-same-folder-qml` removes lines such as `import "./Card.qml"` or `import "Card.qml"`: a quoted
+  import of one `.qml` file in the same folder, without `as`. Same-folder types resolve implicitly, and such an
+  import fails under Ryoku's file:// load.
 
 Rules run in order on `.qml`, `.js` and `.mjs` files. Nothing upstream is executed.
 """
@@ -17,10 +20,13 @@ from .model import TRANSFORM
 TEXT = (".qml", ".js", ".mjs")
 IMPORT = r"(?m)^([ \t]*\.?import[ \t]+){module}((?:\.[A-Za-z_][A-Za-z0-9_]*)*)(?=[ \t;]|$)"
 BARE = r"(?m)^([ \t]*import[ \t]+{module})(?=[ \t]*(?:as\b|;|$))"
+SAME_FOLDER_QML = re.compile(r"""(?m)^[ \t]*import[ \t]+(["'])(?:\./)?[A-Za-z0-9_.-]+\.qml\1[ \t]*;?[ \t]*(?://[^\n]*)?(?:\r?\n|$)""")
 
 
 def _rewrite(text: str, rule: str, target: str) -> str:
-    source, module, root, version = TRANSFORM.fullmatch(rule).groups()
+    drop, source, module, root, version = TRANSFORM.fullmatch(rule).groups()
+    if drop:
+        return SAME_FOLDER_QML.sub("", text)
     if version:
         return re.sub(BARE.format(module=re.escape(source)), lambda m: m[1] + " " + version, text)
     pattern = IMPORT.format(module=re.escape(source))

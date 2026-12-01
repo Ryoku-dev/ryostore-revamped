@@ -45,7 +45,12 @@ Singleton {
             key: ws.id,
             active: ws.active === true,
             monitor: { name: ws.output || "" },
-            lastIpcObject: { id: number, name: ws.name, windows: ws.windows || 0, monitor: ws.output || "" }
+            // Upstream's `hasfullscreen`, which it refreshed on Hyprland's raw events;
+            // Wm keeps the shown workspace's fullscreen state live on every compositor.
+            lastIpcObject: {
+                id: number, name: ws.name, windows: ws.windows || 0, monitor: ws.output || "",
+                hasfullscreen: ws.fullscreen === true || (ws.active === true && Wm.outputHasFullscreen(ws.output || ""))
+            }
         };
     }
 

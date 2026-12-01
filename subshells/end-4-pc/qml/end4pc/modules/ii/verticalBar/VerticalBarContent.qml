@@ -80,6 +80,7 @@ Item {
         return Qt.resolvedUrl("../bar/" + formattedName + ".qml");
     }
 
+    readonly property var mirroredWidgets: ["visualizer", "dynamicIsland"] // Ryoku: Control-rooted widgets carry a read-only `mirrored`
     function getMirroredForIndex(layout, idx) {
         const prevCount = layout.slice(0, idx).filter(w => w === "visualizer").length
         return prevCount % 2 === 1
@@ -228,7 +229,7 @@ Item {
                                 source: root.getWidgetUrl(modelData)
                                 onLoaded: {
                                     if (item && "vertical" in item) item.vertical = true
-                                    if (item && item.hasOwnProperty("mirrored"))
+                                    if (item && root.mirroredWidgets.includes(modelData))
                                         item.mirrored = root.getMirroredForIndex(root.effectiveLeftLayout, index)
                                 }
                             }
@@ -273,7 +274,7 @@ Item {
                             source: root.getWidgetUrl(modelData)
                             onLoaded: {
                                 if (item && "vertical" in item) item.vertical = true
-                                if (item && item.hasOwnProperty("mirrored"))
+                                if (item && root.mirroredWidgets.includes(modelData))
                                     item.mirrored = root.getMirroredForIndex(root.effectiveLeftLayout, index)
                             }
                         }
@@ -365,7 +366,7 @@ Item {
                                 source: root.getWidgetUrl(modelData)
                                 onLoaded: {
                                     if (item && "vertical" in item) item.vertical = true
-                                    if (item && item.hasOwnProperty("mirrored"))
+                                    if (item && root.mirroredWidgets.includes(modelData))
                                         item.mirrored = root.getMirroredForIndex(root.effectiveMiddleLayout, index)
                                 }
                             }
@@ -411,7 +412,7 @@ Item {
                             source: root.getWidgetUrl(modelData)
                             onLoaded: {
                                 if (item && "vertical" in item) item.vertical = true
-                                if (item && item.hasOwnProperty("mirrored"))
+                                if (item && root.mirroredWidgets.includes(modelData))
                                     item.mirrored = root.getMirroredForIndex(root.effectiveMiddleLayout, index)
                             }
                         }
@@ -505,7 +506,7 @@ Item {
                                 source: root.getWidgetUrl(modelData)
                                 onLoaded: {
                                     if (item && "vertical" in item) item.vertical = true
-                                    if (item && item.hasOwnProperty("mirrored"))
+                                    if (item && root.mirroredWidgets.includes(modelData))
                                         item.mirrored = root.getMirroredForIndex(root.effectiveRightLayout, index)
                                 }
                             }
@@ -536,7 +537,7 @@ Item {
                             source: root.getWidgetUrl(modelData)
                             onLoaded: {
                                 if (item && "vertical" in item) item.vertical = true
-                                if (item && item.hasOwnProperty("mirrored"))
+                                if (item && root.mirroredWidgets.includes(modelData))
                                     item.mirrored = root.getMirroredForIndex(root.effectiveRightLayout, index)
                             }
                         }

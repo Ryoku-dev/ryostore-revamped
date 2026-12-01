@@ -751,7 +751,7 @@ Singleton {
     }
 
     IpcHandler {
-        target: "wallpapers"
+        target: "ii-p3drovfx-wallpapers"
 
         function apply(path: string): void {
             root.apply(path);

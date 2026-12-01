@@ -150,8 +150,8 @@
       "destination": "adapters/qml/hakuspace/services/RyokuBridge.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cfe7d1e5d5cf288566bbe57af216b069d97308763008ba8ec4989a34f2b7e781",
-      "size": 5572,
+      "sha256": "dcc5b77bba42bdf3130ca9df9234d017ba39e6cbd8e22f285a4815888db4299f",
+      "size": 5717,
       "source": "adapters/qml/hakuspace/services/RyokuBridge.qml"
     },
     {
@@ -422,8 +422,8 @@
       "destination": "qml/components/dock/hakuspace-dock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "10deaf90711bac0d994aa51cf03404512efb99fbac3e8df1529c0241f5e2668a",
-      "size": 1265,
+      "sha256": "9684f63f8ed5252d6817adf53b4f4460dc6f30094c267581ba24c5ee6d7a9b47",
+      "size": 1429,
       "source": "qml/components/dock/hakuspace-dock/Main.qml"
     },
     {
@@ -454,8 +454,8 @@
       "destination": "qml/components/lockscreen/hakuspace-lock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c2c1d29863a9edc1406a44002e77eab007e935caf4d01ba515a90d7929c4d45e",
-      "size": 1339,
+      "sha256": "bcd889bcfcd88c6df07075eef251740a179440cda77c0636fd131c660dcbeeb9",
+      "size": 1745,
       "source": "qml/components/lockscreen/hakuspace-lock/Main.qml"
     },
     {
@@ -2198,8 +2198,8 @@
       "destination": "qml/hakuspace/services/RyokuBridge.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cfe7d1e5d5cf288566bbe57af216b069d97308763008ba8ec4989a34f2b7e781",
-      "size": 5572,
+      "sha256": "dcc5b77bba42bdf3130ca9df9234d017ba39e6cbd8e22f285a4815888db4299f",
+      "size": 5717,
       "source": "qml/hakuspace/services/RyokuBridge.qml"
     },
     {

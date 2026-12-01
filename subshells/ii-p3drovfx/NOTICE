@@ -55,8 +55,17 @@ by tools/upstream.py status) classes each file. Ryoku-owned seams:
   voxtype, portal, Docker, firewall and DNS checks use process checks or
   `ryoku-host svc`; the journal viewer and journal cleanup are removed; the
   fan-control and startup-services helpers are left out.
-- GlobalStates.qml (patched): its `phone` IPC target, which Ryoku answers,
-  is named `ii-p3drovfx-phone`.
+- IPC targets Ryoku answers itself carry the item's prefix: `phone`, `osd`
+  and `desktopIcons` (GlobalStates.qml, DesktopShortcuts.qml),
+  `kdeconnect`, `phoneAlarm`, `phoneCall` and `wallpapers` (their services)
+  are `ii-p3drovfx-phone`, `ii-p3drovfx-osd` and so on; the OSD settings
+  preview calls the renamed target.
+- HyprlandData.qml, HyprlandConfigOption.qml and Appearance.qml (patched):
+  off Hyprland they run no hyprctl; the notification card, polkit prompt and
+  widgets load there too.
+- PanelHost.boot() builds ii's singletons on an event-loop turn of its own,
+  and the notification card and widget faces wait for it: ii's singletons
+  create each other in chains near QML's limit of ten nested creations.
 - qml/ryoku/, qml/bar/, qml/extras/ and qml/components/ are Ryoku's entries.
 
 Left out

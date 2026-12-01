@@ -2571,8 +2571,8 @@ PanelWindow {
                         Text {
                             id: flagHint
                             visible: flag.hint !== ""
-                            width: visible ? implicitWidth : 0
-                            height: visible ? implicitHeight : 0
+                            width: flag.hint !== "" ? implicitWidth : 0
+                            height: flag.hint !== "" ? implicitHeight : 0
                             text: flag.hint
                             color: mt.inkSub
                             font.family: mt.fontFamily

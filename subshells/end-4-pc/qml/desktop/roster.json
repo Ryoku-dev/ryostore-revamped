@@ -1,5 +1,5 @@
 [
-  {"id":"visualizer","prefix":"e4pcVisualizer","label":"Visualizer","icon":"graphic_eq","gloss":"視覚","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/visualizer/VisualizerWidget.qml"},
+  {"id":"visualizer","prefix":"e4pcVisualizer","label":"Visualizer","icon":"graphic_eq","gloss":"視覚","kind":"canvas","sizes":[],"style":"original","face":"modules/ii/background/widgets/visualizer/VisualizerWidget.qml"},
   {"id":"customImage","prefix":"e4pcCustomImage","label":"Custom image","icon":"image","gloss":"画像","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/images/CustomImage.qml"},
   {"id":"imageCard","prefix":"e4pcImageCard","label":"Image card","icon":"photo_library","gloss":"写真","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/images/ImageCardWidget.qml"},
   {"id":"sticker","prefix":"e4pcSticker","label":"Sticker","icon":"emoji_emotions","gloss":"貼紙","kind":"canvas","sizes":[],"face":"modules/ii/background/widgets/images/StickerWidget.qml"},

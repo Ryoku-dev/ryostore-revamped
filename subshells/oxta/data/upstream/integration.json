@@ -15,7 +15,8 @@
       "from": "modules/**",
       "to": "qml/modules/**",
       "transform": [
-        "imports:qs->relative:qml"
+        "imports:qs->relative:qml",
+        "imports:drop-same-folder-qml"
       ]
     },
     {
@@ -270,7 +271,7 @@
     "modules/services/PomodoroIpc.qml"
   ],
   "budget": {
-    "maxPatchedLines": 120
+    "maxPatchedLines": 145
   },
   "derive": [
     {

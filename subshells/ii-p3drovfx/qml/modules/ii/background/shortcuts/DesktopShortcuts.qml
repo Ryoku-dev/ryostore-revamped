@@ -1676,7 +1676,7 @@ Singleton {
     // ── IPC ────────────────────────────────────────────────────────────────
     // For keybinds: `qs -c ii ipc call desktopIcons toggleHidden`.
     IpcHandler {
-        target: "desktopIcons"
+        target: "ii-p3drovfx-desktopIcons"
         function toggleHidden(): void {
             root.setHidden(!root.hidden);
         }

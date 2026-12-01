@@ -53,8 +53,14 @@ Singleton {
         required property string name
         property string file: ""
         property bool extraCondition: true
-        active: Config.ready && root.loaded(name) && extraCondition
-        source: Qt.resolvedUrl(root.base + file)
+        // A LazyLoader compiles its source (the panel's whole import tree) as
+        // soon as it has one, so the URL is set only while the panel is wanted:
+        // with every URL set up front, the first part to touch Panels compiled
+        // all sixteen panels on the spot. Active follows the URL, since a
+        // source set after activation would not load.
+        readonly property bool wanted: Config.ready && root.loaded(name) && extraCondition
+        source: wanted ? Qt.resolvedUrl(root.base + file) : ""
+        active: wanted && source != ""
     }
 
     Panel { name: "bar"; file: "bar/Bar.qml"; extraCondition: !Config.options.bar.vertical }

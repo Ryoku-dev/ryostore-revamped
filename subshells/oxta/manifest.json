@@ -1422,8 +1422,8 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "31f89a3194f962732f308c8e3e8ef8064a29f20a80aafac0a035aaf36c9566b0",
-      "size": 19583,
+      "sha256": "e7198938240e976920637b3103cc33a67a236eb060b7b3752a41cba0ddefec2c",
+      "size": 19623,
       "source": "data/upstream/integration.json"
     },
     {
@@ -1782,8 +1782,8 @@
       "destination": "qml/config/Config.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a1540bd8a63fe8e521af912e534bb0438bbe17d698a4f85f9da44a09be61081a",
-      "size": 66369,
+      "sha256": "3c377a0430096e6cacf8389ea6e79d4623918e1ab89c9d97de50a930487b71e6",
+      "size": 66401,
       "source": "qml/config/Config.qml"
     },
     {
@@ -2686,8 +2686,8 @@
       "destination": "qml/modules/notch/NotchContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "eff5c3fcc1e4d27ab4c1e81301cadede5ef7336987147ab5bae4ffc1bfcdc075",
-      "size": 19748,
+      "sha256": "f8b98bc87e05100dcc03b2ee8abaed39aeb713d29afa65e5bce9146adc197507",
+      "size": 19711,
       "source": "qml/modules/notch/NotchContent.qml"
     },
     {
@@ -2742,8 +2742,8 @@
       "destination": "qml/modules/notifications/NotificationDelegate.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4b21eefbea108cf370351d2fdb67ce3cca6e6209155a6ff33bc48012e581923c",
-      "size": 24278,
+      "sha256": "e4f949c5c4e4816665fdf5f9c76c1cbf28bfd0d3cf7c5cbcf4011acaa4a22307",
+      "size": 24124,
       "source": "qml/modules/notifications/NotificationDelegate.qml"
     },
     {
@@ -2758,8 +2758,8 @@
       "destination": "qml/modules/notifications/NotificationGroup.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2272c26aba7d9f3a78dbdbe95a62197231b0990a3dd273b8f117c8f75eb63580",
-      "size": 12318,
+      "sha256": "6377ad01762a739762c4e02fbe44ecb82f8e228935af3c7ee9524bd95f078255",
+      "size": 12245,
       "source": "qml/modules/notifications/NotificationGroup.qml"
     },
     {
@@ -2774,8 +2774,8 @@
       "destination": "qml/modules/notifications/NotificationListView.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b498ec2958faa929138acdbb82a3285367a69913cad4ed9f03ce1fc716ae8d72",
-      "size": 852,
+      "sha256": "dfb93cb01783b9c1aeb0f574b29990bad1890a65ce483af74e9da93ed1244f57",
+      "size": 816,
       "source": "qml/modules/notifications/NotificationListView.qml"
     },
     {
@@ -3478,8 +3478,8 @@
       "destination": "qml/modules/widgets/dashboard/widgets/LockPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "467d25827801a4e840eee93fd74fc90cacae75c737d722b654ad182f500b4097",
-      "size": 20889,
+      "sha256": "5f656096fd1e97e0a5dd46b8c60a5541933380a88201c122ba80396538c4d965",
+      "size": 20865,
       "source": "qml/modules/widgets/dashboard/widgets/LockPlayer.qml"
     },
     {
@@ -3798,8 +3798,8 @@
       "destination": "tests/oxta_gen.py",
       "install": true,
       "mode": "0755",
-      "sha256": "72265644a408a9406ae7bfa752f826313ec01ead1e2e5d90407e50e60e9b616a",
-      "size": 13175,
+      "sha256": "20cfaafe46e9e8a2e2b67db19bb1fffc50d1c044bb6a390bbd08a1ae62abf860",
+      "size": 13795,
       "source": "tests/oxta_gen.py"
     }
   ],

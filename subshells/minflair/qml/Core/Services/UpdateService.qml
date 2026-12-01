@@ -26,16 +26,6 @@ Item {
 
     signal checkUpdates()
 
-    onPackageManagerChecksEnabledChanged: {
-        if (SettingsService.settingsLoaded)
-            SettingsService.saveSettings();
-
-    }
-    onPackageManagerCheckIntervalChanged: {
-        if (SettingsService.settingsLoaded)
-            SettingsService.saveSettings();
-
-    }
     onCheckUpdates: {
         updateService.isCheckingUpdates = true;
         checkTimeout.restart();

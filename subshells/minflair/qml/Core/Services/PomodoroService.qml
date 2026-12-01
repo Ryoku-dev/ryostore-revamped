@@ -20,6 +20,9 @@ Item {
     readonly property string statePath: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/ryoku/minflair-pomodoro.json"
     readonly property string legacyStatePath: Quickshell.env("HOME") + "/.cache/quickshell/pomodoro_state.json"
     property bool stateLoaded: false
+    // A FileView that is not preloaded ignores reload() until it has loaded
+    // once, so the legacy file is read by giving it its path.
+    property bool readLegacy: false
     property string phase: "focus"
     property bool running: false
     property real endsAt: 0
@@ -72,10 +75,9 @@ Item {
     }
 
     function start() {
-        if (!stateLoaded) {
-            loadState();
+        if (!stateLoaded)
             return ;
-        }
+
         if (running)
             return ;
 
@@ -291,13 +293,6 @@ Item {
 
     }
 
-    function loadState() {
-        if (stateLoaded)
-            return ;
-
-        stateFile.reload();
-    }
-
     function finishLoad(raw) {
         let text = raw ? raw.trim() : "";
         if (text.length > 0) {
@@ -319,7 +314,6 @@ Item {
         saveDebounced();
     }
 
-    Component.onCompleted: loadState()
     onFocusMinutesChanged: handleDurationChange("focus")
     onShortBreakMinutesChanged: handleDurationChange("shortBreak")
     onLongBreakMinutesChanged: handleDurationChange("longBreak")
@@ -349,7 +343,6 @@ Item {
         id: stateFile
 
         path: root.statePath
-        preload: false
         printErrors: false
         atomicWrites: true
         onLoaded: {
@@ -362,7 +355,7 @@ Item {
                 return ;
 
             if (error === FileViewError.FileNotFound)
-                legacyStateFile.reload();
+                root.readLegacy = true;
             else
                 root.finishLoad("");
         }
@@ -372,8 +365,7 @@ Item {
     FileView {
         id: legacyStateFile
 
-        path: root.legacyStatePath
-        preload: false
+        path: root.readLegacy ? root.legacyStatePath : ""
         printErrors: false
         onLoaded: root.finishLoad(text())
         onLoadFailed: root.finishLoad("")

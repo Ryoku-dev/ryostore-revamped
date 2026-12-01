@@ -14,8 +14,8 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "9b627c2ebfc216f6761ee5f9936f751d182c70977f560b58326adbcc04364b59",
-      "size": 2262,
+      "sha256": "d9d16d162e33218dbf42e178a2b9d86b7cedad6cbb47da62e73ae512628565a7",
+      "size": 2447,
       "source": "NOTICE"
     },
     {
@@ -62,88 +62,88 @@
       "destination": "bin/omarchy-agent",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent"
     },
     {
       "destination": "bin/omarchy-agent-account-add",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-account-add"
     },
     {
       "destination": "bin/omarchy-agent-account-exec",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-account-exec"
     },
     {
       "destination": "bin/omarchy-agent-account-home",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-account-home"
     },
     {
       "destination": "bin/omarchy-agent-account-list",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-account-list"
     },
     {
       "destination": "bin/omarchy-agent-account-mode",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-account-mode"
     },
     {
       "destination": "bin/omarchy-agent-account-remove",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-account-remove"
     },
     {
       "destination": "bin/omarchy-agent-account-rename",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-account-rename"
     },
     {
       "destination": "bin/omarchy-agent-account-state",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-account-state"
     },
     {
       "destination": "bin/omarchy-agent-account-use",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-account-use"
     },
     {
       "destination": "bin/omarchy-agent-prompt",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-agent-prompt"
     },
     {
@@ -182,64 +182,64 @@
       "destination": "bin/omarchy-audio-input-mute",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-audio-input-mute"
     },
     {
       "destination": "bin/omarchy-audio-input-set-default",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-audio-input-set-default"
     },
     {
       "destination": "bin/omarchy-audio-output-set-default",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-audio-output-set-default"
     },
     {
       "destination": "bin/omarchy-audio-output-sink",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-audio-output-sink"
     },
     {
       "destination": "bin/omarchy-audio-output-switch",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-audio-output-switch"
     },
     {
       "destination": "bin/omarchy-audio-output-volume",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-audio-output-volume"
     },
     {
       "destination": "bin/omarchy-audio-sink-availability",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-audio-sink-availability"
     },
     {
       "destination": "bin/omarchy-audio-source-switch",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-audio-source-switch"
     },
     {
@@ -254,8 +254,8 @@
       "destination": "bin/omarchy-bar-text-color",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-bar-text-color"
     },
     {
@@ -278,48 +278,48 @@
       "destination": "bin/omarchy-bluetooth-device",
       "install": true,
       "mode": "0755",
-      "sha256": "67009af5d6015402964603032cc96ee151eb5cf49e61315053f27fe9bb357e31",
-      "size": 15545,
+      "sha256": "8171028a97504feaf4c2990a29f8d5307f4bf8bff0f1427d5e12190327d3e65e",
+      "size": 15554,
       "source": "bin/omarchy-bluetooth-device"
     },
     {
       "destination": "bin/omarchy-bluetooth-power",
       "install": true,
       "mode": "0755",
-      "sha256": "cacd7b0edd67fb845a58f57502024a4f3f2dab2786087073d8dcf151f5a468c2",
-      "size": 15095,
+      "sha256": "b06025c608997f64fea807f0ef8e2b865d72d23584714727e7ae7739644ddc8e",
+      "size": 15104,
       "source": "bin/omarchy-bluetooth-power"
     },
     {
       "destination": "bin/omarchy-brightness-display",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-brightness-display"
     },
     {
       "destination": "bin/omarchy-brightness-keyboard",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-brightness-keyboard"
     },
     {
       "destination": "bin/omarchy-capture-screenrecording",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-capture-screenrecording"
     },
     {
       "destination": "bin/omarchy-capture-screenshot",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-capture-screenshot"
     },
     {
@@ -350,48 +350,48 @@
       "destination": "bin/omarchy-cmd-missing",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-cmd-missing"
     },
     {
       "destination": "bin/omarchy-cmd-present",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-cmd-present"
     },
     {
       "destination": "bin/omarchy-default-agent",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-default-agent"
     },
     {
       "destination": "bin/omarchy-default-browser",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-default-browser"
     },
     {
       "destination": "bin/omarchy-default-editor",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-default-editor"
     },
     {
       "destination": "bin/omarchy-default-terminal",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-default-terminal"
     },
     {
@@ -406,8 +406,8 @@
       "destination": "bin/omarchy-display-text-size",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-display-text-size"
     },
     {
@@ -422,48 +422,48 @@
       "destination": "bin/omarchy-exec-argv",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-exec-argv"
     },
     {
       "destination": "bin/omarchy-file-select",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-file-select"
     },
     {
       "destination": "bin/omarchy-font-current",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-font-current"
     },
     {
       "destination": "bin/omarchy-font-list",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-font-list"
     },
     {
       "destination": "bin/omarchy-font-set",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-font-set"
     },
     {
       "destination": "bin/omarchy-glyph",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-glyph"
     },
     {
@@ -478,160 +478,160 @@
       "destination": "bin/omarchy-hw-laptop-closed",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-hw-laptop-closed"
     },
     {
       "destination": "bin/omarchy-image-selector",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-image-selector"
     },
     {
       "destination": "bin/omarchy-launch-browser",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-browser"
     },
     {
       "destination": "bin/omarchy-launch-config-editor",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-config-editor"
     },
     {
       "destination": "bin/omarchy-launch-editor",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-editor"
     },
     {
       "destination": "bin/omarchy-launch-floating-terminal-with-presentation",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-floating-terminal-with-presentation"
     },
     {
       "destination": "bin/omarchy-launch-or-focus",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-or-focus"
     },
     {
       "destination": "bin/omarchy-launch-or-focus-tui",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-or-focus-tui"
     },
     {
       "destination": "bin/omarchy-launch-or-focus-webapp",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-or-focus-webapp"
     },
     {
       "destination": "bin/omarchy-launch-terminal",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-terminal"
     },
     {
       "destination": "bin/omarchy-launch-tui",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-tui"
     },
     {
       "destination": "bin/omarchy-launch-webapp",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-launch-webapp"
     },
     {
       "destination": "bin/omarchy-menu",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-menu"
     },
     {
       "destination": "bin/omarchy-menu-emoji",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-menu-emoji"
     },
     {
       "destination": "bin/omarchy-menu-emoji-insert",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-menu-emoji-insert"
     },
     {
       "destination": "bin/omarchy-menu-file",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-menu-file"
     },
     {
       "destination": "bin/omarchy-menu-images",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-menu-images"
     },
     {
       "destination": "bin/omarchy-menu-keybindings",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-menu-keybindings"
     },
     {
       "destination": "bin/omarchy-menu-plugin",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-menu-plugin"
     },
     {
       "destination": "bin/omarchy-menu-select",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-menu-select"
     },
     {
@@ -646,24 +646,24 @@
       "destination": "bin/omarchy-monitor-query",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-monitor-query"
     },
     {
       "destination": "bin/omarchy-monitor-scale",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-monitor-scale"
     },
     {
       "destination": "bin/omarchy-monitor-state",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-monitor-state"
     },
     {
@@ -710,32 +710,32 @@
       "destination": "bin/omarchy-notification-send",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-notification-send"
     },
     {
       "destination": "bin/omarchy-osd",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-osd"
     },
     {
       "destination": "bin/omarchy-pkg-missing",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-pkg-missing"
     },
     {
       "destination": "bin/omarchy-pkg-present",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-pkg-present"
     },
     {
@@ -822,24 +822,24 @@
       "destination": "bin/omarchy-powerprofiles-list",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-powerprofiles-list"
     },
     {
       "destination": "bin/omarchy-powerprofiles-set",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-powerprofiles-set"
     },
     {
       "destination": "bin/omarchy-refresh-shell",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-refresh-shell"
     },
     {
@@ -862,8 +862,8 @@
       "destination": "bin/omarchy-restart-shell",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-restart-shell"
     },
     {
@@ -878,56 +878,56 @@
       "destination": "bin/omarchy-shim",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-shim"
     },
     {
       "destination": "bin/omarchy-sudo-passwordless",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-sudo-passwordless"
     },
     {
       "destination": "bin/omarchy-system-lock",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-system-lock"
     },
     {
       "destination": "bin/omarchy-system-logout",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-system-logout"
     },
     {
       "destination": "bin/omarchy-system-reboot",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-system-reboot"
     },
     {
       "destination": "bin/omarchy-system-shutdown",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-system-shutdown"
     },
     {
       "destination": "bin/omarchy-system-sleep-lock",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-system-sleep-lock"
     },
     {
@@ -942,8 +942,8 @@
       "destination": "bin/omarchy-system-wake",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-system-wake"
     },
     {
@@ -1006,88 +1006,88 @@
       "destination": "bin/omarchy-toggle-bar",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-toggle-bar"
     },
     {
       "destination": "bin/omarchy-toggle-idle",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-toggle-idle"
     },
     {
       "destination": "bin/omarchy-toggle-nightlight",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-toggle-nightlight"
     },
     {
       "destination": "bin/omarchy-toggle-notification-silencing",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-toggle-notification-silencing"
     },
     {
       "destination": "bin/omarchy-toggle-screensaver",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-toggle-screensaver"
     },
     {
       "destination": "bin/omarchy-toggle-touchpad",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-toggle-touchpad"
     },
     {
       "destination": "bin/omarchy-update",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-update"
     },
     {
       "destination": "bin/omarchy-update-available",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-update-available"
     },
     {
       "destination": "bin/omarchy-voxtype-config",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-voxtype-config"
     },
     {
       "destination": "bin/omarchy-voxtype-status",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-voxtype-status"
     },
     {
       "destination": "bin/omarchy-weather-icon",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-weather-icon"
     },
     {
@@ -1102,8 +1102,8 @@
       "destination": "bin/omarchy-weather-status",
       "install": true,
       "mode": "0755",
-      "sha256": "e711889887cef0c1c0d077c7c0620a4922a6cb7f9d6fd096f703595d9e6a4bf8",
-      "size": 15639,
+      "sha256": "68ae2ea86ecdc6e451691487e7805a5a1917209af738e5ea65a5410974137692",
+      "size": 15648,
       "source": "bin/omarchy-weather-status"
     },
     {
@@ -1894,8 +1894,8 @@
       "destination": "qml/nomarchy/Commons/Util.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "05d4cd52156183dcb14daf7d7eae12cc8ca3bb8dfeddaf4d4bd4ec685e0b21cc",
-      "size": 6247,
+      "sha256": "76339d6516ddfde1ded69dd62b6a73ecac954f5a936090fd6b94564046dd5b4e",
+      "size": 6224,
       "source": "qml/nomarchy/Commons/Util.qml"
     },
     {
@@ -1910,8 +1910,8 @@
       "destination": "qml/nomarchy/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3fc2cf1d8b3da8a8da106a921b91e5428d5a31cb444ce31b501bb616dbfaf133",
-      "size": 4023,
+      "sha256": "1ec9ad386d52ec189a9584599ef532f544939d8d5fe003ff9dd66dd0ea4fa23f",
+      "size": 4893,
       "source": "qml/nomarchy/Runtime.qml"
     },
     {
@@ -2686,8 +2686,8 @@
       "destination": "qml/plugins/osd/Osd.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f520cef4a30c420753444a352ec5956cfd9a2665f3167483c19da39a789689b5",
-      "size": 7493,
+      "sha256": "d2dc641bc52bf934d556a6f6d534b29b917aff0d8a1dbf029ee2ecc7d8bf386c",
+      "size": 7502,
       "source": "qml/plugins/osd/Osd.qml"
     },
     {
@@ -3270,8 +3270,8 @@
       "destination": "qml/services/AppLibrary.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c24f1b660df81ea0ddc90a187a1430fbbd5648a71cc98e7191de5e1caeeaa872",
-      "size": 9700,
+      "sha256": "6884b7b7c98b1594694f29ff81bb31cb15ccd1838650e9d1aff4ff82c187977d",
+      "size": 9718,
       "source": "qml/services/AppLibrary.qml"
     },
     {

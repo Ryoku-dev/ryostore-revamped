@@ -455,6 +455,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | ALT+SHIFT+${K} | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | &gt; NUMBER(BIND.KEYCODE ?? 0) === 49 \|\| [&quot;GRAVE&quot;+&quot;TWOSUPERIOR&quot; | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | Global shortcut with a computed name (registered per entry by upstream code); Ryoku installs no compositor bind for it. |
 
 ## Upstream definitions
 
@@ -505,7 +506,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/modules/common/Appearance.qml
 
-- L335 `+ &quot;\|\| hyprctl eval &#x27;hl.config({ decoration = { blur = { enabled = true } } })&#x27;&quot;]);`; keys: dynamic (1164b33604bbcc8a)
+- L339 `+ &quot;\|\| hyprctl eval &#x27;hl.config({ decoration = { blur = { enabled = true } } })&#x27;&quot;]);`; keys: dynamic (1164b33604bbcc8a)
 
 ### qml/modules/common/DevToolsRegistry.qml
 
@@ -951,7 +952,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/HyprlandData.qml
 
-- L510 `+ &#x27;{ [ -e &quot;$f&quot; ] \|\| : &gt; &quot;$f&quot;; } \|\| exit 1; &#x27;`; keys: dynamic (9737cbbb12e63f7e)
+- L517 `+ &#x27;{ [ -e &quot;$f&quot; ] \|\| : &gt; &quot;$f&quot;; } \|\| exit 1; &#x27;`; keys: dynamic (9737cbbb12e63f7e)
 
 ### qml/services/IiIconPack.qml
 
@@ -1190,3 +1191,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/services/XdgDesktopPortal.qml
 
 - L287 `+ &quot;[ -f \&quot;$portal\&quot; ] \|\| continue; id=${portal##*/}; id=${id%.portal}; &quot;`; keys: dynamic (5061c556bd6b1758)
+
+### qml/services/modes/conditions/ShortcutCondition.qml
+
+- L15 `readonly property GlobalShortcut shortcut: GlobalShortcut {`; keys: dynamic (482afa2b136aa376)

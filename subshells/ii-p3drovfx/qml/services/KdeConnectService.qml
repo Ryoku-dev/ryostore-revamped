@@ -486,7 +486,7 @@ Singleton {
     readonly property string _fetchNotifsScriptPath: FileUtils.trimFileProtocol(Directories.scriptPath + "/kdeconnect/fetch_notifications.py")
 
     IpcHandler {
-        target: "kdeconnect"
+        target: "ii-p3drovfx-kdeconnect"
 
         function status(): string {
             const dev = KdeConnectService.activeDevice

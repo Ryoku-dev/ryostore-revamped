@@ -1238,8 +1238,8 @@
       "destination": "data/upstream/contrib-overrides.json",
       "install": true,
       "mode": "0644",
-      "sha256": "688a0889dd22fb4cbd62aeecca1390fe91ba5b3718eb5662e0de95d83ace55a3",
-      "size": 2399,
+      "sha256": "e812fc0f586e5be9bdd6ce4723a62310b702b71694cbcd1e02119585168ff119",
+      "size": 2426,
       "source": "data/upstream/contrib-overrides.json"
     },
     {
@@ -1254,16 +1254,16 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "1c1f17d590e4a77c2fe1a3c64f27c0026f4ca82c274a697caa45e0cae10ce6d1",
-      "size": 130051,
+      "sha256": "3a706df0ce9032716171e7fc5ea3496907be42396aa78ada690759fdfe7f3b9d",
+      "size": 130089,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "d5f6f26097c1bed7533af4878daaf787767c2148c8c3c51529313c90694ab27d",
-      "size": 18987,
+      "sha256": "18b3f1be1ad5257b88d7abdf7487e0e9c524a04801e951feeabe91be59aacd7c",
+      "size": 19059,
       "source": "data/upstream/integration.json"
     },
     {
@@ -1478,16 +1478,16 @@
       "destination": "qml/desktop/Widget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f1e0f5e3d30f99894d9ddd7e65689474168446a45ac7e50073f582a2639dba35",
-      "size": 2383,
+      "sha256": "c4b786199008431502f8f221ba80321a4af42ab8b55f21e9c32780c6ea20b97d",
+      "size": 3623,
       "source": "qml/desktop/Widget.qml"
     },
     {
       "destination": "qml/desktop/roster.json",
       "install": true,
       "mode": "0644",
-      "sha256": "c64c2b65349ab23ac87b2b0ccff5fbba6d18fec2ccb929c9dded8bba85f83266",
-      "size": 3094,
+      "sha256": "5ba18d8dd8e0b4d773531865fab1258b082cebb5ece47f4fc9fde3a61915335b",
+      "size": 3113,
       "source": "qml/desktop/roster.json"
     },
     {
@@ -1838,8 +1838,8 @@
       "destination": "qml/end4pc/compat/hyprland/Hyprland.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "718fe446c580acaa67822854237e263222cf6a14935cab26f7bef18a9d4d10de",
-      "size": 14640,
+      "sha256": "7a2a444417f2fd375b11560d01db0594d98212c8803abc5017b4aad79c0da8a5",
+      "size": 14686,
       "source": "qml/end4pc/compat/hyprland/Hyprland.qml"
     },
     {
@@ -2734,8 +2734,8 @@
       "destination": "qml/end4pc/modules/common/widgets/CustomIcon.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6bc944aaa9c15be2f8ae14abacfb0dc3d68d7decff0c989ef16d5ae4ef444699",
-      "size": 1009,
+      "sha256": "32343604ea34c5d8df0662dbea196e26d81f345c03d0509260c61631e7c06234",
+      "size": 1308,
       "source": "qml/end4pc/modules/common/widgets/CustomIcon.qml"
     },
     {
@@ -3638,8 +3638,8 @@
       "destination": "qml/end4pc/modules/common/widgets/ThumbnailImage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8aad2e4e92ecf09f5bb4d2ca194b03b455a99e705007434f11a109f242484581",
-      "size": 2663,
+      "sha256": "541b16435c66c846b30c0da9913c1489866e4d38dcd91e8c7f870abb9c292d7c",
+      "size": 2666,
       "source": "qml/end4pc/modules/common/widgets/ThumbnailImage.qml"
     },
     {
@@ -4654,8 +4654,8 @@
       "destination": "qml/end4pc/modules/ii/bar/BarContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4bfc92992d5d4e4f8c9765f3566bdad2d923190cc02ab5e1bdb45c6faa0402f4",
-      "size": 33857,
+      "sha256": "cf233d58aa19ed52724f7780d5ebf26ee3ca570f732354798c7b634fa0f692fa",
+      "size": 34075,
       "source": "qml/end4pc/modules/ii/bar/BarContent.qml"
     },
     {
@@ -6886,8 +6886,8 @@
       "destination": "qml/end4pc/modules/ii/verticalBar/VerticalBarContent.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b3efc9f6106494dd23800de1f022d4f13e24eb3b2c7c50d31da14a68a66cbbf1",
-      "size": 28257,
+      "sha256": "1669cab1ba1e4abcef93b94d6396fe64d4e3e29cc8423910a294ad0381a3de5e",
+      "size": 28448,
       "source": "qml/end4pc/modules/ii/verticalBar/VerticalBarContent.qml"
     },
     {
@@ -7358,8 +7358,8 @@
       "destination": "qml/end4pc/services/HyprlandData.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "96de426d1bb0b4573a5d86a6198acdb8f59c41077f03714de8113ed01384b60a",
-      "size": 5888,
+      "sha256": "f4b3b7f6952e590b7d7746d99cb113c5d52f02ffc0b4a1157fc9416fd80f92cf",
+      "size": 5895,
       "source": "qml/end4pc/services/HyprlandData.qml"
     },
     {
@@ -7590,8 +7590,8 @@
       "destination": "qml/end4pc/services/SettingsPages.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ff20b5c496e52a23881dffaf122349eeafe63360888db4b475d1064506c3773c",
-      "size": 1680,
+      "sha256": "1f170209c462aa9eb5835c1838aa2fc8141bd954cc3e31696720b44f08e3f2ba",
+      "size": 1352,
       "source": "qml/end4pc/services/SettingsPages.qml"
     },
     {
@@ -7974,8 +7974,8 @@
       "destination": "qml/ryoku/Panels.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "dfeb68d8cc9e963687d6858c17d7d891abecd2a3e89478cdd913442691450a27",
-      "size": 5781,
+      "sha256": "76cd439a1b45da98405331af58e752327aa24af7a2c8e2d59c9f09c5e7f224fe",
+      "size": 6227,
       "source": "qml/ryoku/Panels.qml"
     },
     {
@@ -8392,7 +8392,8 @@
               "kind": "canvas",
               "label": "Visualizer",
               "prefix": "e4pcVisualizer",
-              "sizes": []
+              "sizes": [],
+              "style": "original"
             },
             {
               "face": "modules/ii/background/widgets/images/CustomImage.qml",

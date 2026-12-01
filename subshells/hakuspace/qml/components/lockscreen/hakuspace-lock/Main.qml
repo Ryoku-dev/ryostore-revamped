@@ -17,11 +17,17 @@ FocusScope {
     id: root
     property var screen: null
     property var lock: null
+    // The auth capsule reads keys itself (a key buffer, no TextInput). It takes
+    // them once the capture animation has emitted inputReady, the same terms
+    // LockSurface gives LockAuthPill.interactive; this tells Ryoku's lock so.
+    readonly property bool lockReady: surface.interactive && surface.animationsEnabled
+        && surface.inputReady && surface.previewPhase === ""
     focus: true
     onLockChanged: Services.LockState.api = root.lock
     Component.onCompleted: Services.LockState.api = root.lock
     Component.onDestruction: if (Services.LockState.api === root.lock) Services.LockState.api = null
     Lock.LockSurface {
+        id: surface
         anchors.fill: parent
         interactive: true
         animationsEnabled: root.width > 1 && root.height > 1

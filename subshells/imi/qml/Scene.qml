@@ -6,8 +6,6 @@ import Quickshell
 import shell.services as HostServices
 import "shared/common"
 import "bar/island/core"
-import "extras/sidebarPolicies"
-import "extras/sidebarDashboard"
 import "extras/mediaControls"
 import "extras/bluetoothConnectionPopup"
 import "extras/bluetoothPairing"
@@ -16,7 +14,6 @@ import "extras/alarmRingingPopup"
 import "extras/timerAlertPopup"
 import "extras/screenCorners"
 import "extras/wrappedFrame"
-import "extras/modes"
 import "shared/common/panels/windowSwitcher"
 import "shared/services"
 import "shared"
@@ -34,8 +31,19 @@ Scope {
     }
     Component.onDestruction: Qt.callLater(() => Runtime.subshellUsers--)
 
-    SidebarPolicies {}
-    SidebarDashboard {}
+    // The two sidebars, the modes overlay and the window switcher draw nothing
+    // until asked, and their trees take seconds to compile. They load by URL in
+    // the background once the Scene is up, so the desktop's first frame and
+    // Ryoku's own surfaces never wait for them; their shortcuts and IPC targets
+    // register as soon as each finishes.
+    Loader {
+        asynchronous: true
+        source: "extras/sidebarPolicies/SidebarPolicies.qml"
+    }
+    Loader {
+        asynchronous: true
+        source: "extras/sidebarDashboard/SidebarDashboard.qml"
+    }
 
     // The session screen and the password prompt are separate parts
     // (components/powerMenu/imi-session, components/polkit/imi-polkit), which
@@ -67,9 +75,13 @@ Scope {
     }
     Loader {
         active: Config.options.modes.overlayEnabled
-        sourceComponent: ModesApp {}
+        asynchronous: true
+        source: "extras/modes/ModesApp.qml"
     }
-    WindowSwitcherPanel {}
+    Loader {
+        asynchronous: true
+        source: "shared/common/panels/windowSwitcher/WindowSwitcherPanel.qml"
+    }
     WindowSwitcherPeek {}
     // background.wallpaperPath follows the host Session wallpaper (used by
     // the sidebar banner and search previews).

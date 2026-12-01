@@ -136,7 +136,7 @@
       "downloadPaused": true,
       "id": "end-4-pc",
       "manifest": "manifest.json",
-      "manifestSha256": "f12da10af946e84237fee8a745a2631366b384c11b576aba69f26ac1366487e2",
+      "manifestSha256": "2e1aa7eddc0853c0fdd04ef54e9f1056814e0b67d7748a9470970d2231a5f3cd",
       "metadata": {
         "standaloneBar": true
       },
@@ -233,7 +233,7 @@
       "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "741e7a25934d4c19c7394bf9fbdd717be2d83c71c1d4ec9fb1514d73eda2b676",
+      "manifestSha256": "2f8ddf9965997d98e9d02e54ff860adbc75975bab2b8ebb35b2596f1847797e8",
       "metadata": {
         "standaloneBar": true
       },
@@ -301,7 +301,7 @@
       "downloadPaused": true,
       "id": "hakuspace",
       "manifest": "manifest.json",
-      "manifestSha256": "629ee2c2d4d34068ad44549bac07891a728841f038e4c1f895229d769c4b152b",
+      "manifestSha256": "47ce82e0f953a45db681d8977f160a73b76c98c8e51877cdb78e2d61f3d1a4be",
       "metadata": {
         "standaloneBar": true
       },
@@ -382,7 +382,7 @@
       "downloadPaused": true,
       "id": "ii-p3drovfx",
       "manifest": "manifest.json",
-      "manifestSha256": "ef9389bd36cd7a5d67cc736648531595cb013ed0b78f6c13fdfc7a110335214d",
+      "manifestSha256": "84513206a1c703cd115af79390f328b1fd3d07cfcf4a4853514189971454c1c5",
       "metadata": {
         "standaloneBar": true
       },
@@ -546,11 +546,11 @@
       "accent": "#9ecaff",
       "author": "dodo986",
       "description": "A full-desktop Material 3 shell: island bar with edit mode, dynamic island, sidebars, on-screen display, notification banners, session screen and vertical bar. Its dock, notification card, volume and brightness pill, password prompt and session screen are each selectable on their own. Colors from the shell matugen palette, compositor state through the host facade.",
-      "downloadPauseReason": "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance.",
+      "downloadPauseReason": "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance. Its bar still holds the shell for about 10 s after first paint while bar/Main.qml builds.",
       "downloadPaused": true,
       "id": "imi",
       "manifest": "manifest.json",
-      "manifestSha256": "b222428fd9f73fca25b851e033d33400500713d24cdf90d2aef28f6fb2e4b380",
+      "manifestSha256": "6a100192695f7a83b6f065e269b95eb1956d0c691879b0f0abddd36688fcb370",
       "metadata": {
         "standaloneBar": true
       },
@@ -612,7 +612,7 @@
       "downloadPaused": true,
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "577e79e721ceeea2e3cfc259c7407e484c9b40acb46acc58fdc5fb16b15d2c37",
+      "manifestSha256": "289d0ed26f5466efe68a82e4593347ed674478defc3b5311e334ecb7388984dd",
       "metadata": {
         "standaloneBar": true
       },
@@ -831,7 +831,7 @@
       "downloadPaused": true,
       "id": "minflair",
       "manifest": "manifest.json",
-      "manifestSha256": "8123aed2bc0b101d15a491a228e26a532e8e09f67f01cd5a33f947515ce3c345",
+      "manifestSha256": "6c3ace99db9df68242be67ccf2972ceb31a7a30074850038965e3ce446a6bcca",
       "metadata": {
         "standaloneBar": true
       },
@@ -914,7 +914,7 @@
       "downloadPaused": true,
       "id": "nomarchy",
       "manifest": "manifest.json",
-      "manifestSha256": "6cc20f67a848ee6a3947ec11d7d442b82829265d56b74608579ab3a2ddbccb71",
+      "manifestSha256": "56b5b736787a71071a2f335c1a5319124ac955d99e9fecf743a6a6ba8af08803",
       "metadata": {
         "standaloneBar": true
       },
@@ -1032,7 +1032,7 @@
       "downloadPaused": true,
       "id": "oxta",
       "manifest": "manifest.json",
-      "manifestSha256": "9b7b145511768be022aee6ac9cea9c0d222289d352da97a5c2135154984472a0",
+      "manifestSha256": "f299566664c545b3ccd20200c35cf2e07cb5a870f2699c9e446d09b7557115a1",
       "metadata": {
         "standaloneBar": true
       },
@@ -1125,7 +1125,7 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "69a1f58abd0927d61de9adb878f2b2df58299f55285f1937a3546f9e667e25b1",
+      "manifestSha256": "d21ee9ddaa74ad22279b72e93634a466eca46d78b50eeb21ec6b33f8ba0db907",
       "metadata": {
         "standaloneBar": true
       },
@@ -1283,7 +1283,7 @@
       "downloadPaused": true,
       "id": "qsbar",
       "manifest": "manifest.json",
-      "manifestSha256": "721c7e14cd57fd4a515f602d9dee41119e40e72c16fb6273749b5539c8c2264b",
+      "manifestSha256": "e4b0752c6e33a0ccd3f79db4b352429a820ea3cd7ae1f08f6e6960aaf87e554a",
       "metadata": {
         "standaloneBar": true
       },
@@ -1325,7 +1325,7 @@
       "downloadPaused": true,
       "id": "ricelin",
       "manifest": "manifest.json",
-      "manifestSha256": "7f78d908ea31c7866b8397206ccff52067ef4d79b5f3992a686d6cd52017a1de",
+      "manifestSha256": "67910a7511d33ee63191955d0946da6559a8c7ad933de1e64adf33b6bb910ef1",
       "metadata": {
         "standaloneBar": true
       },
@@ -1431,7 +1431,7 @@
       "downloadPaused": true,
       "id": "tansu",
       "manifest": "manifest.json",
-      "manifestSha256": "b8f71a7ff7be1f1016055d63317d0abe35075f066166511ac60f7bd9b54111d5",
+      "manifestSha256": "fe0629b7da6ba8cff6c3fed30d5d05f0275e2319357aacc84a660b7c13047590",
       "metadata": {
         "standaloneBar": true
       },

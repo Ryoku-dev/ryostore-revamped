@@ -2061,7 +2061,7 @@ Singleton {
 
 
     IpcHandler {
-        target: "osd"
+        target: "imi-osd"
 
         function trigger(): void {
             root.osdCurrentIndicator = "volume";
@@ -2089,7 +2089,7 @@ Singleton {
         // An on/off pill for things the shell cannot see by itself (a touchpad toggle
         // script, a vendor hotkey daemon). `state` is "on", "off" or "" for a plain notice;
         // `icon` is a Material Symbols name.
-        //   qs -c ii ipc call osd pill touch_app "Touchpad enabled" on
+        //   qs -c ii ipc call imi-osd pill touch_app "Touchpad enabled" on
         function pill(icon: string, label: string, state: string): void {
             root.osdPillRequested(icon, label, state);
         }

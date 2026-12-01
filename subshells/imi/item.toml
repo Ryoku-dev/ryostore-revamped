@@ -14,7 +14,7 @@ preview = "preview.webp"
 official = true
 screenshots = ["screenshots/subshell/desktop.webp", "screenshots/subshell/dashboard.webp", "screenshots/subshell/session.webp", "screenshots/subshell/settings.webp"]
 downloadPaused = true
-downloadPauseReason = "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance."
+downloadPauseReason = "Hyperion v2 appearance audit awaits version-matched resource measurements and owner acceptance. Its bar still holds the shell for about 10 s after first paint while bar/Main.qml builds."
 
 [requires]
 windowManager = "hyprland"

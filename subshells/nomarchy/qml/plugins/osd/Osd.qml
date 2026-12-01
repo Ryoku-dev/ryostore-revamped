@@ -113,7 +113,7 @@ Item {
   }
 
   ShellIpc {
-    target: "osd"
+    target: "nomarchy-osd"
     function show(payloadJson: string): string {
       root.open(payloadJson)
       return "ok"

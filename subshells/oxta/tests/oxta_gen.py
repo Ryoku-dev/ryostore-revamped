@@ -128,7 +128,7 @@ import "../modules/services" as Services
 Singleton {{
     id: root
 
-    readonly property string prefix: "{PREFIX}"
+    readonly property string settingsPrefix: "{PREFIX}"
     property string version: "0.0.0"
 
     FileView {{
@@ -168,7 +168,7 @@ Singleton {{
 
     // The stored value of a key, when it has the default's type.
     function storedValue(path, fallback) {{
-        const value = RyokuUi.ShellSettings.get(root.prefix + "." + path, undefined);
+        const value = RyokuUi.ShellSettings.get(root.settingsPrefix + "." + path, undefined);
         if (value === undefined || value === null)
             return fallback;
         if (Array.isArray(fallback))
@@ -206,9 +206,9 @@ Singleton {{
         if (root.syncing || root.pauseAutoSave || !root.ready || root.lockProcess)
             return;
         const plain = value !== null && typeof value === "object" ? JSON.parse(JSON.stringify(value)) : value;
-        if (root.same(RyokuUi.ShellSettings.get(root.prefix + "." + path, undefined), plain))
+        if (root.same(RyokuUi.ShellSettings.get(root.settingsPrefix + "." + path, undefined), plain))
             return;
-        RyokuUi.ShellSettings.patch(root.prefix + "." + path, plain);
+        RyokuUi.ShellSettings.patch(root.settingsPrefix + "." + path, plain);
     }}
 
     // Write every key of a domain that differs from shell.json (in-place list edits).
@@ -325,8 +325,22 @@ def qmldirs() -> dict[Path, str]:
     return out
 
 
+ROOT_MEMBER = re.compile(r"^    (?:readonly\s+)?property\s+\S+\s+([A-Za-z_][A-Za-z0-9_]*)\s*:", re.MULTILINE)
+
+
+def unique_members(text: str) -> str:
+    """Upstream domains become root properties beside the bridge's own; a domain
+    named like one of them (upstream has `prefix`) would not load."""
+    seen, clashes = set(), set()
+    for name in ROOT_MEMBER.findall(text):
+        (clashes if name in seen else seen).add(name)
+    if clashes:
+        raise SystemExit("Config.qml would declare these properties twice: " + ", ".join(sorted(clashes)))
+    return text
+
+
 def outputs() -> dict[Path, str]:
-    files = {CONFIG: config_qml()}
+    files = {CONFIG: unique_members(config_qml())}
     files.update(qmldirs())
     return files
 

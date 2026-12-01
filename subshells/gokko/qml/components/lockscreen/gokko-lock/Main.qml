@@ -15,6 +15,11 @@ Item {
     readonly property string home: Quickshell.env("HOME") || ""
     readonly property string stateHome: Quickshell.env("XDG_STATE_HOME") || (entry.home + "/.local/state")
 
+    // MacLock's LockScreen reads the keys itself (its own key buffer into
+    // `lockState.pass`, no TextInput). Ready while it is the focus item here,
+    // so this surface's keys reach it.
+    readonly property bool lockReady: macLock.focus
+
     anchors.fill: parent
 
     FontLoader { source: Qt.resolvedUrl("../../../maclock/fonts/OpenRunde-Regular.otf") }
@@ -127,6 +132,7 @@ Item {
     }
 
     LockScreen {
+        id: macLock
         anchors.fill: parent
         st: lockState
         isPrimary: !entry.screen || Quickshell.screens.length === 0 || entry.screen === Quickshell.screens[0]

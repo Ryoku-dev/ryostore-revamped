@@ -6592,7 +6592,7 @@ Singleton {
                     property bool microphone: true
                     property bool capsLock: true
                     property bool numLock: true
-                    // Pills sent by scripts: `qs -c ii ipc call osd pill <icon> <label> <on|off|"">`
+                    // Pills sent by scripts: `qs -c ii ipc call imi-osd pill <icon> <label> <on|off|"">`
                     property bool pills: true
                 }
 

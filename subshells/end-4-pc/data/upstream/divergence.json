@@ -774,7 +774,7 @@
     },
     "qml/end4pc/modules/common/widgets/CustomIcon.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": 7,
       "upstream": "modules/common/widgets/CustomIcon.qml"
     },
     "qml/end4pc/modules/common/widgets/DashboardCard.qml": {
@@ -1227,7 +1227,8 @@
       "upstream": "modules/common/widgets/StyledToolTipContent.qml"
     },
     "qml/end4pc/modules/common/widgets/ThumbnailImage.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 2,
       "upstream": "modules/common/widgets/ThumbnailImage.qml"
     },
     "qml/end4pc/modules/common/widgets/TitleScanLine.qml": {
@@ -1715,7 +1716,8 @@
       "upstream": "modules/ii/bar/Bar.qml"
     },
     "qml/end4pc/modules/ii/bar/BarContent.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 19,
       "upstream": "modules/ii/bar/BarContent.qml"
     },
     "qml/end4pc/modules/ii/bar/BarGroup.qml": {
@@ -2798,7 +2800,8 @@
       "upstream": "modules/ii/verticalBar/VerticalBar.qml"
     },
     "qml/end4pc/modules/ii/verticalBar/VerticalBarContent.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 13,
       "upstream": "modules/ii/verticalBar/VerticalBarContent.qml"
     },
     "qml/end4pc/modules/ii/verticalBar/qmldir": {
@@ -3123,7 +3126,8 @@
       "class": "adapter"
     },
     "qml/end4pc/services/SettingsPages.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 4,
       "upstream": "services/SettingsPages.qml"
     },
     "qml/end4pc/services/SettingsQuickControls.qml": {
@@ -3312,7 +3316,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 281,
+  "patchedLines": 323,
   "revisions": {
     "pctrade/end4-pC": "fdbcc083bc524ee8ec14251916740892ec7676c5"
   },
@@ -3320,8 +3324,8 @@
   "summary": {
     "adapter": 123,
     "identical": 165,
-    "patched": 29,
+    "patched": 33,
     "ryoku-only": 52,
-    "transformed-only": 494
+    "transformed-only": 490
   }
 }

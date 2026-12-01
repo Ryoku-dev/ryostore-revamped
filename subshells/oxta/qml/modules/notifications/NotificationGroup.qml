@@ -8,8 +8,6 @@ import "../theme"
 import "../components"
 import "../services"
 import "../../config"
-import "./NotificationAnimation.qml"
-import "./NotificationDelegate.qml"
 import "./notification_utils.js" as NotificationUtils
 
 Item {

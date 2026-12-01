@@ -41,6 +41,17 @@ Rules `tools/build.py` enforces:
 
 The scan reads the import lines at the top of each `.qml` file and every line of `.js`, `.mjs` and `qmldir` files. Runtime strings such as `"file://" + path` are not checked.
 
+### Relative imports inside a module
+
+While an item is in use, each root in `[shell] modules` is reached through a link: `$XDG_STATE_HOME/ryoku/store/qml/<module>` points at the item's `qml/<module>/`, and that folder is on the QML import path. QML resolves a relative import against the path it loaded the file from, which for a file reached by module URI is the link, not the item's real folder. A relative import that stays inside the module folder works. One that climbs out of it lands in `store/qml/`, where only the item's linked modules exist: `import "../services"` in `qml/nomarchy/Runtime.qml` looks for `store/qml/services`, and `import "../../macshell"` in `qml/gokko/runtime/Runtime.qml` looks for `store/qml/macshell`. The file then fails to load at runtime (`"../services": no such directory`) while the build stays green.
+
+So for every folder a module file reaches with `..`, either:
+
+- make it a module: give it a `qmldir`, list it in `[shell] modules`, and keep the relative import (`store/qml/services` then exists next to `store/qml/nomarchy`); or
+- import it by URI instead: move the folder under a listed module root (`qml/nomarchy/services/` with its own `qmldir`) and `import nomarchy.services`.
+
+Files the shell loads by path (a bar or component entry) resolve against the item's real folder, so the same relative import can work from an entry file and break from a file reached through a module. Test the item installed and switched to, with its modules linked, not only by loading the entry file.
+
 `shell.services` also exports the JavaScript libraries `Screens`, `Calendar` and `WeatherFormat`.
 
 ## Surfaces an item owns
@@ -153,7 +164,7 @@ Shapes are in [items.md](items.md#data-kinds); the manifest carries each file's 
 
 ### Desktop widgets
 
-`[[provides.desktopWidgets]]`. `roster` is a JSON array of records with `id`, `prefix`, `label`, `kind` and `sizes`, plus optional `icon` and `gloss`; `tools/build.py` embeds it in the manifest. Ryoku instantiates `widget` once per record. Its root declares:
+`[[provides.desktopWidgets]]`. `roster` is a JSON array of records with `id`, `prefix`, `label`, `kind` and `sizes`, plus optional `icon`, `gloss` and `style`; `tools/build.py` embeds it in the manifest. `style` is `"ryoku"` or `"original"`: the look the widget starts in until the user picks one, which they can still change in its inspector or menu. It defaults to `"ryoku"`; set `"original"` for a face that reads best in its upstream look. Ryoku instantiates `widget` once per record. Its root declares:
 
 | Property | Meaning |
 |---|---|
@@ -162,10 +173,10 @@ Shapes are in [items.md](items.md#data-kinds); the manifest carries each file's 
 | `real scaleCfg`, `real radiusCfg` | size scale and corner radius |
 | `string sizeCfg` | `<prefix>Size`, else the record's first `sizes` entry |
 | `string inkColorA` | ink colour |
-| `bool ryokuStyle` | `<prefix>Style` is `"ryoku"` (the default) |
+| `bool ryokuStyle` | `<prefix>Style` is `"ryoku"`; unset, it follows the record's `style` (`"ryoku"` when absent) |
 | `var optionOverrides` | parsed `<prefix>Opts` |
 
-Its `implicitWidth` and `implicitHeight` size the slot. A widget loads only while its `<prefix>Enabled` key is on and the item is unpacked. Option pages live in `options` as `<Prefix>Options.qml` (prefix with its first letter capitalised); their roots declare `property string widget` and `property var config`, and sections are `MenuSection` items with `ryoSection: true`. Widget code reads keys with `config.get(key, config.writeMonitor)` and writes them with `config.set`, `config.setMany` or `config.setLive`, never `config[key]`.
+Its `implicitWidth` and `implicitHeight` size the slot. A widget that hides itself at times (a focus mode, say) declares `readonly property bool slotHidden`: while it is true Ryoku fades the whole slot out, plate, shadow and grip included, and fades it back when it turns false. The slot stays in place while the desktop is being edited, so the user can still arrange it. A widget loads only while its `<prefix>Enabled` key is on and the item is unpacked. Option pages live in `options` as `<Prefix>Options.qml` (prefix with its first letter capitalised); their roots declare `property string widget` and `property var config`, and sections are `MenuSection` items with `ryoSection: true`. Widget code reads keys with `config.get(key, config.writeMonitor)` and writes them with `config.set`, `config.setMany` or `config.setLive`, never `config[key]`.
 
 Every widget prefix is unique across the whole store; start it with the item id (`irisClock`, `pythonCpu`). Ryoku's own widget prefixes stay reserved: `clock`, `calendar`, `music`, `aio`, `stats`, `weather`, `notes`, `dayprogress`, `shape` and `visualizer`. Prefixes starting with `ii` belong to the `ii-p3drovfx` item. `tools/build.py` enforces all three rules from `tools/platform.json` `widgetPrefixes`.
 

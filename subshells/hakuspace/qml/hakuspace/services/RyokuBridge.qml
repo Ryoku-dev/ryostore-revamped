@@ -41,21 +41,23 @@ QtObject {
         return true
     }
 
-    property string launcherVariant: ""
+    // Read on first use, not later: the first Super+Space builds the bridge and
+    // asks routeUnless at once, so the variant binds to text(), which
+    // blockLoading makes wait for the file the first time it is read.
+    readonly property string launcherVariant: {
+        try {
+            var value = JSON.parse(launcherConfig.text() || "{}")
+            return value && typeof value.variant === "string" ? value.variant : ""
+        } catch (error) {
+            return ""
+        }
+    }
     property FileView launcherConfig: FileView {
         path: (Quickshell.env("XDG_CONFIG_HOME") || (Env.home + "/.config")) + "/ryoku/launcher.json"
+        blockLoading: true
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
-        onLoaded: {
-            try {
-                var value = JSON.parse(text() || "{}")
-                root.launcherVariant = value && typeof value.variant === "string" ? value.variant : ""
-            } catch (error) {
-                root.launcherVariant = ""
-            }
-        }
-        onLoadFailed: root.launcherVariant = ""
     }
 
     // HakuSpace's floating utilities (temp note, task manager, tray and app

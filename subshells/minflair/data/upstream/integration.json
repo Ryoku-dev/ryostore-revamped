@@ -166,6 +166,10 @@
     {
       "target": "qml/**/qmldir",
       "reason": "Ryoku adapter: upstream relies on Quickshell's implicit qs modules; relative imports need a qmldir per folder to declare singletons."
+    },
+    {
+      "target": "qml/Core/Windows/OverlayStyles/FloatingOverlayStyle.qml",
+      "reason": "Ryoku adapter: upstream's floating overlay style from fb80e9a, removed upstream in 0529875 while OverlayWindow still selects it; the parts Ryoku offers beside another bar open in it."
     }
   ],
   "identityExclusions": {

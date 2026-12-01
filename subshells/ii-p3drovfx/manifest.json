@@ -14,8 +14,8 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "755c20c197fce6eb7683c4f7925663accdf99c08f9d6c703ebbff3431badb431",
-      "size": 4000,
+      "sha256": "21cc700a73330c400e2941b76277af060d326b7f1d54debb181e2c621b8505df",
+      "size": 4616,
       "source": "NOTICE"
     },
     {
@@ -30,8 +30,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "87f8f26e03c19f7415269484abbff8313043cfab8e101ea23ea19a96b267a6ed",
-      "size": 119930,
+      "sha256": "501ce29ded4e1afbe9d9750b1ec42e028aaff9108e5f5d4a7b093f0c1b08afb7",
+      "size": 120258,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -1166,8 +1166,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "8f2aeb8a08943728678a85fb7a1af9a685958be78e8f8a6ae4cc13f4d5474856",
-      "size": 269080,
+      "sha256": "afc921b63efdc71d17df7790db25809d29151e18697de355d5944c01dc6a374b",
+      "size": 269941,
       "source": "data/keybindings.json"
     },
     {
@@ -2054,8 +2054,8 @@
       "destination": "data/settings/ii-p3drovfx-set-osd.json",
       "install": true,
       "mode": "0644",
-      "sha256": "7d9797eb0f41693dc610a41e038b55914be2e68efbd7aa23c57abc7b7d60e3f2",
-      "size": 6127,
+      "sha256": "2fc5e9c53f3bb4c6308a2f5e5ee0de02af4a5b390c2421ecb9a352beb030e1b4",
+      "size": 6142,
       "source": "data/settings/ii-p3drovfx-set-osd.json"
     },
     {
@@ -2118,8 +2118,8 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "caebf61d690cdc5e9ec5268bf245fabe54ab143b49a4cd9df558b4b96c57724f",
-      "size": 24939,
+      "sha256": "3f9163805a0a2bd4070558a6e215f297ee2c26f1c7bcb280c05b285075ae1ba6",
+      "size": 24941,
       "source": "data/upstream/integration.json"
     },
     {
@@ -2158,8 +2158,8 @@
       "destination": "qml/GlobalStates.qml",
       "install": true,
       "mode": "0755",
-      "sha256": "9cedc333f99a1e1d238ed198508d7fb54e612270981cfef0ca86b32fd389ae6c",
-      "size": 179697,
+      "sha256": "5da0e1644f8da58ff70a653de527c18d90a1970df40d1de2f7a7a95329728a80",
+      "size": 179709,
       "source": "qml/GlobalStates.qml"
     },
     {
@@ -5398,8 +5398,8 @@
       "destination": "qml/components/notification/ii-p3drovfx-notification/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8bf8bbce3981b984813e911426775d2b1c9875d8a9b54f384aaa495b0e0d9508",
-      "size": 1410,
+      "sha256": "0c12526e1149af49606410df80265a5f625b29a2680994237da39f469b8c3737",
+      "size": 2449,
       "source": "qml/components/notification/ii-p3drovfx-notification/Main.qml"
     },
     {
@@ -5526,8 +5526,8 @@
       "destination": "qml/modules/common/Appearance.qml",
       "install": true,
       "mode": "0755",
-      "sha256": "961f217a3ebdb23b65ecadad52c75de515545a55f42d235b457e8f2250d6d276",
-      "size": 68525,
+      "sha256": "0b1506a1870847569ff95ac4ba53b5379bfe007a8700ab94d5f9aca373999ffd",
+      "size": 68897,
       "source": "qml/modules/common/Appearance.qml"
     },
     {
@@ -6470,8 +6470,8 @@
       "destination": "qml/modules/common/models/hyprland/HyprlandConfigOption.qml",
       "install": true,
       "mode": "0755",
-      "sha256": "2f21e5e87fa5943e59a7f9a710fa82719137c364d8507f82e8533425f16b8c04",
-      "size": 1784,
+      "sha256": "94b655c734ccee7d36ddc6a005bc4a0833a277c9eddd2dabe035c8bf4e2c8f7d",
+      "size": 1872,
       "source": "qml/modules/common/models/hyprland/HyprlandConfigOption.qml"
     },
     {
@@ -10782,8 +10782,8 @@
       "destination": "qml/modules/ii/background/shortcuts/DesktopShortcuts.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "728a357f478ddc4e45671161c59dec3c95259d2f31a675ec4a9bbf1c295f68f2",
-      "size": 80915,
+      "sha256": "ce31896574e5b7cc78fe2110ee5f030088f99d1c07fdc387e5fe9b8cffb547ef",
+      "size": 80927,
       "source": "qml/modules/ii/background/shortcuts/DesktopShortcuts.qml"
     },
     {
@@ -23886,8 +23886,8 @@
       "destination": "qml/modules/settings/configs/overlays/OsdConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3756ca1b0325586702a17c2920e8ca1e217548ca4ebc9889fc75ae088cbc9902",
-      "size": 11580,
+      "sha256": "dbb418a795b7c4e1e0b4edb15eb511dcfc1d29f0f4a2a5fc958ce7e52f983742",
+      "size": 11595,
       "source": "qml/modules/settings/configs/overlays/OsdConfig.qml"
     },
     {
@@ -25966,8 +25966,8 @@
       "destination": "qml/modules/settings/configs/widgets/OsdPreviewCard.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6ac900bcec91f2bb4dcd380818d5bc5988d3e50274d473179ec1958bdb9d3dbd",
-      "size": 13796,
+      "sha256": "3383c62feea50c4d29023ddea9290c18eacd8eefa35acf9869c3d52cede6169b",
+      "size": 13811,
       "source": "qml/modules/settings/configs/widgets/OsdPreviewCard.qml"
     },
     {
@@ -27574,8 +27574,8 @@
       "destination": "qml/ryoku/PanelHost.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "61a1904b88ce81160520728976b67e018d031224eb597265f000490953be29ce",
-      "size": 4609,
+      "sha256": "dee81c0aa1e320df1bb53993cb99e9c6a65bb79569047f6a5a1e360fdc1600e4",
+      "size": 4856,
       "source": "qml/ryoku/PanelHost.qml"
     },
     {
@@ -28254,8 +28254,8 @@
       "destination": "qml/services/HyprlandData.qml",
       "install": true,
       "mode": "0755",
-      "sha256": "f8178a70be7a42c2622e329c639f50f5fb3b1b3c66c04c4975564f862c068842",
-      "size": 22154,
+      "sha256": "f7565ef4b0c132973eb481dd84e822da3778fb0cbe12faa462b4817985f3156d",
+      "size": 22513,
       "source": "qml/services/HyprlandData.qml"
     },
     {
@@ -28374,8 +28374,8 @@
       "destination": "qml/services/KdeConnectService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bf73d24b148bb3ae646c931b8afdec413f8825e00f0a20a7ef2e1a62680baf81",
-      "size": 134297,
+      "sha256": "dc7f9f119f682c6591b5ec4c04336c0380020e4a905284936afa62735f61882c",
+      "size": 134309,
       "source": "qml/services/KdeConnectService.qml"
     },
     {
@@ -28662,8 +28662,8 @@
       "destination": "qml/services/PhoneAlarmService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "581921d5953cb4955ce108dc5e74ae633c2855de8ced5139d4dfb98e3d5a8a5e",
-      "size": 9767,
+      "sha256": "1bab776d4cae0100d664658c06cdc1b84d1684638f736c36cdca57c2f3e8c7af",
+      "size": 9779,
       "source": "qml/services/PhoneAlarmService.qml"
     },
     {
@@ -28678,8 +28678,8 @@
       "destination": "qml/services/PhoneCallService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "dafabaaa69c71ab72ae486e67aa1b0ef66e36c4fcf01983172280f211db3636e",
-      "size": 15975,
+      "sha256": "3639fd3b4a5930a2b0606465fc04fa53b57cafd32e44f5c1d84bab85e78ff05a",
+      "size": 15987,
       "source": "qml/services/PhoneCallService.qml"
     },
     {
@@ -29214,8 +29214,8 @@
       "destination": "qml/services/Wallpapers.qml",
       "install": true,
       "mode": "0755",
-      "sha256": "0ae9f7e3818d8574cdc194302a24049864f085f4b1e2da60990dbb0c8b68b159",
-      "size": 32613,
+      "sha256": "5871ec4382cc09124585208623fa5483820f4eae7e9c03f57efcec9593da1083",
+      "size": 32625,
       "source": "qml/services/Wallpapers.qml"
     },
     {
@@ -30155,6 +30155,294 @@
       "source": "qml/services/modes/ModeWatcher.qml"
     },
     {
+      "destination": "qml/services/modes/conditions/AlarmCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05bf28fc854a1f745e826fad0d93d403c72159705cfb31e979adfb1931241487",
+      "size": 977,
+      "source": "qml/services/modes/conditions/AlarmCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/AlarmSoonCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "336dbe59d7e7f4f12dc0d1eb2d89bc4359635aa1d9b82a40c30e9c3a148f3e79",
+      "size": 1561,
+      "source": "qml/services/modes/conditions/AlarmSoonCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/AppCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6577aaf9a1bb828a257bbbcfea5f9d7007ea2c7656223c416a222f93804306a6",
+      "size": 2204,
+      "source": "qml/services/modes/conditions/AppCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/AudioDeviceCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "559ab9d6eaf48d58c909563152865b394ed1376f0a7df048f470fdf08c971a98",
+      "size": 1108,
+      "source": "qml/services/modes/conditions/AudioDeviceCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/BatteryCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6822db943ebf0743454f84d81d8e4e15719d8e078bebad3076daffb86627cd9b",
+      "size": 1517,
+      "source": "qml/services/modes/conditions/BatteryCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/BedtimeCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "322688123170ed15ee9b3e75ebe740086fa2691761a062d13e92974cf56ff25c",
+      "size": 472,
+      "source": "qml/services/modes/conditions/BedtimeCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/BluetoothCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "efb7e77ffefb361c2cde74e862e8ec306112c354b853d9d536e680220a33e0d6",
+      "size": 849,
+      "source": "qml/services/modes/conditions/BluetoothCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/CalendarCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5ff8dbb4af3a2875619d6790e964fea73b7b21fcde372a949bf6175b0e7fadda",
+      "size": 1077,
+      "source": "qml/services/modes/conditions/CalendarCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/DeviceInUseCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "31daab6cd4766deb6600443c69dc34630f6f9f412513b180da0d514cb9e9c356",
+      "size": 1488,
+      "source": "qml/services/modes/conditions/DeviceInUseCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/DiscordVoiceCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c12e08ff5ee74dc4e501fd9fd1c33629aef8c7be6ebaf6ae37aed4195f6b722",
+      "size": 305,
+      "source": "qml/services/modes/conditions/DiscordVoiceCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/FullscreenCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fe3a6aaf010aa5f14cabf9c0c2c637ea2520b8c2d507e2e1b1bedcbe48f64900",
+      "size": 384,
+      "source": "qml/services/modes/conditions/FullscreenCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/GameCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ccdb77d92fde9338f9d7ec02262a7998ebafe1c4ecbaa046f4deb5e777598295",
+      "size": 2234,
+      "source": "qml/services/modes/conditions/GameCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/IdleCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aa7deea3294da56655ed8011154649ef14f9dd5e0b372e60ac5f3bc53d263247",
+      "size": 714,
+      "source": "qml/services/modes/conditions/IdleCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/KeyboardLayoutCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2fd6645aa719922e77d200b8842eec52c7c393ec34262ed190fd26f372c28a0b",
+      "size": 445,
+      "source": "qml/services/modes/conditions/KeyboardLayoutCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/LidCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "44c656fe00f63d005149525531459f0dbb67fd18529ccf352865522eeabd5a70",
+      "size": 2285,
+      "source": "qml/services/modes/conditions/LidCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/LockedCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b387aeeefaf5a85f15dcb883c45e58a2958ab5401207f332c9dc93927d59a468",
+      "size": 346,
+      "source": "qml/services/modes/conditions/LockedCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/MediaCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2a6242ab52114e00e2c6d195c12a7b8410f9cfcfa273d063b1eba36f588c8d94",
+      "size": 1590,
+      "source": "qml/services/modes/conditions/MediaCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/ModeActiveCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4267e39380a5657b0c2de88ae2269145b740096983a895dfbc20353af75dc0dc",
+      "size": 387,
+      "source": "qml/services/modes/conditions/ModeActiveCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/MonitorsCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b97c7c9d112167aa8d69d62fcce1f181feb0d6c55ac107bb13edd4587ea5451e",
+      "size": 985,
+      "source": "qml/services/modes/conditions/MonitorsCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/NotificationCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5d1a9c785d60aea45f6610936b411478df87a95eee30a2a7e9ae859d3fb08b88",
+      "size": 1205,
+      "source": "qml/services/modes/conditions/NotificationCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/PhoneAlarmCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0e60fbc020f9e4c27e54d59dffd831d5f3cbc9789016010e6c1db8ca5475cc76",
+      "size": 483,
+      "source": "qml/services/modes/conditions/PhoneAlarmCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/PhoneCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2e53afcb64fb8515324d5527ed11c65741a62808c13ceb0a7386297848eb9c4a",
+      "size": 2946,
+      "source": "qml/services/modes/conditions/PhoneCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/PomodoroCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5f96b17c1e2a85a4c92ac4576aabedf27f277fcf0124de1f2d6bfa3351d1128d",
+      "size": 613,
+      "source": "qml/services/modes/conditions/PomodoroCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/PomodoroLapCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "49a82adf99b1689fe0df4e55b65649df20e6031e14ff7a54481670b01bde2a63",
+      "size": 752,
+      "source": "qml/services/modes/conditions/PomodoroLapCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/ResourceCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4b11b27d61a3b7173ef9be1e5b498be4969ea566eb01f11a83d859b0d10d6cea",
+      "size": 3145,
+      "source": "qml/services/modes/conditions/ResourceCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/ScheduleCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ad679d22eddc2245d41918a1df589189c39bba1219891acfc3d232a0b765b3c",
+      "size": 1099,
+      "source": "qml/services/modes/conditions/ScheduleCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/ShortcutCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e5534348a372dd022e36cc8401934b6cd96f71d5dd1fda256501cfaeb041c8f",
+      "size": 671,
+      "source": "qml/services/modes/conditions/ShortcutCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/TimerDoneCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "151221bc337a81c2b78df1a6c8921e893c43d9998f63dfe752355047bace2a6a",
+      "size": 335,
+      "source": "qml/services/modes/conditions/TimerDoneCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/UpdatesCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "601f86a43202480c7de94a3cf9c86ac235c9e6751f96e074a70601393ce9b954",
+      "size": 462,
+      "source": "qml/services/modes/conditions/UpdatesCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/VitalsEnergyCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2134b355a39868f1661c1a8809f702ef06a2368b93522bfb5613bf30c3f746f7",
+      "size": 893,
+      "source": "qml/services/modes/conditions/VitalsEnergyCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/VitalsSleepCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7fe1efeffbb71248b0f60c39990a36512b58473bb61c559e73b2266d66183738",
+      "size": 1344,
+      "source": "qml/services/modes/conditions/VitalsSleepCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/VitalsStepGoalCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "73d3c392854879945f437f6346c33433c0903ec6ef770dd610a049b0f025d3b6",
+      "size": 1316,
+      "source": "qml/services/modes/conditions/VitalsStepGoalCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/VpnCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "45676a3436e8a94e6ba769f8d3b440aba5101a318c194d9f8b4bf913fa80b21e",
+      "size": 837,
+      "source": "qml/services/modes/conditions/VpnCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/WeatherCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "65075ba79631290579dbcbd6fe4ba79ffaeaf80cb3ee49d248a900167513bab2",
+      "size": 1464,
+      "source": "qml/services/modes/conditions/WeatherCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/WifiCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "409a02e53272804e09fa3d08a23b3f37117fa29ded9a73f482873be70968b6d2",
+      "size": 1077,
+      "source": "qml/services/modes/conditions/WifiCondition.qml"
+    },
+    {
+      "destination": "qml/services/modes/conditions/WorkspaceCondition.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "67b6d9a9b91dbebc505a720e6370b2eac41326cd392d74eb91270e2026b3d2a5",
+      "size": 1367,
+      "source": "qml/services/modes/conditions/WorkspaceCondition.qml"
+    },
+    {
       "destination": "qml/services/modes/qmldir",
       "install": true,
       "mode": "0644",
@@ -30334,8 +30622,8 @@
       "destination": "qml/widgets/Widget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6f3ec3475adf5201ce2a292a8b146592f467b92abff8a74dae8aa57021a34f11",
-      "size": 4247,
+      "sha256": "94d615bd6db4186d737cc182ac098e189e5ab3cf6f214700d167dfae159bad9d",
+      "size": 4742,
       "source": "qml/widgets/Widget.qml"
     },
     {
@@ -40737,7 +41025,7 @@
                   {
                     "control": "toggle",
                     "default": true,
-                    "detail": "Pills sent by scripts: `qs -c ii ipc call osd pill <icon> <label> <on|off|\"\">`",
+                    "detail": "Pills sent by scripts: `qs -c shell ipc call ii-p3drovfx-osd pill <icon> <label> <on|off|\"\">`",
                     "id": "osd-indicators-pills",
                     "key": "osd.indicators.pills",
                     "label": "Pills",

@@ -8,13 +8,14 @@ Item {
     readonly property bool shown: !!Runtime.bar && Runtime.bar.hostPop === "spot"
 
     function show(mon) {
-        if (Runtime.bar)
-            Runtime.bar.spotOpen("clip");
+        Runtime.withBar("clipboard", bar => bar.spotOpen("clip"));
     }
 
     function hide() {
-        if (Runtime.bar && clipboard.shown)
-            Runtime.bar.spotOpen("home");
+        Runtime.withBar("clipboard", bar => {
+            if (bar.hostPop === "spot")
+                bar.spotOpen("home");
+        });
     }
 
     function toggle(mon) {

@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import QtQuick.Effects
 import Quickshell.Widgets
 import Quickshell.Services.Mpris
+import shell.services as Ryoku
 import "../../../theme"
 import "../../../components"
 import "../../../services"
@@ -17,9 +18,8 @@ StyledRect {
     property real length: MprisController.activePlayer?.length ?? 1.0
     property bool hasArtwork: (MprisController.activePlayer?.trackArtUrl ?? "") !== ""
     property string wallpaperPath: {
-        if (!GlobalStates.wallpaperManager) return "";
-        let path = GlobalStates.wallpaperManager.currentWallpaper;
-        let frame = GlobalStates.wallpaperManager.getLockscreenFramePath(path);
+        const path = Ryoku.Session.wallpaper;
+        const frame = /\.(gif|mp4|webm|mkv|mov|avi)$/i.test(path) ? Ryoku.Session.livePoster : path;
         return frame ? "file://" + frame : "";
     }
 

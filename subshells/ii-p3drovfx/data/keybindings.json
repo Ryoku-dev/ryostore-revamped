@@ -4071,6 +4071,14 @@
       "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
       "sourceId": "5061c556bd6b1758",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "ii-482afa2b136aa376",
+      "reason": "Global shortcut with a computed name (registered per entry by upstream code); Ryoku installs no compositor bind for it.",
+      "sourceId": "482afa2b136aa376",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -4251,7 +4259,7 @@
           "id": "62ba6a06e6421471",
           "line": 2544,
           "source": "qml/GlobalStates.qml",
-          "target": "osd"
+          "target": "ii-p3drovfx-osd"
         },
         {
           "chord": "",
@@ -4415,7 +4423,7 @@
         }
       ],
       "path": "qml/GlobalStates.qml",
-      "sha256": "9cedc333f99a1e1d238ed198508d7fb54e612270981cfef0ca86b32fd389ae6c"
+      "sha256": "5da0e1644f8da58ff70a653de527c18d90a1970df40d1de2f7a7a95329728a80"
     },
     {
       "inventory": [
@@ -4423,12 +4431,12 @@
           "chord": "",
           "definition": "+ \"|| hyprctl eval 'hl.config({ decoration = { blur = { enabled = true } } })'\"]);",
           "id": "1164b33604bbcc8a",
-          "line": 335,
+          "line": 339,
           "source": "qml/modules/common/Appearance.qml"
         }
       ],
       "path": "qml/modules/common/Appearance.qml",
-      "sha256": "961f217a3ebdb23b65ecadad52c75de515545a55f42d235b457e8f2250d6d276"
+      "sha256": "0b1506a1870847569ff95ac4ba53b5379bfe007a8700ab94d5f9aca373999ffd"
     },
     {
       "inventory": [
@@ -4561,11 +4569,11 @@
           "id": "802a2988003dccb9",
           "line": 1678,
           "source": "qml/modules/ii/background/shortcuts/DesktopShortcuts.qml",
-          "target": "desktopIcons"
+          "target": "ii-p3drovfx-desktopIcons"
         }
       ],
       "path": "qml/modules/ii/background/shortcuts/DesktopShortcuts.qml",
-      "sha256": "728a357f478ddc4e45671161c59dec3c95259d2f31a675ec4a9bbf1c295f68f2"
+      "sha256": "ce31896574e5b7cc78fe2110ee5f030088f99d1c07fdc387e5fe9b8cffb547ef"
     },
     {
       "inventory": [
@@ -5469,7 +5477,7 @@
         }
       ],
       "path": "qml/modules/ii/onScreenDisplay/OnScreenDisplay.qml",
-      "sha256": "b3941b8035aeeb8fd720c67cb58510881a1bc15853bd94fbb6cbc0a2d9671527"
+      "sha256": "cf6c5770abd54d747cd7fbf19ada5e60b5382f89073b5acc9680589cc7ff7462"
     },
     {
       "inventory": [
@@ -6951,12 +6959,12 @@
           "chord": "",
           "definition": "+ `{ [ -e \"$f\" ] || : > \"$f\"; } || exit 1; `",
           "id": "9737cbbb12e63f7e",
-          "line": 510,
+          "line": 517,
           "source": "qml/services/HyprlandData.qml"
         }
       ],
       "path": "qml/services/HyprlandData.qml",
-      "sha256": "f8178a70be7a42c2622e329c639f50f5fb3b1b3c66c04c4975564f862c068842"
+      "sha256": "f7565ef4b0c132973eb481dd84e822da3778fb0cbe12faa462b4817985f3156d"
     },
     {
       "inventory": [
@@ -6994,7 +7002,7 @@
           "id": "cdd7c60afda47000",
           "line": 488,
           "source": "qml/services/KdeConnectService.qml",
-          "target": "kdeconnect"
+          "target": "ii-p3drovfx-kdeconnect"
         },
         {
           "chord": "",
@@ -7019,7 +7027,7 @@
         }
       ],
       "path": "qml/services/KdeConnectService.qml",
-      "sha256": "bf73d24b148bb3ae646c931b8afdec413f8825e00f0a20a7ef2e1a62680baf81"
+      "sha256": "dc7f9f119f682c6591b5ec4c04336c0380020e4a905284936afa62735f61882c"
     },
     {
       "inventory": [
@@ -7280,7 +7288,7 @@
           "id": "5d657890f84f829b",
           "line": 217,
           "source": "qml/services/PhoneAlarmService.qml",
-          "target": "phoneAlarm"
+          "target": "ii-p3drovfx-phoneAlarm"
         },
         {
           "chord": "",
@@ -7298,7 +7306,7 @@
         }
       ],
       "path": "qml/services/PhoneAlarmService.qml",
-      "sha256": "581921d5953cb4955ce108dc5e74ae633c2855de8ced5139d4dfb98e3d5a8a5e"
+      "sha256": "1bab776d4cae0100d664658c06cdc1b84d1684638f736c36cdca57c2f3e8c7af"
     },
     {
       "inventory": [
@@ -7308,11 +7316,11 @@
           "id": "2c72e483a821d716",
           "line": 366,
           "source": "qml/services/PhoneCallService.qml",
-          "target": "phoneCall"
+          "target": "ii-p3drovfx-phoneCall"
         }
       ],
       "path": "qml/services/PhoneCallService.qml",
-      "sha256": "dafabaaa69c71ab72ae486e67aa1b0ef66e36c4fcf01983172280f211db3636e"
+      "sha256": "3639fd3b4a5930a2b0606465fc04fa53b57cafd32e44f5c1d84bab85e78ff05a"
     },
     {
       "inventory": [
@@ -7793,11 +7801,11 @@
           "id": "e368746f91a014d6",
           "line": 753,
           "source": "qml/services/Wallpapers.qml",
-          "target": "wallpapers"
+          "target": "ii-p3drovfx-wallpapers"
         }
       ],
       "path": "qml/services/Wallpapers.qml",
-      "sha256": "0ae9f7e3818d8574cdc194302a24049864f085f4b1e2da60990dbb0c8b68b159"
+      "sha256": "5871ec4382cc09124585208623fa5483820f4eae7e9c03f57efcec9593da1083"
     },
     {
       "inventory": [
@@ -8077,6 +8085,20 @@
       ],
       "path": "qml/services/XdgDesktopPortal.qml",
       "sha256": "21d7af581d0670ba5bce94f32ffbaefb5ba0474767f3221758884834bf9e9d67"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "readonly property GlobalShortcut shortcut: GlobalShortcut {",
+          "id": "482afa2b136aa376",
+          "line": 15,
+          "name": "`modes-${root.name",
+          "source": "qml/services/modes/conditions/ShortcutCondition.qml"
+        }
+      ],
+      "path": "qml/services/modes/conditions/ShortcutCondition.qml",
+      "sha256": "3e5534348a372dd022e36cc8401934b6cd96f71d5dd1fda256501cfaeb041c8f"
     }
   ]
 }

@@ -39,9 +39,9 @@ WIDGET_ID = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")
 ENTRY_KEYS = {"extractor", "from", "local", "rename"}
 ROSTER_ENTRY_KEYS = {"prefix", "widgets"}
 PRESET_ENTRY_KEYS = {"components"}
-ROSTER_ORDER = ("id", "prefix", "label", "icon", "gloss", "kind", "sizes")
+ROSTER_ORDER = ("id", "prefix", "label", "icon", "gloss", "kind", "sizes", "style")
 OVERRIDE_FIELDS = {
-    "desktopWidgets": {"label": str, "gloss": str, "prefix": str, "icon": str, "kind": str, "sizes": list},
+    "desktopWidgets": {"label": str, "gloss": str, "prefix": str, "icon": str, "kind": str, "sizes": list, "style": str},
     "colorscheme": {"name": str, "description": str},
     "preset": {"name": str, "description": str},
     "settings": {"name": str, "description": str},
@@ -162,6 +162,8 @@ def _overrides(item_dir: Path) -> dict[str, dict[str, dict]]:
                 raise DeriveError(f"{label}.sizes: expected strings")
             if override.get("kind", "face") not in ("face", "canvas"):
                 raise DeriveError(f"{label}.kind: expected face or canvas")
+            if override.get("style", "ryoku") not in ("ryoku", "original"):
+                raise DeriveError(f"{label}.style: expected ryoku or original")
         result[section] = table
     return result
 

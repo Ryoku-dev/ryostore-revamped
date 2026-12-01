@@ -590,8 +590,8 @@
       "destination": "qml/components/osd/iris-onscreendisplay/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "20340c11972bffebb3c64f1723d3d7a17083803a9b781683a735d2b95996b7b1",
-      "size": 1162,
+      "sha256": "f301f8a1d93f169920e32e9947b0e386519940f1052e81636af182d17a47152c",
+      "size": 2221,
       "source": "qml/components/osd/iris-onscreendisplay/Main.qml"
     },
     {

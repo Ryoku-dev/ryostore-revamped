@@ -8,7 +8,8 @@ import unittest
 
 from test_build import REPO_ROOT, TreeTest, edit_toml, write
 from ryostore_tools.catalogue import generate_category
-from ryostore_tools.platform import KIND_FAMILIES, OWNED_SURFACES, PLATFORM_FILE, RYOKU_WIDGET_PREFIXES
+from ryostore_tools.collisions import ipc_targets
+from ryostore_tools.platform import KIND_FAMILIES, OWNED_SURFACES, PLATFORM_FILE, RYOKU_IPC_TARGETS, RYOKU_WIDGET_PREFIXES
 
 
 RYOKU_ROOT = Path(os.environ.get("RYOKU_ROOT", REPO_ROOT.parent / "hyperion"))
@@ -63,12 +64,22 @@ class KindsMirrorTests(unittest.TestCase):
         self.assertTrue(builtin)
         self.assertLessEqual(builtin, RYOKU_WIDGET_PREFIXES)
 
+    def test_ryoku_ipc_targets_are_reserved(self) -> None:
+        quickshell = RYOKU_ROOT / "ryoku/shell/quickshell"
+        if not quickshell.is_dir():
+            self.skipTest(f"Ryoku checkout not found at {RYOKU_ROOT}; set RYOKU_ROOT")
+        files = [(path.relative_to(quickshell).as_posix(), path) for path in sorted(quickshell.rglob("*.qml"))]
+        found = ipc_targets(files)
+        self.assertTrue(found)
+        missing = sorted({f"{target} ({relative}:{line})" for relative, line, target in found if target not in RYOKU_IPC_TARGETS})
+        self.assertEqual(missing, [], "add these Ryoku IPC targets to ipcTargets in tools/platform.json")
+
 
 class WidgetPrefixTests(TreeTest):
-    def widgets(self, item_id: str, prefixes: list[str], set_id: str = "") -> Path:
+    def widgets(self, item_id: str, prefixes: list[str], set_id: str = "", extra: dict | None = None) -> Path:
         item = self.tree.add("subshells", item_id)
         write(item / "qml/Widget.qml", "import QtQuick\nItem {}\n")
-        roster = [{"id": f"w{index}", "prefix": prefix, "label": prefix, "kind": "card", "sizes": ["m"]} for index, prefix in enumerate(prefixes)]
+        roster = [{"id": f"w{index}", "prefix": prefix, "label": prefix, "kind": "card", "sizes": ["m"], **(extra or {})} for index, prefix in enumerate(prefixes)]
         write(item / "data/roster.json", json.dumps(roster))
         edit_toml(item, tail=f'\n[[provides.desktopWidgets]]\nid = "{set_id or item_id}"\nroster = "data/roster.json"\nwidget = "qml/Widget.qml"\n')
         return item
@@ -94,6 +105,16 @@ class WidgetPrefixTests(TreeTest):
     def test_prefixes_are_unique_within_an_item(self) -> None:
         self.widgets("paper", ["paperClock", "paperClock"])
         self.assertFails("subshells", r"subshells/paper paper: widget prefix 'paperClock' is also used by subshells/paper paper")
+
+    def test_roster_style_reaches_the_manifest(self) -> None:
+        item = self.widgets("paper", ["paperClock"], extra={"style": "original"})
+        manifest = json.loads(generate_category(self.root, "subshells")[item / "manifest.json"])
+        record = manifest["shell"]["provides"]["desktopWidgets"][0]["rosterRecords"][0]
+        self.assertEqual(record["style"], "original")
+
+    def test_roster_style_is_ryoku_or_original(self) -> None:
+        self.widgets("paper", ["paperClock"], extra={"style": "fancy"})
+        self.assertFails("subshells", r'data/roster.json:\[0\].style: expected "ryoku" or "original"')
 
 
 class KindTests(TreeTest):
@@ -355,7 +376,7 @@ class PlatformNameTests(TreeTest):
         write(item / "qml/Ipc.qml", "import QtQuick\nimport Quickshell\nimport Quickshell.Io\nItem {\n" + body + "\n}\n")
 
     def test_ryoku_ipc_targets_are_reserved(self) -> None:
-        for target in ("shell", "desktop", "kit", "phone", "stage-settings"):
+        for target in ("shell", "desktop", "kit", "phone", "stage-settings", "osd", "kairos", "battery-alerts-native"):
             with self.subTest(target=target):
                 self.qml(f'    IpcHandler {{\n        target: "{target}"\n        function open(): void {{}}\n    }}')
                 self.assertFails("subshells", rf"qml/Ipc.qml:5: IPC target '{target}' belongs to Ryoku")
@@ -368,6 +389,19 @@ class PlatformNameTests(TreeTest):
 
     def test_item_targets_and_strings_pass(self) -> None:
         self.qml('    IpcHandler {\n        target: "names-phone"\n        function call(): string { return "shell"; }\n    }\n    property string label: "kit"')
+        self.assertEqual(len(self.registry("subshells")["subshells"]), 1)
+
+    def test_wrapped_handlers_are_checked(self) -> None:
+        item = self.tree.add("subshells", "names")
+        write(item / "qml/Ipc.qml", "import QtQuick\nimport Quickshell.Io\n\n// The item's own handler type.\nIpcHandler {\n    property bool wanted: true\n}\n")
+        write(item / "qml/LoudIpc.qml", "import QtQuick\n\nIpc {\n    property int volume: 1\n}\n")
+        write(item / "qml/Osd.qml", 'import QtQuick\n\nItem {\n    LoudIpc {\n        target: "osd"\n    }\n    Ipc { target: "names-osd" }\n}\n')
+        self.assertFails("subshells", r"qml/Osd.qml:4: IPC target 'osd' belongs to Ryoku")
+
+    def test_components_that_are_not_handlers_pass(self) -> None:
+        item = self.tree.add("subshells", "names")
+        write(item / "qml/Panel.qml", 'import QtQuick\n\nItem {\n    IpcHandler { target: "names-panel" }\n}\n')
+        write(item / "qml/Bar.qml", 'import QtQuick\n\nItem {\n    Panel { property string target: "osd" }\n}\n')
         self.assertEqual(len(self.registry("subshells")["subshells"]), 1)
 
     def test_shortcuts_stay_out_of_ryokus_appid(self) -> None:

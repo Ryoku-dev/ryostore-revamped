@@ -9,13 +9,16 @@ Item {
     readonly property bool shown: !!Runtime.bar && Runtime.bar.wpOpen
 
     function show(mon) {
-        if (Runtime.bar && !picker.shown)
-            Runtime.bar.wpToggle();
+        Runtime.withBar("wallpaper", bar => {
+            if (!bar.wpOpen)
+                bar.wpToggle();
+        });
     }
 
     function hide() {
-        if (Runtime.bar)
-            Runtime.bar.wpOpen = false;
+        Runtime.withBar("wallpaper", bar => {
+            bar.wpOpen = false;
+        });
     }
 
     function toggle(mon) {

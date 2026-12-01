@@ -1867,29 +1867,11 @@ Scope {
         }
     }
 
-    // A window is fullscreen on the monitor in focus (Hyprland's `hasfullscreen`). Quickshell
-    // refreshes a workspace's data on workspace events but not when a window goes fullscreen,
-    // so this asks again on those events (the same thing NotificationSource does, which only
-    // does it while its own setting is on).
+    // A window is fullscreen on the monitor in focus (Hyprland's `hasfullscreen`), kept
+    // current by the Wm facade.
     readonly property var fullscreenWorkspace: Hyprland.focusedMonitor ? Hyprland.focusedMonitor.activeWorkspace : null
     readonly property bool fullscreenUp: !!(fullscreenWorkspace && fullscreenWorkspace.lastIpcObject
                                             && fullscreenWorkspace.lastIpcObject.hasfullscreen)
-    Connections {
-        target: Hyprland
-
-        function onRawEvent(event) {
-            if (event.name === "fullscreen" || event.name === "workspace" || event.name === "workspacev2"
-                    || event.name === "focusedmon" || event.name === "focusedmonv2"
-                    || event.name === "openwindow" || event.name === "closewindow"
-                    || event.name === "movewindow" || event.name === "movewindowv2")
-                fullscreenRefresh.restart()
-        }
-    }
-    Timer {
-        id: fullscreenRefresh
-        interval: 150
-        onTriggered: Hyprland.refreshWorkspaces()
-    }
 
     // ===== the panel =====
     // Wearing a preset or changing the avatar / banner / phone picture: see `unmapSoon`.
