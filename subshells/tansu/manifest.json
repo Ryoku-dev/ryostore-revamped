@@ -75,12 +75,28 @@
       "source": "data/settings/tansu-settings.json"
     },
     {
+      "destination": "data/upstream/divergence.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74370cc5b69850bd46707f200ef59ed1b28848b835736bbb313a77ce91a5001e",
+      "size": 323127,
+      "source": "data/upstream/divergence.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "ae922402209d8e2c0186e3caeb41b04459f4601a6824f65a1919a2eaa13cb8d3",
+      "sha256": "db58044b6e1d11515d55d5d8d703ff56ae77140f6fcd8c26bfcd5646b52651d1",
       "size": 165227,
       "source": "data/upstream/integration.json"
+    },
+    {
+      "destination": "data/upstream/lock.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "17596877aec5274aa877dea919bb1225f522a14d652fcfbafcd78b427e0a2845",
+      "size": 915303,
+      "source": "data/upstream/lock.json"
     },
     {
       "destination": "data/widgets/tansu-roster.json",

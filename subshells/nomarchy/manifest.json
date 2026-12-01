@@ -1723,12 +1723,28 @@
       "source": "data/upstream/contributions.json"
     },
     {
+      "destination": "data/upstream/divergence.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cfe004253a15fce59d31d8fa39e91db10f1f28d10825d1da2e1aa3212902aceb",
+      "size": 45309,
+      "source": "data/upstream/divergence.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
       "sha256": "f686b8a5d696c5e69b9cebb2dd81c371d880152b4522a49919391ae688506970",
       "size": 16887,
       "source": "data/upstream/integration.json"
+    },
+    {
+      "destination": "data/upstream/lock.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "80c52730fc1d2b84b316b939882b3f6a8d47fc9e3795a40e5da42ff2c83c5d53",
+      "size": 93378,
+      "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",

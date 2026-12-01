@@ -1419,6 +1419,14 @@
       "source": "data/upstream/contributions.json"
     },
     {
+      "destination": "data/upstream/divergence.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a663dd72838962873ff78d5de9e6cba23a64971202c4cd83644f45839a5f9adf",
+      "size": 60465,
+      "source": "data/upstream/divergence.json"
+    },
+    {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",

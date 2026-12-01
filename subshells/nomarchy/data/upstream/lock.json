@@ -1,0 +1,1733 @@
+{
+  "files": {
+    "data/themes/catppuccin-latte/colors.toml": {
+      "blob": "b5775f269e61d039b50674c4107d2b54b6f2a5fa",
+      "path": "themes/catppuccin-latte/colors.toml",
+      "sha256": "071e27fe9b0dd7ee0063c7a3a55288648dcc6ac05a6cf7702caeb51c9ca4398e",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "071e27fe9b0dd7ee0063c7a3a55288648dcc6ac05a6cf7702caeb51c9ca4398e",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/catppuccin-latte/preview.png": {
+      "blob": "d3ef70e8bf152a71a4baa8f80ffe4bcffba80256",
+      "path": "themes/catppuccin-latte/preview.png",
+      "sha256": "82bd7506b370214407cdfef1f324555b122d290249a03e80462dda0d7ca69360",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "82bd7506b370214407cdfef1f324555b122d290249a03e80462dda0d7ca69360",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/catppuccin/colors.toml": {
+      "blob": "ee62f932c937df09e57cf748c176922f29389416",
+      "path": "themes/catppuccin/colors.toml",
+      "sha256": "a7eddcf3342ee0bee5df5ed7aad71c0e8c07ba5549bba7e040064fc5abc09eea",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a7eddcf3342ee0bee5df5ed7aad71c0e8c07ba5549bba7e040064fc5abc09eea",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/catppuccin/preview.png": {
+      "blob": "cf75f139df9f3aabab162a0f1e1e2ac423807a22",
+      "path": "themes/catppuccin/preview.png",
+      "sha256": "0ee9898c900f40ef83ac785afdb9997e893be22dcd1b70595c77316ee5275792",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "0ee9898c900f40ef83ac785afdb9997e893be22dcd1b70595c77316ee5275792",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/ethereal/colors.toml": {
+      "blob": "88d967edd1500e10a36afc4469e7636b37e86694",
+      "path": "themes/ethereal/colors.toml",
+      "sha256": "411a9316828a0251d960e4a449ed7253251ac83f4589e6833a8db0458d5b733a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "411a9316828a0251d960e4a449ed7253251ac83f4589e6833a8db0458d5b733a",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/ethereal/preview.png": {
+      "blob": "b9b413cd7da15b565d1892b8822f45c046d71233",
+      "path": "themes/ethereal/preview.png",
+      "sha256": "06c469dbc8fb15211c4e0af85bf69c438dfdf664033a496c0a0c0c5898f49d44",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "06c469dbc8fb15211c4e0af85bf69c438dfdf664033a496c0a0c0c5898f49d44",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/everforest/colors.toml": {
+      "blob": "a27781288ffb4889220799dff380d6f32c7b7b62",
+      "path": "themes/everforest/colors.toml",
+      "sha256": "1adc95c8b6ee34d71106bacf23079f14667b82ec7d8f0b7a478ce3f8d57d1c09",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "1adc95c8b6ee34d71106bacf23079f14667b82ec7d8f0b7a478ce3f8d57d1c09",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/everforest/preview.png": {
+      "blob": "f328fa5bf2343802fa785cd4bfcd7bff4a18461f",
+      "path": "themes/everforest/preview.png",
+      "sha256": "0615f332bbe8ed7d058b0660e939608e13d6ee9ccd78a7b0c09f9f8effffb726",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "0615f332bbe8ed7d058b0660e939608e13d6ee9ccd78a7b0c09f9f8effffb726",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/flexoki-light/colors.toml": {
+      "blob": "30146f3525fcf89c5a0e1a683014e1d3073677cd",
+      "path": "themes/flexoki-light/colors.toml",
+      "sha256": "bb3b5c43fc247f7e2f874c2b5b8e1c32f102245e55addb63bb0a2e7df9351ec7",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "bb3b5c43fc247f7e2f874c2b5b8e1c32f102245e55addb63bb0a2e7df9351ec7",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/flexoki-light/preview.png": {
+      "blob": "3a350a2511e48134d8458625bec0e2f2a4d8f8aa",
+      "path": "themes/flexoki-light/preview.png",
+      "sha256": "5067a9aee8eaf058f73333302436624485eabd1ee1e6e15c0b9a200c2677b796",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5067a9aee8eaf058f73333302436624485eabd1ee1e6e15c0b9a200c2677b796",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/gruvbox/colors.toml": {
+      "blob": "0c8e74d0ba27921847d7286d4025195f702e299b",
+      "path": "themes/gruvbox/colors.toml",
+      "sha256": "dc30923fe0f19220ff8087f7830c3e7aa5760829b7f2d2f9a10cadc17e02abe0",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "dc30923fe0f19220ff8087f7830c3e7aa5760829b7f2d2f9a10cadc17e02abe0",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/gruvbox/preview.png": {
+      "blob": "1287fa25e002e37486b7d3f48050b16f7ba222cd",
+      "path": "themes/gruvbox/preview.png",
+      "sha256": "1e11c8d3aa7252446c0afb5174cf253ec0595860297c8882fc7dffcb743818ac",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "1e11c8d3aa7252446c0afb5174cf253ec0595860297c8882fc7dffcb743818ac",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/hackerman/colors.toml": {
+      "blob": "d351c8d97473c1c230905d9794ef5e4787a96549",
+      "path": "themes/hackerman/colors.toml",
+      "sha256": "cf921c499dc64223631fc3a9a1e7826465bf5cbad2c09526ca4d430b56233a3d",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "cf921c499dc64223631fc3a9a1e7826465bf5cbad2c09526ca4d430b56233a3d",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/hackerman/preview.png": {
+      "blob": "2d4c0c341b1953c7cefd9c6f313b6e6d260bf077",
+      "path": "themes/hackerman/preview.png",
+      "sha256": "a74430c1a3440426a7cc04462eb14356018189a683e2122d4ea07a3fe07c04ed",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a74430c1a3440426a7cc04462eb14356018189a683e2122d4ea07a3fe07c04ed",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/kanagawa/colors.toml": {
+      "blob": "e897511d903d5387396c0eabb791669dfbf66a2a",
+      "path": "themes/kanagawa/colors.toml",
+      "sha256": "93c0ad7187196f39350b940b7e0f100305ab0c72aba19a621d696df715edb953",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "93c0ad7187196f39350b940b7e0f100305ab0c72aba19a621d696df715edb953",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/kanagawa/preview.png": {
+      "blob": "67b1ac15e76f94d13e90b0b1f69b2b067dc5ad11",
+      "path": "themes/kanagawa/preview.png",
+      "sha256": "58477b800d82e5cd3cc6f2bc00ea6c59923e4c84f847abb1dad41a7ea577035e",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "58477b800d82e5cd3cc6f2bc00ea6c59923e4c84f847abb1dad41a7ea577035e",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/last-horizon/colors.toml": {
+      "blob": "599ec80fd938c83dddb8172cf73d7ebad6f97a79",
+      "path": "themes/last-horizon/colors.toml",
+      "sha256": "2e03df6d3283409061b959851f0e5cb2bb4e6acc56628fd5debad37741a9751b",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "2e03df6d3283409061b959851f0e5cb2bb4e6acc56628fd5debad37741a9751b",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/last-horizon/preview.png": {
+      "blob": "cffffd55fc2cdbf0d2ca96091c2044349c0b979b",
+      "path": "themes/last-horizon/preview.png",
+      "sha256": "12fd9a345378f9deb402b355cb65481ea1c3855e38765c13a408afd7fbdc709e",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "12fd9a345378f9deb402b355cb65481ea1c3855e38765c13a408afd7fbdc709e",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/lumon/colors.toml": {
+      "blob": "0493ffbbf52fb119b660e01f307a95fbe1da25c4",
+      "path": "themes/lumon/colors.toml",
+      "sha256": "bafd2347d54e8e44774ffb3243895482e9ed23fe45aba269200855f75cc2925c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "bafd2347d54e8e44774ffb3243895482e9ed23fe45aba269200855f75cc2925c",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/lumon/preview.png": {
+      "blob": "9a87f6dde9ab37d833b2133c784771306c5d1c27",
+      "path": "themes/lumon/preview.png",
+      "sha256": "66868821443d1aecb5b0c22a377e05639b342572e46268a4cc42ec885218c439",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "66868821443d1aecb5b0c22a377e05639b342572e46268a4cc42ec885218c439",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/lupine/colors.toml": {
+      "blob": "8d12987abd693c60cb66ac02dd087d54002e1e7d",
+      "path": "themes/lupine/colors.toml",
+      "sha256": "c3ffc08fe854a1488dc47eddca43dc43aaada2e89c2a747afb72fed4519120bd",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c3ffc08fe854a1488dc47eddca43dc43aaada2e89c2a747afb72fed4519120bd",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/lupine/preview.png": {
+      "blob": "9a4c52b87fffcef7680ca875a5e274a0281cb5e4",
+      "path": "themes/lupine/preview.png",
+      "sha256": "372f7975c2c23cf8d40775185860ca59cfce2741e77738dca7dc945ee36b34ab",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "372f7975c2c23cf8d40775185860ca59cfce2741e77738dca7dc945ee36b34ab",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/matte-black/colors.toml": {
+      "blob": "4179f8a54784abba64ce39b75de550d01c44d83a",
+      "path": "themes/matte-black/colors.toml",
+      "sha256": "71437ba25539371740722baa01de9ffde2dd2d5f35d448a7432ab51adb248c5a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "71437ba25539371740722baa01de9ffde2dd2d5f35d448a7432ab51adb248c5a",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/matte-black/preview.png": {
+      "blob": "ed9c7b47bc6c05833cfb74f9021b3456f07ca93f",
+      "path": "themes/matte-black/preview.png",
+      "sha256": "02bf70793f2617710885cc8e389d3d00186b46e1a5a3fe5ffebe776b4ae5ae18",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "02bf70793f2617710885cc8e389d3d00186b46e1a5a3fe5ffebe776b4ae5ae18",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/miasma/colors.toml": {
+      "blob": "72949b7d3d13d6a2408eb492fe0714b2cd2980b9",
+      "path": "themes/miasma/colors.toml",
+      "sha256": "ea38c4fb07b93938a4f3a1ec3970b99270a3ad0a4e648d1065185b1deff5acfa",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "ea38c4fb07b93938a4f3a1ec3970b99270a3ad0a4e648d1065185b1deff5acfa",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/miasma/preview.png": {
+      "blob": "e080d82a41af4c23ccc53be57d45cf40a45d9b5f",
+      "path": "themes/miasma/preview.png",
+      "sha256": "92f7a015bf0843c2a2ec2de925c147b2cd9876d55d1ce4eca10a00c8ff083ea3",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "92f7a015bf0843c2a2ec2de925c147b2cd9876d55d1ce4eca10a00c8ff083ea3",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/nord/colors.toml": {
+      "blob": "76de155a31cc963aebca3b345a7afc00d1ede1e0",
+      "path": "themes/nord/colors.toml",
+      "sha256": "62d1739a488db2a66b88f2f054579bdfd08c4ec771d2acf5659b9f9d976c57e2",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "62d1739a488db2a66b88f2f054579bdfd08c4ec771d2acf5659b9f9d976c57e2",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/nord/preview.png": {
+      "blob": "57d503517a4b6cb8db42abd11ccfc2f47607ccdd",
+      "path": "themes/nord/preview.png",
+      "sha256": "089c7c8762370172f19b1774fb8091a8b256045e3a2cde587bed632481bb31c7",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "089c7c8762370172f19b1774fb8091a8b256045e3a2cde587bed632481bb31c7",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/osaka-jade/colors.toml": {
+      "blob": "65cd8b4e5cfbdfad22e5b004fd3032fb3d987efe",
+      "path": "themes/osaka-jade/colors.toml",
+      "sha256": "4e6b6f1c49e38dfad7a248a9a0e456f4bfb84752837bc0dcd79c7e88ae2aaa7c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "4e6b6f1c49e38dfad7a248a9a0e456f4bfb84752837bc0dcd79c7e88ae2aaa7c",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/osaka-jade/preview.png": {
+      "blob": "c1fe99f7b78e4234a87f856ec8ede05cb3e4874f",
+      "path": "themes/osaka-jade/preview.png",
+      "sha256": "63be938c570a624d56a7bd4efc1b431186f9987c7219dea588d23730bd8e99c8",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "63be938c570a624d56a7bd4efc1b431186f9987c7219dea588d23730bd8e99c8",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/retro-82/colors.toml": {
+      "blob": "0a638ed1fa0b35e2ad749ad44d5b1ca3ecc231f6",
+      "path": "themes/retro-82/colors.toml",
+      "sha256": "00a3ddc589250e02a331000f62b245d48dbc51211295289b94090a305ba8310b",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "00a3ddc589250e02a331000f62b245d48dbc51211295289b94090a305ba8310b",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/retro-82/preview.png": {
+      "blob": "328ae9f06ae0fee035a875cbdca565afad28f6bb",
+      "path": "themes/retro-82/preview.png",
+      "sha256": "93910a4c72b06c2328f1690f130e9e715510b4db59bfd5f56e94ca95c5a01d75",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "93910a4c72b06c2328f1690f130e9e715510b4db59bfd5f56e94ca95c5a01d75",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/ristretto/colors.toml": {
+      "blob": "0372dec38ff2b51c8174d174c65de9a7eefa9783",
+      "path": "themes/ristretto/colors.toml",
+      "sha256": "a256444c82c41ceb7203280414a6bd7540e7044d1e54943a3557733a50a287d4",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a256444c82c41ceb7203280414a6bd7540e7044d1e54943a3557733a50a287d4",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/ristretto/preview.png": {
+      "blob": "978b80fb1540e3eba47270bc0cbb25b7b79c11d6",
+      "path": "themes/ristretto/preview.png",
+      "sha256": "f68dbe4c35c73bc37fe91efd8075c60df3fd0d98fabc2bc61291bd16b77aa458",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "f68dbe4c35c73bc37fe91efd8075c60df3fd0d98fabc2bc61291bd16b77aa458",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/rose-pine/colors.toml": {
+      "blob": "404ff9328072ff9942f4985ff8b9fb7b6d2152d2",
+      "path": "themes/rose-pine/colors.toml",
+      "sha256": "c9d45f2434edc45520d9a05765b88d42d3053796b6531b4be3d6cc34d2839ae1",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c9d45f2434edc45520d9a05765b88d42d3053796b6531b4be3d6cc34d2839ae1",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/rose-pine/preview.png": {
+      "blob": "e5fa45a84ef0de9a8bfdedb6ee413ef26496d308",
+      "path": "themes/rose-pine/preview.png",
+      "sha256": "28991c3c7eb38433787bbc0cba85cbf769f2411de809692cf2f271d6753779a1",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "28991c3c7eb38433787bbc0cba85cbf769f2411de809692cf2f271d6753779a1",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/solitude/colors.toml": {
+      "blob": "950dfe4e9bd1db5a518f693d1f8ec608ed7bef11",
+      "path": "themes/solitude/colors.toml",
+      "sha256": "7307db1d52dfc396f6d185c5447517b7a66cea20db9f39158eb56a2a1f2c3ef4",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "7307db1d52dfc396f6d185c5447517b7a66cea20db9f39158eb56a2a1f2c3ef4",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/solitude/preview.png": {
+      "blob": "010c444808205ea32893d26aed8a2b9282a579e5",
+      "path": "themes/solitude/preview.png",
+      "sha256": "b4c824badfd03899d9c290cdeaa8457c4887284f8b70f77ff47cb7e60e163fda",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b4c824badfd03899d9c290cdeaa8457c4887284f8b70f77ff47cb7e60e163fda",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/tokyo-night/colors.toml": {
+      "blob": "58e6785259b83a72a5921e2cfec4c66192860b7e",
+      "path": "themes/tokyo-night/colors.toml",
+      "sha256": "8b5f53ba35b9305aafa72776dd56ea2029faaf29015e2e42db5e19ef698a8e0e",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "8b5f53ba35b9305aafa72776dd56ea2029faaf29015e2e42db5e19ef698a8e0e",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/tokyo-night/preview.png": {
+      "blob": "8f5f7e3b7ae063fb208b7350ad78e458eea239c1",
+      "path": "themes/tokyo-night/preview.png",
+      "sha256": "1e2a87a2d948af1d195b0d2f03bd743d5ae72671ae8ad38825fd4c494e82d8fb",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "1e2a87a2d948af1d195b0d2f03bd743d5ae72671ae8ad38825fd4c494e82d8fb",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/tokyo-night/shell.lock.toml": {
+      "blob": "8072072169d94dd8ad8debe7ca36dd11e822061e",
+      "path": "themes/tokyo-night/shell.lock.toml",
+      "sha256": "046820cc740007b8f34db4aa9f402d6c0be46fa1040c2b07ab0aa12587283a50",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "046820cc740007b8f34db4aa9f402d6c0be46fa1040c2b07ab0aa12587283a50",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/vantablack/colors.toml": {
+      "blob": "9a8a8e440acfde643e3b3b2b88f42d7d2af95321",
+      "path": "themes/vantablack/colors.toml",
+      "sha256": "8a9272c46b4eeeb0376026e81586d636b6ff6e4916aadf5a0aa99980567efe33",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "8a9272c46b4eeeb0376026e81586d636b6ff6e4916aadf5a0aa99980567efe33",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/vantablack/preview.png": {
+      "blob": "e6a3a72e51e32935707f2d59ec170c8717d8c02a",
+      "path": "themes/vantablack/preview.png",
+      "sha256": "77b9b138647bfeb2e87fb9f2414e5125293d117bca92b503e5450944ad4388fd",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "77b9b138647bfeb2e87fb9f2414e5125293d117bca92b503e5450944ad4388fd",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/white/colors.toml": {
+      "blob": "f179fc4fb7e15c31b0f0f6b7833019a71ac5123d",
+      "path": "themes/white/colors.toml",
+      "sha256": "fd1ed111b8fb919bee5f497416b810405927a7c3c1992571513956b1a53795b3",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "fd1ed111b8fb919bee5f497416b810405927a7c3c1992571513956b1a53795b3",
+      "upstream": "basecamp/omarchy"
+    },
+    "data/themes/white/preview.png": {
+      "blob": "597b3c41f3613b99088fcb64c14ce1dbbd1000b3",
+      "path": "themes/white/preview.png",
+      "sha256": "6cf9f6710091366f9db74ba95a91ecc836aa9c19139568a1d91f2ceb66e7b5ec",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "6cf9f6710091366f9db74ba95a91ecc836aa9c19139568a1d91f2ceb66e7b5ec",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Commons/Border.qml": {
+      "blob": "948aa782174afd108bf6c3d691823794b6f8fc5d",
+      "path": "shell/Commons/Border.qml",
+      "sha256": "b98c82530126fc10a287845e8df574ae26fa05b6064d93451d93d0ee9c3f7166",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "72d3a694c23386e63294e81d6b7b20d751e0cd488ebf74dc1976102cc03ef32c",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Commons/BorderGeometry.js": {
+      "blob": "0a9090351c69b7ac5042cd86ae44b87d4885937f",
+      "path": "shell/Commons/BorderGeometry.js",
+      "sha256": "8b99fb8d32a2f4ccb72f09a1c6421771d7329555c59bff69d181f1218033c85d",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "8b99fb8d32a2f4ccb72f09a1c6421771d7329555c59bff69d181f1218033c85d",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Commons/IpcRegistry.qml": {
+      "blob": "e479df288ecdfd63719e404f7b0a62f18b2956a7",
+      "path": "shell/Commons/IpcRegistry.qml",
+      "sha256": "e3da03778f65eed0b47a5249abc9c22afe936dd0ce49077d3cd0b3d710b0eda2",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "e902df407c7905a2a18ebaf8b5b1a4495a49b427c9a49182cd340df96aa45d4b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Commons/ShellIpc.qml": {
+      "blob": "15f5d27e5321ec485871598fc63d7b2e6a610b50",
+      "path": "shell/Commons/ShellIpc.qml",
+      "sha256": "53bcdaf6125f750029088a36c4565b7a163070f6a6cfb58067f9621e99b53809",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "2649ccd349af7e49318b6c9357bbf1c5886e0b3e05ba8aedb6b5fbe99579d3d3",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Commons/Util.qml": {
+      "blob": "cacc98d25517f6fa6e9ad00ea111aeb457f12abd",
+      "path": "shell/Commons/Util.qml",
+      "sha256": "20800c11650b37f2c588d4cbfcbf1704cf3b64a92c862e62d2b7fa980e29b944",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "7a7f12cdd29614b394cfa135da3f735db7373228713f4011224e08331809fee7",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/BackgroundMedia.qml": {
+      "blob": "8640769f3f10661c98f3cf7941cdf5b2de988bf0",
+      "path": "shell/Ui/BackgroundMedia.qml",
+      "sha256": "a4811ff7034044a59c8877b62ce42f6b2b0108551e6d02efe1ce50578dafe479",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "87883955b604af0449bb8f238d93133ac8f77fe2d45434b0c2ca847bc5780658",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/BarIconButton.qml": {
+      "blob": "32214bb4141db18e3b62db9f6907bfbca52952d8",
+      "path": "shell/Ui/BarIconButton.qml",
+      "sha256": "f23c670b8eb5b374284afcb5fb7c32caa67af2de8afcfd766de668dabe0a7c09",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "cca0f4cf40968bae7d956adaf5a35f15afe9b38bf9073dd1ea405d44104a89df",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/BarIndicator.qml": {
+      "blob": "67709e1d87128b6a2312a9830ded84074ee80969",
+      "path": "shell/Ui/BarIndicator.qml",
+      "sha256": "5ed0ecd4be63cbe51a732900ffe7a06ed02f89e176207a42258021d2631e6d4a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a4fcc8b51f8a3c99273abce1a3b7ccab4f129ef091e388fc74ca2f9babd46dfa",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/BarWidget.qml": {
+      "blob": "a0c9584d4ace606cc6435114d45b191655e740a1",
+      "path": "shell/Ui/BarWidget.qml",
+      "sha256": "8be00e2553a486b3dbfcb4f99de976035f323c4061b993dbc1842c75ff8b9022",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "74fbcb2db614c5fc7bfd6552eb45ab9ee27e83e2384db4b224647082f0e0e842",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/BorderOverlay.qml": {
+      "blob": "f67c9e5fa3ce7dc786e6c09558e226048067cc90",
+      "path": "shell/Ui/BorderOverlay.qml",
+      "sha256": "c0aaf4f8a080712bf8dce2360d496ba1a63dcacb982a0fd9ed15bc51be333d66",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "1723ad11ac2f932eb684036e4964d810ddc28c5a45744b45e091e7d185603e71",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/BorderSurface.qml": {
+      "blob": "50714e52133b1efc6ff304431baac474f456e682",
+      "path": "shell/Ui/BorderSurface.qml",
+      "sha256": "e17d8150d0b0e60f431bd6df5e661f5d9fe1f5eec9c2e2420f6eff2179a45baf",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5c55b844075652dfda4c89e53c0fb00aaac00a01a8e56dba1c9372657eb51151",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/Button.qml": {
+      "blob": "09c5806cef925fb48fc8582cf7657a8ebd65a221",
+      "path": "shell/Ui/Button.qml",
+      "sha256": "3a6377217c27219849958184c897d23c38752e7e9f9ee4d18a8d87d3f113aaef",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a3d2ef36eb0fd9c01341145e3feeed9de35adceb8c0474541e8d9e6f801ad644",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/ButtonGroup.qml": {
+      "blob": "f4870dea64acf8f26986d581425beb8b1be034b8",
+      "path": "shell/Ui/ButtonGroup.qml",
+      "sha256": "4af792f394534b7d61b270fcb44203bba8d88ed25f8822e0b90e456e35487542",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c96d31d087963448334e71cd650bdf48b49f1f1235b2aa083252b732e93e0375",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/ConfirmDialog.qml": {
+      "blob": "bc108d9795d6edab0655201bbe4a02ad5c7545c7",
+      "path": "shell/Ui/ConfirmDialog.qml",
+      "sha256": "969cafe0580acb66d47947b7b6e9fa5103e1911b3a7dee03b84f2b154afc2762",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "6528562b40dccbd5a54b17e1b0497172ee72c1457b7b214ce700b5d8ba4a1689",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/CursorSurface.qml": {
+      "blob": "cb715df9e2070ada6d0ba4535ac261edcaf1b5eb",
+      "path": "shell/Ui/CursorSurface.qml",
+      "sha256": "0260e0aa8396873e65ad99d152ce61deeb54ebacc8517730c1d50c75902ed467",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "cadb130980b8b0a2679090319b08e8328af82c92dc52f8165920b3ee8b7741c4",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/Dropdown.qml": {
+      "blob": "58386c9b72cf3a20a84d3617a4d2f870b66dfdb6",
+      "path": "shell/Ui/Dropdown.qml",
+      "sha256": "6e2b847a33f5dedb96f65757d284f40b90073b3b34fd31abb84b2d471814fc5c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b16c7869f0d5bd41d66d8bea42bcd3be88016450f0f32981ae9e1498bc08defa",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/KeyboardPanel.qml": {
+      "blob": "38a2979ce62ce7325d4b22df0db586d3599707cd",
+      "path": "shell/Ui/KeyboardPanel.qml",
+      "sha256": "22f91587315df2e91711fc6c6c4ec6775b3f2f848773ff8b19f611e2a545dd3d",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "661015771ebfd0d9f33afc59b7a62f1f7f9e216612d59db3ef0bb33194b07526",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/MultiSelect.qml": {
+      "blob": "ad2e29553ce44f9bf85828695e3ea4eb09bdefe3",
+      "path": "shell/Ui/MultiSelect.qml",
+      "sha256": "b33531cb8563f3fb6c78e8e070cc9d3c317bd395c8da1f9b30c27180509156a7",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "fc5c01bfa8b00c29316584acaf09edff7798fcbddaf3ef8aeeea0a85c4972d5e",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/NumberField.qml": {
+      "blob": "985c9f7ec60369cc710aff4f415cacd9ead6f510",
+      "path": "shell/Ui/NumberField.qml",
+      "sha256": "b3584b513ee720f9f3e0f098d19ca1b129a02270c140528455d88fe04e2f2c8b",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "6df752d211694d19bef2a495351cfa4b2b6e5f909a4e102761495723f255af2c",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/OpticalGlyph.qml": {
+      "blob": "201c2d0197a66ed36f05ec90efc59e4fd085f392",
+      "path": "shell/Ui/OpticalGlyph.qml",
+      "sha256": "a2a64297efb43bd3173fca4a33413a011474c8c4a2de5a3670e042403c6bd1ec",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a2709dbee0ef37a1b44e190fbdef1468c5a1e3e8f3cc22a60b984b8e80c825ab",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/OverlayWindow.qml": {
+      "blob": "43a9c32c27a21190f48bc822b2dddcc0ba072ac8",
+      "path": "shell/Ui/OverlayWindow.qml",
+      "sha256": "4a5d5eb53a572617df69d15ed74698587313866cb819ad3b968d4f58116ae045",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5bfd75acdd0dfea606295ea3f102af8bd42cba3c3b49271416c08823c0fe22c3",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/Panel.qml": {
+      "blob": "371d2c6e1f6c650654ab59c78f0b562e8f0859c4",
+      "path": "shell/Ui/Panel.qml",
+      "sha256": "5f3cefe0d661add566b19d2ccf9686e07eb0369f94c73c0bfdf63a3344e53c0d",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a3a100780c9d230daa9166eb49fbc429cf712317644b65cd90f2e994b025c432",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PanelActionButton.qml": {
+      "blob": "d4115e2bdd7207553b2a430eae06e93a5192c55a",
+      "path": "shell/Ui/PanelActionButton.qml",
+      "sha256": "9aaece5e83930de697b8f10693b95d5dc2df3e6e63e8ee3a622b264517caa7ed",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "07dd0871193c0bd4fff9d19edf6ac1cc5e8db2653cfe7387c2f1ecb579a84748",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PanelController.qml": {
+      "blob": "c386640b7a3ca7104cb23dad2ec04a1659f65ade",
+      "path": "shell/Ui/PanelController.qml",
+      "sha256": "4c08895559a2a7634f6513cb08eda6e05f6ac0bf3d940085229d594b2f383108",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "195e4c291ef0abfd1630cfec21af7bc014b6a6899d0da9c09d70c282e2365530",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PanelHero.qml": {
+      "blob": "4d13cf142cc4fac3c783e35365bb0be4d785546b",
+      "path": "shell/Ui/PanelHero.qml",
+      "sha256": "bf0753e69c91c906b8f1e1a46cfbbd4326228e9d9abde1b4007ee86c0bf78f05",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "24c63a9f5c64a38642b2396266614bd47cd78e170908a3ddffe4c817a81fa362",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PanelKeyCatcher.qml": {
+      "blob": "03cf59f166e9a5e51bb3c161efe74f616870f282",
+      "path": "shell/Ui/PanelKeyCatcher.qml",
+      "sha256": "16f84aedb456fba224bdc40df5c40a5ec3ff7cd701f1ac616811d3aac9cf4cb7",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "be24c57178abbc3c6b9ffe3678f9300f30ff55a97046b7fc629b9f1886ff7f41",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PanelSectionHeader.qml": {
+      "blob": "f0d54fb9244f62e36feeece3d7e7173eff859666",
+      "path": "shell/Ui/PanelSectionHeader.qml",
+      "sha256": "ede63ff97dd3d4d2198b771cbb33dcd07b7026d64d92f1c624e71465d000115d",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "40f2bcfe8e64ee3b0990c178ec3926704494c60f32161d67a932e4b1cb6403ff",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PanelSeparator.qml": {
+      "blob": "27a81ec3a281bbccaa5c254153b9b23a239a8225",
+      "path": "shell/Ui/PanelSeparator.qml",
+      "sha256": "667cd49e89c5911fbe564904720b3d4073057e0b6fa38f03e55fa5949ccd195c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "f0fc5f9623e0669523aef21723072f0e62f6ce13b0d8bfde3954be9062e3941e",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PanelSlider.qml": {
+      "blob": "64396713efcb224fafe75ed850c8a5906b98d26c",
+      "path": "shell/Ui/PanelSlider.qml",
+      "sha256": "997b8db25877e3463e500e7c60a596a5496f44cd903d20938fcdaf2fa81f668f",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "75db10a91d459eaac2c4d57dd102b81eda90ac6a0fe08be0df6a4ee554df6abb",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PanelToolTip.qml": {
+      "blob": "90d3133af50b414682f4e7ae19615a6b6f3e4779",
+      "path": "shell/Ui/PanelToolTip.qml",
+      "sha256": "5520685c2d160002cb4bd62c9e5da193003c071fca69b90e6012ebf0c8ee4ca3",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "53ebce8dd872f98f18d5874ea92075653a80167314f0e44a40481cc06de912cc",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PluginBarApi.qml": {
+      "blob": "03c748b142cd4d3470feae77db60461bb5090428",
+      "path": "shell/Ui/PluginBarApi.qml",
+      "sha256": "91964a42b92c58476a4f961df35148d4c94071344ef1a69eab1563d1496705a7",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "35ef42ed093f49acdf35ae10f698226b32b9560725d8cd04e036e4d1bb675bd8",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PointerMoveGate.qml": {
+      "blob": "e97b9d83e45c286c811f77b5c0e130646b0857bb",
+      "path": "shell/Ui/PointerMoveGate.qml",
+      "sha256": "6f494aadb3b7963c35167cf1b07505c237f27ef07e4fd386f7d041ec302af51a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b49968d3ed58176e3b036c4ae0b445c27d1204383f429962175f6de5f36e04a2",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/PopupCard.qml": {
+      "blob": "3bc8193a105e9fafc4a73ffec333de17d70e15b2",
+      "path": "shell/Ui/PopupCard.qml",
+      "sha256": "83588693a116ac0e0b1e0936d0e12e96e3a8e091812c5dbfd2c16fb81dddd08a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "2bd540ecc83ac4c6d171eda0076a9c260e2e2010fa441e4314d648553d26d57f",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/ScreenMoveRemap.qml": {
+      "blob": "44d2308ad025fc0501f70b3680faf1fc6d13d45c",
+      "path": "shell/Ui/ScreenMoveRemap.qml",
+      "sha256": "ae09782672877502015e517c6f58565cf79b82e0aa1dc56ee5655989863ad8a7",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "8830f097136afbd5ecf29c07860462829dc934c41bb3c526f1afea0ec3719920",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/SearchableDropdown.qml": {
+      "blob": "7728d86bd7a56f0c2b81f61315da4547af656bf9",
+      "path": "shell/Ui/SearchableDropdown.qml",
+      "sha256": "a30cff5297ba595235ead18c956b1268d140b3962375b5ed14d98f6ed0eecc10",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "d47f8a7e2bc0af4a90e01245c78918e6d3fb078574b87afd7e9f886f125c1660",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/SpeedTestOverlay.qml": {
+      "blob": "f1beef92b23df39af806453df260c5e32be1c3fe",
+      "path": "shell/Ui/SpeedTestOverlay.qml",
+      "sha256": "c65e67f0d09ecf0a0a9bd0be2e403cf5c24b8986d9cf021ed06c5c45a1261e3f",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "9bb665b0144458353b3f360f7b517b98efe685d88cfa8e3f708e8f32db9bc42a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/TextField.qml": {
+      "blob": "8d4183f65084348adb804eab84fdd613fa79fec8",
+      "path": "shell/Ui/TextField.qml",
+      "sha256": "b3ad72f56f86c2df164e347d64205c099f77c5fb90933fabea3b0f2a9e2b3778",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b1458b0917a1c39e6f4d247bccc365d8e7efda297fc940f14b234aaf56329a4b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/Toggle.qml": {
+      "blob": "0f2c9b7c49475f7acc4597685d97bc3ccb7cf6d6",
+      "path": "shell/Ui/Toggle.qml",
+      "sha256": "d8ffc8fd7bfa11bb187f203a3cfb8212bb55df4022a503dc02af8626bbfd1f03",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "73849e3416493a6ec9996874220941f33235cc76ee90aff016c0c3dca28f1cbd",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/ToggleSwitch.qml": {
+      "blob": "f1aa80fa61fd7549c3f8ed455a3494c468961ae8",
+      "path": "shell/Ui/ToggleSwitch.qml",
+      "sha256": "789abfa94092a99ea1b06a5ff5ea24ae5431f611cd865fc0a9050180e9e0cd62",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "7c1d3c09574d3ba2f61756bec3921c23b51b864f143b4f408bdaf827e71fd439",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/nomarchy/Ui/WidgetButton.qml": {
+      "blob": "107fcac63772714a9157d2cac0b81d84dea5d759",
+      "path": "shell/Ui/WidgetButton.qml",
+      "sha256": "9a7fa232a87ad5afa5e032fd57324bfa36013fc524ce8eaf6329c046753abd31",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "3dd5c259fadf3a4277dcb80182c0c09bf7b704758270f43d356f0d73d038821b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/README.md": {
+      "blob": "092dd20cbb2252ac6b0bcb84831d48de9448b7cf",
+      "path": "shell/plugins/README.md",
+      "sha256": "cfe29fae2028541e8124296c3b32f55e5406a767c2177c2c1b7570df7a86c934",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "cfe29fae2028541e8124296c3b32f55e5406a767c2177c2c1b7570df7a86c934",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/Agent.qml": {
+      "blob": "843901fa0810dcaac5ffb537cd858784916b29cd",
+      "path": "shell/plugins/agents/Agent.qml",
+      "sha256": "fc37dfb3363e3212becc999785969b31d2dedcb32df9b776dd0fa9bbbed30a83",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "1946ad89b98ae9e88bdfb798598b097ccef1d30b94cdd347cbfec19b4ab6c57b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/Main.qml": {
+      "blob": "7c3bb625b549e56f5060c63438683a787e6746f1",
+      "path": "shell/plugins/agents/Main.qml",
+      "sha256": "888ec6693a0b74b1a6219eb0dfc7c46388437d03531c711a346797cc2d5f2028",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "45f97356ac376e3b6ede75dae9cb0ced3589c1e8cd9f6f4ac98229c612e33d6d",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/Panel.qml": {
+      "blob": "60677e9199a0bc03c9340c904c57a698c3b7a8cc",
+      "path": "shell/plugins/agents/Panel.qml",
+      "sha256": "15f9eeacc3dd25cf007171c695b4d1788eab33a402f6a3b400834d2fdbb4c21b",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "373fb495cfb8ab00662496ca336433302e625179526324a066fb6824d633bc89",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/README.md": {
+      "blob": "26af2f72c6d8bb37646454f86a04eb71f094b1e5",
+      "path": "shell/plugins/agents/README.md",
+      "sha256": "4fcbf3f800cd52cb0b9011cf233cd943897383a5be6e9474dfe466abb5f85804",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "4fcbf3f800cd52cb0b9011cf233cd943897383a5be6e9474dfe466abb5f85804",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/assets/claude.svg": {
+      "blob": "d3007012b79a7a0217ea442cb1a7666fb7e5b47e",
+      "path": "shell/plugins/agents/assets/claude.svg",
+      "sha256": "0df6dad23995f5a76c6db8cc2a4e646ff45bd7a0626ef98662a7025646e5eea1",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "0df6dad23995f5a76c6db8cc2a4e646ff45bd7a0626ef98662a7025646e5eea1",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/assets/codex-light.svg": {
+      "blob": "62b66865c61271efb53561edb882d6a135cb5935",
+      "path": "shell/plugins/agents/assets/codex-light.svg",
+      "sha256": "dc510dda4e7e43c214e6a5a023b9909bc645b45f2fdde537ee6d6b09f1bbc111",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "dc510dda4e7e43c214e6a5a023b9909bc645b45f2fdde537ee6d6b09f1bbc111",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/assets/codex.svg": {
+      "blob": "1716a1316693e3384c3a313337041e8d7a369ea4",
+      "path": "shell/plugins/agents/assets/codex.svg",
+      "sha256": "f1aeeba6d631feca31129bbc06ac7f813078d6bafa3837061e0ead173f36b857",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "f1aeeba6d631feca31129bbc06ac7f813078d6bafa3837061e0ead173f36b857",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/assets/fireworks.svg": {
+      "blob": "a659bed9fa9145712d2d5ccb42fe24412a92b15f",
+      "path": "shell/plugins/agents/assets/fireworks.svg",
+      "sha256": "842f35cc7d5f20f8a6f08fddc78f206812a3b9f2c104e09916a5f536058941ed",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "842f35cc7d5f20f8a6f08fddc78f206812a3b9f2c104e09916a5f536058941ed",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/assets/grok-light.svg": {
+      "blob": "544685d4d9a384503bd04ba8fb0f010f00140eb9",
+      "path": "shell/plugins/agents/assets/grok-light.svg",
+      "sha256": "c7f8a25f619e38f125b9fcd5adeba267b92ef753cd15369427c08ce4f0b13aad",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c7f8a25f619e38f125b9fcd5adeba267b92ef753cd15369427c08ce4f0b13aad",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/assets/grok.svg": {
+      "blob": "1353d116726ff24ca80c151fea93a097bf0fbd89",
+      "path": "shell/plugins/agents/assets/grok.svg",
+      "sha256": "3c5a8033a232fa5990cc13fc19f3907ad54f2af4ed593862b5d6bc39c7ea13b9",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "3c5a8033a232fa5990cc13fc19f3907ad54f2af4ed593862b5d6bc39c7ea13b9",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/agents/manifest.json": {
+      "blob": "7ca52484b122ffb939bfbf11418b66314a651014",
+      "path": "shell/plugins/agents/manifest.json",
+      "sha256": "7983f460e0a457d54b918eccae8afce3c0c1ac63227a0990ed76e975ae34bf5c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "7983f460e0a457d54b918eccae8afce3c0c1ac63227a0990ed76e975ae34bf5c",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/Bar.qml": {
+      "blob": "745adc66c07ce8ba944e3fb9ca9fc694d6c000ea",
+      "path": "shell/plugins/bar/Bar.qml",
+      "sha256": "1aa354d9e50fb4452a30d3077dbd72fe5d27e80f611ea9dc3476c53a1323a2d1",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "412ce63a4ff2deab33e49b0d696a8945fbe510807b31b305d299842d574452f0",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/BarModel.js": {
+      "blob": "36900e5b48259528b250aa1ddd6228c56cd6b707",
+      "path": "shell/plugins/bar/BarModel.js",
+      "sha256": "908f30edce60dcba46d2039ba3d501fd0faa35fa1f90b7dbda69439288f8a8d0",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "908f30edce60dcba46d2039ba3d501fd0faa35fa1f90b7dbda69439288f8a8d0",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/README.md": {
+      "blob": "d0934f1145367984bd1b85ee96c8134d91bb8df9",
+      "path": "shell/plugins/bar/README.md",
+      "sha256": "4f93cf4c07f44bb1269d7a63b22289fabd8f0d9f3f488f3db33bf0d178ffe6cf",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "4f93cf4c07f44bb1269d7a63b22289fabd8f0d9f3f488f3db33bf0d178ffe6cf",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/indicators/Dictation.qml": {
+      "blob": "57f3c3196ebe048f724c16dc6e5581ab65eb4832",
+      "path": "shell/plugins/bar/indicators/Dictation.qml",
+      "sha256": "581498154ecbfaa64dcc0612dbac417968b8567404c0cabb13fa092f339c7ac6",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "39fb865e304596aedf2cc7f2da398857789755b1707f2cda02d6557ce012671e",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/indicators/Dnd.qml": {
+      "blob": "052469bf7dc86f6d567640aa3587fc1a5ef84009",
+      "path": "shell/plugins/bar/indicators/Dnd.qml",
+      "sha256": "ef3dfda58d9a874d304d6c7742508535957d99e388d2140ca90d14f1b29050d1",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "74a865b581727a472684348d7d9ad05a5c123d8320c328358facd8bb65099064",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/indicators/NightLight.qml": {
+      "blob": "b15744c7eadda914578a5737f774afdd1fe058f6",
+      "path": "shell/plugins/bar/indicators/NightLight.qml",
+      "sha256": "9a7d5dbbcf5f2b1612d673cef8fba26c53584364e12b43935f1d02a66fb404d2",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c5ee5959ef4648026e3a6c5a8458fc1f9d6e2765c09b137fe1717ff3afa2cf2f",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/indicators/Reminder.qml": {
+      "blob": "3441edbecf37213642190a4cee55adc1261bda80",
+      "path": "shell/plugins/bar/indicators/Reminder.qml",
+      "sha256": "51cef554abf4b4b28692cee73add20e2c34bd9883bfed74be10b5334d73f7c7b",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "fc72bb1887386c2b3ff67d33fcf7850b9753a7c2175e34dec4ca8c065c2562cc",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/indicators/ScreenRecording.qml": {
+      "blob": "271e1c399c2823f700980866a28c51112420e6c5",
+      "path": "shell/plugins/bar/indicators/ScreenRecording.qml",
+      "sha256": "e336f4e14e0875fe56cb0c1008799506eb5023051c80e530b9e1f35fedbce2df",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "33fb86df6395077437799d3bc1a915e8ac6ee4f8b2d83a537f101aa31f5c4dd5",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/indicators/StayAwake.qml": {
+      "blob": "70a7829e50aacb4b863d1af038b84fc5572c062b",
+      "path": "shell/plugins/bar/indicators/StayAwake.qml",
+      "sha256": "0701f2231d292af5ab500cb7be574222d0be82a7831eb8188da038f2347bdd13",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b69447bbff182ee39a16fd70e43ee4add2deda2dc40fd8b6a94f5752561b4341",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/manifest.json": {
+      "blob": "d929c0a1deed41fc0f31f81bb2d1a5a00f67c010",
+      "path": "shell/plugins/bar/manifest.json",
+      "sha256": "cdb1e824279ff44d8e48d8aea4e17a4dd9c115d6cc8d3ddf5c964fba12b143bb",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "cdb1e824279ff44d8e48d8aea4e17a4dd9c115d6cc8d3ddf5c964fba12b143bb",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/ActiveWindow.manifest.json": {
+      "blob": "ab274f7aa2e670b71305453b000cd1b94e64eb44",
+      "path": "shell/plugins/bar/widgets/ActiveWindow.manifest.json",
+      "sha256": "b329d7bbec36086c2f72f904029229b71d4c3ad3afb96ce0ff3cf05b9eda9b80",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b329d7bbec36086c2f72f904029229b71d4c3ad3afb96ce0ff3cf05b9eda9b80",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/ActiveWindow.qml": {
+      "blob": "251d48abca717352bf6f3c422dab6f4d1e9e21ef",
+      "path": "shell/plugins/bar/widgets/ActiveWindow.qml",
+      "sha256": "f167af6cf69c109817b0c99218fb9961615c4c30ac7c6008b8f670633f2a183d",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "7ca1bede630e4a72a93134f41404c9e6f37b49884504e2850089acaeb9ec9671",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Indicators.manifest.json": {
+      "blob": "4296c7f3df38b8c515185c8c90d17320b9ee8769",
+      "path": "shell/plugins/bar/widgets/Indicators.manifest.json",
+      "sha256": "0185087e4db948cb2f657376e7cae231ba7b28a38fd74c67b972566b23b4eb70",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "0185087e4db948cb2f657376e7cae231ba7b28a38fd74c67b972566b23b4eb70",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Indicators.qml": {
+      "blob": "c2e05cb2e236707b3e668c18ca704f7626b23eeb",
+      "path": "shell/plugins/bar/widgets/Indicators.qml",
+      "sha256": "2d0efe82609de4e682967fc2f910cf6416f736b892d51250e280f9c902138c33",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "0948cf32c94babd1a3a94d72c76f9f65e08d3d82181691428e7e62617ec5e33a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/KeyboardLayout.manifest.json": {
+      "blob": "cc5ad783cd4a7593c60f5742bcc6edef2fb90045",
+      "path": "shell/plugins/bar/widgets/KeyboardLayout.manifest.json",
+      "sha256": "51613070b3b2774c4b7ab4a7c5b2b52319a030f5350485e95dba62fae819723a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "51613070b3b2774c4b7ab4a7c5b2b52319a030f5350485e95dba62fae819723a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/KeyboardLayout.qml": {
+      "blob": "6c3e72065232cfacb16059d06dcc3bea8de29e71",
+      "path": "shell/plugins/bar/widgets/KeyboardLayout.qml",
+      "sha256": "54a7e066a1e8002d48fa62110ed6bb57b5660dfc3088b75f9f98b6097ced2035",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "4ff36861739cb7f239eb35307cef48ae8a5c60f83bb3c22592e3d6860b6561d6",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/KeyboardLayoutModel.js": {
+      "blob": "f46ee555c44de02866d6a6d7e02d3b4ccd3084ca",
+      "path": "shell/plugins/bar/widgets/KeyboardLayoutModel.js",
+      "sha256": "722e0e4eeaac0fa01660175d2da7fc6a2ba5f2b01d71843a8c731591979d2c2d",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "722e0e4eeaac0fa01660175d2da7fc6a2ba5f2b01d71843a8c731591979d2c2d",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Microphone.manifest.json": {
+      "blob": "7cc837c55144c1fbea89e22b1047c0904ac4f009",
+      "path": "shell/plugins/bar/widgets/Microphone.manifest.json",
+      "sha256": "58f9f212d3a840bc4ebe276076ec37ba19977f96808e8a8c2ce00aa2a35b8055",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "58f9f212d3a840bc4ebe276076ec37ba19977f96808e8a8c2ce00aa2a35b8055",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Microphone.qml": {
+      "blob": "4f1bf211cf2ab40e3a3939ed98613bb056c394b1",
+      "path": "shell/plugins/bar/widgets/Microphone.qml",
+      "sha256": "29b9aa5143074c8cbcaee32bbff291204e5358c8fb07bb2e82f53f84a2568dad",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "d2ca798747a9c5061dbda58f3a8c84a09dff5a86df7ad9eaa7ac88a999abeb20",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Spacer.manifest.json": {
+      "blob": "a258f1471159d1c735604b6e8c7a0d3797813cca",
+      "path": "shell/plugins/bar/widgets/Spacer.manifest.json",
+      "sha256": "760ef0a8c95587453907b621ca04ec7349311a154fb5d1b86bac9b1fa3a370fa",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "760ef0a8c95587453907b621ca04ec7349311a154fb5d1b86bac9b1fa3a370fa",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Spacer.qml": {
+      "blob": "542d7d732262aeb99f0ed88d5e84a45a17556329",
+      "path": "shell/plugins/bar/widgets/Spacer.qml",
+      "sha256": "85abd1cd06755e57194b86d30df9c31e7521e5c91f5a663d9cd6420b9e91c545",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "d8e6e90fd39fc1dc8e86ed7e4dcc9d57d2818f7cc7679388b4b5c669b6574bf5",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/SystemUpdate.manifest.json": {
+      "blob": "855cac7bc0441ef665900cf3714217484da867fd",
+      "path": "shell/plugins/bar/widgets/SystemUpdate.manifest.json",
+      "sha256": "daf0806360b5c8ffd71a0d08d9ef0e0f69048ea85c4b10f45b4a8e30b4601328",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "daf0806360b5c8ffd71a0d08d9ef0e0f69048ea85c4b10f45b4a8e30b4601328",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/SystemUpdate.qml": {
+      "blob": "2baf6b0d07cf9643c476d29aebdce458137b2f7a",
+      "path": "shell/plugins/bar/widgets/SystemUpdate.qml",
+      "sha256": "9a4f7ce4596fab50066b2d959cbdb2c97cd13fcb2478f69fbfcfc619e205c9d0",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5bca352edfb0d78d78249b27982baae41f3cb52fa1caff2516fb1fd014c4ea7f",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Tray.manifest.json": {
+      "blob": "c3bc4180c8a6415878bd0bc46b700c7088af18ad",
+      "path": "shell/plugins/bar/widgets/Tray.manifest.json",
+      "sha256": "ece62a8a728bf5903b344f293711379df62088b94532237ca42f432c84230fb2",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "ece62a8a728bf5903b344f293711379df62088b94532237ca42f432c84230fb2",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Tray.qml": {
+      "blob": "dfe11ad783c0b2ebf3dbdc14f1be6bf36a2f3b10",
+      "path": "shell/plugins/bar/widgets/Tray.qml",
+      "sha256": "43ea89f4b3bba2c570f0786302d8ce7c5109ad3a36b8c3eab7836b229b970ac5",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "770ea02870415d985bd92b2a434462327b8bc8214799a68c2390e001d1794dfc",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/TrayModel.js": {
+      "blob": "98a41da64e2a4155ce0cbe27f81e57447721b4d6",
+      "path": "shell/plugins/bar/widgets/TrayModel.js",
+      "sha256": "925a879daf505071608094664c7c53679eaa77b74c169434be026499ccf6c27e",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "925a879daf505071608094664c7c53679eaa77b74c169434be026499ccf6c27e",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Workspaces.manifest.json": {
+      "blob": "e51f7a0aeeda1e20973522344390e3a18e6789e7",
+      "path": "shell/plugins/bar/widgets/Workspaces.manifest.json",
+      "sha256": "4f381b91cd9e6306870e7ac03ce10ad20248178b45c7cd5d738fda6924df5da3",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "4f381b91cd9e6306870e7ac03ce10ad20248178b45c7cd5d738fda6924df5da3",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/bar/widgets/Workspaces.qml": {
+      "blob": "ec0482a59ea06c0fc7b0dc2d1e35d6ecf2b7022a",
+      "path": "shell/plugins/bar/widgets/Workspaces.qml",
+      "sha256": "d0509e734d76d3c8cb68502a657ebae52e66bcc06988f2930567d67004f28325",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "f09bb80403913effe7fbe4a59cc32b279d5715661f0318389e7ec89b0a499e1d",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/dev-gallery/GalleryPanel.qml": {
+      "blob": "680bdbefd868aa42cf39155a6a504d5bdbad7a48",
+      "path": "shell/plugins/dev-gallery/GalleryPanel.qml",
+      "sha256": "4fa15562d85fd021a7cfe46474e0bdda4b063c3f4f56c6c61dbb5148b6f5aaa8",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "caadfa20ea9393e8a5b164b4b901fb4cb3b06a37834013e87b6e96c42f22b1d4",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/dev-gallery/manifest.json": {
+      "blob": "5491a9be1bab8f17cfefca0139d48e796b77137f",
+      "path": "shell/plugins/dev-gallery/manifest.json",
+      "sha256": "5e17304ee1689c76240cf66850981cc6d6411bffc2608cad3b93dbb12135e86a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5e17304ee1689c76240cf66850981cc6d6411bffc2608cad3b93dbb12135e86a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/emojis/EmojiSearch.js": {
+      "blob": "b36fa58c2d5d6483342668d316045c6c55cce505",
+      "path": "shell/plugins/emojis/EmojiSearch.js",
+      "sha256": "6d27be1181c3e79f149e0b2b0385826ff3037fe68ed4488160c7ada1b4a77e15",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "6d27be1181c3e79f149e0b2b0385826ff3037fe68ed4488160c7ada1b4a77e15",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/emojis/Emojis.qml": {
+      "blob": "b1bcdec0d5dedb4d90dd0119a6025b0003b349fe",
+      "path": "shell/plugins/emojis/Emojis.qml",
+      "sha256": "98d52418818c92d2037d7dced5ac4e2f1b73a6bb9e6d9f16b0bec047c1cbb667",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "091fee26edc0c9960fbb5bbf424399a1c6ddd84c85b556f33695cc9d4ee9dec2",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/emojis/emojis.json": {
+      "blob": "27c7a252445dd5bb8e7c52a1cff08c80e5c384bd",
+      "path": "shell/plugins/emojis/emojis.json",
+      "sha256": "48c9e885e2c1b948170d0508e34433fb5d15ad1946d171a12f746005c6f8664f",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "48c9e885e2c1b948170d0508e34433fb5d15ad1946d171a12f746005c6f8664f",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/emojis/manifest.json": {
+      "blob": "f04b47f257dcba00658a148fb8b39c6407cad5d3",
+      "path": "shell/plugins/emojis/manifest.json",
+      "sha256": "6d4873361e50ff25318f103db4d52d79bdfcb090a705ab71ea3b5c4ae466b7b4",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "6d4873361e50ff25318f103db4d52d79bdfcb090a705ab71ea3b5c4ae466b7b4",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/image-picker/ImagePicker.qml": {
+      "blob": "bb44869206d26f923b076f844fcd6b5e1b291d58",
+      "path": "shell/plugins/image-picker/ImagePicker.qml",
+      "sha256": "5e17d408af0ffa83770983899c49a6b269e90e3b5bcb05140edb2a46b629c6c7",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "43409795f8ea308ff3dd8d1d67b148cf201bf66128a1cc36ae35752901feb3af",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/image-picker/ImagePickerModel.js": {
+      "blob": "86c4b07a831577180619295c957eafb9fd66fe09",
+      "path": "shell/plugins/image-picker/ImagePickerModel.js",
+      "sha256": "c4a4daf799d28e3ac12f45833658121632f2d381f9b6c18b297563485a93683c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c4a4daf799d28e3ac12f45833658121632f2d381f9b6c18b297563485a93683c",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/image-picker/list.sh": {
+      "blob": "0fb7411723605b82c8635361a84de605685f875a",
+      "path": "shell/plugins/image-picker/list.sh",
+      "sha256": "255e70e49700c2550fb2987be6bc1e9f5604556bdd58b6340592797ef8ee3854",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "255e70e49700c2550fb2987be6bc1e9f5604556bdd58b6340592797ef8ee3854",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/image-picker/manifest.json": {
+      "blob": "debd18777c05fddd8d7ac9e9af1b6c57b85574a6",
+      "path": "shell/plugins/image-picker/manifest.json",
+      "sha256": "b255a60b42c927b1d6e191ca5a70a30fb537601a1a13b95c4bcc0646f7d6f64b",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b255a60b42c927b1d6e191ca5a70a30fb537601a1a13b95c4bcc0646f7d6f64b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/menu/BarWidget.qml": {
+      "blob": "61e5e8045d84bb58302f314f6bf79e9d246931b3",
+      "path": "shell/plugins/menu/BarWidget.qml",
+      "sha256": "6c5b5d7985a4db3e8212fc4f72a0294a4b6f3de5c7691e7065387cd21e3e776f",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "422965f8651593d5caff083eb36c0780976fd52b27f542caf74ed09031a0d06e",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/menu/Menu.qml": {
+      "blob": "1625375e64b3fe63dce11ff2d6f4970be0b91c3a",
+      "path": "shell/plugins/menu/Menu.qml",
+      "sha256": "a9d924347c3bdbde8f388dfa8dd0bba9956714e810d06530d2248251a892e479",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "1e4c0be494e780348cbc67d5b0f0254e5db1c8b489923dd6aac57ad00d21acc2",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/menu/MenuModel.js": {
+      "blob": "53c49768e1ff0511aac2a84f61d9781b491039fb",
+      "path": "shell/plugins/menu/MenuModel.js",
+      "sha256": "1caf3e5bb74855aaae923c74ffea1d792959a4dbbcb339fcdc170788bdbb34c7",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "1caf3e5bb74855aaae923c74ffea1d792959a4dbbcb339fcdc170788bdbb34c7",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/menu/manifest.json": {
+      "blob": "4227a227e3a512d0f0ebced87e66cddc44d86bf8",
+      "path": "shell/plugins/menu/manifest.json",
+      "sha256": "2cf1fe472ac75116c221a01999864bc2227f567ab42d6b61565b96551a44c060",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "2cf1fe472ac75116c221a01999864bc2227f567ab42d6b61565b96551a44c060",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/notifications/NotificationLogic.js": {
+      "blob": "b152dc06634c69cf8c098e9a1fe6f1cf40923fba",
+      "path": "shell/plugins/notifications/NotificationLogic.js",
+      "sha256": "648c49efef4ea0b6053aa04fcb5eb17e7e749e00e0ded64a5db1c5db397ad64a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "648c49efef4ea0b6053aa04fcb5eb17e7e749e00e0ded64a5db1c5db397ad64a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/notifications/Service.qml": {
+      "blob": "cba13cbedb748bcdaf8d7a3a70fd96464005cdbd",
+      "path": "shell/plugins/notifications/Service.qml",
+      "sha256": "d292ef0ab96e08afe15e3fb8bc3ca9e65bb3d6f050908b245909fc99f171de9f",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c53261218362bce6624e794a4323b0a960f70338a3be7887fde7a66285018a02",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/notifications/components/NotificationCard.qml": {
+      "blob": "d7df8d83655fb749c03c27810c0667aa84340c23",
+      "path": "shell/plugins/notifications/components/NotificationCard.qml",
+      "sha256": "2e74b0644eb785cbdd21f275111ef6277ee19282754463c7d9c3f058cdcec0f7",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "8c66a8add0f4933d8f54ff5a89a7f6199f12b90e76188e9b3ffccdf8b15313c8",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/notifications/manifest.json": {
+      "blob": "be71e3c2aa20543dfc4a7fa95ca7741944cf8260",
+      "path": "shell/plugins/notifications/manifest.json",
+      "sha256": "82ed1a26f0040ddff78dd0ed1f12c5e4b49929ec5d0efc7ea62bedabbf48e910",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "82ed1a26f0040ddff78dd0ed1f12c5e4b49929ec5d0efc7ea62bedabbf48e910",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/osd/Osd.qml": {
+      "blob": "69ddc25bbcd1db1247e3fce07f0023dfb0889ce2",
+      "path": "shell/plugins/osd/Osd.qml",
+      "sha256": "dc7dc42cddd9c254710f0dd3abc34ac75baf7f3dcd8776abe339f5abf2460876",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "f520cef4a30c420753444a352ec5956cfd9a2665f3167483c19da39a789689b5",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/osd/OsdModel.js": {
+      "blob": "a29ca81b5d7612092dad314d4abfc127cda69f3e",
+      "path": "shell/plugins/osd/OsdModel.js",
+      "sha256": "ad8cc27c204587a9aac9a7ec0513c72a1a33fe6e83090ee91b4e2c2bfe5fe35c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "ad8cc27c204587a9aac9a7ec0513c72a1a33fe6e83090ee91b4e2c2bfe5fe35c",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/osd/manifest.json": {
+      "blob": "b2026048a16ccf422e572d7d866bfa717fda4ebb",
+      "path": "shell/plugins/osd/manifest.json",
+      "sha256": "a000056d0e7e372b2a46960a24fa578ab39a20cfd620d423688536fe68b40054",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a000056d0e7e372b2a46960a24fa578ab39a20cfd620d423688536fe68b40054",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/audio/Model.js": {
+      "blob": "03b2f8aa3286a2a05785c96e9d8c46418e3ab466",
+      "path": "shell/plugins/panels/audio/Model.js",
+      "sha256": "290dc356ed01f10bbcf977524c947ddcf086bdab72e7f4c237635bc71a581d87",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "290dc356ed01f10bbcf977524c947ddcf086bdab72e7f4c237635bc71a581d87",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/audio/Panel.qml": {
+      "blob": "548c409b91ca0b09306424cd4ee3b66d736279b5",
+      "path": "shell/plugins/panels/audio/Panel.qml",
+      "sha256": "f6bcfa809b4ea1627b236f34f9227900435cc0d644137dede8a7595b28e1f7e5",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b5c3a28d828c6322a7d710d19736eccc360bf68d6545bf2cfe4a0f1587241ad5",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/audio/manifest.json": {
+      "blob": "3e130f27c771aa04cbd7d8895c4aac47bf434f9d",
+      "path": "shell/plugins/panels/audio/manifest.json",
+      "sha256": "8322d00019751f81d80c8748be736b380d8cb375721806aa8987ee5200b6e487",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "8322d00019751f81d80c8748be736b380d8cb375721806aa8987ee5200b6e487",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/bluetooth/Model.js": {
+      "blob": "55b29bf0bfa6f17bab09c6f1b58a8ce80324b61d",
+      "path": "shell/plugins/panels/bluetooth/Model.js",
+      "sha256": "b34f3259c6553f20ce37619d2f390cd3293303266f89f2a6df0b6810da384417",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b34f3259c6553f20ce37619d2f390cd3293303266f89f2a6df0b6810da384417",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/bluetooth/Panel.qml": {
+      "blob": "11b0ce0cf8ee3bdd2fc6db392d21a169016a2e6c",
+      "path": "shell/plugins/panels/bluetooth/Panel.qml",
+      "sha256": "f41d78c1f3736e1a30bfaf37fedba543b543f29f5abe955683ae930aea7aa93c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "00fb0eafdf2fe42a3d9305f187fae86b208e6b28e87d891ec6dcd01cbb9451d5",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/bluetooth/manifest.json": {
+      "blob": "6c87c6d997093a3c35ae862092ed03db459631d9",
+      "path": "shell/plugins/panels/bluetooth/manifest.json",
+      "sha256": "c15c51ab8a6cb82df8ebe3a5195b8d69c69d2ff9bbd00d748204d81a3ddc1d8a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c15c51ab8a6cb82df8ebe3a5195b8d69c69d2ff9bbd00d748204d81a3ddc1d8a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/clock/BarWidget.qml": {
+      "blob": "3235a1cc1852dee65f4b17f70d61a79c237a145a",
+      "path": "shell/plugins/panels/clock/BarWidget.qml",
+      "sha256": "0ea50589b9d56b9bac60668c112df633200aadcbe014529c6f50648c0877110e",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5bf1a1c8aef7045796da9774cc382faa93310c03afe2f59c2056a90d65acb516",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/clock/Model.js": {
+      "blob": "58d767f1d09cae728d26f1c929c6aa27df8605d5",
+      "path": "shell/plugins/panels/clock/Model.js",
+      "sha256": "5517a961b76440dc1df92d47dbe030770cb52d1750030dde5e62c599dd0f4258",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5517a961b76440dc1df92d47dbe030770cb52d1750030dde5e62c599dd0f4258",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/clock/Panel.qml": {
+      "blob": "ec55afd36542b56e2847f9d9cde2ebb3b1ec54f5",
+      "path": "shell/plugins/panels/clock/Panel.qml",
+      "sha256": "f216bbca8ed1004f4ca8939253d016aca9c57e0c1f9b1031d29b2007285ad304",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "9ea77b11ed832c4d9379d382ad47a97fe9cf81f66c7ea40809a4125a46b0afe2",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/clock/manifest.json": {
+      "blob": "1640121687c6871cd0514feb9c3a7be37f6c49d7",
+      "path": "shell/plugins/panels/clock/manifest.json",
+      "sha256": "81d320cae7a86c14f961cf3586dbfeecbe689cd002e0a37a502a01c6da781d26",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "81d320cae7a86c14f961cf3586dbfeecbe689cd002e0a37a502a01c6da781d26",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/disk-speedtest/Panel.qml": {
+      "blob": "3b86f5be04e384a29177c964aace4349748ad98e",
+      "path": "shell/plugins/panels/disk-speedtest/Panel.qml",
+      "sha256": "b9cffa6c2036a9d3ca1bc53999e62a19ae2577339602239f44dc462fdecc198c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "f10a52455213813f36a088083b36652b57ff324d89f6b679b084ebcb21a2abab",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/disk-speedtest/manifest.json": {
+      "blob": "2c7e5bc49f8c937cbc1cbc26138889cc891046d2",
+      "path": "shell/plugins/panels/disk-speedtest/manifest.json",
+      "sha256": "038287260f646ab66b23d17acd4ba68f611b92b076dcfa9df569abdbd1f1891f",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "038287260f646ab66b23d17acd4ba68f611b92b076dcfa9df569abdbd1f1891f",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/dropbox/DropboxIcon.qml": {
+      "blob": "6302b87cc321862707f397694b7d924024d04c05",
+      "path": "shell/plugins/panels/dropbox/DropboxIcon.qml",
+      "sha256": "3367632df6a80998e377a085483deb61175bf572138db81bd8f71423d06ca349",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "d414a84dfe3f537bdb20db586d0b9d144d2a420539eb687b15e8ff1017c1342c",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/dropbox/Model.js": {
+      "blob": "f2eaea74caa965ef8547c029b4fa3568100e07e5",
+      "path": "shell/plugins/panels/dropbox/Model.js",
+      "sha256": "3f4eefeafefbd360766069ca7e05cb89bdff9b36322c80178b221163e3d956f8",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "3f4eefeafefbd360766069ca7e05cb89bdff9b36322c80178b221163e3d956f8",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/dropbox/Panel.qml": {
+      "blob": "1a415846333d80e69068a9bd90f17a5863d1a11a",
+      "path": "shell/plugins/panels/dropbox/Panel.qml",
+      "sha256": "450e26e05b4b24ac5ccf8b309073152e1debc4d74d1bf32338b1cb499e90931e",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "56c3a121f709b0b27068e208fb1df193327828fd123e47795c4fc055165d09de",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/dropbox/Service.qml": {
+      "blob": "f4d56f4fccf9514c2f35ad1097634e4a5e7851b7",
+      "path": "shell/plugins/panels/dropbox/Service.qml",
+      "sha256": "7bfdb9cbedcb374adf150453f918f36468b5ab4c600d0c990f6a61324d6900ae",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "05a77fd694da59ac90e8758bcf9dcef39c942277b41b871de6f172ac895bb9a0",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/dropbox/manifest.json": {
+      "blob": "76bfdfd9efbc4cf696567cc29128070e82454e89",
+      "path": "shell/plugins/panels/dropbox/manifest.json",
+      "sha256": "03860bd138fd4dc87a2a683444018d506e542b408d43618866ae9010ba32f094",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "03860bd138fd4dc87a2a683444018d506e542b408d43618866ae9010ba32f094",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/dropbox/status.py": {
+      "blob": "70e4a93f151edffe57287bd5cdd49d8c9deaac40",
+      "path": "shell/plugins/panels/dropbox/status.py",
+      "sha256": "32a9be54c2149622bb96c2fc0742f490ea75f637bac13f07255c7c0095fcf835",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "32a9be54c2149622bb96c2fc0742f490ea75f637bac13f07255c7c0095fcf835",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/Arc.js": {
+      "blob": "922e5cf0a3f8f29235ce77f665e63e0c3c2d5e1b",
+      "path": "shell/plugins/panels/elsewhen/Arc.js",
+      "sha256": "b9d2046868e68f8551bce8a2921cae9cbb546f323fe93f672667e09685daf014",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b9d2046868e68f8551bce8a2921cae9cbb546f323fe93f672667e09685daf014",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/ArcText.qml": {
+      "blob": "b4ae6ea1667e642b5df48d436519de93c3b6c46a",
+      "path": "shell/plugins/panels/elsewhen/ArcText.qml",
+      "sha256": "6a5394b23f9c79abafcf290d9e63dbd0dc20326c86b0dc3a2913e648bf71fbf5",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b8d5be13349154c5cec651c8aa7648dab4123dd23832fff6b69a54026245aa43",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/CityMatches.qml": {
+      "blob": "bb80f7897ade2922bcbca54cd19cb005a6601e11",
+      "path": "shell/plugins/panels/elsewhen/CityMatches.qml",
+      "sha256": "d4ac01e775487348c02c973bae29b2c38e7677fbd50d0a3f13bc2f2005d4aeac",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "6cb4f34cfdb799991f2eeeed55ac731947ee97407dd2bd79e2e06aad992d3d13",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/CityRow.qml": {
+      "blob": "6222c014145a2368f9283c72988ef0a2dbd6685f",
+      "path": "shell/plugins/panels/elsewhen/CityRow.qml",
+      "sha256": "48d1b8cd014e1bd19933fbffb684c56cd4dee83203da985c27012e26fffb8a62",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "f54d65241e3bb957dd748ef233a6a295fa6185b9d863596771fdc042d924bf6a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/CitySearch.qml": {
+      "blob": "e91cae2c509cd2cfdfdda8a79436d36ed3f3dadb",
+      "path": "shell/plugins/panels/elsewhen/CitySearch.qml",
+      "sha256": "15c7817f48245a9364d4230d6d381cc427227138ef9aa942c1666e35a8360188",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "e60f483894fe1bd6612f2fd1a51334555fbb9510847782f3c7821d1f168c897b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/DaylightStrip.qml": {
+      "blob": "4c171c98e4b70a6d8834f566e6a004ebfc4103a2",
+      "path": "shell/plugins/panels/elsewhen/DaylightStrip.qml",
+      "sha256": "31a33b36ecbed1887e2dbd69674c807078447af7df9f4e0ab86a84f75fdbe1e4",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "4d8f83dcf4a0ebe60248a9485b81ec8feaa2dc83c5c6ebef4e24002c17df01a3",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/Globe.qml": {
+      "blob": "335312eca513ab9e1e6e718c1842ec83ce3f3c4b",
+      "path": "shell/plugins/panels/elsewhen/Globe.qml",
+      "sha256": "a3f20d28e296e0ecece5a0b91924b18d8e40d709dd2f53d52a3cfaa89a924802",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c3f3d13bdf346fbbde32e80ac14c5abaf98a4918d9bb05535bc8c1e57487b66a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/GlobeFooter.qml": {
+      "blob": "5dd1ad2d6909d21e8bfb5c3a8be6d8ca43a82ad4",
+      "path": "shell/plugins/panels/elsewhen/GlobeFooter.qml",
+      "sha256": "784ea52ba4b1e85c945aefc219d59e0980e52f6603c22137c8ffd6a7ab0d3014",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "2eb8b5d3ddcb058ab1c485d78257b10429ff8ed7ebc5aaa7658eec4a3237f51b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/GlobeModel.js": {
+      "blob": "979db4c67404ed59ce9d90c121bcc1573b0f98ee",
+      "path": "shell/plugins/panels/elsewhen/GlobeModel.js",
+      "sha256": "18d1609e5b7c978709bed63d3178712cc2d934d7106ce8d00adf9a6e431af957",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "18d1609e5b7c978709bed63d3178712cc2d934d7106ce8d00adf9a6e431af957",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/Greetings.js": {
+      "blob": "a8245ff05c4e55ab55c259f3f310cfb0fdeb4e3e",
+      "path": "shell/plugins/panels/elsewhen/Greetings.js",
+      "sha256": "d65ca5ab3ccf96ad38d7e5e1543a6a50164c32d342792ef34c1d9987a93b9afa",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "d65ca5ab3ccf96ad38d7e5e1543a6a50164c32d342792ef34c1d9987a93b9afa",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/HeroTitle.qml": {
+      "blob": "9629408f32e212d0d52f2357652703ab992a3f17",
+      "path": "shell/plugins/panels/elsewhen/HeroTitle.qml",
+      "sha256": "6a4f1f2615484443bdbe02f86a9d339236e97914faf35bb62522a52782af913b",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "71f2815858602f5663e66c0347f891a8ce0c6e7a8b057f442fd3032862ee4035",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/MiniGlobe.qml": {
+      "blob": "7214c6c8af2c2f73974c3bea2420ce42eec13c05",
+      "path": "shell/plugins/panels/elsewhen/MiniGlobe.qml",
+      "sha256": "13d1a8e5c6e9ae874a782a22d2689937ad55d4daf882b622eff3ea5052a0ae43",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "125a7c9d83c93286f1615e78595db23fd878485c56a86aba76b8243ddd418c43",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/Model.js": {
+      "blob": "4ecbd0ce8c8f4036928926f86b5af3f4b5aa1ce9",
+      "path": "shell/plugins/panels/elsewhen/Model.js",
+      "sha256": "d5a396a053cdc9180372174638ffbbd28afbfb1e7960c0c5d545540f9211e96d",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "d5a396a053cdc9180372174638ffbbd28afbfb1e7960c0c5d545540f9211e96d",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/MoonDot.qml": {
+      "blob": "9645d167efca0cdd718d88960fc1b7221cfe3be3",
+      "path": "shell/plugins/panels/elsewhen/MoonDot.qml",
+      "sha256": "cfada5a82c8636388021743ab5fd99dbd096ad078e813622a5014ed1263f0b70",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "d0ab9e0ac737aa190464792089c36fa34d4a201ee471d2b6d7358e1e1d877f73",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/Panel.qml": {
+      "blob": "cfd6722f4d4b507f1e5516ab95f6a8c9a8165f87",
+      "path": "shell/plugins/panels/elsewhen/Panel.qml",
+      "sha256": "b78223896043f44e10f00097cdc82159b2ed54dda1917f33ec89c22d081eb3c0",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "8730d9532888115b0e7f2864861b17cd0fc2e7c671b60ed78cb333c8e05587cf",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/Sun.js": {
+      "blob": "c7edf9b2f4a7426727b1fa1acddeb8eeb4d87a15",
+      "path": "shell/plugins/panels/elsewhen/Sun.js",
+      "sha256": "0b083eb24757513bfd06e4929aa85b41b9802a3212ad9575c5fa92a4676179bf",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "0b083eb24757513bfd06e4929aa85b41b9802a3212ad9575c5fa92a4676179bf",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/cities.json": {
+      "blob": "90ef4e642725f536f642b0026b00189e7c549949",
+      "path": "shell/plugins/panels/elsewhen/cities.json",
+      "sha256": "6e6127b929286d37b0adac0d2d1038a9bf9f32a8fc7e0a492bf8142286a9ad9a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "6e6127b929286d37b0adac0d2d1038a9bf9f32a8fc7e0a492bf8142286a9ad9a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/manifest.json": {
+      "blob": "53bee8cfd14dd95aa195a7a092e98c6005a0e0e8",
+      "path": "shell/plugins/panels/elsewhen/manifest.json",
+      "sha256": "f52dbbc79cfb3d872ca394b79f4fe1278c2f34eac6fac372335a7af6abcf60ba",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "f52dbbc79cfb3d872ca394b79f4fe1278c2f34eac6fac372335a7af6abcf60ba",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/elsewhen/world.json": {
+      "blob": "63f3f1653d120039645f1e5e98d38d7e14a52815",
+      "path": "shell/plugins/panels/elsewhen/world.json",
+      "sha256": "b2aa85ab1f671ca76f1514b6f9e92b9f19ca2b0897b7b903abb7d31e44687ee6",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b2aa85ab1f671ca76f1514b6f9e92b9f19ca2b0897b7b903abb7d31e44687ee6",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/monitor/Model.js": {
+      "blob": "215972b9b525c40e987ea53e4ddd64906addf230",
+      "path": "shell/plugins/panels/monitor/Model.js",
+      "sha256": "9dd9cb7f7dc11f16e571a48bf2a7c51be75ddaef3d4d5f35c511be8f91ecd2ec",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "9dd9cb7f7dc11f16e571a48bf2a7c51be75ddaef3d4d5f35c511be8f91ecd2ec",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/monitor/Panel.qml": {
+      "blob": "11708d3c3ace179cdee266218708f26c0e2aac5b",
+      "path": "shell/plugins/panels/monitor/Panel.qml",
+      "sha256": "96e0be09cca73739479b71c3087aa4d22ca0e4ce891411c9867c58baeb53cd01",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b34873e4973fb46ee3e82f6444ed7da5ec58729012b64232ee5a00546d217237",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/monitor/manifest.json": {
+      "blob": "190e3ff0e6e3044ec6f0acd5935ebb13fe90cc20",
+      "path": "shell/plugins/panels/monitor/manifest.json",
+      "sha256": "d79086c49ae4a4bf377421f0d48cb4149b2a86974dae253e2ad8bf8abd0538fa",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "d79086c49ae4a4bf377421f0d48cb4149b2a86974dae253e2ad8bf8abd0538fa",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/network/Model.js": {
+      "blob": "512ff969052b9a197b2348bb9bca84940ebb7e04",
+      "path": "shell/plugins/panels/network/Model.js",
+      "sha256": "97f3ec9046243f8634270cdaaba786e68977e3c742ceafac32d23e3529fec042",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "97f3ec9046243f8634270cdaaba786e68977e3c742ceafac32d23e3529fec042",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/network/Panel.qml": {
+      "blob": "a5ea65ee65a9eced12f805c2366b4fb19860469e",
+      "path": "shell/plugins/panels/network/Panel.qml",
+      "sha256": "e7405c32c4ba824a7b8320d1742e418da2e03b0831e3673ab01ab4a5e4f341b9",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "8483644b95bdbf6803ead391d836088b19cf60f17462f40e32f54b7d45711cb3",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/network/manifest.json": {
+      "blob": "576bdc9c12ed78cafc7b920aba9c62ef9c3868c0",
+      "path": "shell/plugins/panels/network/manifest.json",
+      "sha256": "cd18affe2e42fb65bf5fe624d78d843876d5bdb3e097ce954ee92dd327fe5419",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "cd18affe2e42fb65bf5fe624d78d843876d5bdb3e097ce954ee92dd327fe5419",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/power/Model.js": {
+      "blob": "8a11dfe7ee574a1566f9ab7117626d6c06a92827",
+      "path": "shell/plugins/panels/power/Model.js",
+      "sha256": "5ed21781bcd315742b8eda1aa72f415f72217a38e03c659fe40095ed939f7ed2",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5ed21781bcd315742b8eda1aa72f415f72217a38e03c659fe40095ed939f7ed2",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/power/Panel.qml": {
+      "blob": "80b8ff672dfe8f4d4f64bd7b51c60df66d657eea",
+      "path": "shell/plugins/panels/power/Panel.qml",
+      "sha256": "11ddeda43db07f01e7dc128848e35b698dec1d7a936db9ccf4fbded070f21555",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "3c659c2b65d82d89cb3ff75a519024131db40c1cc192ccad03f4b25010d5ee4c",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/power/manifest.json": {
+      "blob": "64a1eac40dfa26bd991f812c2ebdf0c17accabca",
+      "path": "shell/plugins/panels/power/manifest.json",
+      "sha256": "7e1a3d83a1ffd85f4a9ee2df9ccfd2cb63de794f100c5e2ec11156be7df83bb5",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "7e1a3d83a1ffd85f4a9ee2df9ccfd2cb63de794f100c5e2ec11156be7df83bb5",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/speedtest/Panel.qml": {
+      "blob": "6805aa05199536ce1f173ea317b2414f919b9686",
+      "path": "shell/plugins/panels/speedtest/Panel.qml",
+      "sha256": "f1b3ebc595cebe8ecd7d5302a1ae3b8fe2517fd136368a721bd684499f9ad15b",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "8cd1cb5bfc11317c574b34f2de17034b41c9ec12331feb9efbd9d58056f2b9a8",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/speedtest/manifest.json": {
+      "blob": "05898d45d4ddc7fb20b28ac174f57abe084a4718",
+      "path": "shell/plugins/panels/speedtest/manifest.json",
+      "sha256": "9f5840bbac773f7897d20f329ff7f30e55ac3d5cd8834cc7c6b735f5593b6ef8",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "9f5840bbac773f7897d20f329ff7f30e55ac3d5cd8834cc7c6b735f5593b6ef8",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/tailscale/Model.js": {
+      "blob": "bddf7153bb09334f4c3297ded1f6d7a6fe841e9c",
+      "path": "shell/plugins/panels/tailscale/Model.js",
+      "sha256": "fa8837858942d32bc5d2a6c28bfaef8003f83fd7d7f58148d2e6d25d7b4bd643",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "fa8837858942d32bc5d2a6c28bfaef8003f83fd7d7f58148d2e6d25d7b4bd643",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/tailscale/Panel.qml": {
+      "blob": "8d0a84cb2342f2c5faec82783278af5d483093c1",
+      "path": "shell/plugins/panels/tailscale/Panel.qml",
+      "sha256": "0e716797093dce98b90f9ca14f0ed16733702b38f14125a3f1f1656017b5ca78",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "f8bb72803b7cf2224da248236912fe6abc67608c66b598af4abb0daad32b609f",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/tailscale/README.md": {
+      "blob": "a15e692ee90e013ecd53572081f112a0d9fd03c0",
+      "path": "shell/plugins/panels/tailscale/README.md",
+      "sha256": "aaa4285a80d41a63b089773479d0772e67d72e2c47d577dab7d5736041ad5e84",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "aaa4285a80d41a63b089773479d0772e67d72e2c47d577dab7d5736041ad5e84",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/tailscale/Service.qml": {
+      "blob": "13fbfbc5a54f5a55dc2315b8438a485047f07787",
+      "path": "shell/plugins/panels/tailscale/Service.qml",
+      "sha256": "ebf79b1e95c4268de7d40cfd69a25e6fb67306d1caa4c13b1684468668f81d7e",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c02d542173568a37cfd4ee712c2ac7312d35c4a213deb9c9e3dd19e54e67f8e8",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/tailscale/TailscaleIcon.qml": {
+      "blob": "8de7933cbbd0b35ba925562dcab23059f091469e",
+      "path": "shell/plugins/panels/tailscale/TailscaleIcon.qml",
+      "sha256": "f3e35a849425b3400891726ca06a12681853a17599ccb66da2a788c0e0261beb",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "addb9fc96334cee50df5d17c75254779873dab4f4e02dfbdeb0700ec8c163372",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/tailscale/manifest.json": {
+      "blob": "8de297089083e5ccf3b820459c3f229b954046de",
+      "path": "shell/plugins/panels/tailscale/manifest.json",
+      "sha256": "523813d1e469f20bdf595900f4a74608375fcd69f48f3dcc971d8cfbb7c8743d",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "523813d1e469f20bdf595900f4a74608375fcd69f48f3dcc971d8cfbb7c8743d",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/weather/BarWidget.qml": {
+      "blob": "1203c5039b621190044352f9e5da5dd873d06e8c",
+      "path": "shell/plugins/panels/weather/BarWidget.qml",
+      "sha256": "ab3e32b97cf37847ff880a44013133eef9b9f04fe7258b692b30e7b24c6de4ca",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "c5eccf14989a7a4e5f0bdda8908da66253a88cf44398912dde6cd5a966d435c4",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/weather/Model.js": {
+      "blob": "6562f83d0acd3be3c688fa01671e8b157142e1c0",
+      "path": "shell/plugins/panels/weather/Model.js",
+      "sha256": "66d2aa5e81bfe12b1b1b53b499a09968bc9ad660d066bc60af9b18102e836d17",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "66d2aa5e81bfe12b1b1b53b499a09968bc9ad660d066bc60af9b18102e836d17",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/weather/Panel.qml": {
+      "blob": "e9fa5c318ea9fd833e7e26ca413d9155999d7d50",
+      "path": "shell/plugins/panels/weather/Panel.qml",
+      "sha256": "5b7f1c1be41f4ea813b34ad865272766bbb86df34263a836cc16e6203d5e0f07",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a3add319b7c6beb7e4adcce9ab10d07ab95d607dcbea461f1b223483f99df9a0",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/weather/manifest.json": {
+      "blob": "23fa84f8b909c6c931740e31233d6e2121bae4f4",
+      "path": "shell/plugins/panels/weather/manifest.json",
+      "sha256": "74a2a679dfab7df793d24d96322bdad8f087385756bd8f1c0cd63aef9243a87c",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "74a2a679dfab7df793d24d96322bdad8f087385756bd8f1c0cd63aef9243a87c",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/wifiqr/Model.js": {
+      "blob": "b76e4fa29ab8270229463551ea77256891d38fe8",
+      "path": "shell/plugins/panels/wifiqr/Model.js",
+      "sha256": "a5e771a51c034aaa84c46ebf3b6740eb58d5cbf0d14b3ae62dcf73a5f7bde1a1",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "a5e771a51c034aaa84c46ebf3b6740eb58d5cbf0d14b3ae62dcf73a5f7bde1a1",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/wifiqr/Panel.qml": {
+      "blob": "1fdf4deca025982b05f6e672055f8418a32e14d4",
+      "path": "shell/plugins/panels/wifiqr/Panel.qml",
+      "sha256": "2ca9b8f371d1bb7c1a7c45d646dc5d127fd70b751df654550f590d62e6ccb594",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "5e6d9febef116b87c6c78c5d16820c9f5da5b1633217e52a9b53c414f2fe48c6",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/panels/wifiqr/manifest.json": {
+      "blob": "10ab984bdc0419243c75d3e15e018180de09483b",
+      "path": "shell/plugins/panels/wifiqr/manifest.json",
+      "sha256": "9d71877a2112500dc1bb7b834bb08f9d75204a11e734c4b46b8b0ce1997cfb78",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "9d71877a2112500dc1bb7b834bb08f9d75204a11e734c4b46b8b0ce1997cfb78",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/reminders/ReminderFlow.qml": {
+      "blob": "efdff65ce76717987ab537e5ab6db4de554494e2",
+      "path": "shell/plugins/reminders/ReminderFlow.qml",
+      "sha256": "c9dd9a2012fdde630e01a5d435a4f7d7d3df297e94b465eacbe5fb40ae532cf5",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "15ed4ab594d721831e0de4ac597471976df036a21936fc132bd36f201e4fd878",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/reminders/ReminderFlowModel.js": {
+      "blob": "05b94c8cce6bd3e724d66d76107d5ffb35a6554c",
+      "path": "shell/plugins/reminders/ReminderFlowModel.js",
+      "sha256": "fd3135f84e7a549db9ba4d9259336f5ef587ed72d60c7b8e888bf7284604f97a",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "fd3135f84e7a549db9ba4d9259336f5ef587ed72d60c7b8e888bf7284604f97a",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/reminders/manifest.json": {
+      "blob": "5745d444ba9d880d10800e76c00579af7c475dfd",
+      "path": "shell/plugins/reminders/manifest.json",
+      "sha256": "b8eba9cd89a59d458516c2e93c5a6fba12312774379a9687dc1038e8d211d376",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "b8eba9cd89a59d458516c2e93c5a6fba12312774379a9687dc1038e8d211d376",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/battery/Service.qml": {
+      "blob": "eb7561f10f9180cf0397ae25ed31875492cd5306",
+      "path": "shell/plugins/services/battery/Service.qml",
+      "sha256": "9f1a2168453125d2f2659d6a990e31557171b4ac7a90d33c1469c51f1e4d1d67",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "95daf6fb2e3b67dda20b264ff05e67ff28cbc6e79fcda6f655d9e9bd4af52194",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/battery/manifest.json": {
+      "blob": "1dc2e731f0d87dee04ba8274fbddfa4313fc6015",
+      "path": "shell/plugins/services/battery/manifest.json",
+      "sha256": "bf6cc1c9eaca2b6830cff592230677d20a26698a79830f273b11380a59bc2899",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "bf6cc1c9eaca2b6830cff592230677d20a26698a79830f273b11380a59bc2899",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/media/BarWidget.qml": {
+      "blob": "d8052be3f8ddf0aba276764a6fd8a7f2011dcb52",
+      "path": "shell/plugins/services/media/BarWidget.qml",
+      "sha256": "2441b0a9b2021af940e9aa34a182e69153343ad1f51e4d67f9210f2c17977621",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "66184ec1a582749aabf7ccd8ad6361b8d45aa1bd84db4cc972b3017dce010690",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/media/MediaModel.js": {
+      "blob": "c40ccd45c51828fec54fec69798eeedb7aaaf331",
+      "path": "shell/plugins/services/media/MediaModel.js",
+      "sha256": "2a4ae9072d61a4589d7df32c8d3c9bacae956b1547505ed9cf0415a9c278a10e",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "2a4ae9072d61a4589d7df32c8d3c9bacae956b1547505ed9cf0415a9c278a10e",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/media/Service.qml": {
+      "blob": "0653627cf60add48f98cb7fd2d6c4493d0f73820",
+      "path": "shell/plugins/services/media/Service.qml",
+      "sha256": "a4f7c7c8a4b540ea773b5c34d6baefde600d64f988a1b546e65391fbb487f0cd",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "6b72031ff4de0b63a0e0d680c8cca2adf84345ec53c16de51b393f6027ea509b",
+      "upstream": "basecamp/omarchy"
+    },
+    "qml/plugins/services/media/manifest.json": {
+      "blob": "661c65a56587942afbc1ccb2bc0a50da9e114b39",
+      "path": "shell/plugins/services/media/manifest.json",
+      "sha256": "7d31e2e9cb8476fca4703e44b29e0e5faed4f44ed0565b58ecd7b36a78757cd0",
+      "since": "d9b970dd626da8fdf8174dada67c5e564664e2f8",
+      "transformed": "7d31e2e9cb8476fca4703e44b29e0e5faed4f44ed0565b58ecd7b36a78757cd0",
+      "upstream": "basecamp/omarchy"
+    }
+  },
+  "schema": 1
+}

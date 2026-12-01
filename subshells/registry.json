@@ -9,7 +9,7 @@
       "downloadPaused": true,
       "id": "caelestia",
       "manifest": "manifest.json",
-      "manifestSha256": "ede4ad923c9b5c6c8ba3dc09c31b7190c4ac5b9ed2068b9ddd3cfab715918c3b",
+      "manifestSha256": "532a46b1ff7adb2f16908161188f0f2298f8696d441801e27d919e460c03af4e",
       "name": "Caelestia",
       "official": false,
       "origin": "upstream",
@@ -301,7 +301,7 @@
       "downloadPaused": true,
       "id": "hakuspace",
       "manifest": "manifest.json",
-      "manifestSha256": "47ce82e0f953a45db681d8977f160a73b76c98c8e51877cdb78e2d61f3d1a4be",
+      "manifestSha256": "cd5e4b4f4909985142d649ee5d4e01bffcb877ec9fe5ff57d0af947c3f322a1b",
       "metadata": {
         "standaloneBar": true
       },
@@ -382,7 +382,7 @@
       "downloadPaused": true,
       "id": "ii-p3drovfx",
       "manifest": "manifest.json",
-      "manifestSha256": "84513206a1c703cd115af79390f328b1fd3d07cfcf4a4853514189971454c1c5",
+      "manifestSha256": "dc3b6e8ed890a8dc2afad621626657df9d21e265cf99081ec6990d1f5c8d95b4",
       "metadata": {
         "standaloneBar": true
       },
@@ -612,7 +612,7 @@
       "downloadPaused": true,
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "289d0ed26f5466efe68a82e4593347ed674478defc3b5311e334ecb7388984dd",
+      "manifestSha256": "0585d028fbd8ce3211158fb97e983463fee933dcb840d1dd38486e539ed9b65b",
       "metadata": {
         "standaloneBar": true
       },
@@ -831,7 +831,7 @@
       "downloadPaused": true,
       "id": "minflair",
       "manifest": "manifest.json",
-      "manifestSha256": "6c3ace99db9df68242be67ccf2972ceb31a7a30074850038965e3ce446a6bcca",
+      "manifestSha256": "7b8d5587816a9b83299a483164212a8c14e02ff511e0c1521830b12278e0fc92",
       "metadata": {
         "standaloneBar": true
       },
@@ -914,7 +914,7 @@
       "downloadPaused": true,
       "id": "nomarchy",
       "manifest": "manifest.json",
-      "manifestSha256": "56b5b736787a71071a2f335c1a5319124ac955d99e9fecf743a6a6ba8af08803",
+      "manifestSha256": "4309cac1439c342bb453361871229734a25ec4de6c626b68e201695becc3e725",
       "metadata": {
         "standaloneBar": true
       },
@@ -1032,7 +1032,7 @@
       "downloadPaused": true,
       "id": "oxta",
       "manifest": "manifest.json",
-      "manifestSha256": "f299566664c545b3ccd20200c35cf2e07cb5a870f2699c9e446d09b7557115a1",
+      "manifestSha256": "7d5eb5d997bc07f8b86696cee71ad2be3b084cc8ff40a566b038ead534a22205",
       "metadata": {
         "standaloneBar": true
       },
@@ -1125,7 +1125,7 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "d21ee9ddaa74ad22279b72e93634a466eca46d78b50eeb21ec6b33f8ba0db907",
+      "manifestSha256": "3eb44b33061ae252cb3005d3fe9eb80ad83daaaf51fa16c6952fba82236f131a",
       "metadata": {
         "standaloneBar": true
       },
@@ -1431,7 +1431,7 @@
       "downloadPaused": true,
       "id": "tansu",
       "manifest": "manifest.json",
-      "manifestSha256": "fe0629b7da6ba8cff6c3fed30d5d05f0275e2319357aacc84a660b7c13047590",
+      "manifestSha256": "a2dfe405b55c7caf23358f3c9136664cdc04ca7e11d50a5c67d507764d17f941",
       "metadata": {
         "standaloneBar": true
       },

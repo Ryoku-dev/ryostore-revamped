@@ -191,7 +191,7 @@
     "sekaipop/modules/sekai/quickPanel/QuickPanel.qml"
   ],
   "budget": {
-    "maxPatchedLines": 1200
+    "maxPatchedLines": 1300
   },
   "derive": [],
   "enabled": true,

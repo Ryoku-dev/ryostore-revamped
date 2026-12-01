@@ -1,0 +1,3365 @@
+{
+  "files": {
+    "qml/assets/languages/ar.json": {
+      "blob": "50caff8f32da998e590386bdaccf53894c0bcd32",
+      "path": "src/assets/languages/ar.json",
+      "sha256": "273af02381f76060030f69a711719a2b7d8aeea8ef675d0fb184887e45569c04",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "273af02381f76060030f69a711719a2b7d8aeea8ef675d0fb184887e45569c04",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/az.json": {
+      "blob": "ea35b85ba353f30fc28fd4da151786a1ce8333b1",
+      "path": "src/assets/languages/az.json",
+      "sha256": "7d602326c3c24e4937adea3821d85270d3615eee21f035597cd53d0585efa29c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7d602326c3c24e4937adea3821d85270d3615eee21f035597cd53d0585efa29c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/bg.json": {
+      "blob": "cbdb47c0cc3e93ff03703ae8cd362bc4a9d99aab",
+      "path": "src/assets/languages/bg.json",
+      "sha256": "a090e6f55763454ae56e4acfe2852212e9d60980f2630a55d18db14db156a9ff",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a090e6f55763454ae56e4acfe2852212e9d60980f2630a55d18db14db156a9ff",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/de.json": {
+      "blob": "bbdde6d36915a53d042e5276ab66e8df16167f22",
+      "path": "src/assets/languages/de.json",
+      "sha256": "59b4fa5b3f8c8e29c4db6c03b49a2ad4d2ea4bf90b174c751e84ed5a9432e7c3",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "59b4fa5b3f8c8e29c4db6c03b49a2ad4d2ea4bf90b174c751e84ed5a9432e7c3",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/en.json": {
+      "blob": "f97198f14d82a965b22f32f05c6a167c99274a20",
+      "path": "src/assets/languages/en.json",
+      "sha256": "ba5a809a1cc7371f5d8410b5b5524bcc1e8a0547937e3439bbb12e13fc7e767f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ba5a809a1cc7371f5d8410b5b5524bcc1e8a0547937e3439bbb12e13fc7e767f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/es.json": {
+      "blob": "f912f7d1e8205c13b131737227360f87aeebc344",
+      "path": "src/assets/languages/es.json",
+      "sha256": "f058270ee69677f3174167d52148284114f4c75fba2b528911413ae1b032ad57",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f058270ee69677f3174167d52148284114f4c75fba2b528911413ae1b032ad57",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/fa.json": {
+      "blob": "b8377b3f06b2acd0ec89898f53ca6ce4a0189b4b",
+      "path": "src/assets/languages/fa.json",
+      "sha256": "b2afd75e01540913235d44fa0859174e605740c5489177a1258c19443b28760f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b2afd75e01540913235d44fa0859174e605740c5489177a1258c19443b28760f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/fr.json": {
+      "blob": "70a0a15b795fb3b76bf20a5328a28569d5f902f8",
+      "path": "src/assets/languages/fr.json",
+      "sha256": "08112910bb06136a895349e5a121b7074b090ceb3635a8444a447e85e4c94e3b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "08112910bb06136a895349e5a121b7074b090ceb3635a8444a447e85e4c94e3b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/hi.json": {
+      "blob": "dc8b8fd43161b5d23a7309b09517f0e9ad854e22",
+      "path": "src/assets/languages/hi.json",
+      "sha256": "3c4fa3d855578c7d8d0d83cdd633005d36925453e07f03d700e5c3320c65ef43",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3c4fa3d855578c7d8d0d83cdd633005d36925453e07f03d700e5c3320c65ef43",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/hy.json": {
+      "blob": "4b432502f273ade4f302bd670b0b78c127898a87",
+      "path": "src/assets/languages/hy.json",
+      "sha256": "4c68e22bbfca945481c5b34623dffe39c7c61edf365efb4e08edf69810a5d9bf",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4c68e22bbfca945481c5b34623dffe39c7c61edf365efb4e08edf69810a5d9bf",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/id.json": {
+      "blob": "5a3628cdb987c8b0acd21c7534379de3db776f2a",
+      "path": "src/assets/languages/id.json",
+      "sha256": "e0abe12538c333594ee8141293a40b671aef5e5cc07c3ae584b4da7ccc31c8bb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "e0abe12538c333594ee8141293a40b671aef5e5cc07c3ae584b4da7ccc31c8bb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/it.json": {
+      "blob": "4097a30595ce66522a75edf675823c0469978b4d",
+      "path": "src/assets/languages/it.json",
+      "sha256": "d8e9c6931540510389cc0e510fe383f0974a0521b28a3ec653e207a67efc61b9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d8e9c6931540510389cc0e510fe383f0974a0521b28a3ec653e207a67efc61b9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/ja.json": {
+      "blob": "0b5db30bbe57a8d2db77a173cf872a0808686a74",
+      "path": "src/assets/languages/ja.json",
+      "sha256": "12d15ac2ad16d4ecfed55e4c0451862fdd787f1d9174a7142ec4ecf208f6da28",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "12d15ac2ad16d4ecfed55e4c0451862fdd787f1d9174a7142ec4ecf208f6da28",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/ko.json": {
+      "blob": "5f48910fb366a73b553ff29949ea72353f74737f",
+      "path": "src/assets/languages/ko.json",
+      "sha256": "502f46829cf43fe2ccb2d69c6dc8e8665b5e38011f13d81425c3eeaad5831570",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "502f46829cf43fe2ccb2d69c6dc8e8665b5e38011f13d81425c3eeaad5831570",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/nl.json": {
+      "blob": "a96fb2c45b07379774de9d8a8939afa392fc3d81",
+      "path": "src/assets/languages/nl.json",
+      "sha256": "651ee1fb3e503a29daca3f2c9f53430ea9b60d3ce1ab26002da84e198d632880",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "651ee1fb3e503a29daca3f2c9f53430ea9b60d3ce1ab26002da84e198d632880",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/pl.json": {
+      "blob": "f5824614093ab194be9d50358ee2c4aa016f5e44",
+      "path": "src/assets/languages/pl.json",
+      "sha256": "eddd3ba3acc0ed36e4ff3ac9811d41347ee9f3f863e82c76436ea37027e8de99",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "eddd3ba3acc0ed36e4ff3ac9811d41347ee9f3f863e82c76436ea37027e8de99",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/pt.json": {
+      "blob": "7b1025d80f7b038e9d8bda613ac96361287a2a60",
+      "path": "src/assets/languages/pt.json",
+      "sha256": "ff33ab6a37c5f025c385ce76361a9046742496b6f5040662dfb3c76c7a4aa99f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ff33ab6a37c5f025c385ce76361a9046742496b6f5040662dfb3c76c7a4aa99f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/ru.json": {
+      "blob": "87b49e9afa12dc2f0d2ab592a7065939285f5ed5",
+      "path": "src/assets/languages/ru.json",
+      "sha256": "d4d720eb87a2495da70d1b3c75102ee847f25672e807f4faf36b068c72e1c590",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d4d720eb87a2495da70d1b3c75102ee847f25672e807f4faf36b068c72e1c590",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/tr.json": {
+      "blob": "85e62ad3743129d5f9f5e6a4366cbb3b7b3eb775",
+      "path": "src/assets/languages/tr.json",
+      "sha256": "bbea8a54ec62b5d8a667114ac7b53f37bba69ec463555922a11f80d3e92f448a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "bbea8a54ec62b5d8a667114ac7b53f37bba69ec463555922a11f80d3e92f448a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/ua.json": {
+      "blob": "edec7b8d1769f85b3673b5188f21e98ec7937cce",
+      "path": "src/assets/languages/ua.json",
+      "sha256": "aaaae6bccc4295800dc4ddaca87736acaaea1e43e39231b662d3f711f7dd7d80",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "aaaae6bccc4295800dc4ddaca87736acaaea1e43e39231b662d3f711f7dd7d80",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/vi.json": {
+      "blob": "171f033bf7963ab8c74b57bedfe0e478a1f0fc0d",
+      "path": "src/assets/languages/vi.json",
+      "sha256": "1e125a6e9da1738191e5e09e9e3a323ca44ccf0fdee466d2938c9ff728448d2f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1e125a6e9da1738191e5e09e9e3a323ca44ccf0fdee466d2938c9ff728448d2f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/zh.json": {
+      "blob": "a828a174719ed007787c93b9dc7b4c498d2d3c43",
+      "path": "src/assets/languages/zh.json",
+      "sha256": "97892eec1670278b489940975dc2cd8c01701b15ed02a6dd351ba2253b674359",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "97892eec1670278b489940975dc2cd8c01701b15ed02a6dd351ba2253b674359",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/languages/zh_tw.json": {
+      "blob": "0b52513cd80d975e454c8b6da2535e701edf8955",
+      "path": "src/assets/languages/zh_tw.json",
+      "sha256": "40364811f7be446a0982cf9f25586e3944f649fb88f5b4a3efe0a54bdecba6a1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "40364811f7be446a0982cf9f25586e3944f649fb88f5b4a3efe0a54bdecba6a1",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/logo.svg": {
+      "blob": "d57ce1449bc7f8edf86a11e244f1317db4b0e125",
+      "path": "src/assets/logo.svg",
+      "sha256": "73b79df9827b40dddb898fbcd262dd6b45256bf95db6e1ce2831e08068bc02c7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "73b79df9827b40dddb898fbcd262dd6b45256bf95db6e1ce2831e08068bc02c7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/pushy.gif": {
+      "blob": "b2f163a375d39449d1daf5ebc10ba776ae3c50a4",
+      "path": "src/assets/pushy.gif",
+      "sha256": "0950b88928eb56599f997b635404538043e45d66a95d6dbb46d7a15b331b46cc",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0950b88928eb56599f997b635404538043e45d66a95d6dbb46d7a15b331b46cc",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/pushy2.gif": {
+      "blob": "8b284599b5ed159fca2d4930ff1d764b59d8b81b",
+      "path": "src/assets/pushy2.gif",
+      "sha256": "2e55680ced35ec66e3ef4f2b72d88f9fd9acc1e02f44c247df986d8bb0c5e910",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2e55680ced35ec66e3ef4f2b72d88f9fd9acc1e02f44c247df986d8bb0c5e910",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/audio/seekbar_wave.frag": {
+      "blob": "994e56a8268038b882ac6cea00ddc38c164513af",
+      "path": "src/assets/shaders/audio/seekbar_wave.frag",
+      "sha256": "a4673d55ad54194ddd9b7d75332a98a72524c719a7b1f4fbd1426cb982891500",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a4673d55ad54194ddd9b7d75332a98a72524c719a7b1f4fbd1426cb982891500",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/audio/seekbar_wave.frag.qsb": {
+      "blob": "8a49e951187b5c1ca086fc04dcab96cfb12e9f85",
+      "path": "src/assets/shaders/audio/seekbar_wave.frag.qsb",
+      "sha256": "35f956dff85eac66085f90ac2cf199d36abc0c85dbbf5381a43b5294c4557bae",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "35f956dff85eac66085f90ac2cf199d36abc0c85dbbf5381a43b5294c4557bae",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/audio/visualizer_bars.frag": {
+      "blob": "c40e24db0e2b8f6676222ca961e36b875c2ac61e",
+      "path": "src/assets/shaders/audio/visualizer_bars.frag",
+      "sha256": "5e2aa127f822528048af6f9bebe85e96b7ca1393f64496c0d92b38abe3b7d586",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "5e2aa127f822528048af6f9bebe85e96b7ca1393f64496c0d92b38abe3b7d586",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/audio/visualizer_bars.frag.qsb": {
+      "blob": "f9407bf012119e8ec3143161861f97b290015ba0",
+      "path": "src/assets/shaders/audio/visualizer_bars.frag.qsb",
+      "sha256": "fc8c019cc0fae441a2d4f901a5fb711f6e52af7af3af417c6d037ad07e37480b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fc8c019cc0fae441a2d4f901a5fb711f6e52af7af3af417c6d037ad07e37480b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/audio/visualizer_ring_wave.frag": {
+      "blob": "e13c6b4b49f3bf0a73c394ceb7bc278975d61f97",
+      "path": "src/assets/shaders/audio/visualizer_ring_wave.frag",
+      "sha256": "c696fbd13554cf1fbc4acc335e17c1c0ec0873ffa1a6db038ba8bafff558a817",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c696fbd13554cf1fbc4acc335e17c1c0ec0873ffa1a6db038ba8bafff558a817",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/audio/visualizer_ring_wave.frag.qsb": {
+      "blob": "ff83100f5347b0aa2ed057fd56f9e93e3bd1f6bf",
+      "path": "src/assets/shaders/audio/visualizer_ring_wave.frag.qsb",
+      "sha256": "18ef9b26f52dc261d13f1ef7dc62493357103d0481241174471dd81ca4c7ef26",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "18ef9b26f52dc261d13f1ef7dc62493357103d0481241174471dd81ca4c7ef26",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/audio/visualizer_wave.frag": {
+      "blob": "98bd448e3b5d3e0fc31d53974bafdbbb77125840",
+      "path": "src/assets/shaders/audio/visualizer_wave.frag",
+      "sha256": "b7d2e31520b56a7563c27f13369ab215e21081613a5eff679afe5f6fd556d090",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b7d2e31520b56a7563c27f13369ab215e21081613a5eff679afe5f6fd556d090",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/audio/visualizer_wave.frag.qsb": {
+      "blob": "afdd9491c486da345708dcbd44318389b84eaaef",
+      "path": "src/assets/shaders/audio/visualizer_wave.frag.qsb",
+      "sha256": "aeb64ef745ac52d1c589f71e3dabbf31562c3770cc3cade3052a887fca6baba5",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "aeb64ef745ac52d1c589f71e3dabbf31562c3770cc3cade3052a887fca6baba5",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/effects/curtain_wipe.frag": {
+      "blob": "21c25267006aea18fdb0c3a2907b29a1679959e0",
+      "path": "src/assets/shaders/effects/curtain_wipe.frag",
+      "sha256": "85bf637d7d8e4fc616fcc962a9db15cfa1784983ab91d036a04ad2c7a99ea8c8",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "85bf637d7d8e4fc616fcc962a9db15cfa1784983ab91d036a04ad2c7a99ea8c8",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/effects/curtain_wipe.frag.qsb": {
+      "blob": "ada16f63b9425c69b7bb714e52fde63eabb3b6e2",
+      "path": "src/assets/shaders/effects/curtain_wipe.frag.qsb",
+      "sha256": "af6fff44850d697bf6e312502bc93129c3e4681cbe93a0dcc89119d52cef2cca",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "af6fff44850d697bf6e312502bc93129c3e4681cbe93a0dcc89119d52cef2cca",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/effects/liquid_glass.frag": {
+      "blob": "a3763663be41c46c082c6220f31454bedf50a925",
+      "path": "src/assets/shaders/effects/liquid_glass.frag",
+      "sha256": "d3b6f57304868f1afc1b4a3fde91a9c81ba0417102c81b431a4dbbe52a43e5df",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d3b6f57304868f1afc1b4a3fde91a9c81ba0417102c81b431a4dbbe52a43e5df",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/effects/liquid_glass.frag.qsb": {
+      "blob": "6833ba4f932790ae9878768ac53398c848d60c52",
+      "path": "src/assets/shaders/effects/liquid_glass.frag.qsb",
+      "sha256": "c0d8d8bfb0b4e310fdcde712c23c98393e7391431f3aecaf277547c87c6e5e22",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c0d8d8bfb0b4e310fdcde712c23c98393e7391431f3aecaf277547c87c6e5e22",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/effects/screen_wipe.frag": {
+      "blob": "9a48a1e512792619996844370b777180f7b8c3fb",
+      "path": "src/assets/shaders/effects/screen_wipe.frag",
+      "sha256": "8d71ca3d6ee7669364151b53216e9b3150b68315767b0ea1bba3df8618f519d9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8d71ca3d6ee7669364151b53216e9b3150b68315767b0ea1bba3df8618f519d9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/effects/screen_wipe.frag.qsb": {
+      "blob": "3941915b9fc8df68b84080872dead3fe2a7582f7",
+      "path": "src/assets/shaders/effects/screen_wipe.frag.qsb",
+      "sha256": "7606ea329a40e81e8fd6bbc5bb62b6c6bee36bf12ddbb8b1cf09e77dba33bf1b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7606ea329a40e81e8fd6bbc5bb62b6c6bee36bf12ddbb8b1cf09e77dba33bf1b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/effects/vignette.frag": {
+      "blob": "01e46d74515ae4b883c38fd8206435c52db8ad90",
+      "path": "src/assets/shaders/effects/vignette.frag",
+      "sha256": "4e567fd488e3cf548c56f52472f8e14bb804867c8364cfcb1f7e126151699ecc",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4e567fd488e3cf548c56f52472f8e14bb804867c8364cfcb1f7e126151699ecc",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/effects/vignette.frag.qsb": {
+      "blob": "f26a034540267c42b70b141c5205768fb5ff4c8d",
+      "path": "src/assets/shaders/effects/vignette.frag.qsb",
+      "sha256": "71b83fab594ffea18ecda0bbff472d99c47f433b855e08455f5a654090b2257c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "71b83fab594ffea18ecda0bbff472d99c47f433b855e08455f5a654090b2257c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/fluid/fluid_wave.frag": {
+      "blob": "b5b140c3c475725908f67bce776f9369c99ae154",
+      "path": "src/assets/shaders/fluid/fluid_wave.frag",
+      "sha256": "1c9b84887cc2f9625303feba8237d6a4dd96f0abe12c929c1c1448fc0b646308",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1c9b84887cc2f9625303feba8237d6a4dd96f0abe12c929c1c1448fc0b646308",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/fluid/fluid_wave.frag.qsb": {
+      "blob": "f259abf95a0b1ab78605be035d3a1c695c5b49f3",
+      "path": "src/assets/shaders/fluid/fluid_wave.frag.qsb",
+      "sha256": "a524268b308121ef072029b3ef1807c27f5b90f089d691722683fe292026f337",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a524268b308121ef072029b3ef1807c27f5b90f089d691722683fe292026f337",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/fluid/liquid_fill.frag": {
+      "blob": "97d0a52882e4a4ef0d9ace7e95500cb195319882",
+      "path": "src/assets/shaders/fluid/liquid_fill.frag",
+      "sha256": "715e8880b3197a99d5d701b6aab51fbd86cc84dc41480c48264cf3d5655b5763",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "715e8880b3197a99d5d701b6aab51fbd86cc84dc41480c48264cf3d5655b5763",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/fluid/liquid_fill.frag.qsb": {
+      "blob": "ca8e84803ff8bd5c8c8f7f599b1290acfac4a64d",
+      "path": "src/assets/shaders/fluid/liquid_fill.frag.qsb",
+      "sha256": "33ecd30ccedc725af8762de303adcd4a737ca0a3e8908551ef7ef46ff9256597",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "33ecd30ccedc725af8762de303adcd4a737ca0a3e8908551ef7ef46ff9256597",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/fluid/logo_water_wave.frag": {
+      "blob": "c286af641d118b09b3968fbb195c16de782d1a33",
+      "path": "src/assets/shaders/fluid/logo_water_wave.frag",
+      "sha256": "176f04957b85de5697ac144e625e1ceb53919f42a349377a828e411f5c7f43e5",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "176f04957b85de5697ac144e625e1ceb53919f42a349377a828e411f5c7f43e5",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/fluid/logo_water_wave.frag.qsb": {
+      "blob": "6a39b9987850d5ef0c75343d09846a1fb3ed81a7",
+      "path": "src/assets/shaders/fluid/logo_water_wave.frag.qsb",
+      "sha256": "7cd38058f32bd16c96baa32eeead286fb1bb66f6430dc535f82c8722f71d81de",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7cd38058f32bd16c96baa32eeead286fb1bb66f6430dc535f82c8722f71d81de",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/gauges/circular_wave_gauge.frag": {
+      "blob": "f35c1570478d2b4b7ab679f0558cf64337eb984c",
+      "path": "src/assets/shaders/gauges/circular_wave_gauge.frag",
+      "sha256": "0cab103a8c848082e360deddd3c7ec97e48ad940159d6a1efccf4ec89ef34c22",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0cab103a8c848082e360deddd3c7ec97e48ad940159d6a1efccf4ec89ef34c22",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/gauges/circular_wave_gauge.frag.qsb": {
+      "blob": "3d428553340de3eade8bce25b70df1d398643c1a",
+      "path": "src/assets/shaders/gauges/circular_wave_gauge.frag.qsb",
+      "sha256": "743b804c089225fcf16d3a461559fa1341b4780d73fa543a412919732650ff3d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "743b804c089225fcf16d3a461559fa1341b4780d73fa543a412919732650ff3d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/gauges/circular_wave_gauge_smooth.frag": {
+      "blob": "e16790af003d658cbd040f8f8560dca5d0fd30c8",
+      "path": "src/assets/shaders/gauges/circular_wave_gauge_smooth.frag",
+      "sha256": "09786d97a01de48a02f6951b97aa312406f60f70369a9b6fdabb8bba0ff419a8",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "09786d97a01de48a02f6951b97aa312406f60f70369a9b6fdabb8bba0ff419a8",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/gauges/circular_wave_gauge_smooth.frag.qsb": {
+      "blob": "839bdb1dddb0382f38b3540fa5ee3225f660aa34",
+      "path": "src/assets/shaders/gauges/circular_wave_gauge_smooth.frag.qsb",
+      "sha256": "5a127af72159ceed89e500589d02c2447e2807a260c0615e4a10b88a0e476ca6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "5a127af72159ceed89e500589d02c2447e2807a260c0615e4a10b88a0e476ca6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/gauges/clock_lumen_dial.frag": {
+      "blob": "707d739190f79cca6a6d805519b7893ecbd30572",
+      "path": "src/assets/shaders/gauges/clock_lumen_dial.frag",
+      "sha256": "ef928a108d4aa1ce879e5814a3a0b3451430c00aae8e188b046725d2b85e5b82",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ef928a108d4aa1ce879e5814a3a0b3451430c00aae8e188b046725d2b85e5b82",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/gauges/clock_lumen_dial.frag.qsb": {
+      "blob": "c8e8b1a5df26eb2da21e7acfd6744389f33b489e",
+      "path": "src/assets/shaders/gauges/clock_lumen_dial.frag.qsb",
+      "sha256": "d3035f955f754c4b77f1ce1faab36545d79d0b6485daeaf11d148464a93f87cc",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d3035f955f754c4b77f1ce1faab36545d79d0b6485daeaf11d148464a93f87cc",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/gauges/clock_second_arc.frag": {
+      "blob": "26f0feaf1904a2460aa9f04db037debdea6f4f81",
+      "path": "src/assets/shaders/gauges/clock_second_arc.frag",
+      "sha256": "82e52a3702e5223eec8f4c746cad220d9650be0fb6a1f67e3311b4e30708837e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "82e52a3702e5223eec8f4c746cad220d9650be0fb6a1f67e3311b4e30708837e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/gauges/clock_second_arc.frag.qsb": {
+      "blob": "a6d17d8b2145eb094a0efb87eb217fb142b06cbb",
+      "path": "src/assets/shaders/gauges/clock_second_arc.frag.qsb",
+      "sha256": "62cedce8b7577df8effac36bb3e16bf500c5c155b8920324b79c1e4829b24425",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "62cedce8b7577df8effac36bb3e16bf500c5c155b8920324b79c1e4829b24425",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/corner_cutout.frag": {
+      "blob": "d1bec3541d7b3be23dcb405e30f8c578925f0e9a",
+      "path": "src/assets/shaders/ui/corner_cutout.frag",
+      "sha256": "ac2fce23b3a3407660477f4161ce88c9b22c4f64c3a75be0ccbe9ba7cc663dec",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ac2fce23b3a3407660477f4161ce88c9b22c4f64c3a75be0ccbe9ba7cc663dec",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/corner_cutout.frag.qsb": {
+      "blob": "0ced19f1f48d43d64b139761b39ab9fffc4131af",
+      "path": "src/assets/shaders/ui/corner_cutout.frag.qsb",
+      "sha256": "ad3f7e27e1f74531a7dfca832a6fe02016c1f17dd4fe2e824d33e18328c8805a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ad3f7e27e1f74531a7dfca832a6fe02016c1f17dd4fe2e824d33e18328c8805a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/dashed_ellipse.frag": {
+      "blob": "ac6baaf8fdf411588c12c2a77f2b07658c41f9ee",
+      "path": "src/assets/shaders/ui/dashed_ellipse.frag",
+      "sha256": "18ad7b8ba9b9313c99ca1a85d3f7e2d80fefacb922c3d4fdea95e6f4f24bf936",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "18ad7b8ba9b9313c99ca1a85d3f7e2d80fefacb922c3d4fdea95e6f4f24bf936",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/dashed_ellipse.frag.qsb": {
+      "blob": "1051cbf0f98e68341bbc15c46f1b7b19b177f70d",
+      "path": "src/assets/shaders/ui/dashed_ellipse.frag.qsb",
+      "sha256": "892cdad153ea20f326a432862ee26543cc7e862d13c468505b8e968a435ee026",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "892cdad153ea20f326a432862ee26543cc7e862d13c468505b8e968a435ee026",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/grid_pattern.frag": {
+      "blob": "9de8853781d7af521638f6d5c87150c5147d2928",
+      "path": "src/assets/shaders/ui/grid_pattern.frag",
+      "sha256": "8c3b2e37a754773d006581baa0f2b23aafa19b22eac8893fb3f0c2164ebcb04f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8c3b2e37a754773d006581baa0f2b23aafa19b22eac8893fb3f0c2164ebcb04f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/grid_pattern.frag.qsb": {
+      "blob": "c0e5893db2b3372847090edb4d66ec765f417786",
+      "path": "src/assets/shaders/ui/grid_pattern.frag.qsb",
+      "sha256": "f07582dc9f9693dfe6794638d50515b7aeeac36f08ccedeeb12a37a2e78b047c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f07582dc9f9693dfe6794638d50515b7aeeac36f08ccedeeb12a37a2e78b047c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/loader_blob.frag": {
+      "blob": "0f58ca2acd030717a9af3c8dc6dba118ee9792d1",
+      "path": "src/assets/shaders/ui/loader_blob.frag",
+      "sha256": "a7ef4a71989deb4c0431c5a03ba5a5542f87bd6d2dd91af558a4967a0e9bec62",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a7ef4a71989deb4c0431c5a03ba5a5542f87bd6d2dd91af558a4967a0e9bec62",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/loader_blob.frag.qsb": {
+      "blob": "022c26efe7ae847cc1429f1443364ff105aea26e",
+      "path": "src/assets/shaders/ui/loader_blob.frag.qsb",
+      "sha256": "c44ebf8dab4f45f6b516a6ed533e75b4d6b256eb8629f3895a0c499e4bbd9ca0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c44ebf8dab4f45f6b516a6ed533e75b4d6b256eb8629f3895a0c499e4bbd9ca0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/marquee_scroll.frag": {
+      "blob": "81491b74128e7541e311772cc90ba4f29159707f",
+      "path": "src/assets/shaders/ui/marquee_scroll.frag",
+      "sha256": "27cc660d586f1e5e92cde971e179a316dbe53be4b082dfae120e1bd9eadd4a67",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "27cc660d586f1e5e92cde971e179a316dbe53be4b082dfae120e1bd9eadd4a67",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/marquee_scroll.frag.qsb": {
+      "blob": "9e2cb22c51b8c5ec820bbac0e83ab223791c46ee",
+      "path": "src/assets/shaders/ui/marquee_scroll.frag.qsb",
+      "sha256": "6100345ab6527ff6ca41e2d7bdd0d3ed4fd389233b14eb104967131c5ccd7ddf",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6100345ab6527ff6ca41e2d7bdd0d3ed4fd389233b14eb104967131c5ccd7ddf",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/rounded_mask.frag": {
+      "blob": "0fdd359ce9219e0115b14efe167452c1843dcd3b",
+      "path": "src/assets/shaders/ui/rounded_mask.frag",
+      "sha256": "229898457c651f825955ea17a4556041c11a56a26acd14e8a1e1caa47a8840c0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "229898457c651f825955ea17a4556041c11a56a26acd14e8a1e1caa47a8840c0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/ui/rounded_mask.frag.qsb": {
+      "blob": "a6e27cd3b4216a7736a1264b8cdf9b46ff038c12",
+      "path": "src/assets/shaders/ui/rounded_mask.frag.qsb",
+      "sha256": "208833f2a2a57af6558f09f711091ff088d446cd0f700f1d589a19f4ce3a35c2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "208833f2a2a57af6558f09f711091ff088d446cd0f700f1d589a19f4ce3a35c2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/vfx/eq_lightning.frag": {
+      "blob": "f31c09aa5e2c8dad2d9799eb16c9439c41566df1",
+      "path": "src/assets/shaders/vfx/eq_lightning.frag",
+      "sha256": "6e8df6022218dbd7dcb18bd68e5ff316694da9ba19a4ab0efc05c20caccd6f77",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6e8df6022218dbd7dcb18bd68e5ff316694da9ba19a4ab0efc05c20caccd6f77",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/vfx/eq_lightning.frag.qsb": {
+      "blob": "dc788d1a3309dcf34a27e74e4dba2fdc097d413f",
+      "path": "src/assets/shaders/vfx/eq_lightning.frag.qsb",
+      "sha256": "88893d3e801fd2d6870fa44e66bd9fb6da3b0818f28c24b6dee248c2399f3ecb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "88893d3e801fd2d6870fa44e66bd9fb6da3b0818f28c24b6dee248c2399f3ecb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/vfx/node_beams_clipped.frag": {
+      "blob": "536fab9533376d894259741d3fd14e440255e157",
+      "path": "src/assets/shaders/vfx/node_beams_clipped.frag",
+      "sha256": "da40fa37def168bf2f203a19fb8d351d9c4f51058a9f019c7ebc946fe8ca4e59",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "da40fa37def168bf2f203a19fb8d351d9c4f51058a9f019c7ebc946fe8ca4e59",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/vfx/node_beams_clipped.frag.qsb": {
+      "blob": "3d85fa0d669b787d2aabbe766ff7eab77fd0396f",
+      "path": "src/assets/shaders/vfx/node_beams_clipped.frag.qsb",
+      "sha256": "839063ac6a3b947e35a773dde1f61f33ea55e6a4567fc811eb779297dcdb0eb2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "839063ac6a3b947e35a773dde1f61f33ea55e6a4567fc811eb779297dcdb0eb2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/widgets/pacman.frag": {
+      "blob": "c14d71dd4a90a81e568cd606e50686b176198ca3",
+      "path": "src/assets/shaders/widgets/pacman.frag",
+      "sha256": "0d6eba796ed59b6ae290b4c4b1b60d16208d9007eb49e66f1f64d78dd79b615a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0d6eba796ed59b6ae290b4c4b1b60d16208d9007eb49e66f1f64d78dd79b615a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/shaders/widgets/pacman.frag.qsb": {
+      "blob": "c640431e55785cdbc84732454b77acd56210937e",
+      "path": "src/assets/shaders/widgets/pacman.frag.qsb",
+      "sha256": "ac77565dcb38acff800374fd06444ee0e21d254f731c78b057f7d7d33b1185fd",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ac77565dcb38acff800374fd06444ee0e21d254f731c78b057f7d7d33b1185fd",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/guide/barconfig/in.wav": {
+      "blob": "5d2da9dedbf403ed11c99988cca2c543755a2ae0",
+      "path": "src/assets/sounds/guide/barconfig/in.wav",
+      "sha256": "94448e17f4969db1f0a62b4b2c3d28f3b8610035295e44f5b287488424960288",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "94448e17f4969db1f0a62b4b2c3d28f3b8610035295e44f5b287488424960288",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/guide/barconfig/out.wav": {
+      "blob": "5c1f33503dad9c10071ca40a036980f17e2b8102",
+      "path": "src/assets/sounds/guide/barconfig/out.wav",
+      "sha256": "5a49799f10e6ea59da06d24c3167523462f95e71c74b8c3bed32c369cf0d2404",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "5a49799f10e6ea59da06d24c3167523462f95e71c74b8c3bed32c369cf0d2404",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/musicpopup/swoosh.wav": {
+      "blob": "9afb980e27296b301e4929b38d58857be2d0dd55",
+      "path": "src/assets/sounds/musicpopup/swoosh.wav",
+      "sha256": "d751ba2a06e28018eb3b1ba981eff6a8a7679eb0f352de2a7988335d2f47ccce",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d751ba2a06e28018eb3b1ba981eff6a8a7679eb0f352de2a7988335d2f47ccce",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/network/connect.wav": {
+      "blob": "7cea1a66d979b58541eee2d209b0aa02051efa25",
+      "path": "src/assets/sounds/network/connect.wav",
+      "sha256": "64489c39f5394e8a4c5902b4b17eee0d57b0008c03ffff5abfc87ced1a869cae",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "64489c39f5394e8a4c5902b4b17eee0d57b0008c03ffff5abfc87ced1a869cae",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/network/disconnect.wav": {
+      "blob": "36d668b07ffb114c573525a8645b9390fd941a51",
+      "path": "src/assets/sounds/network/disconnect.wav",
+      "sha256": "7c6ea71b8033a43f67720c0c5d80b0d88876adae86fa0d3586eb18a4ca6d61e9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7c6ea71b8033a43f67720c0c5d80b0d88876adae86fa0d3586eb18a4ca6d61e9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/network/power_off.wav": {
+      "blob": "16ceffd5609ad73fe566a931e1a55a02a966b1df",
+      "path": "src/assets/sounds/network/power_off.wav",
+      "sha256": "ef2759f4004f1fe5c917a4f8f3c6dfd0548f3e652cab57232cee0f662294523b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ef2759f4004f1fe5c917a4f8f3c6dfd0548f3e652cab57232cee0f662294523b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/network/power_on.wav": {
+      "blob": "c18be8da9dc456e68a72cdd2fc2128685b88d9de",
+      "path": "src/assets/sounds/network/power_on.wav",
+      "sha256": "6f9bc1f059ea2b329ff4b82d19af8d067b5b4807eef2e73dfda09c52acb9285c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6f9bc1f059ea2b329ff4b82d19af8d067b5b4807eef2e73dfda09c52acb9285c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/network/switch.wav": {
+      "blob": "fcc3ab2cae18feb2f40725330a4252609f9d9e34",
+      "path": "src/assets/sounds/network/switch.wav",
+      "sha256": "a4e3508434a00b87ca8499a2c89a079ac4f369d35ae7be277e5a7d05748a375d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a4e3508434a00b87ca8499a2c89a079ac4f369d35ae7be277e5a7d05748a375d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/notifications/Botanica.wav": {
+      "blob": "6f66237fd74274c3487684e44d4b6b4516bef362",
+      "path": "src/assets/sounds/notifications/Botanica.wav",
+      "sha256": "2a428633bfe0aa26654dc1e7febc81026b06baa7cbf712dfe2d2756f3d6eb1f6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2a428633bfe0aa26654dc1e7febc81026b06baa7cbf712dfe2d2756f3d6eb1f6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/notifications/Curious.mp3": {
+      "blob": "ac99891f29f66ff6c9bc3046bc51d0710e1da8de",
+      "path": "src/assets/sounds/notifications/Curious.mp3",
+      "sha256": "58636839c8198c51ca89e8c3f8f205dc7f53c6eabee7a5b6aaee33fa3683b02c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "58636839c8198c51ca89e8c3f8f205dc7f53c6eabee7a5b6aaee33fa3683b02c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/notifications/Progress.wav": {
+      "blob": "36bc0cdc7b1795f693b11c7593b8e043d8e26076",
+      "path": "src/assets/sounds/notifications/Progress.wav",
+      "sha256": "d178edc6cc7d2bc405b048df21d23adf666ba817f70979280ab6fde65a1d8637",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d178edc6cc7d2bc405b048df21d23adf666ba817f70979280ab6fde65a1d8637",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/notifications/Sine.wav": {
+      "blob": "67cd07a5fd60a17fca5cd16cf7f68e1682ec0b65",
+      "path": "src/assets/sounds/notifications/Sine.wav",
+      "sha256": "9b421eadc12fc65d90f773a215a0c8f32fe3fbfb647cd4a807a7c9ed7f7bb04a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9b421eadc12fc65d90f773a215a0c8f32fe3fbfb647cd4a807a7c9ed7f7bb04a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/notifications/Sneak.mp3": {
+      "blob": "1da7ff34174a6d39d9728cb6d26154f4bc1e2e6e",
+      "path": "src/assets/sounds/notifications/Sneak.mp3",
+      "sha256": "4032c1aeaf41f12f2d93e4de4e6592cb2fd8191898b77ec792661c21496d05bb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4032c1aeaf41f12f2d93e4de4e6592cb2fd8191898b77ec792661c21496d05bb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/notifications/WakeUp.mp3": {
+      "blob": "71d80c709e4d68eb838e11a31ac2956576a2fc60",
+      "path": "src/assets/sounds/notifications/WakeUp.mp3",
+      "sha256": "748e6d03a559ac909d04b9fa907fca3424c6bf00aa45bcad3f6a07238e58f6cb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "748e6d03a559ac909d04b9fa907fca3424c6bf00aa45bcad3f6a07238e58f6cb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/notifications/Wobbly.mp3": {
+      "blob": "ff9d81c0031756a4990cb55abcc42424f9f1a665",
+      "path": "src/assets/sounds/notifications/Wobbly.mp3",
+      "sha256": "1f00f6568532a3e94a73a806a5383ef61e63cc27cf692580cb28bdfa203c6d8d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1f00f6568532a3e94a73a806a5383ef61e63cc27cf692580cb28bdfa203c6d8d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/quickactions/usage.wav": {
+      "blob": "63df1faf490b22fb150cc438b37cbdd56709a11f",
+      "path": "src/assets/sounds/quickactions/usage.wav",
+      "sha256": "08bab077f156ff15cf218150cddca5cba0ee8d145bcbd9d1021c3c00a15f9a4d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "08bab077f156ff15cf218150cddca5cba0ee8d145bcbd9d1021c3c00a15f9a4d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/clickbutton/click.wav": {
+      "blob": "f7435488bfa8415646b8812615137c43fbaad14d",
+      "path": "src/assets/sounds/reusables/clickbutton/click.wav",
+      "sha256": "0dea4d30acdb3c5d5c3c9cccea70e2634efd9a90a04f0ca0253c3eca9d8fd2e2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0dea4d30acdb3c5d5c3c9cccea70e2634efd9a90a04f0ca0253c3eca9d8fd2e2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/clickbutton/click2.wav": {
+      "blob": "0b5611d85efc7b06f97560d2ed0ec1cb5a335fb3",
+      "path": "src/assets/sounds/reusables/clickbutton/click2.wav",
+      "sha256": "bf4c5ffc136d66ace461fe55106a562f4d49c9d2427b52320ca6913d497cbe13",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "bf4c5ffc136d66ace461fe55106a562f4d49c9d2427b52320ca6913d497cbe13",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/draggable/tick.wav": {
+      "blob": "35e868d8485c01c076e2ff89224ea0011818ace3",
+      "path": "src/assets/sounds/reusables/draggable/tick.wav",
+      "sha256": "01cb08b0d7c277991f36a9f29894e9cd78c3acc4ecd16b853b71c68a706b6cee",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "01cb08b0d7c277991f36a9f29894e9cd78c3acc4ecd16b853b71c68a706b6cee",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/dropdown/click.wav": {
+      "blob": "f7435488bfa8415646b8812615137c43fbaad14d",
+      "path": "src/assets/sounds/reusables/dropdown/click.wav",
+      "sha256": "0dea4d30acdb3c5d5c3c9cccea70e2634efd9a90a04f0ca0253c3eca9d8fd2e2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0dea4d30acdb3c5d5c3c9cccea70e2634efd9a90a04f0ca0253c3eca9d8fd2e2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/dropdown/list.wav": {
+      "blob": "c7d926144255cd404c5371365c510a268041983a",
+      "path": "src/assets/sounds/reusables/dropdown/list.wav",
+      "sha256": "b8ef826eda42f157132e3eb298a68e9c028a0e7158d0d78ed838c09dac3cf611",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b8ef826eda42f157132e3eb298a68e9c028a0e7158d0d78ed838c09dac3cf611",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/fillbutton/button.wav": {
+      "blob": "4d2984a25ff2ada91656e39d4c84fc333dd97050",
+      "path": "src/assets/sounds/reusables/fillbutton/button.wav",
+      "sha256": "7be1ed6f4aa95c52de731a5e934ec395dcb0c1cc4613abdf13fb8e1e0d3a0ad5",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7be1ed6f4aa95c52de731a5e934ec395dcb0c1cc4613abdf13fb8e1e0d3a0ad5",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/fillbutton/charge_loop.wav": {
+      "blob": "440b61ba0a94f365e4c1e22f54981635ebcd979f",
+      "path": "src/assets/sounds/reusables/fillbutton/charge_loop.wav",
+      "sha256": "8904a0c4b80c2d2fd8c9a0fa72edd6c64b61c377e42c72e1d925d4e5f5560d5f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8904a0c4b80c2d2fd8c9a0fa72edd6c64b61c377e42c72e1d925d4e5f5560d5f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/fillbutton/charge_loop2.wav": {
+      "blob": "b1dbe6c349b5c6016e029e01c71eb37333b8fe45",
+      "path": "src/assets/sounds/reusables/fillbutton/charge_loop2.wav",
+      "sha256": "2bc08a59b7f7c767a37994c50b73d2d2f63c4951a24efcb9e53919def24a61ca",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2bc08a59b7f7c767a37994c50b73d2d2f63c4951a24efcb9e53919def24a61ca",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/iconbutton/click.wav": {
+      "blob": "f7435488bfa8415646b8812615137c43fbaad14d",
+      "path": "src/assets/sounds/reusables/iconbutton/click.wav",
+      "sha256": "0dea4d30acdb3c5d5c3c9cccea70e2634efd9a90a04f0ca0253c3eca9d8fd2e2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0dea4d30acdb3c5d5c3c9cccea70e2634efd9a90a04f0ca0253c3eca9d8fd2e2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/input/type.wav": {
+      "blob": "c971704f113ff93e94ee9e278b42f3ab99b11842",
+      "path": "src/assets/sounds/reusables/input/type.wav",
+      "sha256": "0649e34f48c709198ae7392e12f233acd186bd79434a261ae997ec1bc50a4c5a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0649e34f48c709198ae7392e12f233acd186bd79434a261ae997ec1bc50a4c5a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/switch/sfx.wav": {
+      "blob": "83ef23aa42865df892218f1d3871e52af730bad7",
+      "path": "src/assets/sounds/reusables/switch/sfx.wav",
+      "sha256": "3de70aaf46e4d3f4191e53fc47a82d0ec2a36089a30505071d78a5742a1102e8",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3de70aaf46e4d3f4191e53fc47a82d0ec2a36089a30505071d78a5742a1102e8",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/reusables/toggle/sfx.wav": {
+      "blob": "2b93194a352404b52fdb4849214100714983eb02",
+      "path": "src/assets/sounds/reusables/toggle/sfx.wav",
+      "sha256": "b092eec92bc09c208766ac171c338aee336719cccb424f93f75f15fc8634badf",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b092eec92bc09c208766ac171c338aee336719cccb424f93f75f15fc8634badf",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/system/quick_click.wav": {
+      "blob": "61980e301009bbde576b21b0a3c1a37e5e946cf3",
+      "path": "src/assets/sounds/system/quick_click.wav",
+      "sha256": "9ed3369b07b571ddbdd125bde50de3b8896610beaa4617f5c75712b7cb5b0b00",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9ed3369b07b571ddbdd125bde50de3b8896610beaa4617f5c75712b7cb5b0b00",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/tutorial/tip.wav": {
+      "blob": "43a63674f11eeb97cbed603c037a36ee2275e28b",
+      "path": "src/assets/sounds/tutorial/tip.wav",
+      "sha256": "14455267b2e71835e7a15cf6ddbb690ec290b1dbf7b1447a5d9db5a45e7d131c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "14455267b2e71835e7a15cf6ddbb690ec290b1dbf7b1447a5d9db5a45e7d131c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/sounds/tutorial/tip_guide.wav": {
+      "blob": "33641dd926fb0d7570f9bde8778c906943c07e44",
+      "path": "src/assets/sounds/tutorial/tip_guide.wav",
+      "sha256": "406b6528357a2051a6d40ad0b1f8273f32d588ae6cbd886eb018e8bfd71bad00",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "406b6528357a2051a6d40ad0b1f8273f32d588ae6cbd886eb018e8bfd71bad00",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Alexandrite.json": {
+      "blob": "dbffc7396da65feb5164ad0c5119c643459d1c10",
+      "path": "src/assets/themes/Alexandrite.json",
+      "sha256": "615aff4e036a9e37bbf56d7bd7be60e73ea5501c5694650b32755ceeeca38cc7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "615aff4e036a9e37bbf56d7bd7be60e73ea5501c5694650b32755ceeeca38cc7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Amber.json": {
+      "blob": "424f75dbb27ca5558752cf2e8c6b25ec10fcd816",
+      "path": "src/assets/themes/Amber.json",
+      "sha256": "8d407fdef66b4da66758b15d9bbf4246163fa22cde55bdee61420c5a9836512a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8d407fdef66b4da66758b15d9bbf4246163fa22cde55bdee61420c5a9836512a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Amethyst.json": {
+      "blob": "18396c92f05bb8890d630f7dd1eae7f6dd56776b",
+      "path": "src/assets/themes/Amethyst.json",
+      "sha256": "4d2f0dd9442b5291443a68433ebe40445c58b9a2fbe5548e2095408aa85c8c39",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4d2f0dd9442b5291443a68433ebe40445c58b9a2fbe5548e2095408aa85c8c39",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Ametrine.json": {
+      "blob": "04b7fa2ae4709bb9f219fbd9f09e3371c88b7dc1",
+      "path": "src/assets/themes/Ametrine.json",
+      "sha256": "5a47ea2cc4e60b7350d306a507436e72b95dd5497e5fcb622c69033f390c57b9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "5a47ea2cc4e60b7350d306a507436e72b95dd5497e5fcb622c69033f390c57b9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Andromeda.json": {
+      "blob": "124b720837970fd8a865810f61c4ec7a06977089",
+      "path": "src/assets/themes/Andromeda.json",
+      "sha256": "bd04531c99434895ce44fe1b89c7240d704883ed3efdf430b5d56410aceb5e73",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "bd04531c99434895ce44fe1b89c7240d704883ed3efdf430b5d56410aceb5e73",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Aquamarine.json": {
+      "blob": "5ce6da09d32456849ad6b418432ede82fa6f44b2",
+      "path": "src/assets/themes/Aquamarine.json",
+      "sha256": "3214bdf5412d097b5f12ea4d8a5bdb0d63db2a7f79c6eef7c9552acf963b27c4",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3214bdf5412d097b5f12ea4d8a5bdb0d63db2a7f79c6eef7c9552acf963b27c4",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Aventurine.json": {
+      "blob": "994817619fa09b576672b51ad703a5a5dae9644e",
+      "path": "src/assets/themes/Aventurine.json",
+      "sha256": "64c8461a8b2bf52ffbcf3923ee5eda090c12487571c56b918538925666d20fee",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "64c8461a8b2bf52ffbcf3923ee5eda090c12487571c56b918538925666d20fee",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Ayu Dark.json": {
+      "blob": "e3e2c12af826b0f3bc24cff51af05aac71646c03",
+      "path": "src/assets/themes/Ayu Dark.json",
+      "sha256": "fd7a2f976941bb52e5d7db67f4410617fa1b391306bd569733b75676351861d0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fd7a2f976941bb52e5d7db67f4410617fa1b391306bd569733b75676351861d0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Ayu Mirage.json": {
+      "blob": "e5624d5a121ed7bfdc0396ff15c9af862337d45a",
+      "path": "src/assets/themes/Ayu Mirage.json",
+      "sha256": "d7b0238e1917882247cd24e65a9269171a8c65d23a4fb19594b5f9673b9eba2c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d7b0238e1917882247cd24e65a9269171a8c65d23a4fb19594b5f9673b9eba2c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Benitoite.json": {
+      "blob": "d92fe6a9dc0a86b3ac79b43012d8ea13be1700c4",
+      "path": "src/assets/themes/Benitoite.json",
+      "sha256": "6107c5d9ae6fca406f8099085d640b018974251cb3c3e74200aadfc3811a4a1f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6107c5d9ae6fca406f8099085d640b018974251cb3c3e74200aadfc3811a4a1f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Beryl.json": {
+      "blob": "ffea5b4696822cf10ac85ec25bd113e3288da3d8",
+      "path": "src/assets/themes/Beryl.json",
+      "sha256": "23cb8e49536c862a7f0996cd72cce6c07956069241a0c63bc6c2a5f0d3d5368b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "23cb8e49536c862a7f0996cd72cce6c07956069241a0c63bc6c2a5f0d3d5368b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Bloodstone.json": {
+      "blob": "fa6961f7092824ef62e380ed4ab63b0ed7624bc5",
+      "path": "src/assets/themes/Bloodstone.json",
+      "sha256": "43e53b59dcc9a34152b8f587d40f0460c0c3027c703505a4f9391a0f2b0d5692",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "43e53b59dcc9a34152b8f587d40f0460c0c3027c703505a4f9391a0f2b0d5692",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Bronze.json": {
+      "blob": "292ff7a27d5e594e170e85de08e7ca89de3a4716",
+      "path": "src/assets/themes/Bronze.json",
+      "sha256": "acf086d56d482dcc273c29511fd4e9a6fb066a68f411a7fe72f2893e50300bec",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "acf086d56d482dcc273c29511fd4e9a6fb066a68f411a7fe72f2893e50300bec",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Carbonfox.json": {
+      "blob": "9f0b762ab9ff85ea855f19aba5809aa06fa6d27d",
+      "path": "src/assets/themes/Carbonfox.json",
+      "sha256": "1f0006960d5e0c9889467b7a61668c91255b77b93664847e0c9d765efb932132",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1f0006960d5e0c9889467b7a61668c91255b77b93664847e0c9d765efb932132",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Carnelian.json": {
+      "blob": "c64e4724b91be9594fca1918ae955e04d65a9d17",
+      "path": "src/assets/themes/Carnelian.json",
+      "sha256": "7a6bd96f9b592925cac5920709345161775756038c8d1402903c39a23d2ba76a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7a6bd96f9b592925cac5920709345161775756038c8d1402903c39a23d2ba76a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Charoite.json": {
+      "blob": "6a4de0a476227ec5cfc3ba83bf5af4eb8f113156",
+      "path": "src/assets/themes/Charoite.json",
+      "sha256": "f56137d66a1cd247899cee39bc00df1f7f9ef6dfd8615a9bcf7302433b01e990",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f56137d66a1cd247899cee39bc00df1f7f9ef6dfd8615a9bcf7302433b01e990",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Chrysocolla.json": {
+      "blob": "f762ec444c03f94cfce7852331c8c55a4aadaf23",
+      "path": "src/assets/themes/Chrysocolla.json",
+      "sha256": "42e1bd99a983c5c7921fa8f3af2eb3c1d22242f4f3d9f370fea49372116d51cb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "42e1bd99a983c5c7921fa8f3af2eb3c1d22242f4f3d9f370fea49372116d51cb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Citrine.json": {
+      "blob": "f548b9753436ee7b6025e5f49076370cfc7a87f1",
+      "path": "src/assets/themes/Citrine.json",
+      "sha256": "94928e40d7f5120c343f39c9065da3985bcbd24cd8c004e776cf09e1b90295ff",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "94928e40d7f5120c343f39c9065da3985bcbd24cd8c004e776cf09e1b90295ff",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Cobalt2.json": {
+      "blob": "399e91ba21b19675903ef54d79245fe77181ba66",
+      "path": "src/assets/themes/Cobalt2.json",
+      "sha256": "ce4841d703535aef4cd0b75858257e3809fed695faf590a38818d3a2857d4528",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ce4841d703535aef4cd0b75858257e3809fed695faf590a38818d3a2857d4528",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Copper.json": {
+      "blob": "fa7d80445c270ae9cddb8cbd9ce57752b89de5fd",
+      "path": "src/assets/themes/Copper.json",
+      "sha256": "d8fbbb7968fb5c1b98ae00804aa0640bf5fe542c77ee422e21bfff610a479e48",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d8fbbb7968fb5c1b98ae00804aa0640bf5fe542c77ee422e21bfff610a479e48",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Coral.json": {
+      "blob": "ff56c7760ee2122d90d6d86e21bb390a7fb94d70",
+      "path": "src/assets/themes/Coral.json",
+      "sha256": "4598d9ddf8910153b03c18504b2cd16d14ce6acf9c2eb84b079c6646c8e2dcdb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4598d9ddf8910153b03c18504b2cd16d14ce6acf9c2eb84b079c6646c8e2dcdb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Cyberpunk.json": {
+      "blob": "8b992d3c62fce3836051e7efa8f0742f4ccad03f",
+      "path": "src/assets/themes/Cyberpunk.json",
+      "sha256": "22e7200b69320b1ed4946a4c592e55a3c7eaea006f429e7327ef84679cc14a68",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "22e7200b69320b1ed4946a4c592e55a3c7eaea006f429e7327ef84679cc14a68",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Dracula.json": {
+      "blob": "2b39dbc91190150f5a852353a4504d720bc91e64",
+      "path": "src/assets/themes/Dracula.json",
+      "sha256": "2d8553ef6f7bcab353292b46db8bb3fe338f9330adce0ed98ad862e58c902fcd",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2d8553ef6f7bcab353292b46db8bb3fe338f9330adce0ed98ad862e58c902fcd",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/DustFox.json": {
+      "blob": "f5d4ea1a033fc3022f66d10731dc65491f115786",
+      "path": "src/assets/themes/DustFox.json",
+      "sha256": "2cd73e20f6f1abcb4340b68e74ff2802c5d9b536e2548701f1e7e79c239cc39c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2cd73e20f6f1abcb4340b68e74ff2802c5d9b536e2548701f1e7e79c239cc39c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Emerald.json": {
+      "blob": "049c42fb5db2e1aa5f6d13a1a1477697a918dc26",
+      "path": "src/assets/themes/Emerald.json",
+      "sha256": "e4a39aefee2656e8eee835169b66993b24594664b93c2adc5b3a9a3c3e41381c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "e4a39aefee2656e8eee835169b66993b24594664b93c2adc5b3a9a3c3e41381c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Espresso.json": {
+      "blob": "c9fa4b415db968188aaf72691d5f5b76314d96df",
+      "path": "src/assets/themes/Espresso.json",
+      "sha256": "cb82350dc0989a790627368b5f7e53b87563437320073dd73b43cf122ece2001",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "cb82350dc0989a790627368b5f7e53b87563437320073dd73b43cf122ece2001",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Everforest.json": {
+      "blob": "47cd4bbe76cf1022a547ee5f2f001afa36072ab6",
+      "path": "src/assets/themes/Everforest.json",
+      "sha256": "07970f5358325ecdf478fb7469ff2d30fd34ee01db63dc93494e9675005607c3",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "07970f5358325ecdf478fb7469ff2d30fd34ee01db63dc93494e9675005607c3",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Flexoki Dark.json": {
+      "blob": "d97f70d56de649e7abc047722bc5d30fc1256a9c",
+      "path": "src/assets/themes/Flexoki Dark.json",
+      "sha256": "0d8cbef9eb6cb75283a76e42b4d4ee359706b331aeebbcd465d036453af0635e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0d8cbef9eb6cb75283a76e42b4d4ee359706b331aeebbcd465d036453af0635e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Flexoki Light.json": {
+      "blob": "38bf3cbf64b3ae099137f50fc19ab9a13a22786d",
+      "path": "src/assets/themes/Flexoki Light.json",
+      "sha256": "3ed4f6ea0611495a0c73e93acc46aa5a1bdf2fe5e054e7daf009f26f19be2676",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3ed4f6ea0611495a0c73e93acc46aa5a1bdf2fe5e054e7daf009f26f19be2676",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Frappe.json": {
+      "blob": "bfff9b632818b59c6699faf3cbc33405ece41aee",
+      "path": "src/assets/themes/Frappe.json",
+      "sha256": "9e0d317453a176f1487f72f27095b7a5c4c5e0a96576fe64976ab1aba1fbbd85",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9e0d317453a176f1487f72f27095b7a5c4c5e0a96576fe64976ab1aba1fbbd85",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Garnet.json": {
+      "blob": "dd5d827f734ceccc6fe12059620ef4378efc5715",
+      "path": "src/assets/themes/Garnet.json",
+      "sha256": "ac35aad7a0609c967e29466157207e3d066a33a4d4cdfafc87b762152fd3df60",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ac35aad7a0609c967e29466157207e3d066a33a4d4cdfafc87b762152fd3df60",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/GitHub Dark.json": {
+      "blob": "518bfa6b2dd28bffc45c3e8ac52f1634f2b03420",
+      "path": "src/assets/themes/GitHub Dark.json",
+      "sha256": "f774cbcd9411251a9f7839c759bf5faf3d68b83b52b4e228a9b6647e2b98d4bc",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f774cbcd9411251a9f7839c759bf5faf3d68b83b52b4e228a9b6647e2b98d4bc",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/GitHub Light.json": {
+      "blob": "fb6d66e00b805f247bdf2978816e54b7c1cbfba0",
+      "path": "src/assets/themes/GitHub Light.json",
+      "sha256": "c02f9000f128b65a454477aa0304b61f53aa38d559558c285618ac3cdcb3922a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c02f9000f128b65a454477aa0304b61f53aa38d559558c285618ac3cdcb3922a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Gruvbox.json": {
+      "blob": "d1d05b165c38ef4b9c1daabacbd8f23aede555d5",
+      "path": "src/assets/themes/Gruvbox.json",
+      "sha256": "92ae4f02cb3d12b56d6ae64e2c4f12809bf895f165af7da1cdefc6f5e0c8b080",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "92ae4f02cb3d12b56d6ae64e2c4f12809bf895f165af7da1cdefc6f5e0c8b080",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Heliodor.json": {
+      "blob": "818b5e289239beebbbf29a4650b3dcca39789f8d",
+      "path": "src/assets/themes/Heliodor.json",
+      "sha256": "260a06c13b3c1b54c55eaac47a7e80bfd6e468cac685614b69904e79176acd68",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "260a06c13b3c1b54c55eaac47a7e80bfd6e468cac685614b69904e79176acd68",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Hematite.json": {
+      "blob": "0cca9420a944d3ab16b75263265e2b448d87295a",
+      "path": "src/assets/themes/Hematite.json",
+      "sha256": "af8e1101e3fa544b2df09ffbd22981b8e9fd7f9792d1e16316df22b1f796c58b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "af8e1101e3fa544b2df09ffbd22981b8e9fd7f9792d1e16316df22b1f796c58b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Horizon.json": {
+      "blob": "c3cbf9b79962f80bcacff770ea2f029a07c1d5c1",
+      "path": "src/assets/themes/Horizon.json",
+      "sha256": "b3474b476ea55ab30dc7d40b8d1f68d0189f92f8a24a1e39aada9080c9bac2b8",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b3474b476ea55ab30dc7d40b8d1f68d0189f92f8a24a1e39aada9080c9bac2b8",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Iolite.json": {
+      "blob": "6d59a9c728a833042a434d00d4a056f3f96b9466",
+      "path": "src/assets/themes/Iolite.json",
+      "sha256": "902bb2d13bec95ebe4ac5de5959cc1fff248370ba9c30706654b81b2962c5fb0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "902bb2d13bec95ebe4ac5de5959cc1fff248370ba9c30706654b81b2962c5fb0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Jade.json": {
+      "blob": "00845c1872dca8a2910f5e42710579c78961c4bb",
+      "path": "src/assets/themes/Jade.json",
+      "sha256": "88cd00891ac672e06f2f9d319e3f41fecd67007f69ca45035916ded4434cc68f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "88cd00891ac672e06f2f9d319e3f41fecd67007f69ca45035916ded4434cc68f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Jasper.json": {
+      "blob": "e97468b0a0011f41f6afb83001d09b9e523f9d60",
+      "path": "src/assets/themes/Jasper.json",
+      "sha256": "a0d45fcbffe2eb8041daa27dceb399357190961a8ea2ea44a7352ea854b198b7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a0d45fcbffe2eb8041daa27dceb399357190961a8ea2ea44a7352ea854b198b7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Kanagawa Dragon.json": {
+      "blob": "3fc3299b1b1b4fccb248bf69a080115228f867fd",
+      "path": "src/assets/themes/Kanagawa Dragon.json",
+      "sha256": "afce04d2fe12c9e4caf976283d0bf71c17dea414d143ea0094ce361b42d2dc97",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "afce04d2fe12c9e4caf976283d0bf71c17dea414d143ea0094ce361b42d2dc97",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Kanagawa.json": {
+      "blob": "774d55598620bf75af88bd7691d0da0fb004a66e",
+      "path": "src/assets/themes/Kanagawa.json",
+      "sha256": "b5375f1f4a65870bbd64c99964c8ca7d392c8130aff6e2afa7595dff9870dc78",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b5375f1f4a65870bbd64c99964c8ca7d392c8130aff6e2afa7595dff9870dc78",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Kunzite.json": {
+      "blob": "7a072eb8ac5c0a7f7c05c94488cd349baea8b924",
+      "path": "src/assets/themes/Kunzite.json",
+      "sha256": "a9d35d7f1dcd4365360b507b4363224325d1addd6e58c7ccb9dab7dfb50aa5d7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a9d35d7f1dcd4365360b507b4363224325d1addd6e58c7ccb9dab7dfb50aa5d7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Lapis.json": {
+      "blob": "04940f6cce8b02b37df13b3b8734664d5bcdcb22",
+      "path": "src/assets/themes/Lapis.json",
+      "sha256": "12ce12ee0b0bf177d613b0644b4630fd53a789ac11906095250a1ca034b48b58",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "12ce12ee0b0bf177d613b0644b4630fd53a789ac11906095250a1ca034b48b58",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Larimar.json": {
+      "blob": "063cb720a2d41e2ec51fe1c374be02c9178a62e7",
+      "path": "src/assets/themes/Larimar.json",
+      "sha256": "32d230b7337b6fa40706ff3fc9a54fc257645ca5887df5161c782f1970aa81a1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "32d230b7337b6fa40706ff3fc9a54fc257645ca5887df5161c782f1970aa81a1",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Latte.json": {
+      "blob": "798bcbad8cba5b9e9df4b2b5a76e704f62c309f4",
+      "path": "src/assets/themes/Latte.json",
+      "sha256": "463e0b5b886c20303a9b8234b1e1a560e6212328a8e0281f780a33c4f0527903",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "463e0b5b886c20303a9b8234b1e1a560e6212328a8e0281f780a33c4f0527903",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Macchiato.json": {
+      "blob": "f3f8bf318f437faf8d7e6faa24ed5a219dad7375",
+      "path": "src/assets/themes/Macchiato.json",
+      "sha256": "4a3eeefb18fed16e6949d8e2ee21ba6bf0fddced922425b55c44dad507f84d2b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4a3eeefb18fed16e6949d8e2ee21ba6bf0fddced922425b55c44dad507f84d2b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Malachite.json": {
+      "blob": "908b0d40ea18aa5b6a479c7a111ac37c108538ec",
+      "path": "src/assets/themes/Malachite.json",
+      "sha256": "48474a2234d893491ca9fd426f621c45fb2039f1e8a2ca7b19b5a2463047571c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "48474a2234d893491ca9fd426f621c45fb2039f1e8a2ca7b19b5a2463047571c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Mariana.json": {
+      "blob": "73e21d3c8efdffd54363a63c8b8734952e13d726",
+      "path": "src/assets/themes/Mariana.json",
+      "sha256": "a4b73caa27fffbed1231c0becb8eb02baede24e50e9042728e368822a7742aff",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a4b73caa27fffbed1231c0becb8eb02baede24e50e9042728e368822a7742aff",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Material Darker.json": {
+      "blob": "f60a663f4ac54853496768b3d50c2f87f01c1b29",
+      "path": "src/assets/themes/Material Darker.json",
+      "sha256": "4a245f68af68e7e00712482a4a204597a20b737ed5c1829e1a4e31874548c915",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4a245f68af68e7e00712482a4a204597a20b737ed5c1829e1a4e31874548c915",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Material Ocean.json": {
+      "blob": "f75728ef971ad62924e3ad46d927ff9e91319f5e",
+      "path": "src/assets/themes/Material Ocean.json",
+      "sha256": "356d673a76503c58198a679e7dd555b0ee630c7a21a044d8ae5587d9833917e2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "356d673a76503c58198a679e7dd555b0ee630c7a21a044d8ae5587d9833917e2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Matugen.json": {
+      "blob": "044f5766c87b9688a2b9157ed9348c52ee1d0546",
+      "path": "src/assets/themes/Matugen.json",
+      "sha256": "6c0eb5872c5f88ba2eb12f6f6f973015d4df805ff5de34846b1b81fc84449722",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6c0eb5872c5f88ba2eb12f6f6f973015d4df805ff5de34846b1b81fc84449722",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Mocha.json": {
+      "blob": "abfa08304f8f514c7dd58091b160c86614a7e3fa",
+      "path": "src/assets/themes/Mocha.json",
+      "sha256": "c76ff65a37fd9a2392324742ebca1ed45e7a318852ddd9da1aa5645ed5c8e20d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c76ff65a37fd9a2392324742ebca1ed45e7a318852ddd9da1aa5645ed5c8e20d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Monokai.json": {
+      "blob": "79bfad7cfdef9f850580cd1c5fa4c32562b2ac80",
+      "path": "src/assets/themes/Monokai.json",
+      "sha256": "545fb4ec42c93bbf59c6b2dd82325f134fcf59e3300891676e0a2040bb664d65",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "545fb4ec42c93bbf59c6b2dd82325f134fcf59e3300891676e0a2040bb664d65",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Moonstone.json": {
+      "blob": "d3940823ca3280ea2cef4ef506272c011dee1673",
+      "path": "src/assets/themes/Moonstone.json",
+      "sha256": "7db31aeadc53779b43098af23d21824cb2f19117e9b4e697c7dcee6f68d6750d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7db31aeadc53779b43098af23d21824cb2f19117e9b4e697c7dcee6f68d6750d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Morganite.json": {
+      "blob": "e7cc69e17189bea8e69c8a4e8bd32eb221691fa5",
+      "path": "src/assets/themes/Morganite.json",
+      "sha256": "ddb8242365f19cbfbad2746c5908d12e9a3bbf9f2d8a3284d3d0daa6a5585629",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ddb8242365f19cbfbad2746c5908d12e9a3bbf9f2d8a3284d3d0daa6a5585629",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Night Owl.json": {
+      "blob": "8e958fff992d807053b04b9083b30075a2fee185",
+      "path": "src/assets/themes/Night Owl.json",
+      "sha256": "9f9d2d0b0cfcd866b5ff427990dc9ec663b94d3db27d58ca4fd7cc5081cff8d6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9f9d2d0b0cfcd866b5ff427990dc9ec663b94d3db27d58ca4fd7cc5081cff8d6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Nightfox.json": {
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "src/assets/themes/Nightfox.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Nord.json": {
+      "blob": "03593d3ec5891b180f8abf723536c2522b137048",
+      "path": "src/assets/themes/Nord.json",
+      "sha256": "531c6e545e24c82cd73f6ecd8b9d9816402e1c3bb05292ab607e780c44a7c3d9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "531c6e545e24c82cd73f6ecd8b9d9816402e1c3bb05292ab607e780c44a7c3d9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Obsidian.json": {
+      "blob": "326a77c1cbf3b379830189b84279acb8f5766bca",
+      "path": "src/assets/themes/Obsidian.json",
+      "sha256": "10956084bdaf45d29dfc9a2448ed417c0aeb7c26da268cb1ae622b7089eaa524",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "10956084bdaf45d29dfc9a2448ed417c0aeb7c26da268cb1ae622b7089eaa524",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/One Dark.json": {
+      "blob": "a419588cdb3ab5e3b72bd864b69acdcbf4814c13",
+      "path": "src/assets/themes/One Dark.json",
+      "sha256": "efdf2cb8b0ca1f11dc1cc055bdae26f0d8f727808f4600cc4e6c9acc036a2fea",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "efdf2cb8b0ca1f11dc1cc055bdae26f0d8f727808f4600cc4e6c9acc036a2fea",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Onyx.json": {
+      "blob": "8602a94df057507001b2495a48d89a40eaf27d46",
+      "path": "src/assets/themes/Onyx.json",
+      "sha256": "2b5322481be8cffa2df9c749ee11e96d4fe632e9c0fdcc79013c2593371b96fa",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2b5322481be8cffa2df9c749ee11e96d4fe632e9c0fdcc79013c2593371b96fa",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Opal.json": {
+      "blob": "9893f11e40e31af8619d92ef95fcbbdf9cbc0b18",
+      "path": "src/assets/themes/Opal.json",
+      "sha256": "42ce63a9c6187dcd1809aa6c2af035946837a811833c1a5be97ec001a2653982",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "42ce63a9c6187dcd1809aa6c2af035946837a811833c1a5be97ec001a2653982",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Palenight.json": {
+      "blob": "aedbe63e5787d003c7f87c67ee02d2a5bd8c9539",
+      "path": "src/assets/themes/Palenight.json",
+      "sha256": "8abb9a60334b8714ee50349e9569b2d9a6cb154af371a1a65e8bc0e1ab2b128b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8abb9a60334b8714ee50349e9569b2d9a6cb154af371a1a65e8bc0e1ab2b128b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Panda.json": {
+      "blob": "bd4834ae747961643dce0f61f78255b03b6fb7f1",
+      "path": "src/assets/themes/Panda.json",
+      "sha256": "41cc0167fb380a46aa426ee52e6fc0343ca1c9b644ef16df0d9a20a1dceefacc",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "41cc0167fb380a46aa426ee52e6fc0343ca1c9b644ef16df0d9a20a1dceefacc",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/PaperColor Light.json": {
+      "blob": "a11ed49d7b4733cee1b0fc949fe2fbc5b6b0e60f",
+      "path": "src/assets/themes/PaperColor Light.json",
+      "sha256": "8c1582ccf6f58fdf3b3a52249884b2a96f45ced39d0d6f3d72e47400be74b7fd",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8c1582ccf6f58fdf3b3a52249884b2a96f45ced39d0d6f3d72e47400be74b7fd",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Pearl.json": {
+      "blob": "3f2b1d11c36cd1ceac2403b684619c8581b4b990",
+      "path": "src/assets/themes/Pearl.json",
+      "sha256": "86b97e0088355518b1a6e3afa3eaf2496bf291c89da4586b32ce650bfb78f18c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "86b97e0088355518b1a6e3afa3eaf2496bf291c89da4586b32ce650bfb78f18c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Peridot.json": {
+      "blob": "07a3268bf411ad33c3c3959dd7502324b0a3a3fc",
+      "path": "src/assets/themes/Peridot.json",
+      "sha256": "4e7ca22bef09586bccfbc3feeb8fccac0c5500f9847b5dd830592407286573a6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4e7ca22bef09586bccfbc3feeb8fccac0c5500f9847b5dd830592407286573a6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Platinum.json": {
+      "blob": "80480ef13a93477f2df6131f6da4c0c7ae4f8ccf",
+      "path": "src/assets/themes/Platinum.json",
+      "sha256": "6752af3cade99a8a15dee3b7971d58dcf06b02bd6244a306a9f1895f45fef3dd",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6752af3cade99a8a15dee3b7971d58dcf06b02bd6244a306a9f1895f45fef3dd",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Poimandres.json": {
+      "blob": "0e3780611695281b9bb4b3492523353c86c80804",
+      "path": "src/assets/themes/Poimandres.json",
+      "sha256": "679b4fc8e2dbc427e2699c432702ac62f648cb4ea9fb35d46b661296e1f14bc0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "679b4fc8e2dbc427e2699c432702ac62f648cb4ea9fb35d46b661296e1f14bc0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Pyrite.json": {
+      "blob": "6720cce059db4163c9f96bb28f9dc29f312ad5e7",
+      "path": "src/assets/themes/Pyrite.json",
+      "sha256": "f96dfa3d0b8558c7c5ecf871eb4a36857b9ff35c194be8e72909d514180520ec",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f96dfa3d0b8558c7c5ecf871eb4a36857b9ff35c194be8e72909d514180520ec",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Quartz.json": {
+      "blob": "87c3e73e018614bf49671c804015d662e966a812",
+      "path": "src/assets/themes/Quartz.json",
+      "sha256": "01db0576728b16ac672d3c97198ef4a20199e0d3f6a8d8a52fb0921a0e4853de",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "01db0576728b16ac672d3c97198ef4a20199e0d3f6a8d8a52fb0921a0e4853de",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Rhodochrosite.json": {
+      "blob": "41f20cd6cc59bbdfea6e2f97bfd6dedbcc40cb13",
+      "path": "src/assets/themes/Rhodochrosite.json",
+      "sha256": "c12f65e9e4c39005b858ae9a57f0e5a7a95f969b14dd2fc55bfc2ad1eda96b8f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c12f65e9e4c39005b858ae9a57f0e5a7a95f969b14dd2fc55bfc2ad1eda96b8f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Rhodonite.json": {
+      "blob": "331a5e1deb6cc7db85fefd095aa3cc5a87012766",
+      "path": "src/assets/themes/Rhodonite.json",
+      "sha256": "12156204bc9de1cfd769d8e01fbe4dc0bd6f2f7446a37588fb02bca712397dda",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "12156204bc9de1cfd769d8e01fbe4dc0bd6f2f7446a37588fb02bca712397dda",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Rose Pine Dawn.json": {
+      "blob": "1bc2852f720637e69535659364aa5594af536521",
+      "path": "src/assets/themes/Rose Pine Dawn.json",
+      "sha256": "9ffe29ba752b1aff277146860e087a8474dc51b6ae8da6e624465bbb785bcc44",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9ffe29ba752b1aff277146860e087a8474dc51b6ae8da6e624465bbb785bcc44",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Rose Pine Moon.json": {
+      "blob": "f2a78ca7d23ff98f6b09f21452ecc21a276b6ad6",
+      "path": "src/assets/themes/Rose Pine Moon.json",
+      "sha256": "65b0b0b6c55eed4c138eba7d1fad832cf7cb6a3edcc675c3d22a96dfcd4ec92f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "65b0b0b6c55eed4c138eba7d1fad832cf7cb6a3edcc675c3d22a96dfcd4ec92f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Rose Pine.json": {
+      "blob": "7be4ecaf6191435cd5d87a1ee4d991bf6122cbbc",
+      "path": "src/assets/themes/Rose Pine.json",
+      "sha256": "778d59f2fec3cdecd51dde042e3bf2656ae0bca5de5544138ce4b4743e8faf66",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "778d59f2fec3cdecd51dde042e3bf2656ae0bca5de5544138ce4b4743e8faf66",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Ruby.json": {
+      "blob": "f49546b422c00dc669f1710cc50fd7e6b9908ec0",
+      "path": "src/assets/themes/Ruby.json",
+      "sha256": "9cdd07e8029d50c562b6877e55f6b29fc5923676b37e7ca79113efe920e2cbe0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9cdd07e8029d50c562b6877e55f6b29fc5923676b37e7ca79113efe920e2cbe0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Sapphire.json": {
+      "blob": "1da3daaf0df21eb6af3a68f7d17f54b104f2a65b",
+      "path": "src/assets/themes/Sapphire.json",
+      "sha256": "970e4cfb1a487ef4074f207617ea1ebe11d3096012abbff3f66777e6cd5c7578",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "970e4cfb1a487ef4074f207617ea1ebe11d3096012abbff3f66777e6cd5c7578",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Shades of Purple.json": {
+      "blob": "4b1a355e43c6a4a3c53b216873ea3b00538ca472",
+      "path": "src/assets/themes/Shades of Purple.json",
+      "sha256": "0d3dbbe034f0f67df294560ca2229c2b2addeb9f719caa7832fcaa1dbe02d102",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0d3dbbe034f0f67df294560ca2229c2b2addeb9f719caa7832fcaa1dbe02d102",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Solarized.json": {
+      "blob": "c5a0f6c33f2dabedc1afa92efdb706b58f7895af",
+      "path": "src/assets/themes/Solarized.json",
+      "sha256": "af782e5532e009c8244437a1678f0177930cb19a10554e71c8028821272c38ff",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "af782e5532e009c8244437a1678f0177930cb19a10554e71c8028821272c38ff",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Sphene.json": {
+      "blob": "54a3bd7ecb68a990e133654de4e8f44e4e897379",
+      "path": "src/assets/themes/Sphene.json",
+      "sha256": "fea03ec4a04eed3cb4e58a476779a175d7fe2845cc09dd1cd82d03a6d1ca93f0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fea03ec4a04eed3cb4e58a476779a175d7fe2845cc09dd1cd82d03a6d1ca93f0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Spinel.json": {
+      "blob": "15b1078fb464c1101981063c7a84a7d1af5aba50",
+      "path": "src/assets/themes/Spinel.json",
+      "sha256": "bbebbaad568d2028beb7b6567d0278e7b691e62f775d43ae4f5fbfaca070014e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "bbebbaad568d2028beb7b6567d0278e7b691e62f775d43ae4f5fbfaca070014e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Sugilite.json": {
+      "blob": "f5ed187803f4a80b65e4ef5f0e3733866fa3503d",
+      "path": "src/assets/themes/Sugilite.json",
+      "sha256": "d5fa96ac861dca2d47185de818de6b0be505a95733e010eed3d753a14a6e91f9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d5fa96ac861dca2d47185de818de6b0be505a95733e010eed3d753a14a6e91f9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Sunburst.json": {
+      "blob": "f8cff574baef82549f878889908d6e7e850afa07",
+      "path": "src/assets/themes/Sunburst.json",
+      "sha256": "86fa75ba0c05dafb61a3affaab6003cea445259d55c94a67e8c9b7a603612c87",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "86fa75ba0c05dafb61a3affaab6003cea445259d55c94a67e8c9b7a603612c87",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Sunstone.json": {
+      "blob": "bf3983b26756dbde34777773e8504ebe8719813d",
+      "path": "src/assets/themes/Sunstone.json",
+      "sha256": "97ee740e0beafca79ce58e4a9ce59ed424911d083437498cf509743607faeba3",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "97ee740e0beafca79ce58e4a9ce59ed424911d083437498cf509743607faeba3",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/SynthWave '84.json": {
+      "blob": "570e4fcf875afbaaa7118c86faf84c28491a37ba",
+      "path": "src/assets/themes/SynthWave '84.json",
+      "sha256": "3678e6b587ac354125c008b045a3fefe4b4b18771711fab8ccc6ee187c555fd2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3678e6b587ac354125c008b045a3fefe4b4b18771711fab8ccc6ee187c555fd2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Tanzanite.json": {
+      "blob": "504afb1ef2efff0576efd1b848f374f20b2c23db",
+      "path": "src/assets/themes/Tanzanite.json",
+      "sha256": "01d013992993b2deb5a1972109bdb8c9739aedb95d8fceaf858393d8c9ce51cf",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "01d013992993b2deb5a1972109bdb8c9739aedb95d8fceaf858393d8c9ce51cf",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Titanium.json": {
+      "blob": "6b7fd0083851f0507c3642342384f624be68a414",
+      "path": "src/assets/themes/Titanium.json",
+      "sha256": "d9e29d787fb0b321faf7f3408e714e3e7f7328c59c1e2ef371a41ca353f4dfef",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d9e29d787fb0b321faf7f3408e714e3e7f7328c59c1e2ef371a41ca353f4dfef",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Tokyo Storm.json": {
+      "blob": "7fbf23c8d644914adbcc0c152261519698f45fb8",
+      "path": "src/assets/themes/Tokyo Storm.json",
+      "sha256": "fad676ffbce80da8f8fd4a921a8de98966d0c63396b60438fd54bc36526a3272",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fad676ffbce80da8f8fd4a921a8de98966d0c63396b60438fd54bc36526a3272",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Tokyo.json": {
+      "blob": "e651b73003dd2745d4a6abd5ccfac65131bf08d8",
+      "path": "src/assets/themes/Tokyo.json",
+      "sha256": "549c8262aafdf640e519e6d14da71841e2cbb805769d92fed90b3f08a6de49fd",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "549c8262aafdf640e519e6d14da71841e2cbb805769d92fed90b3f08a6de49fd",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Topaz.json": {
+      "blob": "a82139aed17ffc1c53936bcfad2dce6bd30b4895",
+      "path": "src/assets/themes/Topaz.json",
+      "sha256": "1bd777ff7ee6ba0ab59ff345522bc45d1388765c46da626f6e166d8a1c147c3c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1bd777ff7ee6ba0ab59ff345522bc45d1388765c46da626f6e166d8a1c147c3c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Tourmaline.json": {
+      "blob": "a9001255e23ff4e85df94a6b368386d0c8e9caa6",
+      "path": "src/assets/themes/Tourmaline.json",
+      "sha256": "efb5dacd9a22b0eec6958f1426e1de0c23c63886e4c93cb00e5475496b159ffb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "efb5dacd9a22b0eec6958f1426e1de0c23c63886e4c93cb00e5475496b159ffb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Turquoise.json": {
+      "blob": "ad0c78d48b2caade32dc9fd2aaa59b231fef7807",
+      "path": "src/assets/themes/Turquoise.json",
+      "sha256": "4f470a963793c628f6f2cade769cfd8f4f7cc1b0712197dd2dbc7acbb9d92b70",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4f470a963793c628f6f2cade769cfd8f4f7cc1b0712197dd2dbc7acbb9d92b70",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Vesper.json": {
+      "blob": "f0c2aa6ea122fb065b374759b925e113803a3a5a",
+      "path": "src/assets/themes/Vesper.json",
+      "sha256": "2c99acc5885fa7eb7bbb374586cb59d5c94260820d96fa31cb1cceeff43ed7a2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2c99acc5885fa7eb7bbb374586cb59d5c94260820d96fa31cb1cceeff43ed7a2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/themes/Zircon.json": {
+      "blob": "ea798aa5716d87b7dfeb417913bfe17dd57b04fe",
+      "path": "src/assets/themes/Zircon.json",
+      "sha256": "517ed086caa1e264b5b909aa923a9fdb6fab35fb1994d29a4e264a9b601a7acc",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "517ed086caa1e264b5b909aa923a9fdb6fab35fb1994d29a4e264a9b601a7acc",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/assets/tutorial.json": {
+      "blob": "01774f89cf4777728a566e90e0c821ed8e7336a7",
+      "path": "src/assets/tutorial.json",
+      "sha256": "7641e4e27c52c6af3baab2cd50169d99132d9efd4528ec602a9dc4c126adb1f4",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7641e4e27c52c6af3baab2cd50169d99132d9efd4528ec602a9dc4c126adb1f4",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/Bar.qml": {
+      "blob": "5aadfb1d824abe6667bb3b00a154eae2060c9a91",
+      "path": "src/quickshell/bar/Bar.qml",
+      "sha256": "f9fcc4011d7ed574e645a78fd674c09addb3249531c4de88c708e7d4048bd922",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f9fcc4011d7ed574e645a78fd674c09addb3249531c4de88c708e7d4048bd922",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/BarModule.qml": {
+      "blob": "78eda53b21f80d1954f02cddd929bd1dcc47faa0",
+      "path": "src/quickshell/bar/BarModule.qml",
+      "sha256": "3d8b4c2bafd1e468cbcad8e87e96fd1c23ca740672958c62f18e14c04032ace0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3d8b4c2bafd1e468cbcad8e87e96fd1c23ca740672958c62f18e14c04032ace0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/BarModuleRegistry.qml": {
+      "blob": "0870d23d8cf9f8c59d8a6072aeea49a09ee3f972",
+      "path": "src/quickshell/bar/BarModuleRegistry.qml",
+      "sha256": "c73bd48d4bba17552d6e6b98948da84a49ab8cb994e7d5c6492b47cdc04ee6d9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c73bd48d4bba17552d6e6b98948da84a49ab8cb994e7d5c6492b47cdc04ee6d9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/SideBar.qml": {
+      "blob": "a950551e166cb480f3ddaf27173283e4012e3cfb",
+      "path": "src/quickshell/bar/SideBar.qml",
+      "sha256": "a4d77d3ed2bbe2ba22e53e88f6f19543f1d8d2e8ec0f4e728c225295fbe778e4",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a4d77d3ed2bbe2ba22e53e88f6f19543f1d8d2e8ec0f4e728c225295fbe778e4",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/TopBar.qml": {
+      "blob": "074261f0f3d5c117d63845413e90d4f638bdb8f3",
+      "path": "src/quickshell/bar/TopBar.qml",
+      "sha256": "74ddbcbcce95cd41250fc7be051a74ef2499bfe8ac594666212badef14d6b71c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "74ddbcbcce95cd41250fc7be051a74ef2499bfe8ac594666212badef14d6b71c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/bat/BatFace.qml": {
+      "blob": "4e05af99e7f098a8f3f5b3d0d9faf377abad088e",
+      "path": "src/quickshell/bar/faces/bat/BatFace.qml",
+      "sha256": "29e74e9c6cdaad0c2dbc941bf080b59c816298003e8ec9fe8b6ce8d0de8689af",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "29e74e9c6cdaad0c2dbc941bf080b59c816298003e8ec9fe8b6ce8d0de8689af",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/bt/BtFace.qml": {
+      "blob": "b3e8b75e65cd17815fb253a11a95c2d0fd00a9ab",
+      "path": "src/quickshell/bar/faces/bt/BtFace.qml",
+      "sha256": "132a0b7b67af18635700da1532503061bcbee312dc21ae13f812f90c4fe356df",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "132a0b7b67af18635700da1532503061bcbee312dc21ae13f812f90c4fe356df",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/focus/FocusFace.qml": {
+      "blob": "50b8fdd43e9aeed8cb6c39e4e3fae885b589dcad",
+      "path": "src/quickshell/bar/faces/focus/FocusFace.qml",
+      "sha256": "468da3b53a02fdcc166d31f086a094e5b213444e27790fb6822bd54f8b6b0c80",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "468da3b53a02fdcc166d31f086a094e5b213444e27790fb6822bd54f8b6b0c80",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/info/InfoFace.qml": {
+      "blob": "be9ad5e975699fcb484b106ec689685a2f5fae5f",
+      "path": "src/quickshell/bar/faces/info/InfoFace.qml",
+      "sha256": "54caf403d21465f7879fdd7989db57d6f43f5bacddaa9f2d872b5a8e17efe4dc",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "54caf403d21465f7879fdd7989db57d6f43f5bacddaa9f2d872b5a8e17efe4dc",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/kb/KbFace.qml": {
+      "blob": "a5e03a13fbac20bc8aabbcd03bf55312f0055807",
+      "path": "src/quickshell/bar/faces/kb/KbFace.qml",
+      "sha256": "4981df9df35f53222d43247336b4d620b085d846d938d10ebc01246b695e2ef9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4981df9df35f53222d43247336b4d620b085d846d938d10ebc01246b695e2ef9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/left/LeftFace.qml": {
+      "blob": "2ed76fa32e72d01e45a944456bcd1c371faa8ba0",
+      "path": "src/quickshell/bar/faces/left/LeftFace.qml",
+      "sha256": "9a5a33abebca293e3abe55c9a0ba112cc8e40c5c5d9bd59402c5ff3d375a4a20",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9a5a33abebca293e3abe55c9a0ba112cc8e40c5c5d9bd59402c5ff3d375a4a20",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/media/MediaFace.qml": {
+      "blob": "3a100856dbcf25f000b8c44060185b29c74e8301",
+      "path": "src/quickshell/bar/faces/media/MediaFace.qml",
+      "sha256": "8def9ab3f60427a2d2d09cafde00aecab55314cc63206ccaca363a28abbe2500",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8def9ab3f60427a2d2d09cafde00aecab55314cc63206ccaca363a28abbe2500",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/sysmon/SysMonFace.qml": {
+      "blob": "46c7b5d999493dcb846d756e0bad4e7efc0e6498",
+      "path": "src/quickshell/bar/faces/sysmon/SysMonFace.qml",
+      "sha256": "2d57cb202b34b729863204f7de9d08849a99fe97d5a463190846cdc6aca06a79",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2d57cb202b34b729863204f7de9d08849a99fe97d5a463190846cdc6aca06a79",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/timedate/BadgeFace.qml": {
+      "blob": "524b8bf4f669ef454d1d97e9f36672da336b1ab9",
+      "path": "src/quickshell/bar/faces/timedate/BadgeFace.qml",
+      "sha256": "5b43b6cdad8c7ea7f0e8846759503146d73e51d7307d76f4acc44c2af1e105bc",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "5b43b6cdad8c7ea7f0e8846759503146d73e51d7307d76f4acc44c2af1e105bc",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/timedate/ClassicFace.qml": {
+      "blob": "332b94c9bb92c579ba8ff4d6fa29a80e886a5b70",
+      "path": "src/quickshell/bar/faces/timedate/ClassicFace.qml",
+      "sha256": "d34864c248971b4e80f733ad56c7d2b68c3183ff2b73f32734aac68729b646e7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d34864c248971b4e80f733ad56c7d2b68c3183ff2b73f32734aac68729b646e7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/timedate/MaterialFace.qml": {
+      "blob": "e385d6b799694331a2b1fd7b874e7f3ca65d73fc",
+      "path": "src/quickshell/bar/faces/timedate/MaterialFace.qml",
+      "sha256": "fb11934d2744b12d9df91e981e8f6c77a80f53cc469646b972fd47b536ec7023",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fb11934d2744b12d9df91e981e8f6c77a80f53cc469646b972fd47b536ec7023",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/timedate/TimeDateFace.qml": {
+      "blob": "7883fdeca5a0914ca04a03c4d7e95768a95f1cfb",
+      "path": "src/quickshell/bar/faces/timedate/TimeDateFace.qml",
+      "sha256": "181c4c3f0c8796a6fa3fe08aebd675ca1969657f7ab8614df64d28e817809f0b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "181c4c3f0c8796a6fa3fe08aebd675ca1969657f7ab8614df64d28e817809f0b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/tray/TrayFace.qml": {
+      "blob": "4ce63a2bd8617657f2c1c9a924a1f348db040ea0",
+      "path": "src/quickshell/bar/faces/tray/TrayFace.qml",
+      "sha256": "262bb366584ceeecb3ec08512ddda1a4c698939ec1f12db27de463c6f142ed82",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "262bb366584ceeecb3ec08512ddda1a4c698939ec1f12db27de463c6f142ed82",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/vis/VisFace.qml": {
+      "blob": "a7313dc81a87d2ae873195df1726954a1b76995a",
+      "path": "src/quickshell/bar/faces/vis/VisFace.qml",
+      "sha256": "2cd17b7d2d510655e8db7855ff447597160affd7e980e3b8e247f4ec7504490b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2cd17b7d2d510655e8db7855ff447597160affd7e980e3b8e247f4ec7504490b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/vol/VolFace.qml": {
+      "blob": "bc77692519affd78b591eda2d71adfabee912276",
+      "path": "src/quickshell/bar/faces/vol/VolFace.qml",
+      "sha256": "32d4f20c66f2335a8f5bc129f939ca57bc410eef0063a464cb6245e0add09f3d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "32d4f20c66f2335a8f5bc129f939ca57bc410eef0063a464cb6245e0add09f3d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/weather/WeatherFace.qml": {
+      "blob": "c556614d0de2ace85e1bae3653bbdfd5e9d25f02",
+      "path": "src/quickshell/bar/faces/weather/WeatherFace.qml",
+      "sha256": "68ca375af9c439d57ff5e65883ede8e1fc1d5917ade8a70ce1a870c96ff1edaf",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "68ca375af9c439d57ff5e65883ede8e1fc1d5917ade8a70ce1a870c96ff1edaf",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/wifi/WifiFace.qml": {
+      "blob": "f411ef4b25e5124b526ca0bc948dfd558d902f38",
+      "path": "src/quickshell/bar/faces/wifi/WifiFace.qml",
+      "sha256": "231f2790f35bb29b7afeda14e5d9be1e391c3e77cd337eb5166446b2f0cd1a15",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "231f2790f35bb29b7afeda14e5d9be1e391c3e77cd337eb5166446b2f0cd1a15",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/workspaces/NumbersFace.qml": {
+      "blob": "58a054162c0345b924d72f9788b62f28b2d5dff8",
+      "path": "src/quickshell/bar/faces/workspaces/NumbersFace.qml",
+      "sha256": "ee98791d53d000dbf82da5938ee091a5c2254852100f671e18f5ecf8262787db",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ee98791d53d000dbf82da5938ee091a5c2254852100f671e18f5ecf8262787db",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/workspaces/PacmanFace.qml": {
+      "blob": "9ce82ad6fcdfe5a578f78089ae2d0ccf69122079",
+      "path": "src/quickshell/bar/faces/workspaces/PacmanFace.qml",
+      "sha256": "3e96613af64d147f91852b4b3e79b4d0d61c991794665ec92f02efbb8acdd174",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3e96613af64d147f91852b4b3e79b4d0d61c991794665ec92f02efbb8acdd174",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/workspaces/PillsFace.qml": {
+      "blob": "62ffa8059467100f4d28ce49418830a0ae766443",
+      "path": "src/quickshell/bar/faces/workspaces/PillsFace.qml",
+      "sha256": "180306d792d0f3ad98fdd4b08592de0dd2704f278a240f7f192ac1b884abb9a4",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "180306d792d0f3ad98fdd4b08592de0dd2704f278a240f7f192ac1b884abb9a4",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/bar/faces/workspaces/WorkspacesFace.qml": {
+      "blob": "0e03a0120cb51b6f4125fe431227ce633b324afc",
+      "path": "src/quickshell/bar/faces/workspaces/WorkspacesFace.qml",
+      "sha256": "2a3fd3c9fbd6fd8a003e5d61c72f9dd329b55b94905114c2be1073b3745affbe",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2a3fd3c9fbd6fd8a003e5d61c72f9dd329b55b94905114c2be1073b3745affbe",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/calendar/CalendarPopup.qml": {
+      "blob": "de59a6f2285a6b5c29c83b5c34ac6a91c52a76c1",
+      "path": "src/quickshell/calendar/CalendarPopup.qml",
+      "sha256": "7fb225eaaa1600d7f36d2e819a651cbefe7816d2cedf3a27453e89c11fccb8c3",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7fb225eaaa1600d7f36d2e819a651cbefe7816d2cedf3a27453e89c11fccb8c3",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/dock/PythonDock.qml": {
+      "blob": "47b5d1869754837b93bccf2f3491ec0da88947b4",
+      "path": "src/quickshell/dock/Dock.qml",
+      "sha256": "884be6cf5256509940f14175323bab4244604c40aaa8dc5f7db0aaac4d04307a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "884be6cf5256509940f14175323bab4244604c40aaa8dc5f7db0aaac4d04307a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/AboutTab.qml": {
+      "blob": "cf2a1efeedebb5c02380cf76dc0cfc2491c8a390",
+      "path": "src/quickshell/guide/AboutTab.qml",
+      "sha256": "fc0aeb7527a4460a3444b048d4d6742f5d707e8af6bec314b4dccb5e36f88a92",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fc0aeb7527a4460a3444b048d4d6742f5d707e8af6bec314b4dccb5e36f88a92",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/DockTab.qml": {
+      "blob": "2a31460bb41c90cbf54485c07f1e17ce35d24203",
+      "path": "src/quickshell/guide/DockTab.qml",
+      "sha256": "fbcc0c105b9b55f1df2717896a096a25a6a848553712331be9c5a3f428516e35",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fbcc0c105b9b55f1df2717896a096a25a6a848553712331be9c5a3f428516e35",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/GuideContent.qml": {
+      "blob": "dcc5382f8986122061e9d02e9ac71f6948e6506d",
+      "path": "src/quickshell/guide/GuideContent.qml",
+      "sha256": "684e107d967febb81e8019a6f67f37e8344cfaf7fccfc2fd5bc4e8ad34e23302",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "684e107d967febb81e8019a6f67f37e8344cfaf7fccfc2fd5bc4e8ad34e23302",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/GuidePopup.qml": {
+      "blob": "7bd5fb064b159c72af906e8749e6fb02569e69e8",
+      "path": "src/quickshell/guide/GuidePopup.qml",
+      "sha256": "6d364ac80da5c58336c1f910b91edb128f297a5bbed3cfab2c8d2ac4636b8688",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6d364ac80da5c58336c1f910b91edb128f297a5bbed3cfab2c8d2ac4636b8688",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/GuideSearchResults.qml": {
+      "blob": "c51848e7072c7db5b419803bfd78f649b87e7536",
+      "path": "src/quickshell/guide/GuideSearchResults.qml",
+      "sha256": "9e8b51b03dee530a7812d37b128bd83ae724a63a61c2dcfa01be0609bf2bad0f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9e8b51b03dee530a7812d37b128bd83ae724a63a61c2dcfa01be0609bf2bad0f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/GuideSidebar.qml": {
+      "blob": "ce04b6ad116eaddaeb78dc8abecebf8269c7f4d0",
+      "path": "src/quickshell/guide/GuideSidebar.qml",
+      "sha256": "13b38eaedb3bfd6287e0faf9b2ba6974a276d5ced849f72eb9d037df8eee864e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "13b38eaedb3bfd6287e0faf9b2ba6974a276d5ced849f72eb9d037df8eee864e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/GuideTab.qml": {
+      "blob": "88c3360f4a7200e131bf6568f124ec2023b40823",
+      "path": "src/quickshell/guide/GuideTab.qml",
+      "sha256": "3852bd3a0eebc650be469502cb3d93ac912e8c81e11760fc59427db2bf28547b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3852bd3a0eebc650be469502cb3d93ac912e8c81e11760fc59427db2bf28547b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/LauncherTab.qml": {
+      "blob": "4f491ceff4fbbfde6d7ad95a5901c06aec25fe3d",
+      "path": "src/quickshell/guide/LauncherTab.qml",
+      "sha256": "490dc35d70eeccbfcfc497bd3457f3f0f23d742d4c7e4f77e8d71ec0cc180ce3",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "490dc35d70eeccbfcfc497bd3457f3f0f23d742d4c7e4f77e8d71ec0cc180ce3",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/OnScreenDisplayTab.qml": {
+      "blob": "9e165a9f1d2a6ebe85283fbb216f7452925625aa",
+      "path": "src/quickshell/guide/OnScreenDisplayTab.qml",
+      "sha256": "24c4b2393efd2486fbc3dc29cba88cc32528ec28704d30e702fa86325f71a83c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "24c4b2393efd2486fbc3dc29cba88cc32528ec28704d30e702fa86325f71a83c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/WelcomeTab.qml": {
+      "blob": "d56f13d6745fb9958c531030024f981498279772",
+      "path": "src/quickshell/guide/WelcomeTab.qml",
+      "sha256": "d8dac2af5091e7ffd626e4ea0549cd5343c1cdd4ca68d6729de3ad42dc331f9c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d8dac2af5091e7ffd626e4ea0549cd5343c1cdd4ca68d6729de3ad42dc331f9c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/BarGeneralTab.qml": {
+      "blob": "c5d9f241b133b29638a72825403da6e66d74cd09",
+      "path": "src/quickshell/guide/bar/BarGeneralTab.qml",
+      "sha256": "000275e7f7a7306d0336ad8126adcd2181ad1bc1e5955301b7b314f399fc41f3",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "000275e7f7a7306d0336ad8126adcd2181ad1bc1e5955301b7b314f399fc41f3",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/BarModulesTab.qml": {
+      "blob": "3255aedb2820222a074e1b01bfa1126e719ec3dd",
+      "path": "src/quickshell/guide/bar/BarModulesTab.qml",
+      "sha256": "94d0159934cf811cfd1323798930bf54d985fc2f0990803ff31923a10d2ef3c1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "94d0159934cf811cfd1323798930bf54d985fc2f0990803ff31923a10d2ef3c1",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/general/BarAutohideSection.qml": {
+      "blob": "a5cf896e01d50a7a33bc108892bff2334f36b428",
+      "path": "src/quickshell/guide/bar/general/BarAutohideSection.qml",
+      "sha256": "a60a2296ee2db50f9b9bfa812f8e5fbb3f82dc2116a89e7d25941ceb62e229d6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a60a2296ee2db50f9b9bfa812f8e5fbb3f82dc2116a89e7d25941ceb62e229d6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/general/BarDragBox.qml": {
+      "blob": "379056633ac5fe6947668449e58cca04cb7a5054",
+      "path": "src/quickshell/guide/bar/general/BarDragBox.qml",
+      "sha256": "2e523f5420dc73faa63128f9abedab37b63eb3a3e105d30879fd5c41f62ea59a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2e523f5420dc73faa63128f9abedab37b63eb3a3e105d30879fd5c41f62ea59a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/general/BarGeneralState.qml": {
+      "blob": "a51e7d66f41f88be7bc8fcd807cc1e69302afcd1",
+      "path": "src/quickshell/guide/bar/general/BarGeneralState.qml",
+      "sha256": "e28a4f2979e9ce4b457717ecd51cad5ef1f353f0170d3bf76894c73d6c532e2f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "e28a4f2979e9ce4b457717ecd51cad5ef1f353f0170d3bf76894c73d6c532e2f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/general/BarLayoutEditor.qml": {
+      "blob": "0f39aba8fc6f0c402dfb1b16e6fded03984c987f",
+      "path": "src/quickshell/guide/bar/general/BarLayoutEditor.qml",
+      "sha256": "a83557e77b560dfd40bc83bce32f6a0a56094a5ff50217bf64ad103c8ac141b3",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a83557e77b560dfd40bc83bce32f6a0a56094a5ff50217bf64ad103c8ac141b3",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/general/BarPlacementSection.qml": {
+      "blob": "c25cedf5d9917fb801327181f9406ef3c880a16b",
+      "path": "src/quickshell/guide/bar/general/BarPlacementSection.qml",
+      "sha256": "26d184e89b66194f6930317cda2d97b766ab3f8acb8487f536389a19e01f1504",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "26d184e89b66194f6930317cda2d97b766ab3f8acb8487f536389a19e01f1504",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/general/BarStyleSection.qml": {
+      "blob": "a191160fc15b1e4782b6f741488956f76668f310",
+      "path": "src/quickshell/guide/bar/general/BarStyleSection.qml",
+      "sha256": "2736def7951930a56fcfbf047acbd6ad505041601349ba5eb23f73adf8a801f4",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2736def7951930a56fcfbf047acbd6ad505041601349ba5eb23f73adf8a801f4",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarBatteryCard.qml": {
+      "blob": "3e9fba275a495dbecfdd8f67e292ad808e136d87",
+      "path": "src/quickshell/guide/bar/modules/BarBatteryCard.qml",
+      "sha256": "168d6514e6bed4c71fc1b90b686b27ac3350ca208f5de0f00ab1269619494593",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "168d6514e6bed4c71fc1b90b686b27ac3350ca208f5de0f00ab1269619494593",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarBluetoothCard.qml": {
+      "blob": "b6ab24a7db1cf6b0dbfa35c1753d7c9f32c547de",
+      "path": "src/quickshell/guide/bar/modules/BarBluetoothCard.qml",
+      "sha256": "a0fb6d7e200601846c3d22537e089e4fbc0693bcf9ce6d8385a0fc45336b63ee",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a0fb6d7e200601846c3d22537e089e4fbc0693bcf9ce6d8385a0fc45336b63ee",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarKeyboardCard.qml": {
+      "blob": "c7b9a67ab35bc2dbbf2ad58f281ec9c6940206be",
+      "path": "src/quickshell/guide/bar/modules/BarKeyboardCard.qml",
+      "sha256": "a3742d471aba7bffe423c1ca18fb410b40038b0ccfb8b059d11772305530aaef",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a3742d471aba7bffe423c1ca18fb410b40038b0ccfb8b059d11772305530aaef",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarMediaCard.qml": {
+      "blob": "15b611b7df2e795fa4ae55614edf2ed69d7ae852",
+      "path": "src/quickshell/guide/bar/modules/BarMediaCard.qml",
+      "sha256": "6de68f14fadfc9e5e86aeb6fcb805a351fffb43e97234ad6490b5061a16b87e6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6de68f14fadfc9e5e86aeb6fcb805a351fffb43e97234ad6490b5061a16b87e6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarMenuCard.qml": {
+      "blob": "00b40c3f30f6c97ba6c73a0645765ade8cd1a5a6",
+      "path": "src/quickshell/guide/bar/modules/BarMenuCard.qml",
+      "sha256": "53b95bec1e1cd3ac292f00895d1d04c014d4ed3cd6b0092f98fc591663c354c1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "53b95bec1e1cd3ac292f00895d1d04c014d4ed3cd6b0092f98fc591663c354c1",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarModuleCard.qml": {
+      "blob": "b9b42e905b5851fe2827683e040879a6fca11006",
+      "path": "src/quickshell/guide/bar/modules/BarModuleCard.qml",
+      "sha256": "97b627800e46e034017c71584a85c179a248fded2099b9b3cafb0def18f47a23",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "97b627800e46e034017c71584a85c179a248fded2099b9b3cafb0def18f47a23",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarModulePreview.qml": {
+      "blob": "e359dd789423fe5382b609d4622f7f434d7d5e69",
+      "path": "src/quickshell/guide/bar/modules/BarModulePreview.qml",
+      "sha256": "92db0ddb68577e37b4b06d6618f4563ca71e7e3578a3fdfee6cfe81e88fd3ceb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "92db0ddb68577e37b4b06d6618f4563ca71e7e3578a3fdfee6cfe81e88fd3ceb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarModuleStyleCard.qml": {
+      "blob": "6a8ced97f16c933e2bb6e739bdbe5f366c76828c",
+      "path": "src/quickshell/guide/bar/modules/BarModuleStyleCard.qml",
+      "sha256": "6599458cb898556008a93fe85e8bb1af4cfacbfbcb50d4162bf3e72168f754be",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6599458cb898556008a93fe85e8bb1af4cfacbfbcb50d4162bf3e72168f754be",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarModulesSettings.qml": {
+      "blob": "7b4d27a0e7e41152377db660aabd36651f72f125",
+      "path": "src/quickshell/guide/bar/modules/BarModulesSettings.qml",
+      "sha256": "b35a5b574e82f49ef30576e86ba75bd3f9cdc8019aa3249b5e897ec88373d558",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b35a5b574e82f49ef30576e86ba75bd3f9cdc8019aa3249b5e897ec88373d558",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarNetworkCard.qml": {
+      "blob": "051e650e126dc3310025c5ca1066d4799a317139",
+      "path": "src/quickshell/guide/bar/modules/BarNetworkCard.qml",
+      "sha256": "92b9453b13d8e9b6f84c434aed521da847fed72c83621b0e7e24cb51cfb01530",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "92b9453b13d8e9b6f84c434aed521da847fed72c83621b0e7e24cb51cfb01530",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarPreviewWidget.qml": {
+      "blob": "7adac72d71ab7b78f1b6108ddba814c25163dcd6",
+      "path": "src/quickshell/guide/bar/modules/BarPreviewWidget.qml",
+      "sha256": "ab4abaa6c59db7bdaa6371abfa4085c342b2925513c0ba375ccd5ff6a80717fe",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ab4abaa6c59db7bdaa6371abfa4085c342b2925513c0ba375ccd5ff6a80717fe",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarSysmonCard.qml": {
+      "blob": "0a390b2e764500725e442176b4f070d3fb47fd0d",
+      "path": "src/quickshell/guide/bar/modules/BarSysmonCard.qml",
+      "sha256": "3f725287ea4fb6babbf6cf772086276b055ad5649129d3dd225202b8067a8c84",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3f725287ea4fb6babbf6cf772086276b055ad5649129d3dd225202b8067a8c84",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarTimeDateCard.qml": {
+      "blob": "0d3ff2e143b5e674de8beb828ba07b36ba85fc71",
+      "path": "src/quickshell/guide/bar/modules/BarTimeDateCard.qml",
+      "sha256": "a6a410995f2966870b8fe3a50913fd8e9f5260a54679b9843404d8c238b884e0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a6a410995f2966870b8fe3a50913fd8e9f5260a54679b9843404d8c238b884e0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarVisualizerCard.qml": {
+      "blob": "9be95d7065d3d47ac9d4f87fb3c0ea9a9ceab5e4",
+      "path": "src/quickshell/guide/bar/modules/BarVisualizerCard.qml",
+      "sha256": "5750536af21c51a9dd36c5a3cebd0f95b658b6e1ab34462f73e06b8fd062523f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "5750536af21c51a9dd36c5a3cebd0f95b658b6e1ab34462f73e06b8fd062523f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarVolumeCard.qml": {
+      "blob": "c54bb380c6a07b07aeb89249aed3b48da1a0a357",
+      "path": "src/quickshell/guide/bar/modules/BarVolumeCard.qml",
+      "sha256": "e799b55622cba3e1436dff2c3cdbd432cf25705fb1d1666664a6ab649399241d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "e799b55622cba3e1436dff2c3cdbd432cf25705fb1d1666664a6ab649399241d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/bar/modules/BarWorkspacesCard.qml": {
+      "blob": "5c132fcffb1aa0fe3a8b4d448378e0aab1ae6fbc",
+      "path": "src/quickshell/guide/bar/modules/BarWorkspacesCard.qml",
+      "sha256": "d833e6574371905195b60c4e6fc7e111c44e0e0a1a96ac1ee34ae9880dcafacb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d833e6574371905195b60c4e6fc7e111c44e0e0a1a96ac1ee34ae9880dcafacb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/display/DisplayMainTab.qml": {
+      "blob": "a5a08504b91034326688c2d8ebc3aa58e06d3825",
+      "path": "src/quickshell/guide/display/DisplayMainTab.qml",
+      "sha256": "7775faede8d21ee1de715f8459fb7c04b28c9ebbf071a13f3e487d413f748502",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7775faede8d21ee1de715f8459fb7c04b28c9ebbf071a13f3e487d413f748502",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/general/AvatarPreview.qml": {
+      "blob": "5f59dcff75a9a0cb4dc583f303436358b830e522",
+      "path": "src/quickshell/guide/general/AvatarPreview.qml",
+      "sha256": "68f2c89b20a8c912f9d185267c89a2ec00ddde42ae50e7faee86b29a9bcabe1b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "68f2c89b20a8c912f9d185267c89a2ec00ddde42ae50e7faee86b29a9bcabe1b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/general/GeneralAudioSection.qml": {
+      "blob": "78b8e8d7a9de417cb353d40cac618616eb25a8be",
+      "path": "src/quickshell/guide/general/GeneralAudioSection.qml",
+      "sha256": "2a3aa80f898b1e157beccbd7b750c075cefe5c3460dc30db4e3929502200c10b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2a3aa80f898b1e157beccbd7b750c075cefe5c3460dc30db4e3929502200c10b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/general/GeneralBehaviorSection.qml": {
+      "blob": "e6a8045e207525c0ac7c9b939fd9472dfd3de579",
+      "path": "src/quickshell/guide/general/GeneralBehaviorSection.qml",
+      "sha256": "565f38f1c1f87326be0a9b3c802bb7764e6cefc5c8a4cb1c21add1b6e5aad9b2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "565f38f1c1f87326be0a9b3c802bb7764e6cefc5c8a4cb1c21add1b6e5aad9b2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/general/GeneralLocationSection.qml": {
+      "blob": "3695c693aad7bd7e8fdac9f3ef925d1713199a36",
+      "path": "src/quickshell/guide/general/GeneralLocationSection.qml",
+      "sha256": "6ffb43c7404e6d2f53fe5586608872726cb082353a4a263a73cdbd375678549b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6ffb43c7404e6d2f53fe5586608872726cb082353a4a263a73cdbd375678549b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/general/GeneralProfileSection.qml": {
+      "blob": "edac19b70b53a997c725ec971b9cae7b4c01c141",
+      "path": "src/quickshell/guide/general/GeneralProfileSection.qml",
+      "sha256": "e8071493ff284759450b96f5976d07bded0feb19075a7fbd7cee60a5a86813d4",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "e8071493ff284759450b96f5976d07bded0feb19075a7fbd7cee60a5a86813d4",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/general/GeneralTab.qml": {
+      "blob": "347d8bed76de22b482a162eb5f85957c1a8b2708",
+      "path": "src/quickshell/guide/general/GeneralTab.qml",
+      "sha256": "fcd6f213858d8367746a627ce8dc014651a6a9f01463b3d3eeabf78d7a4adf0c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fcd6f213858d8367746a627ce8dc014651a6a9f01463b3d3eeabf78d7a4adf0c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/general/LocationInfo.qml": {
+      "blob": "34ab4643af9e35ac191ade711d6aab10d254d8ae",
+      "path": "src/quickshell/guide/general/LocationInfo.qml",
+      "sha256": "27ab9f1f65823e4d505bdd5bf4f693e3231091ad2b38ace726f0d286cc899760",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "27ab9f1f65823e4d505bdd5bf4f693e3231091ad2b38ace726f0d286cc899760",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/notifications/NotificationPositionRow.qml": {
+      "blob": "6430ba9fdf64890b1bc8247b1056d55f0a9ea599",
+      "path": "src/quickshell/guide/notifications/NotificationPositionRow.qml",
+      "sha256": "549c008943bc34f6d50639b8b86365d769b1d28d27a4846783aeb2585a1f5c18",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "549c008943bc34f6d50639b8b86365d769b1d28d27a4846783aeb2585a1f5c18",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/notifications/NotificationsBehaviorSection.qml": {
+      "blob": "fed09fae7337b2e4013c6ab5402e38fc75d87e1d",
+      "path": "src/quickshell/guide/notifications/NotificationsBehaviorSection.qml",
+      "sha256": "4e5244f51303637f1fe60b00dbab077c13e94b4c785abec06fda7c1ab7c55376",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4e5244f51303637f1fe60b00dbab077c13e94b4c785abec06fda7c1ab7c55376",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/notifications/NotificationsSoundSection.qml": {
+      "blob": "77c5c4ea980728cafa3d17dd52c210b9afa8ee23",
+      "path": "src/quickshell/guide/notifications/NotificationsSoundSection.qml",
+      "sha256": "9b88db2c4443c9e468efa305cf79bd288f066b8b80163a78daa2394fae5e78d8",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9b88db2c4443c9e468efa305cf79bd288f066b8b80163a78daa2394fae5e78d8",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/notifications/NotificationsTab.qml": {
+      "blob": "20877646a128c210798e372ec8e1475a4e1dd39b",
+      "path": "src/quickshell/guide/notifications/NotificationsTab.qml",
+      "sha256": "faaa2b1754655f94dbe389e8abab59bb53adff75776c7f3b775dbee2378e3042",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "faaa2b1754655f94dbe389e8abab59bb53adff75776c7f3b775dbee2378e3042",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/notifications/SoundPicker.qml": {
+      "blob": "36781e9486d86fa1f63b15a1f1b40c4d3bacf621",
+      "path": "src/quickshell/guide/notifications/SoundPicker.qml",
+      "sha256": "740a5ce79437d4358c0e2e8161666ddf67a51fa9c26128519dcf5aff58c2400d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "740a5ce79437d4358c0e2e8161666ddf67a51fa9c26128519dcf5aff58c2400d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/theme/ThemeTab.qml": {
+      "blob": "a60835d312ed742333e7ad6e6a30ca2251c442a2",
+      "path": "src/quickshell/guide/theme/ThemeTab.qml",
+      "sha256": "94f3892954e2eaf66accae40c5a2c4d8e44b511bc2c59b495fb14b6085cda332",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "94f3892954e2eaf66accae40c5a2c4d8e44b511bc2c59b495fb14b6085cda332",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/DigitalWellbeingTab.qml": {
+      "blob": "a65fde1d746a0df2bf097fec49df7c5bbf03bd21",
+      "path": "src/quickshell/guide/wellbeing/DigitalWellbeingTab.qml",
+      "sha256": "5bbe17722075ecf2d86d5d4495e7dc906ac6507b30ff6b016d3fdf6a02911ec6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "5bbe17722075ecf2d86d5d4495e7dc906ac6507b30ff6b016d3fdf6a02911ec6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingAppPicker.qml": {
+      "blob": "d08abc9d01e00d458a0f0e280c49f98e1e846559",
+      "path": "src/quickshell/guide/wellbeing/WellbeingAppPicker.qml",
+      "sha256": "317eefb3bc4dc4b1dda5c70eaed4edb8927a508aaee6806d905ac1631d72f792",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "317eefb3bc4dc4b1dda5c70eaed4edb8927a508aaee6806d905ac1631d72f792",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingBottomPanel.qml": {
+      "blob": "33900fe7971df76075d4e540652432577c541b38",
+      "path": "src/quickshell/guide/wellbeing/WellbeingBottomPanel.qml",
+      "sha256": "69b9332b33e91317cd4aabf20619740db6da2820254a123c3933691eb4f29208",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "69b9332b33e91317cd4aabf20619740db6da2820254a123c3933691eb4f29208",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingDailyView.qml": {
+      "blob": "de7513982f388473bd466bbd2215bb4fada95f68",
+      "path": "src/quickshell/guide/wellbeing/WellbeingDailyView.qml",
+      "sha256": "b508bf2d65f1a0553128cae8419de3f6ca1b66c1f95f7754cdf8be7694c73265",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b508bf2d65f1a0553128cae8419de3f6ca1b66c1f95f7754cdf8be7694c73265",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingHeader.qml": {
+      "blob": "4e8b3dd260aca7f0d7652ae13ea9c1f9c4b0be32",
+      "path": "src/quickshell/guide/wellbeing/WellbeingHeader.qml",
+      "sha256": "7649299f539f4cbf3c2b37973a511eb8342b0381142ba324a790ce9ad5050823",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7649299f539f4cbf3c2b37973a511eb8342b0381142ba324a790ce9ad5050823",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingLimitOverlay.qml": {
+      "blob": "67a2341170ab5e81c3b2110277eefa64b6f27935",
+      "path": "src/quickshell/guide/wellbeing/WellbeingLimitOverlay.qml",
+      "sha256": "ed9aab7fef8b5d044a8afc284cbeccf393f082de7bf07f9ed22635f073e12095",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ed9aab7fef8b5d044a8afc284cbeccf393f082de7bf07f9ed22635f073e12095",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingMetric.qml": {
+      "blob": "2d63a074d7005621fdeacac2c5ed150bb2471fd2",
+      "path": "src/quickshell/guide/wellbeing/WellbeingMetric.qml",
+      "sha256": "76d85eeb2181cfd613d291571dd9f41347e5e793f899901137d321fa1e62dd61",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "76d85eeb2181cfd613d291571dd9f41347e5e793f899901137d321fa1e62dd61",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingMidRow.qml": {
+      "blob": "7f3f8824cfc37808d6c41e23fd5f41345eb7fdff",
+      "path": "src/quickshell/guide/wellbeing/WellbeingMidRow.qml",
+      "sha256": "76b82692eb5956a8a960218643743b910636bcee8d96e76cd4e04e3012ad15e7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "76b82692eb5956a8a960218643743b910636bcee8d96e76cd4e04e3012ad15e7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingSettingsView.qml": {
+      "blob": "37f21a342241fbee6ec5ba922711e205e8f000ac",
+      "path": "src/quickshell/guide/wellbeing/WellbeingSettingsView.qml",
+      "sha256": "7d1c1a8d2a14b1ed4b34c856c2ea28d295b7ef74567474c5fada90d3f8896677",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7d1c1a8d2a14b1ed4b34c856c2ea28d295b7ef74567474c5fada90d3f8896677",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingState.qml": {
+      "blob": "f701f5df0f7d5ac0d9d34fba8748a1078525c479",
+      "path": "src/quickshell/guide/wellbeing/WellbeingState.qml",
+      "sha256": "0a4f527ce8e8a4a71c179cd30c376b5870d4bef02ed503ce5095a26a96777934",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0a4f527ce8e8a4a71c179cd30c376b5870d4bef02ed503ce5095a26a96777934",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingStatsRow.qml": {
+      "blob": "27b367664c0105b03f3b404dedde6f532c1b2259",
+      "path": "src/quickshell/guide/wellbeing/WellbeingStatsRow.qml",
+      "sha256": "e728bc0c04afde03eec9a3ebf06741f9b0a7bad88bff3202b0c4f7a0fcd75e5d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "e728bc0c04afde03eec9a3ebf06741f9b0a7bad88bff3202b0c4f7a0fcd75e5d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingWeekChart.qml": {
+      "blob": "c6bf51d41abe142e7626f95e23da86e212f1340d",
+      "path": "src/quickshell/guide/wellbeing/WellbeingWeekChart.qml",
+      "sha256": "d458a9fab193c796498bf7eb45800a8c3aa4d341d8974c905518861c99067631",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d458a9fab193c796498bf7eb45800a8c3aa4d341d8974c905518861c99067631",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingWeekDetails.qml": {
+      "blob": "3217c903451d5bb7bebb178d2bb3c9c30923a261",
+      "path": "src/quickshell/guide/wellbeing/WellbeingWeekDetails.qml",
+      "sha256": "4bbd6c813db1ba8294b22f057323d0ace90d1bca0465f4da2d30b9770c45467f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4bbd6c813db1ba8294b22f057323d0ace90d1bca0465f4da2d30b9770c45467f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/WellbeingWeekView.qml": {
+      "blob": "d268fb8a283dc0a88d5bffa1e0ce47317b0c7aff",
+      "path": "src/quickshell/guide/wellbeing/WellbeingWeekView.qml",
+      "sha256": "5b67fbc291f5d3848b1b03dceb7cd2d3a1a930f407210d7751bbdc7c1c6f47d2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "5b67fbc291f5d3848b1b03dceb7cd2d3a1a930f407210d7751bbdc7c1c6f47d2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/wellbeing/get_stats.py": {
+      "blob": "7ecee28fc57e9a51ed42eb409fea7e367a0f2a59",
+      "path": "src/quickshell/guide/wellbeing/get_stats.py",
+      "sha256": "01b1d29678ead4d8afe4980b69ffdd35fa187a3bc8e7c90420fef0da56aede4c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "01b1d29678ead4d8afe4980b69ffdd35fa187a3bc8e7c90420fef0da56aede4c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/launcher/EmojiData.js": {
+      "blob": "befb9ee04d48a3a31d0f3779c22626188505a39c",
+      "path": "src/quickshell/launcher/EmojiData.js",
+      "sha256": "329addaf78b2281d7435ec6a75d823b9d3fcbeca0bb1ea8a31db5d63a464be91",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "329addaf78b2281d7435ec6a75d823b9d3fcbeca0bb1ea8a31db5d63a464be91",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/launcher/EmojiSearch.qml": {
+      "blob": "80ce165c4a45408074c45e454a8c91a050fff04d",
+      "path": "src/quickshell/launcher/EmojiSearch.qml",
+      "sha256": "f67f8d2bbec25c3d0745ce5cbc4b0e8894f7cb9870cfcba701572383f9da2b3e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f67f8d2bbec25c3d0745ce5cbc4b0e8894f7cb9870cfcba701572383f9da2b3e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/launcher/SearchProviders.js": {
+      "blob": "849f8ee3236d0e7dbf80d3136230fb9966958949",
+      "path": "src/quickshell/launcher/SearchProviders.js",
+      "sha256": "532055cba8a997a27d30bd35ea099e2ea1ea576cdb384d695b143a71c1be91d7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "532055cba8a997a27d30bd35ea099e2ea1ea576cdb384d695b143a71c1be91d7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/launcher/app_rank.py": {
+      "blob": "df8cd5254b8414db78374634d81d347567c42bbd",
+      "path": "src/quickshell/launcher/app_rank.py",
+      "sha256": "749a72cf717a796c116d46379498421fc2ec2a4c674a223e73c896429947f489",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "749a72cf717a796c116d46379498421fc2ec2a4c674a223e73c896429947f489",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicAudioView.qml": {
+      "blob": "8680087bd3c3a032e561c2a99f950b7b029c58c9",
+      "path": "src/quickshell/media/MusicAudioView.qml",
+      "sha256": "82f7ec04ac0c0d9a25831f1315383dd2b2c2ba75428a9e27ec3553d2da48341a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "82f7ec04ac0c0d9a25831f1315383dd2b2c2ba75428a9e27ec3553d2da48341a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicBlurCrossfader.qml": {
+      "blob": "66b4779724982189965b31e53f567875f2f37726",
+      "path": "src/quickshell/media/MusicBlurCrossfader.qml",
+      "sha256": "994817a7246fbe000df9f4ff383134f1f738ad5c33f0fcfc5404426af521a825",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "994817a7246fbe000df9f4ff383134f1f738ad5c33f0fcfc5404426af521a825",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicBorder.qml": {
+      "blob": "92b32ecdde33d50652e7de64f1c856847d27752a",
+      "path": "src/quickshell/media/MusicBorder.qml",
+      "sha256": "cb38c7b58fe5618db024fec9fab080785d9f7fdb878ad22071264f69f414816e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "cb38c7b58fe5618db024fec9fab080785d9f7fdb878ad22071264f69f414816e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicBottomHeader.qml": {
+      "blob": "1eec3fa094f55b1adec305752ad942e3250de8d2",
+      "path": "src/quickshell/media/MusicBottomHeader.qml",
+      "sha256": "27105d3830ece3c74d9cba2e74f36a219d0deab820728a8bc9d671186a09ddb8",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "27105d3830ece3c74d9cba2e74f36a219d0deab820728a8bc9d671186a09ddb8",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicCover.qml": {
+      "blob": "ee1f932eb97ea9b6aabd24fdf7ac545a8c4d7d47",
+      "path": "src/quickshell/media/MusicCover.qml",
+      "sha256": "33cfbffe827d0c655cd638172c60c563826069f62648484a1989e678d4ee154a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "33cfbffe827d0c655cd638172c60c563826069f62648484a1989e678d4ee154a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicEqView.qml": {
+      "blob": "a937159e4f7dae9703905db5089dd9d5ee2fc299",
+      "path": "src/quickshell/media/MusicEqView.qml",
+      "sha256": "1cf5733c4719fd90edb556c4c8c0ffa4bcb2d6a79f090c54a388e1a9b7aa84c7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1cf5733c4719fd90edb556c4c8c0ffa4bcb2d6a79f090c54a388e1a9b7aa84c7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicEqualizerState.qml": {
+      "blob": "54eef3aa3345321ab4da032f9e7cb48902f546cb",
+      "path": "src/quickshell/media/MusicEqualizerState.qml",
+      "sha256": "63c28f950c4436366892f26c10287bbc3e8e2398f7134d0796e8090834149ca2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "63c28f950c4436366892f26c10287bbc3e8e2398f7134d0796e8090834149ca2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicLyricsView.qml": {
+      "blob": "2a43d8f74bda97e76d925db35b659435752045d4",
+      "path": "src/quickshell/media/MusicLyricsView.qml",
+      "sha256": "cbebe37ff6625acdcbd4e4cbfa9d3138567eddc4b0ebe3522a64c6abd3188e7d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "cbebe37ff6625acdcbd4e4cbfa9d3138567eddc4b0ebe3522a64c6abd3188e7d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicPlayerState.qml": {
+      "blob": "393c3d8069b1553adece93a272dfbe04ee9fdada",
+      "path": "src/quickshell/media/MusicPlayerState.qml",
+      "sha256": "134b009924bb83357fb016bd26b0e7b4db2152ca693c7edc00ab8577d42e4b5e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "134b009924bb83357fb016bd26b0e7b4db2152ca693c7edc00ab8577d42e4b5e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicPopup.qml": {
+      "blob": "0bcd5720bc0812843ece366ada80081914019ed8",
+      "path": "src/quickshell/media/MusicPopup.qml",
+      "sha256": "1cfe102dae16e81f52624544f1d50db9389749067c3c2d9a63c3d67f25e7e3d9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1cfe102dae16e81f52624544f1d50db9389749067c3c2d9a63c3d67f25e7e3d9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicPresetButton.qml": {
+      "blob": "baa352ed71e91064fd98b87de45aabac011ad18f",
+      "path": "src/quickshell/media/MusicPresetButton.qml",
+      "sha256": "99884cec5e8be80920a99ea9d67c8e77fdeaaeaea57f82aee0bddcbdc60ac2c7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "99884cec5e8be80920a99ea9d67c8e77fdeaaeaea57f82aee0bddcbdc60ac2c7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/MusicTrackControls.qml": {
+      "blob": "88f16076b1ce51eb07ff17f8fab7372b12549376",
+      "path": "src/quickshell/media/MusicTrackControls.qml",
+      "sha256": "caa9ffe078459387869b9e48bbd2154e9b992185a50f1cdf9288858d3d04f272",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "caa9ffe078459387869b9e48bbd2154e9b992185a50f1cdf9288858d3d04f272",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/art_fetch.sh": {
+      "blob": "98849f7f2c1b0d7b19807ecb6e34ebe17e29ea44",
+      "path": "src/quickshell/media/art_fetch.sh",
+      "sha256": "7795e274a1ba779dfd2034e02d05049b7f8a16c80a35a5ff857487c065417953",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7795e274a1ba779dfd2034e02d05049b7f8a16c80a35a5ff857487c065417953",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/media/equalizer.sh": {
+      "blob": "965d1977b98cdd2a0a9fa22d8ad1eccd0fdebc6a",
+      "path": "src/quickshell/media/equalizer.sh",
+      "sha256": "16c238f6766bf5ee4150595ad1611f8691f7868f613fb45ff06854087d030a9b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "16c238f6766bf5ee4150595ad1611f8691f7868f613fb45ff06854087d030a9b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/network/LoadingDots.qml": {
+      "blob": "bb390c3e500d322b9b2d1e1119b6bb2813637270",
+      "path": "src/quickshell/network/LoadingDots.qml",
+      "sha256": "6cde5af975d5cb1b21f7985e5c3619e101a8f8e709486996492a4e5a042ddfb9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6cde5af975d5cb1b21f7985e5c3619e101a8f8e709486996492a4e5a042ddfb9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/network/NetworkCardLayer.qml": {
+      "blob": "4059c4613332deca79616c0055ba3f2150b62359",
+      "path": "src/quickshell/network/NetworkCardLayer.qml",
+      "sha256": "6332f43660133b849108c0ae8595c500d8ec28a2666f64bd18cd3a58f3471237",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6332f43660133b849108c0ae8595c500d8ec28a2666f64bd18cd3a58f3471237",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/network/NetworkControls.qml": {
+      "blob": "317f616f27472a2424ce9dde670c7f582c551e61",
+      "path": "src/quickshell/network/NetworkControls.qml",
+      "sha256": "0450276fb4620724c8fb8f87888fd714b536781d1d6e24f22dfca29cfe31abe3",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0450276fb4620724c8fb8f87888fd714b536781d1d6e24f22dfca29cfe31abe3",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/network/NetworkCoreLayer.qml": {
+      "blob": "9949068a5cad51de00a6f1c724e7072a0d3d49f5",
+      "path": "src/quickshell/network/NetworkCoreLayer.qml",
+      "sha256": "bbf1cd05ed66cbb26242bf0f32d21766c4418aeeaf34ced75c0079735616a803",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "bbf1cd05ed66cbb26242bf0f32d21766c4418aeeaf34ced75c0079735616a803",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/network/NetworkPopup.qml": {
+      "blob": "6f319528e5e46e0cff254a0289e15c4211161a1f",
+      "path": "src/quickshell/network/NetworkPopup.qml",
+      "sha256": "fb288c98ab43f90616c13afcc87eef09cfd8cf542658d817920138ad5f91bde7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fb288c98ab43f90616c13afcc87eef09cfd8cf542658d817920138ad5f91bde7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/network/bluetooth_panel_logic.sh": {
+      "blob": "f5952ed5a00ac48067731d48de919448f182b0bd",
+      "path": "src/quickshell/network/bluetooth_panel_logic.sh",
+      "sha256": "2668c7b2ed14b534a3794565e833104c90125a3aa1e3632de4573bec255cb352",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "2668c7b2ed14b534a3794565e833104c90125a3aa1e3632de4573bec255cb352",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/notifications/Notification.qml": {
+      "blob": "1485935e065a447183bf08c667e136eeff0dfe84",
+      "path": "src/quickshell/notifications/Notification.qml",
+      "sha256": "7a9e82055e8ddaaebacdaa73ee6e2ef8679918bd9285177515922573561bba42",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7a9e82055e8ddaaebacdaa73ee6e2ef8679918bd9285177515922573561bba42",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/notifications/NotificationCenter.qml": {
+      "blob": "47460717b570b63f3b7ce954c58ef6d8cfa5a6d0",
+      "path": "src/quickshell/notifications/NotificationCenter.qml",
+      "sha256": "113fa4e9f4125a4eccf7ba8452832b94179215b302be96ec6e5591c45b5db632",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "113fa4e9f4125a4eccf7ba8452832b94179215b302be96ec6e5591c45b5db632",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/notifications/NotificationManager.qml": {
+      "blob": "e95d978a12de0c3fb7b98f7fa26f6b326be50f40",
+      "path": "src/quickshell/notifications/NotificationManager.qml",
+      "sha256": "c937bf21b062405af3cfa026d213a74bc06fd9877332c35f98407fee9cff128f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c937bf21b062405af3cfa026d213a74bc06fd9877332c35f98407fee9cff128f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/notifications/NotificationPopups.qml": {
+      "blob": "23575135fe2baed0669dd1b2245d66492a65e78a",
+      "path": "src/quickshell/notifications/NotificationPopups.qml",
+      "sha256": "bd34c8d7b551a42cc45c3910975235c39f1a4ea6f21b9ab8c9992ce46e603c43",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "bd34c8d7b551a42cc45c3910975235c39f1a4ea6f21b9ab8c9992ce46e603c43",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/notifications/types/Default.qml": {
+      "blob": "636c98751f6ea13ef2ab2c21ae23586fb69a41d5",
+      "path": "src/quickshell/notifications/types/Default.qml",
+      "sha256": "ca0375dff61442448bb6a7119dde4e393724b4c499963a4bff06b5481156e69d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ca0375dff61442448bb6a7119dde4e393724b4c499963a4bff06b5481156e69d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/notifications/types/Screenshot.qml": {
+      "blob": "cbe827c479ffd127b61a52ddad899d49c2487aad",
+      "path": "src/quickshell/notifications/types/Screenshot.qml",
+      "sha256": "455493b21b530626a1472df03120d335bc1069e5e07ebb42ed8c4f4c489263b2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "455493b21b530626a1472df03120d335bc1069e5e07ebb42ed8c4f4c489263b2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/notifications/types/Update.qml": {
+      "blob": "df16dc67c92a2d48c381cabb85e078ca8a486ac2",
+      "path": "src/quickshell/notifications/types/Update.qml",
+      "sha256": "8a5f15293b5a22c56fbb010203b6ea4462598ae67e79f884bc61b7c6acee236d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8a5f15293b5a22c56fbb010203b6ea4462598ae67e79f884bc61b7c6acee236d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/notifications/types/Weather.qml": {
+      "blob": "16ee739a71cfa188b7df1ebf409df94e8ed649d3",
+      "path": "src/quickshell/notifications/types/Weather.qml",
+      "sha256": "94e0a748769887241dde14e1f9676315c262c826170019510547bda05b3bbfad",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "94e0a748769887241dde14e1f9676315c262c826170019510547bda05b3bbfad",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/popouts/Osd.qml": {
+      "blob": "197bbf0620d1681f30aa337f9b97d17f85f687d8",
+      "path": "src/quickshell/popouts/Osd.qml",
+      "sha256": "d6e0d14e263ae2b62c6d88c31905ec0c3e89ef2e34b0fda30e6b766bfcfa4507",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d6e0d14e263ae2b62c6d88c31905ec0c3e89ef2e34b0fda30e6b766bfcfa4507",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/popouts/SideMusicPopout.qml": {
+      "blob": "ff00ae70f5a1b4ce011f659748276e9404d0c011",
+      "path": "src/quickshell/popouts/SideMusicPopout.qml",
+      "sha256": "666d088d512bbf8fe79fce2a883c56e6efc2ca81332a68ccf7249a543892af0b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "666d088d512bbf8fe79fce2a883c56e6efc2ca81332a68ccf7249a543892af0b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/popouts/TrayBase.qml": {
+      "blob": "552e86e59310f9fc0089aea588f47cf46e245c7a",
+      "path": "src/quickshell/popouts/TrayBase.qml",
+      "sha256": "1d19c6f0c49120f2f4e0881daa61f7c5cfa1a3799b947b35ba6703606bb65b54",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1d19c6f0c49120f2f4e0881daa61f7c5cfa1a3799b947b35ba6703606bb65b54",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/Floating.qml": {
+      "blob": "e74fb89529645322767efa0074638f50683b5e47",
+      "path": "src/quickshell/quickactions/Floating.qml",
+      "sha256": "295f5940e154d353051044fc3c74f85e1544037f55a379cfc4e2b0e391c8b048",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "295f5940e154d353051044fc3c74f85e1544037f55a379cfc4e2b0e391c8b048",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/FloatingEdgeTrigger.qml": {
+      "blob": "b35e4a84cbba69c05e8fbe7be336dbdf7e708052",
+      "path": "src/quickshell/quickactions/FloatingEdgeTrigger.qml",
+      "sha256": "ecd6f8bb8b950803c07c8c0e7ed37cc5cda52498948b8f6347a061c7b4a06cdc",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ecd6f8bb8b950803c07c8c0e7ed37cc5cda52498948b8f6347a061c7b4a06cdc",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/Calculator.qml": {
+      "blob": "532b12c88ddb922c9dcf87bb0cc1e5123d5e8808",
+      "path": "src/quickshell/quickactions/actions/Calculator.qml",
+      "sha256": "9917e21204f276e9b2e73a04603920235572812c8eb47f7b1ccbb7ba9b39579b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9917e21204f276e9b2e73a04603920235572812c8eb47f7b1ccbb7ba9b39579b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/CalculatorEngine.js": {
+      "blob": "cbbdab9a4bbdb8bcc5aed215ed4df11dc5d3bc7f",
+      "path": "src/quickshell/quickactions/actions/CalculatorEngine.js",
+      "sha256": "62088cc907e8f571282d523622c1ee9ffdcb1f1dc2fa054e4a5ea1a51a3b3ed9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "62088cc907e8f571282d523622c1ee9ffdcb1f1dc2fa054e4a5ea1a51a3b3ed9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/CalculatorKey.qml": {
+      "blob": "e5dfde3e19bf7afa11ea730ac26f3c57310c7ed1",
+      "path": "src/quickshell/quickactions/actions/CalculatorKey.qml",
+      "sha256": "68586fd218cf984ff68390b08aff2b8e9039ef87e8e4c838b43238f2ebb21a1c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "68586fd218cf984ff68390b08aff2b8e9039ef87e8e4c838b43238f2ebb21a1c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/ConverterEngine.js": {
+      "blob": "212d6ba7b6103c0b88ba55272a02a8bfdfc65272",
+      "path": "src/quickshell/quickactions/actions/ConverterEngine.js",
+      "sha256": "f45889dce15e755256570467cdd80a73d69020adec935c9a257ea507e4f16f18",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f45889dce15e755256570467cdd80a73d69020adec935c9a257ea507e4f16f18",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/Dock.qml": {
+      "blob": "15f81249588d0ad65461609a1fe933b4a3ee6897",
+      "path": "src/quickshell/quickactions/actions/Dock.qml",
+      "sha256": "b44f060f77fdc708e831e109a503b6fddc476457735da83ed7bc5ae6439bfa6a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b44f060f77fdc708e831e109a503b6fddc476457735da83ed7bc5ae6439bfa6a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/DrawAction.qml": {
+      "blob": "946902d4ae2211f01325101baba551e32d306562",
+      "path": "src/quickshell/quickactions/actions/DrawAction.qml",
+      "sha256": "afdad638a1625eae0eb59348de90b720109eb18fcb079d0bc7c32dcc4fb67fff",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "afdad638a1625eae0eb59348de90b720109eb18fcb079d0bc7c32dcc4fb67fff",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/Notes.qml": {
+      "blob": "4d54abaabf1565ee0d7125db90313e7df07d0ffc",
+      "path": "src/quickshell/quickactions/actions/Notes.qml",
+      "sha256": "bb017baf9f54e990ac51f6b7e1a4ad59f10bb5732891a0eda9f6c8b158b6841e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "bb017baf9f54e990ac51f6b7e1a4ad59f10bb5732891a0eda9f6c8b158b6841e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/NotesFormat.js": {
+      "blob": "44933cec5a637ed0b3a562f9817288c228332cfb",
+      "path": "src/quickshell/quickactions/actions/NotesFormat.js",
+      "sha256": "9a25ed9f71defe83d4cd040bd772ddf63eb566b0aa8a60e21e9bda0ef8a5bceb",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9a25ed9f71defe83d4cd040bd772ddf63eb566b0aa8a60e21e9bda0ef8a5bceb",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/SystemUsage.qml": {
+      "blob": "83d3d347c0986cff9d18d6ce960f345262f09d4e",
+      "path": "src/quickshell/quickactions/actions/SystemUsage.qml",
+      "sha256": "41381aa4223da4853642f3297e252c7d3aaa0cd99b4232dd5df5e2c6401a48db",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "41381aa4223da4853642f3297e252c7d3aaa0cd99b4232dd5df5e2c6401a48db",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/quickactions/actions/Timer.qml": {
+      "blob": "fe5a8a2057eb5215e2e4614c408fd20cfd9ab444",
+      "path": "src/quickshell/quickactions/actions/Timer.qml",
+      "sha256": "4e3490262ccbfd96bba6f81df0bb7ecad65aaa66b4fd03e9520436e92175198a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4e3490262ccbfd96bba6f81df0bb7ecad65aaa66b4fd03e9520436e92175198a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/behavior/Draggable.qml": {
+      "blob": "5f1a59fe47f0a720cc3e72163b5b48d30e4b84d0",
+      "path": "src/quickshell/reusables/behavior/Draggable.qml",
+      "sha256": "a80d44fd080d8bbbbccfe6722b4ddaf12186d46e6153336a6718a24c4225366d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a80d44fd080d8bbbbccfe6722b4ddaf12186d46e6153336a6718a24c4225366d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/behavior/ScreenPositionSelector.qml": {
+      "blob": "74a6053299dbfcbd586e9409ca26f62311ae0ce7",
+      "path": "src/quickshell/reusables/behavior/ScreenPositionSelector.qml",
+      "sha256": "f313d71afdc6eaa9effbf0339cfad9d24b3869545e7bb40305c9c935685c38c7",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f313d71afdc6eaa9effbf0339cfad9d24b3869545e7bb40305c9c935685c38c7",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/buttons/ClickButton.qml": {
+      "blob": "34d84936fe7ad3ca16d8f46d019c7dc31721a079",
+      "path": "src/quickshell/reusables/buttons/ClickButton.qml",
+      "sha256": "a7cf4c33eebcb433d26c8cbfd769dcbcf2a65e02f5c261ea87ad04e49cc2b301",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a7cf4c33eebcb433d26c8cbfd769dcbcf2a65e02f5c261ea87ad04e49cc2b301",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/buttons/CloseButton.qml": {
+      "blob": "4cc15f4250ec96663733cf2b89f06292cc1a72fc",
+      "path": "src/quickshell/reusables/buttons/CloseButton.qml",
+      "sha256": "be1586446f5e230690c95190f98496a28ed26540a87ce4b520d8b6961ec0b3b6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "be1586446f5e230690c95190f98496a28ed26540a87ce4b520d8b6961ec0b3b6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/buttons/DeleteButton.qml": {
+      "blob": "2019c1cd5c898aceedaf4f9caa0295c9762b1f55",
+      "path": "src/quickshell/reusables/buttons/DeleteButton.qml",
+      "sha256": "55861a100d2a36245a2aa19b2ed2c40c9543ebadb26a78b403de1ba19c8f3a04",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "55861a100d2a36245a2aa19b2ed2c40c9543ebadb26a78b403de1ba19c8f3a04",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/buttons/FillButton.qml": {
+      "blob": "efc4ebb1f37e03c745868e9069e06e464006ab86",
+      "path": "src/quickshell/reusables/buttons/FillButton.qml",
+      "sha256": "36002713077d1705ab4d1e469a52fa3b45849cc7bc9c61fae6658da14983c04f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "36002713077d1705ab4d1e469a52fa3b45849cc7bc9c61fae6658da14983c04f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/buttons/IconButton.qml": {
+      "blob": "83de67e98f2f5065ec326612770b834d0601be38",
+      "path": "src/quickshell/reusables/buttons/IconButton.qml",
+      "sha256": "125d9b3586ef6353eecf0c49777b7bc75166e7b6d7b56c4b1f2c8996c8634008",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "125d9b3586ef6353eecf0c49777b7bc75166e7b6d7b56c4b1f2c8996c8634008",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/BoundedImage.qml": {
+      "blob": "74105e136bd3e97278cffe771df12f89ae392ad7",
+      "path": "src/quickshell/reusables/display/BoundedImage.qml",
+      "sha256": "277af54cf3c28d66807a542743fd609c234d5bb61cda273d823227152ed74fed",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "277af54cf3c28d66807a542743fd609c234d5bb61cda273d823227152ed74fed",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/FlipIcon.qml": {
+      "blob": "fc0b2fd78d70da4ce999549acd0a12fe1846016d",
+      "path": "src/quickshell/reusables/display/FlipIcon.qml",
+      "sha256": "50c213fd3ce5707dbe396fd739cd576731b3ff49148834bda7954ce570b54538",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "50c213fd3ce5707dbe396fd739cd576731b3ff49148834bda7954ce570b54538",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/FluidWave.qml": {
+      "blob": "05d103ba3ccba0a6a9da58c20dd475c2a47055dc",
+      "path": "src/quickshell/reusables/display/FluidWave.qml",
+      "sha256": "973d09f0a21ce6d0c173b486ac3e8070d8cb5b90c3fc3557b33ff6e691ea2461",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "973d09f0a21ce6d0c173b486ac3e8070d8cb5b90c3fc3557b33ff6e691ea2461",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/GlassFill.qml": {
+      "blob": "701819d173df2fe5b1a5a9b6443627d65588cc2b",
+      "path": "src/quickshell/reusables/display/GlassFill.qml",
+      "sha256": "3241588053fe32e90b4e8f4e09ebae9542376d3aad84ff0ed287c6f5b79a7194",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3241588053fe32e90b4e8f4e09ebae9542376d3aad84ff0ed287c6f5b79a7194",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/GlassFillets.qml": {
+      "blob": "15c443d33c75ee0ddc8e383a3baecb23309d8919",
+      "path": "src/quickshell/reusables/display/GlassFillets.qml",
+      "sha256": "637918e6f2b1e553f2fccaa46d24977deae21d8bef05e4301cbe3fb2734c59a6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "637918e6f2b1e553f2fccaa46d24977deae21d8bef05e4301cbe3fb2734c59a6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/GlassLens.qml": {
+      "blob": "c990b4d68fb8f1ed847a8e59608378aa546913e7",
+      "path": "src/quickshell/reusables/display/GlassLens.qml",
+      "sha256": "0fa4ff08d2a7a87a8e6df22605aa9a48f2bfe308609a36535e2b6d757ed2be01",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0fa4ff08d2a7a87a8e6df22605aa9a48f2bfe308609a36535e2b6d757ed2be01",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/ImageBox.qml": {
+      "blob": "4e46ca583f3d20c5db790a763075d0343807902b",
+      "path": "src/quickshell/reusables/display/ImageBox.qml",
+      "sha256": "c6c84c7efc49c6684b973d0b2eed6406639d61b9e78b89db8974a3dbb660a8c9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c6c84c7efc49c6684b973d0b2eed6406639d61b9e78b89db8974a3dbb660a8c9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/LiquidFill.qml": {
+      "blob": "1ad4ab8ca4c129fe15562b96d4cf0a9950279f07",
+      "path": "src/quickshell/reusables/display/LiquidFill.qml",
+      "sha256": "074323be527966a39477efe8607df8a93aa4af5b5e33f5ac697ca0f6470d5c2d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "074323be527966a39477efe8607df8a93aa4af5b5e33f5ac697ca0f6470d5c2d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/LiquidGlass.qml": {
+      "blob": "95545649e383b69c264ca284a61e9100a541e723",
+      "path": "src/quickshell/reusables/display/LiquidGlass.qml",
+      "sha256": "44446b2801172e1e4c5f8490a383ca22b5069b679eabe55e0d1bb2e330c51d80",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "44446b2801172e1e4c5f8490a383ca22b5069b679eabe55e0d1bb2e330c51d80",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/LoaderIcon.qml": {
+      "blob": "6a4eb37c867a250549ce29604a94bc5c8e4e14ed",
+      "path": "src/quickshell/reusables/display/LoaderIcon.qml",
+      "sha256": "f151b39f7bb1e923d607b6b42f46fe0a20830c9718b83f943511f2e23c31dce4",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f151b39f7bb1e923d607b6b42f46fe0a20830c9718b83f943511f2e23c31dce4",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/MarqueeText.qml": {
+      "blob": "c237a5e7a302a606bb17fd8db9db70139e5a0abe",
+      "path": "src/quickshell/reusables/display/MarqueeText.qml",
+      "sha256": "53dfd4b94014b175d8b721f2fd35355825adcd0ab22a92d3a3792ec28d82f9d5",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "53dfd4b94014b175d8b721f2fd35355825adcd0ab22a92d3a3792ec28d82f9d5",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/MaterialDigitGrid.qml": {
+      "blob": "9eeb253b34bfab840d5627b9cdf2dad5e9656f1f",
+      "path": "src/quickshell/reusables/display/MaterialDigitGrid.qml",
+      "sha256": "c23a61d154c6b960e1bd01dd4495a0527b85ab2765e98abb33b2096fa3dcf8d1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "c23a61d154c6b960e1bd01dd4495a0527b85ab2765e98abb33b2096fa3dcf8d1",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/NotificationBox.qml": {
+      "blob": "de9229b51174dd8112d1bd73d09394ff10b161b7",
+      "path": "src/quickshell/reusables/display/NotificationBox.qml",
+      "sha256": "1340275a33e40e4888a7172cb2c837158c6b29d84c7bb837210cfe0f45d17a3a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1340275a33e40e4888a7172cb2c837158c6b29d84c7bb837210cfe0f45d17a3a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/SystemUsageCard.qml": {
+      "blob": "275ec956490d8267c5af20e0d3a5976da84e15c1",
+      "path": "src/quickshell/reusables/display/SystemUsageCard.qml",
+      "sha256": "d758ca5c92860a086805101e5d1c74f2c84aefa07ae27cb1271e9d8f79400009",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "d758ca5c92860a086805101e5d1c74f2c84aefa07ae27cb1271e9d8f79400009",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/SystemUsageCircle.qml": {
+      "blob": "1cf5ed8935b288ba50fa13e15877a231913d82c9",
+      "path": "src/quickshell/reusables/display/SystemUsageCircle.qml",
+      "sha256": "aef9278ec89212c352f661bd7f9173d2d75f3196a99cf4fb157d58b19bb02a72",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "aef9278ec89212c352f661bd7f9173d2d75f3196a99cf4fb157d58b19bb02a72",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/WallpaperBlur.qml": {
+      "blob": "b13928012dcf12c7248f79671dacd46a86000b3e",
+      "path": "src/quickshell/reusables/display/WallpaperBlur.qml",
+      "sha256": "8d9f69939a401ab02aa95665c6043d961a01c18cd3abc6da363596a1b227deaf",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8d9f69939a401ab02aa95665c6043d961a01c18cd3abc6da363596a1b227deaf",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/display/glassNesting.js": {
+      "blob": "ed505f9dd6aec8ab05b377937e72dffc270b285c",
+      "path": "src/quickshell/reusables/display/glassNesting.js",
+      "sha256": "386372d1ba6e7e3090191d53d869a5527a87c5a1a72fa9362a634b7f51ba348c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "386372d1ba6e7e3090191d53d869a5527a87c5a1a72fa9362a634b7f51ba348c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/guide/SettingsBlob.qml": {
+      "blob": "9fe0d1e664bcad08383ba2d3bf3c34566186606b",
+      "path": "src/quickshell/reusables/guide/SettingsBlob.qml",
+      "sha256": "528f7203a96df84e0a2d906d7fb5385998c763ef1208b84952c5ad4a5dbd4497",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "528f7203a96df84e0a2d906d7fb5385998c763ef1208b84952c5ad4a5dbd4497",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/guide/SettingsGroup.qml": {
+      "blob": "f641a2dc49de19f3666b959974c10f3c12c3490b",
+      "path": "src/quickshell/reusables/guide/SettingsGroup.qml",
+      "sha256": "50ebfe2a139d5b8b413241a68ec54bd44a9b7e6a22bb2f0216de949207d4e150",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "50ebfe2a139d5b8b413241a68ec54bd44a9b7e6a22bb2f0216de949207d4e150",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/guide/SettingsRow.qml": {
+      "blob": "b8614e8066435318cdab92d4b0b1da399bbee467",
+      "path": "src/quickshell/reusables/guide/SettingsRow.qml",
+      "sha256": "15f7dde85dc3e51d77f245484481cb6872baa3ab93be0544744bd13c812806a1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "15f7dde85dc3e51d77f245484481cb6872baa3ab93be0544744bd13c812806a1",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/Dropdown.qml": {
+      "blob": "269a01d54ae618f6c944109ece889dfbcec4db14",
+      "path": "src/quickshell/reusables/inputs/Dropdown.qml",
+      "sha256": "8e21b72dc95f870457ac68fd2cfc91e2cf593a6a642a34a82a75c01fb9d1ad33",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8e21b72dc95f870457ac68fd2cfc91e2cf593a6a642a34a82a75c01fb9d1ad33",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/FilePicker.qml": {
+      "blob": "9ec8912be1e76b870eb66a9b3eaa14e9d2db4a1f",
+      "path": "src/quickshell/reusables/inputs/FilePicker.qml",
+      "sha256": "3ec4b05dde10fc4112099b210bc4ee62444257e6a4db8f4c26881f2b6dfca377",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3ec4b05dde10fc4112099b210bc4ee62444257e6a4db8f4c26881f2b6dfca377",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/ImagePicker.qml": {
+      "blob": "b4c94b44baf9940723f286db58bbc5f41c1aba42",
+      "path": "src/quickshell/reusables/inputs/ImagePicker.qml",
+      "sha256": "f736f473b970c8774e8154f3d14d8e86bf315f0499cab7b209dd122c912d0a87",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f736f473b970c8774e8154f3d14d8e86bf315f0499cab7b209dd122c912d0a87",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/ImagePickerVideo.qml": {
+      "blob": "a87445be89ab34fc2b4335467e8b647322c2676a",
+      "path": "src/quickshell/reusables/inputs/ImagePickerVideo.qml",
+      "sha256": "99eb12447fad9b5a9e394df3dd1e0cc5953046a00bea603ce3a9f2679601e9ac",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "99eb12447fad9b5a9e394df3dd1e0cc5953046a00bea603ce3a9f2679601e9ac",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/Input.qml": {
+      "blob": "e2af030e003087beeb7ca402c16e1cbf38942c7e",
+      "path": "src/quickshell/reusables/inputs/Input.qml",
+      "sha256": "845a8bb90be2ec39dfda0927eaafdc69dcb20c7e41e23f7892b386e2f1adedc0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "845a8bb90be2ec39dfda0927eaafdc69dcb20c7e41e23f7892b386e2f1adedc0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/LyricsPicker.qml": {
+      "blob": "b314b3bf94754f429e414f34b7006675d5c9fb3c",
+      "path": "src/quickshell/reusables/inputs/LyricsPicker.qml",
+      "sha256": "1602148bef0b7f46e54c112406b8426fde2b7866aae439e2d33d4fbecfb7bf9a",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1602148bef0b7f46e54c112406b8426fde2b7866aae439e2d33d4fbecfb7bf9a",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/NumberSelector.qml": {
+      "blob": "15d30e7a6cf7b19a0f25c9717a2a5a73a83b8dc4",
+      "path": "src/quickshell/reusables/inputs/NumberSelector.qml",
+      "sha256": "cfe2a69f0f7fdcb55150a217678197aee848c36877d5b16ecf3313e0e7d8d746",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "cfe2a69f0f7fdcb55150a217678197aee848c36877d5b16ecf3313e0e7d8d746",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/Switch.qml": {
+      "blob": "fbb74e9227e10db0513128f6b184e870421ad025",
+      "path": "src/quickshell/reusables/inputs/Switch.qml",
+      "sha256": "93e2b37ddc1f1345b7c51148a88acf45b19b9e312ff5bee7c3dca322b9f64433",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "93e2b37ddc1f1345b7c51148a88acf45b19b9e312ff5bee7c3dca322b9f64433",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/TimeSelector.qml": {
+      "blob": "8fc8e5352fb970451707f5f737efd254ae3b0064",
+      "path": "src/quickshell/reusables/inputs/TimeSelector.qml",
+      "sha256": "769024a686510139c6abc6ff9d0b4691923495ac5f27ad6da5c07f97a8bc029f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "769024a686510139c6abc6ff9d0b4691923495ac5f27ad6da5c07f97a8bc029f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/inputs/Toggle.qml": {
+      "blob": "9efba760a5b98b097cf47ec582b33c26bf5f79ce",
+      "path": "src/quickshell/reusables/inputs/Toggle.qml",
+      "sha256": "eb8dbab8441230be91e04b82d6e7f25e0657cacee0aee32649965f7a2f62c2b4",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "eb8dbab8441230be91e04b82d6e7f25e0657cacee0aee32649965f7a2f62c2b4",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/layout/AxisFlow.qml": {
+      "blob": "0cb211bb5de9bb94a8a5c213b2086a5f9b1cc07f",
+      "path": "src/quickshell/reusables/layout/AxisFlow.qml",
+      "sha256": "bac9c5c61d416725f696795a6b9028e861d0b7e56f7d390d81779158b6d76a50",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "bac9c5c61d416725f696795a6b9028e861d0b7e56f7d390d81779158b6d76a50",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/layout/Reserved.qml": {
+      "blob": "64677c852e022b93f538a888c114f66511c00517",
+      "path": "src/quickshell/reusables/layout/Reserved.qml",
+      "sha256": "b08130dded0ddab1f7cba8cbf1fe0e0188f5dadb0f3a29c4dcd69a18ae9f7e7e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b08130dded0ddab1f7cba8cbf1fe0e0188f5dadb0f3a29c4dcd69a18ae9f7e7e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/media/LyricsView.qml": {
+      "blob": "fcc20ca5d6bf1ca4ef57155ca54522b66108b0f1",
+      "path": "src/quickshell/reusables/media/LyricsView.qml",
+      "sha256": "1cd6402f2bd49f2ecf558fb5ae955d6c12d68522450983658e048927123bd186",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1cd6402f2bd49f2ecf558fb5ae955d6c12d68522450983658e048927123bd186",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/media/Visualizer.qml": {
+      "blob": "a923f651c199629908b18ad25200137c15f49c4d",
+      "path": "src/quickshell/reusables/media/Visualizer.qml",
+      "sha256": "fe4ce974374fc5679c00518e70be1eac29fd1188ec022be5189a9ac82de7f29d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fe4ce974374fc5679c00518e70be1eac29fd1188ec022be5189a9ac82de7f29d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/reusables/media/WavySeekBar.qml": {
+      "blob": "7e997eb87d04ea03b7287eb585dddf090fa93130",
+      "path": "src/quickshell/reusables/media/WavySeekBar.qml",
+      "sha256": "417f1f5ee312dedf08911af48baf96f1272b0c61f072d1686e73921a68651486",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "417f1f5ee312dedf08911af48baf96f1272b0c61f072d1686e73921a68651486",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/syspanel/SystemPanel.qml": {
+      "blob": "25ad4791ae94de1c7139b48eea566c321a4b4e9b",
+      "path": "src/quickshell/syspanel/SystemPanel.qml",
+      "sha256": "ad43b83ae696994000a633ff1fbf692a00a527a888a088696d425c1edcc033f3",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "ad43b83ae696994000a633ff1fbf692a00a527a888a088696d425c1edcc033f3",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/syspanel/SystemPanelPowerActions.qml": {
+      "blob": "ad15dac8b54a80f78e4aacb57b755d3c89cc75e8",
+      "path": "src/quickshell/syspanel/SystemPanelPowerActions.qml",
+      "sha256": "401bee3292289ed14ff2d8ca7e6435ff32d09530ec6700e1b32e84980133b56d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "401bee3292289ed14ff2d8ca7e6435ff32d09530ec6700e1b32e84980133b56d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/syspanel/SystemPanelQuickActions.qml": {
+      "blob": "61e25fd04648861b1ad90e498a2699db4e4cef9d",
+      "path": "src/quickshell/syspanel/SystemPanelQuickActions.qml",
+      "sha256": "dd0b2fa1f5dbd35a8d4964ef1b4cf482bd5b951e113a4a0803a176d25f09e468",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "dd0b2fa1f5dbd35a8d4964ef1b4cf482bd5b951e113a4a0803a176d25f09e468",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/syspanel/SystemPanelSliders.qml": {
+      "blob": "74de6c3f5461575ee92de71c0201f634477403d2",
+      "path": "src/quickshell/syspanel/SystemPanelSliders.qml",
+      "sha256": "09d4feb312e83d7371dcd436fbaf712935cf30cd4c78849626d399db8c3b5b85",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "09d4feb312e83d7371dcd436fbaf712935cf30cd4c78849626d399db8c3b5b85",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/volume/VolumePopup.qml": {
+      "blob": "8314ed03107e03879840df2e54a45a9275b98cc7",
+      "path": "src/quickshell/volume/VolumePopup.qml",
+      "sha256": "a5a02247a20c0f74f9d652b77001eb1167a12081eca3208688e4ef10bb42895d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a5a02247a20c0f74f9d652b77001eb1167a12081eca3208688e4ef10bb42895d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/watchers/kb_locks.sh": {
+      "blob": "80c746b28b1aab0fea42aeb7c5d8f74b057d813d",
+      "path": "src/quickshell/watchers/kb_locks.sh",
+      "sha256": "fa324b071852527a75da19e4c7288deda3a1427d2ab3559ebde9e71877749df1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "fa324b071852527a75da19e4c7288deda3a1427d2ab3559ebde9e71877749df1",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/battery/BatteryFace.qml": {
+      "blob": "09c1261188a99ec156029b9828ba519bef813410",
+      "path": "src/quickshell/widgets/faces/battery/BatteryFace.qml",
+      "sha256": "3822fe52560afe84bc3f0e345d0df8643992b821e4458e250ff1adbd60e83dd2",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3822fe52560afe84bc3f0e345d0df8643992b821e4458e250ff1adbd60e83dd2",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/battery/BatteryFaceCircle.qml": {
+      "blob": "03761fc5671c667102d1fcf66fb6edd4d19b4ba0",
+      "path": "src/quickshell/widgets/faces/battery/BatteryFaceCircle.qml",
+      "sha256": "11a046e62f80b36d44bf95f6f839d58a0c2fde430d290d88f3702c52ff5c077b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "11a046e62f80b36d44bf95f6f839d58a0c2fde430d290d88f3702c52ff5c077b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/clock/ClockFaceAnalog.qml": {
+      "blob": "fb148334ae85b83677b0184c812ff53f6dca0be3",
+      "path": "src/quickshell/widgets/faces/clock/ClockFaceAnalog.qml",
+      "sha256": "8e2660d2e752882dea2971a4a6fc7c688d60b893e149f20c4de44807d2a2d7d8",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8e2660d2e752882dea2971a4a6fc7c688d60b893e149f20c4de44807d2a2d7d8",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/clock/ClockFaceDigital.qml": {
+      "blob": "43203d78d09ef025115661fc7d7602a518e14fa6",
+      "path": "src/quickshell/widgets/faces/clock/ClockFaceDigital.qml",
+      "sha256": "06abd41490e092e2d00419dd3a0ae055f690d001b434b78e352d00cb1e2d1270",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "06abd41490e092e2d00419dd3a0ae055f690d001b434b78e352d00cb1e2d1270",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/clock/ClockFaceMaterial.qml": {
+      "blob": "d5416bb561af12d9b3fa2b3a52bdaf1571aea3bc",
+      "path": "src/quickshell/widgets/faces/clock/ClockFaceMaterial.qml",
+      "sha256": "08eb250d348a21d2a79346fd557f8989dcda138949ad94b71a5216716002011f",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "08eb250d348a21d2a79346fd557f8989dcda138949ad94b71a5216716002011f",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/clock/ClockFaceMaterialAnalog.qml": {
+      "blob": "89554bb51fdbf45528a96cad587352f5d750f5d8",
+      "path": "src/quickshell/widgets/faces/clock/ClockFaceMaterialAnalog.qml",
+      "sha256": "bc0cef375f94f74a6f35b403224ef36b481f4abb43d67cf3b255b4025ba13f34",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "bc0cef375f94f74a6f35b403224ef36b481f4abb43d67cf3b255b4025ba13f34",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/clock/ClockFaceMaterialLumen.qml": {
+      "blob": "50af7dd7665aa013f7402be13b5f6daa28e5eb38",
+      "path": "src/quickshell/widgets/faces/clock/ClockFaceMaterialLumen.qml",
+      "sha256": "702017be5536df3d8af8db30ba232931e1ea90e23ef2a1f27ccf88b7c0f20570",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "702017be5536df3d8af8db30ba232931e1ea90e23ef2a1f27ccf88b7c0f20570",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/clock/ClockFaceMinimal.qml": {
+      "blob": "25c6acb4b89b699a74ede0f885176e83703c776e",
+      "path": "src/quickshell/widgets/faces/clock/ClockFaceMinimal.qml",
+      "sha256": "8fc24b44c011a85565f3e2700ac66dbe85d54dd4cf8b2ec02bccd4e54f67fa19",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8fc24b44c011a85565f3e2700ac66dbe85d54dd4cf8b2ec02bccd4e54f67fa19",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/clock/ClockFaceStretched.qml": {
+      "blob": "04ba88019fd7cd49cf98b4fe4aab69cc5437acd6",
+      "path": "src/quickshell/widgets/faces/clock/ClockFaceStretched.qml",
+      "sha256": "3bbc9fa8fde977c7a9a00898ac3fc1ceac89f09598821cb728c44081f17fa998",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3bbc9fa8fde977c7a9a00898ac3fc1ceac89f09598821cb728c44081f17fa998",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/github/GithubFace.qml": {
+      "blob": "b9cafae25804cbf32223fa1b22fb6584240e8fbb",
+      "path": "src/quickshell/widgets/faces/github/GithubFace.qml",
+      "sha256": "f1f5707c143960226efc402e3a4c29255720cd2f3afb0338f64539634ff73863",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f1f5707c143960226efc402e3a4c29255720cd2f3afb0338f64539634ff73863",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/image/ImageFaceRect.qml": {
+      "blob": "8d7005a4736451ff0289e005758f36f219598038",
+      "path": "src/quickshell/widgets/faces/image/ImageFaceRect.qml",
+      "sha256": "6c736f8b6f2881a1694e1476e901722e7af0bc70d72142bfbc2b2aed0361f405",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6c736f8b6f2881a1694e1476e901722e7af0bc70d72142bfbc2b2aed0361f405",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/image/ImageFaceRound.qml": {
+      "blob": "ba66def56c287553d05856522ecf42cee19d3591",
+      "path": "src/quickshell/widgets/faces/image/ImageFaceRound.qml",
+      "sha256": "55df7d308e768306b86610a0272390d10bfe613965709efeecab62a689a28dfd",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "55df7d308e768306b86610a0272390d10bfe613965709efeecab62a689a28dfd",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/image/ImageFaceRounded.qml": {
+      "blob": "d050dc7358f3e5914c875dfd96b18ae52e2ad9be",
+      "path": "src/quickshell/widgets/faces/image/ImageFaceRounded.qml",
+      "sha256": "0afd1cd3f3f3dcea7dd91ebff4c7ba0a9cacff8f15aaa865a2c146c79a36656c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0afd1cd3f3f3dcea7dd91ebff4c7ba0a9cacff8f15aaa865a2c146c79a36656c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/music/MusicFace.qml": {
+      "blob": "3d025e747bba01bd30cd5a1b5ade6a13610f635e",
+      "path": "src/quickshell/widgets/faces/music/MusicFace.qml",
+      "sha256": "a5f6d45ecbb503438812d8199a9fff7505341503b32a6e5f26be3b8941cdde4c",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "a5f6d45ecbb503438812d8199a9fff7505341503b32a6e5f26be3b8941cdde4c",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/music/MusicFaceLyrics.qml": {
+      "blob": "d2a7e8e720a8048bd2a18c32f31d7bd884b81cdc",
+      "path": "src/quickshell/widgets/faces/music/MusicFaceLyrics.qml",
+      "sha256": "6d5c94c3e9867f9fb63f27b3b7f50d29b55116ba4dbad2786ecbf8ad2f4067ac",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "6d5c94c3e9867f9fb63f27b3b7f50d29b55116ba4dbad2786ecbf8ad2f4067ac",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/music/MusicFaceLyricsSimple.qml": {
+      "blob": "9ed354dad2361ac1ae47d101c2faa0856d04e46e",
+      "path": "src/quickshell/widgets/faces/music/MusicFaceLyricsSimple.qml",
+      "sha256": "f9b6c806222c6016635dc5da9378c59bf0785f749af77a83754d1db8b4ae9cf1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "f9b6c806222c6016635dc5da9378c59bf0785f749af77a83754d1db8b4ae9cf1",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/music/MusicFaceRound.qml": {
+      "blob": "4cc36c7b3961c5103d2ba4cf6f23dc25489d9e0d",
+      "path": "src/quickshell/widgets/faces/music/MusicFaceRound.qml",
+      "sha256": "9715cbb866b3c9859b57d61dd0ca69ebf4192dbd516c6fb81740ff5e94589c3e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9715cbb866b3c9859b57d61dd0ca69ebf4192dbd516c6fb81740ff5e94589c3e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/notes/NotesFace.qml": {
+      "blob": "83a3309b27abbf5477ec57d9b5b01c36acb940f2",
+      "path": "src/quickshell/widgets/faces/notes/NotesFace.qml",
+      "sha256": "8e1e3c4b90c033f345f5c1edbf22aafac0f137a7d87140a327dbb2b4a124d5e0",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8e1e3c4b90c033f345f5c1edbf22aafac0f137a7d87140a327dbb2b4a124d5e0",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/usage/CpuFace.qml": {
+      "blob": "4e5503ed321280bf09feacf4eb5b05e116e212c6",
+      "path": "src/quickshell/widgets/faces/usage/CpuFace.qml",
+      "sha256": "9667485aecba836f9b04716773fa15c1f04d14d268f71169c9a79e062d4bfec6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9667485aecba836f9b04716773fa15c1f04d14d268f71169c9a79e062d4bfec6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/usage/CpuFaceCircle.qml": {
+      "blob": "bc499abe83eba8fcbba58036377f1792ba876bdb",
+      "path": "src/quickshell/widgets/faces/usage/CpuFaceCircle.qml",
+      "sha256": "8fdbb6fbc056a2b7b48d582da49f3f28588f8bf35c092dd1d5ad76f843b4c143",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8fdbb6fbc056a2b7b48d582da49f3f28588f8bf35c092dd1d5ad76f843b4c143",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/usage/DiskFace.qml": {
+      "blob": "4a385b8d5e43b7f6da3dceaf0260f03486566738",
+      "path": "src/quickshell/widgets/faces/usage/DiskFace.qml",
+      "sha256": "5c3c29e0993fb250aca57b14975a13a4dcc7325f9b59d3d9039b96159ec94311",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "5c3c29e0993fb250aca57b14975a13a4dcc7325f9b59d3d9039b96159ec94311",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/usage/DiskFaceCircle.qml": {
+      "blob": "be6f8842f56f62fef9f0834b74e62c87b58d3ff2",
+      "path": "src/quickshell/widgets/faces/usage/DiskFaceCircle.qml",
+      "sha256": "8fcae4624b57976bb672040222ec6f651e3a94e8cb70bb688c0dba6c23dd2f8b",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "8fcae4624b57976bb672040222ec6f651e3a94e8cb70bb688c0dba6c23dd2f8b",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/usage/RamFace.qml": {
+      "blob": "fb821807f19eff24c19d6723d67cf886d0f7d023",
+      "path": "src/quickshell/widgets/faces/usage/RamFace.qml",
+      "sha256": "3e09537edb18fb6aaea79415a9e77ec7d3db398185c0f79519b72fb2d750e086",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "3e09537edb18fb6aaea79415a9e77ec7d3db398185c0f79519b72fb2d750e086",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/usage/RamFaceCircle.qml": {
+      "blob": "2fc6fa48de90cf28260a820893413f3eafec81b3",
+      "path": "src/quickshell/widgets/faces/usage/RamFaceCircle.qml",
+      "sha256": "b6c20d9338933a9841ab066878e0a190426a603c6f89ad15a93ede1bbad03c0d",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "b6c20d9338933a9841ab066878e0a190426a603c6f89ad15a93ede1bbad03c0d",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/usage/TempFace.qml": {
+      "blob": "49f5003345d8f080ff1bb41147da30ddc5d73972",
+      "path": "src/quickshell/widgets/faces/usage/TempFace.qml",
+      "sha256": "38437e01353ed851ec3140eb957485daa7c6ebf52df46860cd25ae81104a17f5",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "38437e01353ed851ec3140eb957485daa7c6ebf52df46860cd25ae81104a17f5",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/usage/TempFaceCircle.qml": {
+      "blob": "d9312b9d0a366880bb9d4907d98edeb51126dd6c",
+      "path": "src/quickshell/widgets/faces/usage/TempFaceCircle.qml",
+      "sha256": "09825774355cdc85f20d32de4f6b17f85cc4854452ec3c3a80ae999b4b932a65",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "09825774355cdc85f20d32de4f6b17f85cc4854452ec3c3a80ae999b4b932a65",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/user/UserFace.qml": {
+      "blob": "c009c2cfeb2aaf32e93abd3a17732b3fa844ed9b",
+      "path": "src/quickshell/widgets/faces/user/UserFace.qml",
+      "sha256": "0ce1d6ad04bec06bfd46ac04b139dd9a36e7097af3bd3ea310d08849ca26f0c6",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "0ce1d6ad04bec06bfd46ac04b139dd9a36e7097af3bd3ea310d08849ca26f0c6",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/visualizer/VisualizerFace.qml": {
+      "blob": "84ba694c743a24f70bd7b9abbc3958705f89d18d",
+      "path": "src/quickshell/widgets/faces/visualizer/VisualizerFace.qml",
+      "sha256": "318c3dab334a6a0c4fbdc2c3b02a56a6458ba2386a0f3bfb50d3fd08c806d83e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "318c3dab334a6a0c4fbdc2c3b02a56a6458ba2386a0f3bfb50d3fd08c806d83e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/visualizer/VisualizerFaceContinuous.qml": {
+      "blob": "0b60c01f68ed78715e200f7a5a8df8dd8a78a7d3",
+      "path": "src/quickshell/widgets/faces/visualizer/VisualizerFaceContinuous.qml",
+      "sha256": "4d2bcea62d358260744fbd37446f8e1a1221edc6b95e44533a74d16680374ca1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "4d2bcea62d358260744fbd37446f8e1a1221edc6b95e44533a74d16680374ca1",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/weather/WeatherFaceCompact.qml": {
+      "blob": "2405794e6b7e962ee1543d79b27faae7cab23ffb",
+      "path": "src/quickshell/widgets/faces/weather/WeatherFaceCompact.qml",
+      "sha256": "9138721cfe7ae540c25afb26a1f1f2997d9c3fe4228365da0d61b367e1d804d9",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "9138721cfe7ae540c25afb26a1f1f2997d9c3fe4228365da0d61b367e1d804d9",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/weather/WeatherFaceFull.qml": {
+      "blob": "4fbb7639dcacd5e50f5fd0d1e6de98c6fd4b8584",
+      "path": "src/quickshell/widgets/faces/weather/WeatherFaceFull.qml",
+      "sha256": "cb7b24dbfe8c9810b934efeb2a6fb589c5b50ea0263cfb3de5dcd14fa69bac03",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "cb7b24dbfe8c9810b934efeb2a6fb589c5b50ea0263cfb3de5dcd14fa69bac03",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/widgets/faces/weather/WeatherFaceRound.qml": {
+      "blob": "b32dd66be5dd8d7dd41398ed3770ffe540a82b83",
+      "path": "src/quickshell/widgets/faces/weather/WeatherFaceRound.qml",
+      "sha256": "cfcada8e6de99e2e026cf43ed940abd7e1ab65e0b92bfa719ef5608cfbeb26f1",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "cfcada8e6de99e2e026cf43ed940abd7e1ab65e0b92bfa719ef5608cfbeb26f1",
+      "upstream": "ilyamiro/serpantinum"
+    }
+  },
+  "schema": 1
+}
