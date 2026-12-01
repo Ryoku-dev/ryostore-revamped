@@ -54,8 +54,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "369cf48c37190c02bc3b37ce6b166598ef892c8eabd039311fa4bdd055975c04",
-      "size": 13535,
+      "sha256": "7195030a6b6ee38923d7d7f12e12555ec8fa99b51c77d017501ec325b188d375",
+      "size": 13070,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -126,8 +126,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "d3a2f501d724a79c08776a2d046b0b9bcdd1d022def7cf62cda008162d5e3a09",
-      "size": 26623,
+      "sha256": "c84cf12248526415b5c50d0a67d71c94249305e69cf816b5e26f58191dee4e33",
+      "size": 25948,
       "source": "data/keybindings.json"
     },
     {
@@ -1775,7 +1775,7 @@
       ]
     },
     "desktop": {
-      "bytes": 8777000,
+      "bytes": 8775860,
       "files": [
         "bin/gokko-icons.py",
         "data/KEYBINDINGS.md",

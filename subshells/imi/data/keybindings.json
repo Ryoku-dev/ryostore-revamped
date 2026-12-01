@@ -633,7 +633,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "717acbf4d39586c4",
-          "line": 1837,
+          "line": 1848,
           "source": "qml/GlobalStates.qml",
           "target": "recordingToolbar"
         },
@@ -641,7 +641,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "3436c3e49ffb0eae",
-          "line": 1874,
+          "line": 1885,
           "name": "recordingToolbarToggle",
           "source": "qml/GlobalStates.qml"
         },
@@ -649,7 +649,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "31bc45941f3bcd5f",
-          "line": 2021,
+          "line": 2032,
           "source": "qml/GlobalStates.qml",
           "target": "settings"
         },
@@ -657,7 +657,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "4f8683ae2aad0449",
-          "line": 2045,
+          "line": 2056,
           "source": "qml/GlobalStates.qml",
           "target": "welcome"
         },
@@ -665,7 +665,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "afa67f9976c3ccfd",
-          "line": 2062,
+          "line": 2073,
           "source": "qml/GlobalStates.qml",
           "target": "imi-osd"
         },
@@ -673,7 +673,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "f2fa7007b0127654",
-          "line": 2097,
+          "line": 2108,
           "name": "settingsToggle",
           "source": "qml/GlobalStates.qml"
         },
@@ -681,7 +681,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "93d23af65ff0b9fb",
-          "line": 2648,
+          "line": 2659,
           "source": "qml/GlobalStates.qml",
           "target": "imi-phone"
         },
@@ -689,7 +689,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "e522320e1d2f9fe1",
-          "line": 3120,
+          "line": 3131,
           "source": "qml/GlobalStates.qml",
           "target": "searchPanel"
         },
@@ -697,7 +697,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "e9a566fd75e0bcdf",
-          "line": 3251,
+          "line": 3262,
           "source": "qml/GlobalStates.qml",
           "target": "sidebarRight"
         },
@@ -705,7 +705,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "721f759ea85b171d",
-          "line": 3270,
+          "line": 3281,
           "name": "appDrawerToggle",
           "source": "qml/GlobalStates.qml"
         },
@@ -713,7 +713,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "49a8f57a223f1e2e",
-          "line": 3276,
+          "line": 3287,
           "name": "recentsToggle",
           "source": "qml/GlobalStates.qml"
         },
@@ -721,7 +721,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "94c253dd536b518a",
-          "line": 3283,
+          "line": 3294,
           "source": "qml/GlobalStates.qml",
           "target": "appDrawer"
         },
@@ -729,7 +729,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "62ba6a06e6421471",
-          "line": 3301,
+          "line": 3312,
           "source": "qml/GlobalStates.qml",
           "target": "tabletApp"
         },
@@ -737,7 +737,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "1eef4be4c33f2853",
-          "line": 3314,
+          "line": 3325,
           "source": "qml/GlobalStates.qml",
           "target": "recents"
         },
@@ -745,7 +745,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "a4fea2a0b504662e",
-          "line": 3331,
+          "line": 3342,
           "source": "qml/GlobalStates.qml",
           "target": "sidebarLeft"
         },
@@ -753,7 +753,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "b3c20b7e9a1746cf",
-          "line": 3345,
+          "line": 3356,
           "name": "sidebarRightToggle",
           "source": "qml/GlobalStates.qml"
         },
@@ -761,7 +761,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "882331028618ff96",
-          "line": 3352,
+          "line": 3363,
           "name": "sidebarRightOpen",
           "source": "qml/GlobalStates.qml"
         },
@@ -769,7 +769,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "1435f7a9ed413b75",
-          "line": 3359,
+          "line": 3370,
           "name": "sidebarRightClose",
           "source": "qml/GlobalStates.qml"
         },
@@ -777,7 +777,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "9281a59032246182",
-          "line": 3368,
+          "line": 3379,
           "name": "sidebarLeftToggle",
           "source": "qml/GlobalStates.qml"
         },
@@ -785,7 +785,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "7d90b7d20a9e1d0a",
-          "line": 3375,
+          "line": 3386,
           "name": "sidebarLeftOpen",
           "source": "qml/GlobalStates.qml"
         },
@@ -793,7 +793,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "4171a591f1eb25ad",
-          "line": 3382,
+          "line": 3393,
           "name": "sidebarLeftClose",
           "source": "qml/GlobalStates.qml"
         },
@@ -801,7 +801,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "74014a9180fb7e9f",
-          "line": 3390,
+          "line": 3401,
           "name": "workspaceNumber",
           "source": "qml/GlobalStates.qml"
         },
@@ -809,7 +809,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "240bfec6e7d3dbf0",
-          "line": 3409,
+          "line": 3420,
           "source": "qml/GlobalStates.qml",
           "target": "editMode"
         },
@@ -817,7 +817,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "c7741e770d642e93",
-          "line": 3425,
+          "line": 3436,
           "name": "editModeToggle",
           "source": "qml/GlobalStates.qml"
         },
@@ -825,13 +825,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "bde675e1099dae7e",
-          "line": 3432,
+          "line": 3443,
           "source": "qml/GlobalStates.qml",
           "target": "mediaMode"
         }
       ],
       "path": "qml/GlobalStates.qml",
-      "sha256": "1b46768b7b09da98a9adc380b3000ccc2263ef9b9a0bb929af8f6632aa285e2f"
+      "sha256": "dfb2774923db97fe3bf11e2e7a2c86ba90e835a246d8d873b45fd08c381fdf08"
     },
     {
       "inventory": [

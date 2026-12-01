@@ -24,8 +24,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
 | dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
 | dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
-| dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
-| dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
 | dynamic / unnamed | not ported | excluded | Window-local Qt Shortcut (Qt.WindowShortcut, enabled only while the Control Center is open) that opens its own search. It is never a global chord, so there is nothing to port to Ryoku&#x27;s keyboard settings. |
 | CTRL+K | not ported | excluded | Window-local Qt Shortcut (Qt.WindowShortcut, enabled only while the Control Center is open) that opens its own search. It is never a global chord, so there is nothing to port to Ryoku&#x27;s keyboard settings. |
 | dynamic / unnamed | not ported | excluded | Readiness probe the bar&#x27;s own scripts poll before dispatching; it is not an action, so it gets no chord. |
@@ -51,9 +49,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L1785 `+ &quot;max_file=${input%_input}_max; crit_file=${input%_input}_crit; [[ -r $max_file ]] &amp;&amp; { IFS= read -r v &lt; \&quot;$max_file\&quot;; [[ $v =~ ^[0-9]+$ ]] &amp;&amp; nvme_max=$((v / 1000)); }; &quot;`; keys: dynamic (6cd2d8cde99620be)
 - L1786 `+ &quot;[[ -r $crit_file ]] &amp;&amp; { IFS= read -r v &lt; \&quot;$crit_file\&quot;; [[ $v =~ ^[0-9]+$ ]] &amp;&amp; nvme_crit=$((v / 1000)); }; break; done;; &quot;`; keys: dynamic (1b304fa3fee9f6c1)
 - L1791 `+ &quot;[[ $raw =~ ^[0-9]+$ ]] &amp;&amp; { cpu=$((raw / 1000)); break; };; esac; done; fi; &quot;`; keys: dynamic (ae96b53df28899b8)
-- L2192 `+ &quot;gsr-cli -ipc \&quot;${XDG_RUNTIME_DIR:-/tmp}/ryoku-gsr.sock\&quot; status &gt;/dev/null 2&gt;&amp;1 \|\| exit 1; &quot;`; keys: dynamic (82d4f3dd705d4e0a)
-- L2193 `+ &quot;cat \&quot;${RYOKU_STATE_PATH:-$HOME/.local/state/ryoku}/recorder-status.json\&quot; 2&gt;/dev/null&quot;]`; keys: dynamic (6edf01602be6326a)
-- L3086 `+ JSON.stringify({ path: &quot;audio.boost&quot;, value: audioBoost }) + &quot;\n&quot;`; keys: dynamic (4ed59fca90aa3a87)
+- L2974 `+ JSON.stringify({ path: &quot;audio.boost&quot;, value: audioBoost }) + &quot;\n&quot;`; keys: dynamic (4ed59fca90aa3a87)
 
 ### qml/controlcenter/ControlCenter.qml
 

@@ -20,7 +20,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/components/bar/karuma/Main.qml
 
-- L95 `IpcHandler {`; keys: dynamic (d1eacee5e3336d79)
-- L747 `+ &quot;awk -F: &#x27;$1==\&quot;yes\&quot;{s=$0; sub(/^yes:[0-9]+:/,\&quot;\&quot;,s); printf \&quot;wifi\\t%s\\t%s\\n\&quot;, s, $2; f=1; exit} END{exit f?0:1}&#x27; &quot;`; keys: dynamic (6e4a0057a6fab5cc)
-- L748 `+ &quot;\|\| { nmcli -t -f TYPE,STATE dev 2&gt;/dev/null \| grep -q &#x27;^ethernet:connected&#x27; &amp;&amp; printf &#x27;ethernet\\tWired\\t100\\n&#x27;; }&quot;]`; keys: dynamic (6130577ca8b6e02e)
-- L771 `+ &quot;p=$(bt show \| awk -F&#x27;: &#x27; &#x27;/Powered:/{print $2; exit}&#x27;); [ -n \&quot;$p\&quot; ] \|\| exit 0; &quot;`; keys: dynamic (7eee908b32153f4b)
+- L96 `IpcHandler {`; keys: dynamic (5e3270921f5c1c08)
+- L735 `+ &quot;awk -F: &#x27;$1==\&quot;yes\&quot;{s=$0; sub(/^yes:[0-9]+:/,\&quot;\&quot;,s); printf \&quot;wifi\\t%s\\t%s\\n\&quot;, s, $2; f=1; exit} END{exit f?0:1}&#x27; &quot;`; keys: dynamic (b71172795e85daac)
+- L736 `+ &quot;\|\| { nmcli -t -f TYPE,STATE dev 2&gt;/dev/null \| grep -q &#x27;^ethernet:connected&#x27; &amp;&amp; printf &#x27;ethernet\\tWired\\t100\\n&#x27;; }&quot;]`; keys: dynamic (a535b4745075e156)
+- L759 `+ &quot;p=$(bt show \| awk -F&#x27;: &#x27; &#x27;/Powered:/{print $2; exit}&#x27;); [ -n \&quot;$p\&quot; ] \|\| exit 0; &quot;`; keys: dynamic (f5f6af57ed98f60a)

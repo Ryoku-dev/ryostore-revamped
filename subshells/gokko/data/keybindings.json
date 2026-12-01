@@ -245,14 +245,6 @@
     },
     {
       "chord": "",
-      "command": [],
-      "id": "local-6bbfdb12672d8c7b",
-      "reason": "Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut.",
-      "sourceId": "6bbfdb12672d8c7b",
-      "status": "excluded"
-    },
-    {
-      "chord": "",
       "command": [
         "qs",
         "-c",
@@ -626,7 +618,7 @@
         }
       ],
       "path": "qml/gokko/runtime/Runtime.qml",
-      "sha256": "8f7af16f1e65587a0275103284a1ea699cbedaa153fea114fbd55e1152a7a28c"
+      "sha256": "a42c863feaca92df69d6ad3590a8f3ba4bcb4f9f1fc8647faf70577e44f09c3e"
     },
     {
       "inventory": [
@@ -705,21 +697,14 @@
           "chord": "",
           "definition": "+ \"fail() { m=$(printf '%s\\\\n' \\\"$1\\\" | grep -iE 'fail|error|not available|timeout|rejected|canceled' | tail -n1); \"",
           "id": "775a5199a35fa8d3",
-          "line": 2642,
-          "source": "qml/macshell/MacBar.qml"
-        },
-        {
-          "chord": "",
-          "definition": "+ \"else notify-send -a macbar 'Screen Recording Failed' \\\"$(grep -v '^\\\\s*$' \\\"${XDG_RUNTIME_DIR:-/tmp}/macbar-recorder.log\\\" 2>/dev/null | tail -n 2)\\\"; fi\", \"sh\", root.recordFile]);",
-          "id": "6bbfdb12672d8c7b",
-          "line": 2951,
+          "line": 2641,
           "source": "qml/macshell/MacBar.qml"
         },
         {
           "chord": "",
           "definition": "IpcHandler {",
           "id": "1909b6d4ea3cf927",
-          "line": 3152,
+          "line": 3111,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-controlcenter"
         },
@@ -727,7 +712,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "fcd52d020ee44026",
-          "line": 3161,
+          "line": 3120,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-hardware"
         },
@@ -735,7 +720,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "49144ca487375c0b",
-          "line": 3170,
+          "line": 3129,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-spotlight"
         },
@@ -743,7 +728,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "ba54983b872c0de7",
-          "line": 3856,
+          "line": 3815,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-screenshot"
         },
@@ -751,7 +736,7 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "be135260d8545e0a",
-          "line": 4801,
+          "line": 4760,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-wallpapers"
         },
@@ -759,13 +744,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "9166e5d65072e0ff",
-          "line": 4956,
+          "line": 4915,
           "source": "qml/macshell/MacBar.qml",
           "target": "macshell-switcher"
         }
       ],
       "path": "qml/macshell/MacBar.qml",
-      "sha256": "74a0ab9cace6c9e64cdee39048d3bb882774be6e8f007e05caca51551786d02e"
+      "sha256": "8950ff57c3c9fbb538394feaf6a7a7155d40dc1632c77605ca46ce3f374734a3"
     },
     {
       "inventory": [

@@ -27,6 +27,22 @@
       "source": "README.md"
     },
     {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bc6ee5b0f66c061224de3e9180678d49db39cd2704d75cfb767cea268c0d427d",
+      "size": 2553,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c801fcb9a0f4e416ea756712df049f3dbe76997bee304cd7052fe1d65efbb7f6",
+      "size": 4665,
+      "source": "data/keybindings.json"
+    },
+    {
       "destination": "data/presets/dynamic-island-default.json",
       "install": true,
       "mode": "0644",
@@ -537,8 +553,10 @@
       ]
     },
     "desktop": {
-      "bytes": 3698703,
+      "bytes": 3705921,
       "files": [
+        "data/KEYBINDINGS.md",
+        "data/keybindings.json",
         "data/presets/dynamic-island-default.json",
         "preview.webp",
         "qml/AppIcon.qml",

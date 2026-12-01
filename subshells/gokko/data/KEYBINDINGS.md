@@ -28,7 +28,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
 | dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
 | dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
-| dynamic / unnamed | not ported | excluded | Not a shortcut: a line of a shell command string that the pattern inventory matches. This file registers no global shortcut. |
 | dynamic / unnamed | qs -c shell ipc call macshell-controlcenter toggle | ported | MacBar&#x27;s Control Center target (toggle, open, close), prefixed. Super+Escape reaches it while gokko-control-center is the selected control menu. |
 | dynamic / unnamed | qs -c shell ipc call macshell-hardware volumeUp | ported | MacBar&#x27;s hardware-key target, prefixed. No default chord: Ryoku&#x27;s own keys change volume and brightness. |
 | dynamic / unnamed | qs -c shell ipc call macshell-spotlight toggle | ported | MacBar&#x27;s Spotlight target (toggle, clipboard, emoji, apps), prefixed so it never meets another item&#x27;s. Ryoku routes Super+Space and Super+V to it while Gokko&#x27;s launcher and clipboard are selected. |
@@ -97,14 +96,13 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### qml/macshell/MacBar.qml
 
 - L177 `+ &quot;, touchpad = { natural_scroll = &quot; + b(tpNatural) + &quot;, tap_to_click = &quot; + b(tpTap) + &quot;, disable_while_typing = &quot; + b(tpDwt)`; keys: dynamic (2ea9f24516c72d9c)
-- L2642 `+ &quot;fail() { m=$(printf &#x27;%s\\n&#x27; \&quot;$1\&quot; \| grep -iE &#x27;fail\|error\|not available\|timeout\|rejected\|canceled&#x27; \| tail -n1); &quot;`; keys: dynamic (775a5199a35fa8d3)
-- L2951 `+ &quot;else notify-send -a macbar &#x27;Screen Recording Failed&#x27; \&quot;$(grep -v &#x27;^\\s*$&#x27; \&quot;${XDG_RUNTIME_DIR:-/tmp}/macbar-recorder.log\&quot; 2&gt;/dev/null \| tail -n 2)\&quot;; fi&quot;, &quot;sh&quot;, root.recordFile]);`; keys: dynamic (6bbfdb12672d8c7b)
-- L3152 `IpcHandler {`; keys: dynamic (1909b6d4ea3cf927)
-- L3161 `IpcHandler {`; keys: dynamic (fcd52d020ee44026)
-- L3170 `IpcHandler {`; keys: dynamic (49144ca487375c0b)
-- L3856 `IpcHandler {`; keys: dynamic (ba54983b872c0de7)
-- L4801 `IpcHandler {`; keys: dynamic (be135260d8545e0a)
-- L4956 `IpcHandler {`; keys: dynamic (9166e5d65072e0ff)
+- L2641 `+ &quot;fail() { m=$(printf &#x27;%s\\n&#x27; \&quot;$1\&quot; \| grep -iE &#x27;fail\|error\|not available\|timeout\|rejected\|canceled&#x27; \| tail -n1); &quot;`; keys: dynamic (775a5199a35fa8d3)
+- L3111 `IpcHandler {`; keys: dynamic (1909b6d4ea3cf927)
+- L3120 `IpcHandler {`; keys: dynamic (fcd52d020ee44026)
+- L3129 `IpcHandler {`; keys: dynamic (49144ca487375c0b)
+- L3815 `IpcHandler {`; keys: dynamic (ba54983b872c0de7)
+- L4760 `IpcHandler {`; keys: dynamic (be135260d8545e0a)
+- L4915 `IpcHandler {`; keys: dynamic (9166e5d65072e0ff)
 
 ### qml/macshell/MacDock.qml
 
