@@ -38,8 +38,8 @@ subshells/paper-desktop/
 │   ├── presets/paper-desktop-default.json
 │   └── settings/paper-desktop-settings.json
 └── qml/
-    ├── bar/Main.qml
     ├── components/
+    │   ├── bar/paper-desktop/Main.qml
     │   ├── dock/paper-desktop-dock/
     │   │   ├── Main.qml
     │   │   └── component.toml
@@ -50,10 +50,12 @@ subshells/paper-desktop/
     └── shared/LauncherBody.qml
 ```
 
-`bar/Main.qml` owns only the bar. Each folder under `components/<kind>/` is one
-contribution of that kind, named by its folder; the build finds it without an
-`item.toml` row. The dock exposes a dock surface and receives the
-screen/visibility from Ryoku. The launcher implements the controller contract.
+`components/bar/<id>/Main.qml` owns only the bar. Each other folder under
+`components/<kind>/` is one contribution of that kind, named by its folder; the
+build finds it without an `item.toml` row. Ryoku installs each part folder on
+its own, so a part keeps its own files beside its entry. The dock exposes a
+dock surface and receives the screen/visibility from Ryoku. The launcher
+implements the controller contract.
 The visual-only launcher preview reuses its body; it starts no processes and
 launches no applications. `shared/` contains only code used by more than one
 part. A component must never import a sibling's root just to reach a helper.
@@ -90,7 +92,7 @@ A bundle with full-desktop extras and independent components uses:
 ```toml
 [shell]
 entry = "qml/extras/Main.qml"
-barEntry = "qml/bar/Main.qml"
+barEntry = "qml/components/bar/paper-desktop/Main.qml"
 standaloneBar = true
 frameHost = "each"
 owns = []

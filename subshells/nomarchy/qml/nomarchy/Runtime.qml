@@ -72,7 +72,7 @@ Singleton {
     Loader {
         id: settingsLoader
         active: runtime.barActive && runtime.settingsReady && runtime.settingsOpen
-        source: runtime.qmlRoot + "/bar/Settings.qml"
+        source: runtime.qmlRoot + "/components/bar/nomarchy/Settings.qml"
     }
     Loader {
         id: library

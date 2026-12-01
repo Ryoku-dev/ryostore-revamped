@@ -23,12 +23,43 @@ qmlModules = ["org.kde.syntaxhighlighting"]
 
 [shell]
 entry = "qml/Scene.qml"
-barEntry = "qml/bar/Main.qml"
+barEntry = "qml/components/bar/imi/Main.qml"
 standaloneBar = true
 barScreenshots = ["screenshots/bar/vertical.webp", "screenshots/bar/horizontal.webp", "screenshots/bar/notification.webp"]
 frameHost = "primary"
 owns = ["notifications", "osd"]
 modules = []
+# Loaded by computed path or Directories.shellPath from code every part reaches (the
+# settings window, whose bar pages preview the island): the settings pages, the dock
+# edit menu's option pages, the dock utility tiles and panels, the island registry's
+# activity faces, the notch's on-demand pages, the OSD indicators and the Modes
+# editor's condition and action forms. qml/assets is read by name through
+# Directories.assetsPath/shellPath (icons, weather and device images, themes, the
+# icon picker's symbol list, the default banner); the About page reads
+# qml/CONTRIBUTORS.json. Directories runs bin/migrate-settings before the shell is
+# ready; qml/scripts holds the helpers shared services run through
+# Directories.scriptPath (notes, calendar, translator, privacy probe, desktop
+# shortcuts, screen-share state, image picker, AI plan usage, browser sites, world
+# clock, Outlook and Drive sync, Bluetooth agent).
+shared = [
+  "qml/settings/configs",
+  "qml/dock/settings",
+  "qml/dock/utilities/*Tile.qml",
+  "qml/dock/utilities/*Panel.qml",
+  "qml/bar/island/widgets/FloatingNotch*.qml",
+  "qml/bar/island/activities",
+  "qml/bar/island/dashboard/IslandDashboard.qml",
+  "qml/extras/topLayer/osd/indicators",
+  "qml/extras/sidebarPolicies/phone/PhoneScrcpyPage.qml",
+  "qml/extras/sidebarPolicies/phone/PhoneMicPage.qml",
+  "qml/extras/sidebarPolicies/phone/PhoneWebcamPage.qml",
+  "qml/assets",
+  "qml/CONTRIBUTORS.json",
+  "bin/migrate-settings",
+  "qml/scripts",
+  "qml/dock/services/jobview_monitor.py",
+  "qml/extras/modes/forms",
+]
 
 [shell.settings]
 ipc = "imi"
@@ -38,7 +69,7 @@ args = []
 [[provides.dock]]
 id = "ii"
 name = "Imi"
-entry = "qml/dock/Main.qml"
+entry = "qml/components/dock/ii/Main.qml"
 options = "qml/dock/settings/Options.qml"
 screenshots = ["screenshots/dock/desktop.webp", "screenshots/dock/app-menu.webp", "screenshots/dock/islands.webp"]
 

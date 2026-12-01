@@ -90,13 +90,19 @@
     "data/settings/end-4-pc-settings.json": {
       "class": "ryoku-only"
     },
-    "qml/bar/Main.qml": {
+    "qml/components/bar/end-4-pc/Main.qml": {
       "class": "ryoku-only"
     },
     "qml/components/clipboard/end-4-pc-clipboard/Main.qml": {
       "class": "ryoku-only"
     },
     "qml/components/clipboard/end-4-pc-clipboard/component.toml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/desktopWidgets/end-4-pc/Widget.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/desktopWidgets/end-4-pc/roster.json": {
       "class": "ryoku-only"
     },
     "qml/components/dock/end-4-pc-dock/Main.qml": {
@@ -157,12 +163,6 @@
       "class": "ryoku-only"
     },
     "qml/components/wallpaperPicker/end-4-pc-wallpaperselector/component.toml": {
-      "class": "ryoku-only"
-    },
-    "qml/desktop/Widget.qml": {
-      "class": "ryoku-only"
-    },
-    "qml/desktop/roster.json": {
       "class": "ryoku-only"
     },
     "qml/end4pc/GlobalStates.qml": {

@@ -271,7 +271,7 @@
     "ryoku/ui/Singletons/Tokens.qml": "2882ca17c3ea9d28a55badc904849148821e3e47cc2c495c27ef7ac3dc2a5428"
   },
   "sourceSha256": {
-    "qml/bar/Main.qml": "6c4249b3c5a60f9b1658d8f5c300afca0a6f99436a88267c77f109dea7a80608",
+    "qml/components/bar/orbit/Main.qml": "6c4249b3c5a60f9b1658d8f5c300afca0a6f99436a88267c77f109dea7a80608",
     "qml/components/OrbitEqualizer.qml": "77ecd85d65ed09bceafad60a3c8446df1a41ebaa97cdf68cb9e7bbbd7edbd8b1",
     "qml/components/OrbitIconButton.qml": "8e930659e9b3f64a6302b67d5491005966b0be0bbaeeacb869c94ba85d5154a0",
     "qml/components/OrbitMetric.qml": "273de7b031abe8ee5ec00ae5fce0ddc673cef55fafea467b1c59617113dfb29f",

@@ -84,15 +84,15 @@
       "reason": "Complete-subshell extras: the reversible icon-theme activation."
     },
     {
-      "target": "qml/bar/**",
+      "target": "qml/components/bar/gokko/**",
       "reason": "Bar entry: counts the bar in; MacBar draws it."
     },
     {
-      "target": "qml/dock/**",
+      "target": "qml/components/dock/gokko-dock/**",
       "reason": "Dock contract entry over MacDock."
     },
     {
-      "target": "qml/launcher/**",
+      "target": "qml/components/launcher/gokko-spotlight/**",
       "reason": "Launcher controller over MacBar's Spotlight, and its Hub preview."
     },
     {
@@ -100,7 +100,7 @@
       "reason": "Controller and surface entries for the clipboard, Control Center, wallpaper picker, switcher, OSD and MacLock's lock screen."
     },
     {
-      "target": "qml/widgets/**",
+      "target": "qml/components/desktopWidgets/gokko-widgets/**",
       "reason": "Desktop widget entry around upstream's WidgetVisual, and its derived roster."
     },
     {

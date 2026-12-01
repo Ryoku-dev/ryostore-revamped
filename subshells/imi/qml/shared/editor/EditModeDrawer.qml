@@ -75,8 +75,6 @@ Item {
             return page === "appearance" || page.startsWith("component:");
         if (section === "dock")
             return page === "appearance" || page === "widgets" || page.startsWith("apps:");
-        if (section === "style")
-            return page === "colours";
         return false;
     }
 
@@ -367,8 +365,6 @@ Item {
                 return PanelFamily.touchFirst ? Translation.tr("Taskbar") : Translation.tr("Dock");
             return Translation.tr("Style");
         }
-        if (root.page === "colours")
-            return Translation.tr("Colour scheme");
         if (root.page.startsWith("apps:"))
             return root.dockGroupByKey(root.page.substring(5))?.title ?? Translation.tr("Apps");
         if (root.page.startsWith("component:"))
@@ -672,7 +668,7 @@ Item {
                         if (root.searching)
                             return root.section === "bar" ? barListPage : dockAppListPage;
                         if (root.section === "style")
-                            return root.page === "colours" ? colourPage : stylePage;
+                            return stylePage;
                         if (root.section === "bar") {
                             if (root.page === "appearance")
                                 return barAppearancePage;
@@ -1020,20 +1016,11 @@ Item {
         EditDockWidgetsPage {}
     }
 
-    // The Style catalogue: presets, the theme and the palette, with the swatch
-    // grid a page down.
+    // The Style catalogue: the theme, a way to Ryoku's colours and the
+    // wallpapers.
     Component {
         id: stylePage
-        EditStylePage {
-            onOpenPageRequested: page => root.openPage(page)
-            onFieldFocusRequested: field => root.requestFieldFocus(field)
-            onFieldFocusReleased: root.releaseFieldFocus()
-        }
-    }
-
-    Component {
-        id: colourPage
-        EditColourPage {}
+        EditStylePage {}
     }
 
     // The drag ghost: the row's name carried under the pointer, parented

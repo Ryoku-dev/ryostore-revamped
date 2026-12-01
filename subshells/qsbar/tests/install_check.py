@@ -88,7 +88,7 @@ def main():
     row = record()
     assert row["inUse"] and row["prepared"] and row["standaloneBar"]
     unpacked = Path(row["dir"])
-    assert Path(row["entry"]) == unpacked / "qml/bar/Main.qml"
+    assert Path(row["entry"]) == unpacked / "qml/components/bar/qsbar/Main.qml"
     assert not row.get("subshellEntry") and not row.get("preset") and not row.get("owns")
     assert json.loads(shell.read_text()) == selected and json.loads(launcher.read_text()) == launch
     for file in manifest["files"]:

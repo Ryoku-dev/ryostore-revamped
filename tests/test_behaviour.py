@@ -145,7 +145,7 @@ class GateTests(unittest.TestCase):
         self.item = scaffold(self.root, "hypr-bar")
         self.toml = self.item / "item.toml"
         self.toml.write_text(self.toml.read_text().replace('listed = false\n', ''))
-        self.scene = self.item / "qml/bar/Main.qml"
+        self.scene = self.item / "qml/components/bar/hypr-bar/Main.qml"
         self.scene.write_text(self.scene.read_text().replace(
             'color: "transparent"', 'color: "transparent"\n    Process { id: probe; command: ["hyprctl", "-j", "monitors"] }', 1))
         write_measurement(self.root, "hypr-bar", "0.1.0")
@@ -159,10 +159,10 @@ class GateTests(unittest.TestCase):
         path.write_text(json.dumps({"schema": 1, "entries": list(entries)}), encoding="utf-8")
 
     def entry(self, **fields: str) -> dict:
-        return {"item": "subshells/hypr-bar", "check": "compositor", "file": "qml/bar/Main.qml", "key": "hyprland", "reason": "Gated on the provider."} | fields
+        return {"item": "subshells/hypr-bar", "check": "compositor", "file": "qml/components/bar/hypr-bar/Main.qml", "key": "hyprland", "reason": "Gated on the provider."} | fields
 
     def test_undeclared_compositor_call_fails_with_the_fix(self) -> None:
-        with self.assertRaisesRegex(CatalogueError, r"subshells/hypr-bar/qml/bar/Main.qml:\d+: calls hyprland directly \(hyprctl\); declare requires.windowManager = \"hyprland\""):
+        with self.assertRaisesRegex(CatalogueError, r"subshells/hypr-bar/qml/components/bar/hypr-bar/Main.qml:\d+: calls hyprland directly \(hyprctl\); declare requires.windowManager = \"hyprland\""):
             generate_category(self.root, "subshells")
 
     def test_declared_window_manager_passes_and_reaches_the_registry(self) -> None:
@@ -180,7 +180,7 @@ class GateTests(unittest.TestCase):
         build(self.root, [], check=False)
         self.assertEqual(build(self.root, [], check=True), [])
         self.allow(self.entry(), self.entry(check="timer", key="Timer@1", reason="Clock."))
-        with self.assertRaisesRegex(CatalogueError, "entry subshells/hypr-bar timer qml/bar/Main.qml Timer@1 matches nothing; remove it"):
+        with self.assertRaisesRegex(CatalogueError, "entry subshells/hypr-bar timer qml/components/bar/hypr-bar/Main.qml Timer@1 matches nothing; remove it"):
             generate_category(self.root, "subshells")
         self.allow(self.entry(), self.entry(item="subshells/gone"))
         with self.assertRaisesRegex(CatalogueError, "names 'subshells/gone', which is not a subshell"):
@@ -293,7 +293,7 @@ class PartGateTests(unittest.TestCase):
             generate_category(self.root, "subshells")
         component = self.item / self.DOCK / "component.toml"
         component.write_text(component.read_text().replace("qml/nothing/*.qml", "qml/components"))
-        with self.assertRaisesRegex(CatalogueError, r"'qml/components' matches qml/components/launcher/parts-launcher/\w+.qml, which a part without this gate loads"):
+        with self.assertRaisesRegex(CatalogueError, r"'qml/components' matches qml/components/\w+/parts(-\w+)?/\w+.qml, which a part without this gate loads"):
             generate_category(self.root, "subshells")
 
     def test_item_level_window_manager_excludes_part_gates(self) -> None:
@@ -304,15 +304,15 @@ class PartGateTests(unittest.TestCase):
 
     def test_bar_gate_covers_the_bar_and_full_desktop(self) -> None:
         self.gate_dock(f'windowManager = "hyprland"\npaths = ["{self.DOCK}", "qml/hypr"]\n')
-        self.call_hyprland(self.item / "qml/bar/Main.qml")
-        with self.assertRaisesRegex(CatalogueError, "qml/bar/Main.qml:\\d+: calls hyprland directly"):
+        self.call_hyprland(self.item / "qml/components/bar/parts/Main.qml")
+        with self.assertRaisesRegex(CatalogueError, "qml/components/bar/parts/Main.qml:\\d+: calls hyprland directly"):
             generate_category(self.root, "subshells")
-        self.shell('barPaths = ["qml/bar"]\n')
+        self.shell('barPaths = ["qml/components/bar/parts"]\n')
         with self.assertRaisesRegex(CatalogueError, "shell.barPaths: needs barWindowManager"):
             generate_category(self.root, "subshells")
         self.shell('barWindowManager = "hyprland"\n')
         manifest, registry = self.built()
-        self.assertEqual((manifest["shell"]["barWindowManager"], manifest["shell"]["barPaths"]), ("hyprland", ["qml/bar"]))
+        self.assertEqual((manifest["shell"]["barWindowManager"], manifest["shell"]["barPaths"]), ("hyprland", ["qml/components/bar/parts"]))
         self.assertNotIn("windowManager", registry)
 
     def test_shared_compositor_paths_need_a_gated_part(self) -> None:

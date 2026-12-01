@@ -78,7 +78,8 @@ def main():
             (cache / "ryogami/wallpaper/index.json").write_text(json.dumps({str(i): {"path":str(path), "name":path.stem, "type":"static", "thumb":str(path), "thumb_sm":str(path)} for i, path in enumerate(dict.fromkeys(wallpapers))}))
             source = Path(__file__).with_name("capture.qml").read_text().replace('import "../qml/services" as Services', 'import "file://' + str(item / "qml/services") + '" as Services')
             entries = ["extras", "bar", "launcher"] if mode == "subshell" else [mode]
-            source = source.replace("// CREATE_ENTRIES", "\n".join('create(' + json.dumps(str(item / "qml" / ("Scene.qml" if name == "extras" else name + "/Main.qml"))) + ', ' + json.dumps(name) + ');' for name in entries))
+            paths = {"extras": "Scene.qml", "bar": "components/bar/tansu/Main.qml", "launcher": "components/launcher/tansu-phone/Main.qml"}
+            source = source.replace("// CREATE_ENTRIES", "\n".join('create(' + json.dumps(str(item / "qml" / paths[name])) + ', ' + json.dumps(name) + ');' for name in entries))
             qml = case / "shell.qml"
             qml.write_text(source)
             log = case / "qs.log"

@@ -19,7 +19,7 @@ That keeps Chroma a bar style rather than a second shell embedded inside Ryoku.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the signal strip. `qml/components/` contains its palette mapping, workspace strip, media module, status cluster, clock and utility buttons. It has no separate launcher, dock, full-desktop extras or settings window.
+`qml/components/bar/chroma/Main.qml` owns the signal strip. `qml/components/` contains its palette mapping, workspace strip, media module, status cluster, clock and utility buttons. It has no separate launcher, dock, full-desktop extras or settings window.
 
 Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
 selected launcher through `ShellState`; this item never creates a sibling dock

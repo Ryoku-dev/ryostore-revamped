@@ -691,10 +691,10 @@
       "class": "identical",
       "upstream": "assets/sound/polite-warning-tone.wav"
     },
-    "qml/bar/Main.qml": {
+    "qml/components/bar/oxta/Main.qml": {
       "class": "adapter"
     },
-    "qml/bar/qmldir": {
+    "qml/components/bar/oxta/qmldir": {
       "class": "adapter"
     },
     "qml/components/clipboard/oxta-clipboard/Main.qml": {

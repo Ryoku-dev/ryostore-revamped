@@ -119,7 +119,7 @@ def path_matches(pattern: str, relative: str) -> bool:
     return any(regex.fullmatch("/".join(parts[:end])) for end in range(1, len(parts) + 1))
 
 
-_C_TOKENS = re.compile(
+C_TOKENS = re.compile(
     r"(?P<line>//[^\n]*)"
     r"|(?P<block>/\*.*?(?:\*/|\Z))"
     r"|(?P<string>\"(?:\\.|[^\"\\\n])*\"?|'(?:\\.|[^'\\\n])*'?|`(?:\\.|[^`\\])*`?)"
@@ -140,7 +140,7 @@ def _mask_c_like(text: str) -> tuple[str, str]:
     code: list[str] = []
     masked: list[str] = []
     position = 0
-    for match in _C_TOKENS.finditer(text):
+    for match in C_TOKENS.finditer(text):
         start, end = match.span()
         between = text[position:start]
         code.append(between)

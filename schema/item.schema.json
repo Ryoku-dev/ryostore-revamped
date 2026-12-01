@@ -170,6 +170,22 @@
           "$ref": "#/$defs/gatePaths",
           "description": "Files both gated and ungated parts load whose calls of a gated compositor degrade to no-ops elsewhere; the compositor lint allows calls of every compositor a part is gated on in them. Needs a gated row or barWindowManager. Build-time only."
         },
+        "barInclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "Files the bar part needs that its entry's closure cannot see (a path the bar computes). Build-time only: the manifest carries the resulting parts."
+        },
+        "shared": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "Files every part needs (fonts, sounds, icons used across parts); they go to core, which installs with any part. Build-time only."
+        },
+        "desktopOnly": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "Files only the full desktop loads, such as settings pages a registry names; a part's string literals and computed paths are not taken to reach them. Build-time only."
+        },
+        "barExclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "Files the bar's code names in string literals but never loads; the bar part's literals and computed paths are not taken to reach them. Build-time only."
+        },
         "subshellOwns": {
           "type": "array",
           "uniqueItems": true,
@@ -460,6 +476,15 @@
         "pattern": "^(?:qml|bin)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
       }
     },
+    "partGlobs": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/, bin/ or data/ (`*` and `?` within a segment, `**` across segments); a glob naming a folder covers every file under it. Each must match a file.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin|data)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
+    },
     "partGate": {
       "description": "Shared by every contribution row: windowManager limits only this part to one compositor (it is unavailable and never loads elsewhere); paths names the files only this part reaches. Never with requires.windowManager.",
       "dependentRequired": {
@@ -533,6 +558,14 @@
         },
         "paths": {
           "$ref": "#/$defs/gatePaths"
+        },
+        "include": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part needs that its closure cannot see"
+        },
+        "exclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part's code names but never loads"
         }
       },
       "$ref": "#/$defs/partGate"
@@ -571,6 +604,14 @@
         },
         "paths": {
           "$ref": "#/$defs/gatePaths"
+        },
+        "include": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part needs that its closure cannot see"
+        },
+        "exclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part's code names but never loads"
         }
       },
       "$ref": "#/$defs/partGate"
@@ -614,6 +655,14 @@
         },
         "paths": {
           "$ref": "#/$defs/gatePaths"
+        },
+        "include": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part needs that its closure cannot see"
+        },
+        "exclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part's code names but never loads"
         }
       },
       "$ref": "#/$defs/partGate"

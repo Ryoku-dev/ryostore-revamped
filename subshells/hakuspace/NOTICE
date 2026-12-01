@@ -6,7 +6,7 @@ The upstream LICENSE is kept unchanged in LICENSE.
 
 qml/hakuspace/ holds the upstream Hikai Quickshell files, copied verbatim except
 where adapters/ (Ryoku seams onto Ryoku services) replace a file and the
-call-site patches data/upstream/integration.json records. qml/bar/,
+call-site patches data/upstream/integration.json records. qml/components/bar/hakuspace/,
 qml/components/ and adapters/ are Ryoku Team work under the same MIT terms.
 The accent colour schemes in data/colorschemes/ are derived from upstream's
 config/UiCatalog.js and config/Design.qml.

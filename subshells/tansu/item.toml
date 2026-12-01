@@ -18,13 +18,19 @@ downloadPauseReason = "Tansu 3 re-adopts SekaiPop's current release with every p
 
 [shell]
 entry = "qml/Scene.qml"
-barEntry = "qml/bar/Main.qml"
+barEntry = "qml/components/bar/tansu/Main.qml"
 barScreenshots = ["screenshots/bar/desktop-detail.webp", "screenshots/bar/calendar-detail.webp", "screenshots/bar/resources-detail.webp", "screenshots/bar/desktop.webp", "screenshots/bar/calendar.webp", "screenshots/bar/resources.webp"]
 standaloneBar = true
 subshellOwns = ["notifications"]
 frameHost = "each"
 owns = []
 modules = []
+# Loads the part build cannot follow (paths built by Directories.script/asset and
+# MaterialIcon's computed icon names). Every part compiles the item's services
+# folder, whose services run the scripts under qml/scripts, so those go with
+# every part.
+shared = ["qml/scripts"]
+barInclude = ["qml/assets/icons"]
 
 [shell.settings]
 ipc = "tansu"
@@ -41,8 +47,9 @@ id = "tansu-phone"
 name = "Tansu Phone"
 screenshots = ["screenshots/launcher/applications.webp", "screenshots/launcher/search.webp", "screenshots/launcher/no-matches.webp", "screenshots/launcher/applications-detail.webp", "screenshots/launcher/search-detail.webp", "screenshots/launcher/no-matches-detail.webp"]
 description = "Tansu's phone-shaped application drawer with search and keyboard navigation."
-entry = "qml/launcher/Main.qml"
-preview = "qml/launcher/Preview.qml"
+entry = "qml/components/launcher/tansu-phone/Main.qml"
+preview = "qml/components/launcher/tansu-phone/Preview.qml"
+include = ["qml/assets/icons", "qml/assets/images/lcd-mesh.png", "qml/assets/images/phone-shadow.png"]
 
 [[provides.preset]]
 id = "tansu-default"
@@ -65,5 +72,7 @@ file = "data/colorschemes/tansu-monochrome.json"
 id = "tansu-widgets"
 name = "Tansu Widgets"
 description = "SekaiPop's desktop widgets as faces: clock, to-do, sticky notes, image, weather, calendar, user card, palette, lyrics and visualizer."
-roster = "data/widgets/tansu-roster.json"
+roster = "qml/components/desktopWidgets/tansu-widgets/roster.json"
 widget = "qml/components/desktopWidgets/tansu-widgets/Widget.qml"
+# The visualizer face picks its shader by style.
+include = ["qml/assets/icons", "qml/shaders/visualizer/*.qsb"]

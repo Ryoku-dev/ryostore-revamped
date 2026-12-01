@@ -40,7 +40,8 @@ def main():
             (config / "shell.json").write_text(json.dumps({"subshell":"python" if "full" in MODES[mode] else "", "barStyle":"python" if "bar" in MODES[mode] else "orpheus", "dock":{"enabled":True,"design":"python","autohide":False,"pinned":["firefox","kitty"]}, "python":{"general":{"quickactions":True},"bar":{"left":["left","workspaces"],"center":["timedate"],"right":["wifi","vol","bat"]}}}))
             qml = Path(env["XDG_CONFIG_HOME"]) / "quickshell/shell/shell.qml"
             qml.parent.mkdir(parents=True)
-            creates = "\n".join(f'create("{item}/qml/{"Scene.qml" if name == "full" else "dock/Main.qml" if name.startswith("dock") else name + "/Main.qml"}", "{name}");' for name in MODES[mode])
+            entries = {"full": "Scene.qml", "bar": "components/bar/python/Main.qml", "launcher": "components/launcher/python/Main.qml"}
+            creates = "\n".join(f'create("{item}/qml/{"components/dock/python/Main.qml" if name.startswith("dock") else entries[name]}", "{name}");' for name in MODES[mode])
             source = Path(__file__).with_name("runtime.qml").read_text().replace('import "../qml" as Python', f'import "file://{item / "qml"}" as Python').replace("// CREATE_ENTRIES", creates)
             qml.write_text(source)
             log = case / "qs.log"

@@ -24,18 +24,18 @@ RippleButton {
                 if (darkPath && darkPath !== "") {
                     Wallpapers.apply(darkPath, true);
                 } else {
-                    Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode dark --noswitch`]);
+                    MaterialThemeLoader.openStyleSettings();
                 }
             } else {
                 const lightPath = Config.options.background.lightModeWallpaperPath;
                 if (lightPath && lightPath !== "") {
                     Wallpapers.applyLightModeWallpaper(lightPath);
                 } else {
-                    Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode light --noswitch`]);
+                    MaterialThemeLoader.openStyleSettings();
                 }
             }
         } else {
-            Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode ${dark ? "dark" : "light"} --noswitch`]);
+            MaterialThemeLoader.openStyleSettings();
         }
     }
     contentItem: Item {

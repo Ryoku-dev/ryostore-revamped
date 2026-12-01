@@ -51,6 +51,24 @@
         "type": "string",
         "pattern": "^(?:qml|bin)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
       }
+    },
+    "include": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/, bin/ or data/ for files this part needs that its closure cannot see (a path it computes). Each must match a file.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin|data)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
+    },
+    "exclude": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/, bin/ or data/ for files this part's code names in string literals but never loads (pages a registry lists for a window this part never opens). Each must match a file.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin|data)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
     }
   },
   "dependentRequired": {

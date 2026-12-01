@@ -14,6 +14,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ## Upstream definitions
 
-### qml/bar/Main.qml
+### qml/components/bar/lumania/Main.qml
 
 - L52 `sourceComponent: IpcHandler {`; keys: dynamic (6950d4d25f58582f)

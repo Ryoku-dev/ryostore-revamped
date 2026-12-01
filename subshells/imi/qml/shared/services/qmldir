@@ -84,7 +84,6 @@ singleton HyprlandRules 1.0 HyprlandRules.qml
 singleton HyprlandSettings 1.0 HyprlandSettings.qml
 singleton HyprlandXkb 1.0 HyprlandXkb.qml
 singleton Hyprsunset 1.0 Hyprsunset.qml
-singleton IconThemes 1.0 IconThemes.qml
 singleton Idle 1.0 Idle.qml
 singleton IiIconPack 1.0 IiIconPack.qml
 singleton KdeConnectService 1.0 KdeConnectService.qml
@@ -116,7 +115,6 @@ singleton NetworkSpeed 1.0 NetworkSpeed.qml
 singleton NetworkState 1.0 NetworkState.qml
 singleton NotesService 1.0 NotesService.qml
 singleton Notifications 1.0 Notifications.qml
-singleton OskAutoShow 1.0 OskAutoShow.qml
 singleton OutlookCalendarImport 1.0 OutlookCalendarImport.qml
 singleton OutlookIcsImport 1.0 OutlookIcsImport.qml
 singleton OutlookService 1.0 OutlookService.qml
@@ -131,8 +129,6 @@ singleton PhoneMirrorService 1.0 PhoneMirrorService.qml
 singleton PhoneScrcpyService 1.0 PhoneScrcpyService.qml
 singleton PolkitService 1.0 PolkitService.qml
 singleton PortWatcher 1.0 PortWatcher.qml
-singleton PresetStore 1.0 PresetStore.qml
-singleton PresetTransition 1.0 PresetTransition.qml
 singleton Privacy 1.0 Privacy.qml
 singleton ProgressService 1.0 ProgressService.qml
 singleton QuickToggleRegistry 1.0 QuickToggleRegistry.qml
@@ -185,7 +181,6 @@ singleton WidgetColorScheme 1.0 WidgetColorScheme.qml
 singleton WidgetExtensionManager 1.0 WidgetExtensionManager.qml
 singleton WidgetPhotoPicker 1.0 WidgetPhotoPicker.qml
 singleton WindowSwitcher 1.0 WindowSwitcher.qml
-singleton WorkspaceArranger 1.0 WorkspaceArranger.qml
 singleton WorkspaceProfileService 1.0 WorkspaceProfileService.qml
 singleton WorldClockService 1.0 WorldClockService.qml
 singleton XdgDesktopPortal 1.0 XdgDesktopPortal.qml

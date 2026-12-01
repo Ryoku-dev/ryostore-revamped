@@ -13,6 +13,16 @@ Item {
     required property var modelData
     readonly property bool primary: Ryoku.Screens.uniqueByName(Quickshell.screens)[0]?.name === modelData?.name
 
-    Component.onCompleted: if (root.primary) Panels.acquire("extras")
+    Component.onCompleted: if (root.primary) Panels.acquire("extras", {
+        sidebarLeft: Qt.resolvedUrl("../end4pc/modules/ii/sidebarLeft/SidebarLeft.qml"),
+        mediaControls: Qt.resolvedUrl("../end4pc/modules/ii/mediaControls/MediaControls.qml"),
+        onScreenKeyboard: Qt.resolvedUrl("../end4pc/modules/ii/onScreenKeyboard/OnScreenKeyboard.qml"),
+        overlay: Qt.resolvedUrl("../end4pc/modules/ii/overlay/Overlay.qml"),
+        screenCorners: Qt.resolvedUrl("../end4pc/modules/ii/screenCorners/ScreenCorners.qml"),
+        settings: Qt.resolvedUrl("../end4pc/modules/ii/settings/Settings.qml"),
+        desktopMenu: Qt.resolvedUrl("../end4pc/modules/ii/desktopMenu/DesktopMenu.qml"),
+        dropShelf: Qt.resolvedUrl("../end4pc/modules/ii/dropover/DropShelfPanel.qml"),
+        frame: Qt.resolvedUrl("../end4pc/modules/ii/frame/ScreenFrame.qml")
+    })
     Component.onDestruction: if (root.primary) Panels.release("extras")
 }

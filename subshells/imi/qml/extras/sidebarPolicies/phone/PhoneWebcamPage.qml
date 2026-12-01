@@ -173,38 +173,6 @@ ContentPage {
             : !KdeConnectService.activeReachable
                 ? Translation.tr("No reachable KDE Connect device. Pair a device to use its camera.")
                 : Translation.tr("Camera error: %1").arg(PhoneCameraService.lastError)
-
-        // Inline install button (only when unavailable)
-        RippleButton {
-            visible: !PhoneCameraService.available
-            Layout.alignment: Qt.AlignRight
-            Layout.preferredHeight: 32
-            buttonRadius: Appearance.rounding.full
-            colBackground: Appearance.colors.colPrimaryContainer
-            colBackgroundHover: Appearance.colors.colPrimaryContainerHover
-            contentItem: RowLayout {
-                spacing: 6
-                MaterialSymbol {
-                    Layout.alignment: Qt.AlignVCenter
-                    text: "download"
-                    iconSize: 16
-                    color: Appearance.colors.colOnPrimaryContainer
-                }
-                StyledText {
-                    Layout.alignment: Qt.AlignVCenter
-                    text: Translation.tr("Install")
-                    font.pixelSize: Appearance.font.pixelSize.small
-                    font.weight: Font.DemiBold
-                    color: Appearance.colors.colOnPrimaryContainer
-                }
-            }
-            onClicked: {
-                const terminal = (Config.options.apps && Config.options.apps.terminal) || "kitty -1"
-                const scriptPath = Directories.scriptPath + "/phone/install_droidcam.sh"
-                Quickshell.execDetached(["bash", "-c",
-                    terminal + " -e bash " + scriptPath + " &"])
-            }
-        }
     }
 
     // ─── Status hero (big primary toggle) ──────────────────

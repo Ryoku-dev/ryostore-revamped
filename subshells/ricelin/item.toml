@@ -20,7 +20,7 @@ screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/
 [shell]
 standaloneBar = true
 barScreenshots = ["screenshots/bar.webp", "screenshots/expanded.webp", "screenshots/calendar.webp", "screenshots/settings.webp"]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/ricelin/Main.qml"
 frameHost = "each"
 owns = []
 modules = []
@@ -34,8 +34,8 @@ args = [""]
 screenshots = ["screenshots/launcher.webp", "screenshots/launcher-search.webp"]
 id = "ricelin"
 name = "Ricelin Search"
-entry = "qml/launcher/Main.qml"
-preview = "qml/launcher/Preview.qml"
+entry = "qml/components/launcher/ricelin/Main.qml"
+preview = "qml/components/launcher/ricelin/Preview.qml"
 
 # The clipboard, wallpaper strip, power, keybinds, flash and toast parts are
 # found from their folders under qml/components/.

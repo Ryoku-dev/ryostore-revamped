@@ -39,7 +39,7 @@ class ComponentContract(unittest.TestCase):
 
     def test_entries_exist_and_the_bar_stands_alone(self):
         shell = self.item["shell"]
-        self.assertEqual(shell["barEntry"], "qml/bar/Main.qml")
+        self.assertEqual(shell["barEntry"], "qml/components/bar/tansu/Main.qml")
         self.assertNotEqual(shell["entry"], shell["barEntry"])
         self.assertTrue(shell["standaloneBar"])
         self.assertEqual(shell["subshellOwns"], ["notifications"])
@@ -60,7 +60,7 @@ class ComponentContract(unittest.TestCase):
             self.assertIn("readonly property bool shown", text, kind)
             for function in ("show(mon)", "hide()", "toggle(mon)", "stateDump()"):
                 self.assertIn("function " + function, text, f"{kind} {function}")
-        launcher = (QML / "launcher/Main.qml").read_text()
+        launcher = (QML / "components/launcher/tansu-phone/Main.qml").read_text()
         for function in ("show(mon)", "hide()", "toggle(mon)", "stateDump()"):
             self.assertIn("function " + function, launcher)
 
@@ -91,8 +91,8 @@ class ComponentContract(unittest.TestCase):
             self.assertNotRegex(code(path), r"\bhyprctl\b|^\s*import\s+Quickshell\.Hyprland\b|NIRI_SOCKET|systemctl", path)
 
     def test_component_imports_do_not_reach_sibling_entries(self):
-        bar = (QML / "bar/Main.qml").read_text()
-        launcher = (QML / "launcher/Main.qml").read_text()
+        bar = (QML / "components/bar/tansu/Main.qml").read_text()
+        launcher = (QML / "components/launcher/tansu-phone/Main.qml").read_text()
         self.assertNotIn("QuickPanel {", bar)
         self.assertNotIn("LauncherFace {", bar)
         self.assertNotIn("QuickPanel {", launcher)

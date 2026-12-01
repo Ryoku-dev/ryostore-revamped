@@ -2,3 +2,6 @@
 name = "end-4-PC notifications"
 description = "end-4-PC's notification popups: grouped Material cards with the app icon, actions and swipe to dismiss."
 screenshots = []
+
+# Only the overview's search reads the icon-name index (MaterialSymbolsSearch.qml).
+exclude = ["qml/end4pc/assets/material_symbols_rounded.json"]

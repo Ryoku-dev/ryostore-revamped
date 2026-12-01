@@ -10,7 +10,7 @@ The bundled preview is a desktop screenshot of Orbit in use.
 License: GPL-3.0-only
 
 2026-11-29 Hyperion v2 migration
-`qml/bar/Main.qml` owns the trajectory bar and system popouts. `qml/components/` contains reusable visual primitives and `qml/popouts/` the bar-attached media, network, Bluetooth, audio and battery surfaces. These popouts are not independent desktop components.
+`qml/components/bar/orbit/Main.qml` owns the trajectory bar and system popouts. `qml/components/` contains reusable visual primitives and `qml/popouts/` the bar-attached media, network, Bluetooth, audio and battery surfaces. These popouts are not independent desktop components.
 Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
 route to the platform selection. Existing source licences and credits are kept.
 Native media and runtime provenance: screenshots/capture.json.

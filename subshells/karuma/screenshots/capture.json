@@ -320,7 +320,7 @@
     "qml/assets/ink/charcoal.png": "9ad1391a0c42723b846c2f1d4ef038b96e75a773abd593b348b6bb7a2b6d07a6",
     "qml/assets/ink/cinnabar.png": "6be39c2386c84dba9d2851b66df91e119c0197c881367044e5ecade110486f6f",
     "qml/assets/ink/ivory.png": "565c69f502a3156c7b4f7fc88e7f4488998ae2e7385405dbdda59ef40882f201",
-    "qml/bar/Main.qml": "4870cf539602bc6da2634e3d33f6d339ec555643e289c3c690f2ab2586a470ed",
+    "qml/components/bar/karuma/Main.qml": "4870cf539602bc6da2634e3d33f6d339ec555643e289c3c690f2ab2586a470ed",
     "qml/qmldir": "18000137fd0c58bf840fd172c2bfe3d1d333d555f4d04d1c3a298c7faea2d679"
   },
   "passed": true,

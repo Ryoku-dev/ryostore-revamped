@@ -14,7 +14,7 @@ screenshots = []
 listed = false
 
 [shell]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/example-subshell/Main.qml"
 standaloneBar = true
 frameHost = "each"
 owns = []

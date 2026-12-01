@@ -1651,25 +1651,19 @@ function jsEvalMath(expr) {
         {
             action: "accentcolor",
             execute: args => {
-                Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--noswitch", "--color", ...(args != '' ? [`${args}`] : [])]);
+                MaterialThemeLoader.openStyleSettings();
             }
         },
         {
             action: "dark",
             execute: () => {
-                Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "dark", "--noswitch"]);
-            }
-        },
-        {
-            action: "konachanwallpaper",
-            execute: () => {
-                Quickshell.execDetached([Directories.shellPath("scripts/colors/random/random_konachan_wall.sh")]);
+                MaterialThemeLoader.openStyleSettings();
             }
         },
         {
             action: "light",
             execute: () => {
-                Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "light", "--noswitch"]);
+                MaterialThemeLoader.openStyleSettings();
             }
         },
         {
@@ -1708,17 +1702,6 @@ function jsEvalMath(expr) {
             action: "wipeclipboard",
             execute: () => {
                 Cliphist.wipe();
-            }
-        },
-        {
-            action: "genius",
-            execute: args => {
-                if (!args || args.trim().length === 0) {
-                    Quickshell.execDetached(["notify-send", "Genius API", Translation.tr("Usage: /genius YOUR_API_KEY"), "-a", "Shell"]);
-                    return;
-                }
-                KeyringStorage.setNestedField(["apiKeys", "genius"], args.trim());
-                Quickshell.execDetached(["notify-send", "Genius API", Translation.tr("API key saved!"), "-a", "Shell"]);
             }
         },
         {

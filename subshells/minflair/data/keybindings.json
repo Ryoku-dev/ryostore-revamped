@@ -2026,11 +2026,11 @@
           "definition": "IpcHandler {",
           "id": "d1eacee5e3336d79",
           "line": 43,
-          "source": "qml/bar/Main.qml",
+          "source": "qml/components/bar/minflair/Main.qml",
           "target": "minflair"
         }
       ],
-      "path": "qml/bar/Main.qml",
+      "path": "qml/components/bar/minflair/Main.qml",
       "sha256": "5bf86f54b54149933edce94fa14e821e52eb45352303bb0a2221040d2935b163"
     }
   ]

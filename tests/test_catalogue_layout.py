@@ -40,7 +40,8 @@ class UnifiedCatalogueTests(unittest.TestCase):
             self.assertTrue(metadata["shell"]["componentsOnly"])
             self.assertNotIn("preset", metadata["shell"])
             self.assertEqual(set(metadata["provides"]), {"settings"})
-            self.assertFalse((item / "qml/components").exists())
+            self.assertEqual([path.name for path in (item / "qml/components").iterdir()], ["bar"])
+            self.assertTrue((item / "qml/components/bar/a-bar/Main.qml").is_file())
             self.assertFalse((item / "data/presets").exists())
             manifest = json.loads(load_item(root, "subshells", item).manifest_bytes)
             self.assertEqual(manifest["category"], "subshells")
@@ -61,7 +62,7 @@ class UnifiedCatalogueTests(unittest.TestCase):
                 lambda text: text.replace("componentsOnly = true", 'componentsOnly = "yes"'),
                 lambda text: text + '\n[shell.preset]\nlauncher = "foreign"\n',
                 lambda text: text + '\n[shell.settings]\nrequiresSubshell = true\n',
-                lambda text: text.replace('entry = "qml/bar/Main.qml"', 'entry = "qml/bar/Main.qml"\nbarEntry = "qml/bar/Main.qml"'),
+                lambda text: text.replace('entry = "qml/components/bar/component/Main.qml"', 'entry = "qml/components/bar/component/Main.qml"\nbarEntry = "qml/components/bar/component/Main.qml"'),
             ):
                 with self.subTest(change=change):
                     path.write_text(change(original))

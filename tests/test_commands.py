@@ -79,7 +79,7 @@ class CommandTests(unittest.TestCase):
             self.assertEqual(shell["provides"]["launcher"][0]["preview"], f"qml/components/launcher/{name}-launcher/Preview.qml")
             settings, = shell["provides"]["settings"]
             self.assertEqual(settings["data"]["store"], "item")
-            self.assertIn(f"/ryoku/subshells/{name}/settings.json", (destination / "qml/bar/Main.qml").read_text())
+            self.assertIn(f"/ryoku/subshells/{name}/settings.json", (destination / f"qml/components/bar/{name}/Main.qml").read_text())
 
     def test_scaffold_refuses_existing_item(self) -> None:
         new_tool.scaffold(self.root, "subshells", "twice")

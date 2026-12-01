@@ -7,7 +7,7 @@ import "../../../services"
 import "Host.js" as Host
 
 // Tansu's desktop widgets as one Ryoku `desktopWidgets` contribution. Ryoku's Desktop makes one
-// of these per roster record (data/widgets/tansu-roster.json) inside a WidgetSlot, which owns
+// of these per roster record (qml/components/desktopWidgets/tansu-widgets/roster.json) inside a WidgetSlot, which owns
 // placement, drag, lock, scale and backing. This root loads upstream's face for `faceId`: each
 // face is upstream's widget with its layer-shell window turned into an Item that is the size of
 // its card, the card at (0, 0). Upstream's own placement, Edit Desktop and clone machinery stay
@@ -37,18 +37,18 @@ Item {
     width: implicitWidth
     height: implicitHeight
 
-    readonly property string faceDir: Qt.resolvedUrl("../../../modules/tansu/desktopWidgets/")
+    // Each face's file, relative to this one, so the store's part build follows every face.
     readonly property var faceFiles: ({
-        clock: "ClockWidget.qml",
-        todo: "TodoWidget.qml",
-        notes: "StickyNotesWidget.qml",
-        image: "ImageWidget.qml",
-        weather: "WeatherCardWidget.qml",
-        calendar: "CalendarCardWidget.qml",
-        user: "UserCardWidget.qml",
-        palette: "PaletteWidget.qml",
-        lyrics: "LyricsWidget.qml",
-        visualizer: "../visualizer/VisualizerWidget.qml"
+        clock: "../../../modules/tansu/desktopWidgets/ClockWidget.qml",
+        todo: "../../../modules/tansu/desktopWidgets/TodoWidget.qml",
+        notes: "../../../modules/tansu/desktopWidgets/StickyNotesWidget.qml",
+        image: "../../../modules/tansu/desktopWidgets/ImageWidget.qml",
+        weather: "../../../modules/tansu/desktopWidgets/WeatherCardWidget.qml",
+        calendar: "../../../modules/tansu/desktopWidgets/CalendarCardWidget.qml",
+        user: "../../../modules/tansu/desktopWidgets/UserCardWidget.qml",
+        palette: "../../../modules/tansu/desktopWidgets/PaletteWidget.qml",
+        lyrics: "../../../modules/tansu/desktopWidgets/LyricsWidget.qml",
+        visualizer: "../../../modules/tansu/visualizer/VisualizerWidget.qml"
     })
 
     // The service whose saved state the face draws (its `loaded` gates the setup below).
@@ -93,7 +93,7 @@ Item {
         const file = adapter.faceFiles[adapter.faceId]
         if (!file || (adapter.faceId === "image" && adapter.imageId === ""))
             return ""
-        return adapter.faceDir + file
+        return Qt.resolvedUrl(file)
     }
 
     // Ryoku binds faceId, screen and the rest right after this root is made: load a turn later.

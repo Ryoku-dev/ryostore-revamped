@@ -177,13 +177,124 @@
     "qml/Scene.qml": {
       "class": "adapter"
     },
-    "qml/bar/Main.qml": {
+    "qml/components/bar/iris/Main.qml": {
       "class": "adapter"
     },
     "qml/components/cheatsheet/iris-cheatsheet/Main.qml": {
       "class": "adapter"
     },
     "qml/components/cheatsheet/iris-cheatsheet/component.toml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/IrisCanvasProvider.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/IrisFaceProvider.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/Widget.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuInkPicker.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuRow.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuSection.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuSlider.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/MenuTextField.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/Theme.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisAgendaOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisBatteryOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisClockOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisControlsOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisConverterOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisCustomImageOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisDateOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisEditorialOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisJpOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisMediaOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisMonthOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisNewsOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisNotesOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisProfileOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisScreenOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisTimersOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisTodoOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisUptimeOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisVisualizerOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisVitalsOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisWeatherOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/options/IrisWorldOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/inir/roster.json": {
+      "class": "adapter"
+    },
+    "qml/components/dock/shima/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/spotlight/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/spotlight/Preview.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/spotlight/StandaloneSurface.qml": {
       "class": "adapter"
     },
     "qml/components/osd/iris-onscreendisplay/Main.qml": {
@@ -202,108 +313,6 @@
       "class": "adapter"
     },
     "qml/components/powerMenu/iris-session/component.toml": {
-      "class": "adapter"
-    },
-    "qml/desktop/IrisCanvasProvider.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/IrisFaceProvider.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/Widget.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/MenuInkPicker.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/MenuRow.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/MenuSection.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/MenuSlider.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/MenuTextField.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/Theme.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/qmldir": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisAgendaOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisBatteryOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisClockOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisControlsOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisConverterOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisCustomImageOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisDateOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisEditorialOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisJpOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisMediaOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisMonthOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisNewsOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisNotesOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisProfileOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisScreenOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisTimersOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisTodoOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisUptimeOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisVisualizerOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisVitalsOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisWeatherOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/IrisWorldOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/roster.json": {
-      "class": "adapter"
-    },
-    "qml/dock/Dock.qml": {
       "class": "adapter"
     },
     "qml/inir/FullPanels.qml": {
@@ -4406,15 +4415,6 @@
       "class": "adapter"
     },
     "qml/inir/services/windowPresence.test.mjs": {
-      "class": "adapter"
-    },
-    "qml/launcher/Main.qml": {
-      "class": "adapter"
-    },
-    "qml/launcher/Preview.qml": {
-      "class": "adapter"
-    },
-    "qml/launcher/StandaloneSurface.qml": {
       "class": "adapter"
     }
   },

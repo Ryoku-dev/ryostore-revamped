@@ -14,11 +14,11 @@
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/bar/**"
+      "target": "qml/components/bar/nomarchy/**"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/launcher/**"
+      "target": "qml/components/launcher/nomarchy/**"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",

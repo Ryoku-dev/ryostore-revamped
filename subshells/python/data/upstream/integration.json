@@ -18,15 +18,15 @@
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/desktop/**"
+      "target": "qml/components/desktopWidgets/python/**"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/launcher/Main.qml"
+      "target": "qml/components/launcher/python/Main.qml"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/launcher/Preview.qml"
+      "target": "qml/components/launcher/python/Preview.qml"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
@@ -34,11 +34,11 @@
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/bar/Main.qml"
+      "target": "qml/components/bar/python/Main.qml"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/dock/Main.qml"
+      "target": "qml/components/dock/python/Main.qml"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
@@ -171,8 +171,8 @@
         "assets": "Fonts, sounds, languages and themes; the themes become colour schemes.",
         "bar": "The bar itself, selected by the item id.",
         "calendar": "A bar popup in the panels window, opened from the bar.",
-        "components": "Ryoku's per-kind wrappers around the folders mapped here.",
-        "desktop": "Ryoku's desktop-widget host; the widgets come from widgets/.",
+        "components": "Ryoku's part entries: the per-kind wrappers around the folders mapped here, and the bar, dock, launcher and desktop-widget entries.",
+        "desktop": "The desktop widget set, declared by hand at its own part folder qml/components/desktopWidgets/python/.",
         "dock": "The dock contribution python.",
         "guide": "The settings window, opened through [shell.settings].",
         "idle": "Idle handling stays Ryoku's.",

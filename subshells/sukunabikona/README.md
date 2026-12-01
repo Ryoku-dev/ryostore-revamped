@@ -61,7 +61,7 @@ by `aethctl`, not by the Ryoku team.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns both modes of the same adaptive bar. `qml/components/RyokuRail.qml` is its expanded view, driven by the bar controller. The rail and compact pills are mutually exclusive layouts, not separate launcher or dock products.
+`qml/components/bar/sukunabikona/Main.qml` owns both modes of the same adaptive bar. `qml/components/RyokuRail.qml` is its expanded view, driven by the bar controller. The rail and compact pills are mutually exclusive layouts, not separate launcher or dock products.
 
 Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
 selected launcher through `ShellState`; this item never creates a sibling dock

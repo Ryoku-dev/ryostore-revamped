@@ -10,7 +10,7 @@ class ModularContract(unittest.TestCase):
         metadata = tomllib.loads((ITEM / 'item.toml').read_text())
         shell = metadata['shell']
         self.assertTrue(shell.get('standaloneBar'))
-        self.assertEqual(shell.get('barEntry'), 'qml/bar/Main.qml')
+        self.assertEqual(shell.get('barEntry'), 'qml/components/bar/nomarchy/Main.qml')
         self.assertNotEqual(shell['entry'], shell['barEntry'])
         self.assertEqual(shell['owns'], [])
         self.assertEqual(set(shell['subshellOwns']), {'notifications', 'osd'})
@@ -28,7 +28,7 @@ class ModularContract(unittest.TestCase):
         self.assertNotIn("resetActiveApSignal()", source)
 
     def test_launcher_has_no_host_or_bar_dependency(self):
-        source = (ITEM / 'qml/launcher/Main.qml').read_text()
+        source = (ITEM / 'qml/components/launcher/nomarchy/Main.qml').read_text()
         self.assertIn('function show(', source)
         self.assertIn('function hide(', source)
         self.assertIn('function stateDump(', source)

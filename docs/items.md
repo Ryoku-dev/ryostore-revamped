@@ -68,6 +68,9 @@ All items require `[shell]`:
 | `standaloneBar` | opt into Appearance > Bar after the bar works independently |
 | `barWindowManager`, `barPaths` | optional compositor gate on the bar and `entry` (the full desktop), with the files only they reach; see [Compositor gates on parts](#compositor-gates-on-parts) |
 | `sharedCompositorPaths` | optional globs for files gated and ungated parts both load, whose calls of a gated compositor do nothing elsewhere; see [Compositor gates on parts](#compositor-gates-on-parts) |
+| `barInclude`, `barExclude` | optional globs for files the bar needs that the build cannot see from its entry, and for files the bar's code names but never loads; see [Parts](#parts) |
+| `shared` | optional globs for files every part needs (fonts, sounds, icons); they install with any part; see [Parts](#parts) |
+| `desktopOnly` | optional globs for files only the full desktop loads, which parts' string literals name without loading them; see [Parts](#parts) |
 | `preset` | optional legacy table selecting this item's declared `dock` and `launcher` contribution ids when the full subshell is applied. New items use a `default` preset instead (below); Ryoku still reads this table |
 | `frameHost` | `each`: one Scene per monitor; `primary`: one Scene on the primary output |
 | `owns` | surfaces the item draws itself while active: `notifications` (banners), `notificationSound`, `osd`, `polkit`, `dock`, `widgets`, `cheatsheet` (shortcuts sheet), `windowClose`, `recording` (the recording indicator) ([shells.md](shells.md#surfaces-an-item-owns) explains each) |
@@ -117,6 +120,8 @@ Declare a contribution as an array of tables, `[[provides.<kind>]]`:
 | `roster`, `widget` | `desktopWidgets` | the JSON array of widget records and the widget root under `qml/` |
 | `windowManager` | all | optional; limits this part alone to one compositor, by Ryoku provider name |
 | `paths` | all, with `windowManager` | optional globs for the files only this part reaches |
+| `include` | all | optional globs for files this part needs that the build cannot see from its declared files ([Parts](#parts)) |
+| `exclude` | all | optional globs for files this part's code names in string literals but never loads ([Parts](#parts)) |
 
 Roster records need `id` (`^[A-Za-z][A-Za-z0-9_-]*$`), `prefix`, `label`, `kind` and `sizes`. A `prefix` is unique across the store, is never one of Ryoku's own widgets, and starts with `ii` only in `ii-p3drovfx` ([shells.md](shells.md#desktop-widgets)).
 
@@ -145,9 +150,9 @@ build time.
 
 ```toml
 [shell]
-barEntry = "qml/bar/Main.qml"
+barEntry = "qml/components/bar/ii-p3drovfx/Main.qml"
 barWindowManager = "hyprland"
-barPaths = ["qml/bar", "qml/modules/sidebar*"]
+barPaths = ["qml/components/bar/ii-p3drovfx", "qml/modules/sidebar*"]
 sharedCompositorPaths = ["qml/services/Hyprland*.qml"]
 
 [[provides.overview]]
@@ -158,6 +163,81 @@ windowManager = "hyprland"
 paths = ["qml/components/overview/ii-p3drovfx-overview", "qml/modules/overview/**"]
 ```
 
+### Parts
+
+Ryoku installs an item whole or one part at a time, so a user can take an item's
+desktop widgets or lock screen without the rest. A part key names one unit:
+
+| Key | Part |
+|---|---|
+| `bar` | the bar: `[shell] barEntry`, or `entry` with `standaloneBar = true` |
+| `<kind>/<id>` | one contribution row, for example `desktopWidgets/tansu-widgets` or `lockscreen/oxta-lock` |
+| `desktop` | the full desktop: every file in the item |
+
+Keep each part's entry in its own folder so its closure stays small and easy to
+read: `qml/components/<kind>/<id>/Main.qml` for a contribution
+(`desktopWidgets`: `Widget.qml` with its roster beside it),
+`qml/components/bar/<item id>/Main.qml` for the bar, and `qml/Scene.qml` for the
+full desktop. Files the upstream mapping places stay where it puts them.
+
+`core` comes with any part: `LICENSE`, `NOTICE`, `PROVENANCE.txt`, `README.md`,
+`item.toml`, every `qmldir` under a `[shell] modules` root, the `[lifecycle]` and
+`[runtime]` scripts, and the `[shell] shared` files with everything they reach.
+
+The build works out each part's files from the files it declares (entry, preview,
+options page or folder, widget, roster and the `.qml` and `.js` values of each
+roster record, data file) by following what the source states:
+
+- QML imports: relative folders and files, `.js` files, and URIs under `[shell] modules` (the module's folder);
+- types a file uses by name from its own folder and every folder it imports, including names a `qmldir` maps to a file, plus the `qmldir` of each such folder and of the modules it imports; through a qualified import (`import "../bar" as Bar`) only the `Bar.Type` names it uses;
+- every `singleton` a reached `qmldir` declares, because Qt compiles each composite singleton of an import with the importing file;
+- `.import` lines and ES imports in JavaScript;
+- string literals that resolve to an item file from the file that holds them: `Qt.resolvedUrl("../assets/bar.svg")`, `Loader { source: "Panel.qml" }`.
+
+Platform modules and `requires.qmlModules` are outside the item. Roster record
+values (`face`, `configPage`) resolve against the widget's folder, the roster's
+folder, `qml/`, then any folder the part's code builds a computed path under.
+
+A computed path is not followed. The build fails when one may load a file the
+part does not hold:
+
+- a literal folder joined with a name may load each matching file under that folder: `"../faces/" + face + ".qml"`, `` `shaders/${style}.frag.qsb` ``, `Qt.resolvedUrl("icons/" + name)`;
+- a path literal, or a static piece of a template string, that resolves to no file from where it is written names one of the item files ending with its longest matching tail (its last components, down to the file name): `Directories.assets + "/icons/clock.svg"`, `payloadPath("fonts/x.ttf")`, `` `${dir}/fonts/x.ttf` ``, `"../../bin/migrate-settings"`, a registry of `"widgets/ClockConfig.qml"` names. A literal counts as a path when it has a `/` and its last part has an extension or sits under a `bin/` folder, or, without a `/`, when it is a file name of a type the build knows (`.qml`, `.js`, `.svg`, `.ttf`, `.sh`, `.py`, ...); plain words never do.
+
+Declare those files rather than letting the build guess: `include` on the row,
+`[shell] barInclude` for the bar, or `[shell] shared` for files every part uses.
+Each is a list of item-relative globs under `qml/`, `bin/` or `data/` with the
+`paths` syntax, and each glob must match a file. A load with no literal at all
+(`Qt.createComponent(url)`) cannot be checked; it is listed below but does not
+fail the build.
+
+Some code a part loads names files the part never opens: a registry of
+settings-window pages, say, or a Loader source gated on another part being
+active. List them in `exclude` on the row or `[shell] barExclude` for the bar, or
+in `[shell] desktopOnly` when only the full desktop loads them, with the same glob
+rules. For that part a literal that resolves to one of them is not followed and a
+computed path is not taken to load them, so they stay out of it. A file the part
+imports is still in the part.
+
+`python3 tools/parts.py <id>` prints each part's file count and bytes (core
+included) and every load the build could not follow, as `file:line`, what it
+may load and which of those files the part lacks. `python3 tools/parts.py <id>
+<key>` also lists that part's files; with no id it summarises every item.
+
+```toml
+[shell]
+barEntry = "qml/components/bar/paper/Main.qml"
+standaloneBar = true
+barInclude = ["qml/assets/sounds/bar"]
+shared = ["data/fonts"]
+
+[[provides.desktopWidgets]]
+id = "paper-widgets"
+roster = "qml/components/desktopWidgets/paper-widgets/roster.json"
+widget = "qml/components/desktopWidgets/paper-widgets/Widget.qml"
+include = ["qml/modules/faces"]
+```
+
 ### Component folders
 
 A folder `qml/components/<kind>/<id>/` holding `Main.qml` is a contribution of
@@ -165,7 +245,7 @@ that kind without any `item.toml` row, for every kind except the bar,
 `desktopWidgets` and the data kinds. The folder name is the id and `Main.qml` is
 the entry. An optional `component.toml` beside it sets `name` (default: the id
 in title case), `description`, `preview`, `screenshots`, `options`,
-`requiresRuntime`, `windowManager` and `paths`, with item-relative paths like `item.toml`. Start it with
+`requiresRuntime`, `windowManager`, `paths`, `include` and `exclude`, with item-relative paths like `item.toml`. Start it with
 `#:schema ../../../../../../schema/component.schema.json`. A hand-written
 `[[provides.<kind>]]` row with the same id wins. Other folders under
 `qml/components/` are ordinary item code.
@@ -265,7 +345,7 @@ upstream = "https://example.org/thin-line"
 qmlModules = ["org.kde.syntaxhighlighting"]
 
 [shell]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/thin-line/Main.qml"
 componentsOnly = true
 standaloneBar = true
 frameHost = "each"
@@ -278,9 +358,9 @@ palette = "bin/palette"
 
 ## Generated output
 
-`manifest.json` lists every file in the item except itself, with the same item-relative `source` and `destination`, `sha256`, `mode` (`0755` when executable, else `0644`), `size` and `install: true`, under destination `ryoku/subshells/<id>`. Shell manifests add a `shell` object with the `[shell]`, `[lifecycle]` and `[runtime]` tables and `provides`: every contribution by kind (hand-written, discovered and derived rows; kinds without rows are left out), every roster embedded as `rosterRecords` and every data file embedded as `data`.
+`manifest.json` lists every file in the item except itself, with the same item-relative `source` and `destination`, `sha256`, `mode` (`0755` when executable, else `0644`), `size` and `install: true`, under destination `ryoku/subshells/<id>`. Shell manifests add a `shell` object with the `[shell]`, `[lifecycle]` and `[runtime]` tables and `provides`: every contribution by kind (hand-written, discovered and derived rows; kinds without rows are left out), every roster embedded as `rosterRecords` and every data file embedded as `data`. The part globs (`include`, `exclude`, `barInclude`, `barExclude`, `shared`, `desktopOnly`) stay out of it; their result is `parts`, which maps `core` and every [part key](#parts) to `{"files": [...], "bytes": N}`: `files` are `destination` paths, sorted, and a part's list leaves out the core files; `bytes` is the part's files plus core (core's own `bytes` is core alone). A file may sit in several parts.
 
-`subshells/registry.json` is `{"schema": 1, "subshells": [...]}` with one row per listed item, sorted by id. A row carries the Store fields above, `path` (`subshells/<id>`), `manifestSha256`, `official` (always, `true` or `false`), `origin` and `requiresQmlModules` when set, `upstreamTracked: true` for items the upstream bot tracks, and for shell items `provides`, the ids of its contributions by kind, and `metadata` with `resourceTier` and `resourceDelta` copied from the item's current measurement (below). JSON is written with sorted keys, two-space indent and a final newline. The build fails when two items provide the same id for one kind.
+`subshells/registry.json` is `{"schema": 1, "subshells": [...]}` with one row per listed item, sorted by id. A row carries the Store fields above, `path` (`subshells/<id>`), `manifestSha256`, `official` (always, `true` or `false`), `origin` and `requiresQmlModules` when set, `upstreamTracked: true` for items the upstream bot tracks, and for shell items `provides`, the ids of its contributions by kind, `parts`, `{"<key>": {"bytes": N, "files": n, "name": "..."}}` for every part but core (core counted in; `name` is the row's name, else its id, and the item name for `bar` and `desktop`), `widgets`, each desktop-widget row's roster as `{"<row id>": [{"id", "label", "icon"}]}` (`icon` is `""` when the record has none) so a set can be described before it is installed, and `metadata` with `resourceTier` and `resourceDelta` copied from the item's current measurement (below). JSON is written with sorted keys, two-space indent and a final newline. The build fails when two items provide the same id for one kind.
 
 ## Provenance
 

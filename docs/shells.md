@@ -35,7 +35,7 @@ The list is pinned in [`tools/platform.json`](../tools/platform.json), together 
 Rules `tools/build.py` enforces:
 
 - `qs` is reserved by Quickshell for the shell config root. Never `import qs` or `qs.*`, and never name a module `qs`.
-- `shell.Ui` and `shell.Commons` no longer exist. Controls an item needs from Ryoku's desktop menus are item-local copies that keep their attribution (`subshells/iris/qml/desktop/components/` is an example).
+- `shell.Ui` and `shell.Commons` no longer exist. Controls an item needs from Ryoku's desktop menus are item-local copies that keep their attribution (`subshells/iris/qml/components/desktopWidgets/inir/components/` is an example).
 - Relative imports (`import "dir"`, `import "file.js" as X`), `.import "file.js" as X` in JavaScript and ES `import ... from "./x.mjs"` must be relative and stay inside the item folder. URLs and absolute paths are rejected.
 - `import shell.services as Ryoku` is the recommended form, then `Ryoku.Shells`, `Ryoku.Theme`, `Ryoku.Screens.x()`. An unqualified `import shell.services` fails when the file uses a name that is both a local type (a `.qml` file in its own folder or in a folder it imports unqualified) and a `shell.services` export, for example a `widgets/Audio.qml` that reads `Audio.volume`. The error names the file and line.
 
@@ -109,6 +109,8 @@ Name item IPC targets after the item. The build refuses targets Ryoku answers an
 
 A contribution is a part Ryoku can use while the item is installed, even when another item is active. Selecting it puts the item in use (see the resource rule below). Its QML lives under `qml/`. [items.md](items.md#contributions) lists the kinds, their fields and the `qml/components/<kind>/<id>/` folder convention. A selection value is the contribution id; an empty selection means Ryoku's own.
 
+Each contribution, the bar and the full desktop is also a part Ryoku can install on its own: `ryostore install subshells <id> --part <kind>/<id>` fetches the item's core and that part's files, so a user can take one item's lock screen or desktop widgets without the whole item. The build works out which files each part needs from the files it declares; a path the code computes at runtime has to be declared with `include`, `barInclude` or `shared` ([items.md](items.md#parts)). Test a part installed alone, not only inside the full item.
+
 An entry only draws. Its data comes from `shell.services` and the daemon's topics; QML never probes system state itself. Ryoku's generic component host loads the selected entry with the kind's properties and shows Ryoku's own version when nothing is selected, the item is not prepared yet, or the entry fails to load.
 
 A row with `requiresRuntime = true` makes the item's `[lifecycle]`, `[runtime]` and `[shell.env]` apply while that contribution is selected, as they do for the active bar. Any surface, controller or lock row may name an `options` page; it follows the dock's options contract below.
@@ -179,6 +181,8 @@ Shapes are in [items.md](items.md#data-kinds); the manifest carries each file's 
 Its `implicitWidth` and `implicitHeight` size the slot. A widget that hides itself at times (a focus mode, say) declares `readonly property bool slotHidden`: while it is true Ryoku fades the whole slot out, plate, shadow and grip included, and fades it back when it turns false. The slot stays in place while the desktop is being edited, so the user can still arrange it. A widget loads only while its `<prefix>Enabled` key is on and the item is unpacked. Option pages live in `options` as `<Prefix>Options.qml` (prefix with its first letter capitalised); their roots declare `property string widget` and `property var config`, and sections are `MenuSection` items with `ryoSection: true`. Widget code reads keys with `config.get(key, config.writeMonitor)` and writes them with `config.set`, `config.setMany` or `config.setLive`, never `config[key]`.
 
 Every widget prefix is unique across the whole store; start it with the item id (`irisClock`, `pythonCpu`). Ryoku's own widget prefixes stay reserved: `clock`, `calendar`, `music`, `aio`, `stats`, `weather`, `notes`, `dayprogress`, `shape` and `visualizer`. Prefixes starting with `ii` belong to the `ii-p3drovfx` item. `tools/build.py` enforces all three rules from `tools/platform.json` `widgetPrefixes`.
+
+A widget set installs as its own part (`desktopWidgets/<id>`), and Ryoku's Edit desktop list and Stage drawer offer a set that is not installed yet from the registry's `widgets` labels. The set's part holds the widget, the roster, every file in `options` and every `.qml` or `.js` file a roster record names (`face`, `configPage`), resolved against the widget's folder, the roster's folder, `qml/`, then any folder the widget's code builds a path under. A face the widget picks some other way, through a registry of names say, goes in the row's `include`.
 
 ## Environment
 

@@ -8,7 +8,7 @@ Karuma's source describes its paper-and-ink layout as inspired by the original
 Ma layout. Bundled fonts retain their own OFL licence texts in qml/assets/fonts.
 
 2026-11-29 Hyperion v2 migration
-`qml/bar/Main.qml` owns the bar or side rail, popout sheets and settings hub. Root `BarSurface.qml`, `RailSurface.qml`, `QuickSettings.qml` and `KarumaHub.qml` are parts of that bar. `KarumaConfig.qml` and `KarumaSchema.js` preserve local layout and profile settings; `assets/` retains the bundled font licences.
+`qml/components/bar/karuma/Main.qml` owns the bar or side rail, popout sheets and settings hub. Root `BarSurface.qml`, `RailSurface.qml`, `QuickSettings.qml` and `KarumaHub.qml` are parts of that bar. `KarumaConfig.qml` and `KarumaSchema.js` preserve local layout and profile settings; `assets/` retains the bundled font licences.
 Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
 route to the platform selection. Existing source licences and credits are kept.
 Native media and runtime provenance: screenshots/capture.json.

@@ -275,6 +275,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L158 `Shortcut {`; keys: dynamic (af18e07190daecd6)
 - L159 `sequence: &quot;Ctrl+Shift+Tab&quot;`; keys: CTRL+SHIFT+TAB (555edaab2060e4f9)
 
-### qml/bar/Main.qml
+### qml/components/bar/minflair/Main.qml
 
 - L43 `IpcHandler {`; keys: dynamic (d1eacee5e3336d79)

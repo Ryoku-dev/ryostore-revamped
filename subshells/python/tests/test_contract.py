@@ -12,7 +12,7 @@ class ComponentContracts(unittest.TestCase):
 
     def test_full_subshell_and_bar_have_distinct_entries(self):
         shell = self.item["shell"]
-        self.assertEqual(shell.get("barEntry"), "qml/bar/Main.qml")
+        self.assertEqual(shell.get("barEntry"), "qml/components/bar/python/Main.qml")
         self.assertNotEqual(shell["entry"], shell.get("barEntry"))
         self.assertTrue(shell.get("standaloneBar"))
         self.assertIn("polkit", shell.get("subshellOwns", []))

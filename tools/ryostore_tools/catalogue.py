@@ -19,6 +19,8 @@ from . import measurements
 from .measurements import MeasurementError
 from .platform import DATA_KINDS, KIND_FAMILIES, OWNED_SURFACES, OWNED_WIDGET_PREFIXES, RYOKU_WIDGET_PREFIXES
 from .security import SecurityError, payload_files, safe_relative, screen_item
+from . import parts
+from .parts import GLOB_ROOTS, glob_files
 from .keybindings import item_keybinding_problems
 
 
@@ -37,14 +39,16 @@ TOP_LEVEL_KEYS = {
 }
 ORIGINS = {"upstream", "ryoku-original"}
 # provides row fields by family; data kinds name a JSON `file` (settings may embed a page `entry` instead).
-# Any row may limit itself to one compositor (`windowManager`) and name the files only it reaches (`paths`).
+# Any row may limit itself to one compositor (`windowManager`) and name the files only it reaches (`paths`),
+# and name files its part needs that the closure cannot see (`include`) or names but never loads (`exclude`).
 GATE_FIELDS = frozenset({"windowManager", "paths"})
-COMMON_FIELDS = frozenset({"id", "name", "description", "entry", "preview", "screenshots", "options", "requiresRuntime"}) | GATE_FIELDS
-WIDGET_FIELDS = frozenset({"id", "name", "description", "roster", "widget", "options", "screenshots", "requiresRuntime"}) | GATE_FIELDS
-DATA_FIELDS = frozenset({"id", "name", "description", "file", "entry", "screenshots"}) | GATE_FIELDS
+PART_FIELDS = frozenset({"include", "exclude"})
+COMMON_FIELDS = frozenset({"id", "name", "description", "entry", "preview", "screenshots", "options", "requiresRuntime"}) | GATE_FIELDS | PART_FIELDS
+WIDGET_FIELDS = frozenset({"id", "name", "description", "roster", "widget", "options", "screenshots", "requiresRuntime"}) | GATE_FIELDS | PART_FIELDS
+DATA_FIELDS = frozenset({"id", "name", "description", "file", "entry", "screenshots"}) | GATE_FIELDS | PART_FIELDS
 # a roster record's optional `style`: the look its widget starts in until the user picks one
 ROSTER_STYLES = ("ryoku", "original")
-COMPONENT_FIELDS = frozenset({"name", "description", "preview", "screenshots", "options", "requiresRuntime"}) | GATE_FIELDS
+COMPONENT_FIELDS = frozenset({"name", "description", "preview", "screenshots", "options", "requiresRuntime"}) | GATE_FIELDS | PART_FIELDS
 # gate globs name files the compositor lint scans
 GATE_PATH_ROOTS = ("qml", "bin")
 COMPONENTS_DIR = "qml/components"
@@ -96,6 +100,10 @@ class _Item:
         self.toml = f"{self.label}/item.toml"
         self.upstream_tracked = False
         self.shared_compositor_paths: list[str] = []
+        self.bar_include: list[str] = []
+        self.bar_exclude: list[str] = []
+        self.shared: list[str] = []
+        self.desktop_only: list[str] = []
 
     def table(self, owner: dict[str, Any], field: str, *, optional: bool = False) -> dict[str, Any]:
         value = owner.get(field)
@@ -217,10 +225,12 @@ class _Item:
         missing = sorted(required - set(row))
         if missing:
             raise _error(source, sub(missing[0]), "missing required field")
-        for key in allowed - {"screenshots", "requiresRuntime", "paths"}:
+        for key in allowed - {"screenshots", "requiresRuntime", "paths"} - PART_FIELDS:
             if key in row:
                 self.string(row, key, label=field, source=source)
         self.gate_paths(row, "windowManager", "paths", field, source)
+        for key in sorted(PART_FIELDS):
+            self.globs(row, key, field, source, roots=GLOB_ROOTS)
         if not ID_PATTERN.fullmatch(row["id"]):
             raise _error(source, sub("id"), "invalid id; expected ^[a-z][a-z0-9-]{1,30}$")
         if not isinstance(row.get("requiresRuntime", False), bool):
@@ -253,13 +263,14 @@ class _Item:
                 normalized["data"] = self.data_file(kind, row["file"])
         return normalized
 
-    def globs(self, owner: dict[str, Any], key: str, field: str, source: str) -> list[str]:
-        """Item-relative globs the compositor lint matches against scanned files."""
+    def globs(self, owner: dict[str, Any], key: str, field: str, source: str, *, roots: tuple[str, ...] = GATE_PATH_ROOTS) -> list[str]:
+        """Item-relative globs under `roots`: compositor gate paths, or files a part needs."""
         name = f"{field}.{key}" if field else key
         patterns = self.strings(owner, key, optional=True, label=field, source=source)
         for index, pattern in enumerate(patterns):
-            if not safe_relative(pattern) or pattern.split("/", 1)[0] not in GATE_PATH_ROOTS:
-                raise _error(source, f"{name}[{index}]", "expected an item-relative glob under qml/ or bin/ (`*`, `?`, `**`)")
+            if not safe_relative(pattern) or pattern.split("/", 1)[0] not in roots:
+                under = ", ".join(f"{root}/" for root in roots[:-1]) + f" or {roots[-1]}/"
+                raise _error(source, f"{name}[{index}]", f"expected an item-relative glob under {under} (`*`, `?`, `**`)")
         return patterns
 
     def gate_paths(self, owner: dict[str, Any], gate_key: str, paths_key: str, field: str, source: str) -> list[str]:
@@ -310,6 +321,31 @@ class _Item:
                 matched("shell.sharedCompositorPaths", pattern)
             gates.extend(PathGate(manager, tuple(self.shared_compositor_paths)) for manager in sorted({manager for _, manager, _ in gated}))
         return gates
+
+    def part_plan(self, shell: dict[str, Any], files: list[tuple[str, Path]], name: str) -> parts.Plan:
+        """Each installable part's files. Every part glob (include, exclude, barInclude,
+        barExclude, shared, desktopOnly) must match a file."""
+        relatives = [relative for relative, _ in files]
+        declared = [
+            ("shell.barInclude", self.bar_include), ("shell.barExclude", self.bar_exclude),
+            ("shell.shared", self.shared), ("shell.desktopOnly", self.desktop_only),
+        ]
+        rows: dict[str, dict[tuple[str, str], list[str]]] = {"include": {}, "exclude": {}}
+        for kind, provided in shell["provides"].items():
+            for row in provided:
+                for key in sorted(PART_FIELDS):
+                    if row.get(key):
+                        rows[key][(kind, row["id"])] = row[key]
+                        declared.append((f"provides.{kind}.{row['id']}.{key}", row[key]))
+        for field, patterns in declared:
+            for pattern in patterns:
+                if not glob_files(relatives, [pattern]):
+                    raise _error(self.toml, field, f"{pattern!r} matches no file in the item")
+        return parts.plan(
+            self.directory, relatives, shell, item_name=name,
+            bar_include=self.bar_include, bar_exclude=self.bar_exclude, shared=self.shared,
+            desktop_only=self.desktop_only, includes=rows["include"], excludes=rows["exclude"],
+        )
 
     def discovered(self) -> list[tuple[str, dict[str, Any]]]:
         """Rows from the folder convention qml/components/<kind>/<id>/Main.qml (+ component.toml)."""
@@ -410,13 +446,17 @@ class _Item:
 
     def shell(self, metadata: dict[str, Any]) -> dict[str, Any]:
         shell = self.table(metadata, "shell")
-        self.known_keys(shell, {"entry", "barEntry", "barScreenshots", "subshellOwns", "frameHost", "owns", "ownsSetting", "env", "modules", "settings", "standaloneBar", "componentsOnly", "preset", "barWindowManager", "barPaths", "sharedCompositorPaths"}, "shell")
+        self.known_keys(shell, {"entry", "barEntry", "barScreenshots", "subshellOwns", "frameHost", "owns", "ownsSetting", "env", "modules", "settings", "standaloneBar", "componentsOnly", "preset", "barWindowManager", "barPaths", "sharedCompositorPaths", "barInclude", "barExclude", "shared", "desktopOnly"}, "shell")
         bar_window_manager = self.string(shell, "barWindowManager", optional=True, label="shell")
         if "barWindowManager" in shell and not bar_window_manager.strip():
             raise _error(self.toml, "shell.barWindowManager", "expected a non-empty string")
         bar_paths = self.gate_paths(shell, "barWindowManager", "barPaths", "shell", self.toml)
-        # build-time only: the manifest does not carry it
+        # build-time only: the manifest does not carry them
         self.shared_compositor_paths = self.globs(shell, "sharedCompositorPaths", "shell", self.toml)
+        self.bar_include = self.globs(shell, "barInclude", "shell", self.toml, roots=GLOB_ROOTS)
+        self.bar_exclude = self.globs(shell, "barExclude", "shell", self.toml, roots=GLOB_ROOTS)
+        self.shared = self.globs(shell, "shared", "shell", self.toml, roots=GLOB_ROOTS)
+        self.desktop_only = self.globs(shell, "desktopOnly", "shell", self.toml, roots=GLOB_ROOTS)
         bar_screenshots = self.strings(shell, "barScreenshots", optional=True, label="shell")
         for screenshot in bar_screenshots:
             self.path("shell.barScreenshots", screenshot, under="screenshots")
@@ -655,6 +695,8 @@ class _Item:
                 compositor_findings(sources) + timer_process_findings(sources),
                 load_allowlist(self.repo_root), gates,
             ))
+            plan = self.part_plan(shell_block, files, name)
+            problems.extend(plan.problems(self.label))
         manifest: dict[str, Any] = {
             "schema": 1,
             "id": item_id,
@@ -674,7 +716,17 @@ class _Item:
             ],
         }
         if shell_block is not None:
-            manifest["shell"] = shell_block
+            # `include` and `exclude` only feed the parts below; Ryoku reads the result, never the globs
+            manifest["shell"] = {**shell_block, "provides": {
+                kind: [{key: value for key, value in row.items() if key not in PART_FIELDS} for row in rows]
+                for kind, rows in shell_block["provides"].items()
+            }}
+            sizes = {relative: file_path.stat().st_size for relative, file_path in files}
+            core_bytes = sum(sizes[path] for path in plan.core)
+            manifest["parts"] = {"core": {"files": list(plan.core), "bytes": core_bytes}} | {
+                key: {"files": list(part.files), "bytes": core_bytes + sum(sizes[path] for path in part.files)}
+                for key, part in plan.parts.items()
+            }
         manifest_raw = json_bytes(manifest)
         entry: dict[str, Any] = {
             "id": item_id,
@@ -714,6 +766,18 @@ class _Item:
             entry["requiresQmlModules"] = qml_modules
         if shell_block is not None and shell_block["provides"]:
             entry["provides"] = {kind: [row["id"] for row in rows] for kind, rows in shell_block["provides"].items()}
+        if shell_block is not None:
+            entry["parts"] = {
+                key: {"bytes": manifest["parts"][key]["bytes"], "files": len(part.files) + len(plan.core), "name": part.name}
+                for key, part in plan.parts.items()
+            }
+            # the roster labels, so the Add catalogue can describe a set that is not installed
+            widgets = {
+                row["id"]: [{"id": record["id"], "label": record["label"], "icon": record.get("icon", "")} for record in row["rosterRecords"]]
+                for row in shell_block["provides"].get("desktopWidgets", [])
+            }
+            if widgets:
+                entry["widgets"] = widgets
         notes: list[str] = []
         warnings: list[str] = []
         if shell_block is not None:
@@ -732,6 +796,18 @@ def load_item(repo_root: Path, category: str, item_dir: Path) -> BuiltItem:
     if category not in CATEGORIES:
         raise CatalogueError(f"unsupported category {category!r}; shell content belongs in subshells/")
     return _Item(repo_root, category, item_dir).build()
+
+
+def item_plan(repo_root: Path, category: str, item_dir: Path) -> parts.Plan:
+    """The parts of one item without the rest of the build, for tools/parts.py."""
+    item = _Item(repo_root, category, item_dir)
+    metadata = item.load_toml()
+    shell = item.shell(metadata)
+    try:
+        files = payload_files(item_dir, item.label)
+    except SecurityError as error:
+        raise CatalogueError(str(error)) from error
+    return item.part_plan(shell, files, item.string(metadata, "name"))
 
 
 def item_directories(repo_root: Path, category: str) -> list[Path]:

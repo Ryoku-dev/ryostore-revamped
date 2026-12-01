@@ -18,6 +18,7 @@ To run a store of your own, read [docs/host-a-store.md](docs/host-a-store.md).
 | `templates/subshell/` | the one starter; `--bar-only` keeps only its independent bar |
 | `schema/item.schema.json` | schema for item metadata |
 | `tools/build.py` | validates items, writes manifests and registries; `--check` requires current generated files and measurements for downloadable items |
+| `tools/parts.py` | prints each item part's files and bytes and the loads the build could not follow, so an owner knows what to declare with `include` ([items.md](docs/items.md#parts)) |
 | `tools/new.py` | scaffolds an item from a template |
 | `tools/test.py` | runs every item's own tests |
 | `tools/upstream.py` | inspects and prepares protected upstream update PRs |

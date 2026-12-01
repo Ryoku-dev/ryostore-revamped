@@ -4,7 +4,7 @@ Based on Quickshell Rise by HANCORE-linux (https://github.com/HANCORE-linux/quic
 
 QS Bar is Ryoku's port of [Quickshell Rise](https://github.com/HANCORE-linux/quickshell-dots) by HANCORE-linux. It keeps the upstream bar forms, widgets, panels, settings window, and draggable layout while using Ryoku's compositor-neutral services, palette, shell settings, and plugin host.
 
-The item loads only while `barStyle` is `qsbar`. Its entry point is `qml/bar/Main.qml`; `frameHost = "primary"` makes Ryoku host it once, on the primary output, and the scene creates one bar per output.
+The item loads only while `barStyle` is `qsbar`. Its entry point is `qml/components/bar/qsbar/Main.qml`; `frameHost = "primary"` makes Ryoku host it once, on the primary output, and the scene creates one bar per output.
 
 It is also the bar that hosts `topbarGlyph` plugins (`qml/BarPlugins.qml` finds them, `qml/BarSlot.qml` draws them), which is why the Hacker profile installs it.
 
@@ -12,7 +12,7 @@ It is also the bar that hosts `topbarGlyph` plugins (`qml/BarPlugins.qml` finds 
 
 | Path | What it is |
 |---|---|
-| `qml/bar/Main.qml` | Entry point Ryoku loads. |
+| `qml/components/bar/qsbar/Main.qml` | Entry point Ryoku loads. |
 | `qml/VariantRoot.qml` | One bar per output, panels, the settings window. |
 | `qml/Theme.qml` | Live settings, layout, and every write to `shell.json`. |
 | `qml/core/widgets.json` | Built-in widget catalogue: ids, visibility keys, settings rows. |
@@ -90,13 +90,13 @@ Quickshell Rise is copyright 2026 HANCORE-linux and released under the MIT Licen
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the bar host. `VariantRoot.qml`, `BarSlot.qml`, `core/`, `modules/`, `panels/` and `controlcenter/` implement its layouts, widgets and popouts. The form called Dock is a bar form; the universal app dock remains a separate platform selection.
+`qml/components/bar/qsbar/Main.qml` owns the bar host. `VariantRoot.qml`, `BarSlot.qml`, `core/`, `modules/`, `panels/` and `controlcenter/` implement its layouts, widgets and popouts. The form called Dock is a bar form; the universal app dock remains a separate platform selection.
 
 Each part is selectable on its own:
 
 | Kind | Id | Entry |
 |---|---|---|
-| bar | `qsbar` | `qml/bar/Main.qml` |
+| bar | `qsbar` | `qml/components/bar/qsbar/Main.qml` |
 | wallpaperPicker | `qsbar-picker` (QS Bar Picker) | `qml/components/wallpaperPicker/qsbar-picker/Main.qml` |
 | preset | `qsbar-default` | `data/presets/qsbar-default.json` |
 

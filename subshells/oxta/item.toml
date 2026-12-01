@@ -17,11 +17,13 @@ downloadPaused = true
 downloadPauseReason = "0xta is being ported part by part; its preview is a placeholder until a native capture, and it waits for native checks, resource measurements and owner acceptance."
 
 [shell]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/oxta/Main.qml"
 standaloneBar = true
 frameHost = "each"
 owns = []
 modules = []
+# I18n loads qml/translations/<language>.json by name.
+shared = ["qml/translations/*.json"]
 
 [[provides.lockscreen]]
 id = "oxta-lockscreen"

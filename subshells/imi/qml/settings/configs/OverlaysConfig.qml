@@ -607,15 +607,15 @@ Item {
             }
 
             ConfigSwitch {
-                buttonIcon: "touch_app"
-                text: Translation.tr("Show automatically on touch")
-                checked: Config.options.osk.autoShow.enable
+                buttonIcon: "splitscreen"
+                text: Translation.tr("Split the keyboard for thumb typing")
+                checked: Config.options.osk.split
                 configPage: Qt.resolvedUrl("widgets/OnScreenKeyboardConfig.qml")
                 onCheckedChanged: {
-                    Config.options.osk.autoShow.enable = checked;
+                    Config.options.osk.split = checked;
                 }
                 StyledToolTip {
-                    text: Translation.tr("Configure automatic virtual keyboard popup behavior for touchscreen and pen input")
+                    text: Translation.tr("Pushes the two halves apart with an empty middle. Click the text for the keyboard's other options.")
                 }
             }
         }

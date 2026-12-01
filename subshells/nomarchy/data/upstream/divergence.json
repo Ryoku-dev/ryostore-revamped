@@ -678,10 +678,16 @@
     "qml/Scene.qml": {
       "class": "adapter"
     },
-    "qml/bar/Main.qml": {
+    "qml/components/bar/nomarchy/Main.qml": {
       "class": "adapter"
     },
-    "qml/bar/Settings.qml": {
+    "qml/components/bar/nomarchy/Settings.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/nomarchy/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/nomarchy/Preview.qml": {
       "class": "adapter"
     },
     "qml/components/notification/nomarchy-notifications/Main.qml": {
@@ -700,12 +706,6 @@
       "class": "adapter"
     },
     "qml/components/powerMenu/nomarchy-system/component.toml": {
-      "class": "adapter"
-    },
-    "qml/launcher/Main.qml": {
-      "class": "adapter"
-    },
-    "qml/launcher/Preview.qml": {
       "class": "adapter"
     },
     "qml/nomarchy/Commons/Border.qml": {

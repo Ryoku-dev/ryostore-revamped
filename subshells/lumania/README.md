@@ -39,13 +39,13 @@ wallpaper, the theme, network and power.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the frame and the notches that belong to it: island, tray, workspaces, control centre, search and settings. `components/` (FrameCorner, FluidSpring), `island/`, `power/`, `tray/`, `workspaces/`, `control/`, `wallpaper/`, `search/` and `settings/` each implement one frame feature; `shared/FrameScreen.qml` holds the per-output facts the frame and both selectable notches read from the `Wm` facade. `GlobalState.qml` preserves frame geometry settings. The unused preview-only dock prototype was removed: it had no runtime host and referenced configuration fields the frame did not supply.
+`qml/components/bar/lumania/Main.qml` owns the frame and the notches that belong to it: island, tray, workspaces, control centre, search and settings. `components/` (FrameCorner, FluidSpring), `island/`, `power/`, `tray/`, `workspaces/`, `control/`, `wallpaper/`, `search/` and `settings/` each implement one frame feature; `shared/FrameScreen.qml` holds the per-output facts the frame and both selectable notches read from the `Wm` facade. `GlobalState.qml` preserves frame geometry settings. The unused preview-only dock prototype was removed: it had no runtime host and referenced configuration fields the frame did not supply.
 
 Each part is selectable on its own:
 
 | Kind | Id | Entry |
 |---|---|---|
-| bar | `lumania` | `qml/bar/Main.qml` |
+| bar | `lumania` | `qml/components/bar/lumania/Main.qml` |
 | powerMenu | `lumania-power` (Lumania Power Notch) | `qml/components/powerMenu/lumania-power/Main.qml` |
 | wallpaperPicker | `lumania-wallpapers` (Lumania Filmstrip) | `qml/components/wallpaperPicker/lumania-wallpapers/Main.qml` |
 | preset | `lumania-default` | `data/presets/lumania-default.json` |

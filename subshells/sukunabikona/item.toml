@@ -20,7 +20,7 @@ screenshots = ["screenshots/desktop.webp", "screenshots/rail.webp", "screenshots
 [shell]
 standaloneBar = true
 barScreenshots = ["screenshots/rail.webp", "screenshots/compact.webp"]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/sukunabikona/Main.qml"
 frameHost = "each"
 owns = []
 modules = []

@@ -93,7 +93,7 @@ def main():
     assert record()["subshellEntry"] != record()["entry"]
     unpacked = Path(record()["dir"])
     assert Path(record()["entry"]).is_file() and Path(record()["subshellEntry"]).is_file()
-    assert (unpacked / "qml/dock/Main.qml").is_file()
+    assert (unpacked / "qml/components/dock/ii/Main.qml").is_file()
     options = record()["provides"]["dock"][0]["options"]
     assert Path(options).is_absolute() and Path(options).is_file()
     payload = base / "payload"

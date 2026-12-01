@@ -69,11 +69,11 @@
           "definition": "IpcHandler {",
           "id": "d1eacee5e3336d79",
           "line": 102,
-          "source": "qml/bar/Main.qml",
+          "source": "qml/components/bar/ricelin/Main.qml",
           "target": "pill"
         }
       ],
-      "path": "qml/bar/Main.qml",
+      "path": "qml/components/bar/ricelin/Main.qml",
       "sha256": "56eca47ada34019c469fcc5ab2cf42df4e52c81919d34da30ea1dd391e3d2996"
     }
   ]

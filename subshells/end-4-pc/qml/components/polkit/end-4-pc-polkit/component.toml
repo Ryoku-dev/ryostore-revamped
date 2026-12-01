@@ -2,3 +2,6 @@
 name = "end-4-PC authentication"
 description = "end-4-PC's full-screen authentication prompt for administrator requests."
 screenshots = []
+
+# Only the overview's search reads the icon-name index (MaterialSymbolsSearch.qml).
+exclude = ["qml/end4pc/assets/material_symbols_rounded.json"]

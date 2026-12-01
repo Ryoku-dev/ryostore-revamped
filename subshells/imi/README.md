@@ -22,8 +22,8 @@ live. Layout and content options remain item-specific. See
 
 | Kind | Id | Entry |
 |---|---|---|
-| bar | `imi` | `qml/bar/Main.qml` |
-| dock | `ii` (Imi) | `qml/dock/Main.qml` |
+| bar | `imi` | `qml/components/bar/imi/Main.qml` |
+| dock | `ii` (Imi) | `qml/components/dock/ii/Main.qml` |
 | notification | `imi-notification` (Imi Card) | `qml/components/notification/imi-notification/Main.qml` |
 | osd | `imi-osd` (Imi Pill) | `qml/components/osd/imi-osd/Main.qml` |
 | polkit | `imi-polkit` (Imi Prompt) | `qml/components/polkit/imi-polkit/Main.qml` |

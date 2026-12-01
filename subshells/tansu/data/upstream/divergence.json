@@ -16,9 +16,6 @@
     "data/settings/tansu-settings.json": {
       "class": "ryoku-only"
     },
-    "data/widgets/tansu-roster.json": {
-      "class": "ryoku-only"
-    },
     "qml/Scene.qml": {
       "class": "ryoku-only"
     },
@@ -6724,15 +6721,6 @@
       "class": "identical",
       "upstream": "sekaipop/assets/images/phone-shadow.png"
     },
-    "qml/bar/Main.qml": {
-      "class": "ryoku-only"
-    },
-    "qml/bar/PanelLink.qml": {
-      "class": "ryoku-only"
-    },
-    "qml/bar/qmldir": {
-      "class": "adapter"
-    },
     "qml/compat/wm/GlobalShortcut.qml": {
       "class": "ryoku-only"
     },
@@ -6743,6 +6731,15 @@
       "class": "ryoku-only"
     },
     "qml/compat/wm/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/bar/tansu/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/bar/tansu/PanelLink.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/bar/tansu/qmldir": {
       "class": "adapter"
     },
     "qml/components/cheatsheet/tansu-cheatsheet/Main.qml": {
@@ -6763,6 +6760,9 @@
     "qml/components/desktopWidgets/tansu-widgets/qmldir": {
       "class": "adapter"
     },
+    "qml/components/desktopWidgets/tansu-widgets/roster.json": {
+      "class": "ryoku-only"
+    },
     "qml/components/dock/tansu-dock/Main.qml": {
       "class": "ryoku-only"
     },
@@ -6770,6 +6770,18 @@
       "class": "ryoku-only"
     },
     "qml/components/dock/tansu-dock/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/tansu-phone/LauncherWindow.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/launcher/tansu-phone/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/launcher/tansu-phone/Preview.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/launcher/tansu-phone/qmldir": {
       "class": "adapter"
     },
     "qml/components/lockscreen/tansu-lock/Main.qml": {
@@ -6842,18 +6854,6 @@
       "class": "ryoku-only"
     },
     "qml/components/wallpaperPicker/tansu-wallpapers/qmldir": {
-      "class": "adapter"
-    },
-    "qml/launcher/LauncherWindow.qml": {
-      "class": "ryoku-only"
-    },
-    "qml/launcher/Main.qml": {
-      "class": "ryoku-only"
-    },
-    "qml/launcher/Preview.qml": {
-      "class": "ryoku-only"
-    },
-    "qml/launcher/qmldir": {
       "class": "adapter"
     },
     "qml/modules/common/Directories.qml": {

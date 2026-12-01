@@ -10,19 +10,15 @@
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/bar/**"
+      "target": "qml/components/bar/iris/**"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/dock/**"
+      "target": "qml/components/launcher/spotlight/**"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/launcher/**"
-    },
-    {
-      "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/desktop/**"
+      "target": "qml/components/desktopWidgets/inir/**"
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",

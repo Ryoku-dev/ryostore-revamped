@@ -92,7 +92,7 @@
     "scripts/thermal/**": "Fan-control daemon installed as a systemd unit through pkexec; not init-agnostic, and the store refuses privilege escalation in item scripts.",
     "services/WidgetExtensionManager.qml": "The item ships no remote-code loader (git-installed third-party widgets).",
     "services/jobview_monitor": "Prebuilt binary; the store refuses compiled executables. Upstream's helpers fall back to their Python or shell versions (ProcUtils.nativeHelper).",
-    "shell.qml": "ii's entry point and startup services; Ryoku's entries (qml/bar, qml/extras, qml/components) load each panel instead.",
+    "shell.qml": "ii's entry point and startup services; Ryoku's entries (qml/components/bar/ii-p3drovfx, qml/extras, qml/components) load each panel instead.",
     "translations/**": "Ryoku translates through its own catalogue; ii's Translation service shows its English strings as written.",
     "welcome.qml": "First-run welcome; Ryoku's welcome is the only one."
   },

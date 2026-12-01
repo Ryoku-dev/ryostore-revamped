@@ -23,7 +23,7 @@ screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/
 [shell]
 standaloneBar = true
 barScreenshots = ["screenshots/bar.webp", "screenshots/controls.webp", "screenshots/timer.webp", "screenshots/settings.webp"]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/dynamic-island/Main.qml"
 frameHost = "each"
 owns = []
 modules = []
@@ -37,8 +37,8 @@ args = []
 screenshots = ["screenshots/launcher.webp", "screenshots/launcher-search.webp"]
 id = "dynamic-island"
 name = "Island Search"
-entry = "qml/launcher/Main.qml"
-preview = "qml/launcher/Preview.qml"
+entry = "qml/components/launcher/dynamic-island/Main.qml"
+preview = "qml/components/launcher/dynamic-island/Preview.qml"
 
 # qml/components/notification/dynamic-island-banner/ is found without a row.
 

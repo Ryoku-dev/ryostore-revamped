@@ -11,8 +11,10 @@ import "../end4pc/modules/common"
 // One instance of each upstream panel, however many Ryoku hosts ask for it.
 // The bar entry, the full-desktop extras and every component wrapper acquire
 // the panels they show and release them when Ryoku unloads them, so a panel
-// lives exactly while one of its owners is selected. Panels load by URL: the
-// dock alone never compiles the settings window.
+// lives exactly while one of its owners is selected. Panels load by URL, and
+// each acquirer hands over the URLs of its own panels: the dock alone never
+// compiles the settings window, and a part installed alone carries exactly the
+// panels its acquirer names.
 //
 // It is also the route bridge. Upstream panels open each other by flipping
 // GlobalStates flags (the bar's search button sets overviewOpen). When the
@@ -22,14 +24,29 @@ import "../end4pc/modules/common"
 Singleton {
     id: root
 
-    readonly property string base: "../end4pc/modules/ii/"
     property var counts: ({})
+    // slot -> panel URL, from the acquirers (resolved against their own files).
+    property var urls: ({})
     // The loaded overview scope, for the clipboard wrapper's prefix call.
     readonly property var overview: overviewPanel.item
     // Set while a wrapper writes a flag itself, so the bridge lets it through.
     property bool writing: false
 
-    function acquire(name) {
+    // `sources` maps the panel slots this owner shows to their URLs.
+    function acquire(name, sources) {
+        if (sources) {
+            const urls = Object.assign({}, root.urls);
+            let changed = false;
+            for (const slot in sources) {
+                const url = String(sources[slot]);
+                if (urls[slot] !== url) {
+                    urls[slot] = url;
+                    changed = true;
+                }
+            }
+            if (changed)
+                root.urls = urls;
+        }
         const next = Object.assign({}, root.counts);
         next[name] = (next[name] ?? 0) + 1;
         root.counts = next;
@@ -51,7 +68,7 @@ Singleton {
 
     component Panel: LazyLoader {
         required property string name
-        property string file: ""
+        required property string slot
         property bool extraCondition: true
         // A LazyLoader compiles its source (the panel's whole import tree) as
         // soon as it has one, so the URL is set only while the panel is wanted:
@@ -59,26 +76,26 @@ Singleton {
         // all sixteen panels on the spot. Active follows the URL, since a
         // source set after activation would not load.
         readonly property bool wanted: Config.ready && root.loaded(name) && extraCondition
-        source: wanted ? Qt.resolvedUrl(root.base + file) : ""
+        source: wanted ? (root.urls[slot] ?? "") : ""
         active: wanted && source != ""
     }
 
-    Panel { name: "bar"; file: "bar/Bar.qml"; extraCondition: !Config.options.bar.vertical }
-    Panel { name: "bar"; file: "verticalBar/VerticalBar.qml"; extraCondition: Config.options.bar.vertical }
-    Panel { name: "dock"; file: "dock/Dock.qml" }
-    Panel { id: overviewPanel; name: "overview"; file: "overview/Overview.qml" }
-    Panel { name: "session"; file: "sessionScreen/SessionScreen.qml" }
-    Panel { name: "wallpaperSelector"; file: "wallpaperSelector/WallpaperSelector.qml" }
-    Panel { name: "polkit"; file: "polkit/Polkit.qml" }
-    Panel { name: "extras"; file: "sidebarLeft/SidebarLeft.qml" }
-    Panel { name: "extras"; file: "mediaControls/MediaControls.qml" }
-    Panel { name: "extras"; file: "onScreenKeyboard/OnScreenKeyboard.qml" }
-    Panel { name: "extras"; file: "overlay/Overlay.qml" }
-    Panel { name: "extras"; file: "screenCorners/ScreenCorners.qml" }
-    Panel { name: "extras"; file: "settings/Settings.qml" }
-    Panel { name: "extras"; file: "desktopMenu/DesktopMenu.qml" }
-    Panel { name: "extras"; file: "dropover/DropShelfPanel.qml"; extraCondition: GlobalStates.dropShelfOpen }
-    Panel { name: "extras"; file: "frame/ScreenFrame.qml" }
+    Panel { name: "bar"; slot: "bar"; extraCondition: !Config.options.bar.vertical }
+    Panel { name: "bar"; slot: "verticalBar"; extraCondition: Config.options.bar.vertical }
+    Panel { name: "dock"; slot: "dock" }
+    Panel { id: overviewPanel; name: "overview"; slot: "overview" }
+    Panel { name: "session"; slot: "session" }
+    Panel { name: "wallpaperSelector"; slot: "wallpaperSelector" }
+    Panel { name: "polkit"; slot: "polkit" }
+    Panel { name: "extras"; slot: "sidebarLeft" }
+    Panel { name: "extras"; slot: "mediaControls" }
+    Panel { name: "extras"; slot: "onScreenKeyboard" }
+    Panel { name: "extras"; slot: "overlay" }
+    Panel { name: "extras"; slot: "screenCorners" }
+    Panel { name: "extras"; slot: "settings" }
+    Panel { name: "extras"; slot: "desktopMenu" }
+    Panel { name: "extras"; slot: "dropShelf"; extraCondition: GlobalStates.dropShelfOpen }
+    Panel { name: "extras"; slot: "frame" }
 
     // flag -> [panel that answers it, Ryoku route used otherwise]
     readonly property var routes: ({

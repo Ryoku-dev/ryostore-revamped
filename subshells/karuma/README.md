@@ -4,7 +4,7 @@ Karuma is a configurable paper-and-ink bar style for Ryoku. It includes a horizo
 
 ## Runtime behavior
 
-- Runs as a native Ryoku bar style through `qml/bar/Main.qml`; it uses Ryoku's own UI, singletons and plugin host rather than targeting a specific window manager.
+- Runs as a native Ryoku bar style through `qml/components/bar/karuma/Main.qml`; it uses Ryoku's own UI, singletons and plugin host rather than targeting a specific window manager.
 - Reads the Ryoku shell configuration, the current desktop and theme tokens, connected display, workspace, window, media and system state, and installed Ryoku plugin metadata.
 - Writes its bar-style settings and user-selected profiles to the Karuma and Ryoku configuration and state locations.
 - Can invoke system utilities for supported controls such as networking, Bluetooth, brightness, screen recording, and keep-awake. Those actions depend on the corresponding system utility or device being available. Every `bluetoothctl` call runs under `timeout`, because without `bluetoothd` it waits for the service forever and would outlive the bar style after a switch.
@@ -20,7 +20,7 @@ Karuma's source comments describe its paper-and-ink layout as inspired by the or
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the bar or side rail, popout sheets and settings hub. Root `BarSurface.qml`, `RailSurface.qml`, `QuickSettings.qml` and `KarumaHub.qml` are parts of that bar. `KarumaConfig.qml` and `KarumaSchema.js` preserve local layout and profile settings; `assets/` retains the bundled font licences.
+`qml/components/bar/karuma/Main.qml` owns the bar or side rail, popout sheets and settings hub. Root `BarSurface.qml`, `RailSurface.qml`, `QuickSettings.qml` and `KarumaHub.qml` are parts of that bar. `KarumaConfig.qml` and `KarumaSchema.js` preserve local layout and profile settings; `assets/` retains the bundled font licences.
 
 Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
 selected launcher through `ShellState`; this item never creates a sibling dock
@@ -30,7 +30,7 @@ or launcher as a side effect. There is no extra Scene.
 
 | Kind | Id | Entry |
 |---|---|---|
-| bar | `karuma` | `qml/bar/Main.qml` |
+| bar | `karuma` | `qml/components/bar/karuma/Main.qml` |
 | sidebar (quick settings, Super+Escape) | `karuma-quick` | `qml/components/sidebar/karuma-quick/Main.qml` |
 | settings | `karuma-settings` | `data/settings/karuma-settings.json` |
 | preset | `karuma-default` | `data/presets/karuma-default.json` |

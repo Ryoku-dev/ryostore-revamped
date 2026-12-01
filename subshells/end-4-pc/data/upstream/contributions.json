@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "roster": {
-    "file": "qml/desktop/roster.json",
+    "file": "qml/components/desktopWidgets/end-4-pc/roster.json",
     "widgets": [
       "visualizer",
       "customImage",

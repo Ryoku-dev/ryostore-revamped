@@ -254,8 +254,6 @@ singleton PanelFamily 1.0 ui/PanelFamily.qml
 singleton SettingsPageRegistry 1.0 ui/SettingsPageRegistry.qml
 ButtonGroup 1.0 ../shared/common/widgets/ButtonGroup.qml
 CachedShapeCanvas 1.0 ../shared/common/widgets/CachedShapeCanvas.qml
-ColorPreviewButton 1.0 ../shared/common/widgets/ColorPreviewButton.qml
-ColorPreviewGrid 1.0 ui/widgets/ColorPreviewGrid.qml
 ConfigSubPageHost 1.0 ../shared/common/widgets/ConfigSubPageHost.qml
 CustomIcon 1.0 ui/widgets/CustomIcon.qml
 GroupButton 1.0 ../shared/common/widgets/GroupButton.qml

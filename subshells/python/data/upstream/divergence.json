@@ -312,6 +312,15 @@
     "qml/agents/qmldir": {
       "class": "adapter"
     },
+    "qml/assets/agents/claude.svg": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/agents/codex.svg": {
+      "class": "ryoku-only"
+    },
+    "qml/assets/agents/opencode-mark.svg": {
+      "class": "ryoku-only"
+    },
     "qml/assets/languages/ar.json": {
       "class": "patched",
       "lines": 13,
@@ -1169,9 +1178,6 @@
       "lines": 13,
       "upstream": "src/quickshell/bar/BarModuleRegistry.qml"
     },
-    "qml/bar/Main.qml": {
-      "class": "adapter"
-    },
     "qml/bar/Popouts.qml": {
       "class": "ryoku-only"
     },
@@ -1301,6 +1307,102 @@
       "lines": 15,
       "upstream": "src/quickshell/calendar/CalendarPopup.qml"
     },
+    "qml/components/bar/python/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/PythonFaceProvider.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/PythonRoster.js": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/Widget.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/components/MenuRow.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/components/MenuSection.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/components/MenuSlider.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/components/MenuTextField.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/components/Theme.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/components/qmldir": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonBasicOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonBatteryOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonCircleOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonCpuOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonDiskOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonGithubOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonImageOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonMusicOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonNotesOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonOpts.js": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonRamOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonTempOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonTextOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonTimeOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonTimerOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonUserOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonVisualizerOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/options/PythonWeatherOptions.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/python/roster.json": {
+      "class": "adapter"
+    },
+    "qml/components/dock/python/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/python/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/python/Preview.qml": {
+      "class": "adapter"
+    },
     "qml/components/notification/python-notifications/Main.qml": {
       "class": "adapter"
     },
@@ -1325,94 +1427,7 @@
     "qml/components/sidebar/python-syspanel/component.toml": {
       "class": "adapter"
     },
-    "qml/desktop/PythonFaceProvider.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/PythonRoster.js": {
-      "class": "adapter"
-    },
-    "qml/desktop/Widget.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/MenuRow.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/MenuSection.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/MenuSlider.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/MenuTextField.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/Theme.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/components/qmldir": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonBasicOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonBatteryOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonCircleOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonCpuOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonDiskOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonGithubOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonImageOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonMusicOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonNotesOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonOpts.js": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonRamOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonTempOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonTextOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonTimeOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonTimerOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonUserOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonVisualizerOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/options/PythonWeatherOptions.qml": {
-      "class": "adapter"
-    },
-    "qml/desktop/roster.json": {
-      "class": "adapter"
-    },
     "qml/dock/AppMenu.qml": {
-      "class": "adapter"
-    },
-    "qml/dock/Main.qml": {
       "class": "adapter"
     },
     "qml/dock/PythonDock.qml": {
@@ -1742,12 +1757,6 @@
       "upstream": "src/quickshell/launcher/EmojiSearch.qml"
     },
     "qml/launcher/LauncherSurface.qml": {
-      "class": "adapter"
-    },
-    "qml/launcher/Main.qml": {
-      "class": "adapter"
-    },
-    "qml/launcher/Preview.qml": {
       "class": "adapter"
     },
     "qml/launcher/SearchProviders.js": {
@@ -2573,6 +2582,6 @@
     "dropped": 1,
     "identical": 220,
     "patched": 200,
-    "ryoku-only": 128
+    "ryoku-only": 131
   }
 }

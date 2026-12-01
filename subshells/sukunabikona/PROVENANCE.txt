@@ -10,7 +10,7 @@ No third-party artwork, code, or remote assets are bundled. The store preview is
 made from a real capture of the author's running Ryoku desktop.
 
 2026-11-29 Hyperion v2 migration
-`qml/bar/Main.qml` owns both modes of the same adaptive bar. `qml/components/RyokuRail.qml` is its expanded view, driven by the bar controller. The rail and compact pills are mutually exclusive layouts, not separate launcher or dock products.
+`qml/components/bar/sukunabikona/Main.qml` owns both modes of the same adaptive bar. `qml/components/RyokuRail.qml` is its expanded view, driven by the bar controller. The rail and compact pills are mutually exclusive layouts, not separate launcher or dock products.
 Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
 route to the platform selection. Existing source licences and credits are kept.
 Native media and runtime provenance: screenshots/capture.json.

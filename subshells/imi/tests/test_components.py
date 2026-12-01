@@ -47,7 +47,7 @@ class ComponentParts(unittest.TestCase):
     def test_parts_left_the_entries(self):
         scene = (ITEM / "qml/Scene.qml").read_text()
         self.assertIsNone(re.search(r"^\s*(SessionScreen|Polkit) \{", scene, re.M))
-        bar = (ITEM / "qml/bar/Main.qml").read_text()
+        bar = (ITEM / "qml/components/bar/imi/Main.qml").read_text()
         self.assertEqual(bar.count('Runtime.barDraws("osd")'), 2)
         self.assertIn('Runtime.barDraws("notification")', bar)
 

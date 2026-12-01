@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "roster": {
-    "file": "data/widgets/roster.json",
+    "file": "qml/components/desktopWidgets/ii-p3drovfx-widgets/roster.json",
     "widgets": [
       "clock_cookie",
       "clock_digital",

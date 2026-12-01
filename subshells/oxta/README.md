@@ -8,7 +8,7 @@ Ambxst.
 
 ## Layout
 
-- `qml/bar/Main.qml`: the bar entry, Ambxst's unified panel per screen (frame,
+- `qml/components/bar/oxta/Main.qml`: the bar entry, Ambxst's unified panel per screen (frame,
   bar, island, corners, reservations; the dock only when the whole 0xta
   desktop and 0xta's dock are selected).
 - `qml/modules/**`, `qml/config/**`: upstream, adopted through

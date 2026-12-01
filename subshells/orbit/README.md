@@ -7,11 +7,11 @@ popouts share the same motion language.
 The style uses Ryoku's workspace, media, network, audio, battery, and theme
 services. It does not ship a separate desktop runtime.
 
-The runtime entry is `qml/bar/Main.qml`.
+The runtime entry is `qml/components/bar/orbit/Main.qml`.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the trajectory bar and system popouts. `qml/components/` contains reusable visual primitives and `qml/popouts/` the bar-attached media, network, Bluetooth, audio and battery surfaces. These popouts are not independent desktop components.
+`qml/components/bar/orbit/Main.qml` owns the trajectory bar and system popouts. `qml/components/` contains reusable visual primitives and `qml/popouts/` the bar-attached media, network, Bluetooth, audio and battery surfaces. These popouts are not independent desktop components.
 
 Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
 selected launcher through `ShellState`; this item never creates a sibling dock

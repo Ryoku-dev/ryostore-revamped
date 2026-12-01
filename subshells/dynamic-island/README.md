@@ -99,14 +99,14 @@ See `PROVENANCE.txt` for what was carried and what was rewritten.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the per-screen island, its stacked banners, the Notification Center and the settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/launcher/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
+`qml/components/bar/dynamic-island/Main.qml` owns the per-screen island, its stacked banners, the Notification Center and the settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/components/launcher/dynamic-island/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
 
 Each part is selectable on its own:
 
 | Kind | Id | Entry |
 |---|---|---|
-| bar | `dynamic-island` | `qml/bar/Main.qml` |
-| launcher | `dynamic-island` (Island Search) | `qml/launcher/Main.qml` |
+| bar | `dynamic-island` | `qml/components/bar/dynamic-island/Main.qml` |
+| launcher | `dynamic-island` (Island Search) | `qml/components/launcher/dynamic-island/Main.qml` |
 | notification | `dynamic-island-banner` (Island Banner) | `qml/components/notification/dynamic-island-banner/Main.qml` |
 | preset | `dynamic-island-default` | `data/presets/dynamic-island-default.json` |
 

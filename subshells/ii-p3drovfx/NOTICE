@@ -66,7 +66,7 @@ by tools/upstream.py status) classes each file. Ryoku-owned seams:
 - PanelHost.boot() builds ii's singletons on an event-loop turn of its own,
   and the notification card and widget faces wait for it: ii's singletons
   create each other in chains near QML's limit of ten nested creations.
-- qml/ryoku/, qml/bar/, qml/extras/ and qml/components/ are Ryoku's entries.
+- qml/ryoku/, qml/components/bar/ii-p3drovfx/, qml/extras/ and qml/components/ are Ryoku's entries.
 
 Left out
 ii's entry point, panel families and startup services (updaters, health

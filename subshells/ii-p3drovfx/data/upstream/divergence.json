@@ -948,9 +948,6 @@
     "data/settings/ii-p3drovfx-set-wallpapers.json": {
       "class": "ryoku-only"
     },
-    "data/widgets/roster.json": {
-      "class": "ryoku-only"
-    },
     "qml/CONTRIBUTORS.json": {
       "class": "identical",
       "upstream": "CONTRIBUTORS.json"
@@ -2528,10 +2525,10 @@
       "class": "identical",
       "upstream": "assets/shaders/anti-flashbang.glsl"
     },
-    "qml/bar/Main.qml": {
+    "qml/components/bar/ii-p3drovfx/Main.qml": {
       "class": "ryoku-only"
     },
-    "qml/bar/qmldir": {
+    "qml/components/bar/ii-p3drovfx/qmldir": {
       "class": "adapter"
     },
     "qml/components/cheatsheet/ii-p3drovfx-cheatsheet/Main.qml": {
@@ -2545,6 +2542,15 @@
     },
     "qml/components/clipboard/ii-p3drovfx-clipboard/qmldir": {
       "class": "adapter"
+    },
+    "qml/components/desktopWidgets/ii-p3drovfx-widgets/Widget.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/desktopWidgets/ii-p3drovfx-widgets/options/Options.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/desktopWidgets/ii-p3drovfx-widgets/roster.json": {
+      "class": "ryoku-only"
     },
     "qml/components/dock/ii-p3drovfx-dock/Main.qml": {
       "class": "ryoku-only"
@@ -15031,12 +15037,6 @@
     "qml/services/windowSwitcher/WindowSwitcherLogic.js": {
       "class": "identical",
       "upstream": "services/windowSwitcher/WindowSwitcherLogic.js"
-    },
-    "qml/widgets/Widget.qml": {
-      "class": "ryoku-only"
-    },
-    "qml/widgets/options/Options.qml": {
-      "class": "ryoku-only"
     }
   },
   "linesCounted": true,

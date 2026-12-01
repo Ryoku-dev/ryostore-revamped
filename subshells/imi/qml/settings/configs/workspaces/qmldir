@@ -1,5 +1,4 @@
 module imi.modules.settings.configs.workspaces
-WorkspacesArrangerPane 1.0 WorkspacesArrangerPane.qml
 WorkspacesCountCard 1.0 WorkspacesCountCard.qml
 WorkspacesIconShapePane 1.0 WorkspacesIconShapePane.qml
 WorkspacesIndicatorDemo 1.0 WorkspacesIndicatorDemo.qml

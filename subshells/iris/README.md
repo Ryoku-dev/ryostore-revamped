@@ -11,10 +11,10 @@ Version 2.36.0 is a modular subshell. Choosing the complete desktop sets `subshe
 | Path | Responsibility |
 |---|---|
 | `qml/Scene.qml` | Full-choice extras: policy authentication, cheatsheet, overlay tools, window-close confirmation and region-selector routing. |
-| `qml/bar/Main.qml` | Independent island bar, frame reservations, side panels, settings, notifications and OSD. |
-| `qml/dock/Dock.qml` | Independent Shima dock and app menu. It paints its own canonical surface without the bar; with the Shima bar it joins that bar's field. |
-| `qml/launcher/Main.qml` | Independent Spotlight surface with `show`, `hide`, `toggle`, `stateDump` and clipboard IPC. |
-| `qml/desktop/Widget.qml` | Adapter for the 22 actual widgets in `qml/desktop/roster.json`; options live alongside it. |
+| `qml/components/bar/iris/Main.qml` | Independent island bar, frame reservations, side panels, settings, notifications and OSD. |
+| `qml/components/dock/shima/Main.qml` | Independent Shima dock and app menu. It paints its own canonical surface without the bar; with the Shima bar it joins that bar's field. |
+| `qml/components/launcher/spotlight/Main.qml` | Independent Spotlight surface with `show`, `hide`, `toggle`, `stateDump` and clipboard IPC. |
+| `qml/components/desktopWidgets/inir/Widget.qml` | Adapter for the 22 actual widgets in `qml/components/desktopWidgets/inir/roster.json`; options live alongside it. |
 | `qml/inir/RyokuRuntime.qml` | Reference-counted shared panels. Bar and full entries compose one notification/OSD renderer; parts chosen on their own boot its state without the panel set, and it hosts the standalone OSD. |
 | `qml/components/<kind>/<id>/` | Per-kind wrappers that host one iRiS part unchanged: `osd/iris-onscreendisplay` (`IrisOSD`), `powerMenu/iris-session` (`IrisSessionScreen`), `cheatsheet/iris-cheatsheet` (`Cheatsheet`) and `polkit/iris-polkit` (`IrisPolkit`). Each stands down while the bar's or the complete subshell's panel set already holds that part. |
 | `qml/inir/` | Vendored iNiR modules, assets, services and scripts, retaining the `inir.*` import URI. |

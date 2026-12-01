@@ -21,10 +21,12 @@ screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/
 [shell]
 standaloneBar = true
 barScreenshots = ["screenshots/bar.webp", "screenshots/settings.webp", "screenshots/layout.webp"]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/qsbar/Main.qml"
 frameHost = "primary"
 owns = []
 modules = []
+# The settings window opens its pages by route name (controlcenter/kit/Routes.js).
+barInclude = ["qml/controlcenter/routes"]
 
 [shell.settings]
 ipc = "qsbar"

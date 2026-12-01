@@ -52,7 +52,7 @@ def main():
             (config / "shell.json").write_text(json.dumps({"barStyle":"tansu" if "bar" in MODES[mode] else "orpheus", "subshell":"tansu" if "extras" in MODES[mode] else "", "theme":{"design":args.design,"colours":"ryoku","subshellDesign":args.subshell_design}}))
             env.update(TANSU_TEST_MODE=mode, TANSU_ITEM_ROOT=str(item),
                        TANSU_DESIGN=args.design, TANSU_SUBSHELL_DESIGN=args.subshell_design,
-                       TANSU_FOREIGN_BAR=str(item.parent / "python/qml/bar/Main.qml"))
+                       TANSU_FOREIGN_BAR=str(item.parent / "python/qml/components/bar/python/Main.qml"))
             apps = Path(env["XDG_DATA_HOME"]) / "applications"
             apps.mkdir(parents=True)
             for filename in ("firefox.desktop", "kitty.desktop", "org.kde.dolphin.desktop"):
@@ -63,9 +63,9 @@ def main():
             source = source.replace('import "../qml/modules/common" as Common', 'import "file://' + str(item / "qml/modules/common") + '" as Common')
             entries = []
             for name in MODES[mode]:
-                path = item / "qml" / ("Scene.qml" if name == "extras" else "bar/Main.qml" if name.startswith("bar") else name + "/Main.qml")
+                path = item / "qml" / ("Scene.qml" if name == "extras" else "components/bar/tansu/Main.qml" if name.startswith("bar") else "components/launcher/tansu-phone/Main.qml" if name == "launcher" else name + "/Main.qml")
                 if mode in ("mixed", "bar-routing") and name == "launcher":
-                    path = item.parent / "python/qml/launcher/Main.qml"
+                    path = item.parent / "python/qml/components/launcher/python/Main.qml"
                 entries.append(f'create({json.dumps(str(path))}, {json.dumps(name)});')
             qml = case / "shell.qml"
             qml.write_text(source.replace("// CREATE_ENTRIES", "\n".join(entries)))

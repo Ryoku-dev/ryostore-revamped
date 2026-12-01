@@ -11,7 +11,7 @@ class ComponentContract(unittest.TestCase):
     def test_focused_bar_entry(self):
         metadata = tomllib.loads((ITEM / "item.toml").read_text())
         shell = metadata["shell"]
-        self.assertEqual(shell["entry"], "qml/bar/Main.qml")
+        self.assertEqual(shell["entry"], "qml/components/bar/lumania/Main.qml")
         self.assertTrue(shell["standaloneBar"])
         self.assertNotIn("barEntry", shell)
         self.assertNotIn("preset", shell)
@@ -48,7 +48,7 @@ class ComponentContract(unittest.TestCase):
             "powerMenu": "lumania-power",
             "wallpaperPicker": "lumania-wallpapers",
         })
-        bar = (ITEM / "qml/bar/Main.qml").read_text()
+        bar = (ITEM / "qml/components/bar/lumania/Main.qml").read_text()
         for kind, part, component in (("powerMenu", "lumania-power", "PowerNotch"),
                                       ("wallpaperPicker", "lumania-wallpapers", "WallpaperStrip")):
             entry = (ITEM / f"qml/components/{kind}/{part}/Main.qml").read_text()

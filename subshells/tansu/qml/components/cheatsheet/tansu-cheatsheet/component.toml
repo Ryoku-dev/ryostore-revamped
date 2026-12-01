@@ -2,3 +2,6 @@
 
 name = "Tansu Cheatsheet"
 description = "Tansu's cork board of shortcut notes."
+
+# Material icons are drawn from the bundled SVG set by a computed name (MaterialIcon.qml).
+include = ["qml/assets/icons"]

@@ -1,7 +1,7 @@
 HANCORE-linux, Quickshell Rise / quickshell-dots (MIT); Ryoku integration by Ryoku Team.
 
 2026-11-29 Hyperion v2 migration
-`qml/bar/Main.qml` owns the bar host. `VariantRoot.qml`, `BarSlot.qml`, `core/`, `modules/`, `panels/` and `controlcenter/` implement its layouts, widgets and popouts. The form called Dock is a bar form; the universal app dock remains a separate platform selection.
+`qml/components/bar/qsbar/Main.qml` owns the bar host. `VariantRoot.qml`, `BarSlot.qml`, `core/`, `modules/`, `panels/` and `controlcenter/` implement its layouts, widgets and popouts. The form called Dock is a bar form; the universal app dock remains a separate platform selection.
 Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
 route to the platform selection. Existing source licences and credits are kept.
 Native media and runtime provenance: screenshots/capture.json.

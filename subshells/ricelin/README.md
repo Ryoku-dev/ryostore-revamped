@@ -8,11 +8,11 @@ The Ryostore port delegates host configuration to Ryoku while retaining
 Ricelin's bar-local appearance and interaction settings. Detailed source,
 licensing, and integration history is recorded in `PROVENANCE.txt`.
 
-The runtime entry is `qml/bar/Main.qml`.
+The runtime entry is `qml/components/bar/ricelin/Main.qml`.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the reserve bands, settings IPC and idle inhibitor, and builds one `PillOverlay.qml` (Ricelin's full-screen pill overlay) per monitor. `Pill.qml` owns bar popouts. `qml/launcher/Main.qml` hosts the independent app search in `Content.qml`; it never constructs a Pill. Root controls and `Singletons/` are shared helpers, with `Runtime.qml` counting active hosts and routing the pill parts.
+`qml/components/bar/ricelin/Main.qml` owns the reserve bands, settings IPC and idle inhibitor, and builds one `PillOverlay.qml` (Ricelin's full-screen pill overlay) per monitor. `Pill.qml` owns bar popouts. `qml/components/launcher/ricelin/Main.qml` hosts the independent app search in `Content.qml`; it never constructs a Pill. Root controls and `Singletons/` are shared helpers, with `Runtime.qml` counting active hosts and routing the pill parts.
 
 Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
 selected launcher through `ShellState`; this item never creates a sibling dock
@@ -22,8 +22,8 @@ or launcher as a side effect. There is no extra Scene.
 
 | Kind | Id | Entry |
 |---|---|---|
-| bar | `ricelin` | `qml/bar/Main.qml` |
-| launcher | `ricelin` | `qml/launcher/Main.qml` |
+| bar | `ricelin` | `qml/components/bar/ricelin/Main.qml` |
+| launcher | `ricelin` | `qml/components/launcher/ricelin/Main.qml` |
 | clipboard (Super+V) | `ricelin-clipboard` | `qml/components/clipboard/ricelin-clipboard/Main.qml` |
 | wallpaperPicker (Super+W) | `ricelin-wallpaper` | `qml/components/wallpaperPicker/ricelin-wallpaper/Main.qml` |
 | powerMenu (`ryoku-shell power`) | `ricelin-power` | `qml/components/powerMenu/ricelin-power/Main.qml` |

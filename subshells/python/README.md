@@ -46,7 +46,7 @@ picker and lock screen are not ported yet; the upstream bot lists them as
 component candidates.
 
 `Scene.qml` owns only full-subshell extras: the policy prompt and optional quick
-action rail. `bar/Main.qml` owns the bars, notifications, OSD and bar popouts.
+action rail. `components/bar/python/Main.qml` owns the bars, notifications, OSD and bar popouts.
 The dock and launcher start independently and acquire only their own runtime
 role. `singletons/system/Runtime.qml` manages those roles, one dock menu across
 all dock hosts, lazy panel actions and settings accessible from every part.

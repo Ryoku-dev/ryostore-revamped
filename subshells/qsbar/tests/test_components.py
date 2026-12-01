@@ -11,7 +11,7 @@ class ComponentContract(unittest.TestCase):
     def test_focused_bar_entry(self):
         metadata = tomllib.loads((ITEM / "item.toml").read_text())
         shell = metadata["shell"]
-        self.assertEqual(shell["entry"], "qml/bar/Main.qml")
+        self.assertEqual(shell["entry"], "qml/components/bar/qsbar/Main.qml")
         self.assertTrue(shell["standaloneBar"])
         self.assertNotIn("barEntry", shell)
         self.assertNotIn("preset", shell)

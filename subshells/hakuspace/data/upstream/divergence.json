@@ -31,7 +31,7 @@
     "data/settings/hakuspace-settings.json": {
       "class": "ryoku-only"
     },
-    "qml/bar/Main.qml": {
+    "qml/components/bar/hakuspace/Main.qml": {
       "class": "adapter"
     },
     "qml/components/clipboard/hakuspace-clipboard/Main.qml": {

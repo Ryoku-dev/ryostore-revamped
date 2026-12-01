@@ -14,32 +14,32 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "19cf06adee92ba8aa01fff06fe6b4d33a736ced4719f9279a272bb950bc7da3f",
-      "size": 1658,
+      "sha256": "d1287dbd027a58833ce7e19747b6260db81a30ec0346c77d2af44b2b15c17e67",
+      "size": 1676,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "e48d41035f4b163c77fd47579f9bc50eaa958a00bf861dad5fd8e74b83f3c74c",
-      "size": 6907,
+      "sha256": "0bd0df151a36d385bb4f19d3371a6c4ea66e3e524b3f77085e3eef3d07c174b5",
+      "size": 6961,
       "source": "README.md"
     },
     {
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "3fff510662d7ca4386456a0f059a55c92c4d82cb2f1f9305af4b394e385f0ac5",
-      "size": 2172,
+      "sha256": "fcd0fec5af86b079ca36b98991a6944d99ab3edfb7ad47f4f0c5ab6529aafc1d",
+      "size": 2190,
       "source": "data/KEYBINDINGS.md"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "e44173d00677a09fcb450e505624999eabe8fdf7a396e87616ed3915f34c1d75",
-      "size": 3560,
+      "sha256": "74ad12fe5faa9d994a7429903dad31b9a4f93db6ee7981ddebeb05a1be914a32",
+      "size": 3650,
       "source": "data/keybindings.json"
     },
     {
@@ -62,8 +62,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "25b87a6361e84d751e987373a68df909f196f215973cb3628b4b88a43e57b0ac",
-      "size": 1318,
+      "sha256": "20ca2b430ecea153912e2cd5cae63092c114abf256a75abbe94c1a07b0b992fd",
+      "size": 1336,
       "source": "item.toml"
     },
     {
@@ -363,12 +363,12 @@
       "source": "qml/assets/ink/ivory.png"
     },
     {
-      "destination": "qml/bar/Main.qml",
+      "destination": "qml/components/bar/karuma/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f13630b6688b27425e274182cc56e34ce7938ce09244a68517cd78ed9c473e1d",
-      "size": 90413,
-      "source": "qml/bar/Main.qml"
+      "sha256": "cdd6dfcba7543d3f054c23cbb5de01b0b2162adeb8990cee37b7872850c11f2d",
+      "size": 90437,
+      "source": "qml/components/bar/karuma/Main.qml"
     },
     {
       "destination": "qml/components/sidebar/karuma-quick/Main.qml",
@@ -406,8 +406,8 @@
       "destination": "screenshots/capture.json",
       "install": true,
       "mode": "0644",
-      "sha256": "da1d71b1a29c0d85d10c9cbfdb193a77e6eaff53e6d21c56eabe75a31b3849bb",
-      "size": 12097,
+      "sha256": "f02d73ae7e65c9f2e7662b81c3c21d712e04096be8f3ca6494ac69156801885b",
+      "size": 12115,
       "source": "screenshots/capture.json"
     },
     {
@@ -462,16 +462,16 @@
       "destination": "tests/native.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "16e734c679fc672aa90af63c104b16397ae136f8a693b4fd2cc3bc5e9e2593e7",
-      "size": 4423,
+      "sha256": "e3fe1b6533e622370507ce20191942c1a9fcab679ac3f1afad2612240d2ca539",
+      "size": 4627,
       "source": "tests/native.qml"
     },
     {
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "132c97d62261c4c95404453b99e4725f2b1bf53b191de60e17390f9cb836b36c",
-      "size": 3001,
+      "sha256": "4c4398c3cd11e3a35f6de0e508a3c42c68bfccade88e5725cc96b533940be18c",
+      "size": 3187,
       "source": "tests/test_components.py"
     },
     {
@@ -484,6 +484,145 @@
     }
   ],
   "id": "karuma",
+  "parts": {
+    "bar": {
+      "bytes": 2007369,
+      "files": [
+        "qml/ActionButton.qml",
+        "qml/BarSurface.qml",
+        "qml/Calendar.js",
+        "qml/Eyebrow.qml",
+        "qml/InkMath.js",
+        "qml/KarumaConfig.qml",
+        "qml/KarumaData.js",
+        "qml/KarumaHub.qml",
+        "qml/KarumaNowPlaying.qml",
+        "qml/KarumaPalette.qml",
+        "qml/KarumaPlugins.qml",
+        "qml/KarumaProfiles.qml",
+        "qml/KarumaSchema.js",
+        "qml/KarumaTray.qml",
+        "qml/LevelRow.qml",
+        "qml/PaperButton.qml",
+        "qml/PopupFrame.qml",
+        "qml/PopupHeader.qml",
+        "qml/QuickSettings.qml",
+        "qml/RailSurface.qml",
+        "qml/RollText.qml",
+        "qml/SpaceTile.qml",
+        "qml/Title.js",
+        "qml/assets/fonts/Fraunces-Italic.ttf",
+        "qml/assets/fonts/Fraunces.ttf",
+        "qml/assets/fonts/SpaceGrotesk.ttf",
+        "qml/assets/fonts/YujiBoku.ttf",
+        "qml/components/bar/karuma/Main.qml",
+        "qml/qmldir"
+      ]
+    },
+    "core": {
+      "bytes": 11044,
+      "files": [
+        "LICENSE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 5228047,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/keybindings.json",
+        "data/presets/karuma-default.json",
+        "data/settings/karuma-settings.json",
+        "preview.webp",
+        "qml/ActionButton.qml",
+        "qml/BarSurface.qml",
+        "qml/Calendar.js",
+        "qml/Eyebrow.qml",
+        "qml/InkMath.js",
+        "qml/KarumaConfig.qml",
+        "qml/KarumaData.js",
+        "qml/KarumaHub.qml",
+        "qml/KarumaNowPlaying.qml",
+        "qml/KarumaPalette.qml",
+        "qml/KarumaPlugins.qml",
+        "qml/KarumaProfiles.qml",
+        "qml/KarumaSchema.js",
+        "qml/KarumaTray.qml",
+        "qml/KarumaTrayMenu.qml",
+        "qml/LevelRow.qml",
+        "qml/PaperButton.qml",
+        "qml/PopupFrame.qml",
+        "qml/PopupHeader.qml",
+        "qml/QuickSettings.qml",
+        "qml/RailSurface.qml",
+        "qml/RollText.qml",
+        "qml/SpaceTile.qml",
+        "qml/Title.js",
+        "qml/TrayMenuGroup.js",
+        "qml/assets/fonts/Fraunces-Italic.ttf",
+        "qml/assets/fonts/Fraunces-OFL.txt",
+        "qml/assets/fonts/Fraunces.ttf",
+        "qml/assets/fonts/SpaceGrotesk-OFL.txt",
+        "qml/assets/fonts/SpaceGrotesk.ttf",
+        "qml/assets/fonts/YujiBoku-OFL.txt",
+        "qml/assets/fonts/YujiBoku.ttf",
+        "qml/assets/ink/ash.png",
+        "qml/assets/ink/charcoal.png",
+        "qml/assets/ink/cinnabar.png",
+        "qml/assets/ink/ivory.png",
+        "qml/components/bar/karuma/Main.qml",
+        "qml/components/sidebar/karuma-quick/Main.qml",
+        "qml/components/sidebar/karuma-quick/component.toml",
+        "qml/qmldir",
+        "screenshots/bar.webp",
+        "screenshots/capture.json",
+        "screenshots/desktop.webp",
+        "screenshots/quick.webp",
+        "screenshots/settings.webp",
+        "tests/Calendar.test.mjs",
+        "tests/KarumaSchema.test.mjs",
+        "tests/native.json",
+        "tests/native.qml",
+        "tests/test_components.py",
+        "tests/test_settings.py"
+      ]
+    },
+    "preset/karuma-default": {
+      "bytes": 11139,
+      "files": [
+        "data/presets/karuma-default.json"
+      ]
+    },
+    "settings/karuma-settings": {
+      "bytes": 22474,
+      "files": [
+        "data/settings/karuma-settings.json"
+      ]
+    },
+    "sidebar/karuma-quick": {
+      "bytes": 1658038,
+      "files": [
+        "qml/Eyebrow.qml",
+        "qml/InkMath.js",
+        "qml/KarumaConfig.qml",
+        "qml/KarumaPalette.qml",
+        "qml/KarumaSchema.js",
+        "qml/LevelRow.qml",
+        "qml/PaperButton.qml",
+        "qml/PopupFrame.qml",
+        "qml/PopupHeader.qml",
+        "qml/QuickSettings.qml",
+        "qml/assets/fonts/Fraunces-Italic.ttf",
+        "qml/assets/fonts/Fraunces.ttf",
+        "qml/assets/fonts/SpaceGrotesk.ttf",
+        "qml/assets/fonts/YujiBoku.ttf",
+        "qml/components/sidebar/karuma-quick/Main.qml",
+        "qml/qmldir"
+      ]
+    }
+  },
   "schema": 1,
   "shell": {
     "barScreenshots": [
@@ -491,7 +630,7 @@
       "screenshots/quick.webp",
       "screenshots/settings.webp"
     ],
-    "entry": "qml/bar/Main.qml",
+    "entry": "qml/components/bar/karuma/Main.qml",
     "env": {},
     "frameHost": "each",
     "lifecycle": {},

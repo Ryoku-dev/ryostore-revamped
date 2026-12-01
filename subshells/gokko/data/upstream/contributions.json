@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "roster": {
-    "file": "qml/widgets/roster.json",
+    "file": "qml/components/desktopWidgets/gokko-widgets/roster.json",
     "widgets": [
       "weather",
       "calendar",

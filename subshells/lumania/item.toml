@@ -19,7 +19,7 @@ screenshots = ["screenshots/frame.webp", "screenshots/controls.webp", "screensho
 [shell]
 standaloneBar = true
 barScreenshots = ["screenshots/frame.webp", "screenshots/controls.webp", "screenshots/settings.webp", "screenshots/workspaces.webp"]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/lumania/Main.qml"
 frameHost = "each"
 owns = []
 modules = []

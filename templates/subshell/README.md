@@ -9,8 +9,8 @@ replace the starter preview with a real native capture before submission.
 
 ```text
 qml/
-├── bar/Main.qml                       # bar only; requests the user's selected launcher
 ├── components/
+│   ├── bar/<id>/Main.qml              # bar only; requests the user's selected launcher
 │   ├── dock/<id>-dock/Main.qml        # app strip, loaded only when its dock is selected
 │   └── launcher/<id>-launcher/
 │       ├── Main.qml                   # show/hide/toggle controller; no bar dependency
@@ -22,9 +22,11 @@ data/
 └── settings/<id>-settings.json        # the Hub page for the bar's own settings
 ```
 
-Every folder under `qml/components/<kind>/` with a `Main.qml` becomes a
-contribution of that kind; the folder name is its id. `item.toml` declares the
-bar, the settings page and the default preset. `tools/new.py` gives contributed
+Each part lives in its own folder, `qml/components/<kind>/<id>/`, so Ryoku can
+install it on its own. Every such folder with a `Main.qml` becomes a
+contribution of that kind and the folder name is its id; the bar is the
+exception, declared in `item.toml` with the settings page and the default
+preset. `tools/new.py` gives contributed
 IDs the new item prefix so separate scaffolds do not collide. Adapt the actual
 parts rather than keeping a sample feature your design does not have.
 

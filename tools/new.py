@@ -96,7 +96,10 @@ def scaffold(
         item_text = re.sub(r'^summary = .*$', 'summary = "An independent bar component"', item_text, flags=re.MULTILINE)
         item_text = re.sub(r'^description = .*$', 'description = "A bar hosted independently by Ryoku."', item_text, flags=re.MULTILINE)
         item_text = re.sub(r'^tags = .*$', 'tags = ["bar"]', item_text, flags=re.MULTILINE)
-        shutil.rmtree(destination / "qml/components")
+        # The bar is a part folder too; only the other kinds go.
+        for kind in list((destination / "qml/components").iterdir()):
+            if kind.name != "bar":
+                shutil.rmtree(kind)
         shutil.rmtree(destination / "qml/shared")
     if port is not None:
         item_text = item_text.replace('origin = "ryoku-original"', f'upstream = "https://github.com/{upstream}"')

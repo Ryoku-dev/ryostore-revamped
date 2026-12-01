@@ -91,4 +91,4 @@ new accent presets arrive on their own.
 - `qml/hakuspace/`: upstream's Hikai files.
 - `adapters/qml/hakuspace/services/`: Ryoku seams onto Ryoku's services, the Wm
   facade, Ryogami and the item's own settings file.
-- `qml/bar/` and `qml/components/<kind>/<id>/`: the Ryoku entries for each part.
+- `qml/components/bar/hakuspace/` and `qml/components/<kind>/<id>/`: the Ryoku entries for each part.

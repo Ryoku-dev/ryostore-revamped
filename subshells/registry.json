@@ -9,10 +9,22 @@
       "downloadPaused": true,
       "id": "caelestia",
       "manifest": "manifest.json",
-      "manifestSha256": "532a46b1ff7adb2f16908161188f0f2298f8696d441801e27d919e460c03af4e",
+      "manifestSha256": "91b259e45fdb90254829f8d1bede90f139c0fa420dda41515efbdbe79986188e",
       "name": "Caelestia",
       "official": false,
       "origin": "upstream",
+      "parts": {
+        "desktop": {
+          "bytes": 2342759,
+          "files": 404,
+          "name": "Caelestia"
+        },
+        "preset/caelestia-default": {
+          "bytes": 42358,
+          "files": 6,
+          "name": "Caelestia"
+        }
+      },
       "path": "subshells/caelestia",
       "preview": "preview.webp",
       "provides": {
@@ -49,12 +61,29 @@
       "downloadPaused": true,
       "id": "chroma",
       "manifest": "manifest.json",
-      "manifestSha256": "de7f9b071ffab3ff66cad84ac92e559f33f425dcf3710fe5922ee9da88818c47",
+      "manifestSha256": "a580a580033421d7a5495061b6baa68fc20a79cb17777b75f0d8b4505a663fec",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Chroma",
       "official": true,
+      "parts": {
+        "bar": {
+          "bytes": 34206,
+          "files": 11,
+          "name": "Chroma"
+        },
+        "desktop": {
+          "bytes": 3033988,
+          "files": 21,
+          "name": "Chroma"
+        },
+        "preset/chroma-default": {
+          "bytes": 7819,
+          "files": 5,
+          "name": "Chroma"
+        }
+      },
       "path": "subshells/chroma",
       "preview": "preview.webp",
       "provides": {
@@ -88,13 +117,40 @@
       "downloadPaused": true,
       "id": "dynamic-island",
       "manifest": "manifest.json",
-      "manifestSha256": "50e1b42af7fcc9883fb70e767924d9a4d459e1ec806c9174b6745c96285dd6c6",
+      "manifestSha256": "8e03385dddb58683b03d6bc6fa730023d71542a5bd818883c27cf4c3ec196f8e",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Dynamic Island",
       "official": false,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 295082,
+          "files": 41,
+          "name": "Dynamic Island"
+        },
+        "desktop": {
+          "bytes": 3698891,
+          "files": 60,
+          "name": "Dynamic Island"
+        },
+        "launcher/dynamic-island": {
+          "bytes": 110634,
+          "files": 16,
+          "name": "Island Search"
+        },
+        "notification/dynamic-island-banner": {
+          "bytes": 120995,
+          "files": 17,
+          "name": "Island Banner"
+        },
+        "preset/dynamic-island-default": {
+          "bytes": 18581,
+          "files": 5,
+          "name": "Dynamic Island"
+        }
+      },
       "path": "subshells/dynamic-island",
       "preview": "preview.webp",
       "provides": {
@@ -136,13 +192,175 @@
       "downloadPaused": true,
       "id": "end-4-pc",
       "manifest": "manifest.json",
-      "manifestSha256": "2e1aa7eddc0853c0fdd04ef54e9f1056814e0b67d7748a9470970d2231a5f3cd",
+      "manifestSha256": "2e4ca100a3bb45b0c32388c73f6740f6b910bd16c2388ec5b16ae06b1d4be83f",
       "metadata": {
         "standaloneBar": true
       },
       "name": "end-4-PC",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 5683143,
+          "files": 334,
+          "name": "end-4-PC"
+        },
+        "clipboard/end-4-pc-clipboard": {
+          "bytes": 6969583,
+          "files": 239,
+          "name": "end-4-PC clipboard"
+        },
+        "colorscheme/end-4-pc-catppuccin": {
+          "bytes": 4198581,
+          "files": 38,
+          "name": "Catppuccin"
+        },
+        "colorscheme/end-4-pc-catppuccin-light": {
+          "bytes": 4198582,
+          "files": 38,
+          "name": "Catppuccin Light"
+        },
+        "colorscheme/end-4-pc-dracula": {
+          "bytes": 4198581,
+          "files": 38,
+          "name": "Dracula"
+        },
+        "colorscheme/end-4-pc-dracula-light": {
+          "bytes": 4198582,
+          "files": 38,
+          "name": "Dracula Light"
+        },
+        "colorscheme/end-4-pc-everforest": {
+          "bytes": 4198581,
+          "files": 38,
+          "name": "Everforest"
+        },
+        "colorscheme/end-4-pc-everforest-light": {
+          "bytes": 4198582,
+          "files": 38,
+          "name": "Everforest Light"
+        },
+        "colorscheme/end-4-pc-gruvbox": {
+          "bytes": 4198581,
+          "files": 38,
+          "name": "Gruvbox"
+        },
+        "colorscheme/end-4-pc-gruvbox-light": {
+          "bytes": 4198582,
+          "files": 38,
+          "name": "Gruvbox Light"
+        },
+        "colorscheme/end-4-pc-nord": {
+          "bytes": 4198581,
+          "files": 38,
+          "name": "Nord"
+        },
+        "colorscheme/end-4-pc-nord-light": {
+          "bytes": 4198582,
+          "files": 38,
+          "name": "Nord Light"
+        },
+        "colorscheme/end-4-pc-onedark": {
+          "bytes": 4198581,
+          "files": 38,
+          "name": "One Dark"
+        },
+        "colorscheme/end-4-pc-onedark-light": {
+          "bytes": 4198582,
+          "files": 38,
+          "name": "One Dark Light"
+        },
+        "colorscheme/end-4-pc-rosepine": {
+          "bytes": 4198581,
+          "files": 38,
+          "name": "Rosé Pine"
+        },
+        "colorscheme/end-4-pc-rosepine-light": {
+          "bytes": 4198582,
+          "files": 38,
+          "name": "Rosé Pine Light"
+        },
+        "colorscheme/end-4-pc-tokyonight": {
+          "bytes": 4198581,
+          "files": 38,
+          "name": "Tokyo Night"
+        },
+        "colorscheme/end-4-pc-tokyonight-light": {
+          "bytes": 4198582,
+          "files": 38,
+          "name": "Tokyo Night Light"
+        },
+        "desktop": {
+          "bytes": 11212327,
+          "files": 998,
+          "name": "end-4-PC"
+        },
+        "desktopWidgets/end-4-pc": {
+          "bytes": 5428737,
+          "files": 287,
+          "name": "end-4-PC widgets"
+        },
+        "dock/end-4-pc-dock": {
+          "bytes": 5128303,
+          "files": 219,
+          "name": "end-4-PC dock"
+        },
+        "launcher/end-4-pc-overview": {
+          "bytes": 6969538,
+          "files": 239,
+          "name": "end-4-PC search"
+        },
+        "lockscreen/end-4-pc-lock": {
+          "bytes": 5108686,
+          "files": 220,
+          "name": "end-4-PC lock screen"
+        },
+        "notification/end-4-pc-notificationpopup": {
+          "bytes": 5058299,
+          "files": 207,
+          "name": "end-4-PC notifications"
+        },
+        "osd/end-4-pc-onscreendisplay": {
+          "bytes": 5019033,
+          "files": 197,
+          "name": "end-4-PC OSD"
+        },
+        "overview/end-4-pc-overview": {
+          "bytes": 6969538,
+          "files": 239,
+          "name": "end-4-PC overview"
+        },
+        "polkit/end-4-pc-polkit": {
+          "bytes": 5030488,
+          "files": 205,
+          "name": "end-4-PC authentication"
+        },
+        "powerMenu/end-4-pc-sessionscreen": {
+          "bytes": 5033030,
+          "files": 199,
+          "name": "end-4-PC session"
+        },
+        "preset/end-4-pc-default": {
+          "bytes": 4198658,
+          "files": 38,
+          "name": "end-4-PC"
+        },
+        "settings/end-4-pc-settings": {
+          "bytes": 4239869,
+          "files": 38,
+          "name": "end-4-PC"
+        },
+        "sidebar/end-4-pc-sidebarright": {
+          "bytes": 5534611,
+          "files": 387,
+          "name": "end-4-PC sidebar"
+        },
+        "wallpaperPicker/end-4-pc-wallpaperselector": {
+          "bytes": 5201813,
+          "files": 234,
+          "name": "end-4-PC wallpapers"
+        }
+      },
       "path": "subshells/end-4-pc",
       "preview": "preview.webp",
       "provides": {
@@ -223,7 +441,91 @@
       ],
       "upstream": "https://github.com/pctrade/end4-pC",
       "upstreamTracked": true,
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "widgets": {
+        "end-4-pc": [
+          {
+            "icon": "graphic_eq",
+            "id": "visualizer",
+            "label": "Visualizer"
+          },
+          {
+            "icon": "image",
+            "id": "customImage",
+            "label": "Custom image"
+          },
+          {
+            "icon": "photo_library",
+            "id": "imageCard",
+            "label": "Image card"
+          },
+          {
+            "icon": "emoji_emotions",
+            "id": "sticker",
+            "label": "Sticker"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "calendar",
+            "label": "Calendar"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather",
+            "label": "Weather"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock",
+            "label": "Clock"
+          },
+          {
+            "icon": "edit_note",
+            "id": "notes",
+            "label": "Notes"
+          },
+          {
+            "icon": "music_note",
+            "id": "media",
+            "label": "Media"
+          },
+          {
+            "icon": "transform",
+            "id": "images",
+            "label": "Image converter"
+          },
+          {
+            "icon": "monitor_heart",
+            "id": "resources",
+            "label": "Resources"
+          },
+          {
+            "icon": "public",
+            "id": "worldClock",
+            "label": "World clock"
+          },
+          {
+            "icon": "account_circle",
+            "id": "userCard",
+            "label": "User card"
+          },
+          {
+            "icon": "checklist",
+            "id": "todo",
+            "label": "To-do"
+          },
+          {
+            "icon": "timer",
+            "id": "timers",
+            "label": "Timers"
+          },
+          {
+            "icon": "text_fields",
+            "id": "customText",
+            "label": "Custom text"
+          }
+        ]
+      }
     },
     {
       "accent": "#9db4fd",
@@ -233,13 +535,75 @@
       "downloadPaused": true,
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "137cfc6ba0adc9038c6918981cd4e1e81780d37d7ef3b5c45c1a874c04bace59",
+      "manifestSha256": "c59ccf0196407b42c7655ef638a99e3018b9d0cca29db984179863b09ef396f6",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Gokko",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 3980874,
+          "files": 74,
+          "name": "Gokko"
+        },
+        "clipboard/gokko-clipboard": {
+          "bytes": 3981520,
+          "files": 74,
+          "name": "Gokko Clipboard"
+        },
+        "desktop": {
+          "bytes": 8784221,
+          "files": 173,
+          "name": "Gokko"
+        },
+        "desktopWidgets/gokko-widgets": {
+          "bytes": 3988900,
+          "files": 76,
+          "name": "Gokko Widgets"
+        },
+        "dock/gokko-dock": {
+          "bytes": 3981588,
+          "files": 74,
+          "name": "Gokko Dock"
+        },
+        "launcher/gokko-spotlight": {
+          "bytes": 3982414,
+          "files": 75,
+          "name": "Gokko Spotlight"
+        },
+        "lockscreen/gokko-lock": {
+          "bytes": 826214,
+          "files": 26,
+          "name": "Gokko Lock Screen"
+        },
+        "osd/gokko-osd": {
+          "bytes": 3981717,
+          "files": 74,
+          "name": "Gokko Volume and Brightness"
+        },
+        "overview/gokko-switcher": {
+          "bytes": 3981565,
+          "files": 74,
+          "name": "Gokko Window Switcher"
+        },
+        "preset/gokko-default": {
+          "bytes": 38754,
+          "files": 11,
+          "name": "Gokko"
+        },
+        "sidebar/gokko-control-center": {
+          "bytes": 3981881,
+          "files": 74,
+          "name": "Gokko Control Center"
+        },
+        "wallpaperPicker/gokko-wallpapers": {
+          "bytes": 3981564,
+          "files": 74,
+          "name": "Gokko Wallpapers"
+        }
+      },
       "path": "subshells/gokko",
       "preview": "preview.webp",
       "provides": {
@@ -291,7 +655,36 @@
       ],
       "upstream": "https://github.com/0-ss/MacShell",
       "upstreamTracked": true,
-      "version": "0.5.0"
+      "version": "0.5.0",
+      "widgets": {
+        "gokko-widgets": [
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather",
+            "label": "Gokko Weather"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "calendar",
+            "label": "Gokko Calendar"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock",
+            "label": "Gokko Clock"
+          },
+          {
+            "icon": "music_note",
+            "id": "player",
+            "label": "Gokko Player"
+          },
+          {
+            "icon": "image",
+            "id": "image",
+            "label": "Gokko Image"
+          }
+        ]
+      }
     },
     {
       "accent": "#7aa2f7",
@@ -301,13 +694,120 @@
       "downloadPaused": true,
       "id": "hakuspace",
       "manifest": "manifest.json",
-      "manifestSha256": "5d5201f9d1678ce5cd7b294669133c1468d3afad1cf92c317e0e1596217b2902",
+      "manifestSha256": "4a8132b900cb7fa1d4642b6729b6b1128f28f0f5084287ba6c6dda02f1bd75c5",
       "metadata": {
         "standaloneBar": true
       },
       "name": "HakuSpace",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 1240427,
+          "files": 176,
+          "name": "HakuSpace"
+        },
+        "clipboard/hakuspace-clipboard": {
+          "bytes": 733812,
+          "files": 115,
+          "name": "HakuSpace Clipboard"
+        },
+        "colorscheme/hakuspace-green": {
+          "bytes": 9491,
+          "files": 5,
+          "name": "HakuSpace Green"
+        },
+        "colorscheme/hakuspace-grey": {
+          "bytes": 9491,
+          "files": 5,
+          "name": "HakuSpace Grey"
+        },
+        "colorscheme/hakuspace-peach": {
+          "bytes": 9491,
+          "files": 5,
+          "name": "HakuSpace Peach"
+        },
+        "colorscheme/hakuspace-pink": {
+          "bytes": 9491,
+          "files": 5,
+          "name": "HakuSpace Pink"
+        },
+        "colorscheme/hakuspace-slate-blue": {
+          "bytes": 9491,
+          "files": 5,
+          "name": "HakuSpace Slate Blue"
+        },
+        "colorscheme/hakuspace-white": {
+          "bytes": 9491,
+          "files": 5,
+          "name": "HakuSpace White"
+        },
+        "colorscheme/hakuspace-yellow": {
+          "bytes": 9491,
+          "files": 5,
+          "name": "HakuSpace Yellow"
+        },
+        "desktop": {
+          "bytes": 2575858,
+          "files": 303,
+          "name": "HakuSpace"
+        },
+        "dock/hakuspace-dock": {
+          "bytes": 428866,
+          "files": 81,
+          "name": "HakuSpace Dockbar"
+        },
+        "launcher/hakuspace-hakumenu": {
+          "bytes": 897424,
+          "files": 131,
+          "name": "HakuMenu"
+        },
+        "lockscreen/hakuspace-lock": {
+          "bytes": 386753,
+          "files": 69,
+          "name": "HakuSpace Lock"
+        },
+        "notification/hakuspace-notification": {
+          "bytes": 340047,
+          "files": 65,
+          "name": "HakuSpace Notifications"
+        },
+        "osd/hakuspace-osd": {
+          "bytes": 328559,
+          "files": 61,
+          "name": "HakuSpace OSD"
+        },
+        "overview/hakuspace-windows": {
+          "bytes": 346384,
+          "files": 69,
+          "name": "HakuSpace Window Navigator"
+        },
+        "powerMenu/hakuspace-power": {
+          "bytes": 733800,
+          "files": 115,
+          "name": "HakuSpace Power"
+        },
+        "preset/hakuspace-default": {
+          "bytes": 9085,
+          "files": 5,
+          "name": "HakuSpace"
+        },
+        "settings/hakuspace-settings": {
+          "bytes": 18959,
+          "files": 5,
+          "name": "HakuSpace"
+        },
+        "sidebar/hakuspace-sidebar": {
+          "bytes": 389753,
+          "files": 69,
+          "name": "HakuSpace Control Center"
+        },
+        "wallpaperPicker/hakuspace-wallpaper": {
+          "bytes": 567444,
+          "files": 91,
+          "name": "HakuSpace Wallpapers"
+        }
+      },
       "path": "subshells/hakuspace",
       "preview": "preview.webp",
       "provides": {
@@ -382,12 +882,504 @@
       "downloadPaused": true,
       "id": "ii-p3drovfx",
       "manifest": "manifest.json",
-      "manifestSha256": "dc3b6e8ed890a8dc2afad621626657df9d21e265cf99081ec6990d1f5c8d95b4",
+      "manifestSha256": "0661817576da033453c1ebf07b71fd458710124df7e91d24637ae52b4123c00d",
       "metadata": {
         "standaloneBar": true
       },
       "name": "ii-p3drovfx",
       "official": true,
+      "parts": {
+        "bar": {
+          "bytes": 25835725,
+          "files": 1627,
+          "name": "ii-p3drovfx"
+        },
+        "cheatsheet/ii-p3drovfx-cheatsheet": {
+          "bytes": 23755812,
+          "files": 1337,
+          "name": "ii cheatsheet"
+        },
+        "clipboard/ii-p3drovfx-clipboard": {
+          "bytes": 23420799,
+          "files": 1284,
+          "name": "ii clipboard"
+        },
+        "colorscheme/ii-p3drovfx-amber-crt": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Amber Crt"
+        },
+        "colorscheme/ii-p3drovfx-angel": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Angel"
+        },
+        "colorscheme/ii-p3drovfx-angel-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Angel Light"
+        },
+        "colorscheme/ii-p3drovfx-ayu": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Ayu"
+        },
+        "colorscheme/ii-p3drovfx-bauhaus": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Bauhaus"
+        },
+        "colorscheme/ii-p3drovfx-bauhaus-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Bauhaus Light"
+        },
+        "colorscheme/ii-p3drovfx-blueprint": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Blueprint"
+        },
+        "colorscheme/ii-p3drovfx-braun": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Braun"
+        },
+        "colorscheme/ii-p3drovfx-braun-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Braun Light"
+        },
+        "colorscheme/ii-p3drovfx-cobalt2": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Cobalt2"
+        },
+        "colorscheme/ii-p3drovfx-cursor": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Cursor"
+        },
+        "colorscheme/ii-p3drovfx-dracula": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Dracula"
+        },
+        "colorscheme/ii-p3drovfx-everforest": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Everforest"
+        },
+        "colorscheme/ii-p3drovfx-everforest-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Everforest Light"
+        },
+        "colorscheme/ii-p3drovfx-flexoki": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Flexoki"
+        },
+        "colorscheme/ii-p3drovfx-frappe": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Frappe"
+        },
+        "colorscheme/ii-p3drovfx-game-boy": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Game Boy"
+        },
+        "colorscheme/ii-p3drovfx-github": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Github"
+        },
+        "colorscheme/ii-p3drovfx-gruber-darker": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Gruber Darker"
+        },
+        "colorscheme/ii-p3drovfx-gruvbox": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Gruvbox"
+        },
+        "colorscheme/ii-p3drovfx-gruvbox-hard": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Gruvbox Hard"
+        },
+        "colorscheme/ii-p3drovfx-gruvbox-hard-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Gruvbox Hard Light"
+        },
+        "colorscheme/ii-p3drovfx-gruvbox-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Gruvbox Light"
+        },
+        "colorscheme/ii-p3drovfx-gruvbox-materi-99ad": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Gruvbox Material Light"
+        },
+        "colorscheme/ii-p3drovfx-gruvbox-material": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Gruvbox Material"
+        },
+        "colorscheme/ii-p3drovfx-gruvbox-soft": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Gruvbox Soft"
+        },
+        "colorscheme/ii-p3drovfx-gruvbox-soft-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Gruvbox Soft Light"
+        },
+        "colorscheme/ii-p3drovfx-hazard": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Hazard"
+        },
+        "colorscheme/ii-p3drovfx-kanagawa": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Kanagawa"
+        },
+        "colorscheme/ii-p3drovfx-kodak": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Kodak"
+        },
+        "colorscheme/ii-p3drovfx-latte": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Latte"
+        },
+        "colorscheme/ii-p3drovfx-legal-pad": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Legal Pad"
+        },
+        "colorscheme/ii-p3drovfx-legal-pad-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Legal Pad Light"
+        },
+        "colorscheme/ii-p3drovfx-macchiato": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Macchiato"
+        },
+        "colorscheme/ii-p3drovfx-material-ocean": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Material Ocean"
+        },
+        "colorscheme/ii-p3drovfx-matrix": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Matrix"
+        },
+        "colorscheme/ii-p3drovfx-melange": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Melange"
+        },
+        "colorscheme/ii-p3drovfx-melange-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Melange Light"
+        },
+        "colorscheme/ii-p3drovfx-mercury": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Mercury"
+        },
+        "colorscheme/ii-p3drovfx-mocha": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Mocha"
+        },
+        "colorscheme/ii-p3drovfx-monokai-pro": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Monokai Pro"
+        },
+        "colorscheme/ii-p3drovfx-monokai-pro-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Monokai Pro Light"
+        },
+        "colorscheme/ii-p3drovfx-nord": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Nord"
+        },
+        "colorscheme/ii-p3drovfx-nothing-os": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Nothing Os"
+        },
+        "colorscheme/ii-p3drovfx-one-dark": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "One Dark"
+        },
+        "colorscheme/ii-p3drovfx-one-dark-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "One Dark Light"
+        },
+        "colorscheme/ii-p3drovfx-open-code": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Open Code"
+        },
+        "colorscheme/ii-p3drovfx-orng": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Orng"
+        },
+        "colorscheme/ii-p3drovfx-osaka-jade": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Osaka Jade"
+        },
+        "colorscheme/ii-p3drovfx-oxocarbon": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Oxocarbon"
+        },
+        "colorscheme/ii-p3drovfx-oxocarbon-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Oxocarbon Light"
+        },
+        "colorscheme/ii-p3drovfx-poimandres": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Poimandres"
+        },
+        "colorscheme/ii-p3drovfx-rose-pine": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Rose Pine"
+        },
+        "colorscheme/ii-p3drovfx-sakura": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Sakura"
+        },
+        "colorscheme/ii-p3drovfx-samurai": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Samurai"
+        },
+        "colorscheme/ii-p3drovfx-solarized": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Solarized"
+        },
+        "colorscheme/ii-p3drovfx-solarized-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Solarized Light"
+        },
+        "colorscheme/ii-p3drovfx-synthwave84": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Synthwave84"
+        },
+        "colorscheme/ii-p3drovfx-teenage-engine-d391": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Teenage Engineering Light"
+        },
+        "colorscheme/ii-p3drovfx-teenage-engineering": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Teenage Engineering"
+        },
+        "colorscheme/ii-p3drovfx-thinkpad": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Thinkpad"
+        },
+        "colorscheme/ii-p3drovfx-tokyo-night": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Tokyo Night"
+        },
+        "colorscheme/ii-p3drovfx-tokyo-night-light": {
+          "bytes": 60382,
+          "files": 5,
+          "name": "Tokyo Night Light"
+        },
+        "colorscheme/ii-p3drovfx-vercel": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Vercel"
+        },
+        "colorscheme/ii-p3drovfx-vesper": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Vesper"
+        },
+        "colorscheme/ii-p3drovfx-zen-burn": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Zen Burn"
+        },
+        "colorscheme/ii-p3drovfx-zen-garden": {
+          "bytes": 60381,
+          "files": 5,
+          "name": "Zen Garden"
+        },
+        "desktop": {
+          "bytes": 47802010,
+          "files": 3831,
+          "name": "ii-p3drovfx"
+        },
+        "desktopWidgets/ii-p3drovfx-widgets": {
+          "bytes": 25335195,
+          "files": 1650,
+          "name": "ii widgets"
+        },
+        "dock/ii-p3drovfx-dock": {
+          "bytes": 23912076,
+          "files": 1381,
+          "name": "ii dock"
+        },
+        "launcher/ii-p3drovfx-search": {
+          "bytes": 23420610,
+          "files": 1284,
+          "name": "ii search"
+        },
+        "lockscreen/ii-p3drovfx-lock": {
+          "bytes": 23098579,
+          "files": 1290,
+          "name": "ii lock screen"
+        },
+        "notification/ii-p3drovfx-notification": {
+          "bytes": 22922835,
+          "files": 1264,
+          "name": "ii notification"
+        },
+        "osd/ii-p3drovfx-osd": {
+          "bytes": 22859845,
+          "files": 1258,
+          "name": "ii OSD"
+        },
+        "overview/ii-p3drovfx-overview": {
+          "bytes": 23420592,
+          "files": 1284,
+          "name": "ii overview"
+        },
+        "polkit/ii-p3drovfx-polkit": {
+          "bytes": 22873828,
+          "files": 1263,
+          "name": "ii authentication"
+        },
+        "powerMenu/ii-p3drovfx-session": {
+          "bytes": 22876104,
+          "files": 1260,
+          "name": "ii session screen"
+        },
+        "preset/ii-p3drovfx-default": {
+          "bytes": 60503,
+          "files": 5,
+          "name": "ii-p3drovfx"
+        },
+        "settings/ii-p3drovfx-set-appearance": {
+          "bytes": 87036,
+          "files": 5,
+          "name": "ii · Appearance"
+        },
+        "settings/ii-p3drovfx-set-bar-1": {
+          "bytes": 103175,
+          "files": 5,
+          "name": "ii · Bar (1)"
+        },
+        "settings/ii-p3drovfx-set-bar-2": {
+          "bytes": 102502,
+          "files": 5,
+          "name": "ii · Bar (2)"
+        },
+        "settings/ii-p3drovfx-set-bar-3": {
+          "bytes": 69947,
+          "files": 5,
+          "name": "ii · Bar (3)"
+        },
+        "settings/ii-p3drovfx-set-cheatsheet": {
+          "bytes": 66248,
+          "files": 5,
+          "name": "ii · Cheatsheet"
+        },
+        "settings/ii-p3drovfx-set-dock": {
+          "bytes": 84571,
+          "files": 5,
+          "name": "ii · Dock"
+        },
+        "settings/ii-p3drovfx-set-island": {
+          "bytes": 102574,
+          "files": 5,
+          "name": "ii · Dynamic island"
+        },
+        "settings/ii-p3drovfx-set-lock": {
+          "bytes": 73174,
+          "files": 5,
+          "name": "ii · Lock screen"
+        },
+        "settings/ii-p3drovfx-set-notifications": {
+          "bytes": 61936,
+          "files": 5,
+          "name": "ii · Notifications"
+        },
+        "settings/ii-p3drovfx-set-osd": {
+          "bytes": 66099,
+          "files": 5,
+          "name": "ii · On-screen display"
+        },
+        "settings/ii-p3drovfx-set-search-1": {
+          "bytes": 109570,
+          "files": 5,
+          "name": "ii · Search and overview (1)"
+        },
+        "settings/ii-p3drovfx-set-search-2": {
+          "bytes": 92676,
+          "files": 5,
+          "name": "ii · Search and overview (2)"
+        },
+        "settings/ii-p3drovfx-set-sidebar": {
+          "bytes": 83122,
+          "files": 5,
+          "name": "ii · Sidebars"
+        },
+        "settings/ii-p3drovfx-set-time": {
+          "bytes": 76920,
+          "files": 5,
+          "name": "ii · Time and calendar"
+        },
+        "settings/ii-p3drovfx-set-wallpapers": {
+          "bytes": 61338,
+          "files": 5,
+          "name": "ii · Wallpaper selector"
+        },
+        "sidebar/ii-p3drovfx-dashboard": {
+          "bytes": 24681259,
+          "files": 1512,
+          "name": "ii dashboard"
+        },
+        "wallpaperPicker/ii-p3drovfx-wallpapers": {
+          "bytes": 23056601,
+          "files": 1273,
+          "name": "ii wallpaper selector"
+        }
+      },
       "path": "subshells/ii-p3drovfx",
       "preview": "preview.webp",
       "provides": {
@@ -540,7 +1532,801 @@
       ],
       "upstream": "https://github.com/P3DROVFX/ii-p3drovfx",
       "upstreamTracked": true,
-      "version": "1.0.0"
+      "version": "1.0.0",
+      "widgets": {
+        "ii-p3drovfx-widgets": [
+          {
+            "icon": "schedule",
+            "id": "clock_cookie",
+            "label": "Cookie Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_digital",
+            "label": "Digital Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_nagasaki",
+            "label": "Nagasaki Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_flex",
+            "label": "Flex Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_hori",
+            "label": "Hori Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_ios",
+            "label": "iOS Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_ios_tile",
+            "label": "iOS Tile Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_ios_analog",
+            "label": "iOS Analog Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_california",
+            "label": "California Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_nothing",
+            "label": "Nothing Digital Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "nothing_wheel_clock",
+            "label": "Nothing Wheel Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "nagasaki_text",
+            "label": "Nagasaki Text Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_word",
+            "label": "Word Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_dial",
+            "label": "Dial Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_wearos",
+            "label": "WearOS Clock (Watch)"
+          },
+          {
+            "icon": "schedule",
+            "id": "wearos_arc_clock",
+            "label": "WearOS Arc Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "concentric_clock",
+            "label": "Concentric Clock"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "month_clock",
+            "label": "Month Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "scallop_dot_clock",
+            "label": "Scallop Dot Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "scallop_number_clock",
+            "label": "Scallop Number Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "circle_pointer_clock",
+            "label": "Circle Pointer Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "triple_ring_clock",
+            "label": "Triple Ring Clock"
+          },
+          {
+            "icon": "interests",
+            "id": "clock_hour_shape",
+            "label": "Hour Shape Clock (1x1)"
+          },
+          {
+            "icon": "filter_vintage",
+            "id": "clock_bloom",
+            "label": "Bloom Clock (1x1)"
+          },
+          {
+            "icon": "pill",
+            "id": "clock_capsule",
+            "label": "Capsule Clock (2x1)"
+          },
+          {
+            "icon": "clock_loader_60",
+            "id": "clock_dome",
+            "label": "Dome Clock (2x1)"
+          },
+          {
+            "icon": "view_agenda",
+            "id": "clock_totem",
+            "label": "Totem Clock (1x2)"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_type_weight",
+            "label": "Weight Clock (1x1)"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_type_width",
+            "label": "Width Clock (2x1)"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_type_stack",
+            "label": "Stack Clock (1x2)"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_numeral",
+            "label": "Numeral Clock (1x1)"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_duo",
+            "label": "Duo Clock (2x1)"
+          },
+          {
+            "icon": "schedule",
+            "id": "grid_card_clock",
+            "label": "Grid Card Clock"
+          },
+          {
+            "icon": "schedule",
+            "id": "clock_expressive_card",
+            "label": "Expressive Card Clock"
+          },
+          {
+            "icon": "play_circle",
+            "id": "circular_media",
+            "label": "Circular Media (Watch)"
+          },
+          {
+            "icon": "play_circle",
+            "id": "media_circular",
+            "label": "Circular Media"
+          },
+          {
+            "icon": "music_note",
+            "id": "media_expressive",
+            "label": "Expressive Media"
+          },
+          {
+            "icon": "play_circle",
+            "id": "media_android",
+            "label": "Android Media"
+          },
+          {
+            "icon": "album",
+            "id": "media_cd",
+            "label": "CD Media 1x1"
+          },
+          {
+            "icon": "graphic_eq",
+            "id": "nothing_ring_media",
+            "label": "Nothing Ring Media 1x1"
+          },
+          {
+            "icon": "cloud",
+            "id": "weather_default",
+            "label": "Default Weather"
+          },
+          {
+            "icon": "sunny",
+            "id": "weather_expressive",
+            "label": "Expressive Weather"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_forecast",
+            "label": "Forecast Weather 2x1"
+          },
+          {
+            "icon": "cloud",
+            "id": "weather_card",
+            "label": "Weather Card 1x1"
+          },
+          {
+            "icon": "sunny",
+            "id": "weather_icon",
+            "label": "Weather Icon Shape"
+          },
+          {
+            "icon": "cloud",
+            "id": "weather_pill",
+            "label": "Weather Pill 1x0.5"
+          },
+          {
+            "icon": "sunny",
+            "id": "weather_circle",
+            "label": "Weather Circle Cookie"
+          },
+          {
+            "icon": "cloud",
+            "id": "nothing_weather_circle",
+            "label": "Nothing Weather Circle"
+          },
+          {
+            "icon": "volume_off",
+            "id": "volume_mute_pill",
+            "label": "Volume Mute Pill 1x0.5"
+          },
+          {
+            "icon": "wifi",
+            "id": "wifi_pill",
+            "label": "Wi-Fi Pill 1x0.5"
+          },
+          {
+            "icon": "bluetooth",
+            "id": "bluetooth_pill",
+            "label": "Bluetooth Pill 1x0.5"
+          },
+          {
+            "icon": "mic",
+            "id": "mic_pill",
+            "label": "Microphone Pill 1x0.5"
+          },
+          {
+            "icon": "dark_mode",
+            "id": "dark_mode_pill",
+            "label": "Dark Mode Pill 1x0.5"
+          },
+          {
+            "icon": "videocam",
+            "id": "screen_record_pill",
+            "label": "Screen Record Pill 1x0.5"
+          },
+          {
+            "icon": "graphic_eq",
+            "id": "easy_effects_pill",
+            "label": "EasyEffects Pill 1x0.5"
+          },
+          {
+            "icon": "graphic_eq",
+            "id": "easyeffects_preset_portrait",
+            "label": "EasyEffects Preset (portrait)"
+          },
+          {
+            "icon": "graphic_eq",
+            "id": "easyeffects_preset_landscape",
+            "label": "EasyEffects Preset (landscape)"
+          },
+          {
+            "icon": "cloud",
+            "id": "weather_typography",
+            "label": "Weather Typography"
+          },
+          {
+            "icon": "sunny",
+            "id": "weather_hourly",
+            "label": "Weather Hourly 2x1"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_monolith",
+            "label": "Weather Monolith"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_daylight",
+            "label": "Weather Daylight"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_ranges",
+            "label": "Weather Ranges"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_ribbon",
+            "label": "Weather Ribbon"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_collage",
+            "label": "Weather Collage"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_pattern",
+            "label": "Weather Pattern"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_silhouette",
+            "label": "Weather Silhouette"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_strip",
+            "label": "Weather Strip"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather_dial",
+            "label": "Weather Dial"
+          },
+          {
+            "icon": "calendar_today",
+            "id": "date_default",
+            "label": "Date Card"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "calendar_minimal",
+            "label": "Calendar Minimal 1x1"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "calendar_grid",
+            "label": "Calendar Month Grid 2x1"
+          },
+          {
+            "icon": "event",
+            "id": "calendar_agenda",
+            "label": "Calendar Agenda 1x1"
+          },
+          {
+            "icon": "event",
+            "id": "calendar_next_event",
+            "label": "Calendar Next Event 2x1"
+          },
+          {
+            "icon": "calendar_today",
+            "id": "calendar_pill",
+            "label": "Calendar Pill 1x0.5"
+          },
+          {
+            "icon": "today",
+            "id": "calendar_date_stack",
+            "label": "Date Stack (1x1)"
+          },
+          {
+            "icon": "event_note",
+            "id": "calendar_date_banner",
+            "label": "Date Banner (2x1)"
+          },
+          {
+            "icon": "view_week",
+            "id": "calendar_week_strip",
+            "label": "Week Strip (2x0.5)"
+          },
+          {
+            "icon": "calendar_view_week",
+            "id": "calendar_week_agenda",
+            "label": "Week Agenda (2x2)"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "calendar_month_tall",
+            "label": "Month Tall (1x2)"
+          },
+          {
+            "icon": "text_fields",
+            "id": "calendar_date_type",
+            "label": "Date Type (2x1)"
+          },
+          {
+            "icon": "interests",
+            "id": "calendar_date_shapes",
+            "label": "Date Shapes (2x1)"
+          },
+          {
+            "icon": "calendar_view_day",
+            "id": "calendar_upcoming_3days",
+            "label": "Calendar Upcoming 3 Days 1x1"
+          },
+          {
+            "icon": "image",
+            "id": "photo",
+            "label": "Photo"
+          },
+          {
+            "icon": "image",
+            "id": "photo_plain_1x1",
+            "label": "Plain Photo (1x1)"
+          },
+          {
+            "icon": "image",
+            "id": "photo_plain_2x1",
+            "label": "Plain Photo (2x1)"
+          },
+          {
+            "icon": "image",
+            "id": "photo_plain_1x2",
+            "label": "Plain Photo (1x2)"
+          },
+          {
+            "icon": "image",
+            "id": "photo_1x1",
+            "label": "Photo 1x1"
+          },
+          {
+            "icon": "image",
+            "id": "photo_weather_2x1",
+            "label": "Photo Weather (2x1)"
+          },
+          {
+            "icon": "image",
+            "id": "photo_pill_2x1",
+            "label": "Photo Pill Badge (2x1)"
+          },
+          {
+            "icon": "image",
+            "id": "photo_minimal_temp_2x1",
+            "label": "Photo Minimal Temp (2x1)"
+          },
+          {
+            "icon": "earbuds",
+            "id": "bluetooth_battery",
+            "label": "Bluetooth Device Battery"
+          },
+          {
+            "icon": "headphones",
+            "id": "bluetooth_headphone",
+            "label": "Bluetooth Headphone 1x2"
+          },
+          {
+            "icon": "smartphone",
+            "id": "mobile_battery",
+            "label": "Mobile Phone Battery"
+          },
+          {
+            "icon": "headphones",
+            "id": "bluetooth_headphone_cookie",
+            "label": "Bluetooth Headphone Cookie"
+          },
+          {
+            "icon": "bluetooth",
+            "id": "bluetooth_fill_cards",
+            "label": "Bluetooth Fill Cards"
+          },
+          {
+            "icon": "battery_charging_full",
+            "id": "pc_battery_bars",
+            "label": "PC Battery Bars"
+          },
+          {
+            "icon": "power",
+            "id": "pc_battery_cable",
+            "label": "PC Battery Cable"
+          },
+          {
+            "icon": "battery_full",
+            "id": "devices_battery_list",
+            "label": "Connected Devices Battery List (2x1)"
+          },
+          {
+            "icon": "battery_full",
+            "id": "devices_battery_list_1x1",
+            "label": "Connected Devices Battery List (1x1)"
+          },
+          {
+            "icon": "earbuds",
+            "id": "bluetooth_earbuds_stem",
+            "label": "Bluetooth Earbuds Stem"
+          },
+          {
+            "icon": "mail",
+            "id": "email_inbox",
+            "label": "Email Inbox (1x1)"
+          },
+          {
+            "icon": "mail",
+            "id": "email_inbox_2x1",
+            "label": "Email Inbox (2x1)"
+          },
+          {
+            "icon": "auto_awesome",
+            "id": "ai_chat",
+            "label": "AI Chat"
+          },
+          {
+            "icon": "note_stack",
+            "id": "notes_widget",
+            "label": "Notes (1x1)"
+          },
+          {
+            "icon": "note_stack",
+            "id": "notes_widget_2x1",
+            "label": "Notes (2x1)"
+          },
+          {
+            "icon": "queue_music",
+            "id": "media_poster",
+            "label": "Poster Media (1x2)"
+          },
+          {
+            "icon": "album",
+            "id": "media_deck",
+            "label": "Deck Media (2x1)"
+          },
+          {
+            "icon": "motion_photos_on",
+            "id": "media_halo",
+            "label": "Halo Media (1x1)"
+          },
+          {
+            "icon": "photo_album",
+            "id": "media_cover",
+            "label": "Cover Media (1x2)"
+          },
+          {
+            "icon": "graphic_eq",
+            "id": "compact_media",
+            "label": "Compact Media (2x1)"
+          },
+          {
+            "icon": "widgets",
+            "id": "quick_actions",
+            "label": "Quick Actions"
+          },
+          {
+            "icon": "search",
+            "id": "android_search_bar",
+            "label": "Android Search Bar"
+          },
+          {
+            "icon": "search",
+            "id": "search_pill",
+            "label": "Search Pill"
+          },
+          {
+            "icon": "swap_horiz",
+            "id": "converter_2x1",
+            "label": "Converter (2x1)"
+          },
+          {
+            "icon": "shelves",
+            "id": "shelf_1x1",
+            "label": "Drop Shelf (1x1)"
+          },
+          {
+            "icon": "shelves",
+            "id": "shelf_2x1",
+            "label": "Drop Shelf (2x1)"
+          },
+          {
+            "icon": "shelves",
+            "id": "shelf_1x2",
+            "label": "Drop Shelf (1x2)"
+          },
+          {
+            "icon": "bookmarks",
+            "id": "favorites_1x1",
+            "label": "Favorites (1x1)"
+          },
+          {
+            "icon": "bookmarks",
+            "id": "favorites_row",
+            "label": "Favorites (1x0.5)"
+          },
+          {
+            "icon": "search",
+            "id": "search_pixel",
+            "label": "Pixel Search Bar"
+          },
+          {
+            "icon": "manage_search",
+            "id": "search_shortcuts",
+            "label": "Search with Shortcuts"
+          },
+          {
+            "icon": "format_quote",
+            "id": "quote",
+            "label": "Quote"
+          },
+          {
+            "icon": "task_alt",
+            "id": "todo_focus",
+            "label": "To-Do Focus (1x1)"
+          },
+          {
+            "icon": "checklist",
+            "id": "todo_board",
+            "label": "To-Do Board (2x1)"
+          },
+          {
+            "icon": "list_alt",
+            "id": "todo_column",
+            "label": "To-Do Column (1x2)"
+          },
+          {
+            "icon": "timer",
+            "id": "timer_pomodoro",
+            "label": "Pomodoro (1x1)"
+          },
+          {
+            "icon": "timer_play",
+            "id": "timer_stopwatch",
+            "label": "Stopwatch (1x1)"
+          },
+          {
+            "icon": "hourglass_bottom",
+            "id": "timer_countdown",
+            "label": "Countdown (1x1)"
+          },
+          {
+            "icon": "translate",
+            "id": "translator_widget",
+            "label": "Translator (1x2)"
+          },
+          {
+            "icon": "water_full",
+            "id": "water_glass",
+            "label": "Water Glass (2x1)"
+          },
+          {
+            "icon": "cast",
+            "id": "phone_key",
+            "label": "Phone Key (1x1)"
+          },
+          {
+            "icon": "phone_android",
+            "id": "phone_deck",
+            "label": "Phone Deck (2x1)"
+          },
+          {
+            "icon": "smartphone",
+            "id": "phone_tower",
+            "label": "Phone Tower (1x2)"
+          },
+          {
+            "icon": "send_to_mobile",
+            "id": "send_drop",
+            "label": "Send (2x1)"
+          },
+          {
+            "icon": "power_settings_new",
+            "id": "session_grid",
+            "label": "Session (1x1)"
+          },
+          {
+            "icon": "water_drop",
+            "id": "water_reminder",
+            "label": "Water Reminder"
+          },
+          {
+            "icon": "dashboard",
+            "id": "at_a_glance",
+            "label": "At a Glance"
+          },
+          {
+            "icon": "memory",
+            "id": "resource_cpu_pill",
+            "label": "CPU Resource Pill"
+          },
+          {
+            "icon": "memory_alt",
+            "id": "resource_ram_pill",
+            "label": "RAM Resource Pill"
+          },
+          {
+            "icon": "hard_drive",
+            "id": "resource_disk_pill",
+            "label": "Disk Resource Pill"
+          },
+          {
+            "icon": "bar_chart",
+            "id": "resource_columns",
+            "label": "Resource Columns"
+          },
+          {
+            "icon": "grid_view",
+            "id": "resource_tiles",
+            "label": "Resource Tiles"
+          },
+          {
+            "icon": "donut_large",
+            "id": "resource_fill_cards",
+            "label": "Resource Fill Cards"
+          },
+          {
+            "icon": "hard_drive",
+            "id": "resource_nothing_disk",
+            "label": "Nothing Storage Widget"
+          },
+          {
+            "icon": "memory",
+            "id": "resource_nothing_cpu",
+            "label": "Nothing CPU Widget"
+          },
+          {
+            "icon": "memory_alt",
+            "id": "resource_nothing_ram",
+            "label": "Nothing RAM Widget"
+          },
+          {
+            "icon": "donut_large",
+            "id": "wellbeing_screen_ring",
+            "label": "Screen Time"
+          },
+          {
+            "icon": "hourglass_top",
+            "id": "wellbeing_limits",
+            "label": "Daily Limits"
+          },
+          {
+            "icon": "bedtime",
+            "id": "wellbeing_bedtime",
+            "label": "Bedtime"
+          },
+          {
+            "icon": "ecg_heart",
+            "id": "wellbeing_vitals",
+            "label": "Vitals"
+          },
+          {
+            "icon": "self_improvement",
+            "id": "wellbeing_break",
+            "label": "Take a Break"
+          },
+          {
+            "icon": "view_day",
+            "id": "wellbeing_day",
+            "label": "Your Day"
+          },
+          {
+            "icon": "cake",
+            "id": "people_birthday",
+            "label": "Next Birthday"
+          },
+          {
+            "icon": "timeline",
+            "id": "people_birthdays",
+            "label": "Birthdays"
+          },
+          {
+            "icon": "celebration",
+            "id": "people_holiday",
+            "label": "Next Holiday"
+          },
+          {
+            "icon": "event_upcoming",
+            "id": "people_countdowns",
+            "label": "Countdowns"
+          },
+          {
+            "icon": "group",
+            "id": "people_favorites",
+            "label": "Favorite People"
+          },
+          {
+            "icon": "home_iot_device",
+            "id": "home_devices",
+            "label": "Home"
+          }
+        ]
+      }
     },
     {
       "accent": "#9ecaff",
@@ -550,13 +2336,55 @@
       "downloadPaused": true,
       "id": "imi",
       "manifest": "manifest.json",
-      "manifestSha256": "582fb1c60921728b8527ffb17866b1fe2728beb21004a4f5e442a85efe5a2455",
+      "manifestSha256": "991dbfeae8ad187757c5dd82d2023fbd01c8ad9fd7fc173f19dcdd0fb4031e53",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Imi",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 45767958,
+          "files": 2098,
+          "name": "Imi"
+        },
+        "desktop": {
+          "bytes": 55054380,
+          "files": 2460,
+          "name": "Imi"
+        },
+        "dock/ii": {
+          "bytes": 45081235,
+          "files": 2010,
+          "name": "Imi"
+        },
+        "notification/imi-notification": {
+          "bytes": 45082603,
+          "files": 2010,
+          "name": "Imi Card"
+        },
+        "osd/imi-osd": {
+          "bytes": 45084255,
+          "files": 2010,
+          "name": "Imi Pill"
+        },
+        "polkit/imi-polkit": {
+          "bytes": 45100194,
+          "files": 2013,
+          "name": "Imi Prompt"
+        },
+        "powerMenu/imi-session": {
+          "bytes": 45097720,
+          "files": 2011,
+          "name": "Imi Session"
+        },
+        "preset/imi-default": {
+          "bytes": 45080754,
+          "files": 2010,
+          "name": "Imi"
+        }
+      },
       "path": "subshells/imi",
       "preview": "preview.webp",
       "provides": {
@@ -612,13 +2440,305 @@
       "downloadPaused": true,
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "23a219268b95b083c03d96a15c899326dd4819469cedfb9b8dd45b4a8ccd965b",
+      "manifestSha256": "174ecdfb2f057045cdecc6d5e9477128877790c20b6c7b4375ef30c2a1da49d6",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Shima",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 13632254,
+          "files": 578,
+          "name": "Shima"
+        },
+        "cheatsheet/iris-cheatsheet": {
+          "bytes": 12850316,
+          "files": 517,
+          "name": "Shima"
+        },
+        "colorscheme/iris-angel": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Angel"
+        },
+        "colorscheme/iris-angel-light": {
+          "bytes": 539403,
+          "files": 102,
+          "name": "Angel Light"
+        },
+        "colorscheme/iris-ayu": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Ayu"
+        },
+        "colorscheme/iris-catppuccin-frappe": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Catppuccin Frappe"
+        },
+        "colorscheme/iris-catppuccin-latte": {
+          "bytes": 539403,
+          "files": 102,
+          "name": "Catppuccin Latte"
+        },
+        "colorscheme/iris-catppuccin-macchiato": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Catppuccin Macchiato"
+        },
+        "colorscheme/iris-catppuccin-mocha": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Catppuccin Mocha"
+        },
+        "colorscheme/iris-cobalt2": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Cobalt2"
+        },
+        "colorscheme/iris-crush-charm": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Crush Charm"
+        },
+        "colorscheme/iris-cursor": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Cursor"
+        },
+        "colorscheme/iris-dracula": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Dracula"
+        },
+        "colorscheme/iris-everforest": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Everforest"
+        },
+        "colorscheme/iris-fields-of-the-shire": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Fields of the Shire"
+        },
+        "colorscheme/iris-fields-of-the-shire-light": {
+          "bytes": 539403,
+          "files": 102,
+          "name": "Fields of the Shire Light"
+        },
+        "colorscheme/iris-flexoki": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Flexoki"
+        },
+        "colorscheme/iris-github-dark": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "GitHub Dark"
+        },
+        "colorscheme/iris-gruvbox-dark": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Gruvbox Dark"
+        },
+        "colorscheme/iris-gruvbox-material": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Gruvbox Material"
+        },
+        "colorscheme/iris-iris-ink": {
+          "bytes": 539403,
+          "files": 102,
+          "name": "iRiS Ink"
+        },
+        "colorscheme/iris-kanagawa": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Kanagawa"
+        },
+        "colorscheme/iris-kanagawa-dragon": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Kanagawa Dragon"
+        },
+        "colorscheme/iris-lucent-orng": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Lucent Orng"
+        },
+        "colorscheme/iris-material-black": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Material Black"
+        },
+        "colorscheme/iris-material-ocean": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Material Ocean"
+        },
+        "colorscheme/iris-matrix": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Matrix"
+        },
+        "colorscheme/iris-mercury": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Mercury"
+        },
+        "colorscheme/iris-monokai": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Monokai"
+        },
+        "colorscheme/iris-monokai-pro": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Monokai Pro"
+        },
+        "colorscheme/iris-nightowl": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Night Owl"
+        },
+        "colorscheme/iris-nord": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Nord"
+        },
+        "colorscheme/iris-one-dark": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "One Dark"
+        },
+        "colorscheme/iris-orng": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Orng"
+        },
+        "colorscheme/iris-osaka-jade": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Osaka Jade"
+        },
+        "colorscheme/iris-palenight": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Palenight"
+        },
+        "colorscheme/iris-regalia": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Regalia"
+        },
+        "colorscheme/iris-regalia-ivory": {
+          "bytes": 539403,
+          "files": 102,
+          "name": "Regalia Ivory"
+        },
+        "colorscheme/iris-rose-pine": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Rosé Pine"
+        },
+        "colorscheme/iris-sakura": {
+          "bytes": 539403,
+          "files": 102,
+          "name": "Sakura"
+        },
+        "colorscheme/iris-samurai": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Samurai"
+        },
+        "colorscheme/iris-solarized-dark": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Solarized Dark"
+        },
+        "colorscheme/iris-synthwave84": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Synthwave '84"
+        },
+        "colorscheme/iris-tokyo-night": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Tokyo Night"
+        },
+        "colorscheme/iris-vercel": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Vercel"
+        },
+        "colorscheme/iris-vesper": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Vesper"
+        },
+        "colorscheme/iris-vitesse-dark": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Vitesse Dark"
+        },
+        "colorscheme/iris-vitesse-light": {
+          "bytes": 539403,
+          "files": 102,
+          "name": "Vitesse Light"
+        },
+        "colorscheme/iris-zen-garden": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Zen Garden"
+        },
+        "colorscheme/iris-zenburn": {
+          "bytes": 539402,
+          "files": 102,
+          "name": "Zenburn"
+        },
+        "desktop": {
+          "bytes": 39563694,
+          "files": 1182,
+          "name": "Shima"
+        },
+        "desktopWidgets/inir": {
+          "bytes": 14022108,
+          "files": 661,
+          "name": "inir"
+        },
+        "dock/shima": {
+          "bytes": 12961700,
+          "files": 522,
+          "name": "Shima"
+        },
+        "launcher/spotlight": {
+          "bytes": 12934392,
+          "files": 522,
+          "name": "Spotlight"
+        },
+        "osd/iris-onscreendisplay": {
+          "bytes": 12850663,
+          "files": 517,
+          "name": "Shima"
+        },
+        "polkit/iris-polkit": {
+          "bytes": 12849473,
+          "files": 517,
+          "name": "Shima"
+        },
+        "powerMenu/iris-session": {
+          "bytes": 12850446,
+          "files": 517,
+          "name": "Shima"
+        },
+        "preset/iris-default": {
+          "bytes": 539205,
+          "files": 102,
+          "name": "Shima"
+        }
+      },
       "path": "subshells/iris",
       "preview": "preview.webp",
       "provides": {
@@ -725,7 +2845,121 @@
       ],
       "upstream": "https://github.com/snowarch/iNiR",
       "upstreamTracked": true,
-      "version": "2.36.0"
+      "version": "2.36.0",
+      "widgets": {
+        "inir": [
+          {
+            "icon": "schedule",
+            "id": "clock",
+            "label": "Clock"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather",
+            "label": "Weather"
+          },
+          {
+            "icon": "music_note",
+            "id": "mediaControls",
+            "label": "Now Playing"
+          },
+          {
+            "icon": "toggle_on",
+            "id": "controls",
+            "label": "Controls"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "monthCalendar",
+            "label": "Calendar"
+          },
+          {
+            "icon": "event_upcoming",
+            "id": "calendarUpcoming",
+            "label": "Up next"
+          },
+          {
+            "icon": "checklist",
+            "id": "todo",
+            "label": "Tasks"
+          },
+          {
+            "icon": "sticky_note_2",
+            "id": "notes",
+            "label": "Notes"
+          },
+          {
+            "icon": "timer",
+            "id": "timers",
+            "label": "Timers"
+          },
+          {
+            "icon": "hourglass_bottom",
+            "id": "screenTime",
+            "label": "Screen Time"
+          },
+          {
+            "icon": "monitor_heart",
+            "id": "systemMonitor",
+            "label": "Vitals"
+          },
+          {
+            "icon": "battery_full",
+            "id": "battery",
+            "label": "Batteries"
+          },
+          {
+            "icon": "public",
+            "id": "worldClock",
+            "label": "World clock"
+          },
+          {
+            "icon": "today",
+            "id": "dateBadge",
+            "label": "Date"
+          },
+          {
+            "icon": "account_circle",
+            "id": "userCard",
+            "label": "Profile"
+          },
+          {
+            "icon": "timelapse",
+            "id": "uptime",
+            "label": "Uptime"
+          },
+          {
+            "icon": "newspaper",
+            "id": "newsTicker",
+            "label": "News"
+          },
+          {
+            "icon": "image",
+            "id": "customImage",
+            "label": "Custom Image"
+          },
+          {
+            "icon": "article",
+            "id": "editorial",
+            "label": "Editorial"
+          },
+          {
+            "icon": "sync_alt",
+            "id": "imageConverter",
+            "label": "Image Converter"
+          },
+          {
+            "icon": "translate",
+            "id": "japaneseTypography",
+            "label": "Japanese Type"
+          },
+          {
+            "icon": "graphic_eq",
+            "id": "visualizer",
+            "label": "Shima Visualizer"
+          }
+        ]
+      }
     },
     {
       "accent": "#c74637",
@@ -735,13 +2969,40 @@
       "downloadPaused": true,
       "id": "karuma",
       "manifest": "manifest.json",
-      "manifestSha256": "49a0b24c13a0d8b7de43fa156b96f1712e0dcf6adbec49e5437b3921fcaf85d2",
+      "manifestSha256": "d76f5a8a5961bf92d6d12b65a6e4d8ed436ca1d0ffa28d022dfd4088d3360bd2",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Karuma",
       "official": true,
       "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 2007369,
+          "files": 33,
+          "name": "Karuma"
+        },
+        "desktop": {
+          "bytes": 5228047,
+          "files": 60,
+          "name": "Karuma"
+        },
+        "preset/karuma-default": {
+          "bytes": 11139,
+          "files": 5,
+          "name": "Karuma"
+        },
+        "settings/karuma-settings": {
+          "bytes": 22474,
+          "files": 5,
+          "name": "Karuma"
+        },
+        "sidebar/karuma-quick": {
+          "bytes": 1658038,
+          "files": 20,
+          "name": "Karuma Quick Settings"
+        }
+      },
       "path": "subshells/karuma",
       "preview": "preview.webp",
       "provides": {
@@ -782,13 +3043,40 @@
       "downloadPaused": true,
       "id": "lumania",
       "manifest": "manifest.json",
-      "manifestSha256": "6a3d0330c6a7ece00fd24b03759bed81b1396b261de306a24743478b4027a7e3",
+      "manifestSha256": "113a1c36570949607bce42865fda85228417ff3166bd5a9262117ec14b1f0d2b",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Lumania",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 193021,
+          "files": 24,
+          "name": "Lumania"
+        },
+        "desktop": {
+          "bytes": 4713831,
+          "files": 45,
+          "name": "Lumania"
+        },
+        "powerMenu/lumania-power": {
+          "bytes": 39802,
+          "files": 10,
+          "name": "Lumania Power Notch"
+        },
+        "preset/lumania-default": {
+          "bytes": 12731,
+          "files": 5,
+          "name": "Lumania"
+        },
+        "wallpaperPicker/lumania-wallpapers": {
+          "bytes": 57531,
+          "files": 12,
+          "name": "Lumania Filmstrip"
+        }
+      },
       "path": "subshells/lumania",
       "preview": "preview.webp",
       "provides": {
@@ -831,13 +3119,95 @@
       "downloadPaused": true,
       "id": "minflair",
       "manifest": "manifest.json",
-      "manifestSha256": "a63bd5586521fc13073fccb31d5857ff6c89552dabeaed4579c55d78cf528e28",
+      "manifestSha256": "afad753f1a42e6338f4554a2a184c5199b51fe22fda548c72a958bb76f2068ae",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Minflair",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 918394,
+          "files": 328,
+          "name": "Minflair"
+        },
+        "cheatsheet/minflair-keybindscheatsheet": {
+          "bytes": 285812,
+          "files": 164,
+          "name": "Minflair Keybinds"
+        },
+        "clipboard/minflair-clipboard": {
+          "bytes": 296635,
+          "files": 163,
+          "name": "Minflair Clipboard"
+        },
+        "colorscheme/minflair-default": {
+          "bytes": 116267,
+          "files": 116,
+          "name": "Default"
+        },
+        "colorscheme/minflair-default-light": {
+          "bytes": 116268,
+          "files": 116,
+          "name": "Default Light"
+        },
+        "desktop": {
+          "bytes": 2221838,
+          "files": 395,
+          "name": "Minflair"
+        },
+        "launcher/minflair-launcher": {
+          "bytes": 315599,
+          "files": 169,
+          "name": "Minflair Launcher"
+        },
+        "lockscreen/minflair-lockscreen": {
+          "bytes": 274652,
+          "files": 153,
+          "name": "Minflair Lock"
+        },
+        "notification/minflair-notifications": {
+          "bytes": 245236,
+          "files": 149,
+          "name": "Minflair Notification"
+        },
+        "osd/minflair-osd": {
+          "bytes": 239536,
+          "files": 144,
+          "name": "Minflair OSD"
+        },
+        "powerMenu/minflair-powermenu": {
+          "bytes": 277097,
+          "files": 160,
+          "name": "Minflair Power"
+        },
+        "preset/minflair-default": {
+          "bytes": 116614,
+          "files": 116,
+          "name": "Minflair"
+        },
+        "recording/minflair-recording": {
+          "bytes": 240008,
+          "files": 145,
+          "name": "Minflair Recording"
+        },
+        "settings/minflair-settings": {
+          "bytes": 121221,
+          "files": 116,
+          "name": "Minflair"
+        },
+        "sidebar/minflair-controlcenter": {
+          "bytes": 333651,
+          "files": 168,
+          "name": "Minflair Control Center"
+        },
+        "wallpaperPicker/minflair-wallpaperselector": {
+          "bytes": 294531,
+          "files": 163,
+          "name": "Minflair Wallpapers"
+        }
+      },
       "path": "subshells/minflair",
       "preview": "preview.webp",
       "provides": {
@@ -914,13 +3284,160 @@
       "downloadPaused": true,
       "id": "nomarchy",
       "manifest": "manifest.json",
-      "manifestSha256": "4309cac1439c342bb453361871229734a25ec4de6c626b68e201695becc3e725",
+      "manifestSha256": "e55f508e98fbaae29431be9506ad5dedfab20714488cb27f062192e0cb9ee8bc",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Nomarchy",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 3430967,
+          "files": 357,
+          "name": "Nomarchy"
+        },
+        "colorscheme/nomarchy-catppuccin": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Catppuccin"
+        },
+        "colorscheme/nomarchy-catppuccin-latte": {
+          "bytes": 41875,
+          "files": 35,
+          "name": "Catppuccin Latte"
+        },
+        "colorscheme/nomarchy-ethereal": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Ethereal"
+        },
+        "colorscheme/nomarchy-everforest": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Everforest"
+        },
+        "colorscheme/nomarchy-flexoki-light": {
+          "bytes": 41875,
+          "files": 35,
+          "name": "Flexoki Light"
+        },
+        "colorscheme/nomarchy-gruvbox": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Gruvbox"
+        },
+        "colorscheme/nomarchy-hackerman": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Hackerman"
+        },
+        "colorscheme/nomarchy-kanagawa": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Kanagawa"
+        },
+        "colorscheme/nomarchy-last-horizon": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Last Horizon"
+        },
+        "colorscheme/nomarchy-lumon": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Lumon"
+        },
+        "colorscheme/nomarchy-lupine": {
+          "bytes": 41875,
+          "files": 35,
+          "name": "Lupine"
+        },
+        "colorscheme/nomarchy-matte-black": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Matte Black"
+        },
+        "colorscheme/nomarchy-miasma": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Miasma"
+        },
+        "colorscheme/nomarchy-nord": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Nord"
+        },
+        "colorscheme/nomarchy-osaka-jade": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Osaka Jade"
+        },
+        "colorscheme/nomarchy-retro-82": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Retro 82"
+        },
+        "colorscheme/nomarchy-ristretto": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Ristretto"
+        },
+        "colorscheme/nomarchy-rose-pine": {
+          "bytes": 41875,
+          "files": 35,
+          "name": "Rose Pine"
+        },
+        "colorscheme/nomarchy-solitude": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Solitude"
+        },
+        "colorscheme/nomarchy-tokyo-night": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Tokyo Night"
+        },
+        "colorscheme/nomarchy-vantablack": {
+          "bytes": 41874,
+          "files": 35,
+          "name": "Vantablack"
+        },
+        "colorscheme/nomarchy-white": {
+          "bytes": 41875,
+          "files": 35,
+          "name": "White"
+        },
+        "desktop": {
+          "bytes": 23762244,
+          "files": 447,
+          "name": "Nomarchy"
+        },
+        "launcher/nomarchy": {
+          "bytes": 1841347,
+          "files": 188,
+          "name": "Nomarchy"
+        },
+        "notification/nomarchy-notifications": {
+          "bytes": 181334,
+          "files": 54,
+          "name": "Nomarchy"
+        },
+        "osd/nomarchy-osd": {
+          "bytes": 165853,
+          "files": 56,
+          "name": "Nomarchy"
+        },
+        "powerMenu/nomarchy-system": {
+          "bytes": 1840727,
+          "files": 187,
+          "name": "Nomarchy"
+        },
+        "preset/nomarchy-default": {
+          "bytes": 41630,
+          "files": 35,
+          "name": "Nomarchy"
+        }
+      },
       "path": "subshells/nomarchy",
       "preview": "preview.webp",
       "provides": {
@@ -991,13 +3508,30 @@
       "downloadPaused": true,
       "id": "orbit",
       "manifest": "manifest.json",
-      "manifestSha256": "2f80e701ed9c91b80dd47523efa74d27cf8d42f573a0d0ef7d81bb83ae093a1a",
+      "manifestSha256": "bdf2945d6920cfba098ef5e515f7447fdd63d6a57c63b53451b11c1b704e4242",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Orbit",
       "official": true,
       "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 151928,
+          "files": 18,
+          "name": "Orbit"
+        },
+        "desktop": {
+          "bytes": 3178706,
+          "files": 28,
+          "name": "Orbit"
+        },
+        "preset/orbit-default": {
+          "bytes": 41512,
+          "files": 5,
+          "name": "Orbit"
+        }
+      },
       "path": "subshells/orbit",
       "preview": "preview.webp",
       "provides": {
@@ -1032,12 +3566,184 @@
       "downloadPaused": true,
       "id": "oxta",
       "manifest": "manifest.json",
-      "manifestSha256": "a52c5ee6a767e6fe2ac524aea2ad5a8e42f89dd5326e885c174c8671b82120e8",
+      "manifestSha256": "76d9e034d870f6472ddd90260e0276beb0ba54a9f6829d49d4b68c747a2bf120",
       "metadata": {
         "standaloneBar": true
       },
       "name": "0xta",
       "official": true,
+      "parts": {
+        "bar": {
+          "bytes": 2968472,
+          "files": 205,
+          "name": "0xta"
+        },
+        "clipboard/oxta-clipboard": {
+          "bytes": 1742007,
+          "files": 97,
+          "name": "0xta Clipboard"
+        },
+        "colorscheme/oxta-ayu": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Ayu"
+        },
+        "colorscheme/oxta-catppuccin": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Catppuccin"
+        },
+        "colorscheme/oxta-everforest": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Everforest"
+        },
+        "colorscheme/oxta-github": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "GitHub"
+        },
+        "colorscheme/oxta-gruvbox": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Gruvbox"
+        },
+        "colorscheme/oxta-kanagawa": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Kanagawa"
+        },
+        "colorscheme/oxta-nord": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Nord"
+        },
+        "colorscheme/oxta-paradise": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Paradise"
+        },
+        "colorscheme/oxta-posterpole": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Posterpole"
+        },
+        "colorscheme/oxta-rose-pine": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Rose Pine"
+        },
+        "colorscheme/oxta-tokyonight": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Tokyonight"
+        },
+        "colorscheme/oxta-yoru": {
+          "bytes": 212964,
+          "files": 9,
+          "name": "Yoru"
+        },
+        "desktop": {
+          "bytes": 4133335,
+          "files": 476,
+          "name": "0xta"
+        },
+        "dock/oxta-dock": {
+          "bytes": 1113519,
+          "files": 88,
+          "name": "0xta Dock"
+        },
+        "launcher/oxta-launcher": {
+          "bytes": 1741533,
+          "files": 96,
+          "name": "0xta Launcher"
+        },
+        "lockscreen/oxta-lockscreen": {
+          "bytes": 1143429,
+          "files": 92,
+          "name": "0xta lock screen"
+        },
+        "notification/oxta-notification": {
+          "bytes": 1094720,
+          "files": 83,
+          "name": "0xta notifications"
+        },
+        "osd/oxta-osd": {
+          "bytes": 1079747,
+          "files": 80,
+          "name": "0xta OSD"
+        },
+        "overview/oxta-overview": {
+          "bytes": 1183791,
+          "files": 90,
+          "name": "0xta Overview"
+        },
+        "powerMenu/oxta-powermenu": {
+          "bytes": 1079156,
+          "files": 81,
+          "name": "0xta Power Menu"
+        },
+        "preset/oxta-caelestiax": {
+          "bytes": 231068,
+          "files": 9,
+          "name": "Caelestiax"
+        },
+        "preset/oxta-default": {
+          "bytes": 231093,
+          "files": 9,
+          "name": "0xta Default"
+        },
+        "preset/oxta-dotsquared": {
+          "bytes": 231436,
+          "files": 9,
+          "name": "Dotsquared"
+        },
+        "preset/oxta-frutiger-aero": {
+          "bytes": 233488,
+          "files": 9,
+          "name": "Frutiger Aero"
+        },
+        "preset/oxta-frutiger-aqua": {
+          "bytes": 234804,
+          "files": 9,
+          "name": "Frutiger Aqua"
+        },
+        "preset/oxta-gnome": {
+          "bytes": 231245,
+          "files": 9,
+          "name": "GNOME"
+        },
+        "preset/oxta-liquid-glass": {
+          "bytes": 232747,
+          "files": 9,
+          "name": "Liquid Glass"
+        },
+        "preset/oxta-manga": {
+          "bytes": 231259,
+          "files": 9,
+          "name": "Manga"
+        },
+        "preset/oxta-retro": {
+          "bytes": 231268,
+          "files": 9,
+          "name": "Retro"
+        },
+        "settings/oxta-settings": {
+          "bytes": 230886,
+          "files": 9,
+          "name": "0xta"
+        },
+        "sidebar/oxta-widgets": {
+          "bytes": 1270919,
+          "files": 110,
+          "name": "0xta widgets"
+        },
+        "wallpaperPicker/oxta-wallpapers": {
+          "bytes": 1157106,
+          "files": 81,
+          "name": "0xta wallpapers"
+        }
+      },
       "path": "subshells/oxta",
       "preview": "preview.webp",
       "provides": {
@@ -1125,13 +3831,535 @@
       "downloadPaused": true,
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "c2f220cf2097b51e4e9ff4ce9bad2276208305c91d78e32cf5b44b638344d4c1",
+      "manifestSha256": "0de5c362f43f2e3d31ea8bc76cfebbb38a8fc38251b3a3eabeac7b3316f8a163",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Python",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 9215594,
+          "files": 314,
+          "name": "Python"
+        },
+        "colorscheme/python-alexandrite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Alexandrite"
+        },
+        "colorscheme/python-amber": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Amber"
+        },
+        "colorscheme/python-amethyst": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Amethyst"
+        },
+        "colorscheme/python-ametrine": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Ametrine"
+        },
+        "colorscheme/python-andromeda": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Andromeda"
+        },
+        "colorscheme/python-aquamarine": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Aquamarine"
+        },
+        "colorscheme/python-aventurine": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Aventurine"
+        },
+        "colorscheme/python-ayu-dark": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Ayu Dark"
+        },
+        "colorscheme/python-ayu-mirage": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Ayu Mirage"
+        },
+        "colorscheme/python-benitoite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Benitoite"
+        },
+        "colorscheme/python-beryl": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Beryl"
+        },
+        "colorscheme/python-bloodstone": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Bloodstone"
+        },
+        "colorscheme/python-bronze": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Bronze"
+        },
+        "colorscheme/python-carbonfox": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Carbonfox"
+        },
+        "colorscheme/python-carnelian": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Carnelian"
+        },
+        "colorscheme/python-charoite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Charoite"
+        },
+        "colorscheme/python-chrysocolla": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Chrysocolla"
+        },
+        "colorscheme/python-citrine": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Citrine"
+        },
+        "colorscheme/python-cobalt2": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Cobalt2"
+        },
+        "colorscheme/python-copper": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Copper"
+        },
+        "colorscheme/python-coral": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Coral"
+        },
+        "colorscheme/python-cyberpunk": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Cyberpunk"
+        },
+        "colorscheme/python-dracula": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Dracula"
+        },
+        "colorscheme/python-duskfox": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Duskfox"
+        },
+        "colorscheme/python-emerald": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Emerald"
+        },
+        "colorscheme/python-espresso": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Espresso"
+        },
+        "colorscheme/python-everforest": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Everforest"
+        },
+        "colorscheme/python-flexoki-dark": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Flexoki Dark"
+        },
+        "colorscheme/python-flexoki-light": {
+          "bytes": 2919216,
+          "files": 66,
+          "name": "Flexoki Light"
+        },
+        "colorscheme/python-frappe": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Frappe"
+        },
+        "colorscheme/python-garnet": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Garnet"
+        },
+        "colorscheme/python-github-dark": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "GitHub Dark"
+        },
+        "colorscheme/python-github-light": {
+          "bytes": 2919216,
+          "files": 66,
+          "name": "GitHub Light"
+        },
+        "colorscheme/python-gruvbox": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Gruvbox"
+        },
+        "colorscheme/python-heliodor": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Heliodor"
+        },
+        "colorscheme/python-hematite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Hematite"
+        },
+        "colorscheme/python-horizon": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Horizon"
+        },
+        "colorscheme/python-iolite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Iolite"
+        },
+        "colorscheme/python-jade": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Jade"
+        },
+        "colorscheme/python-jasper": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Jasper"
+        },
+        "colorscheme/python-kanagawa": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Kanagawa"
+        },
+        "colorscheme/python-kanagawa-dragon": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Kanagawa Dragon"
+        },
+        "colorscheme/python-kunzite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Kunzite"
+        },
+        "colorscheme/python-lapis": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Lapis"
+        },
+        "colorscheme/python-larimar": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Larimar"
+        },
+        "colorscheme/python-latte": {
+          "bytes": 2919216,
+          "files": 66,
+          "name": "Latte"
+        },
+        "colorscheme/python-macchiato": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Macchiato"
+        },
+        "colorscheme/python-malachite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Malachite"
+        },
+        "colorscheme/python-mariana": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Mariana"
+        },
+        "colorscheme/python-material-darker": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Material Darker"
+        },
+        "colorscheme/python-material-ocean": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Material Ocean"
+        },
+        "colorscheme/python-mocha": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Mocha"
+        },
+        "colorscheme/python-monokai": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Monokai"
+        },
+        "colorscheme/python-moonstone": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Moonstone"
+        },
+        "colorscheme/python-morganite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Morganite"
+        },
+        "colorscheme/python-night-owl": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Night Owl"
+        },
+        "colorscheme/python-nord": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Nord"
+        },
+        "colorscheme/python-obsidian": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Obsidian"
+        },
+        "colorscheme/python-one-dark": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "One Dark"
+        },
+        "colorscheme/python-onyx": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Onyx"
+        },
+        "colorscheme/python-opal": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Opal"
+        },
+        "colorscheme/python-palenight": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Palenight"
+        },
+        "colorscheme/python-panda": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Panda"
+        },
+        "colorscheme/python-papercolor-light": {
+          "bytes": 2919216,
+          "files": 66,
+          "name": "PaperColor Light"
+        },
+        "colorscheme/python-pearl": {
+          "bytes": 2919216,
+          "files": 66,
+          "name": "Pearl"
+        },
+        "colorscheme/python-peridot": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Peridot"
+        },
+        "colorscheme/python-platinum": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Platinum"
+        },
+        "colorscheme/python-poimandres": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Poimandres"
+        },
+        "colorscheme/python-pyrite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Pyrite"
+        },
+        "colorscheme/python-quartz": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Quartz"
+        },
+        "colorscheme/python-rhodochrosite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Rhodochrosite"
+        },
+        "colorscheme/python-rhodonite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Rhodonite"
+        },
+        "colorscheme/python-rose-pine": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Rose Pine"
+        },
+        "colorscheme/python-rose-pine-dawn": {
+          "bytes": 2919216,
+          "files": 66,
+          "name": "Rose Pine Dawn"
+        },
+        "colorscheme/python-rose-pine-moon": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Rose Pine Moon"
+        },
+        "colorscheme/python-ruby": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Ruby"
+        },
+        "colorscheme/python-sapphire": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Sapphire"
+        },
+        "colorscheme/python-shades-of-purple": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Shades of Purple"
+        },
+        "colorscheme/python-solarized": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Solarized"
+        },
+        "colorscheme/python-sphene": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Sphene"
+        },
+        "colorscheme/python-spinel": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Spinel"
+        },
+        "colorscheme/python-sugilite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Sugilite"
+        },
+        "colorscheme/python-sunburst": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Sunburst"
+        },
+        "colorscheme/python-sunstone": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Sunstone"
+        },
+        "colorscheme/python-synthwave-84": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "SynthWave '84"
+        },
+        "colorscheme/python-tanzanite": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Tanzanite"
+        },
+        "colorscheme/python-titanium": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Titanium"
+        },
+        "colorscheme/python-tokyo": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Tokyo"
+        },
+        "colorscheme/python-tokyo-storm": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Tokyo Storm"
+        },
+        "colorscheme/python-topaz": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Topaz"
+        },
+        "colorscheme/python-tourmaline": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Tourmaline"
+        },
+        "colorscheme/python-turquoise": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Turquoise"
+        },
+        "colorscheme/python-vesper": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Vesper"
+        },
+        "colorscheme/python-zircon": {
+          "bytes": 2919215,
+          "files": 66,
+          "name": "Zircon"
+        },
+        "desktop": {
+          "bytes": 27064748,
+          "files": 690,
+          "name": "Python"
+        },
+        "desktopWidgets/python": {
+          "bytes": 9381718,
+          "files": 389,
+          "name": "python"
+        },
+        "dock/python": {
+          "bytes": 9042838,
+          "files": 306,
+          "name": "Python"
+        },
+        "launcher/python": {
+          "bytes": 9133700,
+          "files": 312,
+          "name": "Python"
+        },
+        "notification/python-notifications": {
+          "bytes": 9045915,
+          "files": 307,
+          "name": "Python"
+        },
+        "osd/python-osd": {
+          "bytes": 9044940,
+          "files": 307,
+          "name": "Python"
+        },
+        "polkit/python-polkit": {
+          "bytes": 9050925,
+          "files": 309,
+          "name": "Python"
+        },
+        "preset/python-default": {
+          "bytes": 2919016,
+          "files": 66,
+          "name": "Python"
+        },
+        "sidebar/python-syspanel": {
+          "bytes": 9044519,
+          "files": 307,
+          "name": "Python"
+        }
+      },
       "path": "subshells/python",
       "preview": "preview.webp",
       "provides": {
@@ -1273,7 +4501,86 @@
       ],
       "upstream": "https://github.com/ilyamiro/serpantinum",
       "upstreamTracked": true,
-      "version": "1.3.0"
+      "version": "1.3.0",
+      "widgets": {
+        "python": [
+          {
+            "icon": "graphic_eq",
+            "id": "visualizer",
+            "label": "Python Visualizer"
+          },
+          {
+            "icon": "schedule",
+            "id": "time",
+            "label": "Python Clock"
+          },
+          {
+            "icon": "music_note",
+            "id": "music",
+            "label": "Python Music"
+          },
+          {
+            "icon": "notes",
+            "id": "notes",
+            "label": "Python Notes"
+          },
+          {
+            "icon": "title",
+            "id": "text",
+            "label": "Python Text"
+          },
+          {
+            "icon": "timer",
+            "id": "timer",
+            "label": "Python Timer"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather",
+            "label": "Python Weather"
+          },
+          {
+            "icon": "image",
+            "id": "image",
+            "label": "Python Image"
+          },
+          {
+            "icon": "account_circle",
+            "id": "user",
+            "label": "Python User"
+          },
+          {
+            "icon": "developer_board",
+            "id": "cpu",
+            "label": "Python CPU"
+          },
+          {
+            "icon": "memory",
+            "id": "ram",
+            "label": "Python RAM"
+          },
+          {
+            "icon": "device_thermostat",
+            "id": "temp",
+            "label": "Python Temperature"
+          },
+          {
+            "icon": "hard_drive",
+            "id": "disk",
+            "label": "Python Disk"
+          },
+          {
+            "icon": "battery_full",
+            "id": "battery",
+            "label": "Python Battery"
+          },
+          {
+            "icon": "code",
+            "id": "github",
+            "label": "Python GitHub"
+          }
+        ]
+      }
     },
     {
       "accent": "#c4746e",
@@ -1283,13 +4590,35 @@
       "downloadPaused": true,
       "id": "qsbar",
       "manifest": "manifest.json",
-      "manifestSha256": "4eb573b70b83ecd261f25118c00750b73c46a8789cbf3652d99485e3f763f2bc",
+      "manifestSha256": "423811421016dae917503b192c16584152b7487f88994e0dcf2a54310945fea8",
       "metadata": {
         "standaloneBar": true
       },
       "name": "QS Bar",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 1445516,
+          "files": 129,
+          "name": "QS Bar"
+        },
+        "desktop": {
+          "bytes": 4894314,
+          "files": 162,
+          "name": "QS Bar"
+        },
+        "preset/qsbar-default": {
+          "bytes": 15349,
+          "files": 5,
+          "name": "QS Bar"
+        },
+        "wallpaperPicker/qsbar-picker": {
+          "bytes": 132874,
+          "files": 13,
+          "name": "QS Bar Picker"
+        }
+      },
       "path": "subshells/qsbar",
       "preview": "preview.webp",
       "provides": {
@@ -1325,13 +4654,70 @@
       "downloadPaused": true,
       "id": "ricelin",
       "manifest": "manifest.json",
-      "manifestSha256": "ec39a4767f8ac312228f04e3eb9b02c4803a8d63302e7c356a290967fa3d387b",
+      "manifestSha256": "511d2e88cb518a7780709f12d2d348a76d386531962ce07f170e3a6c54077f09",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Ricelin",
       "official": true,
       "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 740579,
+          "files": 74,
+          "name": "Ricelin"
+        },
+        "cheatsheet/ricelin-keybinds": {
+          "bytes": 732220,
+          "files": 74,
+          "name": "Ricelin Keybinds"
+        },
+        "clipboard/ricelin-clipboard": {
+          "bytes": 732232,
+          "files": 74,
+          "name": "Ricelin Clipboard"
+        },
+        "desktop": {
+          "bytes": 3892572,
+          "files": 112,
+          "name": "Ricelin"
+        },
+        "launcher/ricelin": {
+          "bytes": 165450,
+          "files": 37,
+          "name": "Ricelin Search"
+        },
+        "notification/ricelin-toast": {
+          "bytes": 136885,
+          "files": 31,
+          "name": "Ricelin Toasts"
+        },
+        "osd/ricelin-osd": {
+          "bytes": 141318,
+          "files": 31,
+          "name": "Ricelin Flash"
+        },
+        "powerMenu/ricelin-power": {
+          "bytes": 732229,
+          "files": 74,
+          "name": "Ricelin Power"
+        },
+        "preset/ricelin-default": {
+          "bytes": 17709,
+          "files": 5,
+          "name": "Ricelin"
+        },
+        "settings/ricelin-settings": {
+          "bytes": 23756,
+          "files": 5,
+          "name": "Ricelin"
+        },
+        "wallpaperPicker/ricelin-wallpaper": {
+          "bytes": 732219,
+          "files": 74,
+          "name": "Ricelin Wallpaper Strip"
+        }
+      },
       "path": "subshells/ricelin",
       "preview": "preview.webp",
       "provides": {
@@ -1390,13 +4776,30 @@
       "downloadPaused": true,
       "id": "sukunabikona",
       "manifest": "manifest.json",
-      "manifestSha256": "a72ecf4b4fb482f181f8fe7446fc80acbeaeb397a8b50a9379edf841e1c4a3de",
+      "manifestSha256": "e94ababa6142a192934bb918ce1adc59ab005bfd72a41ea0ff821ea4a97c3c07",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Sukunabikona",
       "official": true,
       "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 99647,
+          "files": 6,
+          "name": "Sukunabikona"
+        },
+        "desktop": {
+          "bytes": 2957601,
+          "files": 15,
+          "name": "Sukunabikona"
+        },
+        "preset/sukunabikona-default": {
+          "bytes": 43724,
+          "files": 5,
+          "name": "Sukunabikona"
+        }
+      },
       "path": "subshells/sukunabikona",
       "preview": "preview.webp",
       "provides": {
@@ -1431,13 +4834,100 @@
       "downloadPaused": true,
       "id": "tansu",
       "manifest": "manifest.json",
-      "manifestSha256": "a0fe18e71f44d15f83c79f80c95100be594ae69717ab86031cbcf249bd341a2e",
+      "manifestSha256": "2448a1ffb071b7528f04547bbd0e37ace87dc8a7c5f36c2395382fc71c41db19",
       "metadata": {
         "standaloneBar": true
       },
       "name": "Tansu",
       "official": true,
       "origin": "upstream",
+      "parts": {
+        "bar": {
+          "bytes": 4266633,
+          "files": 1880,
+          "name": "Tansu"
+        },
+        "cheatsheet/tansu-cheatsheet": {
+          "bytes": 3665743,
+          "files": 1804,
+          "name": "Tansu Cheatsheet"
+        },
+        "colorscheme/tansu-monochrome": {
+          "bytes": 142232,
+          "files": 36,
+          "name": "Tansu Monochrome"
+        },
+        "desktop": {
+          "bytes": 47201303,
+          "files": 2228,
+          "name": "Tansu"
+        },
+        "desktopWidgets/tansu-widgets": {
+          "bytes": 4584797,
+          "files": 1863,
+          "name": "Tansu Widgets"
+        },
+        "dock/tansu-dock": {
+          "bytes": 3967253,
+          "files": 1835,
+          "name": "Tansu Dock"
+        },
+        "launcher/tansu-phone": {
+          "bytes": 3981832,
+          "files": 1830,
+          "name": "Tansu Phone"
+        },
+        "lockscreen/tansu-lock": {
+          "bytes": 3690590,
+          "files": 1808,
+          "name": "Tansu Lock Screen"
+        },
+        "notification/tansu-notification": {
+          "bytes": 3599928,
+          "files": 1803,
+          "name": "Tansu Notifications"
+        },
+        "osd/tansu-osd": {
+          "bytes": 3595017,
+          "files": 1803,
+          "name": "Tansu OSD"
+        },
+        "overview/tansu-overview": {
+          "bytes": 955812,
+          "files": 131,
+          "name": "Tansu Overview"
+        },
+        "polkit/tansu-polkit": {
+          "bytes": 3580752,
+          "files": 1799,
+          "name": "Tansu Password Prompt"
+        },
+        "powerMenu/tansu-power": {
+          "bytes": 3604923,
+          "files": 1800,
+          "name": "Tansu Power Rail"
+        },
+        "preset/tansu-default": {
+          "bytes": 141817,
+          "files": 36,
+          "name": "Tansu"
+        },
+        "recording/tansu-recording": {
+          "bytes": 3564887,
+          "files": 1798,
+          "name": "Tansu Recording Pill"
+        },
+        "settings/tansu-settings": {
+          "bytes": 149982,
+          "files": 36,
+          "name": "Tansu"
+        },
+        "wallpaperPicker/tansu-wallpapers": {
+          "bytes": 4217018,
+          "files": 1855,
+          "name": "Tansu Wallpapers"
+        }
+      },
       "path": "subshells/tansu",
       "preview": "preview.webp",
       "provides": {
@@ -1513,7 +5003,61 @@
       ],
       "upstream": "https://github.com/Blapples/SekaiPop",
       "upstreamTracked": true,
-      "version": "3.0.0"
+      "version": "3.0.0",
+      "widgets": {
+        "tansu-widgets": [
+          {
+            "icon": "schedule",
+            "id": "clock",
+            "label": "Tansu Clock"
+          },
+          {
+            "icon": "checklist",
+            "id": "todo",
+            "label": "Tansu To-Do"
+          },
+          {
+            "icon": "sticky_note_2",
+            "id": "notes",
+            "label": "Tansu Sticky Notes"
+          },
+          {
+            "icon": "image",
+            "id": "image",
+            "label": "Tansu Image"
+          },
+          {
+            "icon": "partly_cloudy_day",
+            "id": "weather",
+            "label": "Tansu Weather"
+          },
+          {
+            "icon": "calendar_month",
+            "id": "calendar",
+            "label": "Tansu Calendar"
+          },
+          {
+            "icon": "account_circle",
+            "id": "user",
+            "label": "Tansu User Card"
+          },
+          {
+            "icon": "palette",
+            "id": "palette",
+            "label": "Tansu Palette"
+          },
+          {
+            "icon": "lyrics",
+            "id": "lyrics",
+            "label": "Tansu Lyrics"
+          },
+          {
+            "icon": "graphic_eq",
+            "id": "visualizer",
+            "label": "Tansu Visualizer"
+          }
+        ]
+      }
     }
   ]
 }

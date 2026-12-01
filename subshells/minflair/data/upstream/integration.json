@@ -159,7 +159,7 @@
       "reason": "Ryoku adapter: the charge limit is a privileged Hub > Power setting with no readable topic; the tile opens it."
     },
     {
-      "target": "qml/bar/Main.qml",
+      "target": "qml/components/bar/minflair/Main.qml",
       "replaces": "config/quickshell/shell.qml",
       "reason": "Ryoku adapter: the bar entry: upstream's bar surfaces from shell.qml, its widget sockets and IPC targets folded into the `minflair` IPC target."
     },
@@ -203,7 +203,7 @@
         "Notifications": "notification"
       },
       "ignore": {
-        "Bar": "The bar is the item's bar entry (qml/bar/Main.qml), not a component.",
+        "Bar": "The bar is the item's bar entry (qml/components/bar/minflair/Main.qml), not a component.",
         "Calendar": "A bar panel: Island and Convex unfold it from the bar.",
         "Dashboard": "A bar panel: Island and Convex unfold it from the bar.",
         "Music": "A bar panel: Island and Convex unfold it from the bar.",

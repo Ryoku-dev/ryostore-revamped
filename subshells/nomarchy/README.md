@@ -11,10 +11,10 @@ Version 1.2.0 is a modular subshell. Choosing it in Desktop > Subshells sets `su
 | Path | Responsibility |
 |---|---|
 | `qml/Scene.qml` | Full-choice notifications, OSD and the optional reminders/emoji/image-picker plugin panels. |
-| `qml/bar/Main.qml` | Independent bar, its plugin widgets and system panels. It does not own full-choice notification or OSD policy. |
-| `qml/bar/Settings.qml` | Explicit bar-settings menu, opened through `nomarchy settings`; it does not load the application launcher. |
-| `qml/launcher/Main.qml` | Independent searchable application/command menu with `show`, `hide`, `toggle` and `stateDump`. |
-| `qml/launcher/Preview.qml` | Service-free contribution preview. |
+| `qml/components/bar/nomarchy/Main.qml` | Independent bar, its plugin widgets and system panels. It does not own full-choice notification or OSD policy. |
+| `qml/components/bar/nomarchy/Settings.qml` | Explicit bar-settings menu, opened through `nomarchy settings`; it does not load the application launcher. |
+| `qml/components/launcher/nomarchy/Main.qml` | Independent searchable application/command menu with `show`, `hide`, `toggle` and `stateDump`. |
+| `qml/components/launcher/nomarchy/Preview.qml` | Service-free contribution preview. |
 | `qml/nomarchy/Runtime.qml` | Shared, reference-counted host and app library; one host when bar and full extras are selected together. Parts chosen on their own prepare the private settings and library without the host, and it keeps the standalone OSD. |
 | `qml/components/<kind>/<id>/` | Per-kind wrappers that host one Omarchy plugin unchanged: `osd/nomarchy-osd` (the OSD plugin, fed Ryoku's readings in the payload `omarchy-osd` builds), `notification/nomarchy-notifications` (the presentational `NotificationCard`) and `powerMenu/nomarchy-system` (the command menu at its System route). The OSD and card stand down while the complete subshell's host shows its own. |
 | `qml/Host.qml` | Plugin discovery, isolated plugin APIs, native IPC and lifecycle ownership. |

@@ -36,7 +36,7 @@ Serpantinum is released under the GNU Affero General Public License, version 3
 or later (https://www.gnu.org/licenses/agpl-3.0.html); LICENSE beside this file
 is its text. The ported portions of this directory stay under that license.
 
-qml/desktop/components/ and the option pages in qml/desktop/options/ come from
+qml/components/desktopWidgets/python/components/ and the option pages in qml/components/desktopWidgets/python/options/ come from
 Ryoku (https://github.com/Ryoku-dev/ryoku, ryoku/shell/quickshell/shell/modules/
 desktop/) and stay under Ryoku's GPL-3.0-or-later.
 
@@ -71,3 +71,11 @@ Ryoku turns into colour schemes.
 IPC targets Ryoku answers itself carry the item's prefix: the OSD controller's
 `osd` target (qml/singletons/widgetcontrols/OsdController.qml) is
 `python-osd`, and the guide's OSD preview button calls it there.
+
+The agent marks in qml/assets/agents/ (claude.svg, codex.svg,
+opencode-mark.svg) are unchanged copies of the ones the QS Bar item in this
+store ships in subshells/qsbar/qml/assets/. They identify the tools whose usage
+the Agents popup and bar pill show. The Claude, Codex and OpenCode names and
+marks belong to their owners (Anthropic, OpenAI and the OpenCode project); no
+licence to them is granted by this item, and Python is not affiliated with or
+endorsed by them.

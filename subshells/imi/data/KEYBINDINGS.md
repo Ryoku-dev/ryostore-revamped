@@ -42,45 +42,57 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | qs -c shell ipc call mediaMode toggle | ported | IPC target &#x27;mediaMode&#x27; (toggle, open, close, chooseFiles, chooseFolder, setImmersiveLayout, setPanelsVisible, setImmersiveOptionsOpen, setMusicVideo, musicVideoStatus), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call imi open | ported | IPC target &#x27;imi&#x27; (open, openSettings, toggle), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call imi-desktopIcons refresh | ported | IPC target &#x27;imi-desktopIcons&#x27; (toggleHidden, refresh, newFolder, newFile, openFolder, sort, align, undo, biggerIcons, smallerIcons), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| SUPER+SHIFT+R | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | qs -c shell ipc call launcherSearch setQuery &lt;q&gt; | ported | IPC target &#x27;launcherSearch&#x27; (setQuery), live while the imi subshell is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
 
 ### qml/GlobalStates.qml
 
-- L1666 `IpcHandler {`; keys: dynamic (7923a3dc7e26c33d)
-- L1698 `IpcHandler {`; keys: dynamic (1db27704cadaf2be)
-- L1718 `IpcHandler {`; keys: dynamic (e794a142b458681a)
-- L1762 `IpcHandler {`; keys: dynamic (ecca019ba13942b9)
-- L1789 `GlobalShortcut {`; keys: dynamic (0456140836f5e310)
-- L1838 `IpcHandler {`; keys: dynamic (717acbf4d39586c4)
-- L1875 `GlobalShortcut {`; keys: dynamic (3436c3e49ffb0eae)
-- L2022 `IpcHandler {`; keys: dynamic (31bc45941f3bcd5f)
-- L2046 `IpcHandler {`; keys: dynamic (4f8683ae2aad0449)
-- L2063 `IpcHandler {`; keys: dynamic (afa67f9976c3ccfd)
-- L2098 `GlobalShortcut {`; keys: dynamic (f2fa7007b0127654)
-- L2654 `IpcHandler {`; keys: dynamic (93d23af65ff0b9fb)
-- L3126 `IpcHandler {`; keys: dynamic (e522320e1d2f9fe1)
-- L3257 `IpcHandler {`; keys: dynamic (e9a566fd75e0bcdf)
-- L3276 `GlobalShortcut {`; keys: dynamic (721f759ea85b171d)
-- L3282 `GlobalShortcut {`; keys: dynamic (49a8f57a223f1e2e)
-- L3289 `IpcHandler {`; keys: dynamic (94c253dd536b518a)
-- L3307 `IpcHandler {`; keys: dynamic (62ba6a06e6421471)
-- L3320 `IpcHandler {`; keys: dynamic (1eef4be4c33f2853)
-- L3337 `IpcHandler {`; keys: dynamic (a4fea2a0b504662e)
-- L3351 `GlobalShortcut {`; keys: dynamic (b3c20b7e9a1746cf)
-- L3358 `GlobalShortcut {`; keys: dynamic (882331028618ff96)
-- L3365 `GlobalShortcut {`; keys: dynamic (1435f7a9ed413b75)
-- L3374 `GlobalShortcut {`; keys: dynamic (9281a59032246182)
-- L3381 `GlobalShortcut {`; keys: dynamic (7d90b7d20a9e1d0a)
-- L3388 `GlobalShortcut {`; keys: dynamic (4171a591f1eb25ad)
-- L3396 `GlobalShortcut {`; keys: dynamic (74014a9180fb7e9f)
-- L3415 `IpcHandler {`; keys: dynamic (240bfec6e7d3dbf0)
-- L3431 `GlobalShortcut {`; keys: dynamic (c7741e770d642e93)
-- L3438 `IpcHandler {`; keys: dynamic (bde675e1099dae7e)
+- L1665 `IpcHandler {`; keys: dynamic (7923a3dc7e26c33d)
+- L1697 `IpcHandler {`; keys: dynamic (1db27704cadaf2be)
+- L1717 `IpcHandler {`; keys: dynamic (e794a142b458681a)
+- L1761 `IpcHandler {`; keys: dynamic (ecca019ba13942b9)
+- L1788 `GlobalShortcut {`; keys: dynamic (0456140836f5e310)
+- L1837 `IpcHandler {`; keys: dynamic (717acbf4d39586c4)
+- L1874 `GlobalShortcut {`; keys: dynamic (3436c3e49ffb0eae)
+- L2021 `IpcHandler {`; keys: dynamic (31bc45941f3bcd5f)
+- L2045 `IpcHandler {`; keys: dynamic (4f8683ae2aad0449)
+- L2062 `IpcHandler {`; keys: dynamic (afa67f9976c3ccfd)
+- L2097 `GlobalShortcut {`; keys: dynamic (f2fa7007b0127654)
+- L2648 `IpcHandler {`; keys: dynamic (93d23af65ff0b9fb)
+- L3120 `IpcHandler {`; keys: dynamic (e522320e1d2f9fe1)
+- L3251 `IpcHandler {`; keys: dynamic (e9a566fd75e0bcdf)
+- L3270 `GlobalShortcut {`; keys: dynamic (721f759ea85b171d)
+- L3276 `GlobalShortcut {`; keys: dynamic (49a8f57a223f1e2e)
+- L3283 `IpcHandler {`; keys: dynamic (94c253dd536b518a)
+- L3301 `IpcHandler {`; keys: dynamic (62ba6a06e6421471)
+- L3314 `IpcHandler {`; keys: dynamic (1eef4be4c33f2853)
+- L3331 `IpcHandler {`; keys: dynamic (a4fea2a0b504662e)
+- L3345 `GlobalShortcut {`; keys: dynamic (b3c20b7e9a1746cf)
+- L3352 `GlobalShortcut {`; keys: dynamic (882331028618ff96)
+- L3359 `GlobalShortcut {`; keys: dynamic (1435f7a9ed413b75)
+- L3368 `GlobalShortcut {`; keys: dynamic (9281a59032246182)
+- L3375 `GlobalShortcut {`; keys: dynamic (7d90b7d20a9e1d0a)
+- L3382 `GlobalShortcut {`; keys: dynamic (4171a591f1eb25ad)
+- L3390 `GlobalShortcut {`; keys: dynamic (74014a9180fb7e9f)
+- L3409 `IpcHandler {`; keys: dynamic (240bfec6e7d3dbf0)
+- L3425 `GlobalShortcut {`; keys: dynamic (c7741e770d642e93)
+- L3432 `IpcHandler {`; keys: dynamic (bde675e1099dae7e)
+
+### qml/extras/modes/forms/TriggerShortcut.qml
+
+- L109 `text: &#x27;hl.bind(&quot;SUPER + SHIFT + R&quot;, hl.dsp.global(&quot;${form.globalName}&quot;))\n&#x27;`; keys: SUPER+SHIFT+R (2cf33a39b2bfa491)
+- L110 `+ &#x27;bind = SUPER SHIFT, R, global, ${form.globalName}&#x27;`; keys: dynamic (05a0003b22b9927f)
 
 ### qml/shared/Runtime.qml
 
 - L88 `IpcHandler {`; keys: dynamic (f63fd3507f14b96e)
+
+### qml/shared/services/LauncherSearch.qml
+
+- L3801 `IpcHandler {`; keys: dynamic (0c3de579664a078f)
 
 ### qml/shared/shortcuts/DesktopShortcuts.qml
 

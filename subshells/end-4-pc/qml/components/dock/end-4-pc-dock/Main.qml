@@ -12,6 +12,6 @@ Item {
     // Upstream owns its per-output windows, so there is no single surface to hand over.
     readonly property var surface: null
 
-    Component.onCompleted: Panels.acquire("dock")
+    Component.onCompleted: Panels.acquire("dock", { dock: Qt.resolvedUrl("../../../end4pc/modules/ii/dock/Dock.qml") })
     Component.onDestruction: Panels.release("dock")
 }

@@ -43,7 +43,7 @@ def main():
                 source=source.replace('import "../'+path+'" as '+alias,'import "file://'+str(item/path)+'" as '+alias)
             # The full subshell is the imi-default preset: the extras Scene, the bar,
             # the dock and the session screen part.
-            entries={"full":"Scene.qml","session":"components/powerMenu/imi-session/Main.qml"}
+            entries={"full":"Scene.qml","bar":"components/bar/imi/Main.qml","dock":"components/dock/ii/Main.qml","session":"components/powerMenu/imi-session/Main.qml"}
             names=["full","bar","dock","session"] if mode=="subshell" else [mode]
             creates="\n".join('create("'+str(item/"qml"/entries.get(name,name+"/Main.qml"))+'", "'+name+'");' for name in names)
             qml.write_text(source.replace('// CREATE_ENTRIES',creates))

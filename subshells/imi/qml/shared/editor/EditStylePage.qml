@@ -7,13 +7,10 @@ import "../common"
 import "../common/widgets"
 
 /**
- * The Style catalogue's root: the presets, light or dark, the colour scheme -
- * and the way to the settings pages that hold the rest.
- *
- * Preferences, not layout edits, but they are recorded all the same: a scheme
- * or a theme is a choice you want to walk back from as readily as a moved
- * widget, so the chrome surface watches the keys and pushes a history entry
- * for each change (EditModeChromeSurface's style history).
+ * The Style catalogue's root: light or dark and the colours, both handed to
+ * Ryoku Settings › Style, and the way to the settings pages that hold the
+ * rest. Wallpaper changes made through the catalogue are recorded in Edit
+ * Mode's history (EditModeChromeSurface's style history).
  */
 StyledFlickable {
     id: root
@@ -21,26 +18,11 @@ StyledFlickable {
     contentHeight: column.implicitHeight
     clip: true
 
-    signal openPageRequested(string page)
-    // The presets block's name field, relayed to the panel that holds the keyboard.
-    signal fieldFocusRequested(Item field)
-    signal fieldFocusReleased()
-
     readonly property var background: Config.options.background
     readonly property bool darkMode: Appearance.m3colors.darkmode
 
-    readonly property string schemeType: String(Config.options.appearance.palette.type ?? "scheme-auto")
-    function schemeName(type) {
-        if (type.startsWith("scheme-")) {
-            const words = type.substring(7).split("-").join(" ");
-            return words.charAt(0).toUpperCase() + words.slice(1);
-        }
-        return type.charAt(0).toUpperCase() + type.slice(1);
-    }
-
-    // The same two calls Settings' light/dark toggle makes: the switch script
-    // changes the mode, and the separate light wallpaper, when there is one,
-    // goes with it.
+    // A separate light wallpaper, when there is one, goes with the mode;
+    // otherwise light or dark is Ryoku's, in Settings › Style.
     function setDarkMode(dark) {
         if (dark === root.darkMode)
             return;
@@ -54,20 +36,13 @@ StyledFlickable {
                 return;
             }
         }
-        Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode ${dark ? "dark" : "light"} --noswitch`]);
+        MaterialThemeLoader.openStyleSettings();
     }
 
     ColumnLayout {
         id: column
         width: root.width
         spacing: 3
-
-        // ── Presets ──────────────────────────────────────────────────────────
-        EditStylePresets {
-            Layout.fillWidth: true
-            onFieldFocusRequested: field => root.fieldFocusRequested(field)
-            onFieldFocusReleased: root.fieldFocusReleased()
-        }
 
         // ── Colours ──────────────────────────────────────────────────────────
         EditOptionChips {
@@ -88,10 +63,10 @@ StyledFlickable {
             first: true
             last: true
             symbol: "palette"
-            title: Translation.tr("Colour scheme")
-            subtitle: root.schemeName(root.schemeType)
+            title: Translation.tr("Colours")
+            subtitle: Translation.tr("Ryoku Settings › Style")
             trailingKind: "chevron"
-            onActivated: root.openPageRequested("colours")
+            onActivated: MaterialThemeLoader.openStyleSettings()
         }
 
         // App theming, scheduling, Wallpaper Engine, the online browser: pages

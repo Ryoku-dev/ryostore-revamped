@@ -24,7 +24,7 @@ Item {
         return JSON.stringify({ shown: root.shown, loaded: Panels.loaded("session") });
     }
 
-    Component.onCompleted: Panels.acquire("session")
+    Component.onCompleted: Panels.acquire("session", { session: Qt.resolvedUrl("../../../end4pc/modules/ii/sessionScreen/SessionScreen.qml") })
     Component.onDestruction: {
         root.hide();
         Panels.release("session");

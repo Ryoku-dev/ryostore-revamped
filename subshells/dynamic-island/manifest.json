@@ -14,16 +14,16 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "6835fa089f2221320ff47c6866e8faa80fb4b41b0ddaa1d27846aa956759006c",
-      "size": 5570,
+      "sha256": "7aea691d59100cdb55987e10204a26bad9e938917f87c05e3e973b864d341d9f",
+      "size": 5622,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "77cf93713426dd6989e4b2bb4f89371cbe5d1a43a1dba9e73bb9077ea1a9bf71",
-      "size": 9691,
+      "sha256": "8273d2f8c11bf77f6331acd81901fd38e7d136d4745cf74c447e11473e45d9cf",
+      "size": 9795,
       "source": "README.md"
     },
     {
@@ -38,8 +38,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "9ceea6b33c057440c11d1783cc7de2e6d4b86938efd25577c94c391279db38ab",
-      "size": 1868,
+      "sha256": "075dc9ad4b7902b345d1e3dbbff991e02c6f314df825abfc52f2598bedc116a1",
+      "size": 1946,
       "source": "item.toml"
     },
     {
@@ -331,12 +331,36 @@
       "source": "qml/WifiPage.qml"
     },
     {
-      "destination": "qml/bar/Main.qml",
+      "destination": "qml/components/bar/dynamic-island/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "994cfd0c9b0091bb1f28c87330463e858fc12449e316b95d6f6c7d2199fbcef2",
-      "size": 1099,
-      "source": "qml/bar/Main.qml"
+      "sha256": "d856563ad7e65c40731d6cd746a450f5caf59927189da62c614d91fc5dffc8c8",
+      "size": 1105,
+      "source": "qml/components/bar/dynamic-island/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/dynamic-island/Content.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7332006008b3ab519ea4bcd35fb2982d750e5c256df7a42e2e8648c5d335d5e8",
+      "size": 13198,
+      "source": "qml/components/launcher/dynamic-island/Content.qml"
+    },
+    {
+      "destination": "qml/components/launcher/dynamic-island/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8520848b05d1c04d2e3f1243a65aea1574393af5ecbaf4524e12950703b43235",
+      "size": 1598,
+      "source": "qml/components/launcher/dynamic-island/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/dynamic-island/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5415cee9c54225867c3061ec5841f425bd163729d2ae0ea48f07f3adb2ef092a",
+      "size": 759,
+      "source": "qml/components/launcher/dynamic-island/Preview.qml"
     },
     {
       "destination": "qml/components/notification/dynamic-island-banner/Main.qml",
@@ -353,30 +377,6 @@
       "sha256": "3d8a2f0f3b480a5b3d7ecb49eb56e9b5c1e1da08208307760103b492e71fbd49",
       "size": 256,
       "source": "qml/components/notification/dynamic-island-banner/component.toml"
-    },
-    {
-      "destination": "qml/launcher/Content.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "145eef4f71b1e706b9d3936a02bc495922e052e6a8b4d7aa579b2cc8ea32ba59",
-      "size": 13192,
-      "source": "qml/launcher/Content.qml"
-    },
-    {
-      "destination": "qml/launcher/Main.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "8520848b05d1c04d2e3f1243a65aea1574393af5ecbaf4524e12950703b43235",
-      "size": 1598,
-      "source": "qml/launcher/Main.qml"
-    },
-    {
-      "destination": "qml/launcher/Preview.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "5415cee9c54225867c3061ec5841f425bd163729d2ae0ea48f07f3adb2ef092a",
-      "size": 759,
-      "source": "qml/launcher/Preview.qml"
     },
     {
       "destination": "qml/qmldir",
@@ -398,8 +398,8 @@
       "destination": "screenshots/capture.json",
       "install": true,
       "mode": "0644",
-      "sha256": "1bbbc0c11eac02bda0c52b68ee914151f8599f8a720e6ea58b21d20bf050b257",
-      "size": 12977,
+      "sha256": "a23a23429ba615bad16f879aac3c7564180039d3ad6a56ccf82076a231db9294",
+      "size": 13081,
       "source": "screenshots/capture.json"
     },
     {
@@ -422,8 +422,8 @@
       "destination": "screenshots/launcher-capture.json",
       "install": true,
       "mode": "0644",
-      "sha256": "45b9819063f1e127c1ef697295887e5bbcf11400cf727b0a72dacd732e14d367",
-      "size": 9450,
+      "sha256": "718852f7e97cb3cfd14076083cfc4ab1198b383cc98fe84358fd76e02ae10e3d",
+      "size": 9554,
       "source": "screenshots/launcher-capture.json"
     },
     {
@@ -470,20 +470,175 @@
       "destination": "tests/native.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "521ac214ffa63abc8ac7075ab59a53b10f302561d4d50a8de1796af934159a12",
-      "size": 4556,
+      "sha256": "1e7ff2bc63ee9d403bc597b9d1f813088b4d5e1b7bea8c7bd59922f0e5987f65",
+      "size": 4760,
       "source": "tests/native.qml"
     },
     {
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "5e2c833d2b52c9dc8551905d4a495e34908d028ae0734397ee1d8af083acd922",
-      "size": 2750,
+      "sha256": "ecd3156d54df6e935ff78c181192110b1a00efb372d0ff47d2debdd9bacbe55a",
+      "size": 2776,
       "source": "tests/test_components.py"
     }
   ],
   "id": "dynamic-island",
+  "parts": {
+    "bar": {
+      "bytes": 295082,
+      "files": [
+        "qml/AppIcon.qml",
+        "qml/ArtImage.qml",
+        "qml/BannerStack.qml",
+        "qml/BluetoothPage.qml",
+        "qml/CCButton.qml",
+        "qml/CCPill.qml",
+        "qml/Config.qml",
+        "qml/ControlsTab.qml",
+        "qml/Glass.qml",
+        "qml/HomeTab.qml",
+        "qml/Hub.qml",
+        "qml/Icon.qml",
+        "qml/IconButton.qml",
+        "qml/IosSwitch.qml",
+        "qml/Island.qml",
+        "qml/IslandWindow.qml",
+        "qml/Marquee.qml",
+        "qml/MediaTab.qml",
+        "qml/MenuRow.qml",
+        "qml/NotifCard.qml",
+        "qml/NotificationCenter.qml",
+        "qml/Notifs.qml",
+        "qml/Ring.qml",
+        "qml/Runtime.qml",
+        "qml/Segmented.qml",
+        "qml/SettingsWindow.qml",
+        "qml/ShellShortcut.qml",
+        "qml/SliderBar.qml",
+        "qml/Theme.qml",
+        "qml/TimerTab.qml",
+        "qml/TrayStrip.qml",
+        "qml/Txt.qml",
+        "qml/Visualizer.qml",
+        "qml/Widget.qml",
+        "qml/WifiPage.qml",
+        "qml/components/bar/dynamic-island/Main.qml",
+        "qml/qmldir"
+      ]
+    },
+    "core": {
+      "bytes": 18430,
+      "files": [
+        "LICENSE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 3698891,
+      "files": [
+        "data/presets/dynamic-island-default.json",
+        "preview.webp",
+        "qml/AppIcon.qml",
+        "qml/ArtImage.qml",
+        "qml/BannerStack.qml",
+        "qml/BluetoothPage.qml",
+        "qml/CCButton.qml",
+        "qml/CCPill.qml",
+        "qml/Config.qml",
+        "qml/ControlsTab.qml",
+        "qml/Glass.qml",
+        "qml/HomeTab.qml",
+        "qml/Hub.qml",
+        "qml/Icon.qml",
+        "qml/IconButton.qml",
+        "qml/IosSwitch.qml",
+        "qml/Island.qml",
+        "qml/IslandWindow.qml",
+        "qml/Marquee.qml",
+        "qml/MediaTab.qml",
+        "qml/MenuRow.qml",
+        "qml/NotifCard.qml",
+        "qml/NotificationCenter.qml",
+        "qml/Notifs.qml",
+        "qml/Ring.qml",
+        "qml/Runtime.qml",
+        "qml/Segmented.qml",
+        "qml/SettingsWindow.qml",
+        "qml/ShellShortcut.qml",
+        "qml/SliderBar.qml",
+        "qml/Theme.qml",
+        "qml/TimerTab.qml",
+        "qml/TrayStrip.qml",
+        "qml/Txt.qml",
+        "qml/Visualizer.qml",
+        "qml/Widget.qml",
+        "qml/WifiPage.qml",
+        "qml/components/bar/dynamic-island/Main.qml",
+        "qml/components/launcher/dynamic-island/Content.qml",
+        "qml/components/launcher/dynamic-island/Main.qml",
+        "qml/components/launcher/dynamic-island/Preview.qml",
+        "qml/components/notification/dynamic-island-banner/Main.qml",
+        "qml/components/notification/dynamic-island-banner/component.toml",
+        "qml/qmldir",
+        "screenshots/bar.webp",
+        "screenshots/capture.json",
+        "screenshots/controls.webp",
+        "screenshots/desktop.webp",
+        "screenshots/launcher-capture.json",
+        "screenshots/launcher-search.webp",
+        "screenshots/launcher.webp",
+        "screenshots/settings.webp",
+        "screenshots/timer.webp",
+        "tests/native.json",
+        "tests/native.qml",
+        "tests/test_components.py"
+      ]
+    },
+    "launcher/dynamic-island": {
+      "bytes": 110634,
+      "files": [
+        "qml/Config.qml",
+        "qml/Hub.qml",
+        "qml/Icon.qml",
+        "qml/Notifs.qml",
+        "qml/Runtime.qml",
+        "qml/ShellShortcut.qml",
+        "qml/Theme.qml",
+        "qml/Txt.qml",
+        "qml/components/launcher/dynamic-island/Content.qml",
+        "qml/components/launcher/dynamic-island/Main.qml",
+        "qml/components/launcher/dynamic-island/Preview.qml",
+        "qml/qmldir"
+      ]
+    },
+    "notification/dynamic-island-banner": {
+      "bytes": 120995,
+      "files": [
+        "qml/AppIcon.qml",
+        "qml/Config.qml",
+        "qml/Glass.qml",
+        "qml/Hub.qml",
+        "qml/Icon.qml",
+        "qml/NotifCard.qml",
+        "qml/Notifs.qml",
+        "qml/Runtime.qml",
+        "qml/ShellShortcut.qml",
+        "qml/Theme.qml",
+        "qml/Txt.qml",
+        "qml/components/notification/dynamic-island-banner/Main.qml",
+        "qml/qmldir"
+      ]
+    },
+    "preset/dynamic-island-default": {
+      "bytes": 18581,
+      "files": [
+        "data/presets/dynamic-island-default.json"
+      ]
+    }
+  },
   "schema": 1,
   "shell": {
     "barScreenshots": [
@@ -492,7 +647,7 @@
       "screenshots/timer.webp",
       "screenshots/settings.webp"
     ],
-    "entry": "qml/bar/Main.qml",
+    "entry": "qml/components/bar/dynamic-island/Main.qml",
     "env": {},
     "frameHost": "each",
     "lifecycle": {},
@@ -502,10 +657,10 @@
     "provides": {
       "launcher": [
         {
-          "entry": "qml/launcher/Main.qml",
+          "entry": "qml/components/launcher/dynamic-island/Main.qml",
           "id": "dynamic-island",
           "name": "Island Search",
-          "preview": "qml/launcher/Preview.qml",
+          "preview": "qml/components/launcher/dynamic-island/Preview.qml",
           "screenshots": [
             "screenshots/launcher.webp",
             "screenshots/launcher-search.webp"

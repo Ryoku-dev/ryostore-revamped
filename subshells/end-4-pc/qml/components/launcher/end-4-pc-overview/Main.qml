@@ -25,7 +25,7 @@ Item {
         return JSON.stringify({ shown: root.shown, loaded: Panels.loaded("overview") });
     }
 
-    Component.onCompleted: Panels.acquire("overview")
+    Component.onCompleted: Panels.acquire("overview", { overview: Qt.resolvedUrl("../../../end4pc/modules/ii/overview/Overview.qml") })
     Component.onDestruction: {
         root.hide();
         Panels.release("overview");

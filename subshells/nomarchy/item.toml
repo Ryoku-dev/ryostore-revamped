@@ -18,13 +18,19 @@ official = true
 
 [shell]
 entry = "qml/Scene.qml"
-barEntry = "qml/bar/Main.qml"
+barEntry = "qml/components/bar/nomarchy/Main.qml"
 barScreenshots = ["screenshots/bar/desktop.png", "screenshots/bar/audio.png", "screenshots/bar/calendar.png"]
 standaloneBar = true
 subshellOwns = ["notifications", "osd"]
 frameHost = "primary"
 owns = []
 modules = ["nomarchy"]
+# bin/activate (core) prepares every part: it runs migrate-settings and seeds shell.json.
+# Commons/Color.qml, in every qml part, reads the active theme's colors.toml by name.
+shared = ["bin/migrate-settings", "data/config/omarchy/shell.json", "data/themes/*/colors.toml"]
+# Runtime (in every qml part) loads Host, the bar settings, the app library and the OSD
+# plugin by path; Host reads every plugin manifest, and its plugins run the bin helpers.
+barInclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/services/AppLibrary.qml", "qml/plugins", "bin"]
 
 [shell.preset]
 launcher = "nomarchy"
@@ -33,9 +39,14 @@ launcher = "nomarchy"
 id = "nomarchy"
 name = "Nomarchy"
 description = "Omarchy's searchable application and command menu, on its own."
-entry = "qml/launcher/Main.qml"
-preview = "qml/launcher/Preview.qml"
+entry = "qml/components/launcher/nomarchy/Main.qml"
+preview = "qml/components/launcher/nomarchy/Preview.qml"
 screenshots = ["screenshots/launcher/launcher.png", "screenshots/launcher/apps.png", "screenshots/launcher/search.png"]
+# Runtime loads the app library by path; menu entries run the bin helpers through
+# bin/run-local. Host and the bar settings load only with the bar, the OSD plugin only
+# with the OSD part.
+include = ["qml/services/AppLibrary.qml", "bin"]
+exclude = ["qml/Host.qml", "qml/components/bar/nomarchy/Settings.qml", "qml/plugins/osd/Osd.qml"]
 
 [[provides.preset]]
 id = "nomarchy-default"

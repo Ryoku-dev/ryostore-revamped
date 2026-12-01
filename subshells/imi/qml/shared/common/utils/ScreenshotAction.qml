@@ -51,14 +51,15 @@ Singleton {
         const cropToStdout = `${cropBase} png:-`;
         const cropInPlace = `${cropBase} 'png:${StringUtils.shellSingleQuoteEscape(screenshotPath)}'`;
         const cleanup = (Config.options.regionSelector.enableOverlay ?? true) ? ":" : `rm '${StringUtils.shellSingleQuoteEscape(screenshotPath)}'`;
-        // Screenshot crops use native pixels, while wf-recorder expects the
+        // Screenshot crops use native pixels, while the recorder expects the
         // compositor's logical, global geometry. Callers provide that second
         // coordinate space explicitly for recording actions.
         const recordX = Math.round(recordGeometry ? recordGeometry.x : x);
         const recordY = Math.round(recordGeometry ? recordGeometry.y : y);
         const recordWidth = Math.round(recordGeometry ? recordGeometry.width : width);
         const recordHeight = Math.round(recordGeometry ? recordGeometry.height : height);
-        const slurpRegion = `${recordX},${recordY} ${recordWidth}x${recordHeight}`;
+        // ryoku-cmd-record's --geometry form: WxH+X+Y.
+        const recordRegion = `${recordWidth}x${recordHeight}+${recordX}+${recordY}`;
         const uploadAndGetUrl = filePath => {
             return `curl -sF files[]=@'${StringUtils.shellSingleQuoteEscape(filePath)}' ${root.fileUploadApiEndpoint} | jq -r '.files[0].url'`;
         };
@@ -103,10 +104,10 @@ Singleton {
             return ["bash", "-c", `${cropInPlace} && tesseract '${StringUtils.shellSingleQuoteEscape(screenshotPath)}' stdout -l $(tesseract --list-langs | awk 'NR>1{print $1}' | tr '\\n' '+' | sed 's/\\+$/\\n/') | wl-copy && ${cleanup}`];
             break;
         case ScreenshotAction.Action.Record:
-            return ["bash", "-c", `${Directories.recordScriptPath} --force-record --region '${slurpRegion}'`];
+            return [Directories.recordScriptPath, "--region", "--geometry", recordRegion];
             break;
         case ScreenshotAction.Action.RecordWithSound:
-            return ["bash", "-c", `${Directories.recordScriptPath} --force-record --region '${slurpRegion}' --sound`];
+            return [Directories.recordScriptPath, "--region", "--geometry", recordRegion, "--with-desktop-audio"];
             break;
         default:
             console.warn("[Region Selector] Unknown snip action, skipping snip.");

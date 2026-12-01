@@ -16,10 +16,25 @@
     "qml/Scene.qml": {
       "class": "adapter"
     },
-    "qml/bar/Main.qml": {
+    "qml/components/bar/gokko/Main.qml": {
       "class": "adapter"
     },
     "qml/components/clipboard/gokko-clipboard/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/gokko-widgets/Widget.qml": {
+      "class": "adapter"
+    },
+    "qml/components/desktopWidgets/gokko-widgets/roster.json": {
+      "class": "adapter"
+    },
+    "qml/components/dock/gokko-dock/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/gokko-spotlight/Main.qml": {
+      "class": "adapter"
+    },
+    "qml/components/launcher/gokko-spotlight/Preview.qml": {
       "class": "adapter"
     },
     "qml/components/lockscreen/gokko-lock/Main.qml": {
@@ -37,9 +52,6 @@
     "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml": {
       "class": "adapter"
     },
-    "qml/dock/Main.qml": {
-      "class": "adapter"
-    },
     "qml/gokko/qmldir": {
       "class": "adapter"
     },
@@ -47,12 +59,6 @@
       "class": "adapter"
     },
     "qml/gokko/widgets/FaceHost.qml": {
-      "class": "adapter"
-    },
-    "qml/launcher/Main.qml": {
-      "class": "adapter"
-    },
-    "qml/launcher/Preview.qml": {
       "class": "adapter"
     },
     "qml/maclock/ClockGlyph.qml": {
@@ -536,12 +542,6 @@
     "qml/macshell/tintcard.frag.qsb": {
       "class": "identical",
       "upstream": "MacShell/tintcard.frag.qsb"
-    },
-    "qml/widgets/Widget.qml": {
-      "class": "adapter"
-    },
-    "qml/widgets/roster.json": {
-      "class": "adapter"
     }
   },
   "linesCounted": true,

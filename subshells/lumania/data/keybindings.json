@@ -68,11 +68,11 @@
           "definition": "sourceComponent: IpcHandler {",
           "id": "6950d4d25f58582f",
           "line": 52,
-          "source": "qml/bar/Main.qml",
+          "source": "qml/components/bar/lumania/Main.qml",
           "target": "lumania"
         }
       ],
-      "path": "qml/bar/Main.qml",
+      "path": "qml/components/bar/lumania/Main.qml",
       "sha256": "c875dab21b7067cb374bbdd0dc04a36de011b28e4804eb47895bcfb1948d2e72"
     }
   ]

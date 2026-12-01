@@ -64,7 +64,7 @@ preview.webp. Two behaviour changes on top of the public port:
   `quickshell:island...`.
 
 2026-11-29 Hyperion v2 migration
-`qml/bar/Main.qml` owns the per-screen island, banners and settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/launcher/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
+`qml/components/bar/dynamic-island/Main.qml` owns the per-screen island, banners and settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/components/launcher/dynamic-island/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
 Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
 route to the platform selection. Existing source licences and credits are kept.
 Native media and runtime provenance: screenshots/capture.json and screenshots/launcher-capture.json.

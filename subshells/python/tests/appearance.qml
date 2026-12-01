@@ -38,10 +38,10 @@ Scope {
         Platform.Wm._apply({ready:true,provider:"niri",caps:{focusGrab:true},outputs:Quickshell.screens.map(s => ({name:s.name,width:s.width,height:s.height,scale:1,activeWorkspace:"1"})),focusedOutput:Quickshell.screens[0].name,windows:[],workspaces:[]});
         const root = Quickshell.env("ITEM_ROOT") + "/qml/";
         create(root + "Scene.qml", {modelData:Quickshell.screens[0]});
-        create(root + "bar/Main.qml", {modelData:Quickshell.screens[0]});
-        create(root + "dock/Main.qml", {screen:Quickshell.screens[0]});
-        create(root + "launcher/Main.qml", {}).show(Quickshell.screens[0].name);
-        create(root + "launcher/Preview.qml", {});
+        create(root + "components/bar/python/Main.qml", {modelData:Quickshell.screens[0]});
+        create(root + "components/dock/python/Main.qml", {screen:Quickshell.screens[0]});
+        create(root + "components/launcher/python/Main.qml", {}).show(Quickshell.screens[0].name);
+        create(root + "components/launcher/python/Preview.qml", {});
         controls = [create(root + "reusables/buttons/ClickButton.qml", {}),
             create(root + "reusables/inputs/Input.qml", {})];
         console.log("APPEARANCE_READY");

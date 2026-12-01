@@ -17,7 +17,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ## Upstream definitions
 
-### qml/bar/Main.qml
+### qml/components/bar/karuma/Main.qml
 
 - L95 `IpcHandler {`; keys: dynamic (d1eacee5e3336d79)
 - L747 `+ &quot;awk -F: &#x27;$1==\&quot;yes\&quot;{s=$0; sub(/^yes:[0-9]+:/,\&quot;\&quot;,s); printf \&quot;wifi\\t%s\\t%s\\n\&quot;, s, $2; f=1; exit} END{exit f?0:1}&#x27; &quot;`; keys: dynamic (6e4a0057a6fab5cc)

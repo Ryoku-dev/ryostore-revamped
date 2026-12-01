@@ -7,7 +7,7 @@ qml/macshell/ and qml/maclock/ are MacShell's MacShell/ and MacLock/ folders. 10
 MacBar.qml, MacDock.qml, MacWidgets.qml, AboutApp.qml and ClockApp.qml carry Ryoku seams (data/upstream/integration.json).
 The Bluetooth detection, Forget Network/Device and monitor-unplug (ScreenGeom) fixes are ports of
 Ryoku-dev/ryostore#222 and #224 by zSnowww.
-Ryoku Team owns qml/gokko/, the entries under qml/bar, qml/dock, qml/launcher, qml/components, qml/widgets, qml/Scene.qml,
+Ryoku Team owns qml/gokko/, the entries under qml/components/bar/gokko, qml/components/dock/gokko-dock, qml/components/launcher/gokko-spotlight, qml/components, qml/components/desktopWidgets/gokko-widgets, qml/Scene.qml,
 qml/macshell/qmldir, qml/macshell/ryoku/ and bin/.
 
 Third-party assets:

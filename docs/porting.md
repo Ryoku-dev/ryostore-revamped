@@ -25,12 +25,14 @@ Scaffold the item with `python3 tools/new.py subshell <id> --upstream owner/repo
 
 ## 2. Establish independent roots
 
-Create `qml/bar/Main.qml`, `qml/extras/` for full-desktop features, and one
-`qml/components/<kind>/<id>/Main.qml` folder for each part that works on its own:
-dock, launcher, OSD, notification card, control menu, clipboard, wallpaper
-picker, cheatsheet, overview, power menu, recording indicator, polkit prompt or
-lock screen, but only where the upstream really has that part. The build turns
-each folder into a contribution ([items.md](items.md#component-folders)). Upstream
+Create `qml/components/bar/<id>/Main.qml`, `qml/extras/` for full-desktop
+features, and one `qml/components/<kind>/<id>/Main.qml` folder for each part
+that works on its own: dock, launcher, OSD, notification card, control menu,
+clipboard, wallpaper picker, cheatsheet, overview, power menu, recording
+indicator, polkit prompt or lock screen, but only where the upstream really has
+that part. A desktop widget set uses `qml/components/desktopWidgets/<id>/Widget.qml`
+with its roster beside it. The build turns each folder into a contribution
+([items.md](items.md#component-folders)). Upstream
 colour schemes, style presets and data-defined settings become `colorscheme`,
 `preset` and `settings` files under `data/`. Move helpers shared between roots
 into focused folders. For a large upstream module, preserve its useful internal

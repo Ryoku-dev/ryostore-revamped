@@ -14,16 +14,16 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "4307a07b7c094ba0fd5381d66ac6bb130d7d60dd336cc8c6c274d9bc0585157a",
-      "size": 1238,
+      "sha256": "15b870942a0768b12c671570861bafa1795575d279c6b45d6b15e7a57eec96f3",
+      "size": 1256,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "005164e709e8e5111a35cda22d078079c6ab6f6dc05e8269433425bf0e2487ab",
-      "size": 4326,
+      "sha256": "78f2067e11ca60d0dc9d8f9e54fb5dcf9e38490683189b220812f49d6bb28b5b",
+      "size": 4344,
       "source": "README.md"
     },
     {
@@ -38,8 +38,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "2b8a345f729865ee906b4807b12879cf5108d27348212bedb62624a01b8533e8",
-      "size": 1070,
+      "sha256": "23bac59f03c72fcd1a335b174b63a0d18fbd089d828d902abad998ecdf707226",
+      "size": 1088,
       "source": "item.toml"
     },
     {
@@ -49,14 +49,6 @@
       "sha256": "d0a74705161c37fe9431d35802a634abac256a3a558bf89fcde49aa785862483",
       "size": 1439108,
       "source": "preview.webp"
-    },
-    {
-      "destination": "qml/bar/Main.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "38a924baf82c85421760e5139d3214b7d34de2c5fc3ee1b2e5438d618957f6d0",
-      "size": 4019,
-      "source": "qml/bar/Main.qml"
     },
     {
       "destination": "qml/components/ClockModule.qml",
@@ -107,6 +99,14 @@
       "source": "qml/components/WorkspaceRail.qml"
     },
     {
+      "destination": "qml/components/bar/chroma/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9dcdfb5c4e9d553e4b93c89a3ca351b5d8d11e1894aebe51dbc36e8f48257399",
+      "size": 4011,
+      "source": "qml/components/bar/chroma/Main.qml"
+    },
+    {
       "destination": "screenshots/bar.webp",
       "install": true,
       "mode": "0644",
@@ -118,8 +118,8 @@
       "destination": "screenshots/capture.json",
       "install": true,
       "mode": "0644",
-      "sha256": "d8eb0013d79d94bd515cbfa91ed745345d23edd699fe237878744cfcb359401b",
-      "size": 8433,
+      "sha256": "390dde01c7d32167d48ea6ab734b9c4ee0d4ff56582c010b23f209b7cfc50105",
+      "size": 8451,
       "source": "screenshots/capture.json"
     },
     {
@@ -158,20 +158,71 @@
       "destination": "tests/native.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "afaacd386517095cde50d97fa14fe3d4aca4038df2781a10cca6d37a61651024",
-      "size": 4233,
+      "sha256": "eb34038b0b258f5b2ad2e97189f378ad18f72b9a80ed123b76df50db088dbbf4",
+      "size": 4437,
       "source": "tests/native.qml"
     },
     {
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "132c97d62261c4c95404453b99e4725f2b1bf53b191de60e17390f9cb836b36c",
-      "size": 3001,
+      "sha256": "65af18be9fb5ff1cb773275b8786028aef565adc353911aeff13ded80b8e3fe4",
+      "size": 3187,
       "source": "tests/test_components.py"
     }
   ],
   "id": "chroma",
+  "parts": {
+    "bar": {
+      "bytes": 34206,
+      "files": [
+        "qml/components/ClockModule.qml",
+        "qml/components/MediaModule.qml",
+        "qml/components/Palette.qml",
+        "qml/components/StatusCluster.qml",
+        "qml/components/UtilityButton.qml",
+        "qml/components/WorkspaceRail.qml",
+        "qml/components/bar/chroma/Main.qml"
+      ]
+    },
+    "core": {
+      "bytes": 7755,
+      "files": [
+        "LICENSE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 3033988,
+      "files": [
+        "data/presets/chroma-default.json",
+        "preview.webp",
+        "qml/components/ClockModule.qml",
+        "qml/components/MediaModule.qml",
+        "qml/components/Palette.qml",
+        "qml/components/StatusCluster.qml",
+        "qml/components/UtilityButton.qml",
+        "qml/components/WorkspaceRail.qml",
+        "qml/components/bar/chroma/Main.qml",
+        "screenshots/bar.webp",
+        "screenshots/capture.json",
+        "screenshots/desktop.webp",
+        "screenshots/light.webp",
+        "screenshots/workspaces.webp",
+        "tests/native.json",
+        "tests/native.qml",
+        "tests/test_components.py"
+      ]
+    },
+    "preset/chroma-default": {
+      "bytes": 7819,
+      "files": [
+        "data/presets/chroma-default.json"
+      ]
+    }
+  },
   "schema": 1,
   "shell": {
     "barScreenshots": [
@@ -179,7 +230,7 @@
       "screenshots/light.webp",
       "screenshots/workspaces.webp"
     ],
-    "entry": "qml/bar/Main.qml",
+    "entry": "qml/components/bar/chroma/Main.qml",
     "env": {},
     "frameHost": "each",
     "lifecycle": {},

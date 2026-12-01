@@ -1,3 +1,29 @@
 #:schema ../../../../../../schema/component.schema.json
 name = "Python"
 description = "Serpantinum's volume, microphone and brightness pop-up, in its own placement."
+# Runtime holds the panels host (popups loaded by name from panels/layouts.js) and
+# the settings window; their scripts and sounds load through Caching's payload paths.
+include = [
+    "qml/network/NetworkPopup.qml",
+    "qml/volume/VolumePopup.qml",
+    "qml/agents/AgentsPopup.qml",
+    "qml/calendar/CalendarPopup.qml",
+    "qml/media/MusicPopup.qml",
+    "qml/notifications/NotificationCenter.qml",
+    "qml/syspanel/SystemPanel.qml",
+    "qml/network/*.sh",
+    "qml/media/equalizer.sh",
+    "qml/scripts/brightness.sh",
+    "qml/scripts/system/can_hibernate.sh",
+    "qml/watchers/kb_locks.sh",
+    "qml/guide/wellbeing/get_stats.py",
+    "qml/assets/logo.svg",
+    "qml/assets/tutorial.json",
+    "qml/assets/pushy.gif",
+    "qml/assets/pushy2.gif",
+    "qml/assets/sounds/guide",
+    "qml/assets/sounds/notifications",
+    "qml/assets/sounds/network",
+    "qml/assets/sounds/system",
+    "qml/assets/sounds/musicpopup",
+]

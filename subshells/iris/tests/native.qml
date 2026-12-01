@@ -44,7 +44,7 @@ Scope {
     function showWidgets(ids) {
         remove("widgets")
         const container=Qt.createQmlObject("import QtQuick; Item {}", widgets)
-        const component=Qt.createComponent("file://"+Quickshell.env("CATALOGUE_ITEM_ROOT")+"/qml/desktop/Widget.qml")
+        const component=Qt.createComponent("file://"+Quickshell.env("CATALOGUE_ITEM_ROOT")+"/qml/components/desktopWidgets/inir/Widget.qml")
         if (component.status !== Component.Ready) throw new Error(component.errorString())
         const roster=JSON.parse(Quickshell.env("CATALOGUE_WIDGET_ROSTER"))
         const instances=[]

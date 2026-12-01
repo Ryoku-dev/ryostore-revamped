@@ -11,7 +11,7 @@ class ComponentContract(unittest.TestCase):
     def test_focused_bar_entry(self):
         metadata = tomllib.loads((ITEM / "item.toml").read_text())
         shell = metadata["shell"]
-        self.assertEqual(shell["entry"], "qml/bar/Main.qml")
+        self.assertEqual(shell["entry"], "qml/components/bar/sukunabikona/Main.qml")
         self.assertTrue(shell["standaloneBar"])
         self.assertNotIn("barEntry", shell)
         self.assertNotIn("preset", shell)
@@ -51,8 +51,12 @@ class ComponentContract(unittest.TestCase):
                 self.assertEqual(len(rows), 1, kind)
                 parts[kind] = rows[0]["id"]
         for entry in sorted((ITEM / "qml/components").glob("*/*/Main.qml")):
-            self.assertNotIn(entry.parent.parent.name, parts)
-            parts[entry.parent.parent.name] = entry.parent.name
+            kind, ident = entry.parent.parent.name, entry.parent.name
+            # The bar and the hand-written rows live in their own part folders too.
+            if parts.get(kind) == ident:
+                continue
+            self.assertNotIn(kind, parts)
+            parts[kind] = ident
         self.assertEqual(preset["components"], parts)
         self.assertEqual(preset["settings"], {})
         self.assertNotIn("componentsOnly", metadata["shell"])

@@ -14,6 +14,6 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ## Upstream definitions
 
-### qml/bar/Main.qml
+### qml/components/bar/ricelin/Main.qml
 
 - L102 `IpcHandler {`; keys: dynamic (d1eacee5e3336d79)

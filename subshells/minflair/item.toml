@@ -25,12 +25,14 @@ downloadPauseReason = "New port awaiting native acceptance in the Hyperion lab, 
 
 [shell]
 entry = "qml/extras/Main.qml"
-barEntry = "qml/bar/Main.qml"
+barEntry = "qml/components/bar/minflair/Main.qml"
 barScreenshots = ["screenshots/convex.webp", "screenshots/island.webp", "screenshots/osd.webp"]
 standaloneBar = true
 frameHost = "primary"
 owns = ["notifications", "osd", "recording"]
 modules = []
+# SvgIcon and SvgIconButton load qml/assets/<icon>.svg by name.
+shared = ["qml/assets/*.svg"]
 
 [shell.settings]
 ipc = "minflair"

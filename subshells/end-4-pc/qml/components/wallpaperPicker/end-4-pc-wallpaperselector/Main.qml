@@ -24,7 +24,7 @@ Item {
         return JSON.stringify({ shown: root.shown, loaded: Panels.loaded("wallpaperSelector") });
     }
 
-    Component.onCompleted: Panels.acquire("wallpaperSelector")
+    Component.onCompleted: Panels.acquire("wallpaperSelector", { wallpaperSelector: Qt.resolvedUrl("../../../end4pc/modules/ii/wallpaperSelector/WallpaperSelector.qml") })
     Component.onDestruction: {
         root.hide();
         Panels.release("wallpaperSelector");

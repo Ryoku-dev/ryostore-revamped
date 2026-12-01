@@ -92,7 +92,7 @@
           "definition": "IpcHandler {",
           "id": "d1eacee5e3336d79",
           "line": 95,
-          "source": "qml/bar/Main.qml",
+          "source": "qml/components/bar/karuma/Main.qml",
           "target": "karuma"
         },
         {
@@ -100,24 +100,24 @@
           "definition": "+ \"awk -F: '$1==\\\"yes\\\"{s=$0; sub(/^yes:[0-9]+:/,\\\"\\\",s); printf \\\"wifi\\\\t%s\\\\t%s\\\\n\\\", s, $2; f=1; exit} END{exit f?0:1}' \"",
           "id": "6e4a0057a6fab5cc",
           "line": 747,
-          "source": "qml/bar/Main.qml"
+          "source": "qml/components/bar/karuma/Main.qml"
         },
         {
           "chord": "",
           "definition": "+ \"|| { nmcli -t -f TYPE,STATE dev 2>/dev/null | grep -q '^ethernet:connected' && printf 'ethernet\\\\tWired\\\\t100\\\\n'; }\"]",
           "id": "6130577ca8b6e02e",
           "line": 748,
-          "source": "qml/bar/Main.qml"
+          "source": "qml/components/bar/karuma/Main.qml"
         },
         {
           "chord": "",
           "definition": "+ \"p=$(bt show | awk -F': ' '/Powered:/{print $2; exit}'); [ -n \\\"$p\\\" ] || exit 0; \"",
           "id": "7eee908b32153f4b",
           "line": 771,
-          "source": "qml/bar/Main.qml"
+          "source": "qml/components/bar/karuma/Main.qml"
         }
       ],
-      "path": "qml/bar/Main.qml",
+      "path": "qml/components/bar/karuma/Main.qml",
       "sha256": "f13630b6688b27425e274182cc56e34ce7938ce09244a68517cd78ed9c473e1d"
     }
   ]

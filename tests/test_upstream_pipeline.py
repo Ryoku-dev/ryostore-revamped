@@ -34,11 +34,11 @@ def make_port(parent):
         git(path, "config", "user.email", "test@example.test")
     (upstream / "src").mkdir()
     code = upstream / "src/Main.qml"
-    code.write_bytes((item / "qml/bar/Main.qml").read_bytes())
+    code.write_bytes((item / "qml/components/bar/new-shell/Main.qml").read_bytes())
     git(upstream, "add", "."); git(upstream, "commit", "-m", "Initial")
     baseline = git(upstream, "rev-parse", "HEAD").stdout.strip()
     config = {"schema": 1, "enabled": True, "reason": "", "repository": "example/shell", "branch": "main", "revision": baseline,
-              "roots": ["src/"], "mappings": {"src/Main.qml": "qml/bar/Main.qml"}, "protected": [], "excluded": {}, "bindingSources": []}
+              "roots": ["src/"], "mappings": {"src/Main.qml": "qml/components/bar/new-shell/Main.qml"}, "protected": [], "excluded": {}, "bindingSources": []}
     (item / CONFIG).parent.mkdir(parents=True)
     (item / CONFIG).write_text(json.dumps(config))
     build(root, [], check=False)
@@ -60,7 +60,7 @@ class PipelineTest(unittest.TestCase):
             registry = root / "subshells/registry.json"
             registry.unlink(); registry.symlink_to("new-shell/NOTICE")
             git(root, "add", "."); git(root, "commit", "-m", "Contributor change")
-            before = {path: path.read_bytes() for path in (notice, item / CONFIG, item / "qml/bar/Main.qml", item / "item.toml")}
+            before = {path: path.read_bytes() for path in (notice, item / CONFIG, item / "qml/components/bar/new-shell/Main.qml", item / "item.toml")}
             before_head = git(root, "rev-parse", "HEAD").stdout
             with mock.patch.object(cli, "GitSource", side_effect=lambda cache, repo, branch, pins, fetch=True: GitSource(cache, repo, branch, pins, remote=str(upstream))):
                 with self.assertRaisesRegex(ValueError, "[Ss]ymlink"):
@@ -72,7 +72,7 @@ class PipelineTest(unittest.TestCase):
     def test_generated_write_failure_rolls_back_pin_runtime_and_outputs(self):
         with tempfile.TemporaryDirectory() as folder:
             root, upstream, item, args = make_port(Path(folder))
-            watched = [item / CONFIG, item / "item.toml", item / "qml/bar/Main.qml", item / "manifest.json", root / "subshells/registry.json"]
+            watched = [item / CONFIG, item / "item.toml", item / "qml/components/bar/new-shell/Main.qml", item / "manifest.json", root / "subshells/registry.json"]
             before = {path: path.read_bytes() for path in watched}
             before_head = git(root, "rev-parse", "HEAD").stdout
             original_write = Path.write_bytes
@@ -113,11 +113,11 @@ class PipelineTest(unittest.TestCase):
 
             (upstream / "src").mkdir()
             source_file = upstream / "src/Main.qml"
-            source_file.write_bytes((item / "qml/bar/Main.qml").read_bytes())
+            source_file.write_bytes((item / "qml/components/bar/new-shell/Main.qml").read_bytes())
             baseline = commit(upstream, "Original source")
             cfg = {"schema": 2, "enabled": True, "reason": "", "origin": "upstream",
                    "upstreams": [{"repo": "example/shell", "branch": "main", "revision": baseline}],
-                   "rules": [], "exceptions": {"src/Main.qml": "qml/bar/Main.qml"}, "excluded": {}, "adapters": [],
+                   "rules": [], "exceptions": {"src/Main.qml": "qml/components/bar/new-shell/Main.qml"}, "excluded": {}, "adapters": [],
                    "identityExclusions": {}, "bindingSources": []}
             (item / CONFIG).parent.mkdir(parents=True)
             (item / CONFIG).write_text(json.dumps(cfg))
@@ -130,7 +130,7 @@ class PipelineTest(unittest.TestCase):
             with mock.patch.object(cli, "GitSource", side_effect=lambda cache, repo, branch, pins, fetch=True: GitSource(cache, repo, branch, pins, remote=str(upstream))):
                 self.assertEqual(cli.run(args), 0)
                 self.assertEqual(json.loads((item / CONFIG).read_text())["upstreams"][0]["revision"], first)
-                code = item / "qml/bar/Main.qml"
+                code = item / "qml/components/bar/new-shell/Main.qml"
                 lines = code.read_text().splitlines()
                 lines.insert(len(lines) // 2, "// Contributor's retained change")
                 code.write_text("\n".join(lines) + "\n")

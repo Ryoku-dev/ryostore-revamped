@@ -1367,7 +1367,7 @@
       "class": "identical",
       "upstream": "config/quickshell/assets/x.svg"
     },
-    "qml/bar/Main.qml": {
+    "qml/components/bar/minflair/Main.qml": {
       "class": "adapter"
     },
     "qml/components/cheatsheet/minflair-keybindscheatsheet/Main.qml": {

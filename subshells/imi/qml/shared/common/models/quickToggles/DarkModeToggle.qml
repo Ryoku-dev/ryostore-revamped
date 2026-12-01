@@ -32,11 +32,7 @@ QuickToggleModel {
                 }
             }
         }
-        if (Appearance.m3colors.darkmode) {
-            Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "light", "--noswitch"]);
-        } else {
-            Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "dark", "--noswitch"]);
-        }
+        MaterialThemeLoader.openStyleSettings();
     }
 
     tooltipText: Translation.tr("Dark Mode")

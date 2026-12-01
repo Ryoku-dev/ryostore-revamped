@@ -20,7 +20,7 @@ screenshots = ["screenshots/desktop.webp", "screenshots/bar.webp", "screenshots/
 [shell]
 standaloneBar = true
 barScreenshots = ["screenshots/bar.webp", "screenshots/light.webp", "screenshots/workspaces.webp"]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/chroma/Main.qml"
 frameHost = "each"
 owns = []
 modules = []
