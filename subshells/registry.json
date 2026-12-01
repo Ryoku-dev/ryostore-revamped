@@ -2336,7 +2336,7 @@
       "downloadPaused": true,
       "id": "imi",
       "manifest": "manifest.json",
-      "manifestSha256": "991dbfeae8ad187757c5dd82d2023fbd01c8ad9fd7fc173f19dcdd0fb4031e53",
+      "manifestSha256": "936fab79d6fe692676fa403cf42b6aa70401d4c689bb504d8bd1254998821e06",
       "metadata": {
         "standaloneBar": true
       },
@@ -2345,42 +2345,42 @@
       "origin": "upstream",
       "parts": {
         "bar": {
-          "bytes": 45767958,
+          "bytes": 45769025,
           "files": 2098,
           "name": "Imi"
         },
         "desktop": {
-          "bytes": 55054380,
+          "bytes": 55055447,
           "files": 2460,
           "name": "Imi"
         },
         "dock/ii": {
-          "bytes": 45081235,
+          "bytes": 45082302,
           "files": 2010,
           "name": "Imi"
         },
         "notification/imi-notification": {
-          "bytes": 45082603,
+          "bytes": 45083670,
           "files": 2010,
           "name": "Imi Card"
         },
         "osd/imi-osd": {
-          "bytes": 45084255,
+          "bytes": 45085322,
           "files": 2010,
           "name": "Imi Pill"
         },
         "polkit/imi-polkit": {
-          "bytes": 45100194,
+          "bytes": 45101261,
           "files": 2013,
           "name": "Imi Prompt"
         },
         "powerMenu/imi-session": {
-          "bytes": 45097720,
+          "bytes": 45098787,
           "files": 2011,
           "name": "Imi Session"
         },
         "preset/imi-default": {
-          "bytes": 45080754,
+          "bytes": 45081821,
           "files": 2010,
           "name": "Imi"
         }

@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "be60a7e2e1f5481bcb10a3781c6ee45bb4d3d6c0eeaa9b21c153c920c5bf76b5",
-      "size": 2548,
+      "sha256": "876a1b4e54c73ce68612b6dbadf4d98438ef1e114ed52605a00312fd363e7acf",
+      "size": 3615,
       "source": "PROVENANCE.txt"
     },
     {
@@ -19686,7 +19686,7 @@
   "id": "imi",
   "parts": {
     "bar": {
-      "bytes": 45767958,
+      "bytes": 45769025,
       "files": [
         "qml/bar/Bar.qml",
         "qml/bar/BarContent.qml",
@@ -19780,7 +19780,7 @@
       ]
     },
     "core": {
-      "bytes": 45080553,
+      "bytes": 45081620,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -21794,7 +21794,7 @@
       ]
     },
     "desktop": {
-      "bytes": 55054380,
+      "bytes": 55055447,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -22250,25 +22250,25 @@
       ]
     },
     "dock/ii": {
-      "bytes": 45081235,
+      "bytes": 45082302,
       "files": [
         "qml/components/dock/ii/Main.qml"
       ]
     },
     "notification/imi-notification": {
-      "bytes": 45082603,
+      "bytes": 45083670,
       "files": [
         "qml/components/notification/imi-notification/Main.qml"
       ]
     },
     "osd/imi-osd": {
-      "bytes": 45084255,
+      "bytes": 45085322,
       "files": [
         "qml/components/osd/imi-osd/Main.qml"
       ]
     },
     "polkit/imi-polkit": {
-      "bytes": 45100194,
+      "bytes": 45101261,
       "files": [
         "qml/components/polkit/imi-polkit/Main.qml",
         "qml/extras/polkit/Polkit.qml",
@@ -22277,14 +22277,14 @@
       ]
     },
     "powerMenu/imi-session": {
-      "bytes": 45097720,
+      "bytes": 45098787,
       "files": [
         "qml/components/powerMenu/imi-session/Main.qml",
         "qml/extras/sessionScreen/SessionScreen.qml"
       ]
     },
     "preset/imi-default": {
-      "bytes": 45080754,
+      "bytes": 45081821,
       "files": [
         "data/presets/imi-default.json"
       ]
