@@ -73,6 +73,13 @@
     },
     {
       "item": "subshells/nomarchy",
+      "check": "compositor",
+      "file": "bin/omarchy-tray-context-menu",
+      "key": "hyprland",
+      "reason": "Upstream's tray context-menu helper asks Hyprland for the pointer only when HYPRLAND_INSTANCE_SIGNATURE is set; elsewhere the Wine app's own menu opens at the Xwayland origin."
+    },
+    {
+      "item": "subshells/nomarchy",
       "check": "timer",
       "file": "qml/plugins/agents/Main.qml",
       "key": "Timer@2",
@@ -84,20 +91,6 @@
       "file": "qml/plugins/bar/widgets/SystemUpdate.qml",
       "key": "Timer@1",
       "reason": "Update check every 6 hours."
-    },
-    {
-      "item": "subshells/nomarchy",
-      "check": "timer",
-      "file": "qml/plugins/notifications/Service.qml",
-      "key": "Timer@2",
-      "reason": "50 ms countdown of a notification card's lifetime; exists per shown card and runs only while that card is counting down and not hovered (ticking)."
-    },
-    {
-      "item": "subshells/nomarchy",
-      "check": "timer",
-      "file": "qml/plugins/panels/audio/Panel.qml",
-      "key": "Timer@2",
-      "reason": "15 s re-resolve of the default sink for the audio panel."
     },
     {
       "item": "subshells/nomarchy",
@@ -115,17 +108,17 @@
     },
     {
       "item": "subshells/nomarchy",
-      "check": "timer",
-      "file": "qml/plugins/panels/elsewhen/Globe.qml",
-      "key": "Timer@1",
-      "reason": "20 s repaint of the time-zone globe's day/night line; no process."
+      "check": "process",
+      "file": "qml/nomarchy/Commons/InputDevices.qml",
+      "key": "watcher",
+      "reason": "One shared inotify watch on input devices, in a lazily built singleton nothing in the port references (the keyboard layout reads Ryoku's Wm), so it never starts."
     },
     {
       "item": "subshells/nomarchy",
       "check": "timer",
-      "file": "qml/plugins/panels/elsewhen/Globe.qml",
+      "file": "qml/plugins/notifications/Toast.qml",
       "key": "Timer@2",
-      "reason": "5 min time-zone probe for the globe."
+      "reason": "Per-card expiry countdown: runs only while a live card's timeout is unpaused and unexpired, then expires the card; Ryoku's notification part passes duration 0, so it never runs there."
     },
     {
       "item": "subshells/nomarchy",

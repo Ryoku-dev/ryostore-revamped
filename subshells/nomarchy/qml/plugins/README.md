@@ -9,7 +9,8 @@ plugins are discovered here. User plugins are discovered at
 A plugin directory contains `manifest.json` with `schemaVersion: 1`, an `id`,
 `name`, `version`, non-empty `kinds`, and relative `entryPoints`. Supported
 kinds are `bar`, `bar-widget`, `menu`, `panel`, `overlay`, and `service`.
-`barWidget.defaultSection` may be `left`, `center`, or `right`.
+`barWidget.defaultSection` may be `left`, `centerBegin`, `center`,
+`centerEnd`, `right`, or `tray`.
 
 Nomarchy passes the upstream host properties declared by a plugin's manifest:
 the shell API, plugin registry, app library, bar state, first-party service
@@ -46,6 +47,7 @@ omarchy-shell nomarchy rescanPlugins
 | Emojis | `omarchy.emojis` | `overlay` |
 | Image picker | `omarchy.image-picker` | `overlay` |
 | Menu | `omarchy.menu` | `menu`, `bar-widget` |
+| Agents | `omarchy.agents` | `bar-widget` |
 | Notifications | `omarchy.notifications` | `service` |
 | OSD | `omarchy.osd` | `panel` |
 | Reminders | `omarchy.reminders` | `overlay` |
@@ -72,6 +74,8 @@ Nomarchy delegates wallpaper selection to Ryogami, capture and recording to
 ryoshot and Recorder, notifications to the resident notification server, and
 updates to Ryoku Hub. Ryoku's lock screen, clipboard, policy agent, idle
 inhibitor, and night-light service replace their upstream plugin counterparts.
+Upstream's dock, local models, remote session, fingerprint setup and Shure
+MV7+ plugins are not part of Nomarchy; Ryoku runs local models through Rāshin.
 
 The image picker remains for themes. Open it with:
 

@@ -201,6 +201,9 @@
     "bin/omarchy-launch-tui": {
       "class": "adapter"
     },
+    "bin/omarchy-launch-versions": {
+      "class": "adapter"
+    },
     "bin/omarchy-launch-webapp": {
       "class": "adapter"
     },
@@ -384,6 +387,9 @@
     "bin/omarchy-toggle-touchpad": {
       "class": "adapter"
     },
+    "bin/omarchy-tray-context-menu": {
+      "class": "adapter"
+    },
     "bin/omarchy-update": {
       "class": "adapter"
     },
@@ -432,6 +438,9 @@
     "data/colorschemes/nomarchy-hackerman.json": {
       "class": "ryoku-only"
     },
+    "data/colorschemes/nomarchy-jade-horse.json": {
+      "class": "ryoku-only"
+    },
     "data/colorschemes/nomarchy-kanagawa.json": {
       "class": "ryoku-only"
     },
@@ -453,9 +462,6 @@
     "data/colorschemes/nomarchy-nord.json": {
       "class": "ryoku-only"
     },
-    "data/colorschemes/nomarchy-osaka-jade.json": {
-      "class": "ryoku-only"
-    },
     "data/colorschemes/nomarchy-retro-82.json": {
       "class": "ryoku-only"
     },
@@ -466,6 +472,9 @@
       "class": "ryoku-only"
     },
     "data/colorschemes/nomarchy-solitude.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/nomarchy-starship.json": {
       "class": "ryoku-only"
     },
     "data/colorschemes/nomarchy-tokyo-night.json": {
@@ -482,6 +491,410 @@
     },
     "data/default/hypr/looknfeel.lua": {
       "class": "adapter"
+    },
+    "data/default/i18n/ar/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ar/menu.json"
+    },
+    "data/default/i18n/ar/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ar/shell.json"
+    },
+    "data/default/i18n/bg/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/bg/menu.json"
+    },
+    "data/default/i18n/bg/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/bg/shell.json"
+    },
+    "data/default/i18n/bn/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/bn/menu.json"
+    },
+    "data/default/i18n/bn/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/bn/shell.json"
+    },
+    "data/default/i18n/ca/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ca/menu.json"
+    },
+    "data/default/i18n/ca/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ca/shell.json"
+    },
+    "data/default/i18n/cs/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/cs/menu.json"
+    },
+    "data/default/i18n/cs/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/cs/shell.json"
+    },
+    "data/default/i18n/da/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/da/menu.json"
+    },
+    "data/default/i18n/da/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/da/shell.json"
+    },
+    "data/default/i18n/de/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/de/menu.json"
+    },
+    "data/default/i18n/de/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/de/shell.json"
+    },
+    "data/default/i18n/el/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/el/menu.json"
+    },
+    "data/default/i18n/el/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/el/shell.json"
+    },
+    "data/default/i18n/en/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/en/menu.json"
+    },
+    "data/default/i18n/en/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/en/shell.json"
+    },
+    "data/default/i18n/es-MX/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/es-MX/menu.json"
+    },
+    "data/default/i18n/es-MX/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/es-MX/shell.json"
+    },
+    "data/default/i18n/et/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/et/menu.json"
+    },
+    "data/default/i18n/et/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/et/shell.json"
+    },
+    "data/default/i18n/fa/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fa/menu.json"
+    },
+    "data/default/i18n/fa/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fa/shell.json"
+    },
+    "data/default/i18n/fi/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fi/menu.json"
+    },
+    "data/default/i18n/fi/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fi/shell.json"
+    },
+    "data/default/i18n/fil/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fil/menu.json"
+    },
+    "data/default/i18n/fil/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fil/shell.json"
+    },
+    "data/default/i18n/fr/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fr/menu.json"
+    },
+    "data/default/i18n/fr/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/fr/shell.json"
+    },
+    "data/default/i18n/ga/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ga/menu.json"
+    },
+    "data/default/i18n/ga/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ga/shell.json"
+    },
+    "data/default/i18n/he/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/he/menu.json"
+    },
+    "data/default/i18n/he/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/he/shell.json"
+    },
+    "data/default/i18n/hi/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hi/menu.json"
+    },
+    "data/default/i18n/hi/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hi/shell.json"
+    },
+    "data/default/i18n/hr/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hr/menu.json"
+    },
+    "data/default/i18n/hr/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hr/shell.json"
+    },
+    "data/default/i18n/hu/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hu/menu.json"
+    },
+    "data/default/i18n/hu/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/hu/shell.json"
+    },
+    "data/default/i18n/id/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/id/menu.json"
+    },
+    "data/default/i18n/id/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/id/shell.json"
+    },
+    "data/default/i18n/is/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/is/menu.json"
+    },
+    "data/default/i18n/is/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/is/shell.json"
+    },
+    "data/default/i18n/it/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/it/menu.json"
+    },
+    "data/default/i18n/it/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/it/shell.json"
+    },
+    "data/default/i18n/ja/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ja/menu.json"
+    },
+    "data/default/i18n/ja/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ja/shell.json"
+    },
+    "data/default/i18n/ko/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ko/menu.json"
+    },
+    "data/default/i18n/ko/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ko/shell.json"
+    },
+    "data/default/i18n/locales.json": {
+      "class": "identical",
+      "upstream": "default/i18n/locales.json"
+    },
+    "data/default/i18n/lt/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/lt/menu.json"
+    },
+    "data/default/i18n/lt/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/lt/shell.json"
+    },
+    "data/default/i18n/lv/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/lv/menu.json"
+    },
+    "data/default/i18n/lv/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/lv/shell.json"
+    },
+    "data/default/i18n/ms/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ms/menu.json"
+    },
+    "data/default/i18n/ms/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ms/shell.json"
+    },
+    "data/default/i18n/nl/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/nl/menu.json"
+    },
+    "data/default/i18n/nl/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/nl/shell.json"
+    },
+    "data/default/i18n/no/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/no/menu.json"
+    },
+    "data/default/i18n/no/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/no/shell.json"
+    },
+    "data/default/i18n/pl/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pl/menu.json"
+    },
+    "data/default/i18n/pl/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pl/shell.json"
+    },
+    "data/default/i18n/pt-BR/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pt-BR/menu.json"
+    },
+    "data/default/i18n/pt-BR/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pt-BR/shell.json"
+    },
+    "data/default/i18n/pt/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pt/menu.json"
+    },
+    "data/default/i18n/pt/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/pt/shell.json"
+    },
+    "data/default/i18n/ro/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ro/menu.json"
+    },
+    "data/default/i18n/ro/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ro/shell.json"
+    },
+    "data/default/i18n/ru/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ru/menu.json"
+    },
+    "data/default/i18n/ru/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ru/shell.json"
+    },
+    "data/default/i18n/si/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/si/menu.json"
+    },
+    "data/default/i18n/si/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/si/shell.json"
+    },
+    "data/default/i18n/sk/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sk/menu.json"
+    },
+    "data/default/i18n/sk/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sk/shell.json"
+    },
+    "data/default/i18n/sl/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sl/menu.json"
+    },
+    "data/default/i18n/sl/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sl/shell.json"
+    },
+    "data/default/i18n/sr/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sr/menu.json"
+    },
+    "data/default/i18n/sr/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sr/shell.json"
+    },
+    "data/default/i18n/sv/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sv/menu.json"
+    },
+    "data/default/i18n/sv/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sv/shell.json"
+    },
+    "data/default/i18n/sw/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sw/menu.json"
+    },
+    "data/default/i18n/sw/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/sw/shell.json"
+    },
+    "data/default/i18n/ta/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ta/menu.json"
+    },
+    "data/default/i18n/ta/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ta/shell.json"
+    },
+    "data/default/i18n/th/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/th/menu.json"
+    },
+    "data/default/i18n/th/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/th/shell.json"
+    },
+    "data/default/i18n/tr/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/tr/menu.json"
+    },
+    "data/default/i18n/tr/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/tr/shell.json"
+    },
+    "data/default/i18n/uk/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/uk/menu.json"
+    },
+    "data/default/i18n/uk/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/uk/shell.json"
+    },
+    "data/default/i18n/ur/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ur/menu.json"
+    },
+    "data/default/i18n/ur/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/ur/shell.json"
+    },
+    "data/default/i18n/uz/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/uz/menu.json"
+    },
+    "data/default/i18n/uz/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/uz/shell.json"
+    },
+    "data/default/i18n/vi/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/vi/menu.json"
+    },
+    "data/default/i18n/vi/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/vi/shell.json"
+    },
+    "data/default/i18n/zh-CN/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/zh-CN/menu.json"
+    },
+    "data/default/i18n/zh-CN/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/zh-CN/shell.json"
+    },
+    "data/default/i18n/zh-TW/menu.json": {
+      "class": "identical",
+      "upstream": "default/i18n/zh-TW/menu.json"
+    },
+    "data/default/i18n/zh-TW/shell.json": {
+      "class": "identical",
+      "upstream": "default/i18n/zh-TW/shell.json"
     },
     "data/default/omarchy/omarchy-menu.jsonc": {
       "class": "adapter"
@@ -519,6 +932,9 @@
     "data/presets/nomarchy-hackerman.json": {
       "class": "ryoku-only"
     },
+    "data/presets/nomarchy-jade-horse.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/nomarchy-kanagawa.json": {
       "class": "ryoku-only"
     },
@@ -540,9 +956,6 @@
     "data/presets/nomarchy-nord.json": {
       "class": "ryoku-only"
     },
-    "data/presets/nomarchy-osaka-jade.json": {
-      "class": "ryoku-only"
-    },
     "data/presets/nomarchy-retro-82.json": {
       "class": "ryoku-only"
     },
@@ -553,6 +966,9 @@
       "class": "ryoku-only"
     },
     "data/presets/nomarchy-solitude.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-starship.json": {
       "class": "ryoku-only"
     },
     "data/presets/nomarchy-tokyo-night.json": {
@@ -619,6 +1035,14 @@
     "data/themes/hackerman/preview.png": {
       "class": "identical",
       "upstream": "themes/hackerman/preview.png"
+    },
+    "data/themes/jade-horse/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/jade-horse/colors.toml"
+    },
+    "data/themes/jade-horse/preview.png": {
+      "class": "identical",
+      "upstream": "themes/jade-horse/preview.png"
     },
     "data/themes/kanagawa/colors.toml": {
       "class": "identical",
@@ -688,14 +1112,6 @@
       "class": "identical",
       "upstream": "themes/nord/preview.png"
     },
-    "data/themes/osaka-jade/colors.toml": {
-      "class": "identical",
-      "upstream": "themes/osaka-jade/colors.toml"
-    },
-    "data/themes/osaka-jade/preview.png": {
-      "class": "identical",
-      "upstream": "themes/osaka-jade/preview.png"
-    },
     "data/themes/retro-82/colors.toml": {
       "class": "identical",
       "upstream": "themes/retro-82/colors.toml"
@@ -735,6 +1151,14 @@
     "data/themes/solitude/preview.png": {
       "class": "identical",
       "upstream": "themes/solitude/preview.png"
+    },
+    "data/themes/starship/colors.toml": {
+      "class": "identical",
+      "upstream": "themes/starship/colors.toml"
+    },
+    "data/themes/starship/preview.png": {
+      "class": "identical",
+      "upstream": "themes/starship/preview.png"
     },
     "data/themes/tokyo-night/colors.toml": {
       "class": "identical",
@@ -800,6 +1224,14 @@
     "qml/components/powerMenu/nomarchy-system/component.toml": {
       "class": "adapter"
     },
+    "qml/nomarchy/Commons/AudioNodes.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/AudioNodes.qml"
+    },
+    "qml/nomarchy/Commons/AudioNodesModel.js": {
+      "class": "identical",
+      "upstream": "shell/Commons/AudioNodesModel.js"
+    },
     "qml/nomarchy/Commons/Border.qml": {
       "class": "transformed-only",
       "upstream": "shell/Commons/Border.qml"
@@ -811,23 +1243,58 @@
     "qml/nomarchy/Commons/Color.qml": {
       "class": "adapter"
     },
-    "qml/nomarchy/Commons/IpcRegistry.qml": {
+    "qml/nomarchy/Commons/I18n.qml": {
       "class": "patched",
-      "lines": 16,
+      "lines": 14,
+      "upstream": "shell/Commons/I18n.qml"
+    },
+    "qml/nomarchy/Commons/InputDevices.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/InputDevices.qml"
+    },
+    "qml/nomarchy/Commons/InputMethodProfile.js": {
+      "class": "identical",
+      "upstream": "shell/Commons/InputMethodProfile.js"
+    },
+    "qml/nomarchy/Commons/InputMethodState.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/InputMethodState.qml"
+    },
+    "qml/nomarchy/Commons/IpcRegistry.qml": {
+      "class": "transformed-only",
       "upstream": "shell/Commons/IpcRegistry.qml"
     },
+    "qml/nomarchy/Commons/Numbers.js": {
+      "class": "identical",
+      "upstream": "shell/Commons/Numbers.js"
+    },
+    "qml/nomarchy/Commons/Plural.js": {
+      "class": "identical",
+      "upstream": "shell/Commons/Plural.js"
+    },
     "qml/nomarchy/Commons/ShellIpc.qml": {
-      "class": "patched",
-      "lines": 18,
+      "class": "transformed-only",
       "upstream": "shell/Commons/ShellIpc.qml"
     },
     "qml/nomarchy/Commons/Style.qml": {
       "class": "adapter"
     },
+    "qml/nomarchy/Commons/Translations.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/Translations.qml"
+    },
+    "qml/nomarchy/Commons/UntypedInput.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/UntypedInput.qml"
+    },
     "qml/nomarchy/Commons/Util.qml": {
       "class": "patched",
-      "lines": 24,
+      "lines": 25,
       "upstream": "shell/Commons/Util.qml"
+    },
+    "qml/nomarchy/Commons/WatchedFile.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Commons/WatchedFile.qml"
     },
     "qml/nomarchy/Commons/qmldir": {
       "class": "adapter"
@@ -842,6 +1309,10 @@
     "qml/nomarchy/Ui/BarIconButton.qml": {
       "class": "transformed-only",
       "upstream": "shell/Ui/BarIconButton.qml"
+    },
+    "qml/nomarchy/Ui/BarIconContent.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/BarIconContent.qml"
     },
     "qml/nomarchy/Ui/BarIndicator.qml": {
       "class": "transformed-only",
@@ -884,6 +1355,23 @@
       "lines": 4,
       "upstream": "shell/Ui/Dropdown.qml"
     },
+    "qml/nomarchy/Ui/EdgeMist.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/EdgeMist.qml"
+    },
+    "qml/nomarchy/Ui/FilterInput.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/FilterInput.qml"
+    },
+    "qml/nomarchy/Ui/HeroButton.qml": {
+      "class": "patched",
+      "lines": 4,
+      "upstream": "shell/Ui/HeroButton.qml"
+    },
+    "qml/nomarchy/Ui/IconContentBounds.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/IconContentBounds.qml"
+    },
     "qml/nomarchy/Ui/KeyboardPanel.qml": {
       "class": "patched",
       "lines": 30,
@@ -904,12 +1392,11 @@
     },
     "qml/nomarchy/Ui/OverlayWindow.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": 19,
       "upstream": "shell/Ui/OverlayWindow.qml"
     },
     "qml/nomarchy/Ui/Panel.qml": {
-      "class": "patched",
-      "lines": 2,
+      "class": "transformed-only",
       "upstream": "shell/Ui/Panel.qml"
     },
     "qml/nomarchy/Ui/PanelActionButton.qml": {
@@ -958,18 +1445,21 @@
     },
     "qml/nomarchy/Ui/PopupCard.qml": {
       "class": "patched",
-      "lines": 29,
+      "lines": 22,
       "upstream": "shell/Ui/PopupCard.qml"
     },
-    "qml/nomarchy/Ui/ScreenMoveRemap.qml": {
-      "class": "patched",
-      "lines": 12,
-      "upstream": "shell/Ui/ScreenMoveRemap.qml"
+    "qml/nomarchy/Ui/PopupMenuRow.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/PopupMenuRow.qml"
     },
     "qml/nomarchy/Ui/SearchableDropdown.qml": {
       "class": "patched",
       "lines": 2,
       "upstream": "shell/Ui/SearchableDropdown.qml"
+    },
+    "qml/nomarchy/Ui/SizedImage.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/SizedImage.qml"
     },
     "qml/nomarchy/Ui/SpeedTestOverlay.qml": {
       "class": "transformed-only",
@@ -990,6 +1480,10 @@
       "lines": 9,
       "upstream": "shell/Ui/ToggleSwitch.qml"
     },
+    "qml/nomarchy/Ui/WheelScroll.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/Ui/WheelScroll.qml"
+    },
     "qml/nomarchy/Ui/WidgetButton.qml": {
       "class": "transformed-only",
       "upstream": "shell/Ui/WidgetButton.qml"
@@ -1002,7 +1496,7 @@
     },
     "qml/plugins/README.md": {
       "class": "patched",
-      "lines": 172,
+      "lines": 191,
       "upstream": "shell/plugins/README.md"
     },
     "qml/plugins/agents/Agent.qml": {
@@ -1017,13 +1511,41 @@
     },
     "qml/plugins/agents/Panel.qml": {
       "class": "patched",
-      "lines": 98,
+      "lines": 152,
       "upstream": "shell/plugins/agents/Panel.qml"
     },
     "qml/plugins/agents/README.md": {
       "class": "patched",
-      "lines": 242,
+      "lines": 486,
       "upstream": "shell/plugins/agents/README.md"
+    },
+    "qml/plugins/agents/assets/ace-step-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/ace-step-light.svg"
+    },
+    "qml/plugins/agents/assets/ace-step.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/ace-step.svg"
+    },
+    "qml/plugins/agents/assets/agy-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/agy-light.svg"
+    },
+    "qml/plugins/agents/assets/agy.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/agy.svg"
+    },
+    "qml/plugins/agents/assets/alibaba.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/alibaba.svg"
+    },
+    "qml/plugins/agents/assets/bfl-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/bfl-light.svg"
+    },
+    "qml/plugins/agents/assets/bfl.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/bfl.svg"
     },
     "qml/plugins/agents/assets/claude.svg": {
       "class": "identical",
@@ -1037,6 +1559,34 @@
       "class": "identical",
       "upstream": "shell/plugins/agents/assets/codex.svg"
     },
+    "qml/plugins/agents/assets/copilot-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/copilot-light.svg"
+    },
+    "qml/plugins/agents/assets/copilot.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/copilot.svg"
+    },
+    "qml/plugins/agents/assets/cursor-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/cursor-light.svg"
+    },
+    "qml/plugins/agents/assets/cursor.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/cursor.svg"
+    },
+    "qml/plugins/agents/assets/deepseek.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/deepseek.svg"
+    },
+    "qml/plugins/agents/assets/devin-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/devin-light.svg"
+    },
+    "qml/plugins/agents/assets/devin.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/devin.svg"
+    },
     "qml/plugins/agents/assets/fireworks.svg": {
       "class": "identical",
       "upstream": "shell/plugins/agents/assets/fireworks.svg"
@@ -1049,28 +1599,144 @@
       "class": "identical",
       "upstream": "shell/plugins/agents/assets/grok.svg"
     },
+    "qml/plugins/agents/assets/grokbot-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/grokbot-light.svg"
+    },
+    "qml/plugins/agents/assets/grokbot.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/grokbot.svg"
+    },
+    "qml/plugins/agents/assets/hermes-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/hermes-light.svg"
+    },
+    "qml/plugins/agents/assets/hermes.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/hermes.svg"
+    },
+    "qml/plugins/agents/assets/kimchi.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/kimchi.svg"
+    },
+    "qml/plugins/agents/assets/kimi-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/kimi-light.svg"
+    },
+    "qml/plugins/agents/assets/kimi.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/kimi.svg"
+    },
+    "qml/plugins/agents/assets/local-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/local-light.svg"
+    },
+    "qml/plugins/agents/assets/local.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/local.svg"
+    },
+    "qml/plugins/agents/assets/minimax-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/minimax-light.svg"
+    },
+    "qml/plugins/agents/assets/minimax.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/minimax.svg"
+    },
+    "qml/plugins/agents/assets/muse-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/muse-light.svg"
+    },
+    "qml/plugins/agents/assets/muse.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/muse.svg"
+    },
+    "qml/plugins/agents/assets/nvidia.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/nvidia.svg"
+    },
+    "qml/plugins/agents/assets/ollama-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/ollama-light.svg"
+    },
+    "qml/plugins/agents/assets/ollama.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/ollama.svg"
+    },
+    "qml/plugins/agents/assets/opencode-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/opencode-light.svg"
+    },
+    "qml/plugins/agents/assets/opencode.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/opencode.svg"
+    },
+    "qml/plugins/agents/assets/openrouter-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/openrouter-light.svg"
+    },
+    "qml/plugins/agents/assets/openrouter.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/openrouter.svg"
+    },
+    "qml/plugins/agents/assets/qwen.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/qwen.svg"
+    },
+    "qml/plugins/agents/assets/stability.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/stability.svg"
+    },
+    "qml/plugins/agents/assets/synthetic-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/synthetic-light.svg"
+    },
+    "qml/plugins/agents/assets/synthetic.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/synthetic.svg"
+    },
+    "qml/plugins/agents/assets/tencent.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/tencent.svg"
+    },
+    "qml/plugins/agents/assets/thinkingmachines-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/thinkingmachines-light.svg"
+    },
+    "qml/plugins/agents/assets/thinkingmachines.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/thinkingmachines.svg"
+    },
+    "qml/plugins/agents/assets/vibe.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/vibe.svg"
+    },
+    "qml/plugins/agents/assets/zai-light.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/zai-light.svg"
+    },
+    "qml/plugins/agents/assets/zai.svg": {
+      "class": "identical",
+      "upstream": "shell/plugins/agents/assets/zai.svg"
+    },
     "qml/plugins/agents/manifest.json": {
       "class": "identical",
       "upstream": "shell/plugins/agents/manifest.json"
     },
     "qml/plugins/bar/Bar.qml": {
       "class": "patched",
-      "lines": 125,
+      "lines": 221,
       "upstream": "shell/plugins/bar/Bar.qml"
     },
     "qml/plugins/bar/BarModel.js": {
       "class": "patched",
-      "lines": 8,
+      "lines": 4,
       "upstream": "shell/plugins/bar/BarModel.js"
     },
     "qml/plugins/bar/README.md": {
       "class": "patched",
-      "lines": 39,
+      "lines": 33,
       "upstream": "shell/plugins/bar/README.md"
-    },
-    "qml/plugins/bar/indicators/Dictation.qml": {
-      "class": "transformed-only",
-      "upstream": "shell/plugins/bar/indicators/Dictation.qml"
     },
     "qml/plugins/bar/indicators/Dnd.qml": {
       "class": "transformed-only",
@@ -1078,7 +1744,7 @@
     },
     "qml/plugins/bar/indicators/NightLight.qml": {
       "class": "patched",
-      "lines": 13,
+      "lines": 7,
       "upstream": "shell/plugins/bar/indicators/NightLight.qml"
     },
     "qml/plugins/bar/indicators/Reminder.qml": {
@@ -1087,12 +1753,12 @@
     },
     "qml/plugins/bar/indicators/ScreenRecording.qml": {
       "class": "patched",
-      "lines": 38,
+      "lines": 34,
       "upstream": "shell/plugins/bar/indicators/ScreenRecording.qml"
     },
     "qml/plugins/bar/indicators/StayAwake.qml": {
       "class": "patched",
-      "lines": 13,
+      "lines": 7,
       "upstream": "shell/plugins/bar/indicators/StayAwake.qml"
     },
     "qml/plugins/bar/manifest.json": {
@@ -1108,17 +1774,17 @@
     },
     "qml/plugins/bar/widgets/ActiveWindow.qml": {
       "class": "patched",
-      "lines": 16,
+      "lines": 15,
       "upstream": "shell/plugins/bar/widgets/ActiveWindow.qml"
     },
     "qml/plugins/bar/widgets/Indicators.manifest.json": {
       "class": "patched",
-      "lines": 5,
+      "lines": 15,
       "upstream": "shell/plugins/bar/widgets/Indicators.manifest.json"
     },
     "qml/plugins/bar/widgets/Indicators.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": 6,
       "upstream": "shell/plugins/bar/widgets/Indicators.qml"
     },
     "qml/plugins/bar/widgets/KeyboardLayout.manifest.json": {
@@ -1127,12 +1793,12 @@
     },
     "qml/plugins/bar/widgets/KeyboardLayout.qml": {
       "class": "patched",
-      "lines": 217,
+      "lines": 236,
       "upstream": "shell/plugins/bar/widgets/KeyboardLayout.qml"
     },
     "qml/plugins/bar/widgets/KeyboardLayoutModel.js": {
       "class": "patched",
-      "lines": 64,
+      "lines": 65,
       "upstream": "shell/plugins/bar/widgets/KeyboardLayoutModel.js"
     },
     "qml/plugins/bar/widgets/Microphone.manifest.json": {
@@ -1141,7 +1807,7 @@
     },
     "qml/plugins/bar/widgets/Microphone.qml": {
       "class": "patched",
-      "lines": 10,
+      "lines": 12,
       "upstream": "shell/plugins/bar/widgets/Microphone.qml"
     },
     "qml/plugins/bar/widgets/Spacer.manifest.json": {
@@ -1180,7 +1846,7 @@
     },
     "qml/plugins/bar/widgets/Workspaces.qml": {
       "class": "patched",
-      "lines": 49,
+      "lines": 253,
       "upstream": "shell/plugins/bar/widgets/Workspaces.qml"
     },
     "qml/plugins/dev-gallery/GalleryPanel.qml": {
@@ -1199,7 +1865,7 @@
     },
     "qml/plugins/emojis/Emojis.qml": {
       "class": "patched",
-      "lines": 9,
+      "lines": 7,
       "upstream": "shell/plugins/emojis/Emojis.qml"
     },
     "qml/plugins/emojis/emojis.json": {
@@ -1212,12 +1878,16 @@
     },
     "qml/plugins/image-picker/ImagePicker.qml": {
       "class": "patched",
-      "lines": 53,
+      "lines": 93,
       "upstream": "shell/plugins/image-picker/ImagePicker.qml"
     },
     "qml/plugins/image-picker/ImagePickerModel.js": {
       "class": "identical",
       "upstream": "shell/plugins/image-picker/ImagePickerModel.js"
+    },
+    "qml/plugins/image-picker/PreviewHold.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/image-picker/PreviewHold.qml"
     },
     "qml/plugins/image-picker/list.sh": {
       "class": "identical",
@@ -1229,37 +1899,63 @@
     },
     "qml/plugins/menu/BarWidget.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": 4,
       "upstream": "shell/plugins/menu/BarWidget.qml"
     },
     "qml/plugins/menu/Menu.qml": {
       "class": "patched",
-      "lines": 43,
+      "lines": 113,
       "upstream": "shell/plugins/menu/Menu.qml"
     },
     "qml/plugins/menu/MenuModel.js": {
       "class": "patched",
-      "lines": 39,
+      "lines": 79,
       "upstream": "shell/plugins/menu/MenuModel.js"
     },
     "qml/plugins/menu/manifest.json": {
       "class": "identical",
       "upstream": "shell/plugins/menu/manifest.json"
     },
-    "qml/plugins/notifications/NotificationLogic.js": {
-      "class": "patched",
-      "lines": 22,
-      "upstream": "shell/plugins/notifications/NotificationLogic.js"
+    "qml/plugins/notifications/DeedButton.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/notifications/DeedButton.qml"
+    },
+    "qml/plugins/notifications/Delivery.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Delivery.js"
+    },
+    "qml/plugins/notifications/Detect.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Detect.js"
+    },
+    "qml/plugins/notifications/Icons.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Icons.js"
+    },
+    "qml/plugins/notifications/Layout.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Layout.js"
+    },
+    "qml/plugins/notifications/Markup.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Markup.js"
+    },
+    "qml/plugins/notifications/Security.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Security.js"
     },
     "qml/plugins/notifications/Service.qml": {
       "class": "patched",
-      "lines": 201,
+      "lines": 194,
       "upstream": "shell/plugins/notifications/Service.qml"
     },
-    "qml/plugins/notifications/components/NotificationCard.qml": {
-      "class": "patched",
-      "lines": 38,
-      "upstream": "shell/plugins/notifications/components/NotificationCard.qml"
+    "qml/plugins/notifications/Store.js": {
+      "class": "identical",
+      "upstream": "shell/plugins/notifications/Store.js"
+    },
+    "qml/plugins/notifications/Toast.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/notifications/Toast.qml"
     },
     "qml/plugins/notifications/manifest.json": {
       "class": "identical",
@@ -1284,7 +1980,7 @@
     },
     "qml/plugins/panels/audio/Panel.qml": {
       "class": "patched",
-      "lines": 109,
+      "lines": 92,
       "upstream": "shell/plugins/panels/audio/Panel.qml"
     },
     "qml/plugins/panels/audio/manifest.json": {
@@ -1297,7 +1993,7 @@
     },
     "qml/plugins/panels/bluetooth/Panel.qml": {
       "class": "patched",
-      "lines": 107,
+      "lines": 78,
       "upstream": "shell/plugins/panels/bluetooth/Panel.qml"
     },
     "qml/plugins/panels/bluetooth/manifest.json": {
@@ -1316,8 +2012,12 @@
     },
     "qml/plugins/panels/clock/Panel.qml": {
       "class": "patched",
-      "lines": 15,
+      "lines": 5,
       "upstream": "shell/plugins/panels/clock/Panel.qml"
+    },
+    "qml/plugins/panels/clock/WallClock.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/clock/WallClock.qml"
     },
     "qml/plugins/panels/clock/manifest.json": {
       "class": "identical",
@@ -1347,7 +2047,7 @@
     },
     "qml/plugins/panels/dropbox/Service.qml": {
       "class": "patched",
-      "lines": 9,
+      "lines": 7,
       "upstream": "shell/plugins/panels/dropbox/Service.qml"
     },
     "qml/plugins/panels/dropbox/manifest.json": {
@@ -1365,6 +2065,10 @@
     "qml/plugins/panels/elsewhen/ArcText.qml": {
       "class": "transformed-only",
       "upstream": "shell/plugins/panels/elsewhen/ArcText.qml"
+    },
+    "qml/plugins/panels/elsewhen/Avatar.qml": {
+      "class": "transformed-only",
+      "upstream": "shell/plugins/panels/elsewhen/Avatar.qml"
     },
     "qml/plugins/panels/elsewhen/CityMatches.qml": {
       "class": "transformed-only",
@@ -1445,7 +2149,7 @@
     },
     "qml/plugins/panels/monitor/Panel.qml": {
       "class": "patched",
-      "lines": 171,
+      "lines": 190,
       "upstream": "shell/plugins/panels/monitor/Panel.qml"
     },
     "qml/plugins/panels/monitor/manifest.json": {
@@ -1454,12 +2158,12 @@
     },
     "qml/plugins/panels/network/Model.js": {
       "class": "patched",
-      "lines": 13,
+      "lines": 16,
       "upstream": "shell/plugins/panels/network/Model.js"
     },
     "qml/plugins/panels/network/Panel.qml": {
       "class": "patched",
-      "lines": 239,
+      "lines": 289,
       "upstream": "shell/plugins/panels/network/Panel.qml"
     },
     "qml/plugins/panels/network/manifest.json": {
@@ -1472,7 +2176,7 @@
     },
     "qml/plugins/panels/power/Panel.qml": {
       "class": "patched",
-      "lines": 50,
+      "lines": 84,
       "upstream": "shell/plugins/panels/power/Panel.qml"
     },
     "qml/plugins/panels/power/manifest.json": {
@@ -1524,7 +2228,7 @@
     },
     "qml/plugins/panels/weather/Panel.qml": {
       "class": "patched",
-      "lines": 101,
+      "lines": 97,
       "upstream": "shell/plugins/panels/weather/Panel.qml"
     },
     "qml/plugins/panels/weather/manifest.json": {
@@ -1558,7 +2262,7 @@
     },
     "qml/plugins/services/battery/Service.qml": {
       "class": "patched",
-      "lines": 94,
+      "lines": 232,
       "upstream": "shell/plugins/services/battery/Service.qml"
     },
     "qml/plugins/services/battery/manifest.json": {
@@ -1623,7 +2327,7 @@
     "qml/services/PluginShellApi.qml": {
       "class": "adapter"
     },
-    "qml/services/hidden-entries.sh": {
+    "qml/services/desktop-entries.sh": {
       "class": "adapter"
     },
     "qml/services/qmldir": {
@@ -1631,16 +2335,16 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 2757,
+  "patchedLines": 3623,
   "revisions": {
-    "basecamp/omarchy": "d9b970dd626da8fdf8174dada67c5e564664e2f8"
+    "basecamp/omarchy": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b"
   },
   "schema": 1,
   "summary": {
-    "adapter": 177,
-    "identical": 108,
-    "patched": 79,
-    "ryoku-only": 45,
-    "transformed-only": 34
+    "adapter": 179,
+    "identical": 266,
+    "patched": 75,
+    "ryoku-only": 47,
+    "transformed-only": 54
   }
 }

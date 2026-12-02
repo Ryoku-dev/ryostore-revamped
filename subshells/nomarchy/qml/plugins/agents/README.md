@@ -23,10 +23,11 @@ provider or change an account. A stale source remains visible and is labelled
 as last-known usage.
 
 Rāshin owns AI credentials and accounts. The capability probe reports account
-management as unavailable, so the panel does not show add, rename,
-reauthentication, Use or Autoswitch controls. Ryoku Ask also owns prompt
-entry; the Agents panel opens Ask rather than carrying a second prompt
-surface.
+management as unavailable, so the panel does not show add, rename, sign-in
+or sign-out controls. Ryoku Ask also owns prompt entry and starting agents:
+the panel opens Ask rather than carrying a second prompt surface, so its
+lines have no terminal button, make icons or default-agent star. Local
+coding models run through Rāshin, so the panel shows no local model lines.
 
 The record boundary remains open to extensions. A marketplace plugin can
 write another valid provider record, such as Grok usage, and the panel will
@@ -35,16 +36,22 @@ mark; `assets/<id>-light.svg` can provide a light-surface variant.
 
 ## Panel
 
-Each provider section can show:
+The panel is one list of lines in the order you drag them into: one per
+provider, and one per account when a record lists several. Each line can show:
 
-- current limit windows and reset times;
-- today, weekly and model usage summaries;
-- stale or unavailable status;
+- current limit windows and reset times, with a model-scoped allowance drawn
+  as a tick on its window's meter;
+- a small info mark when the numbers are not current, saying why on hover;
 - prepaid balance data when a record supplies it;
-- account-shaped usage rows when an extension supplies them.
+- pay-as-you-go spend: the last 30 days as a bar a day, or this month
+  against a monthly cap;
+- the account name and plan, with the email on hover.
 
-Account-shaped rows are display-only on Ryoku. They never offer credential or
-account mutation controls.
+The hero line rotates through today's and this week's totals across every
+provider. A line whose provider has a desktop app installed (Claude, ChatGPT
+for Codex, Grok, Antigravity, Cursor, Hermes, OpenCode) offers a button that
+focuses or opens it. Delete, or the X on the line, hides that provider after
+asking; account lines are display-only and never change an account.
 
 The bar button interactions are:
 
@@ -52,10 +59,10 @@ The bar button interactions are:
 - middle click refreshes the records;
 - right click opens Ryoku Ask.
 
-The hero button also opens Ryoku Ask. Arrow keys or `h`, `j`, `k`, `l` move
-through available panel actions. Ctrl+Up and Ctrl+Down reorder provider
-sections. Dragging a provider mark does the same. `r` refreshes, Tab moves to
-the next bar panel and Escape closes.
+Arrow keys or `h`, `j`, `k`, `l` move through available panel actions, and
+`1` to `9` jump to a line. Ctrl+Up and Ctrl+Down reorder lines. Dragging a
+provider mark does the same. `r` refreshes, Tab moves to the next bar panel
+and Escape closes.
 
 The provider order is stored at:
 

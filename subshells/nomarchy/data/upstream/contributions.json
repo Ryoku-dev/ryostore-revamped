@@ -37,6 +37,11 @@
       "file": "data/colorschemes/nomarchy-hackerman.json"
     },
     {
+      "id": "nomarchy-jade-horse",
+      "name": "Jade Horse",
+      "file": "data/colorschemes/nomarchy-jade-horse.json"
+    },
+    {
       "id": "nomarchy-kanagawa",
       "name": "Kanagawa",
       "file": "data/colorschemes/nomarchy-kanagawa.json"
@@ -72,11 +77,6 @@
       "file": "data/colorschemes/nomarchy-nord.json"
     },
     {
-      "id": "nomarchy-osaka-jade",
-      "name": "Osaka Jade",
-      "file": "data/colorschemes/nomarchy-osaka-jade.json"
-    },
-    {
       "id": "nomarchy-retro-82",
       "name": "Retro 82",
       "file": "data/colorschemes/nomarchy-retro-82.json"
@@ -95,6 +95,11 @@
       "id": "nomarchy-solitude",
       "name": "Solitude",
       "file": "data/colorschemes/nomarchy-solitude.json"
+    },
+    {
+      "id": "nomarchy-starship",
+      "name": "Starship",
+      "file": "data/colorschemes/nomarchy-starship.json"
     },
     {
       "id": "nomarchy-tokyo-night",
@@ -156,6 +161,12 @@
       "description": "Omarchy's Hackerman theme: its colours in dark mode and its window borders."
     },
     {
+      "id": "nomarchy-jade-horse",
+      "name": "Jade Horse",
+      "file": "data/presets/nomarchy-jade-horse.json",
+      "description": "Omarchy's Jade Horse theme: its colours in dark mode and its window borders."
+    },
+    {
       "id": "nomarchy-kanagawa",
       "name": "Kanagawa",
       "file": "data/presets/nomarchy-kanagawa.json",
@@ -198,12 +209,6 @@
       "description": "Omarchy's Nord theme: its colours in dark mode and its window borders."
     },
     {
-      "id": "nomarchy-osaka-jade",
-      "name": "Osaka Jade",
-      "file": "data/presets/nomarchy-osaka-jade.json",
-      "description": "Omarchy's Osaka Jade theme: its colours in dark mode and its window borders."
-    },
-    {
       "id": "nomarchy-retro-82",
       "name": "Retro 82",
       "file": "data/presets/nomarchy-retro-82.json",
@@ -226,6 +231,12 @@
       "name": "Solitude",
       "file": "data/presets/nomarchy-solitude.json",
       "description": "Omarchy's Solitude theme: its colours in dark mode and its window borders."
+    },
+    {
+      "id": "nomarchy-starship",
+      "name": "Starship",
+      "file": "data/presets/nomarchy-starship.json",
+      "description": "Omarchy's Starship theme: its colours in dark mode and its window borders."
     },
     {
       "id": "nomarchy-tokyo-night",
@@ -260,7 +271,7 @@
       "kind": "notification",
       "id": "nomarchy-notifications",
       "name": "Notifications",
-      "description": "Notification daemon, popups, DND, and history",
+      "description": "Notification daemon: grouped stacks, inline actions, Do Not Disturb, and history",
       "folder": "shell/plugins/notifications",
       "entry": "qml/components/notification/nomarchy-notifications/Main.qml"
     },

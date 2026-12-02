@@ -3,7 +3,7 @@ Nomarchy
 This directory contains a modified port of the Omarchy quattro shell from:
 
   https://github.com/basecamp/omarchy
-  commit d9b970dd
+  commit 9bc01e7c
 
 Omarchy is copyright 37signals LLC and Omarchy contributors and is distributed
 under the MIT License. The upstream license is preserved in LICENSE.
@@ -31,6 +31,8 @@ Ryoku adaptations include:
 - the Agents launch action opens Ryoku Ask and the duplicate starter-prompt
   surface is omitted;
 - third-party plugins are fail-closed behind `ryoku wm compat <plugin-dir>`;
+- the shell's translated strings follow Ryoku's language setting instead of
+  ~/.config/omarchy/language;
 - state and data paths honor XDG_STATE_HOME and XDG_DATA_HOME;
 - bar settings expose Nomarchy layout/plugin controls and forward appearance to Ryoku;
 - every QML file imports `QtQuick 6.11`, because Qt 6.12's new QtQuick `Color`

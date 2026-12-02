@@ -36,6 +36,12 @@ OMARCHY_KEYS = OMARCHY_REQUIRED | {
     "green", "blue", "brown", "bright_red", "bright_yellow", "bright_green", "bright_cyan", "bright_blue",
     "bright_magenta", "active_border_color", "active_tab_background", "hyprland_active_border",
     "hyprland_inactive_border",
+} | {
+    # Omarchy's app-icon roles (docs/theming.md) and boot splash/login overrides (docs/boot-splash.md): a theme
+    # may set them, but the shell does not wear them, so they map onto no Ryoku role.
+    "icon_main", "icon_main_end", "icon_mark", "icon_paper", "icon_body", "icon_edge", "icon_ink", "icon_shadow",
+    "icon_contrast", "icon_red", "icon_orange", "splash_background", "splash_foreground", "splash_accent",
+    "splash_error",
 }
 OMARCHY_MAP = {
     "mPrimary": "accent", "mOnPrimary": "background", "mSecondary": "magenta", "mOnSecondary": "background",

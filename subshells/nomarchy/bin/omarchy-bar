@@ -9,6 +9,7 @@ usage() {
 Usage: omarchy bar <command> [args...]
   use <id> | reset | defaults
   position <top|bottom|left|right>
+  background <opaque|glassy|none|cycle>
   transparent <true|false|toggle>
   put <id> [placement] | move <id> [placement]
   set <id> <key> <value> [--json] [placement]
@@ -26,6 +27,13 @@ commit() {
   chmod --reference="$config" "$tmp" 2>/dev/null || chmod 0644 "$tmp"
   mv "$tmp" "$config"
   omarchy-shell nomarchy reloadConfig >/dev/null
+}
+
+# The bar's background: opaque, glassy or none, reading the older transparent flag too.
+current_background() {
+  local file=$config
+  [[ -f $file ]] || file=$OMARCHY_PATH/config/omarchy/shell.json
+  jq -r '.bar.background // (if .bar.transparent == false then "opaque" else "none" end)' "$file" 2>/dev/null || echo opaque
 }
 
 placement() {
@@ -69,9 +77,20 @@ case $command in
     value=${1:-}; [[ $value =~ ^(top|bottom|left|right)$ && $# == 1 ]] || fail 'position must be top, bottom, left, or right'
     commit '.bar.position=$value' --arg value "$value"; echo "Bar position set to $value"
     ;;
+  background)
+    value=${1:-}; [[ $value =~ ^(opaque|glassy|none|cycle)$ && $# == 1 ]] || fail 'background must be opaque, glassy, none, or cycle'
+    if [[ $value == cycle ]]; then
+      case $(current_background) in none) value=glassy;; glassy) value=opaque;; *) value=none;; esac
+    fi
+    # Ryoku's compositor owns the blur behind the bar, so no Hyprland toggle is written.
+    commit '.bar.background=$value | del(.bar.transparent)' --arg value "$value"; echo "Bar background set to $value"
+    ;;
   transparent)
+    # The older on/off form of the background: transparent is none, not transparent is opaque.
     value=${1:-}; [[ $value =~ ^(true|false|toggle)$ && $# == 1 ]] || fail 'transparent must be true, false, or toggle'
-    if [[ $value == toggle ]]; then omarchy-shell nomarchy toggleBarTransparency >/dev/null; echo 'Bar transparency toggled'; else commit '.bar.transparent=$value' --argjson value "$value"; echo "Bar transparency set to $value"; fi
+    if [[ $value == toggle ]]; then [[ $(current_background) == none ]] && value=false || value=true; fi
+    background=opaque; [[ $value == false ]] || background=none
+    commit '.bar.background=$value | del(.bar.transparent)' --arg value "$background"; echo "Bar background set to $background"
     ;;
   put|move)
     id=${1:-}; [[ -n $id ]] || fail "$command requires a widget id"; shift

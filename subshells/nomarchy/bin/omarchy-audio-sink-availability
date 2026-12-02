@@ -184,7 +184,13 @@ case $name in
     ;;
   omarchy-capture-screenshot) exec ryoku-shell screenshot ;;
   omarchy-capture-screenrecording) if (($#)); then exec ryoku-shell record "$@"; else exec ryoku-shell screenshot; fi ;;
-  omarchy-menu-emoji|omarchy-menu-emoji-insert) exec omarchy-shell nomarchy toggle omarchy.emojis '{}' ;;
+  omarchy-menu-emoji) exec omarchy-shell nomarchy toggle omarchy.emojis '{}' ;;
+  omarchy-menu-emoji-insert)
+    # The emoji picker passes the chosen emoji: copy it and paste it into the focused app, as upstream does.
+    [[ -n ${1:-} ]] || exit 0
+    printf '%s' "$1" | wl-copy --type text/plain --sensitive --foreground & copy_pid=$!
+    sleep 0.15; wtype -M shift -k Insert -m shift 2>/dev/null || true; sleep 0.2
+    kill "$copy_pid" 2>/dev/null || true ;;
   omarchy-menu-keybindings) exec sh -c "pkill -x -f 'qs -c keys' 2>/dev/null || flock -n -o /tmp/ryoku-keys.lock qs -c keys" ;;
   omarchy-menu-plugin)
     action=${1:-}; [[ $action =~ ^(enable|disable|remove)$ ]] || { echo 'Usage: omarchy-menu-plugin <enable|disable|remove>' >&2; exit 2; }
