@@ -23,7 +23,12 @@ Item {
     readonly property var item: host.item
     readonly property bool stretchWidth: prov.faceId === "visualizer" && prov.optionOverrides
         && prov.optionOverrides.stretchWidth === true
-    readonly property size defaultSize: prov.stretchWidth
+    // Serpantinum's snake "fill screen": the face takes the whole output.
+    readonly property bool fillScreen: prov.faceId === "snake" && prov.optionOverrides
+        && prov.optionOverrides.fillScreen === true
+    readonly property size defaultSize: prov.fillScreen
+        ? Qt.size(prov.screenW, prov.screenH)
+        : prov.stretchWidth
         ? Qt.size(prov.screenW, prov._defaultSize(prov.faceId).height)
         : prov._defaultSize(prov.faceId)
     readonly property size naturalSize: prov._naturalSize(prov.item, prov.defaultSize)
@@ -38,6 +43,7 @@ Item {
     function _defaultSize(id) {
         switch (id) {
         case "visualizer": return Qt.size(Math.round(prov.screenW / 2), 180);
+        case "snake":      return Qt.size(Math.round(prov.screenW / 2), Math.round(prov.screenH / 2));
         case "time":       return Qt.size(250, 120);
         case "music":      return Qt.size(340, 120);
         case "weather":    return Qt.size(250, 120);
@@ -115,6 +121,8 @@ Item {
         case "image:rounded":         return cImageRounded;
         case "image:round":           return cImageRound;
         case "user:default":          return cUser;
+        case "user:material":         return cUserMaterial;
+        case "snake:default":         return cSnake;
         case "cpu:default":           return cCpu;
         case "cpu:circle":            return cCpuCircle;
         case "cpu:graph":             return cCpuGraph;
@@ -139,7 +147,7 @@ Item {
         if (!face || !opts || typeof opts !== "object")
             return;
         for (const key in opts) {
-            if (key === "imagePath" || key === "stretchWidth" || face[key] === undefined)
+            if (key === "imagePath" || key === "stretchWidth" || key === "fillScreen" || face[key] === undefined)
                 continue;
             try {
                 face[key] = opts[key];
@@ -190,17 +198,19 @@ Item {
     Component { id: cImageRounded; PythonFaces.ImageFaceRounded { imagePath: prov.imagePath } }
     Component { id: cImageRound; PythonFaces.ImageFaceRound { imagePath: prov.imagePath } }
     Component { id: cUser; PythonFaces.UserFace {} }
-    Component { id: cCpu; PythonFaces.CpuFace {} }
-    Component { id: cCpuCircle; PythonFaces.CpuFaceCircle {} }
-    Component { id: cCpuGraph; PythonFaces.CpuFaceGraph {} }
-    Component { id: cRam; PythonFaces.RamFace {} }
-    Component { id: cRamCircle; PythonFaces.RamFaceCircle {} }
-    Component { id: cRamGraph; PythonFaces.RamFaceGraph {} }
-    Component { id: cTemp; PythonFaces.TempFace {} }
-    Component { id: cTempCircle; PythonFaces.TempFaceCircle {} }
-    Component { id: cTempGraph; PythonFaces.TempFaceGraph {} }
-    Component { id: cDisk; PythonFaces.DiskFace {} }
-    Component { id: cDiskCircle; PythonFaces.DiskFaceCircle {} }
+    Component { id: cUserMaterial; PythonFaces.UserFaceMaterial {} }
+    Component { id: cSnake; PythonFaces.SnakeFace {} }
+    Component { id: cCpu; PythonFaces.UsageFaceBase { metric: "cpu" } }
+    Component { id: cCpuCircle; PythonFaces.UsageFaceCircleBase { metric: "cpu" } }
+    Component { id: cCpuGraph; PythonFaces.UsageFaceGraphBase { metric: "cpu" } }
+    Component { id: cRam; PythonFaces.UsageFaceBase { metric: "ram" } }
+    Component { id: cRamCircle; PythonFaces.UsageFaceCircleBase { metric: "ram" } }
+    Component { id: cRamGraph; PythonFaces.UsageFaceGraphBase { metric: "ram" } }
+    Component { id: cTemp; PythonFaces.UsageFaceBase { metric: "temp" } }
+    Component { id: cTempCircle; PythonFaces.UsageFaceCircleBase { metric: "temp" } }
+    Component { id: cTempGraph; PythonFaces.UsageFaceGraphBase { metric: "temp" } }
+    Component { id: cDisk; PythonFaces.UsageFaceBase { metric: "disk" } }
+    Component { id: cDiskCircle; PythonFaces.UsageFaceCircleBase { metric: "disk" } }
     Component { id: cBattery; PythonFaces.BatteryFace {} }
     Component { id: cBatteryCircle; PythonFaces.BatteryFaceCircle {} }
     Component { id: cGithub; PythonFaces.GithubFace {} }

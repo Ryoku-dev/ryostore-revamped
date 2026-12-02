@@ -22,6 +22,7 @@ Column {
     readonly property int lyricsLines: Number(opts.store.lyricsLines ?? 1)
     readonly property string lyricsAlignment: String(opts.store.lyricsAlignment || "left")
     readonly property bool continuous: opts.store.continuous === true
+    readonly property bool hideText: opts.store.hideText === true
     readonly property var alignments: ["left", "center", "right"]
     function nextAlignment() {
         const i = opts.alignments.indexOf(opts.lyricsAlignment);
@@ -97,6 +98,14 @@ Column {
         value: I18n.tr(opts.lyricsAlignment.charAt(0).toUpperCase() + opts.lyricsAlignment.slice(1))
         closeOnTrigger: false
         onTriggered: PythonOpts.put(opts.config, opts.widget, "lyricsAlignment", opts.nextAlignment())
+    }
+    MenuRow {
+        visible: opts.variant === "simpleLyrics"
+        label: I18n.tr("Hide text")
+        value: opts.hideText ? I18n.tr("On") : I18n.tr("Off")
+        on: opts.hideText
+        closeOnTrigger: false
+        onTriggered: PythonOpts.put(opts.config, opts.widget, "hideText", !opts.hideText)
     }
 
     MenuSection {

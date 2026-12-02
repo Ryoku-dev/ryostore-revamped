@@ -16,10 +16,11 @@ SettingsBlob {
 
     SettingsRow {
         rootObj: section.tab.rootObj
+        settingId: "general_location"
         icon: "󰍎"
         title: I18n.t("guide.general.location.title")
         description: I18n.t("guide.general.location.desc")
-        searchKeywords: "location city place weather"
+        searchKeywords: "location city place weather sunset"
         showDivider: section.tab.isLocEditOpen
         dividerColor: Qt.alpha(ThemeBackend.surface1, 0.2)
         innerSpacing: section.tab.isLocEditOpen ? rootObj.s(12) : 0
@@ -72,7 +73,7 @@ SettingsBlob {
             horizontalPadding: rootObj.s(12)
             iconFontSize: rootObj.s(15)
             textFontSize: rootObj.s(12)
-            onTriggered: section.tab.locationPopup.open()
+            onTriggered: section.tab.openLocationPopup()
         }
 
         bottomContent: [

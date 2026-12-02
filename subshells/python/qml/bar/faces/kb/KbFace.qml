@@ -3,67 +3,25 @@ import QtQuick.Layouts
 import QtQuick.Window
 import QtQuick.Controls
 import Quickshell
-import Ryoku.Ui.Singletons
 import "../../../reusables"
 import "../../../"
+import "../../"
+import "../christmas"
 
-Item {
+BarPillFaceBase {
     id: root
 
-    property var module: null
-    property var widget: module
+    property string kbStyle: (module && module.variant) ? module.variant : String(readSetting("kbStyle", "kb.style", "button"))
+    property bool showIcon: Boolean(readSetting("kbShowIcon", "kb.showIcon", true))
 
-    property string orientation: (activeTarget && activeTarget.orientation !== undefined) ? activeTarget.orientation : "horizontal"
-    readonly property bool isVertical: orientation === "vertical"
+    pillStyle: kbStyle
+    revealDelay: 100
+    textSpacingVertical: s(isCompact ? 5 : 6)
+    pillSourceComponent: root.isVertical ? sideButtonComponent : topButtonComponent
 
-    readonly property var activeTarget: widget || module
-    readonly property bool isCompact: activeTarget ? activeTarget.isCompact : false
-    readonly property var barWindow: activeTarget ? activeTarget.barWindow : null
-    readonly property bool isPreview: activeTarget ? Boolean(activeTarget.isPreview) : false
-
-    function s(val) {
-        if (barWindow && typeof barWindow.cs === "function") return barWindow.cs(val);
-        if (barWindow && typeof barWindow.s === "function") return barWindow.s(val);
-        if (activeTarget && typeof activeTarget.s === "function") return activeTarget.s(val);
-        if (typeof Scaler !== "undefined" && typeof Scaler.s === "function") return Math.round(Scaler.s(val));
-        return val;
-    }
-
-    property int configRevision: 0
-
-    Connections {
-        target: (typeof Config !== "undefined") ? Config : null
-        function onSettingsLoaded() { root.configRevision++; }
-        function onRawSettingsChanged() { root.configRevision++; }
-    }
-
-    property string kbStyle: {
-        if (module && module.variant) return module.variant;
-        if (widget && widget !== root && widget.kbStyle !== undefined) return widget.kbStyle;
-        if (module && module.kbStyle !== undefined) return module.kbStyle;
-        let dummy = configRevision;
-        if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar) {
-            let bs = Config.rawSettings.bar;
-            if (bs.kbStyle) return bs.kbStyle;
-            if (bs.kb && bs.kb.style) return bs.kb.style;
-        }
-        return "button";
-    }
-
-    property bool showIcon: {
-        if (widget && widget !== root && widget.kbShowIcon !== undefined) return widget.kbShowIcon;
-        if (widget && widget !== root && widget.showIcon !== undefined) return widget.showIcon;
-        if (module && module.kbShowIcon !== undefined) return module.kbShowIcon;
-        if (module && module.showIcon !== undefined) return module.showIcon;
-        let dummy = configRevision;
-        if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar) {
-            let bs = Config.rawSettings.bar;
-            if (bs.kbShowIcon !== undefined) return Boolean(bs.kbShowIcon);
-            if (bs.kb && bs.kb.showIcon !== undefined) return Boolean(bs.kb.showIcon);
-        }
-        return true;
-    }
-
+    readonly property bool lockLook: activeTarget ? activeTarget.lockLook === true : false
+    // Ryoku seam: Compositor carries the layout over Ryoku's compositor model;
+    // the label is the layout's short code, "(xx)" suffix first.
     function shortLabel(name) {
         if (!name) return "US";
         let match = String(name).match(/\(([^)]+)\)\s*$/);
@@ -71,106 +29,54 @@ Item {
         return base.slice(0, 2).toUpperCase();
     }
 
-    property string kbLayout: shortLabel(Wm.keyboardLayout)
-    property bool showLayout: (!barWindow || isPreview) ? true : false
+    readonly property string kbLayout: shortLabel(Compositor.keyboardLayoutFull)
     readonly property var kbPill: pillLoader.item
 
+    function markLoaded() {
+        if (barWindow && Compositor.keyboardLayoutReady) barWindow.fastPollerLoaded = true;
+    }
+
     function switchLayout() {
-        if (!root.isPreview) Wm.cycleKeyboardLayout();
+        if (root.isPreview) return;
+        Compositor.switchKeyboardLayout();
     }
 
-    readonly property real pillLength: pillLoader.item ? (isVertical ? pillLoader.item.height : pillLoader.item.width) : 0
-    readonly property real textLength: isVertical ? textLayout.implicitHeight : textLayout.implicitWidth
+    onBarWindowChanged: markLoaded()
 
-    property real targetLength: {
-        if (module && !module.moduleActive) return 0;
-        if (root.kbStyle === "text") {
-            return (textLength > 0) ? (textLength + s(root.isCompact ? (isVertical ? 14 : 12) : 16)) : 0;
-        }
-        return (pillLength > 0) ? (pillLength + s(root.isCompact ? 8 : 10)) : 0;
-    }
-    property bool isFaceVisible: showLayout && targetLength > 0
+    Component.onCompleted: markLoaded()
 
-    function syncImplicitSize() {
-        let cross = module ? module.thickness : (parent ? (isVertical ? parent.width : parent.height) : 0);
-        implicitWidth = isVertical ? cross : targetLength;
-        implicitHeight = isVertical ? targetLength : cross;
+    Connections {
+        target: Compositor
+        function onKeyboardLayoutReadyChanged() { root.markLoaded(); }
+        function onKeyboardLayoutFullChanged() { root.markLoaded(); }
     }
 
-    onTargetLengthChanged: syncImplicitSize()
-    onIsVerticalChanged: syncImplicitSize()
-    onModuleChanged: syncImplicitSize()
-    onParentChanged: syncImplicitSize()
+    onTextClicked: root.switchLayout()
 
-    Timer {
-        running: true
-        interval: 0
-        onTriggered: root.syncImplicitSize()
-    }
-
-    Timer {
-        running: !root.isPreview && (!module || module.moduleActive) && barWindow && barWindow.isStartupReady && barWindow.isDataReady
-        interval: 100
-        onTriggered: root.showLayout = true
-    }
-
-    transform: Translate {
-        x: (root.isVertical || root.showLayout) ? 0 : s(60)
-        Behavior on x { NumberAnimation { duration: 800; easing.type: Easing.OutQuint } }
-    }
-
-    MouseArea {
-        id: textMouseArea
-        anchors.fill: parent
-        hoverEnabled: true
-        cursorShape: Qt.PointingHandCursor
-        enabled: root.kbStyle === "text" && !root.isPreview
-        onClicked: root.switchLayout()
-    }
-
-    AxisFlow {
-        id: textLayout
-        vertical: root.isVertical
-        horizontalItemAlignment: Grid.AlignHCenter
-        verticalItemAlignment: Grid.AlignVCenter
-        visible: root.kbStyle === "text"
-        anchors.centerIn: parent
-        spacing: s(root.isCompact ? 5 : 6)
-        opacity: root.showLayout ? 1.0 : 0.0
-        Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
-
-        Item {
-            visible: root.showIcon && !root.isVertical
-            width: s(root.isCompact ? 18 : 20)
-            height: width
-
-            Text {
-                anchors.centerIn: parent
-                text: "󰌌"
-                font.family: ThemeBackend.iconFont
-                font.pixelSize: s(root.isCompact ? 14 : 15)
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                color: textMouseArea.containsMouse ? Qt.lighter(ThemeBackend.text, 1.15) : ThemeBackend.subtext0
-                Behavior on color { ColorAnimation { duration: 150 } }
-            }
-        }
+    Item {
+        visible: root.showIcon && !root.isVertical
+        width: s(root.isCompact ? 18 : 20)
+        height: width
 
         Text {
-            text: root.kbLayout
-            font.family: ThemeBackend.fontFamily
-            font.pixelSize: s(root.isCompact ? 11 : 12)
-            font.bold: true
-            color: textMouseArea.containsMouse ? Qt.lighter(ThemeBackend.text, 1.15) : ThemeBackend.text
+            anchors.centerIn: parent
+            text: "󰌌"
+            font.family: ThemeBackend.iconFont
+            font.pixelSize: s(root.isCompact ? 14 : 15)
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            color: root.textMouseArea.containsMouse ? Qt.lighter(ThemeBackend.text, 1.15) : ThemeBackend.subtext0
             Behavior on color { ColorAnimation { duration: 150 } }
         }
     }
 
-    Loader {
-        id: pillLoader
-        visible: root.kbStyle !== "text"
-        anchors.centerIn: parent
-        sourceComponent: root.isVertical ? sideButtonComponent : topButtonComponent
+    Text {
+        text: root.kbLayout
+        font.family: ThemeBackend.fontFamily
+        font.pixelSize: s(root.isCompact ? 11 : 12)
+        font.bold: true
+        color: root.textMouseArea.containsMouse ? Qt.lighter(ThemeBackend.text, 1.15) : ThemeBackend.text
+        Behavior on color { ColorAnimation { duration: 150 } }
     }
 
     Component {
@@ -187,7 +93,7 @@ Item {
             iconFontSize: s(root.isCompact ? 14 : 15)
             buttonText: root.kbLayout
             textFontSize: s(root.isCompact ? 11 : 12)
-            accentColor: root.lockLook ? Qt.lighter(ThemeBackend.surface0, 1.28) : (root.isCompact ? Qt.lighter(ThemeBackend.surface0, 1.18) : ThemeBackend.surface0)
+            accentColor: root.festiveFill(root.lockLook ? Qt.lighter(ThemeBackend.surface0, 1.28) : (root.isCompact ? Qt.lighter(ThemeBackend.surface0, 1.18) : ThemeBackend.surface0), false)
             textColor: isHoveredOrHighlighted ? ThemeBackend.text : (root.isCompact ? Qt.lighter(ThemeBackend.text, 1.05) : ThemeBackend.text)
 
             property real targetWidth: Math.max(s(root.isCompact ? (root.showIcon ? 48 : 32) : (root.showIcon ? 52 : 36)), implicitWidth)
@@ -204,6 +110,22 @@ Item {
             Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
 
             onClicked: root.switchLayout()
+
+            Loader {
+                anchors.fill: parent
+                active: root.isChristmasStyle
+                sourceComponent: FestivePillDecor {
+                    radius: kbPill.cornerRadius
+                    u: root.s(1)
+                    compact: root.isCompact
+                    hovered: kbPill.isHoveredOrHighlighted
+                    active: false
+                    running: root.isFaceVisible
+                    mirrored: I18n.rtl
+                    seed: 41
+                    bulbColor: Festive.red
+                }
+            }
         }
     }
 
@@ -211,16 +133,33 @@ Item {
         id: sideButtonComponent
 
         ClickButton {
+            id: kbSide
             width: s(root.isCompact ? 28 : 30)
             height: s(root.isCompact ? 28 : 30)
             cornerRadius: Math.max(0, ThemeBackend.borderRadius - s(2))
             horizontalPadding: 0
             buttonText: root.kbLayout
             textFontSize: s(root.isCompact ? 11 : 12)
-            accentColor: root.lockLook ? Qt.lighter(ThemeBackend.surface0, 1.28) : (root.isCompact ? Qt.lighter(ThemeBackend.surface0, 1.18) : ThemeBackend.surface0)
+            accentColor: root.festiveFill(root.lockLook ? Qt.lighter(ThemeBackend.surface0, 1.28) : (root.isCompact ? Qt.lighter(ThemeBackend.surface0, 1.18) : ThemeBackend.surface0), false)
             textColor: isHoveredOrHighlighted ? ThemeBackend.text : (root.isCompact ? Qt.lighter(ThemeBackend.text, 1.05) : ThemeBackend.text)
 
             onClicked: root.switchLayout()
+
+            Loader {
+                anchors.fill: parent
+                active: root.isChristmasStyle
+                sourceComponent: FestivePillDecor {
+                    radius: kbSide.cornerRadius
+                    u: root.s(1)
+                    compact: root.isCompact
+                    hovered: kbSide.isHoveredOrHighlighted
+                    active: false
+                    running: root.isFaceVisible
+                    mirrored: I18n.rtl
+                    seed: 41
+                    bulbColor: Festive.red
+                }
+            }
         }
     }
 }

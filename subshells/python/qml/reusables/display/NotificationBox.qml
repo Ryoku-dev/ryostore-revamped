@@ -3,6 +3,7 @@ import QtQuick
 import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import QtQuick.Controls
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import "../../"
@@ -35,6 +36,7 @@ Item {
 
     property bool dndEnabled: Boolean(Config.rawSettings && Config.rawSettings.notifications && Config.rawSettings.notifications.dnd)
     readonly property bool showEmptyGraphic: (Config.rawSettings && Config.rawSettings.notifications && Config.rawSettings.notifications.showEmptyGraphic !== undefined) ? Boolean(Config.rawSettings.notifications.showEmptyGraphic) : true
+    readonly property string emptyGraphicPath: (Config.rawSettings && Config.rawSettings.notifications) ? String(Config.rawSettings.notifications.emptyGraphicPath || "").replace(/^file:\/\//, "") : ""
 
     property bool isClearingNotifs: false
 
@@ -226,8 +228,9 @@ Item {
                         size: root.emptyGraphicSize
                         cornerRadius: root.s(0)
                         imageRadius: root.s(0)
-                        source: "file://" + Caching.assetsPath + "/pushy.gif"
-                        isGif: true
+                        readonly property string defaultGif: Festive.decorations ? "pushy-christmas.gif" : "pushy.gif"
+                        source: root.emptyGraphicPath !== "" ? ("file://" + root.emptyGraphicPath) : ("file://" + Caching.assetsPath + "/" + defaultGif)
+                        isGif: root.emptyGraphicPath === ""
                         playing: root.showEmptyGraphic && root.visible
                         fillMode: Image.PreserveAspectFit
                         interactive: false
@@ -288,16 +291,13 @@ Item {
                     property string currentItemsJson: typeof itemsJson !== "undefined" ? itemsJson : "[]"
 
                     property string customType: {
-                        let appn = "";
-                        if (memberList && memberList.length > 0 && memberList[0] && memberList[0].appName) {
-                            appn = memberList[0].appName;
-                        } else if (typeof displayName !== "undefined" && displayName) {
-                            appn = displayName;
-                        }
-                        let app = (appn || "").toLowerCase().trim();
-                        if (app === "weather") return "weather";
-                        if (app === "screenshot" || app === "screen recorder") return "screenshot";
-                        if (app === "update" || app === "updater" || app === "serpantinum updater") return "update";
+                        let first = (memberList && memberList.length > 0 && memberList[0]) ? memberList[0] : null;
+                        let candidate = first || { appName: (typeof displayName !== "undefined" ? displayName : ""), image: "" };
+                        let resolved = NotificationManager.resolveType(candidate, "../../notifications/types/");
+                        if (resolved.id === "battery") return "system";
+                        if (resolved.id !== "default") return resolved.id;
+                        let appn = (first && first.appName) ? first.appName : (typeof displayName !== "undefined" ? displayName : "");
+                        if (String(appn || "").toLowerCase().trim() === I18n.t("sysnotif.battery.app_name", "System").toLowerCase().trim()) return "system";
                         return "default";
                     }
 
@@ -433,12 +433,8 @@ Item {
                         source: {
                             if (!isSingle) return "";
                             let nData = memberList.length > 0 ? memberList[0] : null;
-                            let appn = nData ? (nData.appName || "") : (displayName || "");
-                            let app = appn.toLowerCase().trim();
-                            if (app === "weather") return "../../notifications/types/Weather.qml";
-                            if (app === "screenshot" || app === "screen recorder") return "../../notifications/types/Screenshot.qml";
-                            if (app === "update" || app === "updater" || app === "serpantinum updater") return "../../notifications/types/Update.qml";
-                            return "../../notifications/types/Default.qml";
+                            let candidate = nData || { appName: displayName || "", image: "" };
+                            return NotificationManager.resolveType(candidate, "../../notifications/types/").componentUrl;
                         }
                         onLoaded: {
                             if (item) {
@@ -475,7 +471,44 @@ Item {
                             Item {
                                 id: groupHeaderWrapper
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: root.s(60)
+                                Layout.preferredHeight: groupStyle.isChristmas ? root.s(72) : root.s(60)
+
+                                Item {
+                                    id: groupStyle
+                                    visible: false
+                                    readonly property string styleType: groupWrapper.customType === "system" ? "battery" : groupWrapper.customType
+                                    readonly property string cardStyle: {
+                                        let n = Config.rawSettings ? Config.rawSettings.notifications : null;
+                                        let v = n ? n[styleType + "Style"] : undefined;
+                                        return v ? String(v) : "classic";
+                                    }
+                                    readonly property bool isChristmas: cardStyle === "christmas"
+                                    readonly property bool isMaterial: cardStyle === "material"
+                                    readonly property bool styled: isChristmas || isMaterial
+                                    function s(v) { return root.s(v); }
+                                    readonly property real cardRadius: isChristmas ? Math.max(root.cardRadius, root.s(16)) : (isMaterial ? Math.max(root.cardRadius, root.s(20)) : root.cardRadius)
+                                    readonly property real contentTopPad: (groupHeaderWrapper.height - root.s(40)) / 2
+                                    readonly property color accentColor: isChristmas ? Festive.green : ThemeBackend.mauve
+                                    readonly property bool decorActive: groupHeaderWrapper.visible && root.visible
+                                    readonly property bool isHovered: groupHeaderMa.containsMouse
+                                    readonly property bool showIcon: true
+                                    readonly property int urgency: 1
+                                    readonly property real timestamp: typeof latestTimestamp !== "undefined" && latestTimestamp ? latestTimestamp : 1
+                                    readonly property color surface: isChristmas ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.08)) : (isMaterial ? Qt.tint(ThemeBackend.surface1, Qt.rgba(ThemeBackend.mauve.r, ThemeBackend.mauve.g, ThemeBackend.mauve.b, 0.07)) : ThemeBackend.surface1)
+
+                                    function loadDecor(loader, file) {
+                                        if (file === "") loader.source = "";
+                                        else loader.setSource(Qt.resolvedUrl("../../notifications/styles/" + file), { card: groupStyle });
+                                    }
+                                }
+
+                                Rectangle {
+                                    id: groupHeaderMask
+                                    anchors.fill: groupHeaderCard
+                                    radius: groupStyle.cardRadius
+                                    visible: false
+                                    layer.enabled: groupStyle.styled
+                                }
 
                                 HyperionShape.StyleRect {
                                     id: groupUnderShadow
@@ -499,7 +532,7 @@ Item {
                                     anchors.rightMargin: root.s(4)
                                     anchors.topMargin: root.s(4)
                                     height: groupHeaderCard.height
-                                    radius: root.cardRadius
+                                    radius: groupStyle.cardRadius
                                     color: stackGlass.active ? "transparent" : ThemeBackend.faded(Qt.darker(ThemeBackend.surface1, 1.08))
                                     z: -1
                                     opacity: Math.max(0.0, 1.0 - groupWrapper.groupExpandProgress * 2.0)
@@ -528,8 +561,16 @@ Item {
                                 HyperionShape.StyleRect {
                                     id: groupHeaderCard
                                     anchors.fill: parent
-                                    radius: root.cardRadius
-                                    property color baseColor: (typeof unreadCount !== "undefined" && unreadCount > 0) ? Qt.lighter(ThemeBackend.surface1, 1.05) : ThemeBackend.surface1
+                                    radius: groupStyle.cardRadius
+                                    property color baseColor: (typeof unreadCount !== "undefined" && unreadCount > 0) ? Qt.lighter(groupStyle.surface, 1.05) : groupStyle.surface
+                                    layer.enabled: groupStyle.styled
+                                    layer.smooth: true
+                                    layer.effect: MultiEffect {
+                                        maskEnabled: true
+                                        maskSource: groupHeaderMask
+                                        maskThresholdMin: 0.5
+                                        maskSpreadAtMin: 1.0
+                                    }
                                     color: headerGlass.active ? "transparent" : ThemeBackend.faded((groupHeaderMa.pressed && !groupHeaderMa.draggingH && !groupHeaderMa.draggingV) ? Qt.darker(baseColor, 1.1) : (groupHeaderMa.containsMouse && !groupHeaderMa.draggingH && !groupHeaderMa.draggingV ? Qt.lighter(baseColor, 1.05) : baseColor))
                                     scale: (groupHeaderMa.pressed && !groupHeaderMa.draggingH && !groupHeaderMa.draggingV) ? 0.98 : 1.0
                                     Behavior on color { enabled: !groupHeaderMa.draggingH && !groupHeaderMa.draggingV; ColorAnimation { duration: 150 } }
@@ -544,6 +585,14 @@ Item {
                                         tintAmount: 0.3
                                         press: groupHeaderMa.pressed ? 0.8 : (groupHeaderMa.containsMouse ? 0.2 : 0)
                                         Behavior on press { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                                    }
+
+                                    Loader {
+                                        id: groupDecorUnder
+                                        anchors.fill: parent
+                                        readonly property string file: groupStyle.isChristmas ? "ChristmasUnder.qml" : (groupStyle.isMaterial ? "MaterialDecor.qml" : "")
+                                        onFileChanged: groupStyle.loadDecor(groupDecorUnder, file)
+                                        Component.onCompleted: groupStyle.loadDecor(groupDecorUnder, file)
                                     }
 
                                     MouseArea {
@@ -661,6 +710,7 @@ Item {
                                             HyperionShape.StyleRect {
                                                 anchors.fill: parent
                                                 radius: root.s(10)
+                                                visible: !groupStyle.isMaterial
                                                 color: groupIconGlass.active ? "transparent" : ThemeBackend.faded(ThemeBackend.surface2)
 
                                                 GlassFill {
@@ -700,6 +750,15 @@ Item {
 
                                                 Text {
                                                     anchors.centerIn: parent
+                                                    visible: groupWrapper.customType === "system"
+                                                    text: "󰒓"
+                                                    font.family: ThemeBackend.iconFont
+                                                    font.pixelSize: root.s(22)
+                                                    color: ThemeBackend.liquidGlass ? ThemeBackend.text : ThemeBackend.subtext0
+                                                }
+
+                                                Text {
+                                                    anchors.centerIn: parent
                                                     visible: groupWrapper.customType === "update"
                                                     text: "󰚰"
                                                     font.family: ThemeBackend.fontFamily
@@ -729,7 +788,7 @@ Item {
                                                     }
                                                     sourceSize: Qt.size(48, 48)
                                                     fillMode: Image.PreserveAspectFit
-                                                    visible: groupWrapper.customType === "default" && status === Image.Ready && source !== ""
+                                                    visible: groupWrapper.customType === "default" && status === Image.Ready && source !== "" && !AppMatcher.iconMissing(source)
                                                 }
 
                                                 Text {
@@ -884,6 +943,15 @@ Item {
                                             }
                                         }
                                     }
+
+                                    Loader {
+                                        id: groupDecorOver
+                                        anchors.fill: parent
+                                        z: 2
+                                        readonly property string file: groupStyle.isChristmas ? "ChristmasOver.qml" : ""
+                                        onFileChanged: groupStyle.loadDecor(groupDecorOver, file)
+                                        Component.onCompleted: groupStyle.loadDecor(groupDecorOver, file)
+                                    }
                                 }
                             }
 
@@ -958,12 +1026,10 @@ Item {
 
                                                 source: {
                                                     if (!memberData) return "";
-                                                    let appn = memberData.appName || displayName || "";
-                                                    let app = appn.toLowerCase().trim();
-                                                    if (app === "weather") return "../../notifications/types/Weather.qml";
-                                                    if (app === "screenshot" || app === "screen recorder") return "../../notifications/types/Screenshot.qml";
-                                                    if (app === "update" || app === "updater" || app === "serpantinum updater") return "../../notifications/types/Update.qml";
-                                                    return "../../notifications/types/Default.qml";
+                                                    return NotificationManager.resolveType({
+                                                        appName: memberData.appName || displayName || "",
+                                                        image: memberData.image || memberData.imagePath || ""
+                                                    }, "../../notifications/types/").componentUrl;
                                                 }
 
                                                 onLoaded: {

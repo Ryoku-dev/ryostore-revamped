@@ -131,7 +131,7 @@ Item {
                                 height: balanceFillRect.height
                                 radius: balanceFillRect.radius
                                 forceClear: true
-                                tintColor: ThemeBackend.mauve
+                                tintColor: Festive.decorations ? Festive.green : ThemeBackend.mauve
                                 tintAmount: 0.6
                                 tintStrength: 1.0
                                 press: balanceSlider.pressed ? 0.5 : (balanceSlider.hovered ? 0.2 : 0)
@@ -145,12 +145,13 @@ Item {
                                 width: parent.width + height / 2
                                 height: parent.height
                                 radius: height / 2
+                                readonly property color fillAccent: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
 
                                 gradient: Gradient {
                                     orientation: Gradient.Horizontal
-                                    GradientStop { position: 0.0; color: balanceSlider.value < 0 ? Qt.lighter(ThemeBackend.mauve, 1.10) : (ThemeBackend.mauve) }
-                                    GradientStop { position: 0.5; color: Qt.lighter(ThemeBackend.mauve, 1.05) }
-                                    GradientStop { position: 1.0; color: balanceSlider.value < 0 ? (ThemeBackend.mauve) : Qt.lighter(ThemeBackend.mauve, 1.10) }
+                                    GradientStop { position: 0.0; color: balanceSlider.value < 0 ? Qt.lighter(balanceFillRect.fillAccent, 1.10) : balanceFillRect.fillAccent }
+                                    GradientStop { position: 0.5; color: Qt.lighter(balanceFillRect.fillAccent, 1.05) }
+                                    GradientStop { position: 1.0; color: balanceSlider.value < 0 ? balanceFillRect.fillAccent : Qt.lighter(balanceFillRect.fillAccent, 1.10) }
                                 }
                             }
                         }
@@ -158,20 +159,21 @@ Item {
 
                     handle: Rectangle {
                         id: balanceHandle
+                        readonly property color handleAccent: Festive.decorations ? Festive.red : (ThemeBackend.mauve)
                         x: balanceSlider.leftPadding + balanceSlider.visualPosition * (balanceSlider.availableWidth - width)
                         y: balanceSlider.topPadding + balanceSlider.availableHeight / 2 - height / 2
                         width: balanceSlider.handleSize
                         height: balanceSlider.handleSize
                         radius: height / 2
                         color: balanceHandleGlass.active ? "transparent" : (balanceSlider.pressed
-                            ? Qt.lighter(ThemeBackend.mauve, 1.30)
-                            : (balanceSlider.hovered ? Qt.lighter(ThemeBackend.mauve, 1.15) : (ThemeBackend.mauve)))
+                            ? Qt.lighter(handleAccent, 1.30)
+                            : (balanceSlider.hovered ? Qt.lighter(handleAccent, 1.15) : handleAccent))
 
                         GlassFill {
                             id: balanceHandleGlass
                             anchors.fill: parent
                             radius: parent.radius
-                            tintColor: ThemeBackend.mauve
+                            tintColor: balanceHandle.handleAccent
                             tintAmount: 0.45
                             shadow: 1
                             press: balanceSlider.pressed ? 1 : (balanceSlider.hovered ? 0.3 : 0)
@@ -218,7 +220,7 @@ Item {
                                 : (balanceSlider.value < 0
                                     ? (typeof I18n !== "undefined" ? I18n.t("music.audio.left_favored", "Left favored") : "Left favored")
                                     : (typeof I18n !== "undefined" ? I18n.t("music.audio.right_favored", "Right favored") : "Right favored"))))
-                    color: ThemeBackend.mauve
+                    color: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
                     font.family: ThemeBackend.fontFamily
                     font.pixelSize: root.s(11.5)
                     font.bold: true
@@ -258,6 +260,7 @@ Item {
                     titlePixelSize: 12
                     titleBold: true
                     verticalPadding: root.s(9)
+                    stackBelowWidth: 0
                     searchable: false
 
                     Toggle {
@@ -267,10 +270,12 @@ Item {
                         Layout.preferredHeight: root.s(24)
                         horizontalPadding: 0
                         checked: root.eqData[modelData.key] === true
-                        accentColor: ThemeBackend.mauve
-                        baseColor: Qt.alpha(ThemeBackend.surface2, ThemeBackend.elementOpacity)
-                        handleColor: ThemeBackend.base
-                        handleOffColor: ThemeBackend.text
+                        accentColor: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
+                        baseColor: Festive.decorations
+                            ? Qt.alpha(Qt.darker(Festive.red, 1.7), ThemeBackend.elementOpacity)
+                            : Qt.alpha(ThemeBackend.surface2, ThemeBackend.elementOpacity)
+                        handleColor: Festive.decorations ? Festive.cream : (ThemeBackend.base)
+                        handleOffColor: Festive.decorations ? Festive.cream : (ThemeBackend.text)
                         onToggled: checked => root.setAudioFlag(modelData.key, checked)
 
                         Connections {
@@ -308,10 +313,10 @@ Item {
                 ]
                 currentIndex: String(root.eqData.dynamics || "off") === "night" ? 2
                     : (String(root.eqData.dynamics || "off") === "balanced" ? 1 : 0)
-                accentColor: ThemeBackend.mauve
+                accentColor: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
                 baseColor: Qt.alpha(ThemeBackend.surface2, ThemeBackend.elementOpacity)
                 textColor: ThemeBackend.subtext0
-                activeTextColor: ThemeBackend.base
+                activeTextColor: Festive.decorations ? Festive.cream : (ThemeBackend.base)
                 cornerRadius: ThemeBackend.borderRadius
                 fontPixelSize: root.s(10.5)
                 minFontPixelSize: root.s(7)

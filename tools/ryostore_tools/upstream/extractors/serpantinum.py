@@ -7,8 +7,10 @@ from .model import DEFAULT_ICON, DeriveError, Extraction, Widget, check_keys, jo
 
 OUTPUT = "roster"
 ENTRY_KEYS = {"translations"}
-TYPE_KEYS = {"name", "icon", "defaultWidth", "defaultHeight", "defaultVariant", "variants", "additionalSettings", "requiresFilePicker"}
-VARIANT_KEYS = {"file", "icon", "label"}
+# `category` and `picker` group widgets in Serpantinum's own picker; `props` and
+# `circleMask` configure a variant's face. None of them changes the roster sizes.
+TYPE_KEYS = {"name", "icon", "category", "picker", "defaultWidth", "defaultHeight", "defaultVariant", "variants", "additionalSettings", "requiresFilePicker"}
+VARIANT_KEYS = {"file", "icon", "label", "props", "circleMask"}
 
 
 def _translate(value: object, strings: dict | None, label: str) -> str:

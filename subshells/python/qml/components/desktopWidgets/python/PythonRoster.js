@@ -2,6 +2,7 @@
 
 var faces = [
     { id: "visualizer", prefix: "pythonVisualizer", label: "Python Visualizer", icon: "graphic_eq",         gloss: "音波", sizes: ["bars", "continuous"] },
+    { id: "snake",      prefix: "pythonSnake",      label: "Python Snake",      icon: "gesture",            gloss: "大蛇", sizes: ["default"] },
     { id: "time",       prefix: "pythonTime",       label: "Python Clock",      icon: "schedule",           gloss: "時計", sizes: ["digital", "analog", "minimal", "material", "materialAnalog", "lumen", "stretched"] },
     { id: "music",      prefix: "pythonMusic",      label: "Python Music",      icon: "music_note",         gloss: "音楽", sizes: ["full", "round", "lyrics", "simpleLyrics"] },
     { id: "notes",      prefix: "pythonNotes",      label: "Python Notes",      icon: "notes",              gloss: "付箋", sizes: ["default"] },
@@ -9,7 +10,7 @@ var faces = [
     { id: "timer",      prefix: "pythonTimer",      label: "Python Timer",      icon: "timer",              gloss: "計時", sizes: ["timer", "stopwatch", "pomodoro"] },
     { id: "weather",    prefix: "pythonWeather",    label: "Python Weather",    icon: "partly_cloudy_day",  gloss: "天気", sizes: ["compact", "full", "round"] },
     { id: "image",      prefix: "pythonImage",      label: "Python Image",      icon: "image",              gloss: "画像", sizes: ["rect", "rounded", "round"] },
-    { id: "user",       prefix: "pythonUser",       label: "Python User",       icon: "account_circle",     gloss: "人物", sizes: ["default"] },
+    { id: "user",       prefix: "pythonUser",       label: "Python User",       icon: "account_circle",     gloss: "人物", sizes: ["default", "material"] },
     { id: "cpu",        prefix: "pythonCpu",        label: "Python CPU",        icon: "developer_board",    gloss: "演算", sizes: ["default", "circle", "graph"] },
     { id: "ram",        prefix: "pythonRam",        label: "Python RAM",        icon: "memory",             gloss: "主存", sizes: ["default", "circle", "graph"] },
     { id: "temp",       prefix: "pythonTemp",       label: "Python Temperature",icon: "device_thermostat",  gloss: "温度", sizes: ["default", "circle", "graph"] },

@@ -10,10 +10,6 @@
     },
     {
       "reason": "Ryoku adapter (protected in schema 1).",
-      "target": "qml/singletons/**"
-    },
-    {
-      "reason": "Ryoku adapter (protected in schema 1).",
       "target": "qml/panels/Host.qml"
     },
     {
@@ -63,6 +59,58 @@
     {
       "reason": "Ryoku adapter (protected in schema 1).",
       "target": "qml/**/qmldir"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/audio/Spectrum.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/environment/Gamma.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/environment/Location.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/environment/Weather.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/info/SysData.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/system/Brightness.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/system/Caching.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/system/Compositor.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/system/Config.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/system/Connectivity.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/system/Runtime.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/system/Updater.qml"
+    },
+    {
+      "reason": "Ryoku seam: keeps upstream's members over Ryoku's services.",
+      "target": "qml/singletons/theme/ThemeBackend.qml"
     }
   ],
   "bindingSources": [
@@ -71,8 +119,6 @@
     "compositors/niri/config/keybinds.kdl",
     "compositors/sway/configDir/keybinds",
     "src/quickshell/Main.qml",
-    "src/quickshell/bar/SideBar.qml",
-    "src/quickshell/bar/TopBar.qml",
     "src/quickshell/bar/faces/bt/BtFace.qml",
     "src/quickshell/bar/faces/media/MediaFace.qml",
     "src/quickshell/bar/faces/timedate/BadgeFace.qml",
@@ -106,7 +152,6 @@
     "src/quickshell/popouts/TrayBase.qml",
     "src/quickshell/quickactions/Floating.qml",
     "src/quickshell/quickactions/actions/Calculator.qml",
-    "src/quickshell/quickactions/actions/Dock.qml",
     "src/quickshell/quickactions/actions/DrawAction.qml",
     "src/quickshell/quickactions/actions/Notes.qml",
     "src/quickshell/quickactions/actions/Timer.qml",
@@ -121,11 +166,9 @@
     "src/quickshell/reusables/inputs/Switch.qml",
     "src/quickshell/reusables/inputs/TimeSelector.qml",
     "src/quickshell/reusables/media/Visualizer.qml",
-    "src/quickshell/singletons/audio/Cava.qml",
     "src/quickshell/singletons/audio/Lyrics.qml",
     "src/quickshell/singletons/audio/MprisController.qml",
     "src/quickshell/singletons/audio/Sounds.qml",
-    "src/quickshell/singletons/environment/BlueLight.qml",
     "src/quickshell/singletons/info/SysData.qml",
     "src/quickshell/singletons/info/SystemInfo.qml",
     "src/quickshell/singletons/system/AppMatcher.qml",
@@ -155,9 +198,6 @@
       "from": "src/assets/themes/*.json"
     },
     {
-      "extractor": "scheme-presets",
-      "schemes": "json-palettes",
-      "from": "src/assets/themes/*.json",
       "components": {
         "dock": "python",
         "launcher": "python",
@@ -165,12 +205,13 @@
         "osd": "python-osd",
         "polkit": "python-polkit",
         "sidebar": "python-syspanel"
-      }
+      },
+      "extractor": "scheme-presets",
+      "from": "src/assets/themes/*.json",
+      "schemes": "json-palettes"
     },
     {
       "extractor": "component-folders",
-      "from": "src/quickshell",
-      "local": "qml",
       "folders": {
         "clipboard": "clipboard",
         "lock": "lockscreen",
@@ -179,6 +220,7 @@
         "syspanel": "sidebar",
         "wallpaper": "wallpaperPicker"
       },
+      "from": "src/quickshell",
       "ignore": {
         "agents": "Ryoku's AI usage popup for the bar, not a desktop part.",
         "assets": "Fonts, sounds, languages and themes; the themes become colour schemes.",
@@ -205,7 +247,8 @@
         "watchers": "Helper scripts the bar's controllers run.",
         "whatsnew": "Serpantinum's release notes window.",
         "widgets": "Desktop widgets, derived into the roster."
-      }
+      },
+      "local": "qml"
     }
   ],
   "enabled": true,
@@ -214,6 +257,7 @@
     "src/quickshell/dock/Dock.qml": "qml/dock/PythonDock.qml"
   },
   "excluded": {
+    "src/assets/community/**": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
     "src/assets/fonts/0xProtoNerdFont-Regular.ttf": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/assets/fonts/3270NerdFont-Regular.ttf": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/assets/fonts/AdwaitaMonoNerdFont-Regular.ttf": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -254,12 +298,9 @@
     "src/assets/fonts/SFMono-Regular.otf": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/assets/fonts/SymbolsNerdFontMono-Regular.ttf": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/assets/fonts/TTCommonsPro_regular.otf": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/assets/matugen/config-static.toml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/assets/matugen/config.toml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/assets/matugen/templates/cava-colors.ini.template": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/assets/matugen/templates/fastfetch.jsonc.template": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/assets/matugen/templates/kitty-colors.conf.template": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/assets/matugen/templates/serpantinum_matugen_colors.json.template": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/assets/matugen/**": "Serpantinum's app theming writes Matugen templates into other apps' configs; Ryoku's palette bridge themes apps, so the app list, its popups and templates are not ported.",
+    "src/assets/presets/**": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/assets/shaders/effects/lock_*": "Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
     "src/assets/shaders/lock/fingerprint_ring.frag": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/assets/shaders/lock/fingerprint_ring.frag.qsb": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/assets/shaders/lock/fingerprint_success.frag": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -277,20 +318,19 @@
     "src/assets/sounds/start/transition_serp.wav": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/assets/sounds/start/type.wav": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/assets/sounds/start/wave.wav": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/assets/widgets/dashboard.json": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/assets/widgets/media_station.json": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/assets/widgets/minimal.json": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/assets/wallpapers/**": "Ryoku's wallpaper library is separate.",
+    "src/assets/widgets/**": "Serpantinum's widget layout presets for its widget editor; Ryoku's Stage Editor owns layouts.",
     "src/quickshell/Dim.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/Runner.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/SettingsApp.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/Shell.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/WindowRegistry.js": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/clipboard/Clipboard.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/clipboard/clip_fetcher.py": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/clipboard/**": "Ryoku's clipboard owns Super+V; Serpantinum's clipboard window is not ported.",
     "src/quickshell/dock/DockAppButton.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/dock/DockAppPicker.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/dock/DockContainer.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/dock/DockExclusionWindow.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/dock/DockItemButton.qml": "Its changes are inlined into the Ryoku dock adapter qml/dock/PythonDock.qml, which draws the dock items itself.",
     "src/quickshell/dock/DockPickerRow.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/dock/DockRunningButton.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/dock/DockWindow.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -305,6 +345,7 @@
     "src/quickshell/guide/display/DisplayWidgetsState.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/guide/display/DisplayWidgetsTab.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/guide/display/LockBackgroundPreview.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/guide/display/LockIntroTile.qml": "Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
     "src/quickshell/guide/display/SavePresetPopup.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/guide/display/WidgetItemCard.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/guide/display/WidgetMonitorCard.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -312,91 +353,91 @@
     "src/quickshell/guide/display/WidgetPresetMiniWidget.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/guide/display/WidgetPresetsPanel.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/guide/display/qmldir": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/guide/screenshot/OcrLanguages.js": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/guide/screenshot/ScreenshotTab.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/guide/general/ApplyPresetConfirmPopup.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/general/CommunityPresetCard.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/general/CommunityPresetsTab.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/general/CommunityPresetsView.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/general/GeneralPresetsTab.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/general/GeneralTelemetrySection.qml": "Serpantinum's usage ping settings; Ryoku ports no telemetry.",
+    "src/quickshell/guide/general/GeneralWeatherTab.qml": "Weather source, units and alert settings; Ryoku's weather service and its location and unit settings own them (the Location section opens them).",
+    "src/quickshell/guide/general/LockPresetStage.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/general/PresetInstallPopup.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/general/PresetsCache.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/general/SaveSettingsPresetPopup.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/general/SettingsPresetCard.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/guide/screenshot/**": "Ryoshot owns screen capture and its settings.",
+    "src/quickshell/guide/theme/AppIssuePopup.qml": "Serpantinum's app theming writes Matugen templates into other apps' configs; Ryoku's palette bridge themes apps, so the app list, its popups and templates are not ported.",
+    "src/quickshell/guide/theme/AppPickerPopup.qml": "Serpantinum's app theming writes Matugen templates into other apps' configs; Ryoku's palette bridge themes apps, so the app list, its popups and templates are not ported.",
     "src/quickshell/guide/theme/FontPicker.qml": "Font picker of ThemeAppearanceSection; Ryoku's Fonts page owns fonts.",
     "src/quickshell/guide/theme/PresetsTab.qml": "An empty upstream placeholder tab that nothing opens.",
     "src/quickshell/guide/theme/ThemeAppearanceSection.qml": "Font, border radius, element opacity and blur settings; Ryoku's Appearance pages own fonts and the look, opened from the Theme tab's Desktop appearance row.",
+    "src/quickshell/guide/theme/ThemeAppsTab.qml": "Serpantinum's app theming writes Matugen templates into other apps' configs; Ryoku's palette bridge themes apps, so the app list, its popups and templates are not ported.",
+    "src/quickshell/guide/theme/ThemeCommunityBanner.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
     "src/quickshell/guide/theme/ThemeEditor.qml": "Serpantinum's custom-theme editor writes palettes of its own; on Ryoku a theme is a store preset and custom colours are chosen in Ryoku's Appearance › Style, which the Theme tab opens.",
+    "src/quickshell/guide/theme/ThemePresetCache.js": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
     "src/quickshell/guide/theme/ThemeWallpaperDirRow.qml": "Wallpaper folder setting; Ryogami owns wallpapers.",
     "src/quickshell/guide/theme/ThemeWallpaperPreview.qml": "Wallpaper preview and picker; Ryogami owns wallpapers.",
     "src/quickshell/guide/theme/qmldir": "The Theme tab's files resolve as same-folder types; Ryoku loads ThemeTab.qml by path.",
     "src/quickshell/guide/theme/theme_sorter.py": "Sorts the themes at runtime; its order (with dividers) is baked into qml/guide/theme/ThemeCatalog.js, so the tab runs no Python.",
+    "src/quickshell/guide/wallpaper/**": "Ryogami owns wallpapers; Serpantinum's wallpaper engine, picker and wallpaper settings are not ported.",
     "src/quickshell/guide/wellbeing/focus_daemon.py": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/guide/wellbeing/launch_daemon.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/idle/Idle.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/idle/idle_helper.py": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/idle/**": "Idle handling stays Ryoku's.",
     "src/quickshell/launcher/Launcher.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/FingerprintIndicator.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/Lock.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/LockBackdrop.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/LockClock.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/LockDashboard.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/LockPowerControls.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/LockScreen.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/LockSurface.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/VideoLock.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/qmldir": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/LockElementRegistry.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/LockLayoutStore.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/LockLayoutView.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/LockPanelStage.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/LockRedactor.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/LockScene.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/LockSettingsRepeater.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/LockStageFrame.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/LockToolbarItem.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/elements/LockAvatarElement.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/elements/LockBatteryElement.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/elements/LockFingerprintElement.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/elements/LockKeyboardElement.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/elements/LockLockStatusElement.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/elements/LockNotificationsElement.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/elements/LockPasswordElement.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/elements/LockUserElement.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/elements/qmldir": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/lock/redactor/qmldir": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/lock/**": "Ryoku's lock screen owns locking (Super+L); Serpantinum's lock, its intro effects and its lock redactor are not ported.",
     "src/quickshell/polkit/Polkit.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/polkit/PolkitService.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/popouts/DesktopMenu.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/popouts/DockAppMenu.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/popouts/PopoutManager.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/reusables/buttons/CanvasIconButton.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/reusables/canvas/**": "Editor chrome of Serpantinum's widget and lock redactors, which are not ported; nothing shipped uses it.",
     "src/quickshell/reusables/inputs/PasswordInput.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/reusables/inputs/SliderProgress.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/screenshot/ScreenshotOverlay.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/serp/Serpantinum.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/serp/Start.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/screenshot/**": "Ryoshot owns screen capture and the colour picker.",
+    "src/quickshell/serp/**": "Serpantinum's own start-up splash.",
+    "src/quickshell/singletons/environment/GovAlerts.qml": "Weather comes from Ryoku's daemon weather service; Serpantinum's government weather-alert fetcher (curl to national alert services) is not ported.",
+    "src/quickshell/singletons/environment/GovAlertsLib.js": "Weather comes from Ryoku's daemon weather service; Serpantinum's government weather-alert fetcher is not ported.",
+    "src/quickshell/singletons/environment/WeatherAlerts.qml": "Weather comes from Ryoku's daemon weather service; Serpantinum's weather-alert poller is not ported.",
+    "src/quickshell/singletons/environment/WeatherRules.js": "Rules of Serpantinum's weather-alert poller, which is not ported.",
+    "src/quickshell/singletons/system/CommunityPresetSafety.js": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/singletons/system/CommunityPresets.qml": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
+    "src/quickshell/singletons/system/CompositorStateBase.qml": "Compositor state comes from Ryoku's Wm through the Compositor seam; upstream's per-compositor event streams are not ported.",
     "src/quickshell/singletons/system/CurrentFocus.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/singletons/system/DailyPing.qml": "Serpantinum's usage ping; Ryoku ports no telemetry.",
     "src/quickshell/singletons/system/FirstLaunch.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/singletons/system/KeyboardLayout.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/singletons/system/MangoState.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/singletons/system/NiriState.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/singletons/system/PresetLayout.js": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
     "src/quickshell/singletons/system/RecordingState.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/singletons/system/SwayState.qml": "Compositor state comes from Ryoku's Wm through the Compositor seam; upstream's per-compositor event streams are not ported.",
     "src/quickshell/singletons/system/SysNotif.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/singletons/system/UmbrielState.qml": "Compositor state comes from Ryoku's Wm through the Compositor seam; upstream's per-compositor event streams are not ported.",
+    "src/quickshell/singletons/system/WhatsNew.qml": "Serpantinum's release notes window; Ryoku shows item updates in Settings.",
     "src/quickshell/singletons/system/WindowTracker.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/singletons/theme/AppTheming.qml": "Serpantinum's app theming writes Matugen templates into other apps' configs; Ryoku's palette bridge themes apps, so the app list, its popups and templates are not ported.",
     "src/quickshell/singletons/theme/Matugen.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/singletons/theme/Wallpaper.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/singletons/widgetcontrols/ClipboardController.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/singletons/widgetcontrols/DesktopMenuController.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/singletons/widgetcontrols/LauncherController.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/singletons/widgetcontrols/WidgetSync.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/wallpaper/WallpaperEngine.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/wallpaper/WallpaperPicker.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/wallpaper/**": "Ryogami owns wallpapers; Serpantinum's wallpaper engine, picker and wallpaper settings are not ported.",
     "src/quickshell/watchers/kb_wait.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/watchers/sys_fetcher.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/whatsnew/**": "Serpantinum's release notes window; Ryoku shows item updates in Settings.",
     "src/quickshell/widgets/SelectionOutline.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/widgets/Widget.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/quickshell/widgets/WidgetLoader.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/widgets/WidgetPicker.qml": "Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
+    "src/quickshell/widgets/WidgetPickerState.qml": "Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
     "src/quickshell/widgets/WidgetRedactor.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/widgets/faces/clock/ClockFaceLockscreen.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/quickshell/widgets/faces/timer/TimerChristmasDecor.qml": "Seasonal decorations are not part of Ryoku's style.",
-    "src/quickshell/widgets/faces/timer/TimerFacePomodoro.qml": "The provider builds TimerFace with fixedMode for each variant (ported from 32be84c).",
-    "src/quickshell/widgets/faces/timer/TimerFaceStopwatch.qml": "The provider builds TimerFace with fixedMode for each variant (ported from 32be84c).",
-    "src/quickshell/widgets/faces/timer/TimerFaceTimer.qml": "The provider builds TimerFace with fixedMode for each variant (ported from 32be84c).",
-    "src/quickshell/widgets/faces/timer/qmldir": "Faces resolve through qml/widgets/faces/qmldir; the Christmas decor it lists is not ported.",
-    "src/quickshell/widgets/faces/usage/qmldir": "The usage bases resolve through the directory import; faces are listed in qml/widgets/faces/qmldir.",
+    "src/quickshell/widgets/faces/clock/ClockFaceLockscreen.qml": "The lock screen's clock; Ryoku's lock screen owns locking.",
+    "src/quickshell/widgets/faces/timer/qmldir": "Faces resolve through qml/widgets/faces/qmldir, which lists the timer faces and their decorations.",
+    "src/quickshell/widgets/faces/usage/qmldir": "Faces resolve through qml/widgets/faces/qmldir, which lists the usage bases and their decorations.",
     "src/quickshell/widgets/qmldir": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/quickshell/widgets/redactor/**": "Serpantinum's desktop widget editor and picker; Ryoku's Stage Editor places Python's desktop faces.",
     "src/scripts/blue_light_filter.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/scripts/current_focus.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/scripts/first_launch.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -405,6 +446,7 @@
     "src/scripts/lock.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/scripts/monitors_detect.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/scripts/ocr_langs.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/scripts/preset_url.sh": "Serpantinum's settings presets and community preset exchange (its own preset servers); on Ryoku a look is a store preset applied through `ryoku-shell shells apply`, which the Theme tab already offers.",
     "src/scripts/redactor.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/scripts/reload.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/scripts/screenshot.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -416,15 +458,12 @@
     "src/scripts/system/poweroff.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/scripts/system/reboot.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/scripts/system/suspend.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "src/scripts/theming/**": "Serpantinum's app theming writes Matugen templates into other apps' configs; Ryoku's palette bridge themes apps, so the app list, its popups and templates are not ported.",
     "src/scripts/updater.py": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "src/scripts/volume.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/scripts/wallpaper/ddg_search.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/scripts/wallpaper/get_ddg_links.py": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/scripts/wallpaper/indexer.py": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/scripts/wallpaper/matugen_reload.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/scripts/wallpaper/search_control.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/scripts/wallpaper/trigger_search.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
-    "src/scripts/weather.sh": "Weather and location come from Ryoku's daemon weather service and Ryoku's location and unit settings; this script's own IP geolocation and fetch are not ported."
+    "src/scripts/wallpaper/**": "Ryogami owns wallpapers; Serpantinum's wallpaper engine, picker and wallpaper settings are not ported.",
+    "src/scripts/weather.sh": "Weather and location come from Ryoku's daemon weather service and Ryoku's location and unit settings; this script's own IP geolocation and fetch are not ported.",
+    "src/scripts/whats_new.sh": "Serpantinum's release notes window; Ryoku shows item updates in Settings."
   },
   "identityExclusions": {},
   "origin": "upstream",
@@ -448,7 +487,7 @@
     {
       "branch": "master",
       "repo": "ilyamiro/serpantinum",
-      "revision": "361968924cd7c954affbd00e6dc30340c6c4cb80"
+      "revision": "492ed93fbf57f8d4d0cf8a30ff07c51e97010511"
     }
   ]
 }

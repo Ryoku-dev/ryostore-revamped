@@ -5,7 +5,7 @@
 # directly -- the ryoku-shell daemon is the one writer of shell.json, so a
 # script's write rides its control socket as a settings.patch call.
 
-source "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/caching.sh"
+declare -F qs_ensure_cache >/dev/null || source "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/caching.sh"
 
 CONFIG_SETTINGS_JSON="${QS_SETTINGS:-${XDG_CONFIG_HOME:-$HOME/.config}/ryoku/shell.json}"
 RYOKU_SHELL_SOCK="${XDG_RUNTIME_DIR:-/tmp}/ryoku-shell.sock"

@@ -1,6 +1,6 @@
 id = "python"
 name = "Python"
-version = "1.3.2"
+version = "1.4.0"
 summary = "Serpantinum's complete shell look, adapted for Ryoku"
 description = "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own."
 license = "AGPL-3.0-or-later"
@@ -25,11 +25,16 @@ frameHost = "primary"
 owns = ["notifications", "notificationSound", "osd", "recording"]
 modules = []
 # Every part: I18n reads the chosen language, reusables play their sounds and draw
-# their shaders, MprisController fetches cover art.
+# their shaders, MprisController fetches cover art; the festive GIFs and the
+# pixel logo stand in for the empty-state images.
 shared = [
     "qml/assets/languages",
     "qml/assets/shaders/**/*.qsb",
     "qml/assets/sounds/reusables",
+    "qml/assets/sounds/quickactions",
+    "qml/assets/pushy-christmas.gif",
+    "qml/assets/pushy2-christmas.gif",
+    "qml/assets/logo-pixel.png",
     "qml/media/art_fetch.sh",
 ]
 # Runtime holds the panels host (popups loaded by name from panels/layouts.js) and
@@ -42,12 +47,18 @@ barInclude = [
     "qml/media/MusicPopup.qml",
     "qml/notifications/NotificationCenter.qml",
     "qml/syspanel/SystemPanel.qml",
+    "qml/notifications/types",
+    "qml/notifications/styles",
+    "qml/notifications/weather",
+    "qml/notifications/battery",
+    "qml/popouts/TrayBase.qml",
+    "qml/popouts/SideMusicPopout.qml",
+    "qml/quickactions/Floating.qml",
     "qml/network/*.sh",
     "qml/media/equalizer.sh",
-    "qml/scripts/brightness.sh",
+    "qml/calendar/Dashboard.qml",
     "qml/scripts/system/can_hibernate.sh",
     "qml/watchers/kb_locks.sh",
-    "qml/guide/wellbeing/get_stats.py",
     "qml/assets/logo.svg",
     "qml/assets/tutorial.json",
     "qml/assets/pushy.gif",
@@ -88,12 +99,18 @@ include = [
     "qml/media/MusicPopup.qml",
     "qml/notifications/NotificationCenter.qml",
     "qml/syspanel/SystemPanel.qml",
+    "qml/notifications/types",
+    "qml/notifications/styles",
+    "qml/notifications/weather",
+    "qml/notifications/battery",
+    "qml/popouts/TrayBase.qml",
+    "qml/popouts/SideMusicPopout.qml",
+    "qml/quickactions/Floating.qml",
     "qml/network/*.sh",
     "qml/media/equalizer.sh",
-    "qml/scripts/brightness.sh",
+    "qml/calendar/Dashboard.qml",
     "qml/scripts/system/can_hibernate.sh",
     "qml/watchers/kb_locks.sh",
-    "qml/guide/wellbeing/get_stats.py",
     "qml/assets/logo.svg",
     "qml/assets/tutorial.json",
     "qml/assets/pushy.gif",
@@ -122,12 +139,18 @@ include = [
     "qml/media/MusicPopup.qml",
     "qml/notifications/NotificationCenter.qml",
     "qml/syspanel/SystemPanel.qml",
+    "qml/notifications/types",
+    "qml/notifications/styles",
+    "qml/notifications/weather",
+    "qml/notifications/battery",
+    "qml/popouts/TrayBase.qml",
+    "qml/popouts/SideMusicPopout.qml",
+    "qml/quickactions/Floating.qml",
     "qml/network/*.sh",
     "qml/media/equalizer.sh",
-    "qml/scripts/brightness.sh",
+    "qml/calendar/Dashboard.qml",
     "qml/scripts/system/can_hibernate.sh",
     "qml/watchers/kb_locks.sh",
-    "qml/guide/wellbeing/get_stats.py",
     "qml/assets/logo.svg",
     "qml/assets/tutorial.json",
     "qml/assets/pushy.gif",
@@ -155,12 +178,18 @@ include = [
     "qml/media/MusicPopup.qml",
     "qml/notifications/NotificationCenter.qml",
     "qml/syspanel/SystemPanel.qml",
+    "qml/notifications/types",
+    "qml/notifications/styles",
+    "qml/notifications/weather",
+    "qml/notifications/battery",
+    "qml/popouts/TrayBase.qml",
+    "qml/popouts/SideMusicPopout.qml",
+    "qml/quickactions/Floating.qml",
     "qml/network/*.sh",
     "qml/media/equalizer.sh",
-    "qml/scripts/brightness.sh",
+    "qml/calendar/Dashboard.qml",
     "qml/scripts/system/can_hibernate.sh",
     "qml/watchers/kb_locks.sh",
-    "qml/guide/wellbeing/get_stats.py",
     "qml/assets/logo.svg",
     "qml/assets/tutorial.json",
     "qml/assets/pushy.gif",

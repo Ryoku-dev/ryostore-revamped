@@ -75,7 +75,7 @@ Rectangle {
             Layout.rightMargin: rootObj.s(12)
             Layout.topMargin: rootObj.s(12)
             Layout.bottomMargin: rootObj.s(12)
-            columns: 3
+            columns: 4
             rowSpacing: rootObj.s(10)
             columnSpacing: rootObj.s(10)
 

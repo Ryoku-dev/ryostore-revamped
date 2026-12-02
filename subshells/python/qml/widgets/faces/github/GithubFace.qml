@@ -4,15 +4,17 @@ import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
-import Quickshell.Wayland
 import Ryoku.Ui.Singletons
 import "../../../reusables"
 import "../../../"
+import "../christmas"
 
 Item {
     id: root
     anchors.fill: parent
     clip: true
+
+    property bool previewMode: false
 
     property real minWidth: Scaler.s(520)
     property real maxWidth: Scaler.s(1200)
@@ -24,7 +26,7 @@ Item {
     property bool isRound: false
     // The Stage slot can own the backing without covering this face.
     property bool ryokuBare: false
-
+    readonly property bool christmasRunning: Festive.decorations && root.visible
 
     property string username: ""
     // A live Stage option takes precedence over an older cached account.
@@ -59,43 +61,6 @@ Item {
     readonly property real availH: Math.max(10, heatmapContainer.height)
     property real cellSize: Math.max(Scaler.s(10), Math.floor((availH - (6 * spacing)) / 7))
     property bool isResizing: false
-
-    function setKeyboardFocus(enable) {
-        root.wantsKeyboardFocus = enable;
-        try {
-            let win = root.Window ? root.Window.window : null;
-            let targets = [];
-            if (win) targets.push(win);
-            let cur = root;
-            while (cur) {
-                targets.push(cur);
-                if (!cur.parent) break;
-                cur = cur.parent;
-            }
-            for (let i = 0; i < targets.length; i++) {
-                let t = targets[i];
-                if (!t) continue;
-                if (t.wantsKeyboardFocus !== undefined) {
-                    t.wantsKeyboardFocus = enable;
-                }
-                if (t.focusable !== undefined) {
-                    t.focusable = enable;
-                }
-                if (t.WlrLayershell !== undefined) {
-                    let focusVal = enable ? 1 : 0;
-                    if (typeof WlrKeyboardFocus !== "undefined") {
-                        focusVal = enable ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None;
-                    } else if (typeof WlrLayershell !== "undefined" && WlrLayershell.KeyboardFocus) {
-                        focusVal = enable ? WlrLayershell.KeyboardFocus.OnDemand : WlrLayershell.KeyboardFocus.None;
-                    }
-                    t.WlrLayershell.keyboardFocus = focusVal;
-                }
-                if (enable && typeof t.requestActivate === "function") {
-                    t.requestActivate();
-                }
-            }
-        } catch(e) {}
-    }
 
     Timer {
         id: resizeSettledTimer
@@ -141,7 +106,7 @@ Item {
     }
 
     function getColorForLevel(lvl) {
-        let accent = ThemeBackend.green;
+        let accent = Festive.decorations ? Festive.green : ThemeBackend.green;
         let baseSurface = ThemeBackend.surface1;
         if (lvl <= 0) return Qt.alpha(baseSurface, ThemeBackend.elementOpacity);
         if (lvl === 1) return Qt.rgba(accent.r, accent.g, accent.b, 0.35);
@@ -257,9 +222,7 @@ Item {
     }
 
     function saveUsername(user) {
-        userSaveProcess.pendingUser = user;
-        userSaveProcess.running = false;
-        userSaveProcess.running = true;
+        userFile.setText(user);
     }
 
     function loadUser(user, forceFetch) {
@@ -280,8 +243,9 @@ Item {
     function readCacheForYear(user, year) {
         cacheReadProcess.targetUser = user;
         cacheReadProcess.targetYear = year;
-        cacheReadProcess.running = false;
-        cacheReadProcess.running = true;
+        let cacheFile = root.cacheFilePath(user, year);
+        if (cacheReadProcess.path === cacheFile) cacheReadProcess.reload();
+        else cacheReadProcess.path = cacheFile;
     }
 
     function saveCachedData(user, year, list, totalVal) {
@@ -292,11 +256,8 @@ Item {
                 total: totalVal,
                 contributions: list
             };
-            cacheSaveProcess.targetUser = user;
-            cacheSaveProcess.targetYear = year;
-            cacheSaveProcess.jsonData = JSON.stringify(obj);
-            cacheSaveProcess.running = false;
-            cacheSaveProcess.running = true;
+            cacheSaveProcess.path = root.cacheFilePath(user, year);
+            cacheSaveProcess.setText(JSON.stringify(obj));
         } catch(e) {}
     }
 
@@ -408,96 +369,70 @@ Item {
         xhr.send();
     }
 
-    Process {
-        id: userReadProcess
-        command: [
-            "bash",
-            "-c",
-            'FILE="$1/user.txt"; if [ -f "$FILE" ]; then cat "$FILE"; fi',
-            "--",
-            Caching.cacheDir + "/github"
-        ]
-        running: false
-        stdout: StdioCollector {
-            // Only an account the user typed is fetched; the login name is never
-            // sent to the third-party contributions service on its own.
-            onStreamFinished: {
-                let u = this.text.trim();
-                if (root.hostUser === "" && u !== "")
-                    root.loadUser(u, false);
+    FileView {
+        id: userFile
+        printErrors: false
+        property bool restored: false
+
+        // Only an account the user typed is fetched; the login name is never
+        // sent to the third-party contributions service on its own.
+        function restore(raw) {
+            if (restored) return;
+            restored = true;
+            let u = raw.trim();
+            if (root.hostUser === "" && u !== "") {
+                root.loadUser(u, false);
             }
         }
+
+        onLoaded: restore(text())
+        onLoadFailed: restore("")
     }
 
-    Process {
-        id: userSaveProcess
-        property string pendingUser: ""
-        command: [
-            "bash",
-            "-c",
-            'DIR="$1"; mkdir -p "$DIR"; printf "%s" "$2" > "$DIR/user.txt"',
-            "--",
-            Caching.cacheDir + "/github",
-            pendingUser
-        ]
-        running: false
-    }
-
-    Process {
+    FileView {
         id: cacheReadProcess
+        printErrors: false
         property string targetUser: ""
         property int targetYear: root.currentYear
-        command: [
-            "bash",
-            "-c",
-            'FILE="$1/${2}_${3}.json"; if [ -f "$FILE" ] && [ -s "$FILE" ]; then cat "$FILE"; else echo "CACHE_MISS"; fi',
-            "--",
-            Caching.cacheDir + "/github",
-            targetUser,
-            targetYear.toString()
-        ]
-        running: false
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let content = this.text.trim();
-                let u = cacheReadProcess.targetUser;
-                let yr = cacheReadProcess.targetYear;
-                if (u !== root.username || yr !== root.selectedYear) return;
 
-                if (content !== "" && content !== "CACHE_MISS") {
-                    try {
-                        let parsed = JSON.parse(content);
-                        if (parsed && parsed.contributions && parsed.contributions.length > 0) {
-                            root.processContributions(parsed.contributions, parsed.total);
-                            return;
-                        }
-                    } catch(e) {}
-                }
-                root.fetchContributions(u, yr);
+        function handleRead(raw) {
+            let content = raw.trim();
+            let u = cacheReadProcess.targetUser;
+            let yr = cacheReadProcess.targetYear;
+            if (u !== root.username || yr !== root.selectedYear) return;
+
+            if (content !== "") {
+                try {
+                    let parsed = JSON.parse(content);
+                    if (parsed && parsed.contributions && parsed.contributions.length > 0) {
+                        root.processContributions(parsed.contributions, parsed.total);
+                        return;
+                    }
+                } catch(e) {}
             }
+            root.fetchContributions(u, yr);
         }
+
+        onLoaded: handleRead(text())
+        onLoadFailed: handleRead("")
     }
 
-    Process {
+    FileView {
         id: cacheSaveProcess
-        property string targetUser: ""
-        property int targetYear: root.currentYear
-        property string jsonData: ""
-        command: [
-            "bash",
-            "-c",
-            'DIR="$1"; mkdir -p "$DIR"; printf "%s" "$4" > "$DIR/${2}_${3}.json"',
-            "--",
-            Caching.cacheDir + "/github",
-            targetUser,
-            targetYear.toString(),
-            jsonData
-        ]
-        running: false
+        printErrors: false
+        preload: false
+    }
+
+    function cacheDirPath() {
+        return Caching.getCacheDir("github");
+    }
+
+    function cacheFilePath(user, year) {
+        return root.cacheDirPath() + "/" + String(user).replace(/[^A-Za-z0-9_.-]/g, "_") + "_" + year + ".json";
     }
 
     Component.onCompleted: {
-        userReadProcess.running = true;
+        userFile.path = root.cacheDirPath() + "/user.txt";
     }
 
     TextMetrics {
@@ -509,6 +444,7 @@ Item {
     }
 
     HyperionShape.StyleRect {
+        id: cardBg
         anchors.fill: parent
         color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.clampedBorderRadius !== undefined ? ThemeBackend.clampedBorderRadius : ThemeBackend.borderRadius
@@ -519,6 +455,20 @@ Item {
             anchors.fill: parent
             radius: parent.radius
             visible: !root.ryokuBare
+        }
+
+        Loader {
+            active: Festive.decorations
+            anchors.fill: parent
+            z: 0
+            sourceComponent: Rectangle {
+                radius: cardBg.radius
+                enabled: false
+                gradient: Gradient {
+                    GradientStop { position: 0.0; color: Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.06) }
+                    GradientStop { position: 1.0; color: Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.05) }
+                }
+            }
         }
 
         ColumnLayout {
@@ -546,7 +496,6 @@ Item {
                         if (root.isEditingUser) {
                             let clean = usernameInput.text.trim();
                             root.isEditingUser = false;
-                            root.setKeyboardFocus(false);
                             if (clean !== root.username && clean !== "") {
                                 root.saveUsername(clean);
                                 root.loadUser(clean, false);
@@ -554,7 +503,6 @@ Item {
                         } else {
                             usernameInput.text = root.username;
                             root.isEditingUser = true;
-                            root.setKeyboardFocus(true);
                             Qt.callLater(function() {
                                 if (usernameInput.forceInputFocus) {
                                     usernameInput.forceInputFocus();
@@ -592,7 +540,6 @@ Item {
                         onClicked: {
                             usernameInput.text = root.username;
                             root.isEditingUser = true;
-                            root.setKeyboardFocus(true);
                             Qt.callLater(function() {
                                 if (usernameInput.forceInputFocus) {
                                     usernameInput.forceInputFocus();
@@ -628,13 +575,11 @@ Item {
                         Keys.onEscapePressed: {
                             usernameInput.text = root.username;
                             root.isEditingUser = false;
-                            root.setKeyboardFocus(false);
                         }
 
                         onAccepted: function(finalText) {
                             let clean = (finalText !== undefined ? finalText : usernameInput.text).trim();
                             root.isEditingUser = false;
-                            root.setKeyboardFocus(false);
                             if (clean !== root.username && clean !== "") {
                                 root.saveUsername(clean);
                                 root.loadUser(clean, false);
@@ -651,31 +596,59 @@ Item {
                     }
                 }
 
-                NumberSelector {
-                    id: yearSelector
+                Item {
                     Layout.preferredWidth: Scaler.s(104)
                     Layout.preferredHeight: Scaler.s(30)
-                    cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(6)) : Scaler.s(6)
-                    from: root.minYear
-                    to: root.maxYear
-                    stepSize: 1.0
-                    decimals: 0
-                    value: root.selectedYear
-                    fontPixelSize: Scaler.s(11)
-                    iconFontSize: Scaler.s(12)
-                    baseColor: Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity)
-                    buttonColor: Qt.alpha(ThemeBackend.surface2 !== undefined ? ThemeBackend.surface2 : Qt.lighter(ThemeBackend.surface1, 1.1), ThemeBackend.elementOpacity)
-                    textColor: ThemeBackend.text
-                    accentColor: ThemeBackend.green
-                    buttonTextColor: ThemeBackend.subtext0
 
-                    onValueChanged: {
-                        let y = Math.round(value);
-                        if (y !== root.selectedYear) {
-                            root.selectedYear = y;
-                            if (root.username !== "") {
-                                root.readCacheForYear(root.username, y);
+                    Loader {
+                        active: Festive.decorations
+                        anchors.fill: parent
+                        z: -1
+                        sourceComponent: WidgetControlGlow {
+                            glowColor: Festive.green
+                            activeGlow: false
+                            running: root.christmasRunning
+                        }
+                    }
+
+                    NumberSelector {
+                        id: yearSelector
+                        anchors.fill: parent
+                        cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(6)) : Scaler.s(6)
+                        from: root.minYear
+                        to: root.maxYear
+                        stepSize: 1.0
+                        decimals: 0
+                        value: root.selectedYear
+                        fontPixelSize: Scaler.s(11)
+                        iconFontSize: Scaler.s(12)
+                        baseColor: Qt.alpha(Festive.decorations ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)) : ThemeBackend.surface1, ThemeBackend.elementOpacity)
+                        buttonColor: Qt.alpha(ThemeBackend.surface2 !== undefined ? ThemeBackend.surface2 : Qt.lighter(ThemeBackend.surface1, 1.1), ThemeBackend.elementOpacity)
+                        textColor: ThemeBackend.text
+                        accentColor: Festive.decorations ? Festive.green : ThemeBackend.green
+                        buttonTextColor: ThemeBackend.subtext0
+
+                        onValueChanged: {
+                            let y = Math.round(value);
+                            if (y !== root.selectedYear) {
+                                root.selectedYear = y;
+                                if (root.username !== "") {
+                                    root.readCacheForYear(root.username, y);
+                                }
                             }
+                        }
+                    }
+
+                    Loader {
+                        active: Festive.decorations
+                        anchors.fill: parent
+                        z: 10
+                        sourceComponent: WidgetControlOver {
+                            detailKind: "holly"
+                            mirrored: I18n.rtl
+                            seed: 521
+                            running: root.christmasRunning
+                            accentColor: Festive.red
                         }
                     }
                 }
@@ -732,20 +705,48 @@ Item {
                     }
                 }
 
-                IconButton {
+                Item {
                     Layout.preferredWidth: Scaler.s(30)
                     Layout.preferredHeight: Scaler.s(30)
-                    size: Scaler.s(30)
-                    cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(6)) : Scaler.s(6)
-                    buttonIcon: "󰑓"
-                    iconFontSize: Scaler.s(14)
-                    accentColor: ThemeBackend.surface1
-                    bgOpacity: ThemeBackend.elementOpacity
-                    textColor: ThemeBackend.subtext0
 
-                    onClicked: {
-                        if (root.username !== "") {
-                            root.fetchContributions(root.username, root.selectedYear);
+                    Loader {
+                        active: Festive.decorations
+                        anchors.fill: parent
+                        z: -1
+                        sourceComponent: WidgetControlGlow {
+                            glowColor: Festive.red
+                            activeGlow: root.loading
+                            running: root.christmasRunning
+                        }
+                    }
+
+                    IconButton {
+                        anchors.fill: parent
+                        size: Scaler.s(30)
+                        cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(6)) : Scaler.s(6)
+                        buttonIcon: "󰑓"
+                        iconFontSize: Scaler.s(14)
+                        accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.28)) : ThemeBackend.surface1
+                        bgOpacity: ThemeBackend.elementOpacity
+                        textColor: Festive.decorations ? Festive.gold : ThemeBackend.subtext0
+
+                        onClicked: {
+                            if (root.username !== "") {
+                                root.fetchContributions(root.username, root.selectedYear);
+                            }
+                        }
+                    }
+
+                    Loader {
+                        active: Festive.decorations
+                        anchors.fill: parent
+                        z: 10
+                        sourceComponent: WidgetControlOver {
+                            detailKind: "star"
+                            mirrored: I18n.rtl
+                            seed: 541
+                            running: root.christmasRunning
+                            accentColor: Festive.red
                         }
                     }
                 }
@@ -820,6 +821,8 @@ Item {
                                             height: root.cellSize
                                             radius: Math.max(2, Math.min(Scaler.s(4), Math.round(root.cellSize * 0.22)))
                                             color: cellBox.dayObj === null ? "transparent" : (tileMa.pressed ? Qt.darker(cellBox.baseColor, 1.12) : (cellBox.isHovered ? Qt.lighter(cellBox.baseColor, 1.12) : cellBox.baseColor))
+                                            border.width: (Festive.decorations && cellBox.dayObj && cellBox.dayObj.level >= 4) ? Math.max(1, Scaler.s(1)) : 0
+                                            border.color: Festive.decorations ? Qt.alpha(Festive.gold, 0.85) : "transparent"
                                             Behavior on color { ColorAnimation { duration: 150 } }
 
                                             scale: (cellBox.dayObj === null ? 1.0 : (tileMa.pressed ? 1.08 : (cellBox.isHovered ? 1.04 : 1.0))) * cellBox.popScale
@@ -928,6 +931,16 @@ Item {
                         }
                     }
                 }
+            }
+        }
+
+        Loader {
+            active: Festive.decorations
+            anchors.fill: parent
+            z: 20
+            sourceComponent: GithubChristmasDecor {
+                running: root.christmasRunning
+                cardRadius: cardBg.radius
             }
         }
     }

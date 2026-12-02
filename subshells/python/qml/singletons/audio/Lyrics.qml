@@ -80,8 +80,8 @@ Item {
         subscribers = Math.max(0, subscribers - 1);
         if (subscribers === 0) {
             searchTimeoutTimer.stop();
-            cacheReadProcess.running = false;
-            fileReadProcess.running = false;
+            cacheReadProcess.targetKey = "";
+            fileReadProcess.targetKey = "";
             if (loading) {
                 loading = false;
                 lastFetchedKey = "";
@@ -342,7 +342,7 @@ Item {
         if (activeSession) activeSession.done = true;
         activeSession = null;
         searchTimeoutTimer.stop();
-        cacheReadProcess.running = false;
+        cacheReadProcess.targetKey = "";
         if (isNewKey) resetPositionGuards();
         lyrics = [];
         hasLyrics = false;
@@ -359,21 +359,21 @@ Item {
         }
 
         root.loading = true;
-        cacheReadProcess.running = false;
         cacheReadProcess.targetKey = key;
-        cacheReadProcess.running = true;
+        let cacheFile = root.cacheFilePath(key);
+        if (cacheReadProcess.path === cacheFile) cacheReadProcess.reload();
+        else cacheReadProcess.path = cacheFile;
+    }
+
+    function cacheFilePath(key) {
+        return Caching.getCacheDir("lyrics") + "/" + Qt.md5(key) + ".json";
     }
 
     function saveLyricsToDisk(key, parsedList) {
         if (!key || !parsedList || parsedList.length === 0) return;
         try {
-            let jsonStr = JSON.stringify(parsedList);
-            if (saveLyricsProcess.running) {
-                saveLyricsProcess.running = false;
-            }
-            saveLyricsProcess.pendingKey = key;
-            saveLyricsProcess.pendingData = jsonStr;
-            saveLyricsProcess.running = true;
+            saveLyricsProcess.path = root.cacheFilePath(key);
+            saveLyricsProcess.save(parsedList);
         } catch (e) {}
     }
 
@@ -696,7 +696,6 @@ Item {
         if (resp.syncedLyrics && String(resp.syncedLyrics).trim() !== "") {
             let lines = parseLrc(resp.syncedLyrics);
             if (lines && lines.length > 0) {
-                // Apply immediately: do not wait for NetEase / do not keep a weak first hit
                 session.lineCandidate = lines;
                 session.lrclibDone = true;
                 session.done = true;
@@ -752,7 +751,6 @@ Item {
         let query = (session.artist + " " + session.title).trim();
         if (query === "") query = session.title;
 
-        // cloudsearch is generally more reliable than the legacy web search endpoint
         let url = "https://music.163.com/api/cloudsearch/pc?s=" + encodeURIComponent(query) + "&type=1&limit=8&offset=0";
         let xhr = new XMLHttpRequest();
         xhr.open("GET", url);
@@ -869,8 +867,6 @@ Item {
             return;
         }
 
-        // Do NOT send album_name on /get: players (VK/Firefox/etc) often expose a
-        // playlist/collection name that does not match lrclib and causes 404.
         let params = "track_name=" + encodeURIComponent(session.title) + "&artist_name=" + encodeURIComponent(session.artist);
         if (session.durationSec && session.durationSec > 1) {
             params += "&duration=" + encodeURIComponent(String(Math.round(session.durationSec)));
@@ -947,7 +943,6 @@ Item {
     }
 
     function fetchLrclibById(best, session, queries, idx) {
-        // Canonical /get using the matched record's own metadata (album from lrclib is OK)
         let params = "track_name=" + encodeURIComponent(best.trackName || best.name || session.title)
             + "&artist_name=" + encodeURIComponent(best.artistName || session.artist);
         if (best.albumName) params += "&album_name=" + encodeURIComponent(best.albumName);
@@ -994,9 +989,8 @@ Item {
 
         let key = root.currentTrackKey;
         fileReadProcess.targetKey = key;
-        fileReadProcess.command = ["cat", cleanPath];
-        fileReadProcess.running = false;
-        fileReadProcess.running = true;
+        if (fileReadProcess.path === cleanPath) fileReadProcess.reload();
+        else fileReadProcess.path = cleanPath;
     }
 
     function loadLocalLyricsContent(content, key) {
@@ -1015,69 +1009,42 @@ Item {
         }
     }
 
-    Process {
+    JsonStateFile {
         id: cacheReadProcess
+        printErrors: false
         property string targetKey: ""
-        command: [
-            "bash",
-            "-c",
-            'CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum/lyrics"; HASH=$(echo -n "$1" | md5sum | cut -d" " -f1); FILE="$CACHE_DIR/${HASH}.json"; printf "%s\\n" "$1"; if [ -f "$FILE" ] && [ -s "$FILE" ]; then cat "$FILE"; fi',
-            "--",
-            targetKey
-        ]
-        running: false
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let raw = this.text;
-                let nl = raw.indexOf("\n");
-                let echoedKey = nl < 0 ? raw : raw.substring(0, nl);
-                let content = nl < 0 ? "" : raw.substring(nl + 1).trim();
-                let key = cacheReadProcess.targetKey;
-                if (echoedKey !== key.split("\n")[0]) return;
-                if (key !== root.currentTrackKey || key !== root.activeFetchKey) return;
+        onLoaded: function(json) { handleRead(JSON.parse(json)); }
+        onLoadFailed: handleRead(null)
 
-                if (content !== "") {
-                    try {
-                        let parsed = JSON.parse(content);
-                        if (Array.isArray(parsed) && parsed.length > 0) {
-                            let mem = root.getMemCache();
-                            if (mem) mem[key] = parsed;
-                            root.applyLyrics(parsed, key, false);
-                            return;
-                        }
-                    } catch(e) {}
-                }
+        function handleRead(parsed) {
+            let key = cacheReadProcess.targetKey;
+            if (key === "" || key !== root.currentTrackKey || key !== root.activeFetchKey) return;
 
-                root.fetchLyrics(root.trackArtist, root.trackTitle, key);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                let mem = root.getMemCache();
+                if (mem) mem[key] = parsed;
+                root.applyLyrics(parsed, key, false);
+                return;
             }
+
+            root.fetchLyrics(root.trackArtist, root.trackTitle, key);
         }
     }
 
-    Process {
+    JsonStateFile {
         id: saveLyricsProcess
-        property string pendingKey: ""
-        property string pendingData: ""
-        command: [
-            "bash",
-            "-c",
-            'CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/serpantinum/lyrics"; mkdir -p "$CACHE_DIR"; HASH=$(echo -n "$1" | md5sum | cut -d" " -f1); printf "%s" "$2" > "$CACHE_DIR/${HASH}.json"',
-            "--",
-            pendingKey,
-            pendingData
-        ]
-        running: false
+        printErrors: false
+        preload: false
     }
 
-    Process {
+    FileView {
         id: fileReadProcess
+        printErrors: false
         property string targetKey: ""
-        running: false
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let content = this.text;
-                if (fileReadProcess.targetKey === root.currentTrackKey && content.trim() !== "") {
-                    root.loadLocalLyricsContent(content, fileReadProcess.targetKey);
-                }
+        onLoaded: {
+            let content = text();
+            if (targetKey !== "" && targetKey === root.currentTrackKey && content.trim() !== "") {
+                root.loadLocalLyricsContent(content, targetKey);
             }
         }
     }

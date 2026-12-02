@@ -2,8 +2,8 @@
 // Ryoku adapter: Serpantinum's system panel (syspanel/SystemPanel.qml) as
 // Ryoku's control menu (Super+Escape). Ryoku's sidebar window hosts it in place
 // of the panels window Serpantinum slides it into; it keeps its own side, size,
-// intro and exit. The root stands in for that window: the panel asks
-// `masterWindow.switchWidget("hidden")` to close.
+// intro and exit. The root stands in for that window: the panel's
+// ShellRouter.close("system") and dismissRequested close it.
 import QtQuick
 import "../../.."
 import "../../../syspanel" as Syspanel
@@ -38,11 +38,18 @@ Item {
     Syspanel.SystemPanel {
         id: panel
         anchors.fill: parent
+        // A self-close outside an exit (HostedPanel.finishExit) asks the host.
+        onDismissRequested: masterWindow.closeRequested()
     }
 
     Component.onCompleted: {
         Runtime.acquire("sidebar");
+        // The panel's own ShellRouter.close("system") reaches this host.
+        ShellRouter.registerHost("system", masterWindow);
         masterWindow.sync();
     }
-    Component.onDestruction: Qt.callLater(function() { Runtime.release("sidebar"); })
+    Component.onDestruction: {
+        ShellRouter.unregisterHost("system", masterWindow);
+        Qt.callLater(function() { Runtime.release("sidebar"); });
+    }
 }

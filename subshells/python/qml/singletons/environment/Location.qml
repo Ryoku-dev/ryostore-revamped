@@ -22,6 +22,23 @@ Singleton {
         updated: Host.Weather.updatedAt
     })
 
+    // The daemon resolves coordinates internally and publishes only the place,
+    // so upstream's coordinate members read as "none known": consumers fall
+    // back to the place name, and manual coordinates are not offered.
+    readonly property real latitude: 0.0
+    readonly property real longitude: 0.0
+    readonly property bool hasValidCoordinates: false
+    readonly property var coordinates: ({ "lat": root.latitude, "lon": root.longitude })
+    readonly property string fingerprint: ""
+    readonly property var entries: {
+        let arr = [];
+        let data = root.locationData;
+        for (let key in data) {
+            if (data[key] !== undefined && data[key] !== "") arr.push({ label: key, value: String(data[key]) });
+        }
+        return arr;
+    }
+
     signal locationUpdated()
     onLocationDataChanged: root.locationUpdated()
 

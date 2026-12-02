@@ -1,36 +1,24 @@
 import QtQuick
 import shell.barkit as HyperionShape
 import QtQuick.Layouts
-import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import Ryoku.Ui.Singletons
+import "../"
 import "../../"
 import "../../reusables"
 import "../../reusables/guide"
 
-Item {
+GuideTab {
     id: displayTabRoot
-    required property var rootObj
-    required property int tabIndex
-    property int subTabIndex: 0
-
-    anchors.fill: parent
-    visible: rootObj.currentTab === tabIndex && rootObj.currentSubTab === subTabIndex
-    opacity: visible ? 1.0 : 0.0
-    property real slideY: visible ? 0 : rootObj.s(10)
-
-    Behavior on slideY { NumberAnimation { duration: 250; easing.type: Easing.OutQuart } }
-    transform: Translate { y: slideY }
-    Behavior on opacity { NumberAnimation { duration: 250 } }
 
     property var defaultDisplaySettings: ({
         "monitors": {}
     })
 
     property var displaySettings: JSON.parse(JSON.stringify(Config.getSetting("display", defaultDisplaySettings)))
-    property var monitorsList: []
-
+    property var monitorsList: DisplayCache.monitors
+    property bool animateCards: false
 
     property string pendingMonName: ""
     property real pendingMonTemp: 50
@@ -289,32 +277,36 @@ Item {
                 } catch (e) {
                 }
                 if (mList.length > 0) {
-                    displayTabRoot.monitorsList = mList;
+                    if (JSON.stringify(mList) !== JSON.stringify(displayTabRoot.monitorsList)) {
+                        displayTabRoot.monitorsList = mList;
+                        DisplayCache.monitors = mList;
+                    }
                     displayTabRoot.refreshDisplaySettings();
+                    Qt.callLater(function() { displayTabRoot.animateCards = true; });
                 }
             }
         }
     }
 
     function reloadMonitors() {
-        monitorDetector.running = false;
+        if (monitorDetector.running) return;
         monitorDetector.running = true;
     }
 
     function updateMonitorSetting(monName, key, value) {
         if (!monName) return;
         if (key === "enabled") {
-            BlueLight.setEnabled(monName, value);
+            Gamma.setEnabled(monName, value);
             displayTabRoot.refreshDisplaySettings();
             return;
         }
         if (key === "auto") {
-            BlueLight.setAuto(monName, value);
+            Gamma.setAuto(monName, value);
             displayTabRoot.refreshDisplaySettings();
             return;
         }
         if (key === "temperature") {
-            BlueLight.setTemperature(monName, value);
+            Gamma.setTemperature(monName, value);
             displayTabRoot.refreshDisplaySettings();
             return;
         }
@@ -364,7 +356,7 @@ Item {
             let name = pendingMonName;
             let val = pendingMonTemp;
             pendingMonName = "";
-            BlueLight.setTemperature(name, val);
+            Gamma.setTemperature(name, val);
             displayTabRoot.refreshDisplaySettings();
         }
     }
@@ -378,11 +370,13 @@ Item {
                 let name = displayTabRoot.pendingMonName;
                 let val = displayTabRoot.pendingMonTemp;
                 displayTabRoot.pendingMonName = "";
-                BlueLight.setTemperature(name, val);
+                Gamma.setTemperature(name, val);
                 displayTabRoot.refreshDisplaySettings();
             }
         }
     }
+
+    property alias scaleDebounceTimer: scaleDebounceTimer
 
     Timer {
         id: scaleDebounceTimer
@@ -406,15 +400,18 @@ Item {
 
     Component.onCompleted: {
         displayTabRoot.refreshDisplaySettings();
+        if (DisplayCache.monitors.length > 0) {
+            Qt.callLater(function() { displayTabRoot.animateCards = true; });
+        }
         if (visible) {
-            reloadMonitorsDebounceTimer.restart();
+            displayTabRoot.reloadMonitors();
         }
     }
 
     onVisibleChanged: {
         if (visible) {
             displayTabRoot.refreshDisplaySettings();
-            reloadMonitorsDebounceTimer.restart();
+            displayTabRoot.reloadMonitors();
         } else {
             reloadMonitorsDebounceTimer.stop();
         }
@@ -428,19 +425,13 @@ Item {
                 displayTabRoot.reloadMonitors();
             }
         }
-        function onCurrentTabChanged() {
-            if (rootObj && rootObj.currentTab === displayTabRoot.tabIndex) {
-                displayTabRoot.refreshDisplaySettings();
-                displayTabRoot.reloadMonitors();
-            }
-        }
     }
 
     Connections {
         target: Quickshell
         function onScreensChanged() {
             displayTabRoot.refreshDisplaySettings();
-            displayTabRoot.reloadMonitors();
+            reloadMonitorsDebounceTimer.restart();
         }
     }
 
@@ -459,352 +450,345 @@ Item {
     }
 
     Connections {
-        target: typeof BlueLight !== "undefined" ? BlueLight : null
+        target: typeof Gamma !== "undefined" ? Gamma : null
         ignoreUnknownSignals: true
         function onSettingsChanged() {
             displayTabRoot.refreshDisplaySettings();
         }
     }
 
-    Flickable {
-        anchors.fill: parent
-        anchors.topMargin: rootObj.s(8)
-        anchors.leftMargin: rootObj.s(8)
-        anchors.rightMargin: rootObj.s(8)
-        anchors.bottomMargin: rootObj.s(4)
-        contentHeight: settingsCol.implicitHeight + rootObj.s(16)
-        contentWidth: width
-        clip: true
-        boundsBehavior: Flickable.StopAtBounds
+    GuideScrollView {
+        rootObj: displayTabRoot.rootObj
+        spacing: rootObj.s(12)
 
-        ScrollBar.vertical: ScrollBar {
-            active: parent.moving || parent.movingVertically
-            width: rootObj.s(4)
-            policy: ScrollBar.AsNeeded
-            contentItem: HyperionShape.StyleRect {
-                implicitWidth: rootObj.s(4)
-                radius: rootObj.s(2)
-                color: ThemeBackend.surface2
-            }
-        }
+        Repeater {
+            model: displayTabRoot.monitorsList
+            delegate: HyperionShape.StyleRect {
+                id: monDelegate
+                required property var modelData
+                required property int index
 
-        ColumnLayout {
-            id: settingsCol
-            width: parent.width - (parent.contentHeight > parent.height ? rootObj.s(6) : 0)
-            spacing: rootObj.s(12)
+                Layout.fillWidth: true
+                clipContent: true
+                radius: ThemeBackend.borderRadius
 
-            Repeater {
-                model: displayTabRoot.monitorsList
-                delegate: HyperionShape.StyleRect {
-                    id: monDelegate
-                    required property var modelData
-                    required property int index
+                property string monName: modelData.name
+                property var monSettings: (displayTabRoot && displayTabRoot.displaySettings && displayTabRoot.displaySettings.monitors && displayTabRoot.displaySettings.monitors[monName]) ? displayTabRoot.displaySettings.monitors[monName] : ({})
 
-                    Layout.fillWidth: true
-                    clipContent: true
-                    radius: ThemeBackend.borderRadius
+                property bool monitorPowered: monSettings && monSettings.powerEnabled !== undefined ? monSettings.powerEnabled : (modelData && modelData.active !== undefined ? modelData.active : true)
+                property bool filterEnabled: monSettings && monSettings.enabled !== undefined ? monSettings.enabled : false
+                property bool filterAuto: monSettings && monSettings.auto !== undefined ? monSettings.auto : false
+                property real currentTemp: monSettings && monSettings.temperature !== undefined ? monSettings.temperature : 50
+                property real currentScale: modelData.scale !== undefined ? modelData.scale : 1.0
 
-                    property string monName: modelData.name
-                    property var monSettings: (displayTabRoot && displayTabRoot.displaySettings && displayTabRoot.displaySettings.monitors && displayTabRoot.displaySettings.monitors[monName]) ? displayTabRoot.displaySettings.monitors[monName] : ({})
+                readonly property color cardTint: monitorPowered ? Qt.alpha(ThemeBackend.surface0, 0.4) : Qt.darker(Qt.alpha(ThemeBackend.surface0, 0.4), 1.1)
+                color: monDelegateGlass.active ? "transparent" : cardTint
+                border.color: monitorPowered ? Qt.alpha(ThemeBackend.surface1, 0.4) : Qt.darker(Qt.alpha(ThemeBackend.surface1, 0.4), 1.1)
+                border.width: ThemeBackend.liquidGlass ? 0 : 1
 
-                    property bool monitorPowered: monSettings && monSettings.powerEnabled !== undefined ? monSettings.powerEnabled : (modelData && modelData.active !== undefined ? modelData.active : true)
-                    property bool filterEnabled: monSettings && monSettings.enabled !== undefined ? monSettings.enabled : false
-                    property bool filterAuto: monSettings && monSettings.auto !== undefined ? monSettings.auto : false
-                    property real currentTemp: monSettings && monSettings.temperature !== undefined ? monSettings.temperature : 50
-                    property real currentScale: modelData.scale !== undefined ? modelData.scale : 1.0
+                GlassFill {
+                    id: monDelegateGlass
+                    anchors.fill: parent
+                    radius: parent.radius
+                    tintColor: monDelegate.cardTint
+                    tintAmount: 0.25
+                }
 
-                    readonly property color cardTint: monitorPowered ? Qt.alpha(ThemeBackend.surface0, 0.4) : Qt.darker(Qt.alpha(ThemeBackend.surface0, 0.4), 1.1)
-                    color: monDelegateGlass.active ? "transparent" : cardTint
-                    border.color: monitorPowered ? Qt.alpha(ThemeBackend.surface1, 0.4) : Qt.darker(Qt.alpha(ThemeBackend.surface1, 0.4), 1.1)
-                    border.width: ThemeBackend.liquidGlass ? 0 : 1
+                property real targetHeight: boxLayout.implicitHeight + rootObj.s(24)
+                property bool appeared: !displayTabRoot.animateCards
 
-                    GlassFill {
-                        id: monDelegateGlass
-                        anchors.fill: parent
-                        radius: parent.radius
-                        tintColor: monDelegate.cardTint
-                        tintAmount: 0.25
+                property real appearProgress: appeared ? 1 : 0
+                implicitHeight: targetHeight * appearProgress
+                opacity: appeared ? 1.0 : 0.0
+
+                Behavior on appearProgress { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                Behavior on color { ColorAnimation { duration: 250 } }
+                Behavior on border.color { ColorAnimation { duration: 250 } }
+
+                Component.onCompleted: {
+                    appeared = true;
+                }
+
+                property var resDims: modelData.dimensions ? modelData.dimensions.split("x") : ["1920", "1080"]
+                property int monWidth: parseInt(resDims[0]) || 1920
+                property int monHeight: parseInt(resDims[1]) || 1080
+                property var validScales: displayTabRoot.validScalesForResolution(monWidth, monHeight)
+                readonly property int currentScaleIndex: {
+                    let i = validScales.indexOf(currentScale);
+                    if (i >= 0) return i;
+                    let nearest = displayTabRoot.nearestValidScaleFromList(validScales, currentScale);
+                    let ni = validScales.indexOf(nearest);
+                    return ni >= 0 ? ni : 0;
+                }
+
+                onMonSettingsChanged: {
+                    if (!monSettings) return;
+                    if (monSettings.powerEnabled !== undefined) {
+                        monitorPowered = monSettings.powerEnabled;
                     }
-
-                    property real targetHeight: boxLayout.implicitHeight + rootObj.s(24)
-                    property bool appeared: false
-
-                    implicitHeight: appeared ? targetHeight : 0
-                    opacity: appeared ? 1.0 : 0.0
-
-                    Behavior on implicitHeight { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
-                    Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
-                    Behavior on color { ColorAnimation { duration: 250 } }
-                    Behavior on border.color { ColorAnimation { duration: 250 } }
-
-                    Component.onCompleted: {
-                        appeared = true;
+                    filterEnabled = monSettings.enabled !== undefined ? monSettings.enabled : false;
+                    filterAuto = monSettings.auto !== undefined ? monSettings.auto : false;
+                    if (displayTabRoot.pendingMonName !== monName && !temperatureSlider.pressed) {
+                        currentTemp = monSettings.temperature !== undefined ? monSettings.temperature : 50;
                     }
+                }
 
-                    property var resDims: modelData.dimensions ? modelData.dimensions.split("x") : ["1920", "1080"]
-                    property int monWidth: parseInt(resDims[0]) || 1920
-                    property int monHeight: parseInt(resDims[1]) || 1080
-                    property var validScales: displayTabRoot.validScalesForResolution(monWidth, monHeight)
-                    readonly property int currentScaleIndex: {
-                        let i = validScales.indexOf(currentScale);
-                        if (i >= 0) return i;
-                        let nearest = displayTabRoot.nearestValidScaleFromList(validScales, currentScale);
-                        let ni = validScales.indexOf(nearest);
-                        return ni >= 0 ? ni : 0;
+                onModelDataChanged: {
+                    if (monSettings.powerEnabled === undefined && modelData.active !== undefined) {
+                        monitorPowered = modelData.active;
                     }
+                    if (displayTabRoot.pendingMonScaleName !== monName) {
+                        currentScale = modelData.scale !== undefined ? modelData.scale : 1.0;
+                    }
+                }
 
-                    onMonSettingsChanged: {
-                        if (!monSettings) return;
-                        if (monSettings.powerEnabled !== undefined) {
-                            monitorPowered = monSettings.powerEnabled;
+                ColumnLayout {
+                    id: boxLayout
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    anchors.margins: rootObj.s(12)
+                    spacing: rootObj.s(6)
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.bottomMargin: rootObj.s(6)
+                        Layout.leftMargin: rootObj.s(4)
+                        Layout.rightMargin: rootObj.s(4)
+                        spacing: rootObj.s(8)
+
+                        Text {
+                            text: modelData.name
+                            font.family: ThemeBackend.fontFamily
+                            font.pixelSize: rootObj.s(16)
+                            font.bold: true
+                            color: ThemeBackend.text
                         }
-                        filterEnabled = monSettings.enabled !== undefined ? monSettings.enabled : false;
-                        filterAuto = monSettings.auto !== undefined ? monSettings.auto : false;
-                        if (displayTabRoot.pendingMonName !== monName && !temperatureSlider.pressed) {
-                            currentTemp = monSettings.temperature !== undefined ? monSettings.temperature : 50;
+
+                        Item { Layout.fillWidth: true }
+
+                        Text {
+                            text: modelData.dimensions + " • " + modelData.framerate + "Hz"
+                            font.family: ThemeBackend.fontFamily
+                            font.pixelSize: rootObj.s(12)
+                            color: ThemeBackend.subtext0
                         }
                     }
 
-                    onModelDataChanged: {
-                        if (monSettings.powerEnabled === undefined && modelData.active !== undefined) {
-                            monitorPowered = modelData.active;
-                        }
-                        if (displayTabRoot.pendingMonScaleName !== monName) {
-                            currentScale = modelData.scale !== undefined ? modelData.scale : 1.0;
-                        }
-                    }
+                    SettingsRow {
+                        visible: displayTabRoot.monitorsList.length > 1
+                        rootObj: displayTabRoot.rootObj
+                        settingId: "display_monitor_enable_" + monDelegate.monName
+                        section: monDelegate.monName
+                        searchKeywords: "display monitor screen output enable disable power on off " + monDelegate.monName
+                        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                        icon: "󰐥"
+                        title: I18n.t("guide.display.enable.title", "Enable Monitor")
+                        description: I18n.t("guide.display.enable.desc", "Turn display output on or off")
 
-                    ColumnLayout {
-                        id: boxLayout
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.top: parent.top
-                        anchors.margins: rootObj.s(12)
-                        spacing: rootObj.s(6)
-
-                        RowLayout {
-                            Layout.fillWidth: true
-                            Layout.bottomMargin: rootObj.s(6)
-                            Layout.leftMargin: rootObj.s(4)
-                            Layout.rightMargin: rootObj.s(4)
-                            spacing: rootObj.s(8)
-
-                            Text {
-                                text: modelData.name
-                                font.family: ThemeBackend.fontFamily
-                                font.pixelSize: rootObj.s(16)
-                                font.bold: true
-                                color: ThemeBackend.text
+                        Toggle {
+                            id: powerToggle
+                            checked: monDelegate.monitorPowered
+                            accentColor: ThemeBackend.mauve
+                            baseColor: ThemeBackend.surface1
+                            handleColor: ThemeBackend.crust
+                            handleOffColor: ThemeBackend.text
+                            onToggled: function(c) {
+                                monDelegate.monitorPowered = c;
+                                displayTabRoot.updateMonitorSetting(monDelegate.monName, "powerEnabled", c);
+                                displayTabRoot.applyMonitorPower(monDelegate.monName, c);
                             }
 
-                            Item { Layout.fillWidth: true }
+                            Binding {
+                                target: powerToggle
+                                property: "checked"
+                                value: monDelegate.monitorPowered
+                            }
+                        }
+                    }
 
-                            Text {
-                                text: modelData.dimensions + " • " + modelData.framerate + "Hz"
-                                font.family: ThemeBackend.fontFamily
-                                font.pixelSize: rootObj.s(12)
-                                color: ThemeBackend.subtext0
+                    SettingsGroup {
+                        rootObj: displayTabRoot.rootObj
+                        settingId: "display_gamma_" + monDelegate.monName
+                        section: monDelegate.monName
+                        searchKeywords: "display night light blue light filter gamma redshift warm eye care " + monDelegate.monName
+                        icon: "󰖔"
+                        title: I18n.t("guide.display.gamma.title")
+                        description: I18n.t("guide.display.gamma.desc")
+                        expanded: monDelegate.filterEnabled
+
+                        Toggle {
+                            id: filterToggle
+                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                            checked: monDelegate.filterEnabled
+                            accentColor: ThemeBackend.mauve
+                            baseColor: ThemeBackend.surface1
+                            handleColor: ThemeBackend.crust
+                            handleOffColor: ThemeBackend.text
+                            onToggled: function(c) {
+                                monDelegate.filterEnabled = c;
+                                Gamma.setEnabled(monDelegate.monName, c);
+                                displayTabRoot.refreshDisplaySettings();
+                            }
+
+                            Binding {
+                                target: filterToggle
+                                property: "checked"
+                                value: monDelegate.filterEnabled
                             }
                         }
 
-                        SettingsRow {
-                            visible: displayTabRoot.monitorsList.length > 1
-                            rootObj: displayTabRoot.rootObj
-                            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
-                            icon: "󰐥"
-                            title: I18n.t("guide.display.enable.title", "Enable Monitor")
-                            description: I18n.t("guide.display.enable.desc", "Turn display output on or off")
+                        subSettings: [
+                            SettingsRow {
+                                rootObj: displayTabRoot.rootObj
+                                settingId: "display_gamma_schedule_" + monDelegate.monName
+                                section: monDelegate.monName
+                                searchKeywords: "display night light blue light gamma schedule sunset sunrise automatic " + monDelegate.monName
+                                baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                                icon: "󰥔"
+                                title: I18n.t("guide.display.schedule.title")
+                                description: I18n.t("guide.display.schedule.desc") + " " + displayTabRoot.scheduleDescription
 
-                            Toggle {
-                                id: powerToggle
-                                checked: monDelegate.monitorPowered
-                                accentColor: ThemeBackend.mauve
-                                baseColor: ThemeBackend.surface1
-                                handleColor: ThemeBackend.crust
-                                handleOffColor: ThemeBackend.text
-                                onToggled: function(c) {
-                                    monDelegate.monitorPowered = c;
-                                    displayTabRoot.updateMonitorSetting(monDelegate.monName, "powerEnabled", c);
-                                    displayTabRoot.applyMonitorPower(monDelegate.monName, c);
+                                Toggle {
+                                    id: autoToggle
+                                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                                    checked: monDelegate.filterAuto
+                                    accentColor: ThemeBackend.mauve
+                                    baseColor: ThemeBackend.surface1
+                                    handleColor: ThemeBackend.crust
+                                    handleOffColor: ThemeBackend.text
+                                    onToggled: function(c) {
+                                        monDelegate.filterAuto = c;
+                                        Gamma.setAuto(monDelegate.monName, c);
+                                        displayTabRoot.refreshDisplaySettings();
+                                    }
+
+                                    Binding {
+                                        target: autoToggle
+                                        property: "checked"
+                                        value: monDelegate.filterAuto
+                                    }
                                 }
+                            },
 
-                                Binding {
-                                    target: powerToggle
-                                    property: "checked"
-                                    value: monDelegate.monitorPowered
-                                }
-                            }
-                        }
+                            Item {
+                                id: tempSectionWrapper
+                                Layout.fillWidth: true
+                                property bool isOpen: !monDelegate.filterAuto
+                                clip: true
+                                visible: implicitHeight > 0
+                                opacity: isOpen ? 1.0 : 0.0
+                                property real openProgress: isOpen ? 1 : 0
+                                implicitHeight: tempInnerBox.implicitHeight * openProgress
 
-                        SettingsGroup {
-                            rootObj: displayTabRoot.rootObj
-                            icon: "󰖔"
-                            title: I18n.t("guide.display.bluelight.title")
-                            description: I18n.t("guide.display.bluelight.desc")
-                            expanded: monDelegate.filterEnabled
+                                Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                                Behavior on openProgress { NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
 
-                            Toggle {
-                                id: filterToggle
-                                Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                checked: monDelegate.filterEnabled
-                                accentColor: ThemeBackend.mauve
-                                baseColor: ThemeBackend.surface1
-                                handleColor: ThemeBackend.crust
-                                handleOffColor: ThemeBackend.text
-                                onToggled: function(c) {
-                                    monDelegate.filterEnabled = c;
-                                    BlueLight.setEnabled(monDelegate.monName, c);
-                                    displayTabRoot.refreshDisplaySettings();
-                                }
-
-                                Binding {
-                                    target: filterToggle
-                                    property: "checked"
-                                    value: monDelegate.filterEnabled
-                                }
-                            }
-
-                            subSettings: [
                                 SettingsRow {
+                                    id: tempInnerBox
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.top: parent.top
                                     rootObj: displayTabRoot.rootObj
+                                    settingId: "display_gamma_temp_" + monDelegate.monName
+                                    section: monDelegate.monName
+                                    searchKeywords: "display color temperature kelvin warm night light blue light gamma " + monDelegate.monName
                                     baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
-                                    icon: "󰥔"
-                                    title: I18n.t("guide.display.schedule.title")
-                                    description: I18n.t("guide.display.schedule.desc") + " " + displayTabRoot.scheduleDescription
+                                    icon: "󰔏"
+                                    title: I18n.t("guide.display.temperature.title")
+                                    description: I18n.t("guide.display.temperature.desc")
 
-                                    Toggle {
-                                        id: autoToggle
+                                    Draggable {
+                                        id: temperatureSlider
                                         Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                        checked: monDelegate.filterAuto
+                                        Layout.rightMargin: rootObj.s(8)
+                                        implicitWidth: rootObj.s(220)
+                                        implicitHeight: rootObj.s(18)
+                                        from: 0
+                                        to: 100
+                                        stepSize: 1
+                                        defaultValue: 50
+                                        showValueBubble: true
+                                        valueFormatter: function(v) { return Math.round(v).toString() }
+                                        value: monDelegate.currentTemp
+                                        backgroundColor: ThemeBackend.surface0
                                         accentColor: ThemeBackend.mauve
-                                        baseColor: ThemeBackend.surface1
-                                        handleColor: ThemeBackend.crust
-                                        handleOffColor: ThemeBackend.text
-                                        onToggled: function(c) {
-                                            monDelegate.filterAuto = c;
-                                            BlueLight.setAuto(monDelegate.monName, c);
-                                            displayTabRoot.refreshDisplaySettings();
-                                        }
-
-                                        Binding {
-                                            target: autoToggle
-                                            property: "checked"
-                                            value: monDelegate.filterAuto
-                                        }
-                                    }
-                                },
-
-                                Item {
-                                    id: tempSectionWrapper
-                                    Layout.fillWidth: true
-                                    property bool isOpen: !monDelegate.filterAuto
-                                    clip: true
-                                    visible: implicitHeight > 0
-                                    opacity: isOpen ? 1.0 : 0.0
-                                    implicitHeight: isOpen ? tempInnerBox.implicitHeight : 0
-
-                                    Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
-                                    Behavior on implicitHeight { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
-
-                                    SettingsRow {
-                                        id: tempInnerBox
-                                        anchors.left: parent.left
-                                        anchors.right: parent.right
-                                        anchors.top: parent.top
-                                        rootObj: displayTabRoot.rootObj
-                                        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
-                                        icon: "󰔏"
-                                        title: I18n.t("guide.display.temperature.title")
-                                        description: I18n.t("guide.display.temperature.desc")
-
-                                        Draggable {
-                                            id: temperatureSlider
-                                            Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                                            Layout.rightMargin: rootObj.s(8)
-                                            implicitWidth: rootObj.s(220)
-                                            implicitHeight: rootObj.s(18)
-                                            from: 0
-                                            to: 100
-                                            stepSize: 1
-                                            defaultValue: 50
-                                            showValueBubble: true
-                                            valueFormatter: function(v) { return Math.round(v).toString() }
-                                            value: monDelegate.currentTemp
-                                            backgroundColor: ThemeBackend.surface0
-                                            accentColor: ThemeBackend.mauve
-                                            handleColor: ThemeBackend.text
-                                            handleBorderColor: ThemeBackend.mantle
-                                            onMoved: function(val) {
-                                                let rounded = Math.round(val);
-                                                if (monDelegate.currentTemp !== rounded) {
-                                                    monDelegate.currentTemp = rounded;
-                                                    displayTabRoot.updateMonitorSettingDebounced(monDelegate.monName, rounded);
-                                                }
+                                        handleColor: ThemeBackend.text
+                                        handleBorderColor: ThemeBackend.mantle
+                                        onMoved: function(val) {
+                                            let rounded = Math.round(val);
+                                            if (monDelegate.currentTemp !== rounded) {
+                                                monDelegate.currentTemp = rounded;
+                                                displayTabRoot.updateMonitorSettingDebounced(monDelegate.monName, rounded);
                                             }
-                                            onDragFinished: {
-                                                displayTabRoot.flushMonitorSetting(monDelegate.monName);
-                                            }
+                                        }
+                                        onDragFinished: {
+                                            displayTabRoot.flushMonitorSetting(monDelegate.monName);
                                         }
                                     }
                                 }
-                            ]
+                            }
+                        ]
+                    }
+
+                    SettingsRow {
+                        rootObj: displayTabRoot.rootObj
+                        settingId: "display_uiscale_" + monDelegate.monName
+                        section: monDelegate.monName
+                        searchKeywords: "display ui scale scaling hidpi dpi fractional zoom monitor " + monDelegate.monName
+                        baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
+                        icon: "󰍍"
+                        title: I18n.t("guide.display.uiscale.title")
+                        description: I18n.t("guide.display.uiscale.desc")
+                        controlSpacing: rootObj.s(4)
+
+                        LoaderIcon {
+                            id: scaleLoader
+                            Layout.preferredWidth: rootObj.s(32)
+                            Layout.preferredHeight: rootObj.s(32)
+                            Layout.alignment: Qt.AlignVCenter
+                            running: scaleDebounceTimer.running && displayTabRoot.pendingMonScaleName === monDelegate.monName
+                            accentColor: ThemeBackend.mauve
                         }
 
-                        SettingsRow {
-                            rootObj: displayTabRoot.rootObj
-                            baseColor: Qt.alpha(ThemeBackend.surface1, 0.35)
-                            icon: "󰍍"
-                            title: I18n.t("guide.display.uiscale.title")
-                            description: I18n.t("guide.display.uiscale.desc")
-                            controlSpacing: rootObj.s(4)
-
-                            LoaderIcon {
-                                id: scaleLoader
-                                Layout.preferredWidth: rootObj.s(32)
-                                Layout.preferredHeight: rootObj.s(32)
-                                Layout.alignment: Qt.AlignVCenter
-                                running: scaleDebounceTimer.running && displayTabRoot.pendingMonScaleName === monDelegate.monName
-                                accentColor: ThemeBackend.mauve
+                        Draggable {
+                            id: uiScaleSlider
+                            implicitWidth: rootObj.s(220)
+                            implicitHeight: rootObj.s(18)
+                            from: 0
+                            to: Math.max(0, monDelegate.validScales.length - 1)
+                            stepSize: 1
+                            defaultValue: monDelegate.validScales.indexOf(1.0) >= 0 ? monDelegate.validScales.indexOf(1.0) : 0
+                            showValueBubble: true
+                            showTooltip: true
+                            alwaysShowHandle: false
+                            valueFormatter: function(idx) {
+                                let i = Math.round(idx);
+                                let s = monDelegate.validScales[i] !== undefined ? monDelegate.validScales[i] : 1.0;
+                                return s.toFixed(3).replace(/0+$/,'').replace(/\.$/,'.0');
                             }
-
-                            Draggable {
-                                id: uiScaleSlider
-                                implicitWidth: rootObj.s(220)
-                                implicitHeight: rootObj.s(18)
-                                from: 0
-                                to: Math.max(0, monDelegate.validScales.length - 1)
-                                stepSize: 1
-                                defaultValue: monDelegate.validScales.indexOf(1.0) >= 0 ? monDelegate.validScales.indexOf(1.0) : 0
-                                showValueBubble: true
-                                showTooltip: true
-                                alwaysShowHandle: false
-                                valueFormatter: function(idx) {
-                                    let i = Math.round(idx);
-                                    let s = monDelegate.validScales[i] !== undefined ? monDelegate.validScales[i] : 1.0;
-                                    return s.toFixed(3).replace(/0+$/,'').replace(/\.$/,'.0');
+                            value: monDelegate.currentScaleIndex
+                            backgroundColor: ThemeBackend.surface0
+                            accentColor: ThemeBackend.mauve
+                            handleColor: ThemeBackend.text
+                            handleBorderColor: ThemeBackend.mantle
+                            onMoved: function(idx) {
+                                let i = Math.round(idx);
+                                let s = monDelegate.validScales[i] !== undefined ? monDelegate.validScales[i] : 1.0;
+                                if (monDelegate.currentScale !== s) {
+                                    monDelegate.currentScale = s;
+                                    displayTabRoot.pendingMonScaleName = monDelegate.monName;
+                                    displayTabRoot.pendingMonScaleVal = s;
+                                    scaleDebounceTimer.restart();
                                 }
-                                value: monDelegate.currentScaleIndex
-                                backgroundColor: ThemeBackend.surface0
-                                accentColor: ThemeBackend.mauve
-                                handleColor: ThemeBackend.text
-                                handleBorderColor: ThemeBackend.mantle
-                                onMoved: function(idx) {
-                                    let i = Math.round(idx);
-                                    let s = monDelegate.validScales[i] !== undefined ? monDelegate.validScales[i] : 1.0;
-                                    if (monDelegate.currentScale !== s) {
-                                        monDelegate.currentScale = s;
-                                        displayTabRoot.pendingMonScaleName = monDelegate.monName;
-                                        displayTabRoot.pendingMonScaleVal = s;
-                                        scaleDebounceTimer.restart();
-                                    }
-                                }
-                                onDragFinished: {
-                                    scaleDebounceTimer.stop();
-                                    if (displayTabRoot.pendingMonScaleName !== "") {
-                                        displayTabRoot.applyMonitorScale(displayTabRoot.pendingMonScaleName, displayTabRoot.pendingMonScaleVal);
-                                        displayTabRoot.updateMonitorSetting(displayTabRoot.pendingMonScaleName, "scale", displayTabRoot.pendingMonScaleVal);
-                                        displayTabRoot.pendingMonScaleName = "";
-                                    }
+                            }
+                            onDragFinished: {
+                                scaleDebounceTimer.stop();
+                                if (displayTabRoot.pendingMonScaleName !== "") {
+                                    displayTabRoot.applyMonitorScale(displayTabRoot.pendingMonScaleName, displayTabRoot.pendingMonScaleVal);
+                                    displayTabRoot.updateMonitorSetting(displayTabRoot.pendingMonScaleName, "scale", displayTabRoot.pendingMonScaleVal);
+                                    displayTabRoot.pendingMonScaleName = "";
                                 }
                             }
                         }

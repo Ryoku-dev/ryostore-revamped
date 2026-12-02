@@ -5184,6 +5184,257 @@
     {
       "inventory": [
         {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "779f387d381a1e22",
+          "line": 35,
+          "source": "qml/calendar/CalendarPopup.qml"
+        },
+        {
+          "chord": "LEFT",
+          "definition": "sequence: \"Left\"",
+          "id": "d7fc32f80dbe6bde",
+          "line": 36,
+          "source": "qml/calendar/CalendarPopup.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "23655131fac68ff4",
+          "line": 47,
+          "source": "qml/calendar/CalendarPopup.qml"
+        },
+        {
+          "chord": "RIGHT",
+          "definition": "sequence: \"Right\"",
+          "id": "35a31f4b6421368c",
+          "line": 48,
+          "source": "qml/calendar/CalendarPopup.qml"
+        }
+      ],
+      "path": "qml/calendar/CalendarPopup.qml",
+      "sha256": "8f8e1177a4c4b350d1f85b3640a6a64af83000c06ceb0d3f26c1a2ce89f0d0ea"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "15841198c725c84b",
+          "line": 59,
+          "source": "qml/polkit/PythonPolkit.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "802981354c841869",
+          "line": 60,
+          "source": "qml/polkit/PythonPolkit.qml"
+        }
+      ],
+      "path": "qml/polkit/PythonPolkit.qml",
+      "sha256": "ca8e31650eceb40980189c0b0b0d99d168164c7d0928f96247ec88ee3b9f06ef"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "86642e515458d125",
+          "line": 31,
+          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml"
+        },
+        {
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "36625e7d61cb8de3",
+          "line": 32,
+          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml"
+        }
+      ],
+      "path": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml",
+      "sha256": "810fcf8a442ee4f010772765b7b2653485c1f2ed916a21a2abc7fcda74305777"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "a6c96add92053870",
+          "line": 29,
+          "source": "qml/reusables/display/focustimer/FocusStopwatchPanel.qml"
+        },
+        {
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "9a572d1e717ce073",
+          "line": 30,
+          "source": "qml/reusables/display/focustimer/FocusStopwatchPanel.qml"
+        }
+      ],
+      "path": "qml/reusables/display/focustimer/FocusStopwatchPanel.qml",
+      "sha256": "e2fa4621ade519123415a60024d99fc05d4b0af78ee064f6e532055144c69935"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "6c2ab9a61c619272",
+          "line": 47,
+          "source": "qml/reusables/display/focustimer/FocusTimerPanel.qml"
+        },
+        {
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "79c13c65407caff7",
+          "line": 48,
+          "source": "qml/reusables/display/focustimer/FocusTimerPanel.qml"
+        }
+      ],
+      "path": "qml/reusables/display/focustimer/FocusTimerPanel.qml",
+      "sha256": "54dfb12dac397bbcbea686e220cc76798a43845673870e74d0f3f8293972c1aa"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "LEFT",
+          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Left\"; onActivated: { root.activeSegment = Math.max(0, root.activeSegment - 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.switchSound); } }",
+          "id": "9b70fb93488768dd",
+          "line": 120,
+          "source": "qml/reusables/inputs/TimeSelector.qml"
+        },
+        {
+          "chord": "RIGHT",
+          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Right\"; onActivated: { let maxSeg = root.showSeconds ? 2 : 1; root.activeSegment = Math.min(maxSeg, root.activeSegment + 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.switchSound); } }",
+          "id": "da06b503dca29ff8",
+          "line": 121,
+          "source": "qml/reusables/inputs/TimeSelector.qml"
+        },
+        {
+          "chord": "UP",
+          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Up\"; onActivated: { root.adjustSegment(1); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.tickSound); } }",
+          "id": "d18280cf8baf408b",
+          "line": 122,
+          "source": "qml/reusables/inputs/TimeSelector.qml"
+        },
+        {
+          "chord": "DOWN",
+          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Down\"; onActivated: { root.adjustSegment(-1); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.tickSound); } }",
+          "id": "47d3f7a14616f22b",
+          "line": 123,
+          "source": "qml/reusables/inputs/TimeSelector.qml"
+        }
+      ],
+      "path": "qml/reusables/inputs/TimeSelector.qml",
+      "sha256": "ba993d46ccc42cfc341359784060fade4043a8a394596c6467d45d921a094a83"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "8ec11ff7d255f401",
+          "line": 114,
+          "source": "qml/singletons/system/Runtime.qml",
+          "target": "python"
+        }
+      ],
+      "path": "qml/singletons/system/Runtime.qml",
+      "sha256": "f332ae13572e15defa3836c1dc915bb564f49c5ea1fae0864f0e28a49a6eb8ce"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "fd028dded0ec8918",
+          "line": 230,
+          "source": "qml/singletons/widgetcontrols/OsdController.qml",
+          "target": "python-osd"
+        }
+      ],
+      "path": "qml/singletons/widgetcontrols/OsdController.qml",
+      "sha256": "5218386df9533e84733cb44f620c5fba75f8d71de480b421fd4c0d925b012fa5"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "7bee7dbc8c3c63cd",
+          "line": 24,
+          "source": "src/quickshell/Main.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "8a6d93e0fd8e9726",
+          "line": 25,
+          "source": "src/quickshell/Main.qml"
+        },
+        {
+          "chord": "FOR",
+          "definition": "for (let i = 0; i < len; i++) {",
+          "id": "fddf6f13280c10ee",
+          "line": 37,
+          "source": "src/quickshell/Main.qml"
+        },
+        {
+          "chord": "T.RX",
+          "definition": "t.rx > masterWindow.width + 50 || t.ry > masterWindow.height + 50) {",
+          "id": "891d8dab7e7be927",
+          "line": 519,
+          "source": "src/quickshell/Main.qml"
+        }
+      ],
+      "path": "src/quickshell/Main.qml",
+      "sha256": "128e80d402fde68c9558a79ea1ac4b34765e340c3c8f750b5e7900ee1f33acc5"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "CMD",
+          "definition": "cmd += \"xargs -0 -r fc-scan -f '%{family[0]}\\\\t%{style[0]}\\\\t%{file}\\\\n' 2>/dev/null | \";",
+          "id": "3b54d8669d67b7ac",
+          "line": 137,
+          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
+        },
+        {
+          "chord": "CMD",
+          "definition": "cmd += \"awk -F'\\\\t' '{ fam=$1; stl=$2; f=$3; if (fam==\\\"\\\") { n=split(f,a,\\\"/\\\"); fam=a[n]; sub(/\\\\.[^.]*$/,\\\"\\\",fam) } if (stl!=\\\"\\\" && stl!=\\\"Regular\\\") print fam \\\" \\\" stl \\\"|\\\" f; else print fam \\\"|\\\" f }' \";",
+          "id": "fb318c8dee5b6e0a",
+          "line": 138,
+          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
+        },
+        {
+          "chord": "FOR",
+          "definition": "for (let i = 0; i < lines.length; i++) {",
+          "id": "6caf27dfeadeccf4",
+          "line": 155,
+          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
+        },
+        {
+          "chord": "FOR",
+          "definition": "for (let i = 0; i < names.length; i++) {",
+          "id": "b2deefc1cdc9decd",
+          "line": 309,
+          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
+        },
+        {
+          "chord": "FOR",
+          "definition": "for (let i = 0; i < n; i++) {",
+          "id": "bffd7a29c942a606",
+          "line": 328,
+          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
+        }
+      ],
+      "path": "src/quickshell/singletons/theme/ThemeBackend.qml",
+      "sha256": "bfe2c41219ca4356b7a2b9a73bc65ca4e46c05def720b8bce34f7a5fd10aa024"
+    },
+    {
+      "inventory": [
+        {
           "chord": "SUPER+MOUSE:272",
           "definition": "hl.bind(mainMod .. \" + mouse:272\", hl.dsp.window.drag(), { mouse = true })",
           "id": "685b5e719adffd91",
@@ -5514,8 +5765,8 @@
         },
         {
           "chord": "SUPER+A",
-          "definition": "hl.bind(mainMod .. \" + A\", hl.dsp.exec_cmd(\"serpantinum msg toggle autohide\"))",
-          "id": "1bc232c9fb2ef26e",
+          "definition": "hl.bind(mainMod .. \" + A\", hl.dsp.exec_cmd(\"serpantinum msg bar autohide\"))",
+          "id": "f8a6e2d1971544d2",
           "line": 62,
           "source": "compositors/hyprland/config/keybinds.lua"
         },
@@ -5535,7 +5786,7 @@
         }
       ],
       "path": "compositors/hyprland/config/keybinds.lua",
-      "sha256": "5259449b5b184a2f9ee3aca61ff85b8975a085c7ffe5ad5dc0bf9a3f4fca5fc4"
+      "sha256": "23948844fdbb19c8c1d5f4dce5695c01b02bccbb0d023156320582f34f2c02fe"
     },
     {
       "inventory": [
@@ -5765,8 +6016,8 @@
         },
         {
           "chord": "SUPER+A",
-          "definition": "bind=SUPER,A,spawn,serpantinum msg toggle autohide",
-          "id": "a7189621aed31ae5",
+          "definition": "bind=SUPER,A,spawn,serpantinum msg bar autohide",
+          "id": "354ebbd903950c95",
           "line": 38,
           "source": "compositors/mango/config/keybinds.conf"
         },
@@ -5996,7 +6247,7 @@
         }
       ],
       "path": "compositors/mango/config/keybinds.conf",
-      "sha256": "3d49400722a99853a0fe89bd04a76d5d5856344b95d324dee215b39cac4ae349"
+      "sha256": "037c60c88e00b355bfd4e15b21efd9cea7e3734e832b400a34e768a700a94146"
     },
     {
       "inventory": [
@@ -6240,8 +6491,8 @@
         },
         {
           "chord": "SUPER+A",
-          "definition": "Mod+A { spawn \"serpantinum\" \"msg\" \"toggle\" \"autohide\"; }",
-          "id": "e264014de6b7c10f",
+          "definition": "Mod+A { spawn \"serpantinum\" \"msg\" \"bar\" \"autohide\"; }",
+          "id": "db6d233537eb9013",
           "line": 41,
           "source": "compositors/niri/config/keybinds.kdl"
         },
@@ -6471,7 +6722,7 @@
         }
       ],
       "path": "compositors/niri/config/keybinds.kdl",
-      "sha256": "dc94bd133495cf191812a7ded92601e2a70d47fb0db1227bbba7c0db9d2cb8bc"
+      "sha256": "6f7bf7c24110477ec54729b63f96cdd8af5489764cc53b03b5bb1aa4d7abb7f1"
     },
     {
       "inventory": [
@@ -6708,8 +6959,8 @@
         },
         {
           "chord": "",
-          "definition": "bindsym $mod+A exec serpantinum msg toggle autohide",
-          "id": "9a66fd4a8e219fed",
+          "definition": "bindsym $mod+A exec serpantinum msg bar autohide",
+          "id": "001fe45994f27caf",
           "line": 39,
           "source": "compositors/sway/configDir/keybinds"
         },
@@ -6939,649 +7190,62 @@
         }
       ],
       "path": "compositors/sway/configDir/keybinds",
-      "sha256": "54bfe58811ed599a590da86b8b8fd4811f86202312a2e42f3a0fa352f80794b6"
+      "sha256": "629b948a83e6769dead330bfbd47f3ef130ab73a9d7e57ae8db1892e69bbddfe"
     },
     {
       "inventory": [
         {
           "chord": "",
           "definition": "Shortcut {",
-          "id": "779f387d381a1e22",
-          "line": 35,
-          "source": "qml/calendar/CalendarPopup.qml"
-        },
-        {
-          "chord": "LEFT",
-          "definition": "sequence: \"Left\"",
-          "id": "d7fc32f80dbe6bde",
-          "line": 36,
-          "source": "qml/calendar/CalendarPopup.qml"
-        },
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "23655131fac68ff4",
-          "line": 47,
-          "source": "qml/calendar/CalendarPopup.qml"
-        },
-        {
-          "chord": "RIGHT",
-          "definition": "sequence: \"Right\"",
-          "id": "35a31f4b6421368c",
-          "line": 48,
-          "source": "qml/calendar/CalendarPopup.qml"
-        }
-      ],
-      "path": "qml/calendar/CalendarPopup.qml",
-      "sha256": "8f8e1177a4c4b350d1f85b3640a6a64af83000c06ceb0d3f26c1a2ce89f0d0ea"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "15841198c725c84b",
-          "line": 59,
-          "source": "qml/polkit/PythonPolkit.qml"
+          "id": "c7a3ecdf69987fe3",
+          "line": 102,
+          "source": "src/quickshell/ShellOverlayWindow.qml"
         },
         {
           "chord": "ESCAPE",
           "definition": "sequence: \"Escape\"",
-          "id": "802981354c841869",
-          "line": 60,
-          "source": "qml/polkit/PythonPolkit.qml"
+          "id": "769f29728c077ae2",
+          "line": 103,
+          "source": "src/quickshell/ShellOverlayWindow.qml"
         }
       ],
-      "path": "qml/polkit/PythonPolkit.qml",
-      "sha256": "ca8e31650eceb40980189c0b0b0d99d168164c7d0928f96247ec88ee3b9f06ef"
+      "path": "src/quickshell/ShellOverlayWindow.qml",
+      "sha256": "d7430c375948ddae39a72a4c2d30c4befb78810b18dc153b0e55363ad7e26eb1"
     },
     {
-      "inventory": [
-        {
-          "chord": "RETURN",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }",
-          "id": "86642e515458d125",
-          "line": 31,
-          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml"
-        },
-        {
-          "chord": "ENTER",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }",
-          "id": "36625e7d61cb8de3",
-          "line": 32,
-          "source": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml"
-        }
-      ],
-      "path": "qml/reusables/display/focustimer/FocusPomodoroPanel.qml",
-      "sha256": "810fcf8a442ee4f010772765b7b2653485c1f2ed916a21a2abc7fcda74305777"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "RETURN",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }",
-          "id": "a6c96add92053870",
-          "line": 29,
-          "source": "qml/reusables/display/focustimer/FocusStopwatchPanel.qml"
-        },
-        {
-          "chord": "ENTER",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }",
-          "id": "9a572d1e717ce073",
-          "line": 30,
-          "source": "qml/reusables/display/focustimer/FocusStopwatchPanel.qml"
-        }
-      ],
-      "path": "qml/reusables/display/focustimer/FocusStopwatchPanel.qml",
-      "sha256": "e2fa4621ade519123415a60024d99fc05d4b0af78ee064f6e532055144c69935"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "RETURN",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Return\"; onActivated: root.toggle() }",
-          "id": "6c2ab9a61c619272",
-          "line": 47,
-          "source": "qml/reusables/display/focustimer/FocusTimerPanel.qml"
-        },
-        {
-          "chord": "ENTER",
-          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Enter\"; onActivated: root.toggle() }",
-          "id": "79c13c65407caff7",
-          "line": 48,
-          "source": "qml/reusables/display/focustimer/FocusTimerPanel.qml"
-        }
-      ],
-      "path": "qml/reusables/display/focustimer/FocusTimerPanel.qml",
-      "sha256": "54dfb12dac397bbcbea686e220cc76798a43845673870e74d0f3f8293972c1aa"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "LEFT",
-          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Left\"; onActivated: { root.activeSegment = Math.max(0, root.activeSegment - 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.switchSound); } }",
-          "id": "9b70fb93488768dd",
-          "line": 120,
-          "source": "qml/reusables/inputs/TimeSelector.qml"
-        },
-        {
-          "chord": "RIGHT",
-          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Right\"; onActivated: { let maxSeg = root.showSeconds ? 2 : 1; root.activeSegment = Math.min(maxSeg, root.activeSegment + 1); root.segmentChanged(root.activeSegment); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.switchSound); } }",
-          "id": "da06b503dca29ff8",
-          "line": 121,
-          "source": "qml/reusables/inputs/TimeSelector.qml"
-        },
-        {
-          "chord": "UP",
-          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Up\"; onActivated: { root.adjustSegment(1); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.tickSound); } }",
-          "id": "d18280cf8baf408b",
-          "line": 122,
-          "source": "qml/reusables/inputs/TimeSelector.qml"
-        },
-        {
-          "chord": "DOWN",
-          "definition": "Shortcut { enabled: root.enabled && root.isActive && !root.isEditing; sequence: \"Down\"; onActivated: { root.adjustSegment(-1); root.pulseActiveSegment(); if (typeof Sounds !== \"undefined\") Sounds.playSfx(root.tickSound); } }",
-          "id": "47d3f7a14616f22b",
-          "line": 123,
-          "source": "qml/reusables/inputs/TimeSelector.qml"
-        }
-      ],
-      "path": "qml/reusables/inputs/TimeSelector.qml",
-      "sha256": "ba993d46ccc42cfc341359784060fade4043a8a394596c6467d45d921a094a83"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "IpcHandler {",
-          "id": "8ec11ff7d255f401",
-          "line": 114,
-          "source": "qml/singletons/system/Runtime.qml",
-          "target": "python"
-        }
-      ],
-      "path": "qml/singletons/system/Runtime.qml",
-      "sha256": "f332ae13572e15defa3836c1dc915bb564f49c5ea1fae0864f0e28a49a6eb8ce"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "IpcHandler {",
-          "id": "fd028dded0ec8918",
-          "line": 230,
-          "source": "qml/singletons/widgetcontrols/OsdController.qml",
-          "target": "python-osd"
-        }
-      ],
-      "path": "qml/singletons/widgetcontrols/OsdController.qml",
-      "sha256": "5218386df9533e84733cb44f620c5fba75f8d71de480b421fd4c0d925b012fa5"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "7bee7dbc8c3c63cd",
-          "line": 24,
-          "source": "src/quickshell/Main.qml"
-        },
-        {
-          "chord": "ESCAPE",
-          "definition": "sequence: \"Escape\"",
-          "id": "8a6d93e0fd8e9726",
-          "line": 25,
-          "source": "src/quickshell/Main.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < len; i++) {",
-          "id": "fddf6f13280c10ee",
-          "line": 37,
-          "source": "src/quickshell/Main.qml"
-        },
-        {
-          "chord": "T.RX",
-          "definition": "t.rx > masterWindow.width + 50 || t.ry > masterWindow.height + 50) {",
-          "id": "891d8dab7e7be927",
-          "line": 519,
-          "source": "src/quickshell/Main.qml"
-        }
-      ],
-      "path": "src/quickshell/Main.qml",
-      "sha256": "128e80d402fde68c9558a79ea1ac4b34765e340c3c8f750b5e7900ee1f33acc5"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "9c989a3e3028198e",
-          "line": 90,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < arr[i].length; j++) {",
-          "id": "bef204483e8d2e66",
-          "line": 93,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < order.length; i++) {",
-          "id": "0fab7c00c1f5ecab",
-          "line": 114,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < order.length; i++) {",
-          "id": "5d911bf11b9a24e2",
-          "line": 118,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "30e00ad223626a00",
-          "line": 128,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < all.length; i++) {",
-          "id": "d18d1fd3e2ef7e2e",
-          "line": 170,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < all[i].length; j++) {",
-          "id": "6e29d183dea38acc",
-          "line": 171,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "cb3ec32ff804c9ba",
-          "line": 221,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < groupBgRepeater.count; i++) {",
-          "id": "ffafe4c83953e13c",
-          "line": 235,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let a = 0; a < allArrs.length; a++) {",
-          "id": "e900addedc3d0c69",
-          "line": 245,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < allArrs[a].length; i++) {",
-          "id": "98343da1b5f5d1d5",
-          "line": 246,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let k = 0; k < allArrs[a][i].length; k++) {",
-          "id": "10d30ad85a13636d",
-          "line": 248,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "bbcf96fe6e4ab616",
-          "line": 302,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < arr[i].length; j++) {",
-          "id": "3b06e5538d3aa70a",
-          "line": 306,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < fArr.length; i++) {",
-          "id": "10440ad697867a24",
-          "line": 412,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "298028e988a71154",
-          "line": 427,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let k = 0; k < item.length; k++) {",
-          "id": "dfb71c23f32b59d1",
-          "line": 431,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < item.length; j++) {",
-          "id": "74cf6417056b54d9",
-          "line": 436,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < groupIds.length; i++) {",
-          "id": "a6c00ea80df20053",
-          "line": 709,
-          "source": "src/quickshell/bar/SideBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < pills.length; i++) {",
-          "id": "c510b38f88b612c1",
-          "line": 831,
-          "source": "src/quickshell/bar/SideBar.qml"
-        }
-      ],
-      "path": "src/quickshell/bar/SideBar.qml",
-      "sha256": "a4d77d3ed2bbe2ba22e53e88f6f19543f1d8d2e8ec0f4e728c225295fbe778e4"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "b73c52ab9a5605ce",
-          "line": 90,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < arr[i].length; j++) {",
-          "id": "d8e6cebd3a046990",
-          "line": 93,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < order.length; i++) {",
-          "id": "acaa6e8b78830137",
-          "line": 114,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < order.length; i++) {",
-          "id": "e0db5731b53d8379",
-          "line": 118,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "f06e9a269f103088",
-          "line": 128,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < all.length; i++) {",
-          "id": "09105cf13c9f3ac5",
-          "line": 175,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < all[i].length; j++) {",
-          "id": "edb43fb3e5886de6",
-          "line": 176,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "f03ce3de3401001e",
-          "line": 227,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < groupBgRepeater.count; i++) {",
-          "id": "e092f4bdba59ec10",
-          "line": 241,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let a = 0; a < allArrs.length; a++) {",
-          "id": "be1b7ebac6739196",
-          "line": 251,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < allArrs[a].length; i++) {",
-          "id": "2379ed991655b28a",
-          "line": 252,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let k = 0; k < allArrs[a][i].length; k++) {",
-          "id": "93c869c12f87fe32",
-          "line": 254,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "0075268aeb5af202",
-          "line": 308,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < arr[i].length; j++) {",
-          "id": "b76fc1bdf0a3e1fd",
-          "line": 312,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < fArr.length; i++) {",
-          "id": "9ed724b7898f646d",
-          "line": 445,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "4f3f05a3e7f28d6c",
-          "line": 460,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let k = 0; k < item.length; k++) {",
-          "id": "ed31a6faabf28056",
-          "line": 464,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < item.length; j++) {",
-          "id": "9bba97a905b95a47",
-          "line": 469,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < groupIds.length; i++) {",
-          "id": "4f0c2e65571b5c6d",
-          "line": 752,
-          "source": "src/quickshell/bar/TopBar.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < pills.length; i++) {",
-          "id": "86d174bea7c85e37",
-          "line": 858,
-          "source": "src/quickshell/bar/TopBar.qml"
-        }
-      ],
-      "path": "src/quickshell/bar/TopBar.qml",
-      "sha256": "74ddbcbcce95cd41250fc7be051a74ef2499bfe8ac594666212badef14d6b71c"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < count; i++) {",
-          "id": "80bd1ed01976f47c",
-          "line": 124,
-          "source": "src/quickshell/bar/faces/bt/BtFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < devList.length; i++) {",
-          "id": "9ee8bbcbb41f69c2",
-          "line": 148,
-          "source": "src/quickshell/bar/faces/bt/BtFace.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/bar/faces/bt/BtFace.qml",
-      "sha256": "132a0b7b67af18635700da1532503061bcbee312dc21ae13f812f90c4fe356df"
+      "sha256": "2394e0c7db558018940d1adffb00ee904b4c2b971edb61c5c6d0f93fd65f94d6"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < vals.length; i++) {",
-          "id": "88003eda436cbd0f",
-          "line": 72,
-          "source": "src/quickshell/bar/faces/media/MediaFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < playerList.length; i++) {",
-          "id": "a8fef1e8270f424f",
-          "line": 82,
-          "source": "src/quickshell/bar/faces/media/MediaFace.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/bar/faces/media/MediaFace.qml",
-      "sha256": "8def9ab3f60427a2d2d09cafde00aecab55314cc63206ccaca363a28abbe2500"
+      "sha256": "79dcb39793876c33daff39b3fe71e21ef904a79d4111c693360f18081d28cd2a"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < parts.length; i++) {",
-          "id": "9291d0e2c7fd12ce",
-          "line": 236,
-          "source": "src/quickshell/bar/faces/timedate/BadgeFace.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/bar/faces/timedate/BadgeFace.qml",
-      "sha256": "5b43b6cdad8c7ea7f0e8846759503146d73e51d7307d76f4acc44c2af1e105bc"
+      "sha256": "3db80562941b79a1ce9cf0afd52ed06d4e8d4971e79198c539722c8f1ff2fbee"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < count; i++) {",
-          "id": "215b733fdf38ed6a",
-          "line": 139,
-          "source": "src/quickshell/bar/faces/wifi/WifiFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < count; i++) {",
-          "id": "9cc14a14a7df448b",
-          "line": 161,
-          "source": "src/quickshell/bar/faces/wifi/WifiFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < netList.length; i++) {",
-          "id": "95696baeda684c7a",
-          "line": 194,
-          "source": "src/quickshell/bar/faces/wifi/WifiFace.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/bar/faces/wifi/WifiFace.qml",
-      "sha256": "231f2790f35bb29b7afeda14e5d9be1e391c3e77cd337eb5166446b2f0cd1a15"
+      "sha256": "3b95507f0f1082577410cc02da8bf48ca3ee61045136fc6dd15132325a9ac14e"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < widget.workspaceCount; i++) {",
-          "id": "5d1180c0d1b45487",
-          "line": 37,
-          "source": "src/quickshell/bar/faces/workspaces/NumbersFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < shown.length; i++) {",
-          "id": "8d82b1815190729f",
-          "line": 89,
-          "source": "src/quickshell/bar/faces/workspaces/NumbersFace.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/bar/faces/workspaces/NumbersFace.qml",
-      "sha256": "ee98791d53d000dbf82da5938ee091a5c2254852100f671e18f5ecf8262787db"
+      "sha256": "9051b50d8bf6efd5624d2efe0ddbec6790dfca2e0baafc90030981c902e71a74"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < index; i++) {",
-          "id": "1a996053a6a63ec3",
-          "line": 55,
-          "source": "src/quickshell/bar/faces/workspaces/PillsFace.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/bar/faces/workspaces/PillsFace.qml",
-      "sha256": "180306d792d0f3ad98fdd4b08592de0dd2704f278a240f7f192ac1b884abb9a4"
+      "sha256": "105e2408794cb3626fc086c7c438e233cec5447d98a26e0bfe815189cdd57dff"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < obj.children.length; i++) {",
-          "id": "4b5b33384ba424c1",
-          "line": 137,
-          "source": "src/quickshell/bar/faces/workspaces/WorkspacesFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < obj.data.length; j++) {",
-          "id": "b5b6cf60e405155c",
-          "line": 143,
-          "source": "src/quickshell/bar/faces/workspaces/WorkspacesFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < wsList.length; i++) {",
-          "id": "3460902a0bc8afa8",
-          "line": 261,
-          "source": "src/quickshell/bar/faces/workspaces/WorkspacesFace.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/bar/faces/workspaces/WorkspacesFace.qml",
-      "sha256": "2a3fd3c9fbd6fd8a003e5d61c72f9dd329b55b94905114c2be1073b3745affbe"
+      "sha256": "d117f82d91bf0c37404accf8491a6066f4bbac645a43484d393e476d1591537a"
     },
     {
       "inventory": [
@@ -7589,187 +7253,60 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "d54d61684d71de36",
-          "line": 34,
+          "line": 31,
           "source": "src/quickshell/calendar/CalendarPopup.qml"
         },
         {
           "chord": "LEFT",
           "definition": "sequence: \"Left\"",
           "id": "b18d1aab6fe35ae8",
-          "line": 35,
+          "line": 32,
           "source": "src/quickshell/calendar/CalendarPopup.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "23eee9c4174ecc9e",
-          "line": 46,
+          "line": 43,
           "source": "src/quickshell/calendar/CalendarPopup.qml"
         },
         {
           "chord": "RIGHT",
           "definition": "sequence: \"Right\"",
           "id": "a4948891ed4759b3",
-          "line": 47,
-          "source": "src/quickshell/calendar/CalendarPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < hrArr.length; i++) {",
-          "id": "3fcb54de02f07819",
-          "line": 351,
-          "source": "src/quickshell/calendar/CalendarPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 1; i <= daysInMonth; i++) {",
-          "id": "ed6cbe264eef4945",
-          "line": 437,
-          "source": "src/quickshell/calendar/CalendarPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 1; i <= remaining; i++) {",
-          "id": "16e52711200d8575",
-          "line": 441,
+          "line": 44,
           "source": "src/quickshell/calendar/CalendarPopup.qml"
         }
       ],
       "path": "src/quickshell/calendar/CalendarPopup.qml",
-      "sha256": "7fb225eaaa1600d7f36d2e819a651cbefe7816d2cedf3a27453e89c11fccb8c3"
+      "sha256": "77b024a1814a175dd1ce3c1968a438f3f92e5dcaba89029234735cceb5cd0934"
     },
     {
-      "inventory": [
-        {
-          "chord": "IF",
-          "definition": "if (targetPos.y < viewTop || targetPos.y + dockAppsCard.height > viewBottom) {",
-          "id": "a343dce8992dc6c5",
-          "line": 258,
-          "source": "src/quickshell/guide/DockTab.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/guide/DockTab.qml",
-      "sha256": "fbcc0c105b9b55f1df2717896a096a25a6a848553712331be9c5a3f428516e35"
+      "sha256": "0213b7c5f8a2a53f0eea01a23bacf1a3e6c0d5e6dfb3ed9cd4902008889fdff5"
     },
     {
       "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabsModel.length; i++) {",
-          "id": "c8bcfdfeb8227391",
-          "line": 53,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tab && i < tabsModel.length; i++) {",
-          "id": "1af7482c25505ba7",
-          "line": 62,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabsModel.length; i++) {",
-          "id": "055feffa5271bae7",
-          "line": 104,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabsModel.length; i++) {",
-          "id": "3fee21f47388da97",
-          "line": 121,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabsModel.length; i++) {",
-          "id": "333dcdb6af8669a0",
-          "line": 145,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabsModel.length; i++) {",
-          "id": "aa2ef532922d749a",
-          "line": 167,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < items.length; i++) {",
-          "id": "cb426beb16d70fad",
-          "line": 272,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < searchIndex.length; i++) {",
-          "id": "286f5ff6f72bfd22",
-          "line": 346,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < results.length; i++) {",
-          "id": "4cac3d54ce6aa810",
-          "line": 366,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < groups.length; i++) {",
-          "id": "e89baf624c45bf4b",
-          "line": 429,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let d = 0; d < tg.directItems.length; d++) {",
-          "id": "8c5abd269acd231c",
-          "line": 432,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let s = 0; s < tg.subgroups.length; s++) {",
-          "id": "49329cdd5260de4e",
-          "line": 437,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let k = 0; k < sg.items.length; k++) {",
-          "id": "0669b10e015114d0",
-          "line": 440,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (y < p.contentY + margin) {",
-          "id": "0de6534bc5a81277",
-          "line": 754,
-          "source": "src/quickshell/guide/GuidePopup.qml"
-        },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "30defca3e1cc3295",
-          "line": 903,
+          "line": 1099,
           "source": "src/quickshell/guide/GuidePopup.qml"
         },
         {
           "chord": "CTRL+K",
           "definition": "sequences: [StandardKey.Find, \"Ctrl+K\"]",
           "id": "6d136c5062389a25",
-          "line": 904,
+          "line": 1100,
           "source": "src/quickshell/guide/GuidePopup.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "da8ff02059d6a7b6",
-          "line": 908,
+          "line": 1104,
           "source": "src/quickshell/guide/GuidePopup.qml"
         },
         {
@@ -7780,14 +7317,14 @@
           ],
           "definition": "sequences: [\"Ctrl+PgDown\", \"Ctrl+Tab\"]",
           "id": "54b54a97c452f7fb",
-          "line": 909,
+          "line": 1105,
           "source": "src/quickshell/guide/GuidePopup.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "33833b0fa6bfd0c4",
-          "line": 913,
+          "line": 1109,
           "source": "src/quickshell/guide/GuidePopup.qml"
         },
         {
@@ -7798,507 +7335,100 @@
           ],
           "definition": "sequences: [\"Ctrl+PgUp\", \"Ctrl+Shift+Tab\"]",
           "id": "0760cdb64106e57f",
-          "line": 914,
+          "line": 1110,
           "source": "src/quickshell/guide/GuidePopup.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "4743fce7964e9f94",
-          "line": 918,
+          "line": 1114,
           "source": "src/quickshell/guide/GuidePopup.qml"
         },
         {
           "chord": "CTRL+Q",
           "definition": "sequences: [StandardKey.Close, \"Ctrl+Q\"]",
           "id": "152a6f5fda1f20d9",
-          "line": 919,
+          "line": 1115,
           "source": "src/quickshell/guide/GuidePopup.qml"
         }
       ],
       "path": "src/quickshell/guide/GuidePopup.qml",
-      "sha256": "6d364ac80da5c58336c1f910b91edb128f297a5bbed3cfab2c8d2ac4636b8688"
+      "sha256": "a198c24b48d244edaaa9710bab7915aec5174a516d1fd209d010ec21c0da8ffe"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < m.count; i++) {",
-          "id": "e750912d624167fa",
-          "line": 85,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < colors.length; i++) {",
-          "id": "fffe08f4ca5d8d53",
-          "line": 122,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < palette.length; i++) {",
-          "id": "0b07bbacb688e28f",
-          "line": 138,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < gId.length; i++) {",
-          "id": "bd0031656bb38562",
-          "line": 162,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < arr.length; i++) {",
-          "id": "69775fa941fc0778",
-          "line": 258,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var j = 0; j < arr[i].length; j++) {",
-          "id": "4d0427f157129692",
-          "line": 261,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < order.length; i++) {",
-          "id": "91afe678a84b443f",
-          "line": 284,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < order.length; i++) {",
-          "id": "799f1f70e25a54c1",
-          "line": 287,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "db1c85be82853014",
-          "line": 297,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < arr.length; i++) {",
-          "id": "b4556983de55b534",
-          "line": 320,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var j = 0; j < arr[i].length; j++) {",
-          "id": "1897880f56ef94c8",
-          "line": 324,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < allKeys.length; i++) {",
-          "id": "ab2494c3a89dd8b7",
-          "line": 347,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < model.count; i++) {",
-          "id": "b9adcdbf6c26fedd",
-          "line": 365,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let m = 0; m < models.length; m++) {",
-          "id": "d584b751d8622676",
-          "line": 423,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < model.count; i++) {",
-          "id": "6e1647b5fe3e99d3",
-          "line": 425,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < model.count; i++) {",
-          "id": "07a8380173131ea9",
-          "line": 443,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < m.count; i++) {",
-          "id": "39bf59e6d090ed90",
-          "line": 471,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (i = 0; i < mList.length; i++) {",
-          "id": "ee1360926620e7c3",
-          "line": 485,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (j = 0; j < m.count; j++) {",
-          "id": "7e5ad7026a5622be",
-          "line": 487,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (i = 0; i < mList.length; i++) {",
-          "id": "884c8ad9412dcc4e",
-          "line": 496,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (j = 0; j < m.count; j++) {",
-          "id": "7417ae35ecf66da1",
-          "line": 498,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < m.count; i++) {",
-          "id": "934f40726b912e54",
-          "line": 523,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < m.count; i++) {",
-          "id": "0762e5ac5a47fd2a",
-          "line": 554,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < sModel.count; i++) {",
-          "id": "9230160d772216e5",
-          "line": 584,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < flow.children.length; i++) {",
-          "id": "9abe29a8c8ebf247",
-          "line": 648,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < flow.children.length; i++) {",
-          "id": "c2ca51ca462609e1",
-          "line": 664,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (Math.abs(my - centerY) < child.height / 2 + flow.spacing / 2) {",
-          "id": "4595d61aca15e8d6",
-          "line": 675,
-          "source": "src/quickshell/guide/bar/general/BarGeneralState.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/guide/bar/general/BarGeneralState.qml",
-      "sha256": "e28a4f2979e9ce4b457717ecd51cad5ef1f353f0170d3bf76894c73d6c532e2f"
+      "sha256": "c0547d6c79d25ca63c316cf407513744a6a5e2030f0738940ef41305fbdb1398"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < allStats.length; i++) {",
-          "id": "bfe25d075d17cdbd",
-          "line": 520,
-          "source": "src/quickshell/guide/bar/modules/BarModulesSettings.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/guide/bar/modules/BarModulesSettings.qml",
-      "sha256": "b35a5b574e82f49ef30576e86ba75bd3f9cdc8019aa3249b5e897ec88373d558"
+      "sha256": "972a1b7ab69e4b3f076718de047bed8216d3a3d6348b3ef9551f24e66bbf0c94"
     },
     {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "b038757a76669827",
-          "line": 67,
-          "source": "src/quickshell/guide/general/LocationInfo.qml"
-        },
-        {
-          "chord": "ESCAPE",
-          "definition": "sequence: \"Escape\"",
-          "id": "022fa9fd89ce55b8",
-          "line": 68,
-          "source": "src/quickshell/guide/general/LocationInfo.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/guide/general/LocationInfo.qml",
-      "sha256": "27ab9f1f65823e4d505bdd5bf4f693e3231091ad2b38ace726f0d286cc899760"
+      "sha256": "2186fefb7a17355641620b047f261f389d13364c1876fb20bf577114d72066fa"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < section.tab.soundList.length; i++) {",
-          "id": "6c0b8b7e8b4392b1",
-          "line": 76,
-          "source": "src/quickshell/guide/notifications/NotificationsSoundSection.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/guide/notifications/NotificationsSoundSection.qml",
-      "sha256": "9b88db2c4443c9e468efa305cf79bd288f066b8b80163a78daa2394fae5e78d8"
+      "sha256": "d16234e6c7d79ba7fe6c7942327efac18bc8b5dc22cdba6ad31108b088201b50"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < soundList.length; i++) {",
-          "id": "00be73b109971c77",
-          "line": 133,
-          "source": "src/quickshell/guide/notifications/NotificationsTab.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < list.length; i++) {",
-          "id": "afbf8fb57c08f355",
-          "line": 243,
-          "source": "src/quickshell/guide/notifications/NotificationsTab.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/guide/notifications/NotificationsTab.qml",
-      "sha256": "faaa2b1754655f94dbe389e8abab59bb53adff75776c7f3b775dbee2378e3042"
+      "sha256": "1d9d4b0c3ff4ccf3b5e72a0a5793c2b7557d622853767a422264743c65e262ca"
     },
     {
       "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < 7; i++) {",
-          "id": "b8f952e61bf615f1",
-          "line": 208,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < 24; j++) {",
-          "id": "3975f61aa8e383d7",
-          "line": 210,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let h = 0; h < 23; h++) {",
-          "id": "ea82deb2ee4e3ef2",
-          "line": 219,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let h = 0; h < 24; h++) {",
-          "id": "af426035eff9102f",
-          "line": 255,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabRoot.topApps.length; i++) {",
-          "id": "d9e973bdb0dd97b0",
-          "line": 379,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabRoot.weekAppsData.length; i++) {",
-          "id": "deb6ea0d1a6e2ed0",
-          "line": 398,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabRoot.weekData.length; i++) {",
-          "id": "a6fc470a9d88d1a2",
-          "line": 418,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabRoot.weekData.length; i++) {",
-          "id": "72edb5b1d5a53acc",
-          "line": 423,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabRoot.monthData.length; i++) {",
-          "id": "40d0dfc6f3b32f03",
-          "line": 439,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < tabRoot.monthData.length; i++) {",
-          "id": "81fc335dfe453011",
-          "line": 444,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < allKnownApps.length; i++) {",
-          "id": "c3c3b20252eace15",
-          "line": 517,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < entries.length; i++) {",
-          "id": "46cd2a264002b2ae",
-          "line": 523,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < allKnownApps.length; i++) {",
-          "id": "3508a088b2134e08",
-          "line": 541,
-          "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
-        },
         {
           "chord": "LEFT",
           "definition": "Shortcut { sequence: \"Left\"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? -7 : -1) }",
           "id": "748f1a2ac178c597",
-          "line": 561,
+          "line": 618,
           "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
         },
         {
           "chord": "RIGHT",
           "definition": "Shortcut { sequence: \"Right\"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? 7 : 1) }",
           "id": "058df3a26e11f87a",
-          "line": 562,
+          "line": 619,
           "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
         },
         {
           "chord": "HOME",
           "definition": "Shortcut { sequence: \"Home\"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(-7) }",
           "id": "7bd95dbc9cf305fb",
-          "line": 563,
+          "line": 620,
           "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
         },
         {
           "chord": "END",
           "definition": "Shortcut { sequence: \"End\"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(7) }",
           "id": "1c5f705b0a326449",
-          "line": 564,
+          "line": 621,
           "source": "src/quickshell/guide/wellbeing/WellbeingState.qml"
         }
       ],
       "path": "src/quickshell/guide/wellbeing/WellbeingState.qml",
-      "sha256": "0a4f527ce8e8a4a71c179cd30c376b5870d4bef02ed503ce5095a26a96777934"
+      "sha256": "9781a9ff7b22240fded3dda1ff831124d8fcd884aeda76e047e362e9d5077d27"
     },
     {
-      "inventory": [
-        {
-          "chord": "IF",
-          "definition": "if (root.eqData && root.eqData[\"b\" + modelData.idx] !== undefined) {",
-          "id": "c297db6baf800f02",
-          "line": 100,
-          "source": "src/quickshell/media/MusicEqView.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/media/MusicEqView.qml",
-      "sha256": "1cf5733c4719fd90edb556c4c8c0ffa4bcb2d6a79f090c54a388e1a9b7aa84c7"
+      "sha256": "58a069d898efeb656e55d1d6983413bde7efb552ce560fc42b5e7a5be2245f86"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 1; i <= 10; i++) {",
-          "id": "cebb2e8ac3086068",
-          "line": 37,
-          "source": "src/quickshell/media/MusicEqualizerState.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (root.eqData[\"b\" + i] !== root.savedEqData[\"b\" + i]) {",
-          "id": "0c555f86bbf159d4",
-          "line": 38,
-          "source": "src/quickshell/media/MusicEqualizerState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var b = 1; b <= 10; b++) {",
-          "id": "18e84344a341b8eb",
-          "line": 52,
-          "source": "src/quickshell/media/MusicEqualizerState.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (root.savedEqData[\"b\" + b] !== undefined) {",
-          "id": "aeecde784f413f58",
-          "line": 53,
-          "source": "src/quickshell/media/MusicEqualizerState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < 10; i++) {",
-          "id": "77ccad1da4554d02",
-          "line": 118,
-          "source": "src/quickshell/media/MusicEqualizerState.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/media/MusicEqualizerState.qml",
-      "sha256": "63c28f950c4436366892f26c10287bbc3e8e2398f7134d0796e8090834149ca2"
+      "sha256": "949917b7178b7eaec721b40b2f64454f5d1b8e99830355616b2e12fa170d0594"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < vals.length; i++) {",
-          "id": "7cfd110108a9eef6",
-          "line": 70,
-          "source": "src/quickshell/media/MusicPlayerState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < playerList.length; i++) {",
-          "id": "db0710b340f75a36",
-          "line": 80,
-          "source": "src/quickshell/media/MusicPlayerState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < list.length; i++) {",
-          "id": "9d541d926e7d1edc",
-          "line": 93,
-          "source": "src/quickshell/media/MusicPlayerState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < list.length; i++) {",
-          "id": "642149ab35681577",
-          "line": 97,
-          "source": "src/quickshell/media/MusicPlayerState.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < playerList.length; i++) {",
-          "id": "fad9c49a4063a63d",
-          "line": 111,
-          "source": "src/quickshell/media/MusicPlayerState.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/media/MusicPlayerState.qml",
-      "sha256": "134b009924bb83357fb016bd26b0e7b4db2152ca693c7edc00ab8577d42e4b5e"
+      "sha256": "5cb524cac1390b7d313883c7b3db66d33bd810f0c70e774354400ec616331cad"
     },
     {
       "inventory": [
@@ -8306,733 +7436,248 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "aa357c53c7b75bf1",
-          "line": 64,
+          "line": 58,
           "source": "src/quickshell/media/MusicPopup.qml"
         },
         {
           "chord": "TAB",
           "definition": "sequence: \"Tab\"",
           "id": "0a2fc153a5a2af6b",
-          "line": 65,
+          "line": 59,
           "source": "src/quickshell/media/MusicPopup.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "3106e4c3721cf517",
-          "line": 73,
+          "line": 66,
           "source": "src/quickshell/media/MusicPopup.qml"
         },
         {
           "chord": "BACKTAB",
           "definition": "sequence: \"Backtab\"",
           "id": "fdb3fc5b8627fdb5",
-          "line": 74,
+          "line": 67,
           "source": "src/quickshell/media/MusicPopup.qml"
         }
       ],
       "path": "src/quickshell/media/MusicPopup.qml",
-      "sha256": "1cfe102dae16e81f52624544f1d50db9389749067c3c2d9a63c3d67f25e7e3d9"
+      "sha256": "f74ef07ec9bf7593a6ae1feb243fff534551349eb82ab092346e7503e3b3666c"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < m.count; i++) {",
-          "id": "c3c84804d9e7967e",
-          "line": 73,
-          "source": "src/quickshell/network/NetworkCardLayer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < index && i < m.count; i++) {",
-          "id": "86c90d6b3376c847",
-          "line": 84,
-          "source": "src/quickshell/network/NetworkCardLayer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < window.btConnected.length; i++) {",
-          "id": "bd63760c389fe272",
-          "line": 199,
-          "source": "src/quickshell/network/NetworkCardLayer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < devList.length; i++) {",
-          "id": "cedac76c5a07c8bd",
-          "line": 247,
-          "source": "src/quickshell/network/NetworkCardLayer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < nets.length; i++) {",
-          "id": "37d60b290d88deb9",
-          "line": 273,
-          "source": "src/quickshell/network/NetworkCardLayer.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/network/NetworkCardLayer.qml",
-      "sha256": "6332f43660133b849108c0ae8595c500d8ec28a2666f64bd18cd3a58f3471237"
+      "sha256": "ff67d54afab565b37a608744b4d81b5e8b524ceeb3b940ded2531098f59ba49c"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < availableModes.length; i++) {",
-          "id": "530cbbcad7d06fdc",
-          "line": 48,
-          "source": "src/quickshell/network/NetworkControls.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < modes.length; i++) {",
-          "id": "cb1ef44c80fc6f92",
-          "line": 59,
-          "source": "src/quickshell/network/NetworkControls.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < modes.length; i++) {",
-          "id": "f944331047dde315",
-          "line": 76,
-          "source": "src/quickshell/network/NetworkControls.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/network/NetworkControls.qml",
-      "sha256": "0450276fb4620724c8fb8f87888fd714b536781d1d6e24f22dfca29cfe31abe3"
+      "sha256": "905d4bbe992f58bfbcfac6c7ee3f17965c2691cf6a33e82fc4314b02f7050c90"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < devList.length; i++) {",
-          "id": "b1588c796f9b953b",
-          "line": 499,
-          "source": "src/quickshell/network/NetworkCoreLayer.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/network/NetworkCoreLayer.qml",
-      "sha256": "bbf1cd05ed66cbb26242bf0f32d21766c4418aeeaf34ced75c0079735616a803"
+      "sha256": "ccb8229a4467de0b0b46036b60a4258227b10c83341f3ec0f52b5f080d5ab07a"
     },
     {
       "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < count; i++) {",
-          "id": "349c8c365b53fb30",
-          "line": 51,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < count; i++) {",
-          "id": "cb71b906e69bc29f",
-          "line": 70,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < devList.length; i++) {",
-          "id": "329e2928017eaa6c",
-          "line": 242,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < devList.length; i++) {",
-          "id": "6c1b7550b3bf37ea",
-          "line": 315,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < data.length; i++) {",
-          "id": "61b390b4c5761989",
-          "line": 450,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "5da5dcf7eccbaff9",
-          "line": 475,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "ce0144a27b3a94d7",
-          "line": 544,
+          "line": 490,
           "source": "src/quickshell/network/NetworkPopup.qml"
         },
         {
           "chord": "TAB",
           "definition": "sequence: \"Tab\"",
           "id": "324df281eae1a771",
-          "line": 545,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < nets.length; i++) {",
-          "id": "b5e04b8bf1a04fda",
-          "line": 764,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < list.length && i < 5; i++) {",
-          "id": "4dfaabcad5f530f7",
-          "line": 810,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let c = 0; c < 5; c++) {",
-          "id": "2d23fb526cdf7082",
-          "line": 815,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let c = 0; c < 5; c++) { if (!found[c]) newCores[c] = null; }",
-          "id": "6198c3f8cb8112f3",
-          "line": 823,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < list.length && i < 5; i++) {",
-          "id": "2d8292020bf82d03",
-          "line": 825,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let c = 0; c < 5; c++) {",
-          "id": "7fe4dcbd35bed7ac",
-          "line": 831,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let c = 0; c < 5; c++) {",
-          "id": "9f91ca981d133a87",
-          "line": 838,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let c = 0; c < 5; c++) {",
-          "id": "37124eca4c4991fc",
-          "line": 848,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < dataArray.length; j++) {",
-          "id": "55db23264fd8d787",
-          "line": 924,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < dataArray.length && i < 30; i++) {",
-          "id": "6238b894c8793800",
-          "line": 931,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < listModel.count; j++) {",
-          "id": "23717942405a48cc",
-          "line": 935,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < wifiList.length; i++) {",
-          "id": "b89bc0172f27bcd0",
-          "line": 998,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < cList.length; i++) {",
-          "id": "0f45a5a0db54c7c6",
-          "line": 1059,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let c = 0; c < 5; c++) {",
-          "id": "29d2874f5be36a61",
-          "line": 1065,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < nets.length; i++) {",
-          "id": "af56aa05ad0a7baf",
-          "line": 1187,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < devList.length; i++) {",
-          "id": "9fd040633eba1a59",
-          "line": 1322,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < newBtConnected.length; i++) {",
-          "id": "094df6e2dcc55b15",
-          "line": 1401,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < newBtConnected.length; i++) {",
-          "id": "9425313c5a83a11e",
-          "line": 1416,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < cardLayer.repeater.count; i++) {",
-          "id": "327d92e38521b6f7",
-          "line": 1612,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var c = 0; c < coreLayer.repeater.count; c++) {",
-          "id": "d73605b22a12f944",
-          "line": 1620,
-          "source": "src/quickshell/network/NetworkPopup.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < coreLayer.repeater.count; i++) {",
-          "id": "38869b12560039a8",
-          "line": 1647,
+          "line": 491,
           "source": "src/quickshell/network/NetworkPopup.qml"
         }
       ],
       "path": "src/quickshell/network/NetworkPopup.qml",
-      "sha256": "fb288c98ab43f90616c13afcc87eef09cfd8cf542658d817920138ad5f91bde7"
+      "sha256": "962f79ac77594c9e4b2c1bb8f946b6a9df69d2574d515d99fc093b9b5fac9593"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < n.actions.length; i++) {",
-          "id": "166ed7be206f7a67",
-          "line": 332,
-          "source": "src/quickshell/notifications/Notification.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < n.actions.length; i++) {",
-          "id": "df249321a34e82df",
-          "line": 883,
-          "source": "src/quickshell/notifications/Notification.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/notifications/Notification.qml",
-      "sha256": "7a9e82055e8ddaaebacdaa73ee6e2ef8679918bd9285177515922573561bba42"
+      "sha256": "c1bc4ca56e33d0472e8bc571535ea4dc0bf8dbc10ff32f0a9350bc862903e410"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < historyModel.count; i++) {",
-          "id": "14688d91a3179c93",
-          "line": 84,
-          "source": "src/quickshell/notifications/NotificationManager.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < historyModel.count; i++) {",
-          "id": "7a1f79e027511d70",
-          "line": 102,
-          "source": "src/quickshell/notifications/NotificationManager.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < historyModel.count; i++) {",
-          "id": "160e68400cd9cec6",
-          "line": 117,
-          "source": "src/quickshell/notifications/NotificationManager.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < newOrder.length; i++) {",
-          "id": "b9f725469db29a4b",
-          "line": 178,
-          "source": "src/quickshell/notifications/NotificationManager.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < groupedHistoryModel.count; j++) {",
-          "id": "a214d3a33df276f2",
-          "line": 184,
-          "source": "src/quickshell/notifications/NotificationManager.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < historyModel.count; i++) {",
-          "id": "1c26e27e0018df4c",
-          "line": 263,
-          "source": "src/quickshell/notifications/NotificationManager.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < n.actions.length; i++) {",
-          "id": "926c93a02ba6b5b2",
-          "line": 341,
-          "source": "src/quickshell/notifications/NotificationManager.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < historyModel.count; i++) {",
-          "id": "b75a41c1600c53b2",
-          "line": 357,
-          "source": "src/quickshell/notifications/NotificationManager.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/notifications/NotificationManager.qml",
-      "sha256": "c937bf21b062405af3cfa026d213a74bc06fd9877332c35f98407fee9cff128f"
+      "sha256": "bc6d6100d8fc0ff5b29262d84aea6163a590499ca3f93b107148e8ece784ea5f"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < NotificationManager.activePopupsModel.count; i++) {",
-          "id": "c0c749b57a41e3b3",
-          "line": 21,
-          "source": "src/quickshell/notifications/NotificationPopups.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/notifications/NotificationPopups.qml",
-      "sha256": "bd34c8d7b551a42cc45c3910975235c39f1a4ea6f21b9ab8c9992ce46e603c43"
+      "sha256": "2573a5182b34aa93eb035d8ffd5a7233116bdae56d2a8451aa8bcb512229ee36"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < n.actions.length; i++) {",
-          "id": "a147eeb33dcfa743",
-          "line": 42,
-          "source": "src/quickshell/notifications/types/Screenshot.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/notifications/types/Screenshot.qml",
-      "sha256": "455493b21b530626a1472df03120d335bc1069e5e07ebb42ed8c4f4c489263b2"
+      "sha256": "d5d52d06fcd9cc9097c41f606fe827c56c9b8cc57c8e37164ba6ccc6b1f64199"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < n.actions.length; i++) {",
-          "id": "c3f33f468da6fd86",
-          "line": 20,
-          "source": "src/quickshell/notifications/types/Update.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/notifications/types/Update.qml",
-      "sha256": "8a5f15293b5a22c56fbb010203b6ea4462598ae67e79f884bc61b7c6acee236d"
+      "sha256": "9844c50388cb7ba381857510eaba3e8c216dd349ab1d5c943affcdbcf8af397f"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < vals.length; i++) {",
-          "id": "2f64903c68b37d27",
-          "line": 87,
-          "source": "src/quickshell/popouts/SideMusicPopout.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < playerList.length; i++) {",
-          "id": "bfad64f0e975062f",
-          "line": 97,
-          "source": "src/quickshell/popouts/SideMusicPopout.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < list.length; i++) {",
-          "id": "f99f9bcd77bb6361",
-          "line": 108,
-          "source": "src/quickshell/popouts/SideMusicPopout.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < list.length; i++) {",
-          "id": "e6c1a62ae238116c",
-          "line": 112,
-          "source": "src/quickshell/popouts/SideMusicPopout.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < playerList.length; i++) {",
-          "id": "ed2f8d1510bd13af",
-          "line": 126,
-          "source": "src/quickshell/popouts/SideMusicPopout.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/popouts/SideMusicPopout.qml",
-      "sha256": "666d088d512bbf8fe79fce2a883c56e6efc2ca81332a68ccf7249a543892af0b"
+      "sha256": "f96aff32ae272c2d28dc83d4e7ce45440ec1b17585cecaea8f312bcbcc864522"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < candidates.length; i++) {",
-          "id": "cbca4c8cd0839521",
-          "line": 60,
-          "source": "src/quickshell/popouts/TrayBase.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "035490def4de012b",
-          "line": 139,
-          "source": "src/quickshell/popouts/TrayBase.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < list.count; j++) {",
-          "id": "35c6ca737a51ce85",
-          "line": 147,
-          "source": "src/quickshell/popouts/TrayBase.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (rightX + w > trayMenuWindow.width - trayMenuWindow.s(8) && leftX >= trayMenuWindow.s(8)) {",
-          "id": "6ee0bc162ce71995",
-          "line": 625,
-          "source": "src/quickshell/popouts/TrayBase.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (leftX < trayMenuWindow.s(8) && rightX + w <= trayMenuWindow.width - trayMenuWindow.s(8)) {",
-          "id": "e5a1ee579826455c",
-          "line": 630,
-          "source": "src/quickshell/popouts/TrayBase.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/popouts/TrayBase.qml",
-      "sha256": "1d19c6f0c49120f2f4e0881daa61f7c5cfa1a3799b947b35ba6703606bb65b54"
+      "sha256": "0739fc0c61140e22cd7de2de89f07f40cf8cdff6f974c86d309c2e54f893ef0b"
     },
     {
       "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < floatingWidget.tabModules.length; i++) {",
-          "id": "0bbe823b5525329b",
-          "line": 503,
-          "source": "src/quickshell/quickactions/Floating.qml"
-        },
         {
           "chord": "TAB",
           "definition": "Shortcut { enabled: floatingWidget.isSidebarVisible && !floatingWidget.hasInputFocus && !floatingWidget.childIntercepts(\"Tab\"); sequence: \"Tab\"; onActivated: floatingWidget.cycleTab(1) }",
           "id": "77db678bf8c15dca",
-          "line": 551,
+          "line": 567,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "c7bf75f9097a1084",
-          "line": 552,
+          "line": 568,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "BACKTAB",
           "definition": "sequence: \"Backtab\"",
           "id": "142b3a0bdacad366",
-          "line": 554,
+          "line": 570,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "RETURN",
           "definition": "Shortcut { enabled: floatingWidget.isSidebarVisible && !floatingWidget.hasInputFocus && !floatingWidget.childIntercepts(\"Return\"); sequence: \"Return\"; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }",
           "id": "eb834c9813ee40d3",
-          "line": 558,
+          "line": 574,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "ENTER",
           "definition": "Shortcut { enabled: floatingWidget.isSidebarVisible && !floatingWidget.hasInputFocus && !floatingWidget.childIntercepts(\"Enter\"); sequence: \"Enter\"; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }",
           "id": "4fe35216d8d6b347",
-          "line": 559,
+          "line": 575,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "d902d9e7757253fc",
-          "line": 561,
+          "line": 577,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "LEFT",
           "definition": "sequence: \"Left\"",
           "id": "8cb5f272da7253f2",
-          "line": 563,
+          "line": 579,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "5d3cb79912d14ffa",
-          "line": 570,
+          "line": 586,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "RIGHT",
           "definition": "sequence: \"Right\"",
           "id": "889f3a0f0de4518e",
-          "line": 572,
+          "line": 588,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "926e3e012beb8403",
-          "line": 579,
+          "line": 595,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "UP",
           "definition": "sequence: \"Up\"",
           "id": "2452531e1ad9eec7",
-          "line": 581,
+          "line": 597,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "694b9654f426840d",
-          "line": 588,
+          "line": 604,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "DOWN",
           "definition": "sequence: \"Down\"",
           "id": "88d71aab2eb7690d",
-          "line": 590,
+          "line": 606,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "88c2437ff4134f84",
-          "line": 598,
+          "line": 614,
           "source": "src/quickshell/quickactions/Floating.qml"
         },
         {
           "chord": "ESCAPE",
           "definition": "sequence: \"Escape\"",
           "id": "9253994b0f4ebe6f",
-          "line": 600,
-          "source": "src/quickshell/quickactions/Floating.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < moduleRepeater.count; i++) {",
-          "id": "15c2ef1e26f02e9d",
-          "line": 619,
-          "source": "src/quickshell/quickactions/Floating.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < idx; i++) {",
-          "id": "23dedaf877849de0",
-          "line": 685,
+          "line": 616,
           "source": "src/quickshell/quickactions/Floating.qml"
         }
       ],
       "path": "src/quickshell/quickactions/Floating.qml",
-      "sha256": "295f5940e154d353051044fc3c74f85e1544037f55a379cfc4e2b0e391c8b048"
+      "sha256": "7eb3fffd5eaa226d2be8f76ccd5662c598cfdec6c1b0828365419f6131006448"
     },
     {
       "inventory": [
         {
-          "chord": "COMMAND:",
-          "definition": "command: [\"bash\", \"-c\", \"FILE='\" + root.getStorageDir() + \"/calculator.json'; if [ -f \\\"$FILE\\\" ]; then cat \\\"$FILE\\\"; else echo '{}'; fi\"]",
-          "id": "d117540a12620fe4",
-          "line": 139,
-          "source": "src/quickshell/quickactions/actions/Calculator.qml"
-        },
-        {
-          "chord": "COMMAND:",
-          "definition": "command: [\"bash\", \"-c\", \"FILE='\" + root.getStorageDir() + \"/rates.json'; if [ -f \\\"$FILE\\\" ]; then cat \\\"$FILE\\\"; else echo '{}'; fi\"]",
-          "id": "03c1eb6c536be1d5",
-          "line": 167,
-          "source": "src/quickshell/quickactions/actions/Calculator.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < expression.length; i++) {",
-          "id": "600b203d012b444e",
-          "line": 524,
-          "source": "src/quickshell/quickactions/actions/Calculator.qml"
-        },
-        {
-          "chord": "ELSE",
-          "definition": "else if (depth === 0 && i > 0 && \"+\u2212\u00d7\u00f7^\".indexOf(ch) !== -1) {",
-          "id": "45523f79059f35f3",
-          "line": 528,
-          "source": "src/quickshell/quickactions/actions/Calculator.qml"
-        },
-        {
           "chord": "",
           "definition": "delegate: Shortcut {",
           "id": "6553efe41184532a",
-          "line": 665,
+          "line": 669,
           "source": "src/quickshell/quickactions/actions/Calculator.qml"
         },
         {
           "chord": "",
           "definition": "sequence: modelData.seq",
           "id": "2456e4e70b19727d",
-          "line": 667,
+          "line": 671,
           "source": "src/quickshell/quickactions/actions/Calculator.qml"
         },
         {
           "chord": "RETURN",
           "definition": "Shortcut { enabled: root.shortcutsEnabled; sequence: \"Return\"; onActivated: root.handle(\"equals\") }",
           "id": "d2fc4eec42423b30",
-          "line": 672,
+          "line": 676,
           "source": "src/quickshell/quickactions/actions/Calculator.qml"
         },
         {
           "chord": "ENTER",
           "definition": "Shortcut { enabled: root.shortcutsEnabled; sequence: \"Enter\"; onActivated: root.handle(\"equals\") }",
           "id": "5d6b7078ff346491",
-          "line": 673,
+          "line": 677,
           "source": "src/quickshell/quickactions/actions/Calculator.qml"
         }
       ],
       "path": "src/quickshell/quickactions/actions/Calculator.qml",
-      "sha256": "9917e21204f276e9b2e73a04603920235572812c8eb47f7b1ccbb7ba9b39579b"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < Math.min(root.maxApps, parsed.length); i++) {",
-          "id": "0f7b2ea1dc8438be",
-          "line": 56,
-          "source": "src/quickshell/quickactions/actions/Dock.qml"
-        }
-      ],
-      "path": "src/quickshell/quickactions/actions/Dock.qml",
-      "sha256": "b44f060f77fdc708e831e109a503b6fddc476457735da83ed7bc5ae6439bfa6a"
+      "sha256": "4edfbbbb46975fd2cc0fa8d46f8380beefd141fc2604a79f60ccf8be91ec5cca"
     },
     {
       "inventory": [
@@ -9040,335 +7685,150 @@
           "chord": "CTRL+Z",
           "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Ctrl+Z\"; onActivated: root.undo() }",
           "id": "44d34b4078bfd2fd",
-          "line": 232,
+          "line": 241,
           "source": "src/quickshell/quickactions/actions/DrawAction.qml"
         },
         {
           "chord": "CTRL+SHIFT+Z",
           "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Ctrl+Shift+Z\"; onActivated: root.redo() }",
           "id": "c03c9c72cd99ab4f",
-          "line": 233,
-          "source": "src/quickshell/quickactions/actions/DrawAction.qml"
-        },
-        {
-          "chord": "SOURCE:",
-          "definition": "source: `data:image/svg+xml;utf8,<svg width='${dotSpacing}' height='${dotSpacing}' xmlns='http://www.w3.org/2000/svg'><circle cx='${dotSpacing/2}' cy='${dotSpacing/2}' r='${dotRadius}' fill='rgb(${dotC.r*255},${dotC.g*255},${dotC.b*255})' fill-opacity='0.15'/></svg>`",
-          "id": "ae952507051fcace",
-          "line": 292,
-          "source": "src/quickshell/quickactions/actions/DrawAction.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var b = 0; b < bristleCount; b++) {",
-          "id": "e489fb9939084841",
-          "line": 321,
-          "source": "src/quickshell/quickactions/actions/DrawAction.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var j = 0; j < segments.length; j++) {",
-          "id": "9309af4f00630043",
-          "line": 336,
-          "source": "src/quickshell/quickactions/actions/DrawAction.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var h = replayStart; h <= root.historyStep; h++) {",
-          "id": "25a40ea3ecfa7234",
-          "line": 378,
-          "source": "src/quickshell/quickactions/actions/DrawAction.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var k = 0; k < action.segments.length; k++) {",
-          "id": "e447e28396bd5d25",
-          "line": 398,
-          "source": "src/quickshell/quickactions/actions/DrawAction.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < _queue.length; i++) {",
-          "id": "36e62deb58d70b89",
-          "line": 416,
+          "line": 242,
           "source": "src/quickshell/quickactions/actions/DrawAction.qml"
         }
       ],
       "path": "src/quickshell/quickactions/actions/DrawAction.qml",
-      "sha256": "afdad638a1625eae0eb59348de90b720109eb18fcb079d0bc7c32dcc4fb67fff"
+      "sha256": "cced1e58a0ce74565cf6e4e77d3efad52325e32f7ac075db7d4c1adb5d019118"
     },
     {
-      "inventory": [
-        {
-          "chord": "",
-          "definition": "Shortcut {",
-          "id": "b5c708244ed47ee3",
-          "line": 31,
-          "source": "src/quickshell/quickactions/actions/Notes.qml"
-        },
-        {
-          "chord": "ESCAPE",
-          "definition": "sequence: \"Escape\"",
-          "id": "83bb2efd1e527786",
-          "line": 33,
-          "source": "src/quickshell/quickactions/actions/Notes.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < root.notesList.length; i++) {",
-          "id": "425c87e0fd909e61",
-          "line": 73,
-          "source": "src/quickshell/quickactions/actions/Notes.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < raw.length; i++) {",
-          "id": "e56a93b4caaa2c5a",
-          "line": 86,
-          "source": "src/quickshell/quickactions/actions/Notes.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < raw.length; i++) {",
-          "id": "2f3543183501b5be",
-          "line": 105,
-          "source": "src/quickshell/quickactions/actions/Notes.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < root.notesList.length; i++) {",
-          "id": "9cdac7d55f092a30",
-          "line": 213,
-          "source": "src/quickshell/quickactions/actions/Notes.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < list.length; i++) {",
-          "id": "51f07c064c50c590",
-          "line": 289,
-          "source": "src/quickshell/quickactions/actions/Notes.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/quickactions/actions/Notes.qml",
-      "sha256": "bb017baf9f54e990ac51f6b7e1a4ad59f10bb5732891a0eda9f6c8b158b6841e"
+      "sha256": "d96e5b1188d47fc4669d2293b4bd1afacd47c9ed637adea82ccfcd6a3b7e6f29"
+    },
+    {
+      "inventory": [],
+      "path": "src/quickshell/quickactions/actions/Timer.qml",
+      "sha256": "741b1fccb5c7c028f978aff7a65d529401d55f76a5fae4c4aa4afe86b879bd93"
+    },
+    {
+      "inventory": [],
+      "path": "src/quickshell/reusables/behavior/ScreenPositionSelector.qml",
+      "sha256": "e49ce9ce196fac0bc3341418a33ed331108345eb7c8a9f3d09e765fee30a6446"
+    },
+    {
+      "inventory": [],
+      "path": "src/quickshell/reusables/display/GlassFill.qml",
+      "sha256": "d85f6e880e59b31deb6109b04d90c83b432be8b563297c4ab27665878b855dc7"
+    },
+    {
+      "inventory": [],
+      "path": "src/quickshell/reusables/display/NotificationBox.qml",
+      "sha256": "40321ce1e5713caefb1ca05d5695e25f8b003a14db02963b2479db8c85a44c0e"
     },
     {
       "inventory": [
         {
           "chord": "RETURN",
-          "definition": "Shortcut { enabled: root.isActiveTab && !root.isEditingTime; sequence: \"Return\"; onActivated: root.toggleActiveTabState() }",
-          "id": "d78cea11e1b182b2",
-          "line": 292,
-          "source": "src/quickshell/quickactions/actions/Timer.qml"
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "fc627579c6cc9561",
+          "line": 30,
+          "source": "src/quickshell/reusables/display/focustimer/FocusPomodoroPanel.qml"
         },
         {
           "chord": "ENTER",
-          "definition": "Shortcut { enabled: root.isActiveTab && !root.isEditingTime; sequence: \"Enter\"; onActivated: root.toggleActiveTabState() }",
-          "id": "cc92430a971cc9b9",
-          "line": 293,
-          "source": "src/quickshell/quickactions/actions/Timer.qml"
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "a21fcd1b9aeaa152",
+          "line": 31,
+          "source": "src/quickshell/reusables/display/focustimer/FocusPomodoroPanel.qml"
         }
       ],
-      "path": "src/quickshell/quickactions/actions/Timer.qml",
-      "sha256": "4e3490262ccbfd96bba6f81df0bb7ecad65aaa66b4fd03e9520436e92175198a"
+      "path": "src/quickshell/reusables/display/focustimer/FocusPomodoroPanel.qml",
+      "sha256": "565d98e6a172cadd39f310ec34b49c5082b5f8e6fa4a028af58adb64320daaea"
     },
     {
       "inventory": [
         {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < dXEdges.length; j++) {",
-          "id": "86e8ba16a0b0bea0",
-          "line": 249,
-          "source": "src/quickshell/reusables/behavior/ScreenPositionSelector.qml"
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "31fd20d61b69aa78",
+          "line": 28,
+          "source": "src/quickshell/reusables/display/focustimer/FocusStopwatchPanel.qml"
         },
         {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < dYEdges.length; j++) {",
-          "id": "b2db77ac9b2a5a70",
-          "line": 258,
-          "source": "src/quickshell/reusables/behavior/ScreenPositionSelector.qml"
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "f1735f32e6f259e8",
+          "line": 29,
+          "source": "src/quickshell/reusables/display/focustimer/FocusStopwatchPanel.qml"
         }
       ],
-      "path": "src/quickshell/reusables/behavior/ScreenPositionSelector.qml",
-      "sha256": "f313d71afdc6eaa9effbf0339cfad9d24b3869545e7bb40305c9c935685c38c7"
+      "path": "src/quickshell/reusables/display/focustimer/FocusStopwatchPanel.qml",
+      "sha256": "39c2cfcb6271bd0115d6a96355e6c0941f9e52c88f4b85fa65c7fa6d8dbc22e2"
     },
     {
       "inventory": [
         {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < kids.length; i++) {",
-          "id": "e71fcd4be49300af",
-          "line": 60,
-          "source": "src/quickshell/reusables/display/GlassFill.qml"
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Return\"; onActivated: root.toggle() }",
+          "id": "d7c099c8e50276bc",
+          "line": 47,
+          "source": "src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml"
         },
         {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < kids.length; i++) {",
-          "id": "a3dcfee7254ae60f",
-          "line": 72,
-          "source": "src/quickshell/reusables/display/GlassFill.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < sub.length; j++) {",
-          "id": "5012443dff980954",
-          "line": 75,
-          "source": "src/quickshell/reusables/display/GlassFill.qml"
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab && !root.isEditingTime; sequence: \"Enter\"; onActivated: root.toggle() }",
+          "id": "949cea42fe087c2f",
+          "line": 48,
+          "source": "src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml"
         }
       ],
-      "path": "src/quickshell/reusables/display/GlassFill.qml",
-      "sha256": "3241588053fe32e90b4e8f4e09ebae9542376d3aad84ff0ed287c6f5b79a7194"
+      "path": "src/quickshell/reusables/display/focustimer/FocusTimerPanel.qml",
+      "sha256": "54dfb12dac397bbcbea686e220cc76798a43845673870e74d0f3f8293972c1aa"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < notifList.contentItem.children.length; i++) {",
-          "id": "8ea5d1198337ab53",
-          "line": 85,
-          "source": "src/quickshell/reusables/display/NotificationBox.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (child.y + child.height >= notifList.contentY && child.y <= notifList.contentY + notifList.height) {",
-          "id": "20f3813c1150d60d",
-          "line": 88,
-          "source": "src/quickshell/reusables/display/NotificationBox.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < visibleDelegates.length; i++) {",
-          "id": "c0e570b398df5ff3",
-          "line": 104,
-          "source": "src/quickshell/reusables/display/NotificationBox.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < arr.length; i++) {",
-          "id": "7a70efc33c154bcc",
-          "line": 335,
-          "source": "src/quickshell/reusables/display/NotificationBox.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < memberRepeater.count; i++) {",
-          "id": "eef41980401a25d7",
-          "line": 344,
-          "source": "src/quickshell/reusables/display/NotificationBox.qml"
-        }
-      ],
-      "path": "src/quickshell/reusables/display/NotificationBox.qml",
-      "sha256": "1340275a33e40e4888a7172cb2c837158c6b29d84c7bb837210cfe0f45d17a3a"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < groups.length; i++) {",
-          "id": "45fe99b630abebcb",
-          "line": 62,
-          "source": "src/quickshell/reusables/guide/SettingsRow.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (targetPos.y < viewTop || targetPos.y + root.height > viewBottom) {",
-          "id": "cafc5804504db674",
-          "line": 171,
-          "source": "src/quickshell/reusables/guide/SettingsRow.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < sibs.length; i++) {",
-          "id": "452e3b0dec095218",
-          "line": 363,
-          "source": "src/quickshell/reusables/guide/SettingsRow.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/reusables/guide/SettingsRow.qml",
-      "sha256": "15f7dde85dc3e51d77f245484481cb6872baa3ab93be0544744bd13c812806a1"
+      "sha256": "d2e95ae058ed91be8294a2a4a7be5f30c1142674b827b8dcdc65b9d9a7fcd007"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let tIdx = 0; tIdx < tLen && qIdx < qLen; tIdx++) {",
-          "id": "d48815a050eecdae",
-          "line": 89,
-          "source": "src/quickshell/reusables/inputs/Dropdown.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < merged.length; i++) {",
-          "id": "c151032eb923416e",
-          "line": 169,
-          "source": "src/quickshell/reusables/inputs/Dropdown.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "8641cc9eb0c73c28",
-          "line": 172,
-          "source": "src/quickshell/reusables/inputs/Dropdown.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < root.options.length; i++) {",
-          "id": "2b07db7e7f334a66",
-          "line": 227,
-          "source": "src/quickshell/reusables/inputs/Dropdown.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < insertStr.length; i++) {",
-          "id": "aff5de32b7ebd60d",
-          "line": 299,
-          "source": "src/quickshell/reusables/inputs/Dropdown.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/reusables/inputs/Dropdown.qml",
-      "sha256": "8e21b72dc95f870457ac68fd2cfc91e2cf593a6a642a34a82a75c01fb9d1ad33"
+      "sha256": "2f470aaebfb3fa8612c5ff775761fdbb8e500267f3703cd961131a99d53df15d"
     },
     {
       "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < pickerRoot.places.length; i++) {",
-          "id": "0e797199dbc870f3",
-          "line": 57,
-          "source": "src/quickshell/reusables/inputs/FilePicker.qml"
-        },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "2e6c66108c344e08",
-          "line": 83,
+          "line": 116,
           "source": "src/quickshell/reusables/inputs/FilePicker.qml"
         },
         {
           "chord": "ESCAPE",
           "definition": "sequence: \"Escape\"",
           "id": "cf03f115f5832534",
-          "line": 84,
+          "line": 117,
           "source": "src/quickshell/reusables/inputs/FilePicker.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "8622aa92c4494eeb",
-          "line": 89,
+          "line": 122,
           "source": "src/quickshell/reusables/inputs/FilePicker.qml"
         },
         {
           "chord": "TAB",
           "definition": "sequence: \"Tab\"",
           "id": "d3047f141f6b1f82",
-          "line": 90,
+          "line": 123,
           "source": "src/quickshell/reusables/inputs/FilePicker.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "197e4e1ec9a31a54",
-          "line": 98,
+          "line": 131,
           "source": "src/quickshell/reusables/inputs/FilePicker.qml"
         },
         {
@@ -9379,14 +7839,14 @@
           ],
           "definition": "sequences: [\"Backtab\", \"Shift+Tab\"]",
           "id": "d3770cd1c332d0a5",
-          "line": 99,
+          "line": 132,
           "source": "src/quickshell/reusables/inputs/FilePicker.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "e073b2583452da20",
-          "line": 108,
+          "line": 141,
           "source": "src/quickshell/reusables/inputs/FilePicker.qml"
         },
         {
@@ -9397,107 +7857,27 @@
           ],
           "definition": "sequences: [\"Return\", \"Enter\"]",
           "id": "bb7e1b89b9296346",
-          "line": 109,
-          "source": "src/quickshell/reusables/inputs/FilePicker.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < pickerRoot.nameFilters.length; i++) {",
-          "id": "1e10e120f60b9db9",
-          "line": 216,
-          "source": "src/quickshell/reusables/inputs/FilePicker.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < parts.length; i++) {",
-          "id": "5188095e555c30ba",
-          "line": 468,
+          "line": 142,
           "source": "src/quickshell/reusables/inputs/FilePicker.qml"
         }
       ],
       "path": "src/quickshell/reusables/inputs/FilePicker.qml",
-      "sha256": "3ec4b05dde10fc4112099b210bc4ee62444257e6a4db8f4c26881f2b6dfca377"
+      "sha256": "a7bdc6c9b20e6353d268f58256ba034782ad01c7599c6630860a4c93c9bfc5bc"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < insertStr.length; i++) {",
-          "id": "6d1cf24d4ff2967a",
-          "line": 254,
-          "source": "src/quickshell/reusables/inputs/Input.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < charModel.count; i++) {",
-          "id": "a4f9de2ec80ef6f1",
-          "line": 298,
-          "source": "src/quickshell/reusables/inputs/Input.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (text.length === root.text.length + 1 && cursorPosition > 0) {",
-          "id": "6e53de0f138e7185",
-          "line": 627,
-          "source": "src/quickshell/reusables/inputs/Input.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/reusables/inputs/Input.qml",
-      "sha256": "845a8bb90be2ec39dfda0927eaafdc69dcb20c7e41e23f7892b386e2f1adedc0"
+      "sha256": "bc3b6d0731e02c71e3c1b92abaac0d5fca51009bc046998de6918296156379a2"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = matchLen; i < str.length; i++) {",
-          "id": "fed17c0e1b331a9f",
-          "line": 225,
-          "source": "src/quickshell/reusables/inputs/NumberSelector.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/reusables/inputs/NumberSelector.qml",
-      "sha256": "cfe2a69f0f7fdcb55150a217678197aee848c36877d5b16ecf3313e0e7d8d746"
+      "sha256": "699fd9e3275193d10940e3b5f42980f97d03ccdbdccd1641307c149d96357080"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < count; i++) {",
-          "id": "f43c6333a474d2c5",
-          "line": 51,
-          "source": "src/quickshell/reusables/inputs/Switch.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < count; i++) {",
-          "id": "f2b11694ceba69c7",
-          "line": 73,
-          "source": "src/quickshell/reusables/inputs/Switch.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < count; i++) {",
-          "id": "628fa92232cd3fd9",
-          "line": 80,
-          "source": "src/quickshell/reusables/inputs/Switch.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < count; i++) {",
-          "id": "826e681fa3ef4303",
-          "line": 91,
-          "source": "src/quickshell/reusables/inputs/Switch.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i < count; i++) {",
-          "id": "54dad2a051e002cf",
-          "line": 99,
-          "source": "src/quickshell/reusables/inputs/Switch.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/reusables/inputs/Switch.qml",
-      "sha256": "93e2b37ddc1f1345b7c51148a88acf45b19b9e312ff5bee7c3dca322b9f64433"
+      "sha256": "592c148df77dd287c35f2c69623f8abe31ff04702dbb67481acd646a4d79eca9"
     },
     {
       "inventory": [
@@ -9531,468 +7911,72 @@
         }
       ],
       "path": "src/quickshell/reusables/inputs/TimeSelector.qml",
-      "sha256": "769024a686510139c6abc6ff9d0b4691923495ac5f27ad6da5c07f97a8bc029f"
+      "sha256": "c49fd1643599e465f03cd5f803b25ab4804b352c3097ed913ec51a9a6122011f"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < n; i++) {",
-          "id": "1d5e01cf5321f708",
-          "line": 59,
-          "source": "src/quickshell/reusables/media/Visualizer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < n; i++) {",
-          "id": "ee13d18e44424410",
-          "line": 72,
-          "source": "src/quickshell/reusables/media/Visualizer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < map.length; i++) {",
-          "id": "dee911a5dca4cd26",
-          "line": 87,
-          "source": "src/quickshell/reusables/media/Visualizer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < n; i++) {",
-          "id": "8970f3fa7430685c",
-          "line": 102,
-          "source": "src/quickshell/reusables/media/Visualizer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < n; i++) {",
-          "id": "03385363adea6b0a",
-          "line": 119,
-          "source": "src/quickshell/reusables/media/Visualizer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let m = 0; m < Math.ceil(v.length / 16); m++) {",
-          "id": "105119aea1195272",
-          "line": 161,
-          "source": "src/quickshell/reusables/media/Visualizer.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < target.length; i++) {",
-          "id": "dc075e5337210a72",
-          "line": 182,
-          "source": "src/quickshell/reusables/media/Visualizer.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/reusables/media/Visualizer.qml",
-      "sha256": "fe4ce974374fc5679c00518e70be1eac29fd1188ec022be5189a9ac82de7f29d"
+      "sha256": "187045a17bd845c77f780fc659de55cc04cf3e05e0dac81b26b008f0bb80e35f"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < root.barCount; i++) {",
-          "id": "24fb6361b0e9224f",
-          "line": 126,
-          "source": "src/quickshell/singletons/audio/Cava.qml"
-        }
-      ],
-      "path": "src/quickshell/singletons/audio/Cava.qml",
-      "sha256": "ef07381f894bc08783b1f95c628e2a3aeb6a8aed6ddbca23bde667377f56e374"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lyrics.length; i++) {",
-          "id": "87f6a76a2703fc5d",
-          "line": 64,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < modelData.words.length; i++) {",
-          "id": "f37e369a2a549b33",
-          "line": 120,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < modelData.words.length; i++) {",
-          "id": "26899555e3f5688e",
-          "line": 133,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < ly.length; i++) {",
-          "id": "3f950b41933cbe4f",
-          "line": 168,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < words.length; i++) {",
-          "id": "99a6026ed002cf23",
-          "line": 177,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "399ecc086c95bcac",
-          "line": 390,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "1cf3d66b8c6b39d2",
-          "line": 474,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < words.length - 1; j++) {",
-          "id": "583520ee0f7ae91c",
-          "line": 496,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < linesArr.length; i++) {",
-          "id": "98f94f93d44db600",
-          "line": 542,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < wordsArr.length; j++) {",
-          "id": "1e9c8159c422f81b",
-          "line": 555,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < words.length - 1; j++) {",
-          "id": "2b9f26353948e07a",
-          "line": 574,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "c62a314df030f16c",
-          "line": 626,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let j = 0; j < times.length; j++) {",
-          "id": "1c0970b47fd98c63",
-          "line": 640,
-          "source": "src/quickshell/singletons/audio/Lyrics.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/audio/Lyrics.qml",
-      "sha256": "5b24bfefdeebb34003114cf27cbb3aa7242625041c597ee3282ec9fa61402e1b"
+      "sha256": "63bd2bb09193530579b857c9583e97ecab6751215399dd161232b7a7aa111e3c"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < players.length; i++) {",
-          "id": "44df2a65eec2d0da",
-          "line": 14,
-          "source": "src/quickshell/singletons/audio/MprisController.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/audio/MprisController.qml",
-      "sha256": "fcf681024eb52b940810c953234a69766cb5baa874bbce1b209525e5bec62cee"
+      "sha256": "1f57efb97c576b07a6e0f6877abccfa55c50496e58088978f9066c745ce9ac60"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < q.length; i++) {",
-          "id": "b147013136368b2b",
-          "line": 48,
-          "source": "src/quickshell/singletons/audio/Sounds.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/audio/Sounds.qml",
-      "sha256": "d874a35f8f468edc497c90a2aed6ff85b7d287274d2f0b9b495acbc7e8d063b1"
+      "sha256": "b7e2386cd83df808ba5417a6221f11c3b757bcec6aa0a25db4f88ceaf04d1616"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < keys.length; i++) {",
-          "id": "12d8c69999260575",
-          "line": 58,
-          "source": "src/quickshell/singletons/environment/BlueLight.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < keys.length; i++) {",
-          "id": "1b03c9b7de286abe",
-          "line": 80,
-          "source": "src/quickshell/singletons/environment/BlueLight.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < keys.length; i++) {",
-          "id": "48beca39ffdba434",
-          "line": 239,
-          "source": "src/quickshell/singletons/environment/BlueLight.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < keys.length; i++) {",
-          "id": "566f023af2554fb7",
-          "line": 268,
-          "source": "src/quickshell/singletons/environment/BlueLight.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < keys.length; i++) {",
-          "id": "8050cbdb8ed8a9ef",
-          "line": 298,
-          "source": "src/quickshell/singletons/environment/BlueLight.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < keys.length; i++) {",
-          "id": "6b9aa0723bc894e2",
-          "line": 343,
-          "source": "src/quickshell/singletons/environment/BlueLight.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < keys.length; i++) {",
-          "id": "de2445b3d014263e",
-          "line": 377,
-          "source": "src/quickshell/singletons/environment/BlueLight.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < keys.length; i++) {",
-          "id": "f751c378f8ff0687",
-          "line": 413,
-          "source": "src/quickshell/singletons/environment/BlueLight.qml"
-        }
-      ],
-      "path": "src/quickshell/singletons/environment/BlueLight.qml",
-      "sha256": "2775a7d0804d993c688ff9dcb82b03b2a76f346a1cbe6610566b08b8086338a5"
+      "inventory": [],
+      "path": "src/quickshell/singletons/environment/Gamma.qml",
+      "sha256": "3b5ca4206ac323b24443d8e2b9d5beb920b31de77076e26cd0cfc658cbb69985"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 2; i < lines.length; i++) {",
-          "id": "76edb810719e0c18",
-          "line": 83,
-          "source": "src/quickshell/singletons/info/SysData.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/info/SysData.qml",
-      "sha256": "c00d4c7832415d2ba676761ad1db39923fd6cee8f2a2c13c493b54869332762b"
+      "sha256": "2fb992f1fb1e501f82b16bad2579fe1b333df4835b19adebe3d9fbad4051fc56"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "c5f39e8133b42f5d",
-          "line": 100,
-          "source": "src/quickshell/singletons/info/SystemInfo.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "58de85ef415b560a",
-          "line": 139,
-          "source": "src/quickshell/singletons/info/SystemInfo.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "deb2f5d41be720aa",
-          "line": 161,
-          "source": "src/quickshell/singletons/info/SystemInfo.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/info/SystemInfo.qml",
-      "sha256": "5b9efbb26dda18415992f7117812b09b61f52c5a360a4bd57ba86b22cfa2b5d9"
+      "sha256": "9aa7d368c943f2cc99cd5ae91ae7387057646798a8f5fb3e48bc321dab7e8bcf"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < entries.length; i++) {",
-          "id": "d79176a498f5c30b",
-          "line": 40,
-          "source": "src/quickshell/singletons/system/AppMatcher.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/system/AppMatcher.qml",
-      "sha256": "0373d9f0adfe87aeae157916be89e5024abc39d50b08fa24ffe1a49033a44a61"
+      "sha256": "2be0e868cfffe4b5365172ea3f1608f8528bc2a04c84fd9ed7881ff7af43702b"
     },
     {
-      "inventory": [
-        {
-          "chord": "IF",
-          "definition": "if (!widgetName || widgetName === \"serpantinum\" || cacheDir.endsWith(\"/\" + widgetName)) {",
-          "id": "d33796df0b1b6dbb",
-          "line": 22,
-          "source": "src/quickshell/singletons/system/Caching.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (!widgetName || widgetName === \"serpantinum\" || stateDir.endsWith(\"/\" + widgetName)) {",
-          "id": "d6d69b8b3a534f7b",
-          "line": 33,
-          "source": "src/quickshell/singletons/system/Caching.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (!widgetName || widgetName === \"serpantinum\" || runDir.endsWith(\"/\" + widgetName)) {",
-          "id": "8164745ed3ee933b",
-          "line": 44,
-          "source": "src/quickshell/singletons/system/Caching.qml"
-        },
-        {
-          "chord": "IF",
-          "definition": "if (!widgetName || widgetName === \"serpantinum\" || logDir.endsWith(\"/\" + widgetName)) {",
-          "id": "2b23840bba6c5820",
-          "line": 55,
-          "source": "src/quickshell/singletons/system/Caching.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/system/Caching.qml",
-      "sha256": "ae568de0407d184b28b1a37dc39ce614cd6b08cb3cdad86ed878ede60f1db13d"
+      "sha256": "fa3570f156f921026a3ab449860a2c2804641c8d66ecf1e530c70b33f2633f57"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < keysA.length; i++) {",
-          "id": "008441e5905952ad",
-          "line": 41,
-          "source": "src/quickshell/singletons/system/Config.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < parts.length - 1; i++) {",
-          "id": "f4ccaf49c079eb9d",
-          "line": 52,
-          "source": "src/quickshell/singletons/system/Config.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < parts.length; i++) {",
-          "id": "93affdacaf850905",
-          "line": 80,
-          "source": "src/quickshell/singletons/system/Config.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/system/Config.qml",
-      "sha256": "039e523c0523f4ef48dc29386a370887c67dfb41586695ef9fbc07cdde92276d"
+      "sha256": "298b71b3fc78f8568f0a4ea0c3f602d06bc41c723dcbfd796ea32839d450f12e"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < parts.length; i++) {",
-          "id": "e06860525c839dce",
-          "line": 121,
-          "source": "src/quickshell/singletons/system/I18n.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/system/I18n.qml",
-      "sha256": "bcd63b144f590293dfd3fa490337f7d6d7fe08786c3f5de118e567e7358d0ace"
+      "sha256": "14c984bb10b9e3722fe142495199e8fd4f521bdbb2dbcf956ba7d9df5cfe5ed8"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < len; i++) {",
-          "id": "1c6b02a193b49759",
-          "line": 46,
-          "source": "src/quickshell/singletons/system/Updater.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "824895c2111faab1",
-          "line": 144,
-          "source": "src/quickshell/singletons/system/Updater.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/singletons/system/Updater.qml",
-      "sha256": "dcb0e445adfd01ee2458782da19502e2580201142cfe448a710ce474d9308313"
+      "sha256": "99ce3452103bdc8dd8a9b92411f7367c930ebc19625d81f05472f47e446b6247"
     },
     {
-      "inventory": [
-        {
-          "chord": "CMD",
-          "definition": "cmd += \"xargs -0 -r fc-scan -f '%{family[0]}\\\\t%{style[0]}\\\\t%{file}\\\\n' 2>/dev/null | \";",
-          "id": "3b54d8669d67b7ac",
-          "line": 137,
-          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
-        },
-        {
-          "chord": "CMD",
-          "definition": "cmd += \"awk -F'\\\\t' '{ fam=$1; stl=$2; f=$3; if (fam==\\\"\\\") { n=split(f,a,\\\"/\\\"); fam=a[n]; sub(/\\\\.[^.]*$/,\\\"\\\",fam) } if (stl!=\\\"\\\" && stl!=\\\"Regular\\\") print fam \\\" \\\" stl \\\"|\\\" f; else print fam \\\"|\\\" f }' \";",
-          "id": "fb318c8dee5b6e0a",
-          "line": 138,
-          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < lines.length; i++) {",
-          "id": "6caf27dfeadeccf4",
-          "line": 155,
-          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < names.length; i++) {",
-          "id": "b2deefc1cdc9decd",
-          "line": 309,
-          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < n; i++) {",
-          "id": "bffd7a29c942a606",
-          "line": 328,
-          "source": "src/quickshell/singletons/theme/ThemeBackend.qml"
-        }
-      ],
-      "path": "src/quickshell/singletons/theme/ThemeBackend.qml",
-      "sha256": "bfe2c41219ca4356b7a2b9a73bc65ca4e46c05def720b8bce34f7a5fd10aa024"
-    },
-    {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < Quickshell.screens.length; i++) {",
-          "id": "931383876d69f074",
-          "line": 163,
-          "source": "src/quickshell/syspanel/SystemPanelQuickActions.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < monNames.length; i++) {",
-          "id": "471d6cea1e95c7e4",
-          "line": 172,
-          "source": "src/quickshell/syspanel/SystemPanelQuickActions.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/syspanel/SystemPanelQuickActions.qml",
-      "sha256": "dd0b2fa1f5dbd35a8d4964ef1b4cf482bd5b951e113a4a0803a176d25f09e468"
+      "sha256": "5292929183c0b03429259a53c248fadeedd722c71893f2db98cd639ff51cf928"
     },
     {
       "inventory": [
@@ -10000,160 +7984,69 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "9230480dafb84731",
-          "line": 74,
+          "line": 59,
           "source": "src/quickshell/volume/VolumePopup.qml"
         },
         {
           "chord": "TAB",
           "definition": "sequence: \"Tab\"",
           "id": "850224d0fd1832ab",
-          "line": 75,
+          "line": 60,
           "source": "src/quickshell/volume/VolumePopup.qml"
         }
       ],
       "path": "src/quickshell/volume/VolumePopup.qml",
-      "sha256": "a5a02247a20c0f74f9d652b77001eb1167a12081eca3208688e4ef10bb42895d"
+      "sha256": "1144b7fc4c352df0dd434dfb08f897614b1cb5f8b1ae6d41b4a67b5e3790d810"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (var i = 0; i <= steps; i++) {",
-          "id": "98073dd25557b299",
-          "line": 159,
-          "source": "src/quickshell/widgets/faces/clock/ClockFaceMaterialAnalog.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/widgets/faces/clock/ClockFaceMaterialAnalog.qml",
-      "sha256": "bc0cef375f94f74a6f35b403224ef36b481f4abb43d67cf3b255b4025ba13f34"
+      "sha256": "9cd0bd5b67a35701d582e794da2c7cba9b70761c63d24bd968e3233e79e07289"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let k = 0; k < 12; k++) {",
-          "id": "3fbcae15b764206f",
-          "line": 36,
-          "source": "src/quickshell/widgets/faces/clock/ClockFaceMaterialLumen.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/widgets/faces/clock/ClockFaceMaterialLumen.qml",
-      "sha256": "702017be5536df3d8af8db30ba232931e1ea90e23ef2a1f27ccf88b7c0f20570"
+      "sha256": "45213eceedc4f80495b9ec2c0c2e5f6148cc911a7aca6c8665a0f245966b9abc"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < targets.length; i++) {",
-          "id": "1ac6fff2ecf2275a",
-          "line": 57,
-          "source": "src/quickshell/widgets/faces/github/GithubFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let p = 0; p < firstDayOfWeek; p++) {",
-          "id": "18369d91d2741956",
-          "line": 180,
-          "source": "src/quickshell/widgets/faces/github/GithubFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < list.length; i++) {",
-          "id": "58192c3b67c2247c",
-          "line": 185,
-          "source": "src/quickshell/widgets/faces/github/GithubFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let d = 0; d < 7; d++) {",
-          "id": "2f9a38d28884a739",
-          "line": 191,
-          "source": "src/quickshell/widgets/faces/github/GithubFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let d = 0; d < 7; d++) {",
-          "id": "630bfea81add638e",
-          "line": 212,
-          "source": "src/quickshell/widgets/faces/github/GithubFace.qml"
-        },
-        {
-          "chord": "LET",
-          "definition": "let altRegex = /data-level=\"(\\d+)\"[^>]*data-date=\"(\\d{4}-\\d{2}-\\d{2})\"/g;",
-          "id": "9390f7df1b6df890",
-          "line": 366,
-          "source": "src/quickshell/widgets/faces/github/GithubFace.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/widgets/faces/github/GithubFace.qml",
-      "sha256": "f1f5707c143960226efc402e3a4c29255720cd2f3afb0338f64539634ff73863"
+      "sha256": "7e21ffee71a06dec68738b056236bc148588ec5868b196d6de45cdf29070aac2"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < ratios.length; i++) {",
-          "id": "92cd7161e2574365",
-          "line": 172,
-          "source": "src/quickshell/widgets/faces/music/MusicFaceLyrics.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < palette.length; i++) {",
-          "id": "fc9cb7fc8aaeafce",
-          "line": 191,
-          "source": "src/quickshell/widgets/faces/music/MusicFaceLyrics.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/widgets/faces/music/MusicFaceLyrics.qml",
-      "sha256": "6d5c94c3e9867f9fb63f27b3b7f50d29b55116ba4dbad2786ecbf8ad2f4067ac"
+      "sha256": "d320c27bde23321f8007f5206822997c1c21e4508debb73173fbd190fb96462b"
     },
     {
-      "inventory": [
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < raw.length; i++) {",
-          "id": "d305803419e8c92b",
-          "line": 65,
-          "source": "src/quickshell/widgets/faces/notes/NotesFace.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < raw.length; i++) {",
-          "id": "388a6cd76dde9284",
-          "line": 76,
-          "source": "src/quickshell/widgets/faces/notes/NotesFace.qml"
-        }
-      ],
+      "inventory": [],
       "path": "src/quickshell/widgets/faces/notes/NotesFace.qml",
-      "sha256": "8e1e3c4b90c033f345f5c1edbf22aafac0f137a7d87140a327dbb2b4a124d5e0"
+      "sha256": "adfae6349ea815ae8442f1c6153ba429d85864c630f301020aacf443101342ef"
     },
     {
       "inventory": [
         {
-          "chord": "FOR",
-          "definition": "for (let d = 0; d < weatherData.forecast.length; d++) {",
-          "id": "a3f27f3e675db106",
-          "line": 99,
-          "source": "src/quickshell/widgets/faces/weather/WeatherFaceFull.qml"
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "21d15d9d2011bb50",
+          "line": 45,
+          "source": "src/quickshell/widgets/faces/timer/TimerFace.qml"
         },
         {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < allHourly.length; i++) {",
-          "id": "f5293933ca483ede",
-          "line": 113,
-          "source": "src/quickshell/widgets/faces/weather/WeatherFaceFull.qml"
-        },
-        {
-          "chord": "FOR",
-          "definition": "for (let i = 0; i < allHourly.length; i++) {",
-          "id": "71db7aa9a2fc8fa6",
-          "line": 128,
-          "source": "src/quickshell/widgets/faces/weather/WeatherFaceFull.qml"
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "301056133394e94f",
+          "line": 47,
+          "source": "src/quickshell/widgets/faces/timer/TimerFace.qml"
         }
       ],
+      "path": "src/quickshell/widgets/faces/timer/TimerFace.qml",
+      "sha256": "785bbed08e369bab1f5b4f479d97ee8dc84938d28aa01692803f88aa9a251cc1"
+    },
+    {
+      "inventory": [],
       "path": "src/quickshell/widgets/faces/weather/WeatherFaceFull.qml",
-      "sha256": "cb7b24dbfe8c9810b934efeb2a6fb589c5b50ea0263cfb3de5dcd14fa69bac03"
+      "sha256": "68aab6e0d6f92548c141b7fc73ddb79ae4e24833b95e01f211012fe95e9fcd9c"
     }
   ]
 }

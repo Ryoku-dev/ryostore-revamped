@@ -24,7 +24,8 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: root.imageSize
             Layout.preferredHeight: root.imageSize
-            source: root.imageSource !== "" ? root.imageSource : ("file://" + Caching.assetsPath + "/pushy2.gif")
+            readonly property string defaultGif: Festive.decorations ? "pushy2-christmas.gif" : "pushy2.gif"
+            source: root.imageSource !== "" ? root.imageSource : ("file://" + Caching.assetsPath + "/" + defaultGif)
             isGif: true
             playing: root.visible
             fillMode: Image.PreserveAspectFit

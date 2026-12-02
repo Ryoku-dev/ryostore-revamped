@@ -28,10 +28,14 @@ RowLayout {
             typeof I18n !== "undefined" ? I18n.t("music.lyrics", "Lyrics") : "Lyrics"
         ]
         currentIndex: 0
-        accentColor: ThemeBackend.mauve
-        baseColor: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
-        textColor: ThemeBackend.subtext0
-        activeTextColor: ThemeBackend.base
+        accentColor: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
+        baseColor: Festive.decorations
+            ? Qt.alpha(Qt.darker(Festive.red, 1.7), ThemeBackend.elementOpacity)
+            : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
+        textColor: Festive.decorations
+            ? (ThemeBackend.liquidGlass ? ThemeBackend.text : Qt.rgba(Festive.cream.r, Festive.cream.g, Festive.cream.b, 0.8))
+            : (ThemeBackend.subtext0)
+        activeTextColor: Festive.decorations ? Festive.cream : (ThemeBackend.base)
         cornerRadius: ThemeBackend.borderRadius
         fontPixelSize: root.s(11.5)
         onCurrentIndexChanged: {
@@ -81,13 +85,55 @@ RowLayout {
         textFontSize: root.s(11.5)
         iconFontSize: root.s(12)
         accentColor: root.audioTestRunning
-            ? (ThemeBackend.mauve)
+            ? (Festive.decorations ? Festive.green : (ThemeBackend.mauve))
             : (ThemeBackend.surface0)
         bgOpacity: ThemeBackend.elementOpacity
         textColor: root.audioTestRunning
-            ? (ThemeBackend.base)
+            ? (Festive.decorations ? Festive.cream : (ThemeBackend.base))
             : (ThemeBackend.text)
         onClicked: root.toggleAudioTest()
+    }
+
+    ClickButton {
+        id: dynamicEqBtn
+        readonly property real showProgress: Math.max(0.0, 1.0 - root.actionBtnMorph)
+        readonly property bool dynamicOn: !!root.eqData && root.eqData.dyneq === true
+        Layout.preferredHeight: root.s(26)
+        Layout.preferredWidth: root.dynamicEqBtnWidth * showProgress
+        implicitWidth: Layout.preferredWidth
+        visible: showProgress > 0.01
+        opacity: showProgress
+        clip: true
+        cornerRadius: ThemeBackend.borderRadius
+        horizontalPadding: root.s(12)
+        contentAlignment: Qt.AlignLeft
+        buttonText: typeof I18n !== "undefined" ? I18n.t("music.eq.dynamic", "Dynamic") : "Dynamic"
+        textFontSize: root.s(11.5)
+        clickSound: dynamicEqToggle.toggleSound
+        accentColor: ThemeBackend.surface0
+        bgOpacity: ThemeBackend.elementOpacity
+        textColor: ThemeBackend.text
+        onClicked: root.setAudioFlag("dyneq", !dynamicOn)
+
+        Toggle {
+            id: dynamicEqToggle
+            anchors.verticalCenter: parent.verticalCenter
+            x: I18n.rtl ? root.s(5) : parent.width - width - root.s(5)
+            horizontalPadding: 0
+            trackWidth: root.s(30)
+            trackHeight: root.s(16)
+            implicitHeight: trackHeight
+            cornerRadius: ThemeBackend.borderRadius
+            checked: dynamicEqBtn.dynamicOn
+            accentColor: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
+            baseColor: Festive.decorations ? Qt.darker(Festive.red, 1.7) : (ThemeBackend.surface2)
+            handleColor: Festive.decorations ? Festive.cream : ThemeBackend.crust
+            handleOffColor: Festive.decorations ? Festive.cream : ThemeBackend.text
+            onToggled: (isChecked) => {
+                root.setAudioFlag("dyneq", isChecked);
+                checked = Qt.binding(() => dynamicEqBtn.dynamicOn);
+            }
+        }
     }
 
     ClickButton {
@@ -115,25 +161,27 @@ RowLayout {
             if (bottomSectionSwitch.currentIndex !== 0) {
                 return ThemeBackend.surface0;
             }
-            return root.eqData && root.eqData.pending ? (ThemeBackend.mauve) : (ThemeBackend.surface0);
+            return root.eqData && root.eqData.pending
+                ? (Festive.decorations ? Festive.green : (ThemeBackend.mauve))
+                : (ThemeBackend.surface0);
         }
         bgOpacity: ThemeBackend.elementOpacity
         textColor: {
             if (bottomSectionSwitch.currentIndex !== 0) {
                 return ThemeBackend.text;
             }
-            return root.eqData && root.eqData.pending ? (ThemeBackend.base) : (ThemeBackend.text);
+            return root.eqData && root.eqData.pending
+                ? (Festive.decorations ? Festive.cream : (ThemeBackend.base))
+                : (ThemeBackend.text);
         }
         enabled: bottomSectionSwitch.currentIndex === 2
             ? (root.hasTargetPlayer && !Lyrics.loading)
             : (bottomSectionSwitch.currentIndex === 1
                 ? (Math.abs(root.balanceSlider.value) >= 0.005 || root.eqData.mono === true || root.eqData.swap === true || String(root.eqData.dynamics || "off") !== "off")
-                : true)
+                : !(root.eqData && root.eqData.dyneq === true))
         opacity: bottomSectionSwitch.currentIndex === 2
             ? (root.hasTargetPlayer && !Lyrics.loading ? 1.0 : 0.45)
-            : (bottomSectionSwitch.currentIndex === 1
-                ? (enabled ? 1.0 : 0.45)
-                : 1.0)
+            : (enabled ? 1.0 : 0.45)
         Behavior on opacity { NumberAnimation { duration: 250 } }
         Behavior on accentColor { ColorAnimation { duration: 250 } }
         Behavior on textColor { ColorAnimation { duration: 250 } }

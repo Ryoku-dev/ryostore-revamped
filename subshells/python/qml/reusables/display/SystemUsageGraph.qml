@@ -3,8 +3,6 @@ import shell.barkit as HyperionShape
 import "../../"
 import "../"
 
-// Usage history card (upstream c50fb95). The line steps once per sample with
-// no scroll animation, so a visible graph only redraws when a sample lands.
 Item {
     id: root
 
@@ -12,10 +10,12 @@ Item {
     property var statsSource: history
     property var formatValue: function(v) { return Math.round(v) + "%"; }
     property int visibleSamples: 60
+    property int sampleInterval: 2000
     property color colorBase: ThemeBackend.surface0
     property color lineColor: ThemeBackend.mauve
     property string title: ""
     property string valueText: ""
+    property bool isLive: true
     property bool blurred: false
     property real bgOpacity: 1.0
     property bool compact: false
@@ -38,6 +38,8 @@ Item {
     readonly property real average: windowValues.length > 0 ? windowValues.reduce((a, b) => a + b, 0) / windowValues.length : 0
     readonly property real peak: windowValues.length > 0 ? windowValues.reduce((a, b) => Math.max(a, b), windowValues[0]) : 0
 
+    property real shift: 0
+
     component UsageChip: HyperionShape.StyleRect {
         property string label: ""
         property real fontSize: 11
@@ -58,6 +60,16 @@ Item {
         }
     }
 
+    NumberAnimation {
+        id: scrollAnimation
+        target: root
+        property: "shift"
+        from: 1
+        to: 0
+        duration: Math.min(700, root.sampleInterval * 0.8)
+        easing.type: Easing.OutCubic
+    }
+
     function packLevels(v, o) {
         let m = [];
         for (let k = 0; k < 16; k++) m.push(v[o + k] || 0.0);
@@ -70,7 +82,16 @@ Item {
         graph.count = v.length;
     }
 
-    onHistoryChanged: uploadHistory()
+    onHistoryChanged: {
+        uploadHistory();
+        if (root.visible && root.isLive && graph.count > 1) {
+            scrollAnimation.restart();
+        } else {
+            scrollAnimation.stop();
+            root.shift = 0;
+        }
+    }
+
     Component.onCompleted: uploadHistory()
 
     HyperionShape.StyleRect {
@@ -136,7 +157,7 @@ Item {
         visible: root.showChips
 
         UsageChip {
-            label: I18n.t("widgets.usageGraph.average") + " " + root.formatValue(root.average)
+            label: I18n.t("widgets.usageGraph.average", "Avg") + " " + root.formatValue(root.average)
             fontSize: root.chipFontSize
             padding: root.s(8)
             family: root.fontFamily
@@ -144,7 +165,7 @@ Item {
         }
 
         UsageChip {
-            label: I18n.t("widgets.usageGraph.peak") + " " + root.formatValue(root.peak)
+            label: I18n.t("widgets.usageGraph.peak", "Peak") + " " + root.formatValue(root.peak)
             fontSize: root.chipFontSize
             padding: root.s(8)
             family: root.fontFamily
@@ -170,7 +191,7 @@ Item {
         property vector2d itemSize: Qt.vector2d(width, height)
         property real count: 0
         property real capacity: root.visibleSamples
-        property real shift: 0
+        property real shift: root.shift
         property real strokeWidth: root.lineWidth
         property real padX: root.contentMargins
 

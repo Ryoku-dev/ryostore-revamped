@@ -12,11 +12,23 @@ import "../"
 
 Notification {
     id: faceRoot
+    styleType: "screenshot"
 
     fullSummary: model ? (model.summary || I18n.t("notifications.types.screenshot.fallback_summary")) : ""
     fullBody: model && model.body !== "" ? model.body : I18n.t("notifications.types.screenshot.click_to_open")
-    accentColor: ThemeBackend.mauve
+    accentColor: isChristmas ? (urgency === 2 ? Festive.red : Festive.green) : ThemeBackend.mauve
+    iconBoxVisible: !isMaterial && !isChristmas
+    decorOverFile: isChristmas ? "ScreenshotChristmasOver.qml" : (isMaterial ? "ScreenshotMaterialOver.qml" : "")
     overrideClick: true
+
+    readonly property string imageSource: {
+        let p = getImagePath();
+        if (!p || p === "") return "";
+        if (p.startsWith("image://icon/")) return Ryoku.Icons.path(p, true);
+        if (p.startsWith("file://") || p.startsWith("http://") || p.startsWith("https://") || p.startsWith("image://")) return p;
+        if (p.startsWith("/")) return "file://" + p;
+        return Ryoku.Icons.path(p, true);
+    }
 
     function getImagePath() {
         var n = (model && model.notif) ? model.notif : (delegateWrapper ? delegateWrapper.realNotif : null);
@@ -60,22 +72,16 @@ Notification {
             Rectangle {
                 id: bgMask
                 anchors.fill: parent
-                radius: ThemeBackend.borderRadius
+                radius: faceRoot.cardRadius
                 color: "black"
                 visible: false
+                layer.enabled: true
             }
 
             BoundedImage {
                 id: rawBgImg
                 anchors.fill: parent
-                source: {
-                    let p = faceRoot.getImagePath();
-                    if (!p || p === "") return "";
-                    if (p.startsWith("image://icon/")) return Ryoku.Icons.path(p, true);
-                    if (p.startsWith("file://") || p.startsWith("http://") || p.startsWith("https://") || p.startsWith("image://")) return p;
-                    if (p.startsWith("/")) return "file://" + p;
-                    return Ryoku.Icons.path(p, true);
-                }
+                source: faceRoot.imageSource
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
                 visible: false
@@ -86,13 +92,15 @@ Notification {
                 source: rawBgImg
                 maskSource: bgMask
                 maskEnabled: true
-                opacity: ThemeBackend.liquidGlass ? 0.3 : 0.22 * ThemeBackend.elementOpacity
+                colorization: faceRoot.isMaterial ? 0.85 : 0.0
+                colorizationColor: faceRoot.accentColor
+                opacity: faceRoot.isMaterial ? 0.26 : (ThemeBackend.liquidGlass ? 0.3 : 0.22 * ThemeBackend.elementOpacity)
             }
 
             HyperionShape.StyleRect {
                 anchors.fill: parent
-                radius: ThemeBackend.borderRadius
-                visible: !ThemeBackend.liquidGlass
+                radius: faceRoot.cardRadius
+                visible: !ThemeBackend.liquidGlass && !faceRoot.isMaterial
                 gradient: Gradient {
                     orientation: Gradient.Vertical
                     GradientStop { position: 0.0; color: Qt.alpha(ThemeBackend.surface0, 0.45 * ThemeBackend.elementOpacity) }
@@ -105,6 +113,7 @@ Notification {
     iconArea: [
         Text {
             anchors.centerIn: parent
+            visible: !faceRoot.isChristmas
             text: "󰄀"
             font.family: ThemeBackend.iconFont
             font.pixelSize: s(24)

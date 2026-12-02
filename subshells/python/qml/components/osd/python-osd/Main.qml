@@ -6,7 +6,6 @@
 // down, and the bar's Popouts keeps it while the bar is up.
 import QtQuick
 import Quickshell
-import Ryoku.Ui.Singletons
 import shell.services as Ryoku
 import "../../.."
 
@@ -35,11 +34,7 @@ Item {
         && root.screen.name === (Ryoku.Screens.uniqueByName(Quickshell.screens)[0]?.name ?? "")
 
     function focusedScreen() {
-        const screens = Quickshell.screens || [];
-        for (let i = 0; i < screens.length; i++) {
-            if (screens[i].name === Wm.focusedOutput) return screens[i];
-        }
-        return undefined;
+        return Compositor.focusedScreen() || undefined;
     }
 
     onShownChanged: {
