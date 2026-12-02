@@ -1,5 +1,13 @@
 {
   "files": {
+    "qml/inir/GlobalStates.qml": {
+      "blob": "f2ed613e82748fb45f7c3202e0a36277b83d72d8",
+      "path": "GlobalStates.qml",
+      "sha256": "f209eadb51e496a878a0daea9e332e70fcc417cb26d304ba348c5b65a56cfc9a",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "c78f18dcedc77edce46ad03bfe3b474555e2fd1407db361ddb8a7dd8ca8cfeb0",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/ShellIrisPanels.qml": {
       "blob": "9b166333cd30c82a2f7de0aa309a7c48791daa1c",
       "path": "ShellIrisPanels.qml",
@@ -254,14 +262,6 @@
       "sha256": "69fe9c6300262a2f10f4b4cc00c90f21b9110fbaa6bd803fd644acf4324a5d2b",
       "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
       "transformed": "69fe9c6300262a2f10f4b4cc00c90f21b9110fbaa6bd803fd644acf4324a5d2b",
-      "upstream": "snowarch/iNiR"
-    },
-    "qml/inir/assets/icons/desktop-symbolic.svg": {
-      "blob": "04f7a3b5e9dfe53b4c7da25e8077267e984f8563",
-      "path": "assets/icons/desktop-symbolic.svg",
-      "sha256": "774b5573d34edfb6f315f67497beef6264a76a916b72f33971d57ba226586b7d",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "774b5573d34edfb6f315f67497beef6264a76a916b72f33971d57ba226586b7d",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/assets/icons/endeavouros-symbolic.svg": {
@@ -3112,12 +3112,57 @@
       "transformed": "96e9c4053b839f3fb0b5c69074c77f5f49d92f644acc07f23c1896d3b2f1aec8",
       "upstream": "snowarch/iNiR"
     },
+    "qml/inir/modules/common/Appearance.qml": {
+      "blob": "8f47341a63828fd8d1f2f94a22da70c072bc6548",
+      "path": "modules/common/Appearance.qml",
+      "sha256": "04f1bb8fb04dc4b0bbfdbab927223878ac2675dec6993f70d7ff710208fa7635",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "b6c45eabab80bc38ec0c0412bd7dc37f12d73c82c3f616dc317947407a2019da",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/Config.qml": {
+      "blob": "2c6a83e70c7b28e0f992568a2305e2909301fe2d",
+      "path": "modules/common/Config.qml",
+      "sha256": "7b2e9f91cb3ff5817859c86ddba25ec9e8c3f4a8b6f59dca822ec8714e97c741",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "3a7be72391595edc9b988c38375dee3a447e05d39337d85305a8346c4b55b141",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/ConfigOptions.qml": {
+      "blob": "c1029553d024efaf47b8477bd9af54df6c35d581",
+      "path": "modules/common/ConfigOptions.qml",
+      "sha256": "6b8d90379ac856494da087dffd6ff4f1011dd06060ef37342257dd1022982504",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "6b8d90379ac856494da087dffd6ff4f1011dd06060ef37342257dd1022982504",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/common/Directories.qml": {
-      "blob": "96aed120c4902f1828a8fad79a90e3b80ca71335",
       "path": "modules/common/Directories.qml",
-      "sha256": "a93994b656ec158f4261bb5a501653f42ad923cb6832f13d57470ed26d7f2b06",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "036c54e367988917af27fde37e84bb576a6e23b045f7dbd4fc61ac6859956e04",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/FamilyPartLoader.qml": {
+      "blob": "b0b853ea239711923bde40f3273b88c9237873e5",
+      "path": "modules/common/FamilyPartLoader.qml",
+      "sha256": "72b5cba3c8845bac27f9a06ef8b77c1fb377ec295a89594bbc7397a0b5c08649",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "41f74e21adccd2e6093f48a2ccf380f5ba86b1ffe1b171d7f5ffb66a1fd61388",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/FamilyStyle.qml": {
+      "blob": "69c0038a1bfe346b3b4e36ed200cb4f39d5c65fd",
+      "path": "modules/common/FamilyStyle.qml",
+      "sha256": "f955ce364611dd6661508afe03cf335c25d040e3c0ee19f7720b504c8c10349a",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "d7e624862b4eb68be1ea93d245ec0b41b1fd28bb6ecc40a5393609518b5fd512",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/FamilyTransitionOverlay.qml": {
+      "blob": "1dd63bd31dd0dfb44de04eeedf9955d2a8bc1a63",
+      "path": "modules/common/FamilyTransitionOverlay.qml",
+      "sha256": "debbe97e07472c73ce5b6216709022f93a77b1573e232e4f8e87ac1bc40572ec",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "cf334f9ac213c3b41d4641359f661bd6a1e1624ff2d14ab6cab2b5c463c3e9e9",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/Icons.qml": {
@@ -3144,20 +3189,60 @@
       "transformed": "d6df7260141c809b06d891f8d6975c4359d5f890785be25f75bc61ff07a5c362",
       "upstream": "snowarch/iNiR"
     },
+    "qml/inir/modules/common/Persistent.qml": {
+      "blob": "8b85c12aeedd67b85fe0ef4d782dbb499264b04f",
+      "path": "modules/common/Persistent.qml",
+      "sha256": "4deb5c30d8ba10160f9f49fc3824a039ea73340c38885882235c7954bae84b6e",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "4deb5c30d8ba10160f9f49fc3824a039ea73340c38885882235c7954bae84b6e",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/TextEditMenu.qml": {
+      "blob": "0d9b3d7e3bc74b3842dc56dea5b0935bac49643e",
+      "path": "modules/common/TextEditMenu.qml",
+      "sha256": "e46eac970add3a8890a6e99445ad4ddc143dd60ed52ded21b9b4e6eeb38df574",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "eac8cab3e61d89119401b93c503a1a360df9298f7b37a9fac2c7b267fd2f001e",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/common/ThemePresets.qml": {
-      "blob": "6ca0a452628be7e2d5f6d5bb9e52d81869b912bf",
+      "blob": "082117ee59fd8df3d4eb9f8a9486f701650ea0d6",
       "path": "modules/common/ThemePresets.qml",
-      "sha256": "621b25736d46329f1148826028c1db79f38649fe337bd60edd47060be3ed8a69",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "23a20d531f83cbb4d4f2f770a452bfa125ab05abee4b62847f236a5faa4aa3cd",
+      "sha256": "7b466b0db8916979cc8b76f8cac980eb8505bb0bdcb2753a79e83f77444bdd69",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "4c8fb49c82aa8ccae9d6e19ecc89804dd1cb3ccb2165785e368cadc8e5d295c5",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/Voice.qml": {
+      "blob": "72619abdd120d4f669c504ff4f6758e8040260f8",
+      "path": "modules/common/Voice.qml",
+      "sha256": "a2ed041fa5e5c3d6492cfa5c86255660c257e9744ac030964851be83d30d0529",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "3182e80c495b036977c19f80c234447bee881140faaaadebe5e2d998bdf0eeb9",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/functions/ArrangeMath.js": {
+      "blob": "58676e2bb2802244e49eda4ca5d30031461a93e0",
+      "path": "modules/common/functions/ArrangeMath.js",
+      "sha256": "eb5ac3c4066cf6470411db015f37d2ce9a9ab50adac10316e913b2ca61c8dc62",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "eb5ac3c4066cf6470411db015f37d2ce9a9ab50adac10316e913b2ca61c8dc62",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/functions/ColorUtils.qml": {
-      "blob": "320c9460074a31120377518ae4608f7c2b0cb0d5",
+      "blob": "77719acf611a4c67418fb904bbbf2bfab529c908",
       "path": "modules/common/functions/ColorUtils.qml",
-      "sha256": "3f76472ae6352dbe86d0ca4ed86a583afc89c04c8d77e5aff5843e79673c5fb4",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "3f76472ae6352dbe86d0ca4ed86a583afc89c04c8d77e5aff5843e79673c5fb4",
+      "sha256": "8e49f9c8987a93ed034242e6de6c31008868e54bed2199c40db85cf3500fa127",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "8e49f9c8987a93ed034242e6de6c31008868e54bed2199c40db85cf3500fa127",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/functions/ConfigMigrations.js": {
+      "blob": "771aaf765f9fd32130fa057a8e85d0c38d673f27",
+      "path": "modules/common/functions/ConfigMigrations.js",
+      "sha256": "894d1ef3610cb72119e50ec16ea274583c30eedc135d2c95f145f2c0ae7e63e8",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "894d1ef3610cb72119e50ec16ea274583c30eedc135d2c95f145f2c0ae7e63e8",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/functions/DateUtils.qml": {
@@ -3192,28 +3277,30 @@
       "transformed": "823ae172fb1601ba778025fe0ae1e1ba453523f8f1a4f6a4bb8d8d1bed3c9965",
       "upstream": "snowarch/iNiR"
     },
+    "qml/inir/modules/common/functions/LyricsMath.js": {
+      "blob": "837fe6a19ec1079973efbcb79e34e51cb39d1a40",
+      "path": "modules/common/functions/LyricsMath.js",
+      "sha256": "40353cb94ceb96f94613a8b13690d741204a9dafb46157f7e5f48d9394ed837c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "40353cb94ceb96f94613a8b13690d741204a9dafb46157f7e5f48d9394ed837c",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/common/functions/NotificationUtils.qml": {
-      "blob": "d6adcc0f6b3b094d158454a8535acafb3af7abf2",
+      "blob": "e2e1ca761d5a3d89ad353d5acc1e699b7dcaeb65",
       "path": "modules/common/functions/NotificationUtils.qml",
-      "sha256": "7f3618d1d05d0e207811ecbac12de0520d49183e1887ad50b68caf828136afdb",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "7f3618d1d05d0e207811ecbac12de0520d49183e1887ad50b68caf828136afdb",
+      "sha256": "d3725f40f5bacd5f3fcbc53e259a1663cb8f5f32b793238109051963fa58d852",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "62877af933c5692a95762704e0ebceaab721370a54e47056c65e39cc5d55a930",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/functions/Session.qml": {
-      "blob": "f48feafa39b90397590b9ac43a41c7faf104f272",
       "path": "modules/common/functions/Session.qml",
-      "sha256": "ff658b555d0792b8b51fea6ecc5fe686f660450a455137c8ee24c809c49c1fd7",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "930f4621f2b75180993c0b9df2340bf18b1a760e00c0e3b202d8cbcf3e892b9b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/functions/ShellExec.qml": {
-      "blob": "70a9b039fd6e983f606a47971387910960a8a55f",
       "path": "modules/common/functions/ShellExec.qml",
-      "sha256": "2c35d3fdcdfa22206f5f92ca17683ea3bd04c5d76e8fa5260c9aada706404e7d",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "f0deef92de5ca83ea7f33af2bcd61487de8e1ff0fee0c23a777c5dee204631df",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/functions/StringUtils.qml": {
@@ -3240,12 +3327,36 @@
       "transformed": "69afd0a5a1641701d71376cb6874e71cab1068195c67204eb702bf57146de4a7",
       "upstream": "snowarch/iNiR"
     },
+    "qml/inir/modules/common/m3/M3Palette.qml": {
+      "blob": "d8e11a31df65317262141fac588295cd4d2e56fe",
+      "path": "modules/common/m3/M3Palette.qml",
+      "sha256": "e58cdc42570208d3dfefa8e38d1bd380138fab4102bebbec3d4a9b9e443ebbc0",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "6327487989709c9ef4a9e7969b1c7886c788412e152e59e366f1bedfe06620af",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/m3/M3ToolTip.qml": {
+      "blob": "243c79f8d1cae98a1519b44ed24083efa57ff04a",
+      "path": "modules/common/m3/M3ToolTip.qml",
+      "sha256": "b38a79956768ecc9d9afeee61f684f53bf9f433442e796c438e512609c525645",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "b43e9a21fee4519f1e361abe33a51cc6c5c3b6b1494afcdfcfb88ae3ddeef2a7",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/m3/qmldir": {
+      "blob": "4192ba4b3e09d2fc8d9237ad3cc9f0bc85b9c415",
+      "path": "modules/common/m3/qmldir",
+      "sha256": "329724e686ce56bdd6952f946f92ad521dfde59fdf0821da9635141e5afff0c1",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "329724e686ce56bdd6952f946f92ad521dfde59fdf0821da9635141e5afff0c1",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/common/models/AdaptedMaterialScheme.qml": {
-      "blob": "d9da5ae7644a34b53a14eb5217fae9a8f3e1f6aa",
+      "blob": "07bd23c183682606f1c765896a4efd93b928a6ab",
       "path": "modules/common/models/AdaptedMaterialScheme.qml",
-      "sha256": "018c2dc42308fba4c2201442ac874068b6c07d640175de907372dcebac6b74d6",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "3d2218ce04ada75f6965e497746bace05575a067c25cbb345fd474787c10868d",
+      "sha256": "7cf6220a029a1e66c81b6bdf607f82341e4f8a2ebd1736cfb42acd1473400e0b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "cc0e60738935fe69a7fe7ae4bbb47ea5aaaf39554b418b2dbb6bc4dcb8de30ca",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/AnimatedTabIndexPair.qml": {
@@ -3297,19 +3408,16 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/quickToggles/CloudflareWarpToggle.qml": {
-      "blob": "f2a75db9b6055f7dfd664edf05dabafbee9f939b",
+      "blob": "e2d08e599c8d7fcf2ca2e73f3eded9f88408ce64",
       "path": "modules/common/models/quickToggles/CloudflareWarpToggle.qml",
-      "sha256": "00b7506760273c08df19a5fe1b910afd83ca5195c384c044030ce1d408029a26",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "04daaf276849fede18981faacda872aca9182584876d94df3aee0e915612cc30",
+      "sha256": "d5a6be9937e9f7a6c7612a8948cc77f76c043150a98643ec29b97af1355ad48e",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "ee3d8662a688985f51eb48dbf1cdb560e02df601fe34a6eb50dcd164448e8aea",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/quickToggles/ColorPickerToggle.qml": {
-      "blob": "d1ef34e8a72a67de705d9dc1c5969ce7c3a127a0",
       "path": "modules/common/models/quickToggles/ColorPickerToggle.qml",
-      "sha256": "c8b749354c274ca35d4ad6b93539831aea8f3cef913f36c849e91f1f34501707",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "e57760d98d8fc47989e75816d230feb78eb9204b7aee6190e6425e91c0508e89",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/quickToggles/DarkModeToggle.qml": {
@@ -3321,11 +3429,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/quickToggles/EasyEffectsToggle.qml": {
-      "blob": "414a2068d1f538c53e0d3817aa8ccd254f695135",
+      "blob": "3bb7e5b1b21a687fc7c874dde3318184bc0e5f3c",
       "path": "modules/common/models/quickToggles/EasyEffectsToggle.qml",
-      "sha256": "fd8e2af5ccc15c641d3ada07a2d2e8699c824d77482e177194956bd4191be0bb",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "8c42e20213fd1a9930667251f5eea816b8403c89dbb57a78200e1701b77b0808",
+      "sha256": "df2a329cee0b0c8642b23759f9211b9522f658ef0efa3755f90ede78dba873b6",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "98725b8abf59d96681caaebb11cb3c47b73b3524fed8e33f6bebd272a1955047",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/quickToggles/GameModeToggle.qml": {
@@ -3337,11 +3445,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/quickToggles/HotspotToggle.qml": {
-      "blob": "87af1eeb52ecc4b5ddf356bc7369261bd9bfb4ee",
+      "blob": "22d88602237db519592ae493ebe87a77bdf61ad8",
       "path": "modules/common/models/quickToggles/HotspotToggle.qml",
-      "sha256": "ce8f82b2451f896e7117eb88dcf044489831ea461b57b7e13067b6aa9aa66f38",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "f68fe826bef2670d4c3226d54a102fb5459ee24b219e63f1668894085004bb49",
+      "sha256": "da02c819f9cb3a472bb02f2f4483c15e98b828458e2194e6476e2450395d9c6b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "fe14224ff555c1833ed711513d87c65befaa7d7e9abc749fa560272cf9296a6c",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/quickToggles/IdleInhibitorToggle.qml": {
@@ -3401,11 +3509,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/quickToggles/PowerProfilesToggle.qml": {
-      "blob": "6fa9d38f50e693b8fcb65e10479883450b2383f3",
+      "blob": "8e6c0d89b58284aedb38ed49e89763825af03b2a",
       "path": "modules/common/models/quickToggles/PowerProfilesToggle.qml",
-      "sha256": "35e9694fb9e1b4132a255067b0daebbbdf71cd9bce3dbed95a1f4ae9bea57967",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "c74e1cdba84a900e11b416fe732880ffee13a1ff71b1d0c9c091098d1f9d35b6",
+      "sha256": "67667bf1ba534c6483ed647fc1cff6800c3b9085d5dbee1159f370c8f5493319",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "caab22a653406371b5e1b90e394e328f24077b31093f11aa251969ff1d4f6ecd",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/models/quickToggles/QuickToggleModel.qml": {
@@ -3432,12 +3540,60 @@
       "transformed": "25fba6d79a46d24027b014d58380a2b8bd394ba8b6f7bfaefd59aa422ac5eefc",
       "upstream": "snowarch/iNiR"
     },
+    "qml/inir/modules/common/pill/HeatHold.qml": {
+      "blob": "2d5428bd6b1b834b099060391203bfe61336531f",
+      "path": "modules/common/pill/HeatHold.qml",
+      "sha256": "cfb04fc337c041ca116f8629aa8b6465748d35761d38368edc199661ba6c80c5",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "f92a31d7a9f4416aa428e9b75d6bd5905c80c5c544a8a8bbc0ba3da4288339c6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/pill/IslandPanel.qml": {
+      "blob": "007828dbe87242e104c3cc2fefccc9ba155c0eae",
+      "path": "modules/common/pill/IslandPanel.qml",
+      "sha256": "07a781873ffa1878442665c1f6479e6945e5c249eb37fef27a3fb11f1d958df1",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "63334a1ccf8c33516d49a24d4ec91d338814335d1fde83024b3399cc570201f6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/pill/PillMotion.qml": {
+      "blob": "26e1fcbd0eea0f87638386fbac6e2adef837940f",
+      "path": "modules/common/pill/PillMotion.qml",
+      "sha256": "79638df7ff6bc6535ee18f37adf196a0ca7f95857d35ea845479146692622e83",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "d3d52c5c3506bc320d9cfc777ab2b3accc1cbbfb0334fb03c873e050639cef7d",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/pill/PillTheme.qml": {
+      "blob": "2e54185a1ed587ace708234b0b7b28e3b392b948",
+      "path": "modules/common/pill/PillTheme.qml",
+      "sha256": "701f7c06fcc27734af3ed07ea54e40badce0d4abd24b8adfd978f13b19789fd1",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "17dd9dd443ec9f7bb8ce3218eea8fcdd4a8b077ae1dc6e013e8f659afbe9a678",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/pill/qmldir": {
+      "blob": "4bc4122e219012e6c6327fc2263b8c9b5aba8e70",
+      "path": "modules/common/pill/qmldir",
+      "sha256": "be2fb633b44676c8a9ed6936d3c865def4761eaf82e7ac8baf0751110e38f357",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "be2fb633b44676c8a9ed6936d3c865def4761eaf82e7ac8baf0751110e38f357",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/qmldir": {
+      "blob": "c238afac5dfeae0b947b8bd742e394606791b790",
+      "path": "modules/common/qmldir",
+      "sha256": "ca251bf07e31155fcaed550103198efa97ee58679051fc9271011fd094e10f00",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "ca251bf07e31155fcaed550103198efa97ee58679051fc9271011fd094e10f00",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/common/widgets/AngelPartialBorder.qml": {
-      "blob": "b36fe3b70d5363c313ec2605331121bf302f19f9",
+      "blob": "6843c550d1295ece2decb13ddf350ad9e91b5f0a",
       "path": "modules/common/widgets/AngelPartialBorder.qml",
-      "sha256": "a733b9d256d39d91e30df3117a50701f96fd773e23fde4dbc56602449d1096ed",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "6d6a0ecee64b65c9b9ad4718a8e277c06fb75851f240a8aa74a4ba72c4295863",
+      "sha256": "999c9ceae1739ac438b12123124f7556194fb63bf2759d646679842b964195bd",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "173ec07595e79fb8324742071b66aad653ff59ecf37cf2f194bea3b4e1bd281a",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/AudioVisualizerLayer.qml": {
@@ -3449,11 +3605,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/CavaProcess.qml": {
-      "blob": "2e396052702d66b28d344238fabb8ab892d51c15",
+      "blob": "0e3275a0d088a33990cbb32c589f7f16356d1871",
       "path": "modules/common/widgets/CavaProcess.qml",
-      "sha256": "697da1cfa2b76fdee97655e0b2908d4abdea5ff6dc6d6ee39a85bcb2964a83ae",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "bbe3161174cb13b4066dea39e4d6d60feb75b34c65e93f015a20cfb539746021",
+      "sha256": "e3d162ac34c76091e7d7b9920d53f65d521a28b412a54e5454c479a54741287d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "55baf47b01ac2dfb80a76150b3aeaac11cff10a86eaf5f773442e2efea9f9b03",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/CavaSpectrum.qml": {
@@ -3462,14 +3618,6 @@
       "sha256": "3f464074a03f3456220f129af3686780aa58c884a046ec832afe232dcce293ca",
       "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
       "transformed": "afa1b4d8926a294c8e576bad78c0cd973d97e5ab5bff9cfa623884ac9be1e07e",
-      "upstream": "snowarch/iNiR"
-    },
-    "qml/inir/modules/common/widgets/CavaWavyLine.qml": {
-      "blob": "c8abd9de6d18c00583a448f11b75b0f444d7fb6d",
-      "path": "modules/common/widgets/CavaWavyLine.qml",
-      "sha256": "37e387b98845188a89a88db04836e2903b4545655fa4992ca8715e53712509f7",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "5302671dae26843e19e86767a34beec10554baa666473de8605bddd4e381525a",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/Circle.qml": {
@@ -3488,6 +3636,22 @@
       "transformed": "d975179b459bd408f56ccee061876c2b1f5c74aa6140e67add7da135a1d683b7",
       "upstream": "snowarch/iNiR"
     },
+    "qml/inir/modules/common/widgets/ColorPickerDialog.qml": {
+      "blob": "83ed9664db8ba7cb99b35157d164617b20f02717",
+      "path": "modules/common/widgets/ColorPickerDialog.qml",
+      "sha256": "ca13a181d8868d770fb59d6840e2945eda955020c861fa2947e982eb2d2ee91b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "9a32e6bee35a79c664d46f014ef3497d7719fc8a82a277457cfab0f8f26e70cf",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/ColorPickerSheet.qml": {
+      "blob": "6c69ea873c2003e5f87bb0c84ae295ac92abed5a",
+      "path": "modules/common/widgets/ColorPickerSheet.qml",
+      "sha256": "1238a76d539dd6ff8a538ef8b1e6fca94f23a2317f0f75710d5eb0b58f9c4432",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "e96d5d588bee44895c51fceee4aac70a9b4ca14d385d5b1824564be4e4ee9d1e",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/common/widgets/CompositorFocusGrab.qml": {
       "blob": "a525676c27ddef3a55ee9a010b45e8a770973d01",
       "path": "modules/common/widgets/CompositorFocusGrab.qml",
@@ -3497,11 +3661,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ContextMenu.qml": {
-      "blob": "06bf2b0cec43a84f6110aedab83437831ad49cf3",
+      "blob": "cbecf4ad258f099eadb3a7845616259964c0ca0e",
       "path": "modules/common/widgets/ContextMenu.qml",
-      "sha256": "5129ce91bacac8f4b9c63a8a23efb45186137a805bce6d2583bebfa8c0bc32f3",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "c24d4d24254619f8ac01c73c10a98d062dbe3a5d8abf8523da7178863d85a829",
+      "sha256": "63e617a141e070579369ed7531492bf7ecf891c838b236e2c713110e3d6a6a01",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "276566c982a93223eba0f2e443564e8ed93a6c5ac854733c1d08bc317c05e2b7",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/CookieFace.qml": {
@@ -3528,6 +3692,14 @@
       "transformed": "83ce6a8da560483e974ba663d4439009503f0df99033cb92b86a83f60e61a62f",
       "upstream": "snowarch/inir-hub"
     },
+    "qml/inir/modules/common/widgets/DragEscape.qml": {
+      "blob": "87e573ca234cdf3dfeeb0656bd3e62cea9b2edfe",
+      "path": "modules/common/widgets/DragEscape.qml",
+      "sha256": "37c15296afa770ac13d91a9ae7e69ce473474477e5b9bb6f8e2056bc700f2827",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "37c15296afa770ac13d91a9ae7e69ce473474477e5b9bb6f8e2056bc700f2827",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/common/widgets/EditorialPaperStack.qml": {
       "blob": "d52c231bfb1c96a862cb7ad05c3c7c45d8201ac0",
       "path": "modules/common/widgets/EditorialPaperStack.qml",
@@ -3542,6 +3714,30 @@
       "sha256": "5dd7ae6a4e66ca6e0492252067046e5897d054f7318dbdd5f8aa612628b9a83b",
       "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
       "transformed": "2f858a6ff5d9b47b05e513efe35e0b1cbbf4b1c271390ca5c7a8509c6aec0f02",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/FamilyPart.qml": {
+      "blob": "0798ae95f1ccb3a2e0b96fd1728d054606996ccd",
+      "path": "modules/common/widgets/FamilyPart.qml",
+      "sha256": "cac3d11d439c18a8224a18ca3edb2b7cd90c5d02c3585344b8c44e075d1d434d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "1610eadf55231ee45b43084bc5e38bcd5488f5ba6bd1d0ad51aef309b0754598",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/FilePickerDialog.qml": {
+      "blob": "5cef62d9541c3847c1f967061b6a3dda586c872a",
+      "path": "modules/common/widgets/FilePickerDialog.qml",
+      "sha256": "1a468cea7cda8d8c19077852f98097c8b8f47ce6804727fdc5116d6fe210fa1d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "f60a9c97bc4509bf6ad951a9ee59e2703cd39263501c21ff6ec658e6c1dfd115",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/FilePickerSheet.qml": {
+      "blob": "469f223f4b4a987330ce4511617a7d58695ce719",
+      "path": "modules/common/widgets/FilePickerSheet.qml",
+      "sha256": "398e1e052f3cb123a7deabed946a5d285345a7054016c12dfcb98642a71f225d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "c29e303713b4b64374cceee0739030a839ae78caa9f6c9bd0f98d0ec5d1defaf",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/FloatingActionButton.qml": {
@@ -3569,11 +3765,115 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/GlassBackground.qml": {
-      "blob": "856293883322de0c96396398b29ce16bd25f38d6",
+      "blob": "4be050e340cdec9be432b72b933ce927432b62d3",
       "path": "modules/common/widgets/GlassBackground.qml",
-      "sha256": "5614f26e1f5aef465d4ed66016babc2f88e723e2ba502a5b3680932a1e36b892",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "e010420d9b65034f206fc8dbbe316f260f359e7565d037f206001d2f054d4ec2",
+      "sha256": "5ad17889597046aab84c553265d5da3c7171d83704de107719a32a0507ed797f",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "baf54288701319dd296b1158583d294ac964f79e82602cb0fdb17a1a5daf2cf1",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphArt.frag": {
+      "blob": "3c53282c21f197afd335dd28d62a346173d139ba",
+      "path": "modules/common/widgets/GlyphArt.frag",
+      "sha256": "1553cf7fbdcd369ff87f1ee1d50241c4ce36d9142b5ac8924690fa51e8c2c0ba",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "1553cf7fbdcd369ff87f1ee1d50241c4ce36d9142b5ac8924690fa51e8c2c0ba",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphArt.frag.qsb": {
+      "blob": "50e7e9cf249ec4523e750d20c273c07d8f58cb2a",
+      "path": "modules/common/widgets/GlyphArt.frag.qsb",
+      "sha256": "3685df1e0608c14c181f56de76f63347feb2d9d96c79b5d7f35821f888dfbbbd",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "3685df1e0608c14c181f56de76f63347feb2d9d96c79b5d7f35821f888dfbbbd",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphArt.js": {
+      "blob": "98ca1c280380d19e8eccd4c123bf304fee171ded",
+      "path": "modules/common/widgets/GlyphArt.js",
+      "sha256": "8c04114b993a3c6e1cd50d767b62ad6d071464ec042393b75c526dcc4623000e",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "8c04114b993a3c6e1cd50d767b62ad6d071464ec042393b75c526dcc4623000e",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphArt.qml": {
+      "blob": "7dc33bfd82b75b82c038da8780f195e21ad4e390",
+      "path": "modules/common/widgets/GlyphArt.qml",
+      "sha256": "62d23da698e2ce71e342d40ed61ff7e7475706ead46da160fc2f621e619e260c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "62d23da698e2ce71e342d40ed61ff7e7475706ead46da160fc2f621e619e260c",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphAtlas.qml": {
+      "blob": "6f809cbbe7233bfb7f628e3d726962b0268f52ca",
+      "path": "modules/common/widgets/GlyphAtlas.qml",
+      "sha256": "ad74c742b4f87e15f86a8a59a8a77bef06777b91d930685679937ec1a9bdcf90",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "ad74c742b4f87e15f86a8a59a8a77bef06777b91d930685679937ec1a9bdcf90",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphCompose.frag": {
+      "blob": "18ee93bad832aef5e61661d4985245b3880a84c2",
+      "path": "modules/common/widgets/GlyphCompose.frag",
+      "sha256": "04601f7791cff5ee93271a76e0382a7a0786ee3c15f3158670c142faa1434f4a",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "04601f7791cff5ee93271a76e0382a7a0786ee3c15f3158670c142faa1434f4a",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphCompose.frag.qsb": {
+      "blob": "036071e4a36700f8ea5b468d9580573a9dc01021",
+      "path": "modules/common/widgets/GlyphCompose.frag.qsb",
+      "sha256": "2391bf644b28cf2a661c87e4ea438c79d9a9031b2274cbdbccc0573d9f1f0123",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "2391bf644b28cf2a661c87e4ea438c79d9a9031b2274cbdbccc0573d9f1f0123",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphForms.frag": {
+      "blob": "09f6f044010e12208d19603a6fa63adb76bc7017",
+      "path": "modules/common/widgets/GlyphForms.frag",
+      "sha256": "38b251991453def91a6437be0fb395099496f0217060ef8fbfdd550d5268bff9",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "38b251991453def91a6437be0fb395099496f0217060ef8fbfdd550d5268bff9",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphForms.frag.qsb": {
+      "blob": "55fa09f5617ef492acf7b266312583f82a83f5bd",
+      "path": "modules/common/widgets/GlyphForms.frag.qsb",
+      "sha256": "f11cf93f8deab2ef338c1820f964301661118a97f50c27130928aee2e533202c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "f11cf93f8deab2ef338c1820f964301661118a97f50c27130928aee2e533202c",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphLookGrid.qml": {
+      "blob": "313693e7269bd5ebd3690f5309250ca7d41bd8f4",
+      "path": "modules/common/widgets/GlyphLookGrid.qml",
+      "sha256": "d433fa016526300fc36f50437962ea40949839ad1607f466b8d74e36028fc288",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "d433fa016526300fc36f50437962ea40949839ad1607f466b8d74e36028fc288",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphStats.frag": {
+      "blob": "f518d21afd4e43e3b1fff21eca82be5034034457",
+      "path": "modules/common/widgets/GlyphStats.frag",
+      "sha256": "337f1e6b259c70b9f949a3fe403809ec5e29647059d4918e583d9448c75f3998",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "337f1e6b259c70b9f949a3fe403809ec5e29647059d4918e583d9448c75f3998",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphStats.frag.qsb": {
+      "blob": "a5cff224de82f5bcbf93840b3399ce7ee5f2c862",
+      "path": "modules/common/widgets/GlyphStats.frag.qsb",
+      "sha256": "dede65b2eb9b4d0b1b7bf7339b0bce892e77dbbe4dd2e6af964bdfb844af46f1",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "dede65b2eb9b4d0b1b7bf7339b0bce892e77dbbe4dd2e6af964bdfb844af46f1",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/GlyphWord.qml": {
+      "blob": "286562c5a9691bd39cfcbfd8f06f23ca6939ce08",
+      "path": "modules/common/widgets/GlyphWord.qml",
+      "sha256": "30d93de90e4ed5729992eb77985904bb4cd3b46c699037cbeb4caecdfaa77b6d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "30d93de90e4ed5729992eb77985904bb4cd3b46c699037cbeb4caecdfaa77b6d",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/Graph.qml": {
@@ -3585,11 +3885,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/GroupButton.qml": {
-      "blob": "6cadd2d3dbef9a76c1e25e5e1699cb40a36df7d2",
+      "blob": "7678ee3a7378522c749f6e4b199586721d281b93",
       "path": "modules/common/widgets/GroupButton.qml",
-      "sha256": "5be194458b0d504e2bbf0a929a524af3950b889e6a8108c82ac9421834798c63",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "65c2d858a1d6bbb6da8a422026e06aa1089aa5e4434ad53f63b581bd9080fd4a",
+      "sha256": "ec35dd127a03311635114650501050c38bebe6a2f004e57f26dc031f27fb3258",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "f42992f68a6356388cceb6d25ca1be5b3696a8ce2e60175343460660d854fee3",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/IconToolbarButton.qml": {
@@ -3606,6 +3906,38 @@
       "sha256": "a3966e80cc91e38dac54b7f7888c7a3703f1bf7b9881ae707456ad43c1305dd7",
       "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
       "transformed": "a3966e80cc91e38dac54b7f7888c7a3703f1bf7b9881ae707456ad43c1305dd7",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/LiveWindowCapture.qml": {
+      "blob": "3abb5d35817cfb198ceb8aea2ec70f5dd25255b7",
+      "path": "modules/common/widgets/LiveWindowCapture.qml",
+      "sha256": "c43d087bdf27b214453f8df94cc9cf954220c55042e1e435beef0cfbb4377a76",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "fcd416522dad0283ccf78ce5c1ce718b73eb607e841cefc574d388f63ef3163a",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/LiveWindowCaptureView.qml": {
+      "blob": "64f83f4e0b9ecd3a4f792c69bca0680861046333",
+      "path": "modules/common/widgets/LiveWindowCaptureView.qml",
+      "sha256": "bbe75b7d346c4b925a73ebdb16127aaa8a132f263adc6e1745da6b921ca6fa98",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "859cb723e460cd5813cbd97f819de4cfb47914037c7fadd4ce1527dca1c9891b",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/LiveWindowCrop.qml": {
+      "blob": "2094f0466aae350a8c66ed9b2a85aa5a0977e9d4",
+      "path": "modules/common/widgets/LiveWindowCrop.qml",
+      "sha256": "a30ad6c1b8c2b5ec13a0ccb105481d02128abf9a4d297a6a8a79fab2a8cdb042",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "16f88bd3f0a6e2c3b270eb989a586f4ac6dc9502b266ccb34970f73e470d528e",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/LiveWindowCropView.qml": {
+      "blob": "3495b1f7dd85a8fecd7094d1c9cff612385c2366",
+      "path": "modules/common/widgets/LiveWindowCropView.qml",
+      "sha256": "3095901cb2aa84527c33169ab88ebd8c214bff91b777c7e855bfb8f7a7e6c81b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "fb609771c644f4a6ff853d976dfb1c90f184753e448af019589261cabb860a85",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/MaterialCookie.qml": {
@@ -3641,19 +3973,19 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/MaterialSymbol.qml": {
-      "blob": "4b11f3543879d2da14132c5e4017331489412ed4",
+      "blob": "e7fb3e77672f0a268f4a489ca3c9248863b3dae3",
       "path": "modules/common/widgets/MaterialSymbol.qml",
-      "sha256": "7d40cd93285048e46f1079a105b1a8e2ce81497ca3d5f46a2e8d696a020d18a9",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "1ede9ec913a0dff981d308545f9abde62692f37a37f33ecfcc9a32b653f77a0f",
+      "sha256": "19a7054816516da7c3e216c1eecaef92af86ff483e5fdff7365b59d48e6810e4",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "698851f616da2675e0e25042f9bfae5c7ca625df65a1436d242383577142a538",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/MaterialTextField.qml": {
-      "blob": "33b7bcea95f067ded862f9b3c347b2bc2ac64867",
+      "blob": "93f3686a812d26d2e46664dc49e18821460ae03e",
       "path": "modules/common/widgets/MaterialTextField.qml",
-      "sha256": "4770854d8bfb2f30e2b3f6e5d63e5b019440c36e644d156aae677618a06b96ca",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "55ecb8429022cc29ea01343127e249f2bd468d975e2e3624523d17c7e160cc2e",
+      "sha256": "385922f624b937f7a1b3af79c818716578eabd21fc64f3b9be9bedb64ea7188d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "e9131b6ffb94eb9dfe2b8c2a8d834d5fd60b5f7bea1d26fe2dc26f44a0d320d7",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/MediaArtwork.qml": {
@@ -3665,11 +3997,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/MediaArtworkResolver.qml": {
-      "blob": "036dd709267d85b0158ef1d452acebeb405f7218",
+      "blob": "92a18f67eb78223163bbdb775d24cb93bb624511",
       "path": "modules/common/widgets/MediaArtworkResolver.qml",
-      "sha256": "87650263955e5b44aaf84a1722a57a0cd254f401ee654b33566573f13dd772c4",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "a92a1eb600c79c2fb23f7395b98af5fa70e2b5ac406e6e7c13aec44f66426e35",
+      "sha256": "35f5d2af2cdf36d0648e8dbb83c143f9716bf3f57027e49bf6c7b885813d9a8e",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "442a069a53c435590c089a52d4afa8f44a39295b24d219f58bb943773ff1b5b9",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/MediaCrossSlideImage.qml": {
@@ -3713,11 +4045,16 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/NotificationAppIcon.qml": {
-      "blob": "8a5dfcc14eb672f3eafd2a6a8f600e10918a6e39",
       "path": "modules/common/widgets/NotificationAppIcon.qml",
-      "sha256": "376c14091e66a44608ce106a7cb867cba8aabc913a1370431967a8f858f79eee",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "ccf59351308be13a2eb8724d10c6efb76c812490a114268089126d3194ada434",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/NotificationStatusButton.qml": {
+      "blob": "0522afcfa1d1ac45a5be2efaad16059da16b2108",
+      "path": "modules/common/widgets/NotificationStatusButton.qml",
+      "sha256": "bb671ff0c42c76659e150bf2d52c36bdd9863be32643ae668b04941fc1da5ca4",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "5d295dbe696fe5d5dfe47230f2e4b3a4b6326132c6d188074f0e1d5ac90e0bc2",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/OrganicAudioBlob.frag": {
@@ -3785,11 +4122,8 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/PanelSurface.qml": {
-      "blob": "2378f3a06533fec5d5806d230fc484c8c8f2f2a0",
       "path": "modules/common/widgets/PanelSurface.qml",
-      "sha256": "bc6f5c91d8193d3e86ca2fc7f9265b46782229e59c00eb3a8497329dc7491af0",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "79cf247dd4389a181d7617ab9051f2b055ace9328d0c7d29797e198065db6546",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/PointingHandInteraction.qml": {
@@ -3801,35 +4135,35 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/PopupToolTip.qml": {
-      "blob": "9006182d1f634b36e08f26c72ad8e87fe97add05",
+      "blob": "59d30748ed5b32a4f626fbd5e0fd52b47af28d6e",
       "path": "modules/common/widgets/PopupToolTip.qml",
-      "sha256": "6cfabe1ec0c501f6c74ca35b78a61bc83ca4a7233b121da480d6adfa3a5c2dc7",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "471762a8ff3958006d638c6b5c3d224b9f264c1fcf7815e6b4cf0c5ef90433ca",
+      "sha256": "e26d0bb9be3375f815060416a5eb55f04018cbd9de594acfa161bf1a2b509ac6",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "85ebe1778238ee3b35cbba7cb777370a2b3361767a620f1413d5ce77c270705e",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/RegaliaControlFace.qml": {
-      "blob": "36ba83899cb6a7b459e29250eb0ad94d053d0700",
+      "blob": "8c760c0e8fcfd01e29cf1af3f1a361df4b71286f",
       "path": "modules/common/widgets/RegaliaControlFace.qml",
-      "sha256": "4625505435ece18a39701d4716b550670538c57cce4fd5cb5e593773c1976f25",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "3025c2ccf2ffbd08a39f729e4d325b3754e56a4efd622fac022ea1e2d43f12e0",
+      "sha256": "bd05429b336227e07680b68833d94218ab7a6a898b36c8504259d06dca03ac3c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "415e35689f35ca0a5438c1c1e3d60577b87719e68c3e6e2bc489061418bf4553",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/RegaliaPlate.qml": {
-      "blob": "6f9892d18e4b325265f6d8dc40cbd224314c0d5e",
+      "blob": "ef10f08400794f6fe4c7acc2b6d252f117924a00",
       "path": "modules/common/widgets/RegaliaPlate.qml",
-      "sha256": "61a9cf3f8f43d8e9f6f805d0109cd9a80276dc82a887c304e3c325133a022f8c",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "6a1ae9f7779f5ed93a6a7cffc3fcdf4df7a6a7a16c2aaa1672da3430ba8f7e6e",
+      "sha256": "dc1c5fd6116fa55174802fd80354a4a7173679ad48900b9b0af1703c62df04ea",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "0bb2d25b39a6bfde02cb0061083fdbb9df7d27532921cfdd37674bf7ed836e36",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ResourceUsageMonitor.qml": {
-      "blob": "ceab6f09b53f72f458c91d473ff454a8ac0e8c23",
+      "blob": "8a38eac22ded96c4f493f79e56dc7b613dacd167",
       "path": "modules/common/widgets/ResourceUsageMonitor.qml",
-      "sha256": "27507e313b8b673fa63516bae188bcc776693844a10033fb891297558eb00459",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "b32008cf482bc0f6cfb5b5f67264e45b6b24e550a27f2e99a5030437755c80bb",
+      "sha256": "7f5783577f1470e05e7a926bf33ccb89760d8ef5ed44927204c9b326929b2235",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "a310b3eefb71b22ca7d4af4be440e8ee9619b3fbbac0dc6f7d3d63d171de05e7",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/Revealer.qml": {
@@ -3841,19 +4175,19 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/RicelinSurface.qml": {
-      "blob": "4f88a7ffd85700f339db66cde0449c92e1bfa955",
+      "blob": "51e11b0b621bf2df922d89b19031f8b192b9caca",
       "path": "modules/common/widgets/RicelinSurface.qml",
-      "sha256": "db35015b54183758df8eef051e7615542342e2d5cb854a8556c4f63b403798f2",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "f25e6a0d78a345aff6aca6bd5aadf511522414b233d706e374d84102eed16e20",
+      "sha256": "0235868d35287b0a3b72187b2e4a52c240e98e3201cfa9deff92a8ee6d998b41",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "ebf389e0ab0ed78eb314d57ec5dca334ab84ef4b6c358e704e30914e07b3e40d",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/RippleButton.qml": {
-      "blob": "d4af751f10150e776fa7e82cfb8e0f02484b6bcc",
+      "blob": "b1a4bfac0ab8200f2292423a4be29a49e0975421",
       "path": "modules/common/widgets/RippleButton.qml",
-      "sha256": "40ca2183a4efbeb73ca60fae2f35623c9112b0091a0d9bf388966f22a78b684f",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "d16806d3e0b4b3769e88ccddc25e9ffb47d74446e5c4c70e7984a16017f487ab",
+      "sha256": "d73e91cfd3f954b8e7103ddf14bf9c38635dc3fe2d345f568002949f2c6e9638",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "e4154b4b8d8fcccb71d75d8a57b67b2d36e887128c3a7f29fa8a1235a4fe5a10",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/RippleButtonWithIcon.qml": {
@@ -3872,28 +4206,44 @@
       "transformed": "82dc336c6b3f18a351a9d9b9dfb12f276e724d0cb7169717db91ca45243dc5e6",
       "upstream": "snowarch/iNiR"
     },
+    "qml/inir/modules/common/widgets/ScreenColorPicker.qml": {
+      "blob": "1bc2a439ce726b5334d8344fb80ac4a3337f9ebe",
+      "path": "modules/common/widgets/ScreenColorPicker.qml",
+      "sha256": "f9ad05298a25695976231210e3b9677de1657b6f24301509aeaafad638198e8a",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "c05fa28ca01ba6b2970bce04d21d6dc206be769e87bfa960a2677aaed26bdb51",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/common/widgets/SelectionGroupButton.qml": {
-      "blob": "9266cfccfba78353765e428aba5aa1a5f20acd9b",
+      "blob": "a8e5a53153b9b0073cd1b9c24c78c575cb569e62",
       "path": "modules/common/widgets/SelectionGroupButton.qml",
-      "sha256": "24616efc2b72b4def33d1a8fc99aba1ed8e4a33b58f38a18cf34ea326c1e6b7a",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "5c56caed98ecef3c425940d27fed60eb8d2c63138bdcd787aeac61928be768ce",
+      "sha256": "b499795e27c115a35fbe9fbdbe552b51aaad998edc3c3ec18e1fccbd55da1c80",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "70c1b55a9ddb1932010a2f7b7c74591d33fb767282d3556374bc5c7fdeab245c",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/SettingsMaterialPreset.qml": {
-      "blob": "a6c35fb970222e7d491314380028fb1114448f80",
+      "blob": "30ed2e039aeebaa32235192e4adedf62f9e1ea9c",
       "path": "modules/common/widgets/SettingsMaterialPreset.qml",
-      "sha256": "ed5676510100386f458d87465d795f71b48ad524adb414dd46f047590064d6c3",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "0d1f8085f2d4ad491b9370cdfbf7ddda335a587991f44748b680f9ae445e5911",
+      "sha256": "42b37442ec3bd1b496e319545027fe9c83fc6f53f9350e033cd7f53051aa16a8",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "0df704360c66a7a27cc2d0393e309d74076cf7a5846e5943dae1d2c1586f3ca7",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/SettingsSearchRegistry.qml": {
-      "blob": "8e061aa8689b64c8d8212343d736eba34a74682d",
+      "blob": "d2f26b50a24e3f44316ff4b19fbd95095ad8fa6a",
       "path": "modules/common/widgets/SettingsSearchRegistry.qml",
-      "sha256": "f250dbbc803e12f439f3f1cde85821c24930385088999f8b8ca1356fa9148f11",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "021ce51a50536f8cc6d790a074c4133edd6a6d84d291b08c5430971c22acb082",
+      "sha256": "27c3d7e64c9534176dd22ae1874fd3f0b304dad6aab29667fbe822a2a1371dbf",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "d58355271c884ea38b06c44fb6daa2804f95c855d534e2eb1c361853b333ccda",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/SheetButton.qml": {
+      "blob": "3debe32c55142839e63dd5b190f92afe8f0a07b6",
+      "path": "modules/common/widgets/SheetButton.qml",
+      "sha256": "de13827bb15d5f292364632133ea4f7b4226fe5c931b9302569d10ebbce3a46e",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "bcbfc038a22cfb39f045871cd7c21773af81e46623d2b74e2d926ea015cce562",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ShellEditSizeBadge.qml": {
@@ -3902,6 +4252,14 @@
       "sha256": "5819f3b7628ebbb56a9a0b2bc6701d95884b797ea234b241d4af625f7d773e5a",
       "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
       "transformed": "0fec2bdd8bf9ad44f7d33f1415faec069df609461ade32eddc04e01517ec5cf8",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/ShellSheet.qml": {
+      "blob": "d7e24ec49f309cb54174a03e9f8a0b537a6728d5",
+      "path": "modules/common/widgets/ShellSheet.qml",
+      "sha256": "997865c0f51ab771de2fdf110dd471af2a71638b04dc27420bb939d54251a804",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "86b31e26250b9c0f8cdbe8f46c82047510226db8bfe5eb6b92cc6c1f3c1602f0",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/SineCookie.qml": {
@@ -3913,11 +4271,8 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/SmartAppIcon.qml": {
-      "blob": "e57d49c781dd15910561e1968ccaa8ac691b5771",
       "path": "modules/common/widgets/SmartAppIcon.qml",
-      "sha256": "84cc050e44e6054387f049f2692cbd5f6e11e0327e1c5f8c06edd121245f46b3",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "9963c9b6762938b839252ff7a042fbeae281adb6070b2c6c6a18a538bb4b158a",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/StyledComboBox.qml": {
@@ -3977,59 +4332,67 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/StyledScrollBar.qml": {
-      "blob": "29573cf652eb593f1de5850efb208766265e8c5c",
+      "blob": "44c35199937a648320c485f9f69ed90f2bf8eaef",
       "path": "modules/common/widgets/StyledScrollBar.qml",
-      "sha256": "f4534d817ade632e5e4dce97e2bf1346d93d3b508ac1135b84ad80c72338508b",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "ce44f9d6ef8e545a7f2c2a70176f4b4d2d0337dea289c0f7ab82e9493d603050",
+      "sha256": "0612e93c02d6e0de7c910d4ed4919691462a1e1f13baa48816aad8fdb68c265c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "b4f2f5324bda42f9d8910ad6c7fd9ab4d9c5b1cb0d7d458beb9abe24eec04052",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/StyledSlider.qml": {
-      "blob": "3863d2ac6157c9e11318cd8c8635fa3223d66714",
+      "blob": "cc3c25d7bcc16b7ae2c4f8c6243c7ed0198adf2d",
       "path": "modules/common/widgets/StyledSlider.qml",
-      "sha256": "859f173b1ac97f8d3e364fbe6aa09aaf5f6b1f8699bfb1f6868079b8bb95c3aa",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "4d46deb34429b0214d02fc26588309bc341e7789fd77ecf978f9808739bb6a9e",
+      "sha256": "db955213d88503020c589c13037d30ed8c8b815cc5464f4907be7f6ce48ed2a5",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "702b7c8829f5ab19403c79f0a245773b131b0f0da0e0588e5aea5899ae3f055c",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/StyledSpinBox.qml": {
-      "blob": "35370a13bce87203f813ad4b74d51cad24b6eef4",
+      "blob": "b5e6e9a044cd69965d54a3c97b27d0df206e8b31",
       "path": "modules/common/widgets/StyledSpinBox.qml",
-      "sha256": "15c42ce522d0f3ce75fee64181dc81e767b3bfbdc716e24c42c51394eaca0ad1",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "a37d6e98c414c327373a8901428a2de6310b2e45c559442c7062af60b926bdac",
+      "sha256": "da0507ae8b15cc2819bc98183bcb8c00e1927667868b189712d988a3bda9f945",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "4faa5e86da3e474ba41c6228ae6924e742f5502aa4143853d35c3e1d8615181f",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/StyledSwitch.qml": {
-      "blob": "902738d17a82a07ba965428f8b529691f3910267",
+      "blob": "40070f2af39ac4534fa4b2cea831cb5089303bf2",
       "path": "modules/common/widgets/StyledSwitch.qml",
-      "sha256": "9078f0a4582c71d75a3cbb42be7f85bb06000e87e75d11e5a4bafd30a375a445",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "958cf623d8f91a524aafbfa1e2b846f339d092e2bab4bd0416c246c847be12d5",
+      "sha256": "ba65e83193ae2657ce017d6217b8920171368be0496e6bc952c271db98fa7e8e",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "9d5bae280e968a8e1f20c60ab0d66cd194c957fdaf37acf5cb0cfdf35a17a38e",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/StyledText.qml": {
-      "blob": "e80653dd8ef7812411441c32713c82f1c10c8104",
+      "blob": "e6c1b3c883b69a9f19667b08b06a80d21e5f18d9",
       "path": "modules/common/widgets/StyledText.qml",
-      "sha256": "e332d55e49e217057f23136f87eadaec0c0a9fe3b8681a025309ef83bba45ee7",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "165db88d196d6b82baf4ea17102d35223109e3931b05fb525a16c78d0c518c3f",
+      "sha256": "44085ed7195ad58150428d3dce441cf4609da4fea60467c50855a6863de2d54d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "293bb1a81ca7a05967c239b54725eb100dbb5028edd8e3cbaf23867175b950d2",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/StyledTextChange.qml": {
+      "blob": "5981873ffc8a9dd9a03ed6e0cd636d19b0ad1737",
+      "path": "modules/common/widgets/StyledTextChange.qml",
+      "sha256": "b9ed2ccfef34db94c6e3d87e6171c7f85f295d56ab32d70e644c34bc7fed5e7a",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "ba3c2c6574473f8513c7d8047e75b74f1809c7c1f43ad77a6a83fa04022ecdf4",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/StyledTextInput.qml": {
-      "blob": "4f56a0a9d063a356d49661a5dd88cb4e25e04e3b",
+      "blob": "5da95847e75328c4b1a9d45b00fb3c342172d3d5",
       "path": "modules/common/widgets/StyledTextInput.qml",
-      "sha256": "e4358cd402449f9b96434ef88146b16f74e803d62e991151afda341285f9d72b",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "ae6f1b1978e027dea75f0f958373eecbdfa0a3e09b5b03de0d65dcde62c1baad",
+      "sha256": "cd455a84fb7281e927aed90a2e66094686164ee9b8d557eb556f02b9bbdf32f6",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "6a67729edc21a86bcfc8b0d3ff3ffb2c295f9252e41d6b06819c9223d23a745a",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/StyledToolTip.qml": {
-      "blob": "0629ef5ef6fd6336d41669ea81ca5e71d1dbfb10",
+      "blob": "d43f001a9e2ee13c8713e0ef4d661f4f2fecef2f",
       "path": "modules/common/widgets/StyledToolTip.qml",
-      "sha256": "f29d67a5cd1b0b633c1adb8504344da7f806b34cd99f73ddd00919f83636a311",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "177af1fe5049c06a2b88d83cb397a4616291f5b15fc8c8cbebd132cfeb5c1406",
+      "sha256": "aa80b43e84ca5f7c8820a9697a6346dad7955ff2f3e23a8692ed2d00e5295279",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "32d3da99772bd415b149bdb85dec3166e8c8e95d28474a5d9cebda0c93737e2e",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/StyledToolTipContent.qml": {
@@ -4040,20 +4403,33 @@
       "transformed": "68231cb342c327f76f6d4d70fbd345809e1f1d56e0077027dc97847d7dac9be0",
       "upstream": "snowarch/iNiR"
     },
+    "qml/inir/modules/common/widgets/TextCursor.qml": {
+      "blob": "a6bebc8eb0169f865e234a5b16d9a818b3f9717e",
+      "path": "modules/common/widgets/TextCursor.qml",
+      "sha256": "ddb8c1113b2397b4e35267d4ca5d2066104d461a475e3048a486c6e92421e9fa",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "3159c6d7b45c52ef382ee6ead4c3045dc5797bd2a02e049f1530b4d59afcb77b",
+      "upstream": "snowarch/iNiR"
+    },
     "qml/inir/modules/common/widgets/TextInputContextMenu.qml": {
-      "blob": "2c5933850f4a36e01003629d409497d32fb3b9dc",
+      "blob": "8d3aeed64ca6c56b9a6ea9fd047480f7ec0d6d78",
       "path": "modules/common/widgets/TextInputContextMenu.qml",
-      "sha256": "84d9bb5a21d162ed0426a56f579bf33dd76cef1b38f43ac781586052c5af7dce",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "4efd89b6dbbafaa446fbed91e294600690589900c9bdc306691f4b6b785f1c76",
+      "sha256": "36f71bfcbb1a69054716bb8ac8b78ed305fd2cc4eccb7532f1c4394475b67ac1",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "321e9e05f2ba475999a3dbd7bf5f206037a12f1a76e09e83bfaa6120ec5a9298",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ThumbnailImage.qml": {
-      "blob": "88e439544efb6cff20d6d33142ec211061602cdb",
       "path": "modules/common/widgets/ThumbnailImage.qml",
-      "sha256": "46a5cc0b5aa1cc943cbf19381e1c044751245ce118247b3466f44db451d90bd0",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "c6bbd7992865bda5c8f9a182bdb09a2196691df918a8e6fb5e86b57f2356c98d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/ToolTipWarmth.qml": {
+      "blob": "57a6ad1cfb6348973c50638a998a5a961d3db48f",
+      "path": "modules/common/widgets/ToolTipWarmth.qml",
+      "sha256": "bb9ae3dbcc0cba0bbd12d1e479deb64a011d1966b715504d394c514bc4ca4df8",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "bb9ae3dbcc0cba0bbd12d1e479deb64a011d1966b715504d394c514bc4ca4df8",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/Toolbar.qml": {
@@ -4073,19 +4449,19 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ToolbarTabBar.qml": {
-      "blob": "f614ea972690b5575965061670326bf8e40c8fd2",
+      "blob": "04dc019038f4eafd1676ea967c597447bb9dccc2",
       "path": "modules/common/widgets/ToolbarTabBar.qml",
-      "sha256": "88fc0ca1acce0999e7f4c9f8037c40e64e51bce6d6390da989d12765cb19f73c",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "27e276e1293a5f9742c6423641a2f2fed38933a578b22f094b6183800bc6ad0e",
+      "sha256": "d53db6fd602e7ab7f1d7950d396b71c0185e4f07ce84b0be74f61c054bc7e307",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "94ff42155e6b06b28327e33db26336e7639975cdcb667eb0626b940122684d7b",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ToolbarTabButton.qml": {
-      "blob": "970aa69da6b69794da7693ef11f601c06780055c",
+      "blob": "51e8c25c7ae2524f837be2a379b739cdd1c17d2a",
       "path": "modules/common/widgets/ToolbarTabButton.qml",
-      "sha256": "ce7df02f609be751116504e9edc262659e8a09840fe2319495fa928ba6d8e97d",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "50e5f1f0cfd4095e61865b59b04b8a6cee4e44bf1a677215864871f25ec76ae6",
+      "sha256": "34beda38c32f8b21fdfa106a8a894943c09f0dd7d43584b9850160c60bb61cec",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "87e8a127a42a62e9948154ffcdc603044947c48e22fae40cb0cb35e64e1b5e68",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/VerticalButtonGroup.qml": {
@@ -4097,19 +4473,27 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/VideoCrossfader.qml": {
-      "blob": "88ab3eb5f7930569c0e82af7e6bbec6c5d916724",
+      "blob": "7adc3fbf4482cc76429629bf13d1609c12d975e1",
       "path": "modules/common/widgets/VideoCrossfader.qml",
-      "sha256": "572c32acd86750ea41a945e7e3a8849b368bfd677c15c1a829eb88bae4d2a94b",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "c6682622687f811db51bb4a53bec5ed6098beca0b0f07c07bbcf82f81ed7c88f",
+      "sha256": "63222c4ab1f20379817c322f09073ddaedfae4953e44eae1f2a7c70749d7dc3b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "96328d6901e4e5491787c4bd905fa3944a2d0907a993367d83e460e2739dbaa6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/WallpaperCrossfader.qml": {
-      "blob": "11c4b202835806bab293dde4188fac56ff1c6f4d",
+      "blob": "e5c087cf525cd521493a5c55e68196de5b65eb94",
       "path": "modules/common/widgets/WallpaperCrossfader.qml",
-      "sha256": "973facf1942f000ce0494e9f9123bc5e008b6168ca1077b45d0e8ca0b4e758b9",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "6cc917a8f94c09cae42201554410ba1bd069a1be87ba39675fdcb07587ee9260",
+      "sha256": "7e1e8b39b695f71ff5fcae3448105db2d13ad909d369f02f54a9a0bb52634179",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "483d8dec49ef954d1cfb61f40cde1b64d99c17f4da7bba9ba59a3dd22d9bf1e3",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/WallpaperGlyphs.qml": {
+      "blob": "98e5dbd7c779db787dc35c1e10206d3389ee0f57",
+      "path": "modules/common/widgets/WallpaperGlyphs.qml",
+      "sha256": "bb77164f426446f560a9c16c8784f6686e2d575f5f3145df9708060985e0489e",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "92e263d82b60d41b199223f341aac903d9942c116625a7bc19c26b0f8bf64c92",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/WaveVisualizer.qml": {
@@ -4126,6 +4510,14 @@
       "sha256": "038eed3446848b047ca7c639ec8b7997c0d9392f2e6cdf48c1f1edfe4d2f0ace",
       "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
       "transformed": "65b427508455746fc8e3dd05346bd865bd26d816fcf224d4f9e51b8be611b805",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/WheelIntent.qml": {
+      "blob": "04d160f1a9d286a67a814cc0b97e07b140c3f4c9",
+      "path": "modules/common/widgets/WheelIntent.qml",
+      "sha256": "2ab3e876a26bb35c8df04afdca3c05faee440b4bd9b3788c5745c44401adb33d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "2ab3e876a26bb35c8df04afdca3c05faee440b4bd9b3788c5745c44401adb33d",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ZzzDiagonalPattern.qml": {
@@ -4145,11 +4537,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ZzzPlate.qml": {
-      "blob": "5408d9a477d139ac9248bf8e6c5f14bbb7b0b3e2",
+      "blob": "b01f49271a7513c706f8ab240ca099387281d889",
       "path": "modules/common/widgets/ZzzPlate.qml",
-      "sha256": "b8e961db74e483e4cbe4c9a48577efc2367b5e9f67d50745e74d9b26618c4599",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "6dda60515717759cb993311f9af3180ed1794b72b88caf0b2c6877f7a2638558",
+      "sha256": "0657c3d082c093d37552b456662c4db74e96d0dd7102d692e994b36cc1192580",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "aad958e7668c9e5f69913003d117c51e5ec434fac34572e829ced91ae02fdab1",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ZzzSurfaceAccent.qml": {
@@ -4161,11 +4553,19 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/ZzzTechFrame.qml": {
-      "blob": "e64375cb30f8a32988699d8df734926e753c3728",
+      "blob": "2588b06fa35c99e7912b3cd36e28f489dbdc44d5",
       "path": "modules/common/widgets/ZzzTechFrame.qml",
-      "sha256": "ae0976da4720a0cd9d64d3ccd470e9f209084dda17ef492e0cd6e67520313b1f",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "b8c0a2376b35c4854fcf3b8e8c6ba383b9f9d4b2bcd21bb1a1a034a339a1bf83",
+      "sha256": "32ec81e2958b211aa89778d1c88fb9240f5ead4617b0778632185b1f1af1a786",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "406441e38055502b9533182ad5eeb98f600f2999bb21902a11487877ea04212b",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/common/widgets/qmldir": {
+      "blob": "6aed529029dacd7f24f130ce3d6a80b35076d99b",
+      "path": "modules/common/widgets/qmldir",
+      "sha256": "770ceb5dfa70be1e1fc33db52968055ea6fe088ec1a7c33d3ca9487179644e65",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "770ceb5dfa70be1e1fc33db52968055ea6fe088ec1a7c33d3ca9487179644e65",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/shapes/LICENSE": {
@@ -4497,11 +4897,11 @@
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/widgetCanvas/AbstractWidget.qml": {
-      "blob": "f7516707ace447526b62a33c7aaa32fc0e918ea7",
+      "blob": "fa058bcd1daaa20d330b88c97e513db0b07ab110",
       "path": "modules/common/widgets/widgetCanvas/AbstractWidget.qml",
-      "sha256": "4126fc4b46a5d609cce8fb697d0b498a28954b618a36c741cc1a3d6c5ea557a2",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "170680793266eaa99eb5ecea9b5e18059b4b512b03843e5949500e8314c12582",
+      "sha256": "6b08441d5c52e336c29cc16c5af6c788b175a4f5a7a9709721a7dc5810677909",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "8c2bdb389dca728b69e3d18175d50498645076232aad9a6ce62541cbba915d49",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/common/widgets/widgetCanvas/WidgetCanvas.qml": {
@@ -6136,180 +6536,902 @@
       "transformed": "1f251198d3a1586e2b8467287bbe9bf3f9fd34092102862051a4b4b242b81c15",
       "upstream": "snowarch/iNiR"
     },
-    "qml/inir/modules/mediaControls/BarMediaPlayerItem.qml": {
-      "blob": "3658838bd74e102ecb6967211291c92cddc6d506",
-      "path": "modules/mediaControls/BarMediaPlayerItem.qml",
-      "sha256": "12c5be5f2285595a3f718122371577a7615844794508968d948d8530ada996a3",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "23bd3dc52b8bd6927f719f449e9bc804f9a5175aa4f5b50dcf6f6587d9fe9a67",
-      "upstream": "snowarch/iNiR"
-    },
     "qml/inir/modules/mediaControls/BarMediaPopup.qml": {
       "blob": "b3576f9a253fcddf4b11cfdf5203fcebaf520001",
-      "path": "modules/mediaControls/BarMediaPopup.qml",
+      "path": "modules/shared/mediaControls/BarMediaPopup.qml",
       "sha256": "deea9102567694b3d5e8523fec2cb9957ad4f05269170210740d63c2e974ee92",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "transformed": "5525959ee719bd6a95382937648c2c3c58227fb668426920b06d9c192116b32c",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/MediaControls.qml": {
-      "blob": "52e6cbff6da4888b5b9676dcf8410d9c219d0a89",
-      "path": "modules/mediaControls/MediaControls.qml",
-      "sha256": "b86a42b8e8808f49b48e316bed2819fe6555e69d533e241cdae3774df1543d51",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "de945d30f2c9e8c22716e9cca751dbbb410c7db9f95a64a3bf225a6bc00839b3",
+      "path": "modules/shared/mediaControls/MediaControls.qml",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/PlayerControl.qml": {
-      "blob": "0012ad9ac0e5452c48fec53748df2ec92aad22c6",
-      "path": "modules/mediaControls/PlayerControl.qml",
-      "sha256": "445ca3654c3e06478a23fc6610a22aaa087bc7bcc0e6274ec6d102ac020398b9",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "0b3053631e3892f3a11fea3a30948122c5efc479cbd6fabf85b254cbf9089814",
+      "path": "modules/shared/mediaControls/PlayerControl.qml",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/components/MediaOrganicEdgeAura.qml": {
       "blob": "24b75e7f61a12a015b63be3f4cf86118bcd0bed6",
-      "path": "modules/mediaControls/components/MediaOrganicEdgeAura.qml",
+      "path": "modules/shared/mediaControls/components/MediaOrganicEdgeAura.qml",
       "sha256": "030f3b3982243e1e60999d13c3cdb146aacf6853453a3954d46ebee4921a8cf0",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "transformed": "9e9c4c9fb9afc8d1fcef0be54734221c7077776cbc223baf340ae29fbbd37f6a",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/components/MediaVisualizerOverlay.qml": {
       "blob": "f57eb2d2f59f497f8f2e1e03da63c09c63240f1d",
-      "path": "modules/mediaControls/components/MediaVisualizerOverlay.qml",
+      "path": "modules/shared/mediaControls/components/MediaVisualizerOverlay.qml",
       "sha256": "138af7c7d842372db4d4b19f79f483e2a209c63c66a26fbd286cdfa8374fa35c",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "transformed": "d4e1c257b5af913d63bed509ab617a517d58deaabf4f7671bfa04f41a102c3f9",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/components/PlayerArtwork.qml": {
       "blob": "160bb2adf5026efd491f939225b885821d08e7b4",
-      "path": "modules/mediaControls/components/PlayerArtwork.qml",
+      "path": "modules/shared/mediaControls/components/PlayerArtwork.qml",
       "sha256": "235e815396b2b2030c4bce6b3b76ad33b6c104b8e6753336ea203c1b1c61f4f1",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "transformed": "8aa54f6dfa9746006ab68a339b49b77dd9db20c58181807ccdfd012da1871f48",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/components/PlayerBase.qml": {
-      "blob": "10d5e91560a1398a84d758d01fd2b1bd6ccdcc98",
-      "path": "modules/mediaControls/components/PlayerBase.qml",
-      "sha256": "c236293430084b5a2ab206b981d26eb253635153e26b7979761559b54b0d2e0b",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "c598115cb6b3f063d1f4002d4b2bf46c424f4f737accbd07243994ee42e5a183",
+      "blob": "7c888c17ce08e5f99edda00bab982e1e84deecf2",
+      "path": "modules/shared/mediaControls/components/PlayerBase.qml",
+      "sha256": "90bae1b73d5c99ef632f2d080596bba0911f64596946532b98a1c9fa73485208",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "fef1aafb03333045a9c607d5df125ae95ea7060868cc7f6902da425537a5da67",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/components/PlayerControls.qml": {
       "blob": "1a3eaca602036c1fa2bcaf6afba8e06315776231",
-      "path": "modules/mediaControls/components/PlayerControls.qml",
+      "path": "modules/shared/mediaControls/components/PlayerControls.qml",
       "sha256": "11f70f43fc7d10e40c018ef838aad4577273d229ada8ca40efda0e0fd8b471be",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "transformed": "ff30d08f23b93226027e94ed971dc4ac51ef059b0d4e03cc05f9ad0bc0aad039",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/components/PlayerInfo.qml": {
       "blob": "04c00484059362294f3dcd2e52bb4f5cbd9b6630",
-      "path": "modules/mediaControls/components/PlayerInfo.qml",
+      "path": "modules/shared/mediaControls/components/PlayerInfo.qml",
       "sha256": "d29d61151d62d995f0d9b32b4411ee74b44d7a25af8f8cddc486387f51c2d8c8",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "transformed": "be7783b942e3d29188a0544f3ee3b5e83ad441943644530587622710ea9ccf3a",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/components/PlayerLyrics.qml": {
-      "blob": "241d9c0572597ae6626a23c1cc99f1773e8b6512",
-      "path": "modules/mediaControls/components/PlayerLyrics.qml",
-      "sha256": "b21fe3edea54a0802181b8bf10198bc94c91bc257cf7c59d0aacbf5de5ebc391",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "9d366f2e4af41281658c8da9ad0596a08886ee6d816582cf7a72bdd43dfaedf1",
+      "blob": "696255ef00d8b88b1779aeeb8714bf7788e24490",
+      "path": "modules/shared/mediaControls/components/PlayerLyrics.qml",
+      "sha256": "18c39889e3cfb0df44f642d704041aab52d8309e85206a6ddab472839840a16a",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "d8b91791fa2a0db46b0946319355bed7765718c1829c7e89ac1778a124831795",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/components/PlayerProgress.qml": {
-      "blob": "86609643de01bc671d9b23f316ec2daab7950014",
-      "path": "modules/mediaControls/components/PlayerProgress.qml",
-      "sha256": "49682802f211665b07c3644dbd1e2568419f0bdccf822d273a742ade252db3dd",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "bd4a073fd1c79ac31333857f8de36d0a5ff265ca63e57d1ceb43e984c16417c6",
+      "blob": "6f5c054d3b17d0a555aaff836a97d51ce3d8c273",
+      "path": "modules/shared/mediaControls/components/PlayerProgress.qml",
+      "sha256": "1be49001da0f868bac95db2696e5bea4c87f904c8779df2ba67488cb8db03c62",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "ccd45b98051dedbaca2e9b7ac7dcc14669678ac66bad9a1d1043aeefdb58560a",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/mediaControls/components/qmldir": {
+      "blob": "674368d41d9e46c7e79d61bfd3f0269193ad24d1",
+      "path": "modules/shared/mediaControls/components/qmldir",
+      "sha256": "3538da8577e874690357ca105cc4e131724537274751b2b356f185a475cf9b41",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "3538da8577e874690357ca105cc4e131724537274751b2b356f185a475cf9b41",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/presets/AlbumArtPlayer.qml": {
-      "blob": "c21096633b6338ea5d81d8969911fdae5be1c14f",
-      "path": "modules/mediaControls/presets/AlbumArtPlayer.qml",
-      "sha256": "1976347215be7f3bea159bd783c865205d13aa893a53533ef1c4580291469fc7",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "a2d862cde3944470093ba93525db87eddc6e5e5d339a6a93b75ddd87a685518b",
+      "path": "modules/shared/mediaControls/presets/AlbumArtPlayer.qml",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/presets/ClassicPlayer.qml": {
-      "blob": "a3724b3bae9c236f51390aad61150ce15bb601cf",
-      "path": "modules/mediaControls/presets/ClassicPlayer.qml",
-      "sha256": "0da2887f0a0c92593bec204b0a792c96aba7117ce02065c05c76094afc9363ea",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "f677747f8985747c9f3db5d2752705fed420d5507cc51cef1aa2449c5d00908c",
+      "blob": "d98458daeaec2e1f3b8f948f717f6ca6cf05338e",
+      "path": "modules/shared/mediaControls/presets/ClassicPlayer.qml",
+      "sha256": "eb122e9fd9ec9af2abd89fad11804a1757e2c929d4a17fbd8435a2c7fec9ad31",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "91ab281f9483db57c7e846a7189720805bcf22772b3eb41cee810cabe44f8bfc",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/presets/CompactPlayer.qml": {
-      "blob": "cd05d112b7b59ba7aca5eeee28d8408880a4e1e3",
-      "path": "modules/mediaControls/presets/CompactPlayer.qml",
-      "sha256": "008ce09e8ad800eaf2b7edbe134d89327530e1d79569fadbc9049ee4862d4d64",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "bc3a4bec727f042d3150e9450e0a65c86c9f5f127db29fad82aa500cc95db08f",
+      "path": "modules/shared/mediaControls/presets/CompactPlayer.qml",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/presets/ExpandingLyricsPlayer.qml": {
-      "blob": "6717e5e93cd20a227804d2bb78a5fb79d7376036",
-      "path": "modules/mediaControls/presets/ExpandingLyricsPlayer.qml",
-      "sha256": "fb5e23b941a98d4fe62d95cca2478240cb517721b27c7b3abe3559f46c7b2949",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "545d352943e4f93f40e96d1324d52b873f76120564c3fd530f07d38b7e63d05b",
+      "blob": "2c1968a89fd948b706b8e59d0a849b0a44cc1b31",
+      "path": "modules/shared/mediaControls/presets/ExpandingLyricsPlayer.qml",
+      "sha256": "36e52d66016a6bcc5a3fab2a47f79fc5531113d483dbc4d571d1433d7e9b5248",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "25cfb4b128cca4421a541bfdaf9a523cea7ccc5ce72580274292b50057a946b8",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/presets/FullPlayer.qml": {
-      "blob": "e3414d008ab24509b20cd7beee42e63f83bc4295",
-      "path": "modules/mediaControls/presets/FullPlayer.qml",
-      "sha256": "caaa5a5a6947baf379ec20c24d47923b8be935e1757257556198ce29848724dd",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "e74126858232a6899c867963a1a683322d42480a2901eb7a1cae4d399934be71",
+      "path": "modules/shared/mediaControls/presets/FullPlayer.qml",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/presets/LyricsPlayer.qml": {
-      "blob": "fffbf3a7a508350c5eb9abc669869741f4e4f18e",
-      "path": "modules/mediaControls/presets/LyricsPlayer.qml",
-      "sha256": "257144a499f01ca2ad105636a77baea190d0b415f7a6924feef5bdd16298c15f",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "07c6e457e34186d5ebc148b7907414fa444eb8f2c7189c9d131da41b5be22662",
+      "blob": "38a2ac546f36e302cb6b68a8a2fe9da301cf6c86",
+      "path": "modules/shared/mediaControls/presets/LyricsPlayer.qml",
+      "sha256": "fca4a798dc010918f710b57afb798d4d78b9170d12f1de1938ae484adb820332",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "f153d40ed4f416e735e7d7e3e8589d66a59e8e6f6b8b1041dda5624a2ce21d66",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/presets/LyricsSplitPlayer.qml": {
-      "blob": "bdcedb3b53a83d42124530cb35e03b026719dd09",
-      "path": "modules/mediaControls/presets/LyricsSplitPlayer.qml",
-      "sha256": "fe297acc101582b7ab7f2dedcc4670248866cd2ccbc27ff5584e00fa47c6f887",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "577f048fcd896d26acd054408ee2a16db4cedc1abbeeee7af658b9de3931fb0d",
+      "blob": "18028c6e1f74c5079092c80181a33d3daa00d920",
+      "path": "modules/shared/mediaControls/presets/LyricsSplitPlayer.qml",
+      "sha256": "fe6ab82fea44dabd0d627f4f44caba0715f327c92bd3e927c190e18bd4ecee49",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "a0de39213abd712f97a8e5221c7cfef60d5a0ceb96fa756e430567bc4343d66a",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/presets/MinimalPlayer.qml": {
-      "blob": "b7e8542f24511e1f20f2a0d65c65c95f64fbf605",
-      "path": "modules/mediaControls/presets/MinimalPlayer.qml",
-      "sha256": "524ffea149871fc1401fed21c27fcf95dcbe51882e007e27d96375433b26c557",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "8b60ba5fd5502441a8a666e79f2398648991fe63be956e659d592ccd86653269",
+      "blob": "4a375540708479a28882981d30aec6b3bd872601",
+      "path": "modules/shared/mediaControls/presets/MinimalPlayer.qml",
+      "sha256": "13d6b267cde318dcda95402d3415ab3545b5f22a2452966aacfc8c607eb68071",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "20eac35441ff98cc38b76c09e57efe774795b7253705dfe8751028dc4be84856",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/mediaControls/presets/VisualizerPlayer.qml": {
-      "blob": "3ce87e45098dc95f138f360c96cbaa7229c61a3b",
-      "path": "modules/mediaControls/presets/VisualizerPlayer.qml",
-      "sha256": "7397dea6649e33596ab6a9746e11cb532fe6ce8ca9770a39ee3e218932d6f480",
-      "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "078f42ca6c67710a66d479ce657d428d8e7edb40905562982da64b78314cf0db",
+      "path": "modules/shared/mediaControls/presets/VisualizerPlayer.qml",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/mediaControls/presets/qmldir": {
+      "blob": "3f8b9245355263aed56a7d8f4b06c053e21e3a3d",
+      "path": "modules/shared/mediaControls/presets/qmldir",
+      "sha256": "3a0ff1e70168e87dc5560a9e53eac1c0d1224ea4787a2ab08576c85a1ef377ff",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "3a0ff1e70168e87dc5560a9e53eac1c0d1224ea4787a2ab08576c85a1ef377ff",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/mediaControls/qmldir": {
+      "blob": "2f44dc1b6255e8b49580f6ba1ba864858d10340a",
+      "path": "modules/shared/mediaControls/qmldir",
+      "sha256": "f4c2160a01cf978b5452d571e7af433bc1d1d1e862405761b0b94e9304ffac84",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "f4c2160a01cf978b5452d571e7af433bc1d1d1e862405761b0b94e9304ffac84",
       "upstream": "snowarch/iNiR"
     },
     "qml/inir/modules/regionSelector/RegionSelectorRouter.qml": {
-      "blob": "c9434f6c1927bc6005bbd46d99ee40b9714bf486",
-      "path": "modules/regionSelector/RegionSelectorRouter.qml",
-      "sha256": "3814cde462ad223010abd55dd6f12642ae0e210a4d974cdc757519a3e038d11d",
+      "path": "modules/shared/regionSelector/RegionSelectorRouter.qml",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/modules/regionSelector/qmldir": {
+      "blob": "1b75b0908d42627dd4bbf9700e9d605a80847842",
+      "path": "modules/shared/regionSelector/qmldir",
+      "sha256": "b16b32388147507c7eef3ef319fddf54099acffb0a371b4a6bc38a7d685a9ada",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "b16b32388147507c7eef3ef319fddf54099acffb0a371b4a6bc38a7d685a9ada",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/accounts/set-avatar.sh": {
+      "blob": "1b02c0bf5127efb3e400534287a588cd7a2dcb64",
+      "path": "scripts/accounts/set-avatar.sh",
+      "sha256": "1bb6154c38d07c9ece4020117f9e7204d464334e3e5f7cccd2e3ecb19493be50",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "1bb6154c38d07c9ece4020117f9e7204d464334e3e5f7cccd2e3ecb19493be50",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/audio/easyeffects-eq.sh": {
+      "blob": "ab82ee5cda9496507560775b64023395e2dafc42",
+      "path": "scripts/audio/easyeffects-eq.sh",
+      "sha256": "01ee94b86214d7c06d91e4d89fa50c59f0195f3d69c07f97d70abf4b6e40c1c5",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "01ee94b86214d7c06d91e4d89fa50c59f0195f3d69c07f97d70abf4b6e40c1c5",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/capture-windows-umbriel.sh": {
+      "blob": "17cb4a3aa8fddc926f640c593a660283f5786c42",
+      "path": "scripts/capture-windows-umbriel.sh",
+      "sha256": "303202361dbe3fb15f67ed4767adc1c5fdbe53692a99c23165a8edcee4e809a6",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "303202361dbe3fb15f67ed4767adc1c5fdbe53692a99c23165a8edcee4e809a6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/colors/link-bundled-fonts.sh": {
+      "blob": "e9fd5ba1e27580f4a51b38cf53c4d991e39f86c3",
+      "path": "scripts/colors/link-bundled-fonts.sh",
+      "sha256": "a8799e1fa3fce995b404764219ca15a4bb2b5c4e6249bdb0d8678e8ae6cf041b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "a8799e1fa3fce995b404764219ca15a4bb2b5c4e6249bdb0d8678e8ae6cf041b",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/colors/modules/15-umbriel.sh": {
+      "blob": "9d67fc52b4b42dc1d9049e9bcc6d0d742dc0ce91",
+      "path": "scripts/colors/modules/15-umbriel.sh",
+      "sha256": "d9aa38bf643caebd000b898c226f77fa315ef1cbc68c04b2979ba960217d869e",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "d9aa38bf643caebd000b898c226f77fa315ef1cbc68c04b2979ba960217d869e",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/colors/sync-system-fonts.sh": {
+      "blob": "7b77172e40e0ff05f439a3c42fb62786c6b0ce8b",
+      "path": "scripts/colors/sync-system-fonts.sh",
+      "sha256": "46862d15e4c9c790378bd60f69c9729bc7f33faa62f9a4cdfa5ab1acc2a275c3",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "46862d15e4c9c790378bd60f69c9729bc7f33faa62f9a4cdfa5ab1acc2a275c3",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/colors/targets/umbriel.json": {
+      "blob": "61ba82bf1efef927ea24307a82bbb949ae15067c",
+      "path": "scripts/colors/targets/umbriel.json",
+      "sha256": "a6e75856cac628e55bde480ff6092cc124b66eeceb41c89b4d842f3bd552a3cd",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "a6e75856cac628e55bde480ff6092cc124b66eeceb41c89b4d842f3bd552a3cd",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/innertube-runtime.sh": {
+      "blob": "dea7b4a0b669ff9194cbc9f50061ed1432857fea",
+      "path": "scripts/innertube-runtime.sh",
+      "sha256": "055b4d89d6c57a6d4efe07bc9810e20c89ba812051c450ad04ec837782bf6b7c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "055b4d89d6c57a6d4efe07bc9810e20c89ba812051c450ad04ec837782bf6b7c",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/lib/accel-run": {
+      "blob": "bf16a31b7178f5c3ff77c8c2a43bddd82ae574e4",
+      "path": "scripts/lib/accel-run",
+      "sha256": "0a6fad6f4b0db3fc0c229f672481b7018a92ee913c276784c35f6c83eff3a2a9",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "0a6fad6f4b0db3fc0c229f672481b7018a92ee913c276784c35f6c83eff3a2a9",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/lib/accel.sh": {
+      "blob": "adfbc0878812e1ec501f83a17d5e25425dfe77b7",
+      "path": "scripts/lib/accel.sh",
+      "sha256": "73db26877c27a2886f96b5246ac537054ba3a102b53b0bd2c02ba33b6bc73109",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "73db26877c27a2886f96b5246ac537054ba3a102b53b0bd2c02ba33b6bc73109",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/lib/compositor.sh": {
+      "blob": "b40e3c4391390c762a5614fc9689f38a704f3d96",
+      "path": "scripts/lib/compositor.sh",
+      "sha256": "a0da86b301a9cf0d1ec7b4616fadb44ceebe0abfd085240f94b4fda7ece2bd92",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "a0da86b301a9cf0d1ec7b4616fadb44ceebe0abfd085240f94b4fda7ece2bd92",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/lib/ipc.json": {
+      "blob": "a65c3de3a173abd2fad02d354b007e05a56a6ba5",
+      "path": "scripts/lib/ipc.json",
+      "sha256": "547af8a0a015544bb442118b386a246c8b687b0b51157f20065c380cf9311b23",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "547af8a0a015544bb442118b386a246c8b687b0b51157f20065c380cf9311b23",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/musicRecognition/recognize-music.sh": {
+      "blob": "5316a2718bfbdc9d5de7c1ab7241d895a6aaaa71",
+      "path": "scripts/musicRecognition/recognize-music.sh",
+      "sha256": "6ac54077018b16d59135ea8e61eab780afd363bd6234df87c930534eb5b5cd49",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "6ac54077018b16d59135ea8e61eab780afd363bd6234df87c930534eb5b5cd49",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/videos/recorder-pids.sh": {
+      "blob": "95bcc1141cf230ac89e0ed387a4367f86b5bc428",
+      "path": "scripts/videos/recorder-pids.sh",
+      "sha256": "687356b9014e3df32f3cf58a4b30050a3d4b7f97d62b15bb4279feb628da3118",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "687356b9014e3df32f3cf58a4b30050a3d4b7f97d62b15bb4279feb628da3118",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/scripts/yt-dlp-runtime.sh": {
+      "blob": "e6d07b5553d520cab3eadf08e2377b09c248d35f",
+      "path": "scripts/yt-dlp-runtime.sh",
+      "sha256": "37366a20ccc755e66af01263f671df50e3530c7e5a6ab8388ce8f5c408a6947d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "37366a20ccc755e66af01263f671df50e3530c7e5a6ab8388ce8f5c408a6947d",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/AppSearch.qml": {
+      "blob": "6748fab0ccb1acf4a3263c55f7fabda3cb8d77e7",
+      "path": "services/AppSearch.qml",
+      "sha256": "d2023ad9b85677c12345e678c27136c9295ffe0e13b0a52c7d1d1f882af189ec",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "bfd67127418ae930571847dffa0f31a9c822e9c45b07d44f4aa872a67b9d1841",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Audio.qml": {
+      "blob": "35d5d7f20b77e681d4d0aca2274673ca3cf9e5ba",
+      "path": "services/Audio.qml",
+      "sha256": "e6e1e12913150fc65a424ff52fff570d6ec4546c5a40ebfd6678482b9496fab0",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "f48c9a1febbd91ecbb19bce918fc140937628f45bb19b13aa6fb94b78a0e4e3b",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Battery.qml": {
+      "blob": "d627b0a498e377032cd10e5249c88b1bfd447fc1",
+      "path": "services/Battery.qml",
+      "sha256": "5d776a71d3dc568b4295d8ea3a0413ab1f1428b6e99f823dcdef5f6c0859ae02",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "1c8eb14bdf6c3de18b249eb0109e3c57f44d57719bdd63f75179d2c7d1b4ce0a",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/BluetoothStatus.qml": {
+      "blob": "c44057e90d58ccfabde7106ec819422769950a59",
+      "path": "services/BluetoothStatus.qml",
+      "sha256": "2c0f8a31ba04d96e70489382854e8443e7d504c02d23a190acf9e9c229f011b8",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "2c0f8a31ba04d96e70489382854e8443e7d504c02d23a190acf9e9c229f011b8",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Booru.qml": {
+      "blob": "77051f114439e17aeda81df5ae9dd1b0c57acbd9",
+      "path": "services/Booru.qml",
+      "sha256": "81348b0c18d7c01ede4e486ca2d98c5658bfeb845e79a7684805ead9edc390ae",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "279ac569db1c097bd48e19fa2ee17f8a7c365de89897fa24c258956b4b1e7a63",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/BooruResponseData.qml": {
+      "blob": "ed211fcaad28d7bae22c4c9df18faf311abd8668",
+      "path": "services/BooruResponseData.qml",
+      "sha256": "7696a516744e55edb652f60bb267e29bb09595acd9efddf08a653a9fae63d3c4",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "95dc39ee9cc28e8d4427472cfd891d798644b59686b7a1b5313d865c4e722e22",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Brightness.qml": {
+      "blob": "37a07dcccb1ebcff15be4cdb6e48d518b719e857",
+      "path": "services/Brightness.qml",
+      "sha256": "716f762671a90daacda892b2edebc88c3c2c0ca492b726599d384a6694472dc6",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "3efe9f733184252435134a1fa9e78c386cbb94a65434a5dfa052df3aa86c31c6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/CalendarSync.qml": {
+      "blob": "f0eb70b77535e3e9a76e5307ea1af893e5457e37",
+      "path": "services/CalendarSync.qml",
+      "sha256": "52fc7cb5af8142a33d17f8aede7230eaecdd844aeacac30a337895f15f4e9ba9",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "24babc355e1043aaf731317dfd8b3fd557893050a5de05a99ef6469d07858fa2",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/CavaTheme.qml": {
+      "blob": "bb58b6488e68ba920eb79c244b4fd7424b77fff7",
+      "path": "services/CavaTheme.qml",
+      "sha256": "ffe312ec650f8c4132dc7a9900c1bb1ed1d2d113ed3717114c6f71533dba925e",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "1343cb224826f228451820c57ec9c147c38f9a33d050ae14356c3a93807fb170",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/CompositorConfig.qml": {
+      "blob": "3d497c32922f6437f0525494057fb66ef6370151",
+      "path": "services/CompositorConfig.qml",
+      "sha256": "4ad6c9a5dae03af334c8fcac79832412f0becfa70b599cab17d9de8586fc4881",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "f77397c021977313b0445d8d64667348d903c25f7df9dea62a434a90cd784329",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/CompositorService.qml": {
+      "blob": "9206afd67b21519e2fab73a2a62154bcaa892bb1",
+      "path": "services/CompositorService.qml",
+      "sha256": "290aece5986c1e8356ef9bafffce842c80aca4338d7bb3ff2603ecf16fcafa8c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "290aece5986c1e8356ef9bafffce842c80aca4338d7bb3ff2603ecf16fcafa8c",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/CustomWidgets.qml": {
+      "blob": "28de0f02fc0247d3bf0090a2638baf62767a9b0f",
+      "path": "services/CustomWidgets.qml",
+      "sha256": "123db06a1aa4264b88902ac24424f06bee3159d68572f4b8cbd57bb2d8c35716",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "caba6ebb95267a36a9b57d787524e794034c5db5d168986a71b055658fc04f03",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/DankSocket.qml": {
+      "blob": "dc689fd70f3151bdf0e51cc5ec117a8699fa76d1",
+      "path": "services/DankSocket.qml",
+      "sha256": "1690bbb3bbca6ad35d699c6dd2e2907e26513468433c09cb59c131a2f7abe630",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "1690bbb3bbca6ad35d699c6dd2e2907e26513468433c09cb59c131a2f7abe630",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/DateTime.qml": {
+      "blob": "e5d5c524e0bf5c13003030fdef2ca2c84501e15f",
+      "path": "services/DateTime.qml",
+      "sha256": "ba1506717999bd0f34e492720384c8416dd6853a308e43ae5a1c1505bc05160b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "10a2e5b1dbf7b0f716e844065cf67c9885d165e55dd15700822310ee2b7282f4",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/DesktopArrange.qml": {
+      "blob": "6fec3d04ff3a24950b3c47602cdcb9994e561790",
+      "path": "services/DesktopArrange.qml",
+      "sha256": "5a2ac2dd069d58b769b98815ca06526748ee9071a63ef6ae635d7e9c1bf55b45",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "569841a26a417be834873d9aa5b9cf887aa56f12ac166599b1e5fcc48eed37b5",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/DesktopEditHistory.qml": {
+      "blob": "db651bcc3b34f7ba2e1313164aaf40bbe52237be",
+      "path": "services/DesktopEditHistory.qml",
+      "sha256": "6fd16e04a2171b43ee9800152884f4e1eaa25996840d81a760f8b86f1d25f2ca",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "ce8f4eea9cccdc393fdbbb90fb01ab66581b2656a7969a86e19d8237ae71796f",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/DesktopEditStage.qml": {
+      "blob": "b0a579061166636e30dd8601657120bf298c8499",
+      "path": "services/DesktopEditStage.qml",
+      "sha256": "70b813b7e06dfe9f33659f2b92f79c631e6e5bd57839cfcfffbbba7bb5b4b1ec",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "bf5f27d326c424da59881fce579eb417ec17480fa7bec7e2dc96d9d913d715d6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/DesktopPresets.qml": {
+      "blob": "4cb4cc21505b6356c91800ecde1da8d6e03d13c4",
+      "path": "services/DesktopPresets.qml",
+      "sha256": "dcb754b7496c9aa9fc82410e0dc5e1d9c69eca1537ec40d5dbef1f9363aab41b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "5cb9e2ef52d19d7b3d4054e3400adf631839f6c17c0eb2920acdfedadff5a9a8",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/DesktopWidgetLayout.qml": {
+      "blob": "c1bc000c616f69f4d46331df907e7b04167095cc",
+      "path": "services/DesktopWidgetLayout.qml",
+      "sha256": "1e066ccae64dde729a7b083d31abc5fa0e100d3ebbf0e47fd2e830ece998a467",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "086893c359a33acda27b09f52084cc77c538c864866b92ab08ff10d609b9f49b",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/DesktopWidgetStacks.qml": {
+      "blob": "64974d663681b421d537acd4cb1656781b1b42de",
+      "path": "services/DesktopWidgetStacks.qml",
+      "sha256": "2e003d76847dca30f24cdcc8ee5e89084d366b67b76a2e26bd4d9ba074c0d4e0",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "9db783f2ba905866d99003b9ec06767c9704ab070c778cf2084e6ac5ed03ef6e",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/DeviceEvents.qml": {
+      "blob": "72f02aa628e5262693b6eb3ab9698b7c096d8401",
+      "path": "services/DeviceEvents.qml",
+      "sha256": "3a6ee3968ed335d8a6f40767ef711aad1c5ab47168384324e138f740271da87d",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "e60121ae76ef73febce0878749e7afbf2720d72b06c954761f90ceb90b9adfa6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Events.qml": {
+      "blob": "0af144ed9e4567d2187e38d4e421164c2735a99c",
+      "path": "services/Events.qml",
+      "sha256": "1cc9ca555cce252cbd4d980a6ae1b1fdebcd246a082da8ec32b0ede3e7ef4aa5",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "9658208f3ceda8d7661d3528ca389725a04db484fd1dcc032145a2a930a6ddf5",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/GameMode.qml": {
+      "blob": "3c3cc5c86b05c2f652689f746a9b0296d91637a8",
+      "path": "services/GameMode.qml",
+      "sha256": "cc9876b559c48e649d928801eeab36d5a0031d42e4dda54ffc2f040e1f9cc8eb",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "d668766c711182afef095dd0076e0285ac62bc4c2d42d3e272bd20f750494ee6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/GlobalActions.qml": {
+      "blob": "dff40c9796a15e4ec9bdf54cf06a81d9c9e17e37",
+      "path": "services/GlobalActions.qml",
+      "sha256": "b450fe2b3cb65ec8003cba5ac66920eabaf0c8dedbeec5b81934465dfb019db2",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "44b3f2d2101690763a10d0d3a8a5d0fb6c0e81954643e64770f88f9fc4cd6b8e",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Hub.qml": {
+      "blob": "0aecb1946cf7db8012795bcadaafee1891c9a1b2",
+      "path": "services/Hub.qml",
+      "sha256": "fc844dd21983610c3df0471efa636f72edee99f73608ebcf151ec5feab4049cf",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "422f46f5b298bebd4f076a62d23c17f097f742b0a4092171907cac7a00a0db1c",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/IconThemeService.qml": {
+      "blob": "fcc6c2441c8a0dd8d8cef09e51ac69e8abc1d6c5",
+      "path": "services/IconThemeService.qml",
+      "sha256": "5a61103a7438b68e9cf3067c32d3828a2bf2c8682a75f6084c3f6ce21d93f247",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "e3b2ff28f2ab015764ee644a6e9f9b6c3381c4df594de08d304b6ee6135b0762",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Idle.qml": {
+      "blob": "61894f3d50384c7ade74df1421523d49079d5b9f",
+      "path": "services/Idle.qml",
+      "sha256": "4cd80965a4d2ff5e5aa0d2b5ae9b12c43e4a21810293f1b5c278409c24b07330",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "5c3e0b8d5ff1532e4887eb973739d9414450c7b92e4b4b69e126a37b18891a55",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/KeyboardIndicators.qml": {
+      "blob": "92a65ee50ca0ce15c0ddeff5945b8c7cd6992ae4",
+      "path": "services/KeyboardIndicators.qml",
+      "sha256": "af77c39c3e386098957e6bad4e40954231e8a1ea2f08f6060231c6a7c3fdf0fd",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "e050e61c828f0d6a251f8e17560aacc9e63c355ae0835ad2657dc23dda04fee6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/LiveActivities.qml": {
+      "blob": "8c75fd3893e47aac3a646241c3de4c6c8004c69c",
+      "path": "services/LiveActivities.qml",
+      "sha256": "6400232bc298ab241a00eede6a21d6265a4b8206efed7c9b79eb7e82d5b92338",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "6400232bc298ab241a00eede6a21d6265a4b8206efed7c9b79eb7e82d5b92338",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/LivePins.qml": {
+      "blob": "536a6163fcaabee08a0f58ec22654f7eb21a16cc",
+      "path": "services/LivePins.qml",
+      "sha256": "7d04401307c739b0beb3369b48b7644ebb48a3142cd41cbc4bc6770a46e91aa6",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "a34df6c232dc69283913dd532063dfc9cc8efbf872c394ff0f4b900c12e7ae89",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Lume.qml": {
+      "blob": "f923f31666e5ad2e4765b91cfbe787734b1526bf",
+      "path": "services/Lume.qml",
+      "sha256": "95a8f758e621ab819ce891ae88c98c996003d6997cd44b28053579dec7b77294",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "7fbe4e227f2dd633200e4b38378fa5b6677fc6740e045580e8a1d38bb3efbd83",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/LyricsService.qml": {
+      "blob": "ce1de4b24ba7125f030d613a7e07fc4244adabe7",
+      "path": "services/LyricsService.qml",
+      "sha256": "c5bf87b21dc38869a7c98adbac82d2e70481a9298a8eae34017438e8fdfecf72",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "145a23c721eaca9d8d0c23e7496a4817508f1a11fc363f62c6c1e3c19466b2c8",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/MaterialThemeLoader.qml": {
+      "blob": "6e764ed1c7e03449b2c9216e4e9567f8ab08a050",
+      "path": "services/MaterialThemeLoader.qml",
+      "sha256": "7b81ffa9cfb68f66c0890818d96177554056ca8f641f06c03fd0da1d528d75dc",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "526d4be2fdec2790bcef146b260162758b5462c9156fd94453e2eb141a17cb9f",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/MinimizedWindows.qml": {
+      "blob": "36e7eb4c2b5e0b16a97c0781a56301558cf272dc",
+      "path": "services/MinimizedWindows.qml",
+      "sha256": "18b58e1014ab63775104a2681aa415d316ca9534e424d75402e25254e70f09f5",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "cf6fbdd0d653d23b17f948743dd17be9489fcb566a6a95f196b8902370bc820f",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/MprisController.qml": {
+      "blob": "23a61db12a8ec7e4f0ea74a9090be2fadba89df6",
+      "path": "services/MprisController.qml",
+      "sha256": "9e20347b1a21f262323011fda4330b7263d7edd8a99cf55f8b23b098229c0e25",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "7d36681e80517ce853fb48ad60bbe8278cc1bddab01bab5cfb4a20e8599cd0b3",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Network.qml": {
+      "blob": "8e59913d91573c027932cef6b589c24ec902e98e",
+      "path": "services/Network.qml",
+      "sha256": "a5316c5a3f17926fdcfa1f219b8c831b8ba9eb54b9e2f8989dbe489915d5a516",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "f4b085a4f1bcd9edf6ec0b010b6b61617d9f4dd670fa685899990dbfd83b18e3",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Notepad.qml": {
+      "blob": "2553a70b32b9f7d14b6527248b1d658cd4fe29e1",
+      "path": "services/Notepad.qml",
+      "sha256": "9d34a307105da98bebf616bb8e3efd0d9d9f4a5a15c0bd091500d4b28c4c4cb5",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "828e4e310e080644d12335b54aba18cb6c71a586b8237be92cf64440b8c449c1",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Notifications.qml": {
+      "blob": "5520c0c15763b58e0d2a9d63f5683121213cdd51",
+      "path": "services/Notifications.qml",
+      "sha256": "f1161e019e923e1dbce1354c43d38118099568130da2741e567daa0471c39c7a",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "0edff2860edd8d7ee23183ecddae44ab3a8bb97ff1594117d376a54057115700",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Plugins.qml": {
+      "blob": "bf6d11bed92ffa39731c10135a58d9fbc0573b60",
+      "path": "services/Plugins.qml",
+      "sha256": "80a7ffda45905a664749761dd9f7a0fd9ca0fa8aef5e4ab7a8c675ec124b9990",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "41a6da42b9fc82847d83f179881cb36bd53b44c231110546db16c33538ea17c1",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/RecorderStatus.qml": {
+      "blob": "fdee1aa5273c315cd34c2154c88a4d1d9f21553c",
+      "path": "services/RecorderStatus.qml",
+      "sha256": "6d12ed6358920ae195eeffee327e8c27c0e3ad1b9214017c4cc4768f9d5f3641",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "ddd0985844eabb879ac346236763d2a6636c4ddf6207ce39c4fed613cedf639b",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/ResourceUsage.qml": {
+      "blob": "a5e8a36124fd1f7b3430e5c4b674428a844dd5a6",
+      "path": "services/ResourceUsage.qml",
+      "sha256": "b858221152515d33833603c2bab2f20a17f0c1e79f03e506a4c5a1b050a6730f",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "e478bb81d41389bc4a46712d5070fa36124f389875d85b69c1fe58e2d6a896f1",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/ScreenTime.qml": {
+      "blob": "4c40bbaf3c3f160fa5d1e9b6b809779072f2fbe0",
+      "path": "services/ScreenTime.qml",
+      "sha256": "92a897098f1486e5f12b7c10cf9b49dadc821c2b986d6968f1c1241114f07c65",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "9d9057f0bf6b35dc462c0ee4821c459c61ea4b7920acdd20795d1e1dc635306d",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/ShellLayoutController.qml": {
+      "blob": "4a5f825f237cd72d88632446f8e2703b518d91e4",
+      "path": "services/ShellLayoutController.qml",
+      "sha256": "93f169821335e6888873530704be55d69217a21c8b9928f41c2cd7cdaa571c3f",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "381a3f48b745641e314ae6eb5f32c5a53ee1fad2ba36e9b79ed9281190ef9252",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/SystemInfo.qml": {
+      "blob": "72c53f713567e2a7358596a2bb6125dfbb6dd83c",
+      "path": "services/SystemInfo.qml",
+      "sha256": "bb3698c7e7e51e66f77878d29d5145a478f61f45e4db8bc4d7042727f33ddf0b",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "bb3698c7e7e51e66f77878d29d5145a478f61f45e4db8bc4d7042727f33ddf0b",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/TaskbarApps.qml": {
+      "blob": "79588859fe62778f49187cae886e9608f14867db",
+      "path": "services/TaskbarApps.qml",
+      "sha256": "efb0d885435f53c1dcb154feb98174ed6c63befdce5898d9f1ad6739ebd40f5c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "66a47ac7132810ddcc89825411c5f2b9b79e47c0f1cea1e2afcacc8dcfc3f7f6",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/TimerService.qml": {
+      "blob": "eef5a240b96ce51efbb483e183256b827dcdc4e1",
+      "path": "services/TimerService.qml",
+      "sha256": "ec025c00c7d7de7fc5e580d6f38e092249425f3f3d8cacd451557d593dd1f8db",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "e1f2387c11fa958c71d49444c5a98eb3b633b4b954576e886e45dde52677e443",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Todo.qml": {
+      "blob": "2e89ecb1c372818e428dfc2ffdac8febe181eef6",
+      "path": "services/Todo.qml",
+      "sha256": "6c35f50b56992d42484b33944fad958fd3d60d7f52471eea0226798509363271",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "7525633b72170b4055cfd14f146d91d8d960c18f0908e878402b89f341f54722",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Translation.qml": {
+      "blob": "af5a2aa3e30c6aa78fe4740f39ec87c6b626e626",
+      "path": "services/Translation.qml",
+      "sha256": "2467c3b8b6b0ba9f4401c7892fe94c9cb91d253ef89e39c9f9f0dd94712bb9a0",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "16935146ce9d59b85e00f28ba7b40dc1755413ccd07525bdfec827bc1fa8249e",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/TrayService.qml": {
+      "blob": "a7a9595995831c40bee5602e1c597fde7764284d",
+      "path": "services/TrayService.qml",
+      "sha256": "c7b2be02eea9a9975eecaefc1e4d64c79dcd156ae4b7875a0f990999d6a29bc2",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "a6d42e8219a4ff1a96fc1bf882a881688a01cf1dca4a46e995e5bbd42422ef8a",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/UmbrielModel.js": {
+      "blob": "ef400c491e8bb8ba7674d1a48bf915327ef17f0e",
+      "path": "services/UmbrielModel.js",
+      "sha256": "26a83b30bd6c24aabe6836cae2c0801e49d3d602656a539109d1bb643ec06e27",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "26a83b30bd6c24aabe6836cae2c0801e49d3d602656a539109d1bb643ec06e27",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/UmbrielToml.js": {
+      "blob": "d7f5537be8ec33dbf15cec92976f17fa9370ba14",
+      "path": "services/UmbrielToml.js",
+      "sha256": "0d2d51cc6dc5e07b681f1f4b2dd33ae69dbfdf2a23d887c20dde4465c59b090f",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "0d2d51cc6dc5e07b681f1f4b2dd33ae69dbfdf2a23d887c20dde4465c59b090f",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Undo.qml": {
+      "blob": "56e872f2f8a3f0b7c4903c75d43de41f1950360a",
+      "path": "services/Undo.qml",
+      "sha256": "50b5a90113033621d81121decb58aba6035d8bd1f21ffc0bbc3630933e964a6f",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "50b5a90113033621d81121decb58aba6035d8bd1f21ffc0bbc3630933e964a6f",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Updates.qml": {
+      "blob": "7ebd419a79afee1cec7eabab83170773d6fb8dfe",
+      "path": "services/Updates.qml",
+      "sha256": "d80cef0f5440a9d03808cda86250fa99d9f764048c1e857a9c3fe85eb6cb2909",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "2599aba45f37c9a0b22eaa06efe99ac483cedea3db165593808f112737c32a23",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Vpn.qml": {
+      "blob": "ac9dbc8e1a54e295e0dd1c3cdcd3d683d96ba46a",
+      "path": "services/Vpn.qml",
+      "sha256": "520e39dbe7a28940f4c9448f828b289ba9c0cc253403120c0f3e5346f0e72dc6",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "5a498d8e91bb98e147b41878f2145dd30a7aa6cc6de013643f8ab61b42b2fb7f",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Wallhaven.qml": {
+      "blob": "703c99dcec3dcbdcc53f750de6d7a6d3d0d6a840",
+      "path": "services/Wallhaven.qml",
+      "sha256": "466014db806bf1ddd05fcdca9c453709e89cc735480f3c86a2e3586dc19bbf9c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "66ff93480845b5739aed7aded711c21042b018fda4abca610e5a4a559df4e9fe",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/WallpaperLuma.qml": {
+      "blob": "4dc34c9fc5b3ce295758a8c1d837223981d53b5c",
+      "path": "services/WallpaperLuma.qml",
+      "sha256": "d3c190e1dbd1a9a81ff69d6c300821a36a5f3f6dd0322659f8c28b123fd1da02",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "eea697ee4805b6b28f15d1d5a2629af421dec3d63775ddf9f98944533d0d749b",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Wallpapers.qml": {
+      "blob": "65e40348aa7bde2f9781aa6faad9e1810bf5e7fe",
+      "path": "services/Wallpapers.qml",
+      "sha256": "c1a01791220798a16547b001e5a0d02d7e1fac96dfc441c60379bf7b347dc648",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "6b21bd199b77aa562e5faa42f188b366e3c494886c900353f60eb0609fc55b03",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/Weather.qml": {
+      "blob": "3c6dc10d5465439c14ecd7907036bde5a0e5dee2",
+      "path": "services/Weather.qml",
+      "sha256": "3a4ba31ea9e99a486ecaab29e6791cd820c9863dd80e846729f8f3a71ba57a10",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "c753ab227f0defc030c02bf964007424d17605ad560e21185d370d8a3c8b7a82",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/WidgetPowerManager.qml": {
+      "blob": "e1cf2b8b7253f60e1005c9f95ed0c1682da4c344",
+      "path": "services/WidgetPowerManager.qml",
+      "sha256": "e61ed8b08cd364e3607190a239f050cc9e13d40bc3c21dc6dc6c5fb8c9c7a0fe",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "774fcce7bd0f7e457d666906e108823e23b5ad858e3f1ef375da242fa084ae99",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/WorldClock.qml": {
+      "blob": "91fd2d191769f17c18d1fbf5572546cef2467b6f",
+      "path": "services/WorldClock.qml",
+      "sha256": "034fe03a668103a386bf96575ee8382c6059d434f26eafab8de6151cc62ba943",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "85ff2a821150706cf9299b766174a22acb4e959bc17636eff3decb20f0894ce4",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/YtMusic.qml": {
+      "blob": "117e34d7d4b1d5ae51349a0f7c61c7a0ae85f5d2",
+      "path": "services/YtMusic.qml",
+      "sha256": "4fe3368874c4b4843842a266744e38fb6963ee5f88c5d4867bba22e9785d7c1c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "fad8fbee3e030a44918c32a97b2d485be54587f68c7a4c60385d7ccd37efe9f5",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/brightnessPolicy.js": {
+      "blob": "ddeb436dd846ef2681a55f13a5545f25d7b53549",
+      "path": "services/brightnessPolicy.js",
+      "sha256": "fe0fe4a04f037fa77fb11e83b73832f31e7d316949eed23a955285437c6697b4",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "fe0fe4a04f037fa77fb11e83b73832f31e7d316949eed23a955285437c6697b4",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/AnimeService.qml": {
+      "blob": "9e53d853520d1b418497e28f35cc8e774fc17525",
+      "path": "services/deferred/AnimeService.qml",
+      "sha256": "cca7930ba31bf74b8a6a6e896484220813d1fafa43dd7f24b997a909f8ad4bcb",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "a2bba9c3911c76c73ff632acc3a3e95d0fdb820a1e8241f7080a3a12aafb0068",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/AnimeWatch.qml": {
+      "blob": "5713530c300c6d713110425057beda2598bd834e",
+      "path": "services/deferred/AnimeWatch.qml",
+      "sha256": "cc831b5749c44b71db28035fde15f5dfcfac3dbb31b59fa7e9d7763c042a9525",
       "since": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
-      "transformed": "69f616b0a494be44b46e857ec08bda808faf95e594c7ee533bca798c630249f7",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/CavaService.qml": {
+      "blob": "c0b99b8fd903cc4862222a2b6a47db66c83a547e",
+      "path": "services/deferred/CavaService.qml",
+      "sha256": "28509b2597be135479fef2924e1a085f4b9dc575ee404c2e4859104e5d8c02b4",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "74c9f09a658ee1a54a10734ff7c4421cb1b5140225e7cabbe23786c3dca7a9c8",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/Cliphist.qml": {
+      "blob": "6584d631adc61a98498e2d988e612c41ec4c426f",
+      "path": "services/deferred/Cliphist.qml",
+      "sha256": "3d4ce6667838665a8d19f5a46ccef89b96114f8cd7be89dbf7b7f93b008b9072",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "db2d36b2d71b6dc0f0c81ccceed9e32e4a73c81163eea1efbb96e9adfafb9156",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/EasyEffects.qml": {
+      "blob": "45eee48ef3f03df13f41c246169baac017d1c488",
+      "path": "services/deferred/EasyEffects.qml",
+      "sha256": "b3e546d73d3591bd53c490ee96952d6a868278f335cf145373af00f01d526107",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "c1476199b9b061f5e971bcc6f2bdc61b4f332ab01785c83f86ab82ee37f6882e",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/InnerTube.qml": {
+      "blob": "756e4c944db7ada4d20e57b406d01738ad3378df",
+      "path": "services/deferred/InnerTube.qml",
+      "sha256": "d5a676a6c9204e52d11c2374bad2c332ea89991467f1924da1a645a465c72567",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "189119163b399ab31394b0a9b366c02a0ceb3afcd0e2be60d0aa04a9a138a50d",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/MpvIpc.qml": {
+      "blob": "99cdd42fc923b3e5545f067d1439101079704c5e",
+      "path": "services/deferred/MpvIpc.qml",
+      "sha256": "401c51ed8248aa8de9bb13f001981acc870ea1cef182f3e4e81b9ebbeace85cc",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "401c51ed8248aa8de9bb13f001981acc870ea1cef182f3e4e81b9ebbeace85cc",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/NewsService.qml": {
+      "blob": "fb86b91d9b5803b26c55111e1d8e98a35e7e5584",
+      "path": "services/deferred/NewsService.qml",
+      "sha256": "cc55d20d527b7264d3f1d458eda53729fbe55bc91820cf919a266e4a5507a4c7",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "6a324bae9f1663be904aa74171964488f657a0cf9334cb105deffee35932ea36",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/PackageSearch.qml": {
+      "blob": "1ef7288ff3dac1fed5d9de4a970dcb6ecdd0bfde",
+      "path": "services/deferred/PackageSearch.qml",
+      "sha256": "444445e7d83432d3b7a66e1805ff6b380a08628fcb3a22ee22faa9128287fe5c",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "7982d762413904ebe56d08198e92b54a5ba4a3f647ba1243dc17c0c4ca9b011c",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/Shelf.qml": {
+      "blob": "63c63eed3af42d519ded3bc2073636a37546f282",
+      "path": "services/deferred/Shelf.qml",
+      "sha256": "62c5170d244b079a3aaad7fc7c2d969f336951974da96d92b3ef6974ff61d889",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "d740c4985489920198d329f63db38f2cd1c0fd1959176d46d3e05b26b5dd15df",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/SongRec.qml": {
+      "blob": "a60150c7bf4a80339013e1af1b80003d6cb4eccc",
+      "path": "services/deferred/SongRec.qml",
+      "sha256": "52156a46b8eab80acb4d1d4cae8c80cc60130192726a56d804f9b313545059be",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "c4176203da5c439c8d03df2fc78c188b21a8db6c130664e2ecb7bca344207b27",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/deferred/qmldir": {
+      "blob": "71a7213546ab389d37885aedc3dde00ce56231e5",
+      "path": "services/deferred/qmldir",
+      "sha256": "cffefef9bfb40f2ba3c423638dd889486c61ac461c53801f3d53b9ce52719d53",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "cffefef9bfb40f2ba3c423638dd889486c61ac461c53801f3d53b9ce52719d53",
+      "upstream": "snowarch/iNiR"
+    },
+    "qml/inir/services/qmldir": {
+      "blob": "461df12c1ab522c13ef62b1745ee56fdf7c24cd0",
+      "path": "services/qmldir",
+      "sha256": "ef63848eb39dcbdd542f7a52bd8f949962c5496e918155e33b630957a8a676f1",
+      "since": "28365436c2a00d083d29503aacfc0b5b321d67c6",
+      "transformed": "ef63848eb39dcbdd542f7a52bd8f949962c5496e918155e33b630957a8a676f1",
       "upstream": "snowarch/iNiR"
     }
   },

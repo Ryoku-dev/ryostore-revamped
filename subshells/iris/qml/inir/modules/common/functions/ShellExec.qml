@@ -13,6 +13,7 @@ Singleton {
 
     readonly property string fishPath: "fish"
     readonly property string bashPath: "bash"
+    readonly property string systemdRunPath: "systemd-run"
     readonly property string gtkLaunchPath: "gtk-launch"
 
     // -1 unknown, 0 no, 1 yes
@@ -20,7 +21,7 @@ Singleton {
 
     Process {
         id: fishCheckProc
-        command: ["sh", "-c", "command -v fish >/dev/null 2>&1"]
+        command: ["sh", "-c", "command -v fish >/dev/null"]
         onExited: (exitCode, exitStatus) => {
             root._fishAvailable = (exitCode === 0) ? 1 : 0
         }

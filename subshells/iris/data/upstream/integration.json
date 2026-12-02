@@ -178,9 +178,6 @@
       "from": "modules/common/ThemePresets.qml"
     },
     {
-      "extractor": "scheme-presets",
-      "schemes": "inir-theme-presets",
-      "from": "modules/common/ThemePresets.qml",
       "components": {
         "cheatsheet": "iris-cheatsheet",
         "dock": "shima",
@@ -188,30 +185,33 @@
         "osd": "iris-onscreendisplay",
         "polkit": "iris-polkit",
         "powerMenu": "iris-session"
-      }
+      },
+      "extractor": "scheme-presets",
+      "from": "modules/common/ThemePresets.qml",
+      "schemes": "inir-theme-presets"
     },
     {
-      "extractor": "iris-looks",
-      "from": "modules/iris/settings/IrisThemes.qml",
-      "options": "modules/iris/settings/IrisOptions.qml",
-      "prefix": "inir",
-      "design": "shima",
-      "rename": {
-        "iris": "shima",
-        "sakura": "sakura-look"
+      "components": {
+        "cheatsheet": "iris-cheatsheet",
+        "dock": "shima",
+        "launcher": "spotlight",
+        "osd": "iris-onscreendisplay",
+        "polkit": "iris-polkit",
+        "powerMenu": "iris-session"
       },
+      "design": "shima",
       "drop": {
         "iris.dock.iconSize": "Ryoku's shared dock size, which every dock design reads; a subshell preset leaves it to the person.",
         "iris.dock.magnification": "Ryoku's shared dock magnification, which every dock design reads; a subshell preset leaves it to the person.",
         "iris.widgets.design": "Upstream hands it to the desktop widget design switch, not to a setting; Ryoku's Desktop owns the widget design."
       },
-      "components": {
-        "cheatsheet": "iris-cheatsheet",
-        "dock": "shima",
-        "launcher": "spotlight",
-        "osd": "iris-onscreendisplay",
-        "polkit": "iris-polkit",
-        "powerMenu": "iris-session"
+      "extractor": "iris-looks",
+      "from": "modules/iris/settings/IrisThemes.qml",
+      "options": "modules/iris/settings/IrisOptions.qml",
+      "prefix": "inir",
+      "rename": {
+        "iris": "shima",
+        "sakura": "sakura-look"
       }
     }
   ],
@@ -397,6 +397,7 @@
   "excluded": {
     "assets/applications/inir-settings.desktop": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "assets/applications/inir.desktop": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "assets/fonts/google-sans-flex/**": "iNiR 3 installs Google Sans Flex through its setup font linker (scripts/colors/link-bundled-fonts.sh), which Ryoku never runs; no ported file loads it (Shima's IrisStyle bundles Inter, Rubik and Montserrat), so it would ship unused.",
     "assets/icons/fluent/**": "Fluent icons moved to inir-hub's waffle family; the port takes them from there.",
     "assets/icons/ollama-symbolic.svg": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "assets/images/mascot/manifest.json": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -417,6 +418,7 @@
     "assets/wallpapers/wallhaven-jeew7y.jpg": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "assets/wallpapers/wallhaven-w55m8x.jpg": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "assets/wallpapers/wallhaven-x866ko.jpg": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "modules/background/widgets/qmldir": "A stale leftover at upstream head; the live list moved to modules/shared/background/widgets/qmldir.",
     "modules/common/AiProviderPresets.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/MascotCatalog.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/NerdIconMap.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -427,6 +429,7 @@
     "modules/common/functions/md5.js": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/functions/parallax.js": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/utils/ImageDownloaderProcess.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "modules/common/welcome/**": "iNiR's first-run welcome flow; Ryoku's installer and Settings own onboarding, and Shima never mounts it.",
     "modules/common/widgets/AddressBar.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/widgets/AddressBreadcrumb.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/widgets/AngelAccentBar.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -496,6 +499,7 @@
     "modules/common/widgets/SettingsCardSection.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/widgets/SettingsDivider.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/widgets/SettingsGroup.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "modules/common/widgets/SettingsNativeDialogGuard.qml": "iNiR 3 moved it here from iris/settings; Shima's held iris family keeps its own copy there, and a second type of the same name would be ambiguous in the settings pages.",
     "modules/common/widgets/SettingsNote.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/widgets/SettingsPageLoadingOverlay.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/common/widgets/SettingsSwitch.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -617,6 +621,18 @@
     "modules/iris/style/IrisAppsSync.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/iris/style/IrisGate.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "modules/iris/style/IrisWashi.qml": "Not vendored in this baseline; see the reported diff before deciding to port it.",
+    "modules/shared/background/**": "Held with Shima's iris family at its iNiR 2.33 content until the Shima 3.x re-port: in 2.33 these modules draw the iris faces and style directly (import inir.modules.iris), while 3.x takes every family's look from the family plugin (FamilyStyle/FamilyPart from inir-hub), so a 3.x copy would drop Shima's look.",
+    "modules/shared/cheatsheet/**": "Held with Shima's iris family at its iNiR 2.33 content until the Shima 3.x re-port: in 2.33 these modules draw the iris faces and style directly (import inir.modules.iris), while 3.x takes every family's look from the family plugin (FamilyStyle/FamilyPart from inir-hub), so a 3.x copy would drop Shima's look.",
+    "modules/shared/closeConfirm/**": "Held with Shima's iris family at its iNiR 2.33 content until the Shima 3.x re-port: in 2.33 these modules draw the iris faces and style directly (import inir.modules.iris), while 3.x takes every family's look from the family plugin (FamilyStyle/FamilyPart from inir-hub), so a 3.x copy would drop Shima's look.",
+    "modules/shared/overlay/**": "Held with Shima's iris family at its iNiR 2.33 content until the Shima 3.x re-port: in 2.33 these modules draw the iris faces and style directly (import inir.modules.iris), while 3.x takes every family's look from the family plugin (FamilyStyle/FamilyPart from inir-hub), so a 3.x copy would drop Shima's look.",
+    "modules/shared/regionSelector/AnnotationEditor.qml": "Ryoku delegates region capture to ryoshot; the port keeps only iNiR's `region` IPC router (RegionSelectorRouter), never this in-shell selector.",
+    "modules/shared/regionSelector/CircleSelectionDetails.qml": "Ryoku delegates region capture to ryoshot; the port keeps only iNiR's `region` IPC router (RegionSelectorRouter), never this in-shell selector.",
+    "modules/shared/regionSelector/OptionsToolbar.qml": "Ryoku delegates region capture to ryoshot; the port keeps only iNiR's `region` IPC router (RegionSelectorRouter), never this in-shell selector.",
+    "modules/shared/regionSelector/RectCornersSelectionDetails.qml": "Ryoku delegates region capture to ryoshot; the port keeps only iNiR's `region` IPC router (RegionSelectorRouter), never this in-shell selector.",
+    "modules/shared/regionSelector/RegionFunctions.qml": "Ryoku delegates region capture to ryoshot; the port keeps only iNiR's `region` IPC router (RegionSelectorRouter), never this in-shell selector.",
+    "modules/shared/regionSelector/RegionSelection.qml": "Ryoku delegates region capture to ryoshot; the port keeps only iNiR's `region` IPC router (RegionSelectorRouter), never this in-shell selector.",
+    "modules/shared/regionSelector/RegionSelector.qml": "Ryoku delegates region capture to ryoshot; the port keeps only iNiR's `region` IPC router (RegionSelectorRouter), never this in-shell selector.",
+    "modules/shared/regionSelector/TargetRegion.qml": "Ryoku delegates region capture to ryoshot; the port keeps only iNiR's `region` IPC router (RegionSelectorRouter), never this in-shell selector.",
     "scripts/add-plugin.py": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "scripts/ai/discover-provider-models.py": "Not vendored in this baseline; see the reported diff before deciding to port it.",
     "scripts/ai/gemini-categorize-wallpaper.sh": "Not vendored in this baseline; see the reported diff before deciding to port it.",
@@ -1007,6 +1023,7 @@
   "identityExclusions": {
     "assets/icons/inir.svg": "The iNiR logo is not licensed for redistribution (iNiR NOTICE section 7).",
     "mascot": "The Kira mascot is not licensed for redistribution (iNiR NOTICE section 7).",
+    "modules/common/widgets/InirMark.qml": "Draws the iNiR logo, which is not licensed for redistribution (iNiR NOTICE section 7).",
     "modules/shared/background/widgets/mascot/**": "The Kira mascot is not licensed for redistribution (iNiR NOTICE section 7).",
     "modules/shared/mascot/**": "The Kira mascot is not licensed for redistribution (iNiR NOTICE section 7)."
   },
@@ -1080,13 +1097,19 @@
   ],
   "schema": 2,
   "transform": [
+    "imports:qs.modules.shared.mediaControls->inir.modules.mediaControls",
+    "imports:qs.modules.shared.regionSelector->inir.modules.regionSelector",
+    "imports:qs.modules.shared.background->inir.modules.background",
+    "imports:qs.modules.shared.overlay->inir.modules.ii.overlay",
+    "imports:qs.modules.shared.cheatsheet->inir.modules.cheatsheet",
+    "imports:qs.modules.shared.closeConfirm->inir.modules.closeConfirm",
     "imports:qs->inir"
   ],
   "upstreams": [
     {
       "branch": "main",
       "repo": "snowarch/iNiR",
-      "revision": "48cdcecb0f6089cfbb7019054602eab28e154b3b"
+      "revision": "28365436c2a00d083d29503aacfc0b5b321d67c6"
     },
     {
       "branch": "main",

@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.067,
-      "gpuMB": 217.1,
+      "cpuPct": 0.05,
+      "gpuMB": 237.6,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 1013.8,
+      "pssMB": 1022.3,
       "unseenPidsPerMin": 37.0,
-      "wakeupsPerSec": 7.8
+      "wakeupsPerSec": 8.4
     },
     "item": {
-      "cpuPct": 0.083,
-      "gpuMB": 260.3,
+      "cpuPct": 0.1,
+      "gpuMB": 256.3,
       "launchesPerMin": 76.0,
       "processes": 2,
-      "pssMB": 1106.2,
-      "unseenPidsPerMin": 213.0,
-      "wakeupsPerSec": 9.8
+      "pssMB": 1103.6,
+      "unseenPidsPerMin": 217.0,
+      "wakeupsPerSec": 9.3
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.02,
-    "gpuMB": 43.2,
+    "cpuPct": 0.05,
+    "gpuMB": 18.7,
     "launchesPerMin": 76.0,
-    "pssMB": 92.4,
-    "wakeupsPerSec": 2.0
+    "pssMB": 81.3,
+    "wakeupsPerSec": 0.9
   },
   "id": "iris",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-01T21:31:10-05:00",
-  "ryoku": "hub-design/tree-sidebar-v1-670-gb89d67555",
+  "measuredAt": "2026-12-02T00:09:17-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-674-g9914a68ec",
   "tier": "heavy",
-  "version": "2.37.1",
+  "version": "2.38.0",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

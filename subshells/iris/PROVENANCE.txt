@@ -1,7 +1,7 @@
 Upstream: iNiR by snowarch and contributors
 Upstream URL: https://github.com/snowarch/iNiR
-Pinned upstream revision: 48cdcecb0f6089cfbb7019054602eab28e154b3b
-Upstream version: 2.33.0
+Pinned upstream revision: 28365436c2a00d083d29503aacfc0b5b321d67c6 (iNiR 3.1.1); snowarch/inir-hub 295acfaca01cc44e3bd1994f3e9f4a5001424e1f
+Upstream version: 3.1.1 for the shared common, media controls and region router; the iris family and the modules that draw it (desktop widgets, tools overlay, cheatsheet, close confirmation) stay at their 2.33.0 content (48cdcecb0f6089cfbb7019054602eab28e154b3b) until the Shima 3.x re-port, because iNiR 3 moved the iris family to inir-hub and takes every family's look from the family plugin.
 Upstream licence: GPL-3.0
 Ryoku integration: Ryoku Team
 Storefront preview: native isolated 2.34.0 captures; see screenshots/README.md and capture.json

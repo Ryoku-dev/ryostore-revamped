@@ -22,8 +22,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "583d4545cc0dfdf999fef206928f456958458361e463b033af3810c263c2e474",
-      "size": 1312,
+      "sha256": "69f74e12b7f724aa63cd6dbeb52ecfd1f2f3428cb2ddf727e1d2e8176260569e",
+      "size": 1755,
       "source": "PROVENANCE.txt"
     },
     {
@@ -78,8 +78,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "c9af6782525e37c6a10f08e34a16ee222dc1aecf5e7c1ff33f53873578f6fb26",
-      "size": 109452,
+      "sha256": "69f24b65823c7837aee6232e4c67ce62659828ba845c7cafd98fd1bdd3f6d29d",
+      "size": 111660,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -470,8 +470,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "4dfea88de4038a4133c717a2eabde9dfc6dad2a5910f18f13b0d7f5686eeabd4",
-      "size": 231521,
+      "sha256": "8d908825b6a638a32209315477cdfd4020c0abf70fb8b2e854fe21051ef8d1dc",
+      "size": 235037,
       "source": "data/keybindings.json"
     },
     {
@@ -1134,23 +1134,23 @@
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "411d4dc4fffe26150bcac70df6bec0c8812db7614717681a8eddb29977a60f88",
-      "size": 111650,
+      "sha256": "d407c2af68cbc3ea292a074a5bccaf6262c9fabdeb4bfd97d328399f130307bf",
+      "size": 116051,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b7b13bf29669d9d9b6e5dd5e0b0f987e260284bdd52e442dfac17486e0309b5d",
-      "size": 360765,
+      "sha256": "adc17ed6f9fe64334608a899f8014fdcd7b267194ab728922423f451c98cf04e",
+      "size": 419832,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "352bf0c0ba5b84da56e749e3d86128554e9c3f2ed94d4f1a598dbf8d663172c3",
+      "sha256": "c0a7cd33201637cc352f3234d590c4dda794925f74046593ac098fe708c71a2e",
       "size": 4294,
       "source": "item.toml"
     },
@@ -1849,14 +1849,6 @@
       "sha256": "69fe9c6300262a2f10f4b4cc00c90f21b9110fbaa6bd803fd644acf4324a5d2b",
       "size": 4694,
       "source": "qml/inir/assets/icons/deepseek-symbolic.svg"
-    },
-    {
-      "destination": "qml/inir/assets/icons/desktop-symbolic.svg",
-      "install": true,
-      "mode": "0644",
-      "sha256": "774b5573d34edfb6f315f67497beef6264a76a916b72f33971d57ba226586b7d",
-      "size": 538,
-      "source": "qml/inir/assets/icons/desktop-symbolic.svg"
     },
     {
       "destination": "qml/inir/assets/icons/endeavouros-symbolic.svg",
@@ -5238,8 +5230,8 @@
       "destination": "qml/inir/modules/common/Appearance.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0905d44a9ec3670241acb000e92db722e70aaa8cc11ad0489bb6f83796b789a5",
-      "size": 141552,
+      "sha256": "11920623d052202baf012d67756f8dde209eb4fb74f393231ce66bb2b9821cb2",
+      "size": 142794,
       "source": "qml/inir/modules/common/Appearance.qml"
     },
     {
@@ -5251,12 +5243,44 @@
       "source": "qml/inir/modules/common/Config.qml"
     },
     {
+      "destination": "qml/inir/modules/common/ConfigOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6b8d90379ac856494da087dffd6ff4f1011dd06060ef37342257dd1022982504",
+      "size": 122564,
+      "source": "qml/inir/modules/common/ConfigOptions.qml"
+    },
+    {
       "destination": "qml/inir/modules/common/Directories.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "767d66ed3d0a1d5bf15edfcfd1258735c3263090219d27458b953d2bc66a8d33",
-      "size": 8026,
+      "sha256": "d7eef85c4c507645bb5202427ba0dcc63a7e8eb597995fa343bdc8702cdbaf22",
+      "size": 9319,
       "source": "qml/inir/modules/common/Directories.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/FamilyPartLoader.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "41f74e21adccd2e6093f48a2ccf380f5ba86b1ffe1b171d7f5ffb66a1fd61388",
+      "size": 1245,
+      "source": "qml/inir/modules/common/FamilyPartLoader.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/FamilyStyle.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d7e624862b4eb68be1ea93d245ec0b41b1fd28bb6ecc40a5393609518b5fd512",
+      "size": 10292,
+      "source": "qml/inir/modules/common/FamilyStyle.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/FamilyTransitionOverlay.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cf334f9ac213c3b41d4641359f661bd6a1e1624ff2d14ab6cab2b5c463c3e9e9",
+      "size": 22902,
+      "source": "qml/inir/modules/common/FamilyTransitionOverlay.qml"
     },
     {
       "destination": "qml/inir/modules/common/Icons.qml",
@@ -5299,20 +5323,52 @@
       "source": "qml/inir/modules/common/Persistent.qml"
     },
     {
+      "destination": "qml/inir/modules/common/TextEditMenu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eac8cab3e61d89119401b93c503a1a360df9298f7b37a9fac2c7b267fd2f001e",
+      "size": 13343,
+      "source": "qml/inir/modules/common/TextEditMenu.qml"
+    },
+    {
       "destination": "qml/inir/modules/common/ThemePresets.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "23a20d531f83cbb4d4f2f770a452bfa125ab05abee4b62847f236a5faa4aa3cd",
-      "size": 153356,
+      "sha256": "4c8fb49c82aa8ccae9d6e19ecc89804dd1cb3ccb2165785e368cadc8e5d295c5",
+      "size": 153337,
       "source": "qml/inir/modules/common/ThemePresets.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/Voice.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3182e80c495b036977c19f80c234447bee881140faaaadebe5e2d998bdf0eeb9",
+      "size": 1412,
+      "source": "qml/inir/modules/common/Voice.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/functions/ArrangeMath.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "eb5ac3c4066cf6470411db015f37d2ce9a9ab50adac10316e913b2ca61c8dc62",
+      "size": 14168,
+      "source": "qml/inir/modules/common/functions/ArrangeMath.js"
     },
     {
       "destination": "qml/inir/modules/common/functions/ColorUtils.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3f76472ae6352dbe86d0ca4ed86a583afc89c04c8d77e5aff5843e79673c5fb4",
-      "size": 19927,
+      "sha256": "8e49f9c8987a93ed034242e6de6c31008868e54bed2199c40db85cf3500fa127",
+      "size": 21965,
       "source": "qml/inir/modules/common/functions/ColorUtils.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/functions/ConfigMigrations.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "894d1ef3610cb72119e50ec16ea274583c30eedc135d2c95f145f2c0ae7e63e8",
+      "size": 20572,
+      "source": "qml/inir/modules/common/functions/ConfigMigrations.js"
     },
     {
       "destination": "qml/inir/modules/common/functions/DateUtils.qml",
@@ -5347,6 +5403,14 @@
       "source": "qml/inir/modules/common/functions/Levendist.qml"
     },
     {
+      "destination": "qml/inir/modules/common/functions/LyricsMath.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "40353cb94ceb96f94613a8b13690d741204a9dafb46157f7e5f48d9394ed837c",
+      "size": 10245,
+      "source": "qml/inir/modules/common/functions/LyricsMath.js"
+    },
+    {
       "destination": "qml/inir/modules/common/functions/NotificationUtils.qml",
       "install": true,
       "mode": "0644",
@@ -5366,8 +5430,8 @@
       "destination": "qml/inir/modules/common/functions/ShellExec.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3b75781800bd3040f6f3f751749645a56916e513d1d725fbfdb5478827b0e9aa",
-      "size": 4224,
+      "sha256": "ee53b8a16185acc04004ef844d63642776169c8ba7f1ffc6e8bdb032e3c448a1",
+      "size": 4278,
       "source": "qml/inir/modules/common/functions/ShellExec.qml"
     },
     {
@@ -5403,11 +5467,35 @@
       "source": "qml/inir/modules/common/functions/qmldir"
     },
     {
+      "destination": "qml/inir/modules/common/m3/M3Palette.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6327487989709c9ef4a9e7969b1c7886c788412e152e59e366f1bedfe06620af",
+      "size": 6558,
+      "source": "qml/inir/modules/common/m3/M3Palette.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/m3/M3ToolTip.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b43e9a21fee4519f1e361abe33a51cc6c5c3b6b1494afcdfcfb88ae3ddeef2a7",
+      "size": 2119,
+      "source": "qml/inir/modules/common/m3/M3ToolTip.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/m3/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ebd4eda9e05b7ead4f4c7f3bd8bc1a1fd9ff2d06e6822701c4d3a8503e70bffb",
+      "size": 96,
+      "source": "qml/inir/modules/common/m3/qmldir"
+    },
+    {
       "destination": "qml/inir/modules/common/models/AdaptedMaterialScheme.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3d2218ce04ada75f6965e497746bace05575a067c25cbb345fd474787c10868d",
-      "size": 2004,
+      "sha256": "cc0e60738935fe69a7fe7ae4bbb47ea5aaaf39554b418b2dbb6bc4dcb8de30ca",
+      "size": 2364,
       "source": "qml/inir/modules/common/models/AdaptedMaterialScheme.qml"
     },
     {
@@ -5470,8 +5558,8 @@
       "destination": "qml/inir/modules/common/models/quickToggles/CloudflareWarpToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "52599f7d43e19e5b15638cb97fb670595050d2f40d84cc2a4bbba0a7a05ecf66",
-      "size": 5318,
+      "sha256": "22f1ce1f7a9072122a8c886a38cc1149d20e8037130db91d4b48361e54b9f461",
+      "size": 5319,
       "source": "qml/inir/modules/common/models/quickToggles/CloudflareWarpToggle.qml"
     },
     {
@@ -5510,8 +5598,8 @@
       "destination": "qml/inir/modules/common/models/quickToggles/HotspotToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7a3858e693c8f94aa86ca0a7ae3e55f811a03ba688c0e3357bc312774361a778",
-      "size": 4894,
+      "sha256": "aef0f44d64c2133b18e246d9c78ef58edd65a23235b89a06257460e6233db291",
+      "size": 4895,
       "source": "qml/inir/modules/common/models/quickToggles/HotspotToggle.qml"
     },
     {
@@ -5574,8 +5662,8 @@
       "destination": "qml/inir/modules/common/models/quickToggles/PowerProfilesToggle.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c74e1cdba84a900e11b416fe732880ffee13a1ff71b1d0c9c091098d1f9d35b6",
-      "size": 1515,
+      "sha256": "caab22a653406371b5e1b90e394e328f24077b31093f11aa251969ff1d4f6ecd",
+      "size": 1828,
       "source": "qml/inir/modules/common/models/quickToggles/PowerProfilesToggle.qml"
     },
     {
@@ -5611,11 +5699,51 @@
       "source": "qml/inir/modules/common/models/quickToggles/qmldir"
     },
     {
+      "destination": "qml/inir/modules/common/pill/HeatHold.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f92a31d7a9f4416aa428e9b75d6bd5905c80c5c544a8a8bbc0ba3da4288339c6",
+      "size": 1858,
+      "source": "qml/inir/modules/common/pill/HeatHold.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/pill/IslandPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "63334a1ccf8c33516d49a24d4ec91d338814335d1fde83024b3399cc570201f6",
+      "size": 87,
+      "source": "qml/inir/modules/common/pill/IslandPanel.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/pill/PillMotion.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3d52c5c3506bc320d9cfc777ab2b3accc1cbbfb0334fb03c873e050639cef7d",
+      "size": 1288,
+      "source": "qml/inir/modules/common/pill/PillMotion.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/pill/PillTheme.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "17dd9dd443ec9f7bb8ce3218eea8fcdd4a8b077ae1dc6e013e8f659afbe9a678",
+      "size": 7632,
+      "source": "qml/inir/modules/common/pill/PillTheme.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/pill/qmldir",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c441e90c680ca907406cc662981a1c0b5cca131226d14e99f16d67b22281c14a",
+      "size": 168,
+      "source": "qml/inir/modules/common/pill/qmldir"
+    },
+    {
       "destination": "qml/inir/modules/common/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "68627a9cfd4b5018fd1d8d7d94abf39125645d64a5790db25cf92be5b21d0a55",
-      "size": 298,
+      "sha256": "54e45313718d60f39ee5eaa7fd7c4513e1f603e0132539b67f0c7a61aadb08c4",
+      "size": 548,
       "source": "qml/inir/modules/common/qmldir"
     },
     {
@@ -5630,8 +5758,8 @@
       "destination": "qml/inir/modules/common/widgets/AngelPartialBorder.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6d6a0ecee64b65c9b9ad4718a8e277c06fb75851f240a8aa74a4ba72c4295863",
-      "size": 3875,
+      "sha256": "173ec07595e79fb8324742071b66aad653ff59ecf37cf2f194bea3b4e1bd281a",
+      "size": 4626,
       "source": "qml/inir/modules/common/widgets/AngelPartialBorder.qml"
     },
     {
@@ -5646,8 +5774,8 @@
       "destination": "qml/inir/modules/common/widgets/CavaProcess.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bbe3161174cb13b4066dea39e4d6d60feb75b34c65e93f015a20cfb539746021",
-      "size": 1841,
+      "sha256": "55baf47b01ac2dfb80a76150b3aeaac11cff10a86eaf5f773442e2efea9f9b03",
+      "size": 1995,
       "source": "qml/inir/modules/common/widgets/CavaProcess.qml"
     },
     {
@@ -5657,14 +5785,6 @@
       "sha256": "24ae584e5d1e690feec2b3458b9174b31eded78d76f3bdd97c657360387921f2",
       "size": 785,
       "source": "qml/inir/modules/common/widgets/CavaSpectrum.qml"
-    },
-    {
-      "destination": "qml/inir/modules/common/widgets/CavaWavyLine.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "5302671dae26843e19e86767a34beec10554baa666473de8605bddd4e381525a",
-      "size": 3329,
-      "source": "qml/inir/modules/common/widgets/CavaWavyLine.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/Circle.qml",
@@ -5683,6 +5803,22 @@
       "source": "qml/inir/modules/common/widgets/CircularProgress.qml"
     },
     {
+      "destination": "qml/inir/modules/common/widgets/ColorPickerDialog.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9a32e6bee35a79c664d46f014ef3497d7719fc8a82a277457cfab0f8f26e70cf",
+      "size": 2103,
+      "source": "qml/inir/modules/common/widgets/ColorPickerDialog.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/ColorPickerSheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e96d5d588bee44895c51fceee4aac70a9b4ca14d385d5b1824564be4e4ee9d1e",
+      "size": 16970,
+      "source": "qml/inir/modules/common/widgets/ColorPickerSheet.qml"
+    },
+    {
       "destination": "qml/inir/modules/common/widgets/CompositorFocusGrab.qml",
       "install": true,
       "mode": "0644",
@@ -5694,8 +5830,8 @@
       "destination": "qml/inir/modules/common/widgets/ContextMenu.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9a095165e1efce636a4a2a39f10873c99c3af48e062f7d5233d119b09257aea8",
-      "size": 20487,
+      "sha256": "e016fc56da99bdfb5f8db07635d035eaa4e164ca8683c42380d94e7881d2277d",
+      "size": 21408,
       "source": "qml/inir/modules/common/widgets/ContextMenu.qml"
     },
     {
@@ -5723,6 +5859,14 @@
       "source": "qml/inir/modules/common/widgets/DotGridCanvas.qml"
     },
     {
+      "destination": "qml/inir/modules/common/widgets/DragEscape.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "37c15296afa770ac13d91a9ae7e69ce473474477e5b9bb6f8e2056bc700f2827",
+      "size": 1105,
+      "source": "qml/inir/modules/common/widgets/DragEscape.qml"
+    },
+    {
       "destination": "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
       "install": true,
       "mode": "0644",
@@ -5737,6 +5881,30 @@
       "sha256": "2f858a6ff5d9b47b05e513efe35e0b1cbbf4b1c271390ca5c7a8509c6aec0f02",
       "size": 814,
       "source": "qml/inir/modules/common/widgets/FadeLoader.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/FamilyPart.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1610eadf55231ee45b43084bc5e38bcd5488f5ba6bd1d0ad51aef309b0754598",
+      "size": 1467,
+      "source": "qml/inir/modules/common/widgets/FamilyPart.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/FilePickerDialog.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f60a9c97bc4509bf6ad951a9ee59e2703cd39263501c21ff6ec658e6c1dfd115",
+      "size": 2253,
+      "source": "qml/inir/modules/common/widgets/FilePickerDialog.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/FilePickerSheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c29e303713b4b64374cceee0739030a839ae78caa9f6c9bd0f98d0ec5d1defaf",
+      "size": 35425,
+      "source": "qml/inir/modules/common/widgets/FilePickerSheet.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/FloatingActionButton.qml",
@@ -5766,9 +5934,113 @@
       "destination": "qml/inir/modules/common/widgets/GlassBackground.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e010420d9b65034f206fc8dbbe316f260f359e7565d037f206001d2f054d4ec2",
-      "size": 6173,
+      "sha256": "baf54288701319dd296b1158583d294ac964f79e82602cb0fdb17a1a5daf2cf1",
+      "size": 9074,
       "source": "qml/inir/modules/common/widgets/GlassBackground.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphArt.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1553cf7fbdcd369ff87f1ee1d50241c4ce36d9142b5ac8924690fa51e8c2c0ba",
+      "size": 4467,
+      "source": "qml/inir/modules/common/widgets/GlyphArt.frag"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphArt.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3685df1e0608c14c181f56de76f63347feb2d9d96c79b5d7f35821f888dfbbbd",
+      "size": 9570,
+      "source": "qml/inir/modules/common/widgets/GlyphArt.frag.qsb"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphArt.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8c04114b993a3c6e1cd50d767b62ad6d071464ec042393b75c526dcc4623000e",
+      "size": 25645,
+      "source": "qml/inir/modules/common/widgets/GlyphArt.js"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphArt.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "62d23da698e2ce71e342d40ed61ff7e7475706ead46da160fc2f621e619e260c",
+      "size": 12170,
+      "source": "qml/inir/modules/common/widgets/GlyphArt.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphAtlas.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ad74c742b4f87e15f86a8a59a8a77bef06777b91d930685679937ec1a9bdcf90",
+      "size": 1283,
+      "source": "qml/inir/modules/common/widgets/GlyphAtlas.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphCompose.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "04601f7791cff5ee93271a76e0382a7a0786ee3c15f3158670c142faa1434f4a",
+      "size": 9913,
+      "source": "qml/inir/modules/common/widgets/GlyphCompose.frag"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphCompose.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2391bf644b28cf2a661c87e4ea438c79d9a9031b2274cbdbccc0573d9f1f0123",
+      "size": 22372,
+      "source": "qml/inir/modules/common/widgets/GlyphCompose.frag.qsb"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphForms.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "38b251991453def91a6437be0fb395099496f0217060ef8fbfdd550d5268bff9",
+      "size": 10056,
+      "source": "qml/inir/modules/common/widgets/GlyphForms.frag"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphForms.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f11cf93f8deab2ef338c1820f964301661118a97f50c27130928aee2e533202c",
+      "size": 24185,
+      "source": "qml/inir/modules/common/widgets/GlyphForms.frag.qsb"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphLookGrid.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d433fa016526300fc36f50437962ea40949839ad1607f466b8d74e36028fc288",
+      "size": 3579,
+      "source": "qml/inir/modules/common/widgets/GlyphLookGrid.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphStats.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "337f1e6b259c70b9f949a3fe403809ec5e29647059d4918e583d9448c75f3998",
+      "size": 2790,
+      "source": "qml/inir/modules/common/widgets/GlyphStats.frag"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphStats.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dede65b2eb9b4d0b1b7bf7339b0bce892e77dbbe4dd2e6af964bdfb844af46f1",
+      "size": 5588,
+      "source": "qml/inir/modules/common/widgets/GlyphStats.frag.qsb"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/GlyphWord.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30d93de90e4ed5729992eb77985904bb4cd3b46c699037cbeb4caecdfaa77b6d",
+      "size": 3023,
+      "source": "qml/inir/modules/common/widgets/GlyphWord.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/Graph.qml",
@@ -5782,8 +6054,8 @@
       "destination": "qml/inir/modules/common/widgets/GroupButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "65c2d858a1d6bbb6da8a422026e06aa1089aa5e4434ad53f63b581bd9080fd4a",
-      "size": 10443,
+      "sha256": "f42992f68a6356388cceb6d25ca1be5b3696a8ce2e60175343460660d854fee3",
+      "size": 12013,
       "source": "qml/inir/modules/common/widgets/GroupButton.qml"
     },
     {
@@ -5801,6 +6073,38 @@
       "sha256": "a3966e80cc91e38dac54b7f7888c7a3703f1bf7b9881ae707456ad43c1305dd7",
       "size": 9702,
       "source": "qml/inir/modules/common/widgets/LiveLayer.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/LiveWindowCapture.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fcd416522dad0283ccf78ce5c1ce718b73eb607e841cefc574d388f63ef3163a",
+      "size": 2017,
+      "source": "qml/inir/modules/common/widgets/LiveWindowCapture.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/LiveWindowCaptureView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "859cb723e460cd5813cbd97f819de4cfb47914037c7fadd4ce1527dca1c9891b",
+      "size": 1671,
+      "source": "qml/inir/modules/common/widgets/LiveWindowCaptureView.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/LiveWindowCrop.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "16f88bd3f0a6e2c3b270eb989a586f4ac6dc9502b266ccb34970f73e470d528e",
+      "size": 1378,
+      "source": "qml/inir/modules/common/widgets/LiveWindowCrop.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/LiveWindowCropView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fb609771c644f4a6ff853d976dfb1c90f184753e448af019589261cabb860a85",
+      "size": 1770,
+      "source": "qml/inir/modules/common/widgets/LiveWindowCropView.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/MaterialCookie.qml",
@@ -5838,16 +6142,16 @@
       "destination": "qml/inir/modules/common/widgets/MaterialSymbol.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1ede9ec913a0dff981d308545f9abde62692f37a37f33ecfcc9a32b653f77a0f",
-      "size": 4987,
+      "sha256": "698851f616da2675e0e25042f9bfae5c7ca625df65a1436d242383577142a538",
+      "size": 5858,
       "source": "qml/inir/modules/common/widgets/MaterialSymbol.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/MaterialTextField.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "55ecb8429022cc29ea01343127e249f2bd468d975e2e3624523d17c7e160cc2e",
-      "size": 6776,
+      "sha256": "e9131b6ffb94eb9dfe2b8c2a8d834d5fd60b5f7bea1d26fe2dc26f44a0d320d7",
+      "size": 6951,
       "source": "qml/inir/modules/common/widgets/MaterialTextField.qml"
     },
     {
@@ -5862,8 +6166,8 @@
       "destination": "qml/inir/modules/common/widgets/MediaArtworkResolver.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6a3c0b9d9855c7ec09321ce6087a6068df29402aa4508458d548c6d26b47bc89",
-      "size": 17620,
+      "sha256": "442a069a53c435590c089a52d4afa8f44a39295b24d219f58bb943773ff1b5b9",
+      "size": 18550,
       "source": "qml/inir/modules/common/widgets/MediaArtworkResolver.qml"
     },
     {
@@ -5910,9 +6214,17 @@
       "destination": "qml/inir/modules/common/widgets/NotificationAppIcon.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bd306c5698580d79042dadd425eebfb6bf5c9da1cd775c48a6873c0a8937f92b",
-      "size": 7766,
+      "sha256": "a54f1449096c1f4bb7605bde2234393ddd8e472fd161d616a13722c2a4c291c6",
+      "size": 8264,
       "source": "qml/inir/modules/common/widgets/NotificationAppIcon.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/NotificationStatusButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5d295dbe696fe5d5dfe47230f2e4b3a4b6326132c6d188074f0e1d5ac90e0bc2",
+      "size": 3102,
+      "source": "qml/inir/modules/common/widgets/NotificationStatusButton.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/OrganicAudioBlob.frag",
@@ -5982,8 +6294,8 @@
       "destination": "qml/inir/modules/common/widgets/PanelSurface.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d611f639b0d8fdfafbeb51afa58fcbb1e38ff820fb6c89c9000511649aa6dec2",
-      "size": 15926,
+      "sha256": "627b6c04957b86537c78c5d745a7e512b6dc39340c39a8c7d20d2c016189d293",
+      "size": 16487,
       "source": "qml/inir/modules/common/widgets/PanelSurface.qml"
     },
     {
@@ -5998,32 +6310,32 @@
       "destination": "qml/inir/modules/common/widgets/PopupToolTip.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "471762a8ff3958006d638c6b5c3d224b9f264c1fcf7815e6b4cf0c5ef90433ca",
-      "size": 6477,
+      "sha256": "85ebe1778238ee3b35cbba7cb777370a2b3361767a620f1413d5ce77c270705e",
+      "size": 7731,
       "source": "qml/inir/modules/common/widgets/PopupToolTip.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/RegaliaControlFace.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3025c2ccf2ffbd08a39f729e4d325b3754e56a4efd622fac022ea1e2d43f12e0",
-      "size": 2716,
+      "sha256": "415e35689f35ca0a5438c1c1e3d60577b87719e68c3e6e2bc489061418bf4553",
+      "size": 3327,
       "source": "qml/inir/modules/common/widgets/RegaliaControlFace.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/RegaliaPlate.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6a1ae9f7779f5ed93a6a7cffc3fcdf4df7a6a7a16c2aaa1672da3430ba8f7e6e",
-      "size": 4559,
+      "sha256": "0bb2d25b39a6bfde02cb0061083fdbb9df7d27532921cfdd37674bf7ed836e36",
+      "size": 5887,
       "source": "qml/inir/modules/common/widgets/RegaliaPlate.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/ResourceUsageMonitor.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b32008cf482bc0f6cfb5b5f67264e45b6b24e550a27f2e99a5030437755c80bb",
-      "size": 709,
+      "sha256": "a310b3eefb71b22ca7d4af4be440e8ee9619b3fbbac0dc6f7d3d63d171de05e7",
+      "size": 721,
       "source": "qml/inir/modules/common/widgets/ResourceUsageMonitor.qml"
     },
     {
@@ -6038,16 +6350,16 @@
       "destination": "qml/inir/modules/common/widgets/RicelinSurface.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f25e6a0d78a345aff6aca6bd5aadf511522414b233d706e374d84102eed16e20",
-      "size": 9200,
+      "sha256": "ebf389e0ab0ed78eb314d57ec5dca334ab84ef4b6c358e704e30914e07b3e40d",
+      "size": 9428,
       "source": "qml/inir/modules/common/widgets/RicelinSurface.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/RippleButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d16806d3e0b4b3769e88ccddc25e9ffb47d74446e5c4c70e7984a16017f487ab",
-      "size": 16075,
+      "sha256": "e4154b4b8d8fcccb71d75d8a57b67b2d36e887128c3a7f29fa8a1235a4fe5a10",
+      "size": 19159,
       "source": "qml/inir/modules/common/widgets/RippleButton.qml"
     },
     {
@@ -6067,28 +6379,44 @@
       "source": "qml/inir/modules/common/widgets/RoundCorner.qml"
     },
     {
+      "destination": "qml/inir/modules/common/widgets/ScreenColorPicker.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c05fa28ca01ba6b2970bce04d21d6dc206be769e87bfa960a2677aaed26bdb51",
+      "size": 9747,
+      "source": "qml/inir/modules/common/widgets/ScreenColorPicker.qml"
+    },
+    {
       "destination": "qml/inir/modules/common/widgets/SelectionGroupButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5c56caed98ecef3c425940d27fed60eb8d2c63138bdcd787aeac61928be768ce",
-      "size": 10679,
+      "sha256": "70c1b55a9ddb1932010a2f7b7c74591d33fb767282d3556374bc5c7fdeab245c",
+      "size": 10804,
       "source": "qml/inir/modules/common/widgets/SelectionGroupButton.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/SettingsMaterialPreset.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0d1f8085f2d4ad491b9370cdfbf7ddda335a587991f44748b680f9ae445e5911",
-      "size": 10427,
+      "sha256": "0df704360c66a7a27cc2d0393e309d74076cf7a5846e5943dae1d2c1586f3ca7",
+      "size": 17907,
       "source": "qml/inir/modules/common/widgets/SettingsMaterialPreset.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/SettingsSearchRegistry.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "021ce51a50536f8cc6d790a074c4133edd6a6d84d291b08c5430971c22acb082",
-      "size": 22632,
+      "sha256": "d58355271c884ea38b06c44fb6daa2804f95c855d534e2eb1c361853b333ccda",
+      "size": 22900,
       "source": "qml/inir/modules/common/widgets/SettingsSearchRegistry.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/SheetButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bcbfc038a22cfb39f045871cd7c21773af81e46623d2b74e2d926ea015cce562",
+      "size": 2118,
+      "source": "qml/inir/modules/common/widgets/SheetButton.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/ShellEditSizeBadge.qml",
@@ -6097,6 +6425,14 @@
       "sha256": "0fec2bdd8bf9ad44f7d33f1415faec069df609461ade32eddc04e01517ec5cf8",
       "size": 1185,
       "source": "qml/inir/modules/common/widgets/ShellEditSizeBadge.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/ShellSheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "86b31e26250b9c0f8cdbe8f46c82047510226db8bfe5eb6b92cc6c1f3c1602f0",
+      "size": 2159,
+      "source": "qml/inir/modules/common/widgets/ShellSheet.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/SineCookie.qml",
@@ -6174,56 +6510,64 @@
       "destination": "qml/inir/modules/common/widgets/StyledScrollBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ce44f9d6ef8e545a7f2c2a70176f4b4d2d0337dea289c0f7ab82e9493d603050",
-      "size": 1017,
+      "sha256": "b4f2f5324bda42f9d8910ad6c7fd9ab4d9c5b1cb0d7d458beb9abe24eec04052",
+      "size": 1115,
       "source": "qml/inir/modules/common/widgets/StyledScrollBar.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/StyledSlider.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4d46deb34429b0214d02fc26588309bc341e7789fd77ecf978f9808739bb6a9e",
-      "size": 15592,
+      "sha256": "702b7c8829f5ab19403c79f0a245773b131b0f0da0e0588e5aea5899ae3f055c",
+      "size": 16797,
       "source": "qml/inir/modules/common/widgets/StyledSlider.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/StyledSpinBox.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a37d6e98c414c327373a8901428a2de6310b2e45c559442c7062af60b926bdac",
-      "size": 6667,
+      "sha256": "4faa5e86da3e474ba41c6228ae6924e742f5502aa4143853d35c3e1d8615181f",
+      "size": 8543,
       "source": "qml/inir/modules/common/widgets/StyledSpinBox.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/StyledSwitch.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "958cf623d8f91a524aafbfa1e2b846f339d092e2bab4bd0416c246c847be12d5",
-      "size": 8395,
+      "sha256": "9d5bae280e968a8e1f20c60ab0d66cd194c957fdaf37acf5cb0cfdf35a17a38e",
+      "size": 10244,
       "source": "qml/inir/modules/common/widgets/StyledSwitch.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/StyledText.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "165db88d196d6b82baf4ea17102d35223109e3931b05fb525a16c78d0c518c3f",
-      "size": 3408,
+      "sha256": "293bb1a81ca7a05967c239b54725eb100dbb5028edd8e3cbaf23867175b950d2",
+      "size": 3030,
       "source": "qml/inir/modules/common/widgets/StyledText.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/StyledTextChange.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ba3c2c6574473f8513c7d8047e75b74f1809c7c1f43ad77a6a83fa04022ecdf4",
+      "size": 1502,
+      "source": "qml/inir/modules/common/widgets/StyledTextChange.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/StyledTextInput.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ae6f1b1978e027dea75f0f958373eecbdfa0a3e09b5b03de0d65dcde62c1baad",
-      "size": 978,
+      "sha256": "6a67729edc21a86bcfc8b0d3ff3ffb2c295f9252e41d6b06819c9223d23a745a",
+      "size": 1047,
       "source": "qml/inir/modules/common/widgets/StyledTextInput.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/StyledToolTip.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "177af1fe5049c06a2b88d83cb397a4616291f5b15fc8c8cbebd132cfeb5c1406",
-      "size": 927,
+      "sha256": "32d3da99772bd415b149bdb85dec3166e8c8e95d28474a5d9cebda0c93737e2e",
+      "size": 966,
       "source": "qml/inir/modules/common/widgets/StyledToolTip.qml"
     },
     {
@@ -6235,20 +6579,36 @@
       "source": "qml/inir/modules/common/widgets/StyledToolTipContent.qml"
     },
     {
+      "destination": "qml/inir/modules/common/widgets/TextCursor.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3159c6d7b45c52ef382ee6ead4c3045dc5797bd2a02e049f1530b4d59afcb77b",
+      "size": 1750,
+      "source": "qml/inir/modules/common/widgets/TextCursor.qml"
+    },
+    {
       "destination": "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "186c4ae41b3b75f852e6d2bfe8da1ae5722f70a35a28fb4c80eca6adaee486bd",
-      "size": 3401,
+      "sha256": "d1c07c708c3da175f38114e38dcd73b63c47e3424637ea36780e8e888ffe368b",
+      "size": 3422,
       "source": "qml/inir/modules/common/widgets/TextInputContextMenu.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/ThumbnailImage.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "65767b9a726de32655fc8d18f53681371d0702a2736f02c8212ba3dd7a2f599a",
-      "size": 6447,
+      "sha256": "1405f08c5a6b6800879b62b058282b1d708d788332c99566250897304a1a0432",
+      "size": 6539,
       "source": "qml/inir/modules/common/widgets/ThumbnailImage.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bb9ae3dbcc0cba0bbd12d1e479deb64a011d1966b715504d394c514bc4ca4df8",
+      "size": 736,
+      "source": "qml/inir/modules/common/widgets/ToolTipWarmth.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/Toolbar.qml",
@@ -6270,16 +6630,16 @@
       "destination": "qml/inir/modules/common/widgets/ToolbarTabBar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "27e276e1293a5f9742c6423641a2f2fed38933a578b22f094b6183800bc6ad0e",
-      "size": 20325,
+      "sha256": "94ff42155e6b06b28327e33db26336e7639975cdcb667eb0626b940122684d7b",
+      "size": 21994,
       "source": "qml/inir/modules/common/widgets/ToolbarTabBar.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/ToolbarTabButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "fbea7a259d36c54dfe4c4794838ed06a23c4cc9330ef890e237db0045927cb6a",
-      "size": 6600,
+      "sha256": "85e64ba0c69cd729b7fbeedeaee920c1b0aacd16871acf7daca009298864cb74",
+      "size": 6676,
       "source": "qml/inir/modules/common/widgets/ToolbarTabButton.qml"
     },
     {
@@ -6294,17 +6654,25 @@
       "destination": "qml/inir/modules/common/widgets/VideoCrossfader.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c6682622687f811db51bb4a53bec5ed6098beca0b0f07c07bbcf82f81ed7c88f",
-      "size": 8897,
+      "sha256": "96328d6901e4e5491787c4bd905fa3944a2d0907a993367d83e460e2739dbaa6",
+      "size": 11629,
       "source": "qml/inir/modules/common/widgets/VideoCrossfader.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/WallpaperCrossfader.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6cc917a8f94c09cae42201554410ba1bd069a1be87ba39675fdcb07587ee9260",
-      "size": 34319,
+      "sha256": "483d8dec49ef954d1cfb61f40cde1b64d99c17f4da7bba9ba59a3dd22d9bf1e3",
+      "size": 34685,
       "source": "qml/inir/modules/common/widgets/WallpaperCrossfader.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/WallpaperGlyphs.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "92e263d82b60d41b199223f341aac903d9942c116625a7bc19c26b0f8bf64c92",
+      "size": 2630,
+      "source": "qml/inir/modules/common/widgets/WallpaperGlyphs.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/WaveVisualizer.qml",
@@ -6321,6 +6689,14 @@
       "sha256": "65b427508455746fc8e3dd05346bd865bd26d816fcf224d4f9e51b8be611b805",
       "size": 3048,
       "source": "qml/inir/modules/common/widgets/WavyLine.qml"
+    },
+    {
+      "destination": "qml/inir/modules/common/widgets/WheelIntent.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2ab3e876a26bb35c8df04afdca3c05faee440b4bd9b3788c5745c44401adb33d",
+      "size": 2571,
+      "source": "qml/inir/modules/common/widgets/WheelIntent.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/ZzzDiagonalPattern.qml",
@@ -6342,8 +6718,8 @@
       "destination": "qml/inir/modules/common/widgets/ZzzPlate.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6dda60515717759cb993311f9af3180ed1794b72b88caf0b2c6877f7a2638558",
-      "size": 8269,
+      "sha256": "aad958e7668c9e5f69913003d117c51e5ec434fac34572e829ced91ae02fdab1",
+      "size": 9135,
       "source": "qml/inir/modules/common/widgets/ZzzPlate.qml"
     },
     {
@@ -6358,16 +6734,16 @@
       "destination": "qml/inir/modules/common/widgets/ZzzTechFrame.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b8c0a2376b35c4854fcf3b8e8c6ba383b9f9d4b2bcd21bb1a1a034a339a1bf83",
-      "size": 5257,
+      "sha256": "406441e38055502b9533182ad5eeb98f600f2999bb21902a11487877ea04212b",
+      "size": 6230,
       "source": "qml/inir/modules/common/widgets/ZzzTechFrame.qml"
     },
     {
       "destination": "qml/inir/modules/common/widgets/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "2a8c2d5c48f80671cc8f36ab6a15fe8d69d5c2f0e3e9ef5c097410774c0f4e0b",
-      "size": 3589,
+      "sha256": "74c0d1995d6b25fa2b8478edeab8b5556cb7d2401131825c85f00aa8537c21f9",
+      "size": 4437,
       "source": "qml/inir/modules/common/widgets/qmldir"
     },
     {
@@ -6734,8 +7110,8 @@
       "destination": "qml/inir/modules/common/widgets/widgetCanvas/AbstractWidget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "170680793266eaa99eb5ecea9b5e18059b4b512b03843e5949500e8314c12582",
-      "size": 3130,
+      "sha256": "8c2bdb389dca728b69e3d18175d50498645076232aad9a6ce62541cbba915d49",
+      "size": 3524,
       "source": "qml/inir/modules/common/widgets/widgetCanvas/AbstractWidget.qml"
     },
     {
@@ -8747,14 +9123,6 @@
       "source": "qml/inir/modules/iris/widgets/qmldir"
     },
     {
-      "destination": "qml/inir/modules/mediaControls/BarMediaPlayerItem.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "17a1b00b3b180ec3ea14d3d2d3c2ec9c95d7f7b9410c673c93fb513afab92c09",
-      "size": 17702,
-      "source": "qml/inir/modules/mediaControls/BarMediaPlayerItem.qml"
-    },
-    {
       "destination": "qml/inir/modules/mediaControls/BarMediaPopup.qml",
       "install": true,
       "mode": "0644",
@@ -8774,8 +9142,8 @@
       "destination": "qml/inir/modules/mediaControls/PlayerControl.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f96fc9aeda79af0bd96e06bf913704b1aa9a5f68a23339fa27417bf624dfaf2f",
-      "size": 27812,
+      "sha256": "e546e1d1304544c5562a9fca9faaf81140bcbe7362a561035968a05a57fe71c7",
+      "size": 28325,
       "source": "qml/inir/modules/mediaControls/PlayerControl.qml"
     },
     {
@@ -8806,8 +9174,8 @@
       "destination": "qml/inir/modules/mediaControls/components/PlayerBase.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5e420d1a8df0045c5bae7bf86c9b0b14420ede3a7ca17bd303b6ff813dd26af1",
-      "size": 7454,
+      "sha256": "fef1aafb03333045a9c607d5df125ae95ea7060868cc7f6902da425537a5da67",
+      "size": 7401,
       "source": "qml/inir/modules/mediaControls/components/PlayerBase.qml"
     },
     {
@@ -8830,16 +9198,16 @@
       "destination": "qml/inir/modules/mediaControls/components/PlayerLyrics.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9d366f2e4af41281658c8da9ad0596a08886ee6d816582cf7a72bdd43dfaedf1",
-      "size": 8659,
+      "sha256": "d8b91791fa2a0db46b0946319355bed7765718c1829c7e89ac1778a124831795",
+      "size": 8671,
       "source": "qml/inir/modules/mediaControls/components/PlayerLyrics.qml"
     },
     {
       "destination": "qml/inir/modules/mediaControls/components/PlayerProgress.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a8c2fc62393d81c985cb069297df57fdfca42e23a214d7813c0978384dcaf27f",
-      "size": 3150,
+      "sha256": "ccd45b98051dedbaca2e9b7ac7dcc14669678ac66bad9a1d1043aeefdb58560a",
+      "size": 3639,
       "source": "qml/inir/modules/mediaControls/components/PlayerProgress.qml"
     },
     {
@@ -8854,8 +9222,8 @@
       "destination": "qml/inir/modules/mediaControls/presets/AlbumArtPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c58bbc49ed3a3fc1e6b1d9abc6a3426e5b8dba21ebd6a8e241e4d0fd0ac24ea5",
-      "size": 12371,
+      "sha256": "d0f0df9f50d77a043f929e2f381c76e346f1c3801579c83df642fbefea2c3efe",
+      "size": 13272,
       "source": "qml/inir/modules/mediaControls/presets/AlbumArtPlayer.qml"
     },
     {
@@ -8870,32 +9238,32 @@
       "destination": "qml/inir/modules/mediaControls/presets/CompactPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "c64119e1c7b1432330f98904b9eccba5584f0b79b958d95a6becb06ab29ee109",
-      "size": 14551,
+      "sha256": "26fc6e32d4382683671db5f06304f4d83f25b2d4ec3326373338a16ac2a859b3",
+      "size": 15031,
       "source": "qml/inir/modules/mediaControls/presets/CompactPlayer.qml"
     },
     {
       "destination": "qml/inir/modules/mediaControls/presets/ExpandingLyricsPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "545d352943e4f93f40e96d1324d52b873f76120564c3fd530f07d38b7e63d05b",
-      "size": 15504,
+      "sha256": "22e9e0c0d987799a9e5dc9b9998f15790ce6c4cd8a09b82b7093608cc01132c0",
+      "size": 15535,
       "source": "qml/inir/modules/mediaControls/presets/ExpandingLyricsPlayer.qml"
     },
     {
       "destination": "qml/inir/modules/mediaControls/presets/FullPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ad9806e5cbcbfe61a97cd36d991cacae6e79a7704d9cbe7a3c386959d714d5b3",
-      "size": 18429,
+      "sha256": "99ada07cd469c6fd47ba8e4fa6decbc1871c5e4358201445ad04d02ae271e937",
+      "size": 19082,
       "source": "qml/inir/modules/mediaControls/presets/FullPlayer.qml"
     },
     {
       "destination": "qml/inir/modules/mediaControls/presets/LyricsPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "07c6e457e34186d5ebc148b7907414fa444eb8f2c7189c9d131da41b5be22662",
-      "size": 6737,
+      "sha256": "4f6ab1bbbd7f6be1dbbf2aa501188ead7ce4c41dc1162396d3d1d1166e723cb5",
+      "size": 6768,
       "source": "qml/inir/modules/mediaControls/presets/LyricsPlayer.qml"
     },
     {
@@ -8918,8 +9286,8 @@
       "destination": "qml/inir/modules/mediaControls/presets/VisualizerPlayer.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "99bbfd1cb2fa6433d83baa8cc2e33795033eb59b8e8db3d266c342e589352fb1",
-      "size": 15830,
+      "sha256": "87e98a9eb00fc8d6cb72cac3ea0e0f347fead86ea370cf821957ebba9da19bde",
+      "size": 16310,
       "source": "qml/inir/modules/mediaControls/presets/VisualizerPlayer.qml"
     },
     {
@@ -8934,16 +9302,16 @@
       "destination": "qml/inir/modules/mediaControls/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "8628f2cc20034c089e99d4c1155ddc663e038a7aaac7c8f43e7e390a6d83141e",
-      "size": 188,
+      "sha256": "860f075da4fb1ba2f7260728712e0821fea5cda63ecec6ab6ee6bcdcf0d90638",
+      "size": 142,
       "source": "qml/inir/modules/mediaControls/qmldir"
     },
     {
       "destination": "qml/inir/modules/regionSelector/RegionSelectorRouter.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e3e91141c9ed2c7209f9407dc59c7cbe0abfb92f8c3248f770ebdf255ad8c7dc",
-      "size": 1325,
+      "sha256": "39da7abb79556386666505211e2071669d7713391582e62b86776329b2be3e4c",
+      "size": 1888,
       "source": "qml/inir/modules/regionSelector/RegionSelectorRouter.qml"
     },
     {
@@ -9443,6 +9811,14 @@
       "source": "qml/inir/services/Notifications.qml"
     },
     {
+      "destination": "qml/inir/services/Plugins.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7aa8295e8b329572eb3e28f5ce0250960e450786b5d87a186203604cc62ec9e4",
+      "size": 649,
+      "source": "qml/inir/services/Plugins.qml"
+    },
+    {
       "destination": "qml/inir/services/RecorderStatus.qml",
       "install": true,
       "mode": "0644",
@@ -9790,8 +10166,8 @@
       "destination": "qml/inir/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "adcb8ea1d57cac79d9dd521c71b31844ccacbe9d049f02aeb33b5474a7bad5de",
-      "size": 2435,
+      "sha256": "9b6519aeb5122c022a92f10f95b91cf280dd1839914143a22b1c0270929d4915",
+      "size": 2469,
       "source": "qml/inir/services/qmldir"
     },
     {
@@ -10054,7 +10430,7 @@
   "id": "iris",
   "parts": {
     "bar": {
-      "bytes": 13631906,
+      "bytes": 13703382,
       "files": [
         "qml/components/bar/iris/Main.qml",
         "qml/inir/FullPanels.qml",
@@ -10148,11 +10524,15 @@
         "qml/inir/modules/common/Appearance.qml",
         "qml/inir/modules/common/Config.qml",
         "qml/inir/modules/common/Directories.qml",
+        "qml/inir/modules/common/FamilyPartLoader.qml",
+        "qml/inir/modules/common/FamilyStyle.qml",
         "qml/inir/modules/common/Icons.qml",
         "qml/inir/modules/common/Images.qml",
         "qml/inir/modules/common/IrisDefaults.js",
         "qml/inir/modules/common/MediaArtworkCache.qml",
         "qml/inir/modules/common/Persistent.qml",
+        "qml/inir/modules/common/TextEditMenu.qml",
+        "qml/inir/modules/common/Voice.qml",
         "qml/inir/modules/common/functions/ColorUtils.qml",
         "qml/inir/modules/common/functions/DateUtils.qml",
         "qml/inir/modules/common/functions/FileUtils.qml",
@@ -10194,6 +10574,7 @@
         "qml/inir/modules/common/widgets/ContextMenu.qml",
         "qml/inir/modules/common/widgets/CookieFace.qml",
         "qml/inir/modules/common/widgets/CookiePlate.qml",
+        "qml/inir/modules/common/widgets/DragEscape.qml",
         "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
         "qml/inir/modules/common/widgets/GlassBackground.qml",
         "qml/inir/modules/common/widgets/Graph.qml",
@@ -10225,14 +10606,18 @@
         "qml/inir/modules/common/widgets/StyledScrollBar.qml",
         "qml/inir/modules/common/widgets/StyledSlider.qml",
         "qml/inir/modules/common/widgets/StyledText.qml",
+        "qml/inir/modules/common/widgets/StyledTextChange.qml",
         "qml/inir/modules/common/widgets/StyledToolTip.qml",
         "qml/inir/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/inir/modules/common/widgets/TextCursor.qml",
         "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
         "qml/inir/modules/common/widgets/ThumbnailImage.qml",
+        "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
         "qml/inir/modules/common/widgets/Toolbar.qml",
         "qml/inir/modules/common/widgets/ToolbarButton.qml",
         "qml/inir/modules/common/widgets/VideoCrossfader.qml",
         "qml/inir/modules/common/widgets/WavyLine.qml",
+        "qml/inir/modules/common/widgets/WheelIntent.qml",
         "qml/inir/modules/common/widgets/ZzzPlate.qml",
         "qml/inir/modules/common/widgets/ZzzSurfaceAccent.qml",
         "qml/inir/modules/common/widgets/ZzzTechFrame.qml",
@@ -10493,6 +10878,7 @@
         "qml/inir/services/Nightlight.qml",
         "qml/inir/services/Notepad.qml",
         "qml/inir/services/Notifications.qml",
+        "qml/inir/services/Plugins.qml",
         "qml/inir/services/RecorderStatus.qml",
         "qml/inir/services/ResourceUsage.qml",
         "qml/inir/services/ScreenTime.qml",
@@ -10536,7 +10922,7 @@
       ]
     },
     "cheatsheet/iris-cheatsheet": {
-      "bytes": 12849969,
+      "bytes": 12921038,
       "files": [
         "qml/components/cheatsheet/iris-cheatsheet/Main.qml",
         "qml/inir/FullPanels.qml",
@@ -10629,11 +11015,15 @@
         "qml/inir/modules/common/Appearance.qml",
         "qml/inir/modules/common/Config.qml",
         "qml/inir/modules/common/Directories.qml",
+        "qml/inir/modules/common/FamilyPartLoader.qml",
+        "qml/inir/modules/common/FamilyStyle.qml",
         "qml/inir/modules/common/Icons.qml",
         "qml/inir/modules/common/Images.qml",
         "qml/inir/modules/common/IrisDefaults.js",
         "qml/inir/modules/common/MediaArtworkCache.qml",
         "qml/inir/modules/common/Persistent.qml",
+        "qml/inir/modules/common/TextEditMenu.qml",
+        "qml/inir/modules/common/Voice.qml",
         "qml/inir/modules/common/functions/ColorUtils.qml",
         "qml/inir/modules/common/functions/DateUtils.qml",
         "qml/inir/modules/common/functions/FileUtils.qml",
@@ -10655,6 +11045,7 @@
         "qml/inir/modules/common/widgets/ContextMenu.qml",
         "qml/inir/modules/common/widgets/CookieFace.qml",
         "qml/inir/modules/common/widgets/CookiePlate.qml",
+        "qml/inir/modules/common/widgets/DragEscape.qml",
         "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
         "qml/inir/modules/common/widgets/GlassBackground.qml",
         "qml/inir/modules/common/widgets/Graph.qml",
@@ -10685,13 +11076,17 @@
         "qml/inir/modules/common/widgets/StyledScrollBar.qml",
         "qml/inir/modules/common/widgets/StyledSlider.qml",
         "qml/inir/modules/common/widgets/StyledText.qml",
+        "qml/inir/modules/common/widgets/StyledTextChange.qml",
         "qml/inir/modules/common/widgets/StyledToolTip.qml",
         "qml/inir/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/inir/modules/common/widgets/TextCursor.qml",
         "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
+        "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
         "qml/inir/modules/common/widgets/Toolbar.qml",
         "qml/inir/modules/common/widgets/ToolbarButton.qml",
         "qml/inir/modules/common/widgets/VideoCrossfader.qml",
         "qml/inir/modules/common/widgets/WavyLine.qml",
+        "qml/inir/modules/common/widgets/WheelIntent.qml",
         "qml/inir/modules/common/widgets/ZzzPlate.qml",
         "qml/inir/modules/common/widgets/ZzzSurfaceAccent.qml",
         "qml/inir/modules/common/widgets/ZzzTechFrame.qml",
@@ -10914,6 +11309,7 @@
         "qml/inir/services/Nightlight.qml",
         "qml/inir/services/Notepad.qml",
         "qml/inir/services/Notifications.qml",
+        "qml/inir/services/Plugins.qml",
         "qml/inir/services/RecorderStatus.qml",
         "qml/inir/services/ResourceUsage.qml",
         "qml/inir/services/ScreenTime.qml",
@@ -10957,295 +11353,295 @@
       ]
     },
     "colorscheme/iris-angel": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-angel.json"
       ]
     },
     "colorscheme/iris-angel-light": {
-      "bytes": 539566,
+      "bytes": 541359,
       "files": [
         "data/colorschemes/iris-angel-light.json"
       ]
     },
     "colorscheme/iris-ayu": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-ayu.json"
       ]
     },
     "colorscheme/iris-catppuccin-frappe": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-catppuccin-frappe.json"
       ]
     },
     "colorscheme/iris-catppuccin-latte": {
-      "bytes": 539566,
+      "bytes": 541359,
       "files": [
         "data/colorschemes/iris-catppuccin-latte.json"
       ]
     },
     "colorscheme/iris-catppuccin-macchiato": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-catppuccin-macchiato.json"
       ]
     },
     "colorscheme/iris-catppuccin-mocha": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-catppuccin-mocha.json"
       ]
     },
     "colorscheme/iris-cobalt2": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-cobalt2.json"
       ]
     },
     "colorscheme/iris-crush-charm": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-crush-charm.json"
       ]
     },
     "colorscheme/iris-cursor": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-cursor.json"
       ]
     },
     "colorscheme/iris-dracula": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-dracula.json"
       ]
     },
     "colorscheme/iris-everforest": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-everforest.json"
       ]
     },
     "colorscheme/iris-fields-of-the-shire": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-fields-of-the-shire.json"
       ]
     },
     "colorscheme/iris-fields-of-the-shire-light": {
-      "bytes": 539566,
+      "bytes": 541359,
       "files": [
         "data/colorschemes/iris-fields-of-the-shire-light.json"
       ]
     },
     "colorscheme/iris-flexoki": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-flexoki.json"
       ]
     },
     "colorscheme/iris-github-dark": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-github-dark.json"
       ]
     },
     "colorscheme/iris-gruvbox-dark": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-gruvbox-dark.json"
       ]
     },
     "colorscheme/iris-gruvbox-material": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-gruvbox-material.json"
       ]
     },
     "colorscheme/iris-iris-ink": {
-      "bytes": 539566,
+      "bytes": 541359,
       "files": [
         "data/colorschemes/iris-iris-ink.json"
       ]
     },
     "colorscheme/iris-kanagawa": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-kanagawa.json"
       ]
     },
     "colorscheme/iris-kanagawa-dragon": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-kanagawa-dragon.json"
       ]
     },
     "colorscheme/iris-lucent-orng": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-lucent-orng.json"
       ]
     },
     "colorscheme/iris-material-black": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-material-black.json"
       ]
     },
     "colorscheme/iris-material-ocean": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-material-ocean.json"
       ]
     },
     "colorscheme/iris-matrix": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-matrix.json"
       ]
     },
     "colorscheme/iris-mercury": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-mercury.json"
       ]
     },
     "colorscheme/iris-monokai": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-monokai.json"
       ]
     },
     "colorscheme/iris-monokai-pro": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-monokai-pro.json"
       ]
     },
     "colorscheme/iris-nightowl": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-nightowl.json"
       ]
     },
     "colorscheme/iris-nord": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-nord.json"
       ]
     },
     "colorscheme/iris-one-dark": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-one-dark.json"
       ]
     },
     "colorscheme/iris-orng": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-orng.json"
       ]
     },
     "colorscheme/iris-osaka-jade": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-osaka-jade.json"
       ]
     },
     "colorscheme/iris-palenight": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-palenight.json"
       ]
     },
     "colorscheme/iris-regalia": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-regalia.json"
       ]
     },
     "colorscheme/iris-regalia-ivory": {
-      "bytes": 539566,
+      "bytes": 541359,
       "files": [
         "data/colorschemes/iris-regalia-ivory.json"
       ]
     },
     "colorscheme/iris-rose-pine": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-rose-pine.json"
       ]
     },
     "colorscheme/iris-sakura": {
-      "bytes": 539566,
+      "bytes": 541359,
       "files": [
         "data/colorschemes/iris-sakura.json"
       ]
     },
     "colorscheme/iris-samurai": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-samurai.json"
       ]
     },
     "colorscheme/iris-solarized-dark": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-solarized-dark.json"
       ]
     },
     "colorscheme/iris-synthwave84": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-synthwave84.json"
       ]
     },
     "colorscheme/iris-tokyo-night": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-tokyo-night.json"
       ]
     },
     "colorscheme/iris-vercel": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-vercel.json"
       ]
     },
     "colorscheme/iris-vesper": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-vesper.json"
       ]
     },
     "colorscheme/iris-vitesse-dark": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-vitesse-dark.json"
       ]
     },
     "colorscheme/iris-vitesse-light": {
-      "bytes": 539566,
+      "bytes": 541359,
       "files": [
         "data/colorschemes/iris-vitesse-light.json"
       ]
     },
     "colorscheme/iris-zen-garden": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-zen-garden.json"
       ]
     },
     "colorscheme/iris-zenburn": {
-      "bytes": 539565,
+      "bytes": 541358,
       "files": [
         "data/colorschemes/iris-zenburn.json"
       ]
     },
     "core": {
-      "bytes": 539141,
+      "bytes": 540934,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -11292,8 +11688,10 @@
         "qml/inir/modules/cheatsheet/qmldir",
         "qml/inir/modules/closeConfirm/qmldir",
         "qml/inir/modules/common/functions/qmldir",
+        "qml/inir/modules/common/m3/qmldir",
         "qml/inir/modules/common/models/qmldir",
         "qml/inir/modules/common/models/quickToggles/qmldir",
+        "qml/inir/modules/common/pill/qmldir",
         "qml/inir/modules/common/qmldir",
         "qml/inir/modules/common/utils/qmldir",
         "qml/inir/modules/common/widgets/qmldir",
@@ -11351,7 +11749,7 @@
       ]
     },
     "desktop": {
-      "bytes": 39873164,
+      "bytes": 40431681,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/iris-angel-light.json",
@@ -11570,7 +11968,6 @@
         "qml/inir/assets/icons/crosshair-symbolic.svg",
         "qml/inir/assets/icons/debian-symbolic.svg",
         "qml/inir/assets/icons/deepseek-symbolic.svg",
-        "qml/inir/assets/icons/desktop-symbolic.svg",
         "qml/inir/assets/icons/endeavouros-symbolic.svg",
         "qml/inir/assets/icons/fedora-symbolic.svg",
         "qml/inir/assets/icons/flatpak-symbolic.svg",
@@ -11965,24 +12362,35 @@
         "qml/inir/modules/closeConfirm/CloseConfirm.qml",
         "qml/inir/modules/common/Appearance.qml",
         "qml/inir/modules/common/Config.qml",
+        "qml/inir/modules/common/ConfigOptions.qml",
         "qml/inir/modules/common/Directories.qml",
+        "qml/inir/modules/common/FamilyPartLoader.qml",
+        "qml/inir/modules/common/FamilyStyle.qml",
+        "qml/inir/modules/common/FamilyTransitionOverlay.qml",
         "qml/inir/modules/common/Icons.qml",
         "qml/inir/modules/common/Images.qml",
         "qml/inir/modules/common/IrisDefaults.js",
         "qml/inir/modules/common/MediaArtworkCache.qml",
         "qml/inir/modules/common/Persistent.qml",
+        "qml/inir/modules/common/TextEditMenu.qml",
         "qml/inir/modules/common/ThemePresets.qml",
+        "qml/inir/modules/common/Voice.qml",
+        "qml/inir/modules/common/functions/ArrangeMath.js",
         "qml/inir/modules/common/functions/ColorUtils.qml",
+        "qml/inir/modules/common/functions/ConfigMigrations.js",
         "qml/inir/modules/common/functions/DateUtils.qml",
         "qml/inir/modules/common/functions/FileUtils.qml",
         "qml/inir/modules/common/functions/Fuzzy.qml",
         "qml/inir/modules/common/functions/Levendist.qml",
+        "qml/inir/modules/common/functions/LyricsMath.js",
         "qml/inir/modules/common/functions/NotificationUtils.qml",
         "qml/inir/modules/common/functions/Session.qml",
         "qml/inir/modules/common/functions/ShellExec.qml",
         "qml/inir/modules/common/functions/StringUtils.qml",
         "qml/inir/modules/common/functions/fuzzysort.js",
         "qml/inir/modules/common/functions/levendist.js",
+        "qml/inir/modules/common/m3/M3Palette.qml",
+        "qml/inir/modules/common/m3/M3ToolTip.qml",
         "qml/inir/modules/common/models/AdaptedMaterialScheme.qml",
         "qml/inir/modules/common/models/AnimatedTabIndexPair.qml",
         "qml/inir/modules/common/models/FolderListModelWithHistory.qml",
@@ -12007,28 +12415,54 @@
         "qml/inir/modules/common/models/quickToggles/QuickToggleModel.qml",
         "qml/inir/modules/common/models/quickToggles/ScreenSnipToggle.qml",
         "qml/inir/modules/common/models/quickToggles/VpnToggle.qml",
+        "qml/inir/modules/common/pill/HeatHold.qml",
+        "qml/inir/modules/common/pill/IslandPanel.qml",
+        "qml/inir/modules/common/pill/PillMotion.qml",
+        "qml/inir/modules/common/pill/PillTheme.qml",
         "qml/inir/modules/common/widgets/AngelPartialBorder.qml",
         "qml/inir/modules/common/widgets/AudioVisualizerLayer.qml",
         "qml/inir/modules/common/widgets/CavaProcess.qml",
         "qml/inir/modules/common/widgets/CavaSpectrum.qml",
-        "qml/inir/modules/common/widgets/CavaWavyLine.qml",
         "qml/inir/modules/common/widgets/Circle.qml",
         "qml/inir/modules/common/widgets/CircularProgress.qml",
+        "qml/inir/modules/common/widgets/ColorPickerDialog.qml",
+        "qml/inir/modules/common/widgets/ColorPickerSheet.qml",
         "qml/inir/modules/common/widgets/CompositorFocusGrab.qml",
         "qml/inir/modules/common/widgets/ContextMenu.qml",
         "qml/inir/modules/common/widgets/CookieFace.qml",
         "qml/inir/modules/common/widgets/CookiePlate.qml",
         "qml/inir/modules/common/widgets/DotGridCanvas.qml",
+        "qml/inir/modules/common/widgets/DragEscape.qml",
         "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
         "qml/inir/modules/common/widgets/FadeLoader.qml",
+        "qml/inir/modules/common/widgets/FamilyPart.qml",
+        "qml/inir/modules/common/widgets/FilePickerDialog.qml",
+        "qml/inir/modules/common/widgets/FilePickerSheet.qml",
         "qml/inir/modules/common/widgets/FloatingActionButton.qml",
         "qml/inir/modules/common/widgets/FluidRipple.frag",
         "qml/inir/modules/common/widgets/FluidRipple.qsb",
         "qml/inir/modules/common/widgets/GlassBackground.qml",
+        "qml/inir/modules/common/widgets/GlyphArt.frag",
+        "qml/inir/modules/common/widgets/GlyphArt.frag.qsb",
+        "qml/inir/modules/common/widgets/GlyphArt.js",
+        "qml/inir/modules/common/widgets/GlyphArt.qml",
+        "qml/inir/modules/common/widgets/GlyphAtlas.qml",
+        "qml/inir/modules/common/widgets/GlyphCompose.frag",
+        "qml/inir/modules/common/widgets/GlyphCompose.frag.qsb",
+        "qml/inir/modules/common/widgets/GlyphForms.frag",
+        "qml/inir/modules/common/widgets/GlyphForms.frag.qsb",
+        "qml/inir/modules/common/widgets/GlyphLookGrid.qml",
+        "qml/inir/modules/common/widgets/GlyphStats.frag",
+        "qml/inir/modules/common/widgets/GlyphStats.frag.qsb",
+        "qml/inir/modules/common/widgets/GlyphWord.qml",
         "qml/inir/modules/common/widgets/Graph.qml",
         "qml/inir/modules/common/widgets/GroupButton.qml",
         "qml/inir/modules/common/widgets/IconToolbarButton.qml",
         "qml/inir/modules/common/widgets/LiveLayer.qml",
+        "qml/inir/modules/common/widgets/LiveWindowCapture.qml",
+        "qml/inir/modules/common/widgets/LiveWindowCaptureView.qml",
+        "qml/inir/modules/common/widgets/LiveWindowCrop.qml",
+        "qml/inir/modules/common/widgets/LiveWindowCropView.qml",
         "qml/inir/modules/common/widgets/MaterialCookie.qml",
         "qml/inir/modules/common/widgets/MaterialLoadingIndicator.qml",
         "qml/inir/modules/common/widgets/MaterialShape.qml",
@@ -12043,6 +12477,7 @@
         "qml/inir/modules/common/widgets/NavigationRailExpandButton.qml",
         "qml/inir/modules/common/widgets/NavigationRailTabArray.qml",
         "qml/inir/modules/common/widgets/NotificationAppIcon.qml",
+        "qml/inir/modules/common/widgets/NotificationStatusButton.qml",
         "qml/inir/modules/common/widgets/OrganicAudioBlob.frag",
         "qml/inir/modules/common/widgets/OrganicAudioBlob.frag.qsb",
         "qml/inir/modules/common/widgets/OrganicAudioBlob.qml",
@@ -12062,10 +12497,13 @@
         "qml/inir/modules/common/widgets/RippleButton.qml",
         "qml/inir/modules/common/widgets/RippleButtonWithIcon.qml",
         "qml/inir/modules/common/widgets/RoundCorner.qml",
+        "qml/inir/modules/common/widgets/ScreenColorPicker.qml",
         "qml/inir/modules/common/widgets/SelectionGroupButton.qml",
         "qml/inir/modules/common/widgets/SettingsMaterialPreset.qml",
         "qml/inir/modules/common/widgets/SettingsSearchRegistry.qml",
+        "qml/inir/modules/common/widgets/SheetButton.qml",
         "qml/inir/modules/common/widgets/ShellEditSizeBadge.qml",
+        "qml/inir/modules/common/widgets/ShellSheet.qml",
         "qml/inir/modules/common/widgets/SineCookie.qml",
         "qml/inir/modules/common/widgets/SmartAppIcon.qml",
         "qml/inir/modules/common/widgets/StyledComboBox.qml",
@@ -12080,11 +12518,14 @@
         "qml/inir/modules/common/widgets/StyledSpinBox.qml",
         "qml/inir/modules/common/widgets/StyledSwitch.qml",
         "qml/inir/modules/common/widgets/StyledText.qml",
+        "qml/inir/modules/common/widgets/StyledTextChange.qml",
         "qml/inir/modules/common/widgets/StyledTextInput.qml",
         "qml/inir/modules/common/widgets/StyledToolTip.qml",
         "qml/inir/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/inir/modules/common/widgets/TextCursor.qml",
         "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
         "qml/inir/modules/common/widgets/ThumbnailImage.qml",
+        "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
         "qml/inir/modules/common/widgets/Toolbar.qml",
         "qml/inir/modules/common/widgets/ToolbarButton.qml",
         "qml/inir/modules/common/widgets/ToolbarTabBar.qml",
@@ -12092,8 +12533,10 @@
         "qml/inir/modules/common/widgets/VerticalButtonGroup.qml",
         "qml/inir/modules/common/widgets/VideoCrossfader.qml",
         "qml/inir/modules/common/widgets/WallpaperCrossfader.qml",
+        "qml/inir/modules/common/widgets/WallpaperGlyphs.qml",
         "qml/inir/modules/common/widgets/WaveVisualizer.qml",
         "qml/inir/modules/common/widgets/WavyLine.qml",
+        "qml/inir/modules/common/widgets/WheelIntent.qml",
         "qml/inir/modules/common/widgets/ZzzDiagonalPattern.qml",
         "qml/inir/modules/common/widgets/ZzzGraphicPlate.qml",
         "qml/inir/modules/common/widgets/ZzzPlate.qml",
@@ -12354,7 +12797,6 @@
         "qml/inir/modules/iris/widgets/IrisWidgetFace.qml",
         "qml/inir/modules/iris/widgets/IrisWidgetGallery.qml",
         "qml/inir/modules/iris/widgets/IrisWorldClockFace.qml",
-        "qml/inir/modules/mediaControls/BarMediaPlayerItem.qml",
         "qml/inir/modules/mediaControls/BarMediaPopup.qml",
         "qml/inir/modules/mediaControls/MediaControls.qml",
         "qml/inir/modules/mediaControls/PlayerControl.qml",
@@ -12436,6 +12878,7 @@
         "qml/inir/services/Nightlight.qml",
         "qml/inir/services/Notepad.qml",
         "qml/inir/services/Notifications.qml",
+        "qml/inir/services/Plugins.qml",
         "qml/inir/services/RecorderStatus.qml",
         "qml/inir/services/ResourceUsage.qml",
         "qml/inir/services/ScreenTime.qml",
@@ -12511,7 +12954,7 @@
       ]
     },
     "desktopWidgets/inir": {
-      "bytes": 14021761,
+      "bytes": 14097756,
       "files": [
         "qml/components/desktopWidgets/inir/IrisCanvasProvider.qml",
         "qml/components/desktopWidgets/inir/IrisFaceProvider.qml",
@@ -12688,11 +13131,15 @@
         "qml/inir/modules/common/Appearance.qml",
         "qml/inir/modules/common/Config.qml",
         "qml/inir/modules/common/Directories.qml",
+        "qml/inir/modules/common/FamilyPartLoader.qml",
+        "qml/inir/modules/common/FamilyStyle.qml",
         "qml/inir/modules/common/Icons.qml",
         "qml/inir/modules/common/Images.qml",
         "qml/inir/modules/common/IrisDefaults.js",
         "qml/inir/modules/common/MediaArtworkCache.qml",
         "qml/inir/modules/common/Persistent.qml",
+        "qml/inir/modules/common/TextEditMenu.qml",
+        "qml/inir/modules/common/Voice.qml",
         "qml/inir/modules/common/functions/ColorUtils.qml",
         "qml/inir/modules/common/functions/DateUtils.qml",
         "qml/inir/modules/common/functions/FileUtils.qml",
@@ -12717,6 +13164,7 @@
         "qml/inir/modules/common/widgets/ContextMenu.qml",
         "qml/inir/modules/common/widgets/CookieFace.qml",
         "qml/inir/modules/common/widgets/CookiePlate.qml",
+        "qml/inir/modules/common/widgets/DragEscape.qml",
         "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
         "qml/inir/modules/common/widgets/FadeLoader.qml",
         "qml/inir/modules/common/widgets/GlassBackground.qml",
@@ -12762,13 +13210,17 @@
         "qml/inir/modules/common/widgets/StyledSlider.qml",
         "qml/inir/modules/common/widgets/StyledSwitch.qml",
         "qml/inir/modules/common/widgets/StyledText.qml",
+        "qml/inir/modules/common/widgets/StyledTextChange.qml",
         "qml/inir/modules/common/widgets/StyledToolTip.qml",
         "qml/inir/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/inir/modules/common/widgets/TextCursor.qml",
         "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
+        "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
         "qml/inir/modules/common/widgets/Toolbar.qml",
         "qml/inir/modules/common/widgets/ToolbarButton.qml",
         "qml/inir/modules/common/widgets/VideoCrossfader.qml",
         "qml/inir/modules/common/widgets/WavyLine.qml",
+        "qml/inir/modules/common/widgets/WheelIntent.qml",
         "qml/inir/modules/common/widgets/ZzzDiagonalPattern.qml",
         "qml/inir/modules/common/widgets/ZzzGraphicPlate.qml",
         "qml/inir/modules/common/widgets/ZzzPlate.qml",
@@ -13033,6 +13485,7 @@
         "qml/inir/services/Nightlight.qml",
         "qml/inir/services/Notepad.qml",
         "qml/inir/services/Notifications.qml",
+        "qml/inir/services/Plugins.qml",
         "qml/inir/services/RecorderStatus.qml",
         "qml/inir/services/ResourceUsage.qml",
         "qml/inir/services/ScreenTime.qml",
@@ -13076,7 +13529,7 @@
       ]
     },
     "dock/shima": {
-      "bytes": 12961353,
+      "bytes": 13032422,
       "files": [
         "qml/components/dock/shima/Main.qml",
         "qml/inir/FullPanels.qml",
@@ -13169,11 +13622,15 @@
         "qml/inir/modules/common/Appearance.qml",
         "qml/inir/modules/common/Config.qml",
         "qml/inir/modules/common/Directories.qml",
+        "qml/inir/modules/common/FamilyPartLoader.qml",
+        "qml/inir/modules/common/FamilyStyle.qml",
         "qml/inir/modules/common/Icons.qml",
         "qml/inir/modules/common/Images.qml",
         "qml/inir/modules/common/IrisDefaults.js",
         "qml/inir/modules/common/MediaArtworkCache.qml",
         "qml/inir/modules/common/Persistent.qml",
+        "qml/inir/modules/common/TextEditMenu.qml",
+        "qml/inir/modules/common/Voice.qml",
         "qml/inir/modules/common/functions/ColorUtils.qml",
         "qml/inir/modules/common/functions/DateUtils.qml",
         "qml/inir/modules/common/functions/FileUtils.qml",
@@ -13195,6 +13652,7 @@
         "qml/inir/modules/common/widgets/ContextMenu.qml",
         "qml/inir/modules/common/widgets/CookieFace.qml",
         "qml/inir/modules/common/widgets/CookiePlate.qml",
+        "qml/inir/modules/common/widgets/DragEscape.qml",
         "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
         "qml/inir/modules/common/widgets/GlassBackground.qml",
         "qml/inir/modules/common/widgets/Graph.qml",
@@ -13225,13 +13683,17 @@
         "qml/inir/modules/common/widgets/StyledScrollBar.qml",
         "qml/inir/modules/common/widgets/StyledSlider.qml",
         "qml/inir/modules/common/widgets/StyledText.qml",
+        "qml/inir/modules/common/widgets/StyledTextChange.qml",
         "qml/inir/modules/common/widgets/StyledToolTip.qml",
         "qml/inir/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/inir/modules/common/widgets/TextCursor.qml",
         "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
+        "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
         "qml/inir/modules/common/widgets/Toolbar.qml",
         "qml/inir/modules/common/widgets/ToolbarButton.qml",
         "qml/inir/modules/common/widgets/VideoCrossfader.qml",
         "qml/inir/modules/common/widgets/WavyLine.qml",
+        "qml/inir/modules/common/widgets/WheelIntent.qml",
         "qml/inir/modules/common/widgets/ZzzPlate.qml",
         "qml/inir/modules/common/widgets/ZzzSurfaceAccent.qml",
         "qml/inir/modules/common/widgets/ZzzTechFrame.qml",
@@ -13459,6 +13921,7 @@
         "qml/inir/services/Nightlight.qml",
         "qml/inir/services/Notepad.qml",
         "qml/inir/services/Notifications.qml",
+        "qml/inir/services/Plugins.qml",
         "qml/inir/services/RecorderStatus.qml",
         "qml/inir/services/ResourceUsage.qml",
         "qml/inir/services/ScreenTime.qml",
@@ -13502,7 +13965,7 @@
       ]
     },
     "launcher/spotlight": {
-      "bytes": 12934045,
+      "bytes": 13005114,
       "files": [
         "qml/components/launcher/spotlight/Main.qml",
         "qml/components/launcher/spotlight/Preview.qml",
@@ -13597,11 +14060,15 @@
         "qml/inir/modules/common/Appearance.qml",
         "qml/inir/modules/common/Config.qml",
         "qml/inir/modules/common/Directories.qml",
+        "qml/inir/modules/common/FamilyPartLoader.qml",
+        "qml/inir/modules/common/FamilyStyle.qml",
         "qml/inir/modules/common/Icons.qml",
         "qml/inir/modules/common/Images.qml",
         "qml/inir/modules/common/IrisDefaults.js",
         "qml/inir/modules/common/MediaArtworkCache.qml",
         "qml/inir/modules/common/Persistent.qml",
+        "qml/inir/modules/common/TextEditMenu.qml",
+        "qml/inir/modules/common/Voice.qml",
         "qml/inir/modules/common/functions/ColorUtils.qml",
         "qml/inir/modules/common/functions/DateUtils.qml",
         "qml/inir/modules/common/functions/FileUtils.qml",
@@ -13623,6 +14090,7 @@
         "qml/inir/modules/common/widgets/ContextMenu.qml",
         "qml/inir/modules/common/widgets/CookieFace.qml",
         "qml/inir/modules/common/widgets/CookiePlate.qml",
+        "qml/inir/modules/common/widgets/DragEscape.qml",
         "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
         "qml/inir/modules/common/widgets/GlassBackground.qml",
         "qml/inir/modules/common/widgets/Graph.qml",
@@ -13654,13 +14122,17 @@
         "qml/inir/modules/common/widgets/StyledScrollBar.qml",
         "qml/inir/modules/common/widgets/StyledSlider.qml",
         "qml/inir/modules/common/widgets/StyledText.qml",
+        "qml/inir/modules/common/widgets/StyledTextChange.qml",
         "qml/inir/modules/common/widgets/StyledToolTip.qml",
         "qml/inir/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/inir/modules/common/widgets/TextCursor.qml",
         "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
+        "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
         "qml/inir/modules/common/widgets/Toolbar.qml",
         "qml/inir/modules/common/widgets/ToolbarButton.qml",
         "qml/inir/modules/common/widgets/VideoCrossfader.qml",
         "qml/inir/modules/common/widgets/WavyLine.qml",
+        "qml/inir/modules/common/widgets/WheelIntent.qml",
         "qml/inir/modules/common/widgets/ZzzPlate.qml",
         "qml/inir/modules/common/widgets/ZzzSurfaceAccent.qml",
         "qml/inir/modules/common/widgets/ZzzTechFrame.qml",
@@ -13885,6 +14357,7 @@
         "qml/inir/services/Nightlight.qml",
         "qml/inir/services/Notepad.qml",
         "qml/inir/services/Notifications.qml",
+        "qml/inir/services/Plugins.qml",
         "qml/inir/services/RecorderStatus.qml",
         "qml/inir/services/ResourceUsage.qml",
         "qml/inir/services/ScreenTime.qml",
@@ -13928,7 +14401,7 @@
       ]
     },
     "osd/iris-onscreendisplay": {
-      "bytes": 12850316,
+      "bytes": 12921385,
       "files": [
         "qml/components/osd/iris-onscreendisplay/Main.qml",
         "qml/inir/FullPanels.qml",
@@ -14021,11 +14494,15 @@
         "qml/inir/modules/common/Appearance.qml",
         "qml/inir/modules/common/Config.qml",
         "qml/inir/modules/common/Directories.qml",
+        "qml/inir/modules/common/FamilyPartLoader.qml",
+        "qml/inir/modules/common/FamilyStyle.qml",
         "qml/inir/modules/common/Icons.qml",
         "qml/inir/modules/common/Images.qml",
         "qml/inir/modules/common/IrisDefaults.js",
         "qml/inir/modules/common/MediaArtworkCache.qml",
         "qml/inir/modules/common/Persistent.qml",
+        "qml/inir/modules/common/TextEditMenu.qml",
+        "qml/inir/modules/common/Voice.qml",
         "qml/inir/modules/common/functions/ColorUtils.qml",
         "qml/inir/modules/common/functions/DateUtils.qml",
         "qml/inir/modules/common/functions/FileUtils.qml",
@@ -14047,6 +14524,7 @@
         "qml/inir/modules/common/widgets/ContextMenu.qml",
         "qml/inir/modules/common/widgets/CookieFace.qml",
         "qml/inir/modules/common/widgets/CookiePlate.qml",
+        "qml/inir/modules/common/widgets/DragEscape.qml",
         "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
         "qml/inir/modules/common/widgets/GlassBackground.qml",
         "qml/inir/modules/common/widgets/Graph.qml",
@@ -14077,13 +14555,17 @@
         "qml/inir/modules/common/widgets/StyledScrollBar.qml",
         "qml/inir/modules/common/widgets/StyledSlider.qml",
         "qml/inir/modules/common/widgets/StyledText.qml",
+        "qml/inir/modules/common/widgets/StyledTextChange.qml",
         "qml/inir/modules/common/widgets/StyledToolTip.qml",
         "qml/inir/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/inir/modules/common/widgets/TextCursor.qml",
         "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
+        "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
         "qml/inir/modules/common/widgets/Toolbar.qml",
         "qml/inir/modules/common/widgets/ToolbarButton.qml",
         "qml/inir/modules/common/widgets/VideoCrossfader.qml",
         "qml/inir/modules/common/widgets/WavyLine.qml",
+        "qml/inir/modules/common/widgets/WheelIntent.qml",
         "qml/inir/modules/common/widgets/ZzzPlate.qml",
         "qml/inir/modules/common/widgets/ZzzSurfaceAccent.qml",
         "qml/inir/modules/common/widgets/ZzzTechFrame.qml",
@@ -14306,6 +14788,7 @@
         "qml/inir/services/Nightlight.qml",
         "qml/inir/services/Notepad.qml",
         "qml/inir/services/Notifications.qml",
+        "qml/inir/services/Plugins.qml",
         "qml/inir/services/RecorderStatus.qml",
         "qml/inir/services/ResourceUsage.qml",
         "qml/inir/services/ScreenTime.qml",
@@ -14349,7 +14832,7 @@
       ]
     },
     "polkit/iris-polkit": {
-      "bytes": 12849126,
+      "bytes": 12920195,
       "files": [
         "qml/components/polkit/iris-polkit/Main.qml",
         "qml/inir/FullPanels.qml",
@@ -14442,11 +14925,15 @@
         "qml/inir/modules/common/Appearance.qml",
         "qml/inir/modules/common/Config.qml",
         "qml/inir/modules/common/Directories.qml",
+        "qml/inir/modules/common/FamilyPartLoader.qml",
+        "qml/inir/modules/common/FamilyStyle.qml",
         "qml/inir/modules/common/Icons.qml",
         "qml/inir/modules/common/Images.qml",
         "qml/inir/modules/common/IrisDefaults.js",
         "qml/inir/modules/common/MediaArtworkCache.qml",
         "qml/inir/modules/common/Persistent.qml",
+        "qml/inir/modules/common/TextEditMenu.qml",
+        "qml/inir/modules/common/Voice.qml",
         "qml/inir/modules/common/functions/ColorUtils.qml",
         "qml/inir/modules/common/functions/DateUtils.qml",
         "qml/inir/modules/common/functions/FileUtils.qml",
@@ -14468,6 +14955,7 @@
         "qml/inir/modules/common/widgets/ContextMenu.qml",
         "qml/inir/modules/common/widgets/CookieFace.qml",
         "qml/inir/modules/common/widgets/CookiePlate.qml",
+        "qml/inir/modules/common/widgets/DragEscape.qml",
         "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
         "qml/inir/modules/common/widgets/GlassBackground.qml",
         "qml/inir/modules/common/widgets/Graph.qml",
@@ -14498,13 +14986,17 @@
         "qml/inir/modules/common/widgets/StyledScrollBar.qml",
         "qml/inir/modules/common/widgets/StyledSlider.qml",
         "qml/inir/modules/common/widgets/StyledText.qml",
+        "qml/inir/modules/common/widgets/StyledTextChange.qml",
         "qml/inir/modules/common/widgets/StyledToolTip.qml",
         "qml/inir/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/inir/modules/common/widgets/TextCursor.qml",
         "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
+        "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
         "qml/inir/modules/common/widgets/Toolbar.qml",
         "qml/inir/modules/common/widgets/ToolbarButton.qml",
         "qml/inir/modules/common/widgets/VideoCrossfader.qml",
         "qml/inir/modules/common/widgets/WavyLine.qml",
+        "qml/inir/modules/common/widgets/WheelIntent.qml",
         "qml/inir/modules/common/widgets/ZzzPlate.qml",
         "qml/inir/modules/common/widgets/ZzzSurfaceAccent.qml",
         "qml/inir/modules/common/widgets/ZzzTechFrame.qml",
@@ -14727,6 +15219,7 @@
         "qml/inir/services/Nightlight.qml",
         "qml/inir/services/Notepad.qml",
         "qml/inir/services/Notifications.qml",
+        "qml/inir/services/Plugins.qml",
         "qml/inir/services/RecorderStatus.qml",
         "qml/inir/services/ResourceUsage.qml",
         "qml/inir/services/ScreenTime.qml",
@@ -14770,7 +15263,7 @@
       ]
     },
     "powerMenu/iris-session": {
-      "bytes": 12850099,
+      "bytes": 12921168,
       "files": [
         "qml/components/powerMenu/iris-session/Main.qml",
         "qml/inir/FullPanels.qml",
@@ -14863,11 +15356,15 @@
         "qml/inir/modules/common/Appearance.qml",
         "qml/inir/modules/common/Config.qml",
         "qml/inir/modules/common/Directories.qml",
+        "qml/inir/modules/common/FamilyPartLoader.qml",
+        "qml/inir/modules/common/FamilyStyle.qml",
         "qml/inir/modules/common/Icons.qml",
         "qml/inir/modules/common/Images.qml",
         "qml/inir/modules/common/IrisDefaults.js",
         "qml/inir/modules/common/MediaArtworkCache.qml",
         "qml/inir/modules/common/Persistent.qml",
+        "qml/inir/modules/common/TextEditMenu.qml",
+        "qml/inir/modules/common/Voice.qml",
         "qml/inir/modules/common/functions/ColorUtils.qml",
         "qml/inir/modules/common/functions/DateUtils.qml",
         "qml/inir/modules/common/functions/FileUtils.qml",
@@ -14889,6 +15386,7 @@
         "qml/inir/modules/common/widgets/ContextMenu.qml",
         "qml/inir/modules/common/widgets/CookieFace.qml",
         "qml/inir/modules/common/widgets/CookiePlate.qml",
+        "qml/inir/modules/common/widgets/DragEscape.qml",
         "qml/inir/modules/common/widgets/EditorialPaperStack.qml",
         "qml/inir/modules/common/widgets/GlassBackground.qml",
         "qml/inir/modules/common/widgets/Graph.qml",
@@ -14919,13 +15417,17 @@
         "qml/inir/modules/common/widgets/StyledScrollBar.qml",
         "qml/inir/modules/common/widgets/StyledSlider.qml",
         "qml/inir/modules/common/widgets/StyledText.qml",
+        "qml/inir/modules/common/widgets/StyledTextChange.qml",
         "qml/inir/modules/common/widgets/StyledToolTip.qml",
         "qml/inir/modules/common/widgets/StyledToolTipContent.qml",
+        "qml/inir/modules/common/widgets/TextCursor.qml",
         "qml/inir/modules/common/widgets/TextInputContextMenu.qml",
+        "qml/inir/modules/common/widgets/ToolTipWarmth.qml",
         "qml/inir/modules/common/widgets/Toolbar.qml",
         "qml/inir/modules/common/widgets/ToolbarButton.qml",
         "qml/inir/modules/common/widgets/VideoCrossfader.qml",
         "qml/inir/modules/common/widgets/WavyLine.qml",
+        "qml/inir/modules/common/widgets/WheelIntent.qml",
         "qml/inir/modules/common/widgets/ZzzPlate.qml",
         "qml/inir/modules/common/widgets/ZzzSurfaceAccent.qml",
         "qml/inir/modules/common/widgets/ZzzTechFrame.qml",
@@ -15148,6 +15650,7 @@
         "qml/inir/services/Nightlight.qml",
         "qml/inir/services/Notepad.qml",
         "qml/inir/services/Notifications.qml",
+        "qml/inir/services/Plugins.qml",
         "qml/inir/services/RecorderStatus.qml",
         "qml/inir/services/ResourceUsage.qml",
         "qml/inir/services/ScreenTime.qml",
@@ -15191,451 +15694,451 @@
       ]
     },
     "preset/iris-adaptive": {
-      "bytes": 549510,
+      "bytes": 551303,
       "files": [
         "data/presets/iris-adaptive.json"
       ]
     },
     "preset/iris-afterglow": {
-      "bytes": 549507,
+      "bytes": 551300,
       "files": [
         "data/presets/iris-afterglow.json"
       ]
     },
     "preset/iris-angel": {
-      "bytes": 539439,
+      "bytes": 541232,
       "files": [
         "data/presets/iris-angel.json"
       ]
     },
     "preset/iris-angel-light": {
-      "bytes": 539446,
+      "bytes": 541239,
       "files": [
         "data/presets/iris-angel-light.json"
       ]
     },
     "preset/iris-aurora": {
-      "bytes": 549508,
+      "bytes": 551301,
       "files": [
         "data/presets/iris-aurora.json"
       ]
     },
     "preset/iris-ayu": {
-      "bytes": 539437,
+      "bytes": 541230,
       "files": [
         "data/presets/iris-ayu.json"
       ]
     },
     "preset/iris-catppuccin-frappe": {
-      "bytes": 539451,
+      "bytes": 541244,
       "files": [
         "data/presets/iris-catppuccin-frappe.json"
       ]
     },
     "preset/iris-catppuccin-latte": {
-      "bytes": 539451,
+      "bytes": 541244,
       "files": [
         "data/presets/iris-catppuccin-latte.json"
       ]
     },
     "preset/iris-catppuccin-macchiato": {
-      "bytes": 539454,
+      "bytes": 541247,
       "files": [
         "data/presets/iris-catppuccin-macchiato.json"
       ]
     },
     "preset/iris-catppuccin-mocha": {
-      "bytes": 539450,
+      "bytes": 541243,
       "files": [
         "data/presets/iris-catppuccin-mocha.json"
       ]
     },
     "preset/iris-cobalt2": {
-      "bytes": 539441,
+      "bytes": 541234,
       "files": [
         "data/presets/iris-cobalt2.json"
       ]
     },
     "preset/iris-crush-charm": {
-      "bytes": 539445,
+      "bytes": 541238,
       "files": [
         "data/presets/iris-crush-charm.json"
       ]
     },
     "preset/iris-cursor": {
-      "bytes": 539440,
+      "bytes": 541233,
       "files": [
         "data/presets/iris-cursor.json"
       ]
     },
     "preset/iris-daybreak": {
-      "bytes": 549498,
+      "bytes": 551291,
       "files": [
         "data/presets/iris-daybreak.json"
       ]
     },
     "preset/iris-default": {
-      "bytes": 539368,
+      "bytes": 541161,
       "files": [
         "data/presets/iris-default.json"
       ]
     },
     "preset/iris-dracula": {
-      "bytes": 539441,
+      "bytes": 541234,
       "files": [
         "data/presets/iris-dracula.json"
       ]
     },
     "preset/iris-everforest": {
-      "bytes": 539444,
+      "bytes": 541237,
       "files": [
         "data/presets/iris-everforest.json"
       ]
     },
     "preset/iris-faded-light": {
-      "bytes": 549570,
+      "bytes": 551363,
       "files": [
         "data/presets/iris-faded-light.json"
       ]
     },
     "preset/iris-fields-of-the-shire": {
-      "bytes": 539453,
+      "bytes": 541246,
       "files": [
         "data/presets/iris-fields-of-the-shire.json"
       ]
     },
     "preset/iris-fields-of-the-shire-light": {
-      "bytes": 539460,
+      "bytes": 541253,
       "files": [
         "data/presets/iris-fields-of-the-shire-light.json"
       ]
     },
     "preset/iris-film-burn": {
-      "bytes": 549510,
+      "bytes": 551303,
       "files": [
         "data/presets/iris-film-burn.json"
       ]
     },
     "preset/iris-flexoki": {
-      "bytes": 539441,
+      "bytes": 541234,
       "files": [
         "data/presets/iris-flexoki.json"
       ]
     },
     "preset/iris-frost": {
-      "bytes": 549517,
+      "bytes": 551310,
       "files": [
         "data/presets/iris-frost.json"
       ]
     },
     "preset/iris-github-dark": {
-      "bytes": 539445,
+      "bytes": 541238,
       "files": [
         "data/presets/iris-github-dark.json"
       ]
     },
     "preset/iris-grain-orb": {
-      "bytes": 549491,
+      "bytes": 551284,
       "files": [
         "data/presets/iris-grain-orb.json"
       ]
     },
     "preset/iris-gruvbox-dark": {
-      "bytes": 539446,
+      "bytes": 541239,
       "files": [
         "data/presets/iris-gruvbox-dark.json"
       ]
     },
     "preset/iris-gruvbox-material": {
-      "bytes": 539450,
+      "bytes": 541243,
       "files": [
         "data/presets/iris-gruvbox-material.json"
       ]
     },
     "preset/iris-horizon": {
-      "bytes": 549485,
+      "bytes": 551278,
       "files": [
         "data/presets/iris-horizon.json"
       ]
     },
     "preset/iris-inir": {
-      "bytes": 549483,
+      "bytes": 551276,
       "files": [
         "data/presets/iris-inir.json"
       ]
     },
     "preset/iris-ink": {
-      "bytes": 539443,
+      "bytes": 541236,
       "files": [
         "data/presets/iris-ink.json"
       ]
     },
     "preset/iris-kanagawa": {
-      "bytes": 539442,
+      "bytes": 541235,
       "files": [
         "data/presets/iris-kanagawa.json"
       ]
     },
     "preset/iris-kanagawa-dragon": {
-      "bytes": 539449,
+      "bytes": 541242,
       "files": [
         "data/presets/iris-kanagawa-dragon.json"
       ]
     },
     "preset/iris-liquid-glass": {
-      "bytes": 549526,
+      "bytes": 551319,
       "files": [
         "data/presets/iris-liquid-glass.json"
       ]
     },
     "preset/iris-lucent-orng": {
-      "bytes": 539445,
+      "bytes": 541238,
       "files": [
         "data/presets/iris-lucent-orng.json"
       ]
     },
     "preset/iris-lume": {
-      "bytes": 549496,
+      "bytes": 551289,
       "files": [
         "data/presets/iris-lume.json"
       ]
     },
     "preset/iris-magical-girl": {
-      "bytes": 549530,
+      "bytes": 551323,
       "files": [
         "data/presets/iris-magical-girl.json"
       ]
     },
     "preset/iris-material-black": {
-      "bytes": 539448,
+      "bytes": 541241,
       "files": [
         "data/presets/iris-material-black.json"
       ]
     },
     "preset/iris-material-ocean": {
-      "bytes": 539448,
+      "bytes": 541241,
       "files": [
         "data/presets/iris-material-ocean.json"
       ]
     },
     "preset/iris-matrix": {
-      "bytes": 539440,
+      "bytes": 541233,
       "files": [
         "data/presets/iris-matrix.json"
       ]
     },
     "preset/iris-meadow": {
-      "bytes": 549506,
+      "bytes": 551299,
       "files": [
         "data/presets/iris-meadow.json"
       ]
     },
     "preset/iris-mercury": {
-      "bytes": 539441,
+      "bytes": 541234,
       "files": [
         "data/presets/iris-mercury.json"
       ]
     },
     "preset/iris-monokai": {
-      "bytes": 539441,
+      "bytes": 541234,
       "files": [
         "data/presets/iris-monokai.json"
       ]
     },
     "preset/iris-monokai-pro": {
-      "bytes": 539445,
+      "bytes": 541238,
       "files": [
         "data/presets/iris-monokai-pro.json"
       ]
     },
     "preset/iris-monolith": {
-      "bytes": 549507,
+      "bytes": 551300,
       "files": [
         "data/presets/iris-monolith.json"
       ]
     },
     "preset/iris-neo-tokyo": {
-      "bytes": 549523,
+      "bytes": 551316,
       "files": [
         "data/presets/iris-neo-tokyo.json"
       ]
     },
     "preset/iris-nightowl": {
-      "bytes": 539442,
+      "bytes": 541235,
       "files": [
         "data/presets/iris-nightowl.json"
       ]
     },
     "preset/iris-nord": {
-      "bytes": 539438,
+      "bytes": 541231,
       "files": [
         "data/presets/iris-nord.json"
       ]
     },
     "preset/iris-obsidian": {
-      "bytes": 549515,
+      "bytes": 551308,
       "files": [
         "data/presets/iris-obsidian.json"
       ]
     },
     "preset/iris-one-dark": {
-      "bytes": 539442,
+      "bytes": 541235,
       "files": [
         "data/presets/iris-one-dark.json"
       ]
     },
     "preset/iris-orng": {
-      "bytes": 539438,
+      "bytes": 541231,
       "files": [
         "data/presets/iris-orng.json"
       ]
     },
     "preset/iris-osaka-jade": {
-      "bytes": 539444,
+      "bytes": 541237,
       "files": [
         "data/presets/iris-osaka-jade.json"
       ]
     },
     "preset/iris-palenight": {
-      "bytes": 539443,
+      "bytes": 541236,
       "files": [
         "data/presets/iris-palenight.json"
       ]
     },
     "preset/iris-polaroid": {
-      "bytes": 549568,
+      "bytes": 551361,
       "files": [
         "data/presets/iris-polaroid.json"
       ]
     },
     "preset/iris-regalia": {
-      "bytes": 539441,
+      "bytes": 541234,
       "files": [
         "data/presets/iris-regalia.json"
       ]
     },
     "preset/iris-regalia-ivory": {
-      "bytes": 539448,
+      "bytes": 541241,
       "files": [
         "data/presets/iris-regalia-ivory.json"
       ]
     },
     "preset/iris-rose-pine": {
-      "bytes": 539443,
+      "bytes": 541236,
       "files": [
         "data/presets/iris-rose-pine.json"
       ]
     },
     "preset/iris-sakura": {
-      "bytes": 539441,
+      "bytes": 541234,
       "files": [
         "data/presets/iris-sakura.json"
       ]
     },
     "preset/iris-sakura-look": {
-      "bytes": 549507,
+      "bytes": 551300,
       "files": [
         "data/presets/iris-sakura-look.json"
       ]
     },
     "preset/iris-samurai": {
-      "bytes": 539441,
+      "bytes": 541234,
       "files": [
         "data/presets/iris-samurai.json"
       ]
     },
     "preset/iris-shima": {
-      "bytes": 549486,
+      "bytes": 551279,
       "files": [
         "data/presets/iris-shima.json"
       ]
     },
     "preset/iris-signal": {
-      "bytes": 549482,
+      "bytes": 551275,
       "files": [
         "data/presets/iris-signal.json"
       ]
     },
     "preset/iris-solarized-dark": {
-      "bytes": 539448,
+      "bytes": 541241,
       "files": [
         "data/presets/iris-solarized-dark.json"
       ]
     },
     "preset/iris-spirit-forest": {
-      "bytes": 549529,
+      "bytes": 551322,
       "files": [
         "data/presets/iris-spirit-forest.json"
       ]
     },
     "preset/iris-synthwave84": {
-      "bytes": 539445,
+      "bytes": 541238,
       "files": [
         "data/presets/iris-synthwave84.json"
       ]
     },
     "preset/iris-terminal": {
-      "bytes": 549535,
+      "bytes": 551328,
       "files": [
         "data/presets/iris-terminal.json"
       ]
     },
     "preset/iris-tokyo-night": {
-      "bytes": 539445,
+      "bytes": 541238,
       "files": [
         "data/presets/iris-tokyo-night.json"
       ]
     },
     "preset/iris-twilight": {
-      "bytes": 549492,
+      "bytes": 551285,
       "files": [
         "data/presets/iris-twilight.json"
       ]
     },
     "preset/iris-unit-01": {
-      "bytes": 549515,
+      "bytes": 551308,
       "files": [
         "data/presets/iris-unit-01.json"
       ]
     },
     "preset/iris-vercel": {
-      "bytes": 539440,
+      "bytes": 541233,
       "files": [
         "data/presets/iris-vercel.json"
       ]
     },
     "preset/iris-vesper": {
-      "bytes": 539440,
+      "bytes": 541233,
       "files": [
         "data/presets/iris-vesper.json"
       ]
     },
     "preset/iris-vitesse-dark": {
-      "bytes": 539446,
+      "bytes": 541239,
       "files": [
         "data/presets/iris-vitesse-dark.json"
       ]
     },
     "preset/iris-vitesse-light": {
-      "bytes": 539448,
+      "bytes": 541241,
       "files": [
         "data/presets/iris-vitesse-light.json"
       ]
     },
     "preset/iris-y2k": {
-      "bytes": 549521,
+      "bytes": 551314,
       "files": [
         "data/presets/iris-y2k.json"
       ]
     },
     "preset/iris-zen-garden": {
-      "bytes": 539444,
+      "bytes": 541237,
       "files": [
         "data/presets/iris-zen-garden.json"
       ]
     },
     "preset/iris-zenburn": {
-      "bytes": 539441,
+      "bytes": 541234,
       "files": [
         "data/presets/iris-zenburn.json"
       ]
@@ -24286,5 +24789,5 @@
       "windowClose"
     ]
   },
-  "version": "2.37.1"
+  "version": "2.38.0"
 }
