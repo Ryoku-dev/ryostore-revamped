@@ -59,6 +59,13 @@ Singleton {
     function loaded(name) {
         return (root.counts[name] ?? 0) > 0;
     }
+    // A wrapper going away closes a shared panel only as its last owner: the
+    // launcher, overview and clipboard parts all show the one overview, and the
+    // shell keeps a closed part loaded for a while, so a part unloading late
+    // must not shut the overview another part opened since.
+    function lastOwner(name) {
+        return (root.counts[name] ?? 0) <= 1;
+    }
     // A wrapper's own write of a GlobalStates flag.
     function set(flag, value) {
         root.writing = true;

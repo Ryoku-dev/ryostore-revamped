@@ -1390,8 +1390,8 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "7a4a831ea670cc96d59c3c8b7bedaeb6795020cb3f6a99f5ec497b806ec15d83",
-      "size": 131666,
+      "sha256": "2afa9559262f0f96def9f0491813c617fe91ecaa7c5de16a87a56b558cdc23b7",
+      "size": 131675,
       "source": "data/upstream/divergence.json"
     },
     {
@@ -1414,7 +1414,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "e66a8c396a73a72ff9d6b1a59e6a89282ce856ed2493790e8c7474d83d954c94",
+      "sha256": "17751746a752b7da4aff9250f6db9e63b804cf58f916706872ee94c6ccc5f4e0",
       "size": 4728,
       "source": "item.toml"
     },
@@ -1438,8 +1438,8 @@
       "destination": "qml/components/clipboard/end-4-pc-clipboard/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "70e6217254ceb04cd07e0682f6b8da73a8049ec1b0f846ba2cf47eabf180578d",
-      "size": 1024,
+      "sha256": "9959fbc6a7dceade279038abbbf52e6c6c733fb03e9feb0ea13cd38130414782",
+      "size": 1070,
       "source": "qml/components/clipboard/end-4-pc-clipboard/Main.qml"
     },
     {
@@ -1486,8 +1486,8 @@
       "destination": "qml/components/launcher/end-4-pc-overview/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9dd68f7a5dcb678ff514bbc269a3344d519a667eaa05e12597d6e4dc14f09098",
-      "size": 979,
+      "sha256": "f351f38bd164143dda3bdfcde902e646306106f5070c51eac629b34d6c5f1703",
+      "size": 1025,
       "source": "qml/components/launcher/end-4-pc-overview/Main.qml"
     },
     {
@@ -1550,8 +1550,8 @@
       "destination": "qml/components/overview/end-4-pc-overview/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9dd68f7a5dcb678ff514bbc269a3344d519a667eaa05e12597d6e4dc14f09098",
-      "size": 979,
+      "sha256": "f351f38bd164143dda3bdfcde902e646306106f5070c51eac629b34d6c5f1703",
+      "size": 1025,
       "source": "qml/components/overview/end-4-pc-overview/Main.qml"
     },
     {
@@ -5670,8 +5670,8 @@
       "destination": "qml/end4pc/modules/ii/overview/SearchItem.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "673c4d24003fc05ef7f0468f311f506aad8904f3cede8dcc3f0a0cd1d926f6e1",
-      "size": 16034,
+      "sha256": "4209fa5201c33495fa04ac6551dc39d0416129531de9382a29f2d08df5e981a4",
+      "size": 16040,
       "source": "qml/end4pc/modules/ii/overview/SearchItem.qml"
     },
     {
@@ -8126,8 +8126,8 @@
       "destination": "qml/ryoku/Panels.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a2760f3f1595ccac5152036722d6f0ed75fdc12d379233b35c3e568cdd2cd3ed",
-      "size": 7489,
+      "sha256": "565e8f18d4643df4931ad51a108f93c6070aab006fc09a0ef076f2536cc19578",
+      "size": 7870,
       "source": "qml/ryoku/Panels.qml"
     },
     {
@@ -8142,7 +8142,7 @@
   "id": "end-4-pc",
   "parts": {
     "bar": {
-      "bytes": 5691013,
+      "bytes": 5691394,
       "files": [
         "qml/components/bar/end-4-pc/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -8444,7 +8444,7 @@
       ]
     },
     "clipboard/end-4-pc-clipboard": {
-      "bytes": 6977453,
+      "bytes": 6977886,
       "files": [
         "qml/components/clipboard/end-4-pc-clipboard/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -8791,7 +8791,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11303937,
+      "bytes": 11304471,
       "files": [
         "adapters/qml/end4pc/compat/hyprland/qmldir",
         "adapters/qml/end4pc/modules/common/Directories.qml",
@@ -10029,7 +10029,7 @@
       ]
     },
     "dock/end-4-pc-dock": {
-      "bytes": 5136173,
+      "bytes": 5136554,
       "files": [
         "qml/components/dock/end-4-pc-dock/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10216,7 +10216,7 @@
       ]
     },
     "launcher/end-4-pc-overview": {
-      "bytes": 6977408,
+      "bytes": 6977841,
       "files": [
         "qml/components/launcher/end-4-pc-overview/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -10951,7 +10951,7 @@
       ]
     },
     "overview/end-4-pc-overview": {
-      "bytes": 6977408,
+      "bytes": 6977841,
       "files": [
         "qml/components/overview/end-4-pc-overview/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11158,7 +11158,7 @@
       ]
     },
     "polkit/end-4-pc-polkit": {
-      "bytes": 5038358,
+      "bytes": 5038739,
       "files": [
         "qml/components/polkit/end-4-pc-polkit/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11331,7 +11331,7 @@
       ]
     },
     "powerMenu/end-4-pc-sessionscreen": {
-      "bytes": 5040900,
+      "bytes": 5041281,
       "files": [
         "qml/components/powerMenu/end-4-pc-sessionscreen/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11606,7 +11606,7 @@
       ]
     },
     "sidebar/end-4-pc-sidebarright": {
-      "bytes": 5542481,
+      "bytes": 5542862,
       "files": [
         "qml/components/sidebar/end-4-pc-sidebarright/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -11961,7 +11961,7 @@
       ]
     },
     "wallpaperPicker/end-4-pc-wallpaperselector": {
-      "bytes": 5209683,
+      "bytes": 5210064,
       "files": [
         "qml/components/wallpaperPicker/end-4-pc-wallpaperselector/Main.qml",
         "qml/end4pc/GlobalStates.qml",
@@ -15110,5 +15110,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.2.1"
+  "version": "0.2.2"
 }

@@ -30,7 +30,8 @@ Item {
 
     Component.onCompleted: Panels.acquire("overview", { overview: Qt.resolvedUrl("../../../end4pc/modules/ii/overview/Overview.qml") })
     Component.onDestruction: {
-        root.hide();
+        if (Panels.lastOwner("overview"))
+            root.hide();
         Panels.release("overview");
     }
 }

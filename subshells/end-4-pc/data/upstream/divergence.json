@@ -2191,7 +2191,8 @@
       "upstream": "modules/ii/overview/SearchBar.qml"
     },
     "qml/end4pc/modules/ii/overview/SearchItem.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 2,
       "upstream": "modules/ii/overview/SearchItem.qml"
     },
     "qml/end4pc/modules/ii/overview/SearchWidget.qml": {
@@ -3372,7 +3373,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 356,
+  "patchedLines": 358,
   "revisions": {
     "pctrade/end4-pC": "fdbcc083bc524ee8ec14251916740892ec7676c5"
   },
@@ -3380,8 +3381,8 @@
   "summary": {
     "adapter": 125,
     "identical": 165,
-    "patched": 35,
+    "patched": 36,
     "ryoku-only": 68,
-    "transformed-only": 488
+    "transformed-only": 487
   }
 }
