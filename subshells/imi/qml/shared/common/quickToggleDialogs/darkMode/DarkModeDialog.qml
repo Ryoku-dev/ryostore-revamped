@@ -41,7 +41,7 @@ WindowDialog {
             checked: Appearance.m3colors.darkmode
             onCheckedChanged: {
                 if (checked !== Appearance.m3colors.darkmode) {
-                    MaterialThemeLoader.openStyleSettings();
+                    MaterialThemeLoader.setDarkMode(checked);
                 }
             }
         }

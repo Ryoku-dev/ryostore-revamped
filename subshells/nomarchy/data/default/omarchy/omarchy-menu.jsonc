@@ -29,7 +29,7 @@
   "trigger.toggle.touchpad": {"icon":"󰟸","label":"Touchpad","action":"omarchy-toggle-touchpad"},
   "trigger.toggle.top-bar": {"icon":"󰍜","label":"Menu bar","action":"omarchy-toggle-bar"},
 
-  "style.theme": {"icon":"󰸌","label":"Theme","aliases":["theme","themes"],"action":"ryoku-shell hub open style"},
+  "style.theme": {"icon":"󰸌","label":"Theme","aliases":["theme","themes"],"action":"omarchy-theme-switcher"},
   "style.background": {"icon":"","label":"Background","aliases":["background","wallpaper"],"action":"ryogami wallpaper ui"},
   "style.font": {"icon":"","label":"Fonts and icons","action":"ryoku-shell hub open fonts-icons"},
   "style.bar": {"icon":"󰍜","label":"Menu bar"},

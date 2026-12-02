@@ -1,6 +1,6 @@
 id = "caelestia"
 name = "Caelestia"
-version = "2.2.0"
+version = "2.2.1"
 summary = "Framed Material 3 shell"
 description = """The Caelestia shell's framed bar, dock, dashboard, session menu, sidebar and OSD, in plain QML, with its own settings panel."""
 license = "GPL-3.0-only"
@@ -21,6 +21,7 @@ screenshots = [
 
 [shell]
 entry = "qml/Scene.qml"
+settingsWindow = "qml/settings/Main.qml"
 frameHost = "primary"
 owns = ["notifications", "osd"]
 modules = []
@@ -28,5 +29,5 @@ modules = []
 [[provides.preset]]
 id = "caelestia-default"
 name = "Caelestia"
-description = "The complete Caelestia frame. Its parts live in one frame window and are not offered on their own yet."
+description = "The complete Caelestia frame, with its launcher drawer on Ryoku's launcher route and its recorder card."
 file = "data/presets/caelestia-default.json"

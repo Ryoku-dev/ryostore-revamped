@@ -108,11 +108,8 @@
     "modules/widgets/dashboard/tmux/**": "Runs tmux from QML; no daemon source.",
     "modules/tools/Screenshot*.qml": "Screenshot selection and preview windows; Ryoku Capture owns screenshots.",
     "modules/tools/MirrorWindow.qml": "Webcam mirror window; Ryoku Camera owns it.",
-    "modules/services/PresetsService.qml": "Copies preset files into ~/.config/ambxst; Hub applies preset data.",
     "modules/services/PresetCommandService.qml": "ambxst CLI preset subscriber.",
     "modules/services/WallpaperCommandService.qml": "ambxst CLI wallpaper subscriber; Ryogami owns wallpapers.",
-    "modules/widgets/presets/PresetsPopup.qml": "Presets switcher; Hub lists the derived presets.",
-    "modules/widgets/presets/PresetsTab.qml": "Presets switcher; Hub lists the derived presets.",
     "modules/lockscreen/ambxst-auth": "PAM helper binary; Ryoku's lock process authenticates.",
     "modules/bar/clock/Weather.qml": "Unused upstream file that geolocates over the network; WeatherService feeds the clock."
   },
@@ -156,6 +153,11 @@
       "target": "qml/modules/services/Visibilities.qml",
       "replaces": "modules/services/Visibilities.qml",
       "reason": "setActiveModule goes through Ryoku's routes; the notch opens a module only when 0xta's own part is selected."
+    },
+    {
+      "target": "qml/modules/services/PresetsService.qml",
+      "replaces": "modules/services/PresetsService.qml",
+      "reason": "Lists the item's presets from Ryoku's shells index with their upstream info.json authors and applies one with `ryoku-shell shells apply oxta <id>` (parts, settings and the look, as Hub does); the preset in use is the index's lookApplied. Saving, updating, renaming and deleting user presets are left out: Ryoku applies only an item's catalogue presets, so a saved copy of the settings would have no apply path (savesUserPresets is false and PresetsTab hides its create and update rows)."
     },
     {
       "target": "qml/modules/services/StateService.qml",
@@ -343,7 +345,7 @@
         "config": "Excluded settings window.",
         "dashboard": "Mapped by the next entry.",
         "defaultview": "The island's resting view, part of the bar entry.",
-        "presets": "Presets button only; Hub applies presets.",
+        "presets": "The bar's presets switcher, part of the bar entry; it applies the item's preset contributions.",
         "tools": "Tools menu in the island; hands off to Ryoku Capture."
       },
       "local": "qml/modules/widgets"

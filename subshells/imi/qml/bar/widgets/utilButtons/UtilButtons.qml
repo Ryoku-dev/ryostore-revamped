@@ -170,7 +170,7 @@ Item {
             sourceComponent: CircleUtilButton {
                 Layout.alignment: Qt.AlignVCenter
                 onClicked: event => {
-                    MaterialThemeLoader.openStyleSettings();
+                    MaterialThemeLoader.toggleDarkMode();
                 }
                 MaterialSymbol {
                     horizontalAlignment: Qt.AlignHCenter

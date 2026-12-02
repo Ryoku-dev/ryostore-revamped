@@ -54,7 +54,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "51b8dae97b38a772c8ecd2958d7a851f27d31ac2f70cd4da2542e0a8a42f3936",
+      "sha256": "22fd74ff2e54dc17ed301a273c3eac7efdf394aff27b4aea70365752921b1dee",
       "size": 1403,
       "source": "item.toml"
     },
@@ -958,24 +958,24 @@
       "destination": "qml/panels/ImageCarouselCarousel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "32d26972fb14242e89f32550d1bc2b94f42946fb334d5682d9a32827642c712c",
-      "size": 35754,
+      "sha256": "686689cc5115a737e592c692a1c152c9e8715f158abf7c090f9cd76df727b63b",
+      "size": 35915,
       "source": "qml/panels/ImageCarouselCarousel.qml"
     },
     {
       "destination": "qml/panels/ImageCarouselHearthstone.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "15b4d45d3f35a3471a3d8572b7207bb64396a78c5eaf65439a47afc24887011b",
-      "size": 37722,
+      "sha256": "9e684e6e7dc5b825ffdff2d386d21945f2ed3fa58b81c1b9129e47f51d1178cf",
+      "size": 37883,
       "source": "qml/panels/ImageCarouselHearthstone.qml"
     },
     {
       "destination": "qml/panels/ImageCarouselPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "42aca9bf1d06cd79e7cb2cf4c78232d010b5057b373339d881db7f0ecf933b85",
-      "size": 35060,
+      "sha256": "469cdf97eb96d8d08ffc9f580feaa1753f5749a837c0784520cf8fa71e77bcfb",
+      "size": 35221,
       "source": "qml/panels/ImageCarouselPanel.qml"
     },
     {
@@ -1441,7 +1441,7 @@
       ]
     },
     "desktop": {
-      "bytes": 4888443,
+      "bytes": 4888926,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -1610,7 +1610,7 @@
       ]
     },
     "wallpaperPicker/qsbar-picker": {
-      "bytes": 133053,
+      "bytes": 133536,
       "files": [
         "qml/components/wallpaperPicker/qsbar-picker/Main.qml",
         "qml/core/PickerRequest.qml",
@@ -1676,5 +1676,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.3.0"
+  "version": "1.3.1"
 }

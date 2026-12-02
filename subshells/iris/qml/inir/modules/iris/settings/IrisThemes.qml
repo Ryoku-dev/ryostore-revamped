@@ -109,10 +109,26 @@ Singleton {
         Config.setNestedValues(updates)
     }
     readonly property bool coloursOnly: Boolean(Config.options?.iris?.appearance?.themeColoursOnly ?? false)
-    // What choosing a theme does, as the person set it: the whole theme, or its colours.
+    // Ryoku: each curated theme is also one of the item's store presets (iris-<id>; iris and sakura are
+    // iris-shima and iris-sakura-look), which names the parts the theme is worn with as well as its values.
+    readonly property var presetRenames: ({ iris: "shima", sakura: "sakura-look" })
+    function presetFor(theme: var): string {
+        if (!theme || theme.user) return ""
+        const id = "iris-" + (root.presetRenames[theme.id] ?? theme.id)
+        const record = Ryoku.Shells.item("iris")
+        const presets = record && record.provides ? Array.from(record.provides.preset ?? []) : []
+        return presets.some(row => row && row.id === id) ? id : ""
+    }
+    // What choosing a theme does, as the person set it: the whole theme, or its colours. The whole theme also
+    // goes through Ryoku (`ryoku-shell shells apply iris <preset>`), so the parts it names switch too.
     function choose(theme: var): void {
         if (root.coloursOnly) root.applyColours(theme)
-        else root.apply(theme)
+        else root.wear(theme)
+    }
+    function wear(theme: var): void {
+        root.apply(theme)
+        const preset = root.presetFor(theme)
+        if (preset.length > 0) Quickshell.execDetached(["ryoku-shell", "shells", "apply", "iris", preset])
     }
     function find(id: string): var {
         return root.all.find(theme => theme.id === id) ?? null

@@ -6,6 +6,7 @@ import Quickshell.Io
 import "."
 import "../modules/common"
 import "../modules/common/functions"
+import "../ryoku"
 
 /**
  * PresetStore — the shell's side of the community preset store.
@@ -58,10 +59,13 @@ Singleton {
             hint: ""
         })
 
-    // The preset the running config came from, written by presets.sh on apply.
-    // Empty after a revert, or when the settings were never a preset.
-    property string activePreset: ""
-    property bool canRevert: false
+    // Ryoku: presets.sh lists, loads and reverts the item's store presets
+    // through Ryoku. The one in use is the theme Ryoku applied last, by name;
+    // empty after a restore, or when no theme of this item is applied. Reverting
+    // is Ryoku's "Restore my previous look", there while Ryoku keeps the user's
+    // own look.
+    readonly property string activePreset: RyokuPresets.applied !== null ? RyokuPresets.applied.name : ""
+    readonly property bool canRevert: RyokuPresets.restorable
     readonly property bool reverting: root._pending("revert", "")
 
     property bool ready: false
@@ -659,8 +663,6 @@ Singleton {
 
         if (job.action === "links") {
             root.installed = ok ? (result.links || []) : [];
-            if (ok)
-                root.canRevert = result.canRevert === true;
             root.ready = true;
             root.installedRefreshed();
             return;
@@ -757,18 +759,14 @@ Singleton {
             return;
         }
         if (job.action === "apply") {
-            // presets.sh writes the marker itself; re-reading it is what makes
-            // activePreset true rather than assumed.
-            activeFile.reload();
-            if (ok) {
-                root.canRevert = true;
+            // Ryoku records the applied theme in its shells index, which
+            // activePreset follows.
+            if (ok)
                 root.refresh();
-            }
             root.applyFinished(job.name, ok);
             return;
         }
         if (job.action === "revert") {
-            activeFile.reload();
             root.refresh();
             root.revertFinished(ok);
             return;
@@ -989,21 +987,6 @@ Singleton {
             root.loginFinished(false, "", event.error || Translation.tr("Signing in failed."));
         }
     }
-
-    // ── Which preset is in use ───────────────────────────────────────────────
-
-    FileView {
-        id: activeFile
-        path: `${root.presetsFolder}/.active`
-        watchChanges: true
-        onLoaded: root.activePreset = text().trim()
-        // No marker means no preset is in use, which is the normal state on a
-        // fresh install and after a revert.
-        onLoadFailed: root.activePreset = ""
-        onFileChanged: activeFile.reload()
-    }
-
-    Component.onCompleted: activeFile.reload()
 
     IpcHandler {
         target: "presetStore"

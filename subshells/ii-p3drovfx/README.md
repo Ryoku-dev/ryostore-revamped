@@ -77,7 +77,18 @@ ii's `Config` is upstream's file, unchanged; it saves to
 `~/.config/ryoku/subshells/ii-p3drovfx/settings.json`, the file Hub's
 Subshell settings pages write (`data/settings/*.json`, one page per area).
 Colours are never a setting: Appearance follows Ryoku's palette (Ryoku
-colours or the wallpaper, light or dark) through `MaterialThemeLoader`.
+colours or the wallpaper, light or dark) through `MaterialThemeLoader`. ii's
+themes are its store presets: Edit Mode's swatches and presets, the light/dark
+toggles (`scripts/colors/switchwall.sh`) and `scripts/presets.sh` apply them
+with `ryoku-shell shells apply ii-p3drovfx <preset>`.
+
+Edit Mode opens as upstream's does: `qs -c shell ipc call editMode toggle`
+(or `open`/`close`), or the `quickshell:editModeToggle` global shortcut, which
+upstream binds to Super+Shift+E. Ryoku installs no chord for it; add one in
+Ryoku Settings > Windows > Keyboard shortcuts. The full desktop creates the
+chrome when the mode opens and destroys it once the mode has closed. Ryoku's
+Stage Editor (Super+Shift+D) is a separate surface: whichever of the two is
+opened last takes the screen and the other closes.
 
 Moving from a standalone ii install: the item has no lifecycle script, so
 the copy is manual and one-time. Copy `~/.config/illogical-impulse/config.json`

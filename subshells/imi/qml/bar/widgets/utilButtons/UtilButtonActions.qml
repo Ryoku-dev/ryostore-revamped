@@ -141,7 +141,7 @@ QtObject {
             Quickshell.execDetached(["wpctl", "set-mute", "@DEFAULT_SOURCE@", "toggle"]);
             return;
         case "darkMode":
-            MaterialThemeLoader.openStyleSettings();
+            MaterialThemeLoader.toggleDarkMode();
             return;
         case "performance":
             if (PowerProfiles.hasPerformanceProfile) {

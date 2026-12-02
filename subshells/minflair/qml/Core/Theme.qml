@@ -8,8 +8,10 @@ pragma Singleton
 // the palette, light/dark, contrast and wallpaper colours belong to Settings >
 // Appearance > Style, so every colour here is read live from Ryoku's Theme and
 // mapped onto minflair's slot names. The derived slots keep upstream's own
-// formulas, so surfaces look as upstream draws them. The scheme functions open
-// the Style page, where the user picks colours for the whole desktop.
+// formulas, so surfaces look as upstream draws them. Picking Minflair's theme
+// (Static Theme, Dark Mode, Dynamic Colors off) applies its store preset,
+// minflair-dark or minflair-light, to the whole desktop through Ryoku; turning
+// Dynamic Colors on opens the Style page, where wallpaper colours are chosen.
 QtObject {
     id: root
 
@@ -51,7 +53,9 @@ QtObject {
     readonly property color shadow: isDark ? Qt.rgba(0, 0, 0, 0.75) : Qt.rgba(0, 0, 0, 0.45)
     readonly property color white: "#ffffff"
     readonly property color black: "#000000"
-    readonly property bool generateFromWallpaper: Ryoku.Theme.matchWallpaper
+    // Writable as upstream's: the Dynamic Colors toggle sets it before it calls a
+    // scheme function, which hands the choice to Ryoku and follows Ryoku again.
+    property bool generateFromWallpaper: Ryoku.Theme.matchWallpaper
     readonly property bool wallpaperIsDark: isDark
     // Ryoku derives one palette from the wallpaper; there are no alternative
     // accent candidates to choose from, so the variant list stays empty.
@@ -69,19 +73,31 @@ QtObject {
         root.themeApplied();
     }
 
+    function followRyoku() {
+        root.generateFromWallpaper = Qt.binding(() => Ryoku.Theme.matchWallpaper);
+    }
+
+    function applyMinflairTheme(dark) {
+        root.followRyoku();
+        Quickshell.execDetached(["ryoku-shell", "shells", "apply", "minflair", dark ? "minflair-dark" : "minflair-light"]);
+    }
+
+    // scheme is themes[i].dark or .light; the light one's name ends in " Light"
     function applyScheme(scheme, darkScheme, lightScheme) {
-        openStyle();
+        applyMinflairTheme(!String(scheme && scheme.name).endsWith(" Light"));
     }
 
     function applyWallpaperTheme(isDark) {
-        openStyle();
+        applyMinflairTheme(isDark);
     }
 
     function selectWallpaperVariant(index) {
+        root.followRyoku();
         openStyle();
     }
 
     function generateTheme(wallpaperPath) {
+        root.followRyoku();
         openStyle();
     }
 

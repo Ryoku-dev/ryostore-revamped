@@ -242,6 +242,11 @@
       "reason": "Ryoku's Recorder keeps the capture: upstream's record.sh command line (toggle, --fullscreen, --region, --sound, --mic) becomes ryoku-shell record calls.",
       "replaces": "scripts/videos/record.sh",
       "target": "qml/end4pc/scripts/videos/record.sh"
+    },
+    {
+      "reason": "Ryoku stand-in for upstream's colour switcher, which every light/dark toggle, the launcher's colour actions and the settings pages call: --mode applies the applied scheme preset of this item in that mode (`ryoku-shell shells apply`), or sets Ryoku's palette mode when there is none; --type, and --noswitch alone with the settings' palette type, set the variant Ryoku's wallpaper palette is generated with; --color hands off to Settings > Style. The wallpaper is Ryogami's, so an image argument changes nothing.",
+      "replaces": "scripts/colors/switchwall.sh",
+      "target": "qml/end4pc/scripts/colors/switchwall.sh"
     }
   ],
   "bindingSources": [],

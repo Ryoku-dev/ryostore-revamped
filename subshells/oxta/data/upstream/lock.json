@@ -2920,6 +2920,22 @@
       "transformed": "d6190d5bb0a5677278c2a285b1303f3d2fcd1b9651071f02d2a4db7c7e5e0dee",
       "upstream": "Axenide/Ambxst"
     },
+    "qml/modules/widgets/presets/PresetsPopup.qml": {
+      "blob": "5afcc42b21c082253df25896bac8e3181f53c0fd",
+      "path": "modules/widgets/presets/PresetsPopup.qml",
+      "sha256": "32ac4c598fd8bab3b48314967679fa0cbcf9de06215b934662dac50531ab043c",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "475974b5bd7f6890400563ffc08771ae224dc056f587e72c2279dec518673fcd",
+      "upstream": "Axenide/Ambxst"
+    },
+    "qml/modules/widgets/presets/PresetsTab.qml": {
+      "blob": "2f466f5b8c1d990312ed88ca36e104c9b0f1012d",
+      "path": "modules/widgets/presets/PresetsTab.qml",
+      "sha256": "e5708b55fcdcf59eb5f50c41b0d6cb1037a160dacb5de0736fd64f1cdb9a04bb",
+      "since": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
+      "transformed": "38fa8af2d1aee0f616d477e9a36f97563b52555c3f1e989c23d43a556f360939",
+      "upstream": "Axenide/Ambxst"
+    },
     "qml/modules/widgets/tools/ToolsMenu.qml": {
       "blob": "4d6d54fa5cc8e6637acb8c8a7481858a96c66f72",
       "path": "modules/widgets/tools/ToolsMenu.qml",

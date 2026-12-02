@@ -130,6 +130,15 @@ settings window on demand. Ryoku's dock editor loads `dock/settings/Options.qml`
 through the optional contribution contract; no Imi settings page is imported
 statically by Ryoku.
 
+Edit Mode (bar, dock and the Style page's Themes grid) opens with
+`qs -c shell ipc call editMode toggle` (or `open`/`close`) or the
+`ryoku:editModeToggle` global shortcut, which ii binds to Super+Shift+E.
+Ryoku installs no chord for it; add one in Ryoku Settings > Windows > Keyboard
+shortcuts. The Imi desktop creates the chrome when the mode opens and destroys
+it once the mode has closed. Ryoku's Stage Editor (Super+Shift+D) is a separate
+surface: whichever of the two is opened last takes the screen and the other
+closes.
+
 ## Dependencies and limits
 
 Imi retains its existing Hyprland requirement: several legacy controls still use

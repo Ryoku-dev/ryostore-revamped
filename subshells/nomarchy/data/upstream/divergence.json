@@ -480,16 +480,88 @@
     "data/config/omarchy/shell.json": {
       "class": "adapter"
     },
+    "data/default/hypr/looknfeel.lua": {
+      "class": "adapter"
+    },
     "data/default/omarchy/omarchy-menu.jsonc": {
       "class": "adapter"
     },
     "data/default/omarchy/shortcuts": {
       "class": "adapter"
     },
+    "data/default/themed/hyprland.lua.tpl": {
+      "class": "adapter"
+    },
     "data/default/themed/shell.toml.tpl": {
       "class": "adapter"
     },
+    "data/presets/nomarchy-catppuccin-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-catppuccin.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/nomarchy-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-ethereal.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-flexoki-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-hackerman.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-kanagawa.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-last-horizon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-lumon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-lupine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-matte-black.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-miasma.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-osaka-jade.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-retro-82.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-ristretto.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-rose-pine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-solitude.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-tokyo-night.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-vantablack.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/nomarchy-white.json": {
       "class": "ryoku-only"
     },
     "data/themes/catppuccin-latte/colors.toml": {
@@ -552,6 +624,10 @@
       "class": "identical",
       "upstream": "themes/kanagawa/colors.toml"
     },
+    "data/themes/kanagawa/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/kanagawa/hyprland.lua"
+    },
     "data/themes/kanagawa/preview.png": {
       "class": "identical",
       "upstream": "themes/kanagawa/preview.png"
@@ -560,6 +636,10 @@
       "class": "identical",
       "upstream": "themes/last-horizon/colors.toml"
     },
+    "data/themes/last-horizon/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/last-horizon/hyprland.lua"
+    },
     "data/themes/last-horizon/preview.png": {
       "class": "identical",
       "upstream": "themes/last-horizon/preview.png"
@@ -567,6 +647,10 @@
     "data/themes/lumon/colors.toml": {
       "class": "identical",
       "upstream": "themes/lumon/colors.toml"
+    },
+    "data/themes/lumon/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/lumon/hyprland.lua"
     },
     "data/themes/lumon/preview.png": {
       "class": "identical",
@@ -616,6 +700,10 @@
       "class": "identical",
       "upstream": "themes/retro-82/colors.toml"
     },
+    "data/themes/retro-82/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/retro-82/hyprland.lua"
+    },
     "data/themes/retro-82/preview.png": {
       "class": "identical",
       "upstream": "themes/retro-82/preview.png"
@@ -639,6 +727,10 @@
     "data/themes/solitude/colors.toml": {
       "class": "identical",
       "upstream": "themes/solitude/colors.toml"
+    },
+    "data/themes/solitude/hyprland.lua": {
+      "class": "identical",
+      "upstream": "themes/solitude/hyprland.lua"
     },
     "data/themes/solitude/preview.png": {
       "class": "identical",
@@ -1545,10 +1637,10 @@
   },
   "schema": 1,
   "summary": {
-    "adapter": 175,
-    "identical": 103,
+    "adapter": 177,
+    "identical": 108,
     "patched": 79,
-    "ryoku-only": 23,
+    "ryoku-only": 45,
     "transformed-only": 34
   }
 }

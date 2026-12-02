@@ -203,9 +203,13 @@ Singleton {
     }
 
     // The island can show this module on that screen: a 0xta unified panel is
-    // there, and the module is 0xta's own selection (tools and presets have no
-    // Ryoku kind; tools live in the island whenever the panel does).
+    // there, and the module is 0xta's own selection (tools have no Ryoku kind
+    // and live in the island whenever the panel does).
     function opensInline(moduleName, screenName) {
+        // The presets switcher (upstream PresetsPopup) is the bar entry's own
+        // window on every screen the bar runs on, the whole desktop or not.
+        if (moduleName === "presets")
+            return true;
         // The overview is its own window per screen (upstream OverviewPopup),
         // drawn by the oxta-overview wrapper on Ryoku's route.
         if (moduleName === "overview")

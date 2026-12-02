@@ -428,6 +428,7 @@ QtObject {
         if (activePanel !== "hakumenu" || query.length === 0) return
 
         var nextMode = query.charAt(0) === ">" ? "general"
+                     : query.charAt(0) === "~" ? "theme"
                      : "drun"
         if (hakuMenuMode !== nextMode) {
             hakuMenuMode = nextMode

@@ -86,8 +86,8 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "2d89c8506eca64a2fe3dd8855b1bf03bea357808b2d9f1e6b0f345ad55b88132",
-      "size": 323295,
+      "sha256": "c5eb0a44243b7cff275cc62a62d3ec1a2798f9d16848dca03b1c589853b43057",
+      "size": 323375,
       "source": "data/upstream/divergence.json"
     },
     {
@@ -110,7 +110,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "f199cac0ae78ac64aa7dedf52989b508b1961b360d6ebcde3018f83cb3ea5b40",
+      "sha256": "b9f6f04e9378e118fe81fdff2db738dc67c46e114f9f5561afabff8cd9d72ca7",
       "size": 4171,
       "source": "item.toml"
     },
@@ -17006,8 +17006,8 @@
       "destination": "qml/services/ThemeService.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "08835859e68f3ce4494a3cf29c5db947dc5c09856387e4b984377c631b4dc8cb",
-      "size": 6037,
+      "sha256": "83338a2e2a4d67657268805e801e986d4c6ae776351e8902b3533643d954fea0",
+      "size": 7422,
       "source": "qml/services/ThemeService.qml"
     },
     {
@@ -17838,7 +17838,7 @@
   "id": "tansu",
   "parts": {
     "bar": {
-      "bytes": 4267214,
+      "bytes": 4268599,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -19688,7 +19688,7 @@
       ]
     },
     "cheatsheet/tansu-cheatsheet": {
-      "bytes": 3666324,
+      "bytes": 3667709,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -21508,7 +21508,7 @@
       ]
     },
     "desktop": {
-      "bytes": 47202567,
+      "bytes": 47204032,
       "files": [
         "bin/migrate-settings",
         "data/KEYBINDINGS.md",
@@ -23707,7 +23707,7 @@
       ]
     },
     "desktopWidgets/tansu-widgets": {
-      "bytes": 4585378,
+      "bytes": 4586763,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -25540,7 +25540,7 @@
       ]
     },
     "dock/tansu-dock": {
-      "bytes": 3967834,
+      "bytes": 3969219,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -27345,7 +27345,7 @@
       ]
     },
     "launcher/tansu-phone": {
-      "bytes": 3982413,
+      "bytes": 3983798,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -29145,7 +29145,7 @@
       ]
     },
     "lockscreen/tansu-lock": {
-      "bytes": 3691171,
+      "bytes": 3692556,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -30923,7 +30923,7 @@
       ]
     },
     "notification/tansu-notification": {
-      "bytes": 3600509,
+      "bytes": 3601894,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -32696,7 +32696,7 @@
       ]
     },
     "osd/tansu-osd": {
-      "bytes": 3595598,
+      "bytes": 3596983,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -34469,7 +34469,7 @@
       ]
     },
     "overview/tansu-overview": {
-      "bytes": 956393,
+      "bytes": 957778,
       "files": [
         "bin/migrate-settings",
         "qml/compat/wm/Hyprland.qml",
@@ -34570,7 +34570,7 @@
       ]
     },
     "polkit/tansu-polkit": {
-      "bytes": 3581333,
+      "bytes": 3582718,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -36339,7 +36339,7 @@
       ]
     },
     "powerMenu/tansu-power": {
-      "bytes": 3605504,
+      "bytes": 3606889,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -38121,7 +38121,7 @@
       ]
     },
     "recording/tansu-recording": {
-      "bytes": 3565564,
+      "bytes": 3566949,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -39895,7 +39895,7 @@
       ]
     },
     "wallpaperPicker/tansu-wallpapers": {
-      "bytes": 4217599,
+      "bytes": 4218984,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -42656,5 +42656,5 @@
       "notifications"
     ]
   },
-  "version": "3.0.1"
+  "version": "3.0.2"
 }

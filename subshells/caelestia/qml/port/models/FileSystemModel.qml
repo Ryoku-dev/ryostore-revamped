@@ -29,13 +29,16 @@ Item {
     readonly property list<string> imageSuffixes: ["jpg", "jpeg", "png", "webp", "tif", "tiff", "svg", "gif", "bmp"]
     readonly property list<string> videoSuffixes: ["mp4", "webm", "mkv", "avi", "mov", "wmv", "flv"]
 
+    // FolderListModel lists the working directory for a folder that does not exist
+    // (a wallpaper or recordings folder not made yet); recursing into that walked the
+    // whole home folder and froze the shell. A missing folder has no entries.
     readonly property var listing: {
         const out = [];
         if (!path)
             return out;
         for (let i = 0; i < folder.count; i++)
             out.push(entryAt(i));
-        return out;
+        return out.length > 0 && out[0].parentDir !== path.replace(/\/+$/, "") ? [] : out;
     }
 
     readonly property list<string> subdirs: recursive ? listing.filter(e => e.isDir).map(e => e.path) : []

@@ -28,6 +28,48 @@
     "data/presets/hakuspace-default.json": {
       "class": "ryoku-only"
     },
+    "data/presets/hakuspace-green-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-green.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-grey-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-grey.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-peach-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-peach.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-pink-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-pink.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-slate-blue-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-slate-blue.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-white-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-white.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-yellow-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/hakuspace-yellow.json": {
+      "class": "ryoku-only"
+    },
     "data/settings/hakuspace-settings.json": {
       "class": "ryoku-only"
     },
@@ -220,6 +262,21 @@
       "class": "patched",
       "lines": 2,
       "upstream": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/RecordPage.qml"
+    },
+    "qml/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml": {
+      "class": "patched",
+      "lines": 58,
+      "upstream": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml"
+    },
+    "qml/hakuspace/components/actionmenu/pages/ThemeFontPage.qml": {
+      "class": "adapter"
+    },
+    "qml/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml": {
+      "class": "adapter"
+    },
+    "qml/hakuspace/components/actionmenu/pages/ThemePage.qml": {
+      "class": "identical",
+      "upstream": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemePage.qml"
     },
     "qml/hakuspace/components/actionmenu/qmldir": {
       "class": "identical",
@@ -445,8 +502,7 @@
       "upstream": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuBottomFlare.qml"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuContent.qml": {
-      "class": "patched",
-      "lines": 26,
+      "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuContent.qml"
     },
     "qml/hakuspace/components/hakumenu/HakuMenuGeometry.js": {
@@ -468,6 +524,11 @@
     "qml/hakuspace/components/hakumenu/HakuMenuTrigger.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuTrigger.qml"
+    },
+    "qml/hakuspace/components/hakumenu/ThemeList.qml": {
+      "class": "patched",
+      "lines": 1,
+      "upstream": "src/home/.config/quickshell/hakuspace/components/hakumenu/ThemeList.qml"
     },
     "qml/hakuspace/components/lock/InkDropletField.qml": {
       "class": "identical",
@@ -816,7 +877,7 @@
     },
     "qml/hakuspace/config/UiCatalog.js": {
       "class": "patched",
-      "lines": 15,
+      "lines": 25,
       "upstream": "src/home/.config/quickshell/hakuspace/config/UiCatalog.js"
     },
     "qml/hakuspace/config/qmldir": {
@@ -893,6 +954,9 @@
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/services/HAnimation.qml"
     },
+    "qml/hakuspace/services/HakuThemes.qml": {
+      "class": "adapter"
+    },
     "qml/hakuspace/services/Interaction.qml": {
       "class": "identical",
       "upstream": "src/home/.config/quickshell/hakuspace/services/Interaction.qml"
@@ -966,7 +1030,7 @@
     },
     "qml/hakuspace/services/UiState.qml": {
       "class": "patched",
-      "lines": 9,
+      "lines": 8,
       "upstream": "src/home/.config/quickshell/hakuspace/services/UiState.qml"
     },
     "qml/hakuspace/services/UserIdentity.qml": {
@@ -1000,15 +1064,15 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 402,
+  "patchedLines": 444,
   "revisions": {
     "hakuimaku/hakuspace": "1cc1afbb7ba2812cb84eac2f104396769de30f50"
   },
   "schema": 1,
   "summary": {
-    "adapter": 53,
-    "identical": 177,
-    "patched": 20,
-    "ryoku-only": 9
+    "adapter": 56,
+    "identical": 179,
+    "patched": 21,
+    "ryoku-only": 23
   }
 }

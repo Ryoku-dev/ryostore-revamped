@@ -23,6 +23,7 @@ singleton OxtaDesktop 1.0 OxtaDesktop.qml
 singleton OxtaRpc 1.0 OxtaRpc.qml
 singleton OxtaWallpapers 1.0 OxtaWallpapers.qml
 singleton PomodoroIpc 1.0 PomodoroIpc.qml
+singleton PresetsService 1.0 PresetsService.qml
 singleton PowerProfileClient 1.0 PowerProfileClient.qml
 singleton ScreenRecorder 1.0 ScreenRecorder.qml
 singleton Screenshot 1.0 Screenshot.qml

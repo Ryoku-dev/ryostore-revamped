@@ -64,6 +64,7 @@
         "Caelestia Light": "signature-light"
       },
       "components": {
+        "launcher": "caelestia-launcher",
         "recording": "caelestia-recording"
       }
     },

@@ -10,7 +10,12 @@ The previous catalogue paused downloads with the reason "Delisted due to issues 
 
 ## Parts on their own
 
-Applying the complete subshell applies the `caelestia-default` preset. Besides the Scene it selects the recording indicator, `caelestia-recording` (Caelestia Recorder Card): upstream's screen recorder card from the utilities drawer, standing in the bottom-right corner while a capture runs, with the REC pill, the recording time, pause and stop. It is the one Caelestia part offered on its own. Every other panel (OSD, notifications, session menu, sidebar, launcher) is a drawer of one frame window: it needs the frame's per-screen `ScreenState` and is drawn against the frame's shared background. The port's notification service also runs its own notification server instead of reading Ryoku's. These have to be repaired before a part can run outside the frame. `data/upstream/integration.json` maps the upstream module folders to their kinds, so the upstream bot lists them as component candidates.
+Applying the complete subshell applies the `caelestia-default` preset. Besides the Scene it selects two parts that are also offered on their own:
+
+- `caelestia-launcher` (Caelestia Launcher): upstream's launcher drawer on Ryoku's launcher route. With the whole Caelestia desktop it slides out of the frame, as upstream's launcher shortcut does. Chosen beside another desktop it slides out of the bottom edge of the screen in a window of its own, built when it opens and released after it closes. Its `>scheme` lists the Caelestia presets that are installed.
+- `caelestia-recording` (Caelestia Recorder Card): upstream's screen recorder card from the utilities drawer, standing in the bottom-right corner while a capture runs, with the REC pill, the recording time, pause and stop.
+
+Every other panel (OSD, notifications, session menu, sidebar) is a drawer of one frame window: it needs the frame's per-screen `ScreenState` and is drawn against the frame's shared background. The port's notification service also runs its own notification server instead of reading Ryoku's. These have to be repaired before a part can run outside the frame. `data/upstream/integration.json` maps the upstream module folders to their kinds, so the upstream bot lists them as component candidates.
 
 ## Open surfaces
 
@@ -24,9 +29,18 @@ qs ipc call shell openSurface '' session
 qs ipc call shell openSurface '' sidebar
 ```
 
-`launcher` opens Caelestia's upstream launcher. `settings` opens Nexus. The remaining routes open their upstream Caelestia surfaces.
+`launcher` is Ryoku's launcher route: it opens the selected launcher, which `caelestia-default` sets to `caelestia-launcher`. `settings` opens Ryoku's Settings (Super+,). The remaining routes open their upstream Caelestia surfaces. Two routes reach the frame directly, whichever launcher is selected:
+
+```text
+qs ipc call shell openSurface '' 'launcher#caelestia'
+qs ipc call shell openSurface '' 'settings#caelestia'
+```
+
+The first toggles the frame's launcher drawer, the second toggles Nexus.
 
 ## Settings
+
+Super+. (`ryoku-shell subshell-settings`) toggles Nexus, Caelestia's settings app: `[shell] settingsWindow` opens it where the bar's popouts open it, detached in the middle of the screen on its Appearance page, and Nexus's own button moves it into a window of its own. It comes with the full desktop, the item's only part that carries the frame.
 
 Nexus edits the generated upstream config model. Changes persist under:
 
@@ -43,7 +57,7 @@ Defaults are generated from the pinned plugin headers. Removing a stored key res
 - Lock and session controls use Ryoku's session services.
 - Keep Awake uses the shared `Flags.keepAwake` state.
 - Workspace and window actions use the neutral `Wm` facade.
-- Colours follow Ryoku's active `Theme` palette.
+- Colours follow Ryoku's active `Theme` palette. The launcher's `>scheme` lists the item's `caelestia-<scheme>` presets and applies one with `ryoku-shell shells apply caelestia <preset>`.
 
 See `PROVENANCE.txt` for excluded desktop-owner directories and deliberate native-plugin degradations.
 ## Protected upstream maintenance

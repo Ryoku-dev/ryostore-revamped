@@ -7,10 +7,17 @@ import Quickshell.Io
 import ".."
 import "../modules/common"
 import "../modules/common/functions"
+import shell.services as Ryoku
 
-// The named schemes the item ships, listed for its settings pages. Applying a
-// scheme is Ryoku's job: its colour-scheme library already carries these same
-// schemes, so every change opens Hub > Style instead of regenerating colours.
+// The named schemes the item ships, listed for its settings pages. Each scheme
+// is a pair of the item's store presets, end-4-pc-<id> (dark) and
+// end-4-pc-<id>-light, derived from the same files; choosing one runs
+// `ryoku-shell shells apply end-4-pc <preset>` in the current mode, which
+// changes the colours and light or dark across the desktop and keeps the
+// user's own look for "Restore my previous look". "Material" is the item's
+// default preset: Ryoku's own palette. Light and dark go through
+// scripts/colors/switchwall.sh, which keeps the applied scheme. Accents, adding
+// schemes and the schemes folder are Ryoku's palette, in Hub > Style.
 Singleton {
     id: root
 
@@ -21,7 +28,14 @@ Singleton {
     property var schemes: ({})
     readonly property var schemeIds: Object.keys(root.schemes)
 
-    readonly property string current: Config.options?.appearance?.palette?.namedScheme ?? ""
+    // The scheme of the end-4-pc preset Ryoku applied last (its shells index's
+    // lookApplied); "" (Material) when none of this item's schemes is applied.
+    readonly property string current: {
+        const applied = Ryoku.Shells.index ? Ryoku.Shells.index.lookApplied : null
+        if (!applied || applied.item !== "end-4-pc") return ""
+        const id = String(applied.preset ?? "").replace(/^end-4-pc-/, "").replace(/-light$/, "")
+        return id in root.schemes ? id : ""
+    }
     readonly property var currentData: root.schemes[root.current] ?? null
 
     function schemeOptions() {
@@ -69,7 +83,11 @@ Singleton {
     }
 
     function setScheme(id, closeSettings = true) {
-        root.openStyle()
+        if (id !== "" && !(id in root.schemes)) return
+        const preset = id === "" ? "end-4-pc-default"
+            : `end-4-pc-${id}${Appearance.m3colors.darkmode ? "" : "-light"}`
+        if (closeSettings) GlobalStates.settingsOpen = false
+        Quickshell.execDetached(["ryoku-shell", "shells", "apply", "end-4-pc", preset])
     }
 
     function setAccent(slot, name, closeSettings = true) {

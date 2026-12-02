@@ -1574,31 +1574,31 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "18c7b2ec55c160df5fdec69f2db59f6a0127e6a6234e3ec913a249123c4fae86",
-      "size": 83081,
+      "sha256": "571edc94e2eaabd6bc4853c4e2540f2ea6b58358a167ec133e74e2fa442fc586",
+      "size": 91150,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "4730a694195e9c80833396c08cbebc24e1709200040ada192cc29db2ef65e108",
-      "size": 38622,
+      "sha256": "836d851ad7a809d07fb0ed1f7cf7669cf225cefec00b5691aef61791a9f8519d",
+      "size": 38205,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3d4b5061391f3ea4ecc167550ee0019b98513cf719afe92804af7d477ce5c068",
-      "size": 186415,
+      "sha256": "b694917e558ca55fecdc6a72b889e8831e241a0d66df397391bec363e3a891bd",
+      "size": 188215,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "214ef07ba38e266db6107bbacb2a4cf89e75524e5cfe1c527c1940c7b644db32",
+      "sha256": "b48e76eeb087436ce97c8def744dd3e58f74205ce1bb84b4365711ced9a7036d",
       "size": 6528,
       "source": "item.toml"
     },
@@ -4339,12 +4339,52 @@
       "source": "qml/guide/qmldir"
     },
     {
+      "destination": "qml/guide/theme/ThemeCatalog.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "83f9da17826d593f17e1ff3a15cb1822b1eb195c80eadaeb33cfe28554e81cf5",
+      "size": 17992,
+      "source": "qml/guide/theme/ThemeCatalog.js"
+    },
+    {
+      "destination": "qml/guide/theme/ThemePresetDelegate.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "05c5b9eaede28e7443c9b62d2c3ad9981c5f39302fc5c9e694f24a2469e7e4f8",
+      "size": 1357,
+      "source": "qml/guide/theme/ThemePresetDelegate.qml"
+    },
+    {
+      "destination": "qml/guide/theme/ThemePresetTile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1de2c23b46ab8689af4a3578744cf88ddb53dbf48a45516206645691538e723e",
+      "size": 6688,
+      "source": "qml/guide/theme/ThemePresetTile.qml"
+    },
+    {
+      "destination": "qml/guide/theme/ThemePresetsSection.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d4a80348c5c3281de4992c0b4ee466cb7979dd5a1cfb5cd263540c9b0b789301",
+      "size": 3069,
+      "source": "qml/guide/theme/ThemePresetsSection.qml"
+    },
+    {
       "destination": "qml/guide/theme/ThemeTab.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "21cacb8a896d5cdbea6173689cb124d8648d15029cd7fc8c13c12123eaf3c3a3",
-      "size": 796,
+      "sha256": "56b2e3235653777e317ae16bdf64597536b13a6c9bc66ab157a49b45cabed1d3",
+      "size": 1719,
       "source": "qml/guide/theme/ThemeTab.qml"
+    },
+    {
+      "destination": "qml/guide/theme/ThemeTabState.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "49d6585f15f8136a8d6095023ddbb8ff8d5ed754f68e21eb1666b4a293aa68da",
+      "size": 3377,
+      "source": "qml/guide/theme/ThemeTabState.qml"
     },
     {
       "destination": "qml/guide/wellbeing/DigitalWellbeingTab.qml",
@@ -5614,8 +5654,8 @@
       "destination": "qml/singletons/theme/ThemeBackend.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "61bd514d01c2b2e370c93d03f3bf678e5bbe77300f94abf941cba6136a67084a",
-      "size": 5435,
+      "sha256": "89dbdc2205062205621f30f6ced50853fc323b2b69d660b43ec4bce78afd4034",
+      "size": 5753,
       "source": "qml/singletons/theme/ThemeBackend.qml"
     },
     {
@@ -6278,7 +6318,7 @@
   "id": "python",
   "parts": {
     "bar": {
-      "bytes": 9215870,
+      "bytes": 9249594,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -6398,7 +6438,12 @@
         "qml/guide/notifications/SoundPicker.qml",
         "qml/guide/notifications/qmldir",
         "qml/guide/qmldir",
+        "qml/guide/theme/ThemeCatalog.js",
+        "qml/guide/theme/ThemePresetDelegate.qml",
+        "qml/guide/theme/ThemePresetTile.qml",
+        "qml/guide/theme/ThemePresetsSection.qml",
         "qml/guide/theme/ThemeTab.qml",
+        "qml/guide/theme/ThemeTabState.qml",
         "qml/guide/wellbeing/DigitalWellbeingTab.qml",
         "qml/guide/wellbeing/WellbeingAppPicker.qml",
         "qml/guide/wellbeing/WellbeingBottomPanel.qml",
@@ -7166,7 +7211,7 @@
       ]
     },
     "desktop": {
-      "bytes": 27113425,
+      "bytes": 27156601,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",
@@ -7646,7 +7691,12 @@
         "qml/guide/notifications/SoundPicker.qml",
         "qml/guide/notifications/qmldir",
         "qml/guide/qmldir",
+        "qml/guide/theme/ThemeCatalog.js",
+        "qml/guide/theme/ThemePresetDelegate.qml",
+        "qml/guide/theme/ThemePresetTile.qml",
+        "qml/guide/theme/ThemePresetsSection.qml",
         "qml/guide/theme/ThemeTab.qml",
+        "qml/guide/theme/ThemeTabState.qml",
         "qml/guide/wellbeing/DigitalWellbeingTab.qml",
         "qml/guide/wellbeing/WellbeingAppPicker.qml",
         "qml/guide/wellbeing/WellbeingBottomPanel.qml",
@@ -7890,7 +7940,7 @@
       ]
     },
     "desktopWidgets/python": {
-      "bytes": 9381994,
+      "bytes": 9415718,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -8032,7 +8082,12 @@
         "qml/guide/notifications/SoundPicker.qml",
         "qml/guide/notifications/qmldir",
         "qml/guide/qmldir",
+        "qml/guide/theme/ThemeCatalog.js",
+        "qml/guide/theme/ThemePresetDelegate.qml",
+        "qml/guide/theme/ThemePresetTile.qml",
+        "qml/guide/theme/ThemePresetsSection.qml",
         "qml/guide/theme/ThemeTab.qml",
+        "qml/guide/theme/ThemeTabState.qml",
         "qml/guide/wellbeing/DigitalWellbeingTab.qml",
         "qml/guide/wellbeing/WellbeingAppPicker.qml",
         "qml/guide/wellbeing/WellbeingBottomPanel.qml",
@@ -8219,7 +8274,7 @@
       ]
     },
     "dock/python": {
-      "bytes": 9043114,
+      "bytes": 9076838,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -8333,7 +8388,12 @@
         "qml/guide/notifications/SoundPicker.qml",
         "qml/guide/notifications/qmldir",
         "qml/guide/qmldir",
+        "qml/guide/theme/ThemeCatalog.js",
+        "qml/guide/theme/ThemePresetDelegate.qml",
+        "qml/guide/theme/ThemePresetTile.qml",
+        "qml/guide/theme/ThemePresetsSection.qml",
         "qml/guide/theme/ThemeTab.qml",
+        "qml/guide/theme/ThemeTabState.qml",
         "qml/guide/wellbeing/DigitalWellbeingTab.qml",
         "qml/guide/wellbeing/WellbeingAppPicker.qml",
         "qml/guide/wellbeing/WellbeingBottomPanel.qml",
@@ -8465,7 +8525,7 @@
       ]
     },
     "launcher/python": {
-      "bytes": 9133976,
+      "bytes": 9167700,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -8581,7 +8641,12 @@
         "qml/guide/notifications/SoundPicker.qml",
         "qml/guide/notifications/qmldir",
         "qml/guide/qmldir",
+        "qml/guide/theme/ThemeCatalog.js",
+        "qml/guide/theme/ThemePresetDelegate.qml",
+        "qml/guide/theme/ThemePresetTile.qml",
+        "qml/guide/theme/ThemePresetsSection.qml",
         "qml/guide/theme/ThemeTab.qml",
+        "qml/guide/theme/ThemeTabState.qml",
         "qml/guide/wellbeing/DigitalWellbeingTab.qml",
         "qml/guide/wellbeing/WellbeingAppPicker.qml",
         "qml/guide/wellbeing/WellbeingBottomPanel.qml",
@@ -8717,7 +8782,7 @@
       ]
     },
     "notification/python-notifications": {
-      "bytes": 9046191,
+      "bytes": 9079915,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -8832,7 +8897,12 @@
         "qml/guide/notifications/SoundPicker.qml",
         "qml/guide/notifications/qmldir",
         "qml/guide/qmldir",
+        "qml/guide/theme/ThemeCatalog.js",
+        "qml/guide/theme/ThemePresetDelegate.qml",
+        "qml/guide/theme/ThemePresetTile.qml",
+        "qml/guide/theme/ThemePresetsSection.qml",
         "qml/guide/theme/ThemeTab.qml",
+        "qml/guide/theme/ThemeTabState.qml",
         "qml/guide/wellbeing/DigitalWellbeingTab.qml",
         "qml/guide/wellbeing/WellbeingAppPicker.qml",
         "qml/guide/wellbeing/WellbeingBottomPanel.qml",
@@ -8964,7 +9034,7 @@
       ]
     },
     "osd/python-osd": {
-      "bytes": 9045216,
+      "bytes": 9078940,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -9079,7 +9149,12 @@
         "qml/guide/notifications/SoundPicker.qml",
         "qml/guide/notifications/qmldir",
         "qml/guide/qmldir",
+        "qml/guide/theme/ThemeCatalog.js",
+        "qml/guide/theme/ThemePresetDelegate.qml",
+        "qml/guide/theme/ThemePresetTile.qml",
+        "qml/guide/theme/ThemePresetsSection.qml",
         "qml/guide/theme/ThemeTab.qml",
+        "qml/guide/theme/ThemeTabState.qml",
         "qml/guide/wellbeing/DigitalWellbeingTab.qml",
         "qml/guide/wellbeing/WellbeingAppPicker.qml",
         "qml/guide/wellbeing/WellbeingBottomPanel.qml",
@@ -9211,7 +9286,7 @@
       ]
     },
     "polkit/python-polkit": {
-      "bytes": 9051201,
+      "bytes": 9084925,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -9326,7 +9401,12 @@
         "qml/guide/notifications/SoundPicker.qml",
         "qml/guide/notifications/qmldir",
         "qml/guide/qmldir",
+        "qml/guide/theme/ThemeCatalog.js",
+        "qml/guide/theme/ThemePresetDelegate.qml",
+        "qml/guide/theme/ThemePresetTile.qml",
+        "qml/guide/theme/ThemePresetsSection.qml",
         "qml/guide/theme/ThemeTab.qml",
+        "qml/guide/theme/ThemeTabState.qml",
         "qml/guide/wellbeing/DigitalWellbeingTab.qml",
         "qml/guide/wellbeing/WellbeingAppPicker.qml",
         "qml/guide/wellbeing/WellbeingBottomPanel.qml",
@@ -10030,7 +10110,7 @@
       ]
     },
     "sidebar/python-syspanel": {
-      "bytes": 9044795,
+      "bytes": 9078519,
       "files": [
         "qml/agents/AgentCard.qml",
         "qml/agents/AgentMark.qml",
@@ -10145,7 +10225,12 @@
         "qml/guide/notifications/SoundPicker.qml",
         "qml/guide/notifications/qmldir",
         "qml/guide/qmldir",
+        "qml/guide/theme/ThemeCatalog.js",
+        "qml/guide/theme/ThemePresetDelegate.qml",
+        "qml/guide/theme/ThemePresetTile.qml",
+        "qml/guide/theme/ThemePresetsSection.qml",
         "qml/guide/theme/ThemeTab.qml",
+        "qml/guide/theme/ThemeTabState.qml",
         "qml/guide/wellbeing/DigitalWellbeingTab.qml",
         "qml/guide/wellbeing/WellbeingAppPicker.qml",
         "qml/guide/wellbeing/WellbeingBottomPanel.qml",
@@ -14733,5 +14818,5 @@
       "polkit"
     ]
   },
-  "version": "1.3.1"
+  "version": "1.3.2"
 }

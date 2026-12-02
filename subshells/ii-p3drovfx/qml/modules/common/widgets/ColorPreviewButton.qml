@@ -6,6 +6,7 @@ import "../../../services"
 import ".."
 import "."
 import "../functions"
+import "../../../ryoku"
 
 RippleButton {
     id: root
@@ -78,7 +79,7 @@ RippleButton {
     property bool widgetSchemeToggled: false
     readonly property bool toggled: isWidgetScheme
         ? widgetSchemeToggled
-        : Config.options.appearance.palette.type === colorScheme
+        : builtInTheme ? RyokuPresets.appliedTheme(colorScheme) : RyokuPresets.applied === null && Config.options.appearance.palette.type === colorScheme
     property bool expressiveSelection: false
     readonly property bool sharpMode: Config.options.appearance.sharpMode
 
@@ -122,13 +123,12 @@ RippleButton {
         if (isWidgetScheme)
             return;
 
-        Config.options.appearance.palette.type = colorScheme;
-
         if (customTheme) {
-            root.applyPresetFile(customThemeFilePath);
+            RyokuPresets.openFromEditMode("style");
         } else if (builtInTheme) {
-            root.applyPresetFile(builtInThemeFilePath);
+            RyokuPresets.applyTheme(colorScheme);
         } else {
+            Config.options.appearance.palette.type = colorScheme;
             Config.options.appearance.palette.accentColor = "";
             Config.saveOptionsNow();
             // Pass the scheme on the command line: the script otherwise reads it

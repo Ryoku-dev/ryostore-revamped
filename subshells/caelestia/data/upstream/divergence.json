@@ -1,6 +1,165 @@
 {
   "files": {
+    "data/colorschemes/caelestia-catppuccin-frappe.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-catppuccin-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-catppuccin-macchiato.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-catppuccin-mocha.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-darkgreen-hard.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-darkgreen.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-everblush.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-everforest-hard.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-everforest-soft.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-gruvbox-hard.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-gruvbox-soft.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-oldworld.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-onedark.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-rosepine-dawn.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-rosepine-moon.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-rosepine.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-shadotheme.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-signature.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-solarized.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/caelestia-tokyonight.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-catppuccin-frappe.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-catppuccin-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-catppuccin-macchiato.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-catppuccin-mocha.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-darkgreen-hard.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-darkgreen.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/caelestia-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-everblush.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-everforest-hard.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-everforest-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-everforest-soft.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-gruvbox-hard-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-gruvbox-hard.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-gruvbox-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-gruvbox-soft-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-gruvbox-soft.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-oldworld.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-onedark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-rosepine-dawn.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-rosepine-moon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-rosepine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-shadotheme.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-signature-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-signature.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-solarized.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/caelestia-tokyonight.json": {
       "class": "ryoku-only"
     },
     "data/source/schemes/caelestia/default/dark.txt": {
@@ -353,6 +512,12 @@
     },
     "qml/components/images/qmldir": {
       "class": "adapter"
+    },
+    "qml/components/launcher/caelestia-launcher/Main.qml": {
+      "class": "ryoku-only"
+    },
+    "qml/components/launcher/caelestia-launcher/component.toml": {
+      "class": "ryoku-only"
     },
     "qml/components/misc/CustomShortcut.qml": {
       "class": "patched",
@@ -830,7 +995,7 @@
     },
     "qml/modules/launcher/services/Schemes.qml": {
       "class": "patched",
-      "lines": 43,
+      "lines": 78,
       "upstream": "modules/launcher/services/Schemes.qml"
     },
     "qml/modules/launcher/services/qmldir": {
@@ -1572,6 +1737,9 @@
     "qml/services/qmldir": {
       "class": "adapter"
     },
+    "qml/settings/Main.qml": {
+      "class": "ryoku-only"
+    },
     "qml/utils/Icons.qml": {
       "class": "transformed-only",
       "upstream": "utils/Icons.qml"
@@ -1616,7 +1784,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1391,
+  "patchedLines": 1426,
   "revisions": {
     "caelestia-dots/cli": "5c2e942ba56c6d894dcc8b6ce8c675309b268a81",
     "caelestia-dots/shell": "b51fdb35ca7a14ac5a49e0d94fc5de2d79756aed"
@@ -1626,7 +1794,7 @@
     "adapter": 132,
     "identical": 44,
     "patched": 78,
-    "ryoku-only": 8,
+    "ryoku-only": 64,
     "transformed-only": 157
   }
 }

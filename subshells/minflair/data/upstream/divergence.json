@@ -10,7 +10,13 @@
     "data/colorschemes/minflair-default.json": {
       "class": "ryoku-only"
     },
+    "data/presets/minflair-dark.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/minflair-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/minflair-light.json": {
       "class": "ryoku-only"
     },
     "data/settings/minflair-settings.json": {
@@ -822,7 +828,7 @@
     },
     "qml/Modules/Settings/PersonalizationSettings/PersonalizationSettings.qml": {
       "class": "patched",
-      "lines": 103,
+      "lines": 102,
       "upstream": "config/quickshell/Modules/Settings/PersonalizationSettings/PersonalizationSettings.qml"
     },
     "qml/Modules/Settings/PersonalizationSettings/qmldir": {
@@ -1438,7 +1444,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 997,
+  "patchedLines": 996,
   "revisions": {
     "t4lentles5/minflair": "0410b148eb8dc314ae428e2906251966839e0fb9"
   },
@@ -1447,7 +1453,7 @@
     "adapter": 74,
     "identical": 115,
     "patched": 29,
-    "ryoku-only": 27,
+    "ryoku-only": 29,
     "transformed-only": 131
   }
 }

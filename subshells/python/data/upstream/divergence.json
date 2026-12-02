@@ -282,7 +282,289 @@
     "data/colorschemes/python-zircon.json": {
       "class": "ryoku-only"
     },
+    "data/presets/python-alexandrite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-amber.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-amethyst.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-ametrine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-andromeda.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-aquamarine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-aventurine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-ayu-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-ayu-mirage.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-benitoite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-beryl.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-bloodstone.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-bronze.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-carbonfox.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-carnelian.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-charoite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-chrysocolla.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-citrine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-cobalt2.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-copper.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-coral.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-cyberpunk.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/python-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-duskfox.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-emerald.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-espresso.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-flexoki-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-flexoki-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-frappe.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-garnet.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-github-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-github-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-heliodor.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-hematite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-horizon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-iolite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-jade.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-jasper.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-kanagawa-dragon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-kanagawa.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-kunzite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-lapis.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-larimar.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-macchiato.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-malachite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-mariana.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-material-darker.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-material-ocean.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-mocha.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-monokai.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-moonstone.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-morganite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-night-owl.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-obsidian.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-one-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-onyx.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-opal.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-palenight.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-panda.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-papercolor-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-pearl.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-peridot.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-platinum.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-poimandres.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-pyrite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-quartz.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-rhodochrosite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-rhodonite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-rose-pine-dawn.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-rose-pine-moon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-rose-pine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-ruby.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-sapphire.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-shades-of-purple.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-solarized.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-sphene.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-spinel.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-sugilite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-sunburst.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-sunstone.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-synthwave-84.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-tanzanite.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-titanium.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-tokyo-storm.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-tokyo.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-topaz.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-tourmaline.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-turquoise.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-vesper.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/python-zircon.json": {
       "class": "ryoku-only"
     },
     "qml/Scene.qml": {
@@ -1669,10 +1951,31 @@
     "qml/guide/qmldir": {
       "class": "adapter"
     },
+    "qml/guide/theme/ThemeCatalog.js": {
+      "class": "ryoku-only"
+    },
+    "qml/guide/theme/ThemePresetDelegate.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/guide/theme/ThemePresetDelegate.qml"
+    },
+    "qml/guide/theme/ThemePresetTile.qml": {
+      "class": "identical",
+      "upstream": "src/quickshell/guide/theme/ThemePresetTile.qml"
+    },
+    "qml/guide/theme/ThemePresetsSection.qml": {
+      "class": "patched",
+      "lines": 25,
+      "upstream": "src/quickshell/guide/theme/ThemePresetsSection.qml"
+    },
     "qml/guide/theme/ThemeTab.qml": {
       "class": "patched",
-      "lines": 71,
+      "lines": 46,
       "upstream": "src/quickshell/guide/theme/ThemeTab.qml"
+    },
+    "qml/guide/theme/ThemeTabState.qml": {
+      "class": "patched",
+      "lines": 668,
+      "upstream": "src/quickshell/guide/theme/ThemeTabState.qml"
     },
     "qml/guide/wellbeing/DigitalWellbeingTab.qml": {
       "class": "identical",
@@ -2572,7 +2875,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 12409,
+  "patchedLines": 13077,
   "revisions": {
     "ilyamiro/serpantinum": "361968924cd7c954affbd00e6dc30340c6c4cb80"
   },
@@ -2580,8 +2883,8 @@
   "summary": {
     "adapter": 98,
     "dropped": 1,
-    "identical": 220,
-    "patched": 200,
-    "ryoku-only": 131
+    "identical": 222,
+    "patched": 202,
+    "ryoku-only": 226
   }
 }

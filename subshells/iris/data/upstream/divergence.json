@@ -159,7 +159,229 @@
     "data/colorschemes/iris-zenburn.json": {
       "class": "ryoku-only"
     },
+    "data/presets/iris-adaptive.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-afterglow.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-angel-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-angel.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-aurora.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-ayu.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-catppuccin-frappe.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-catppuccin-latte.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-catppuccin-macchiato.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-catppuccin-mocha.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-cobalt2.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-crush-charm.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-cursor.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-daybreak.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/iris-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-faded-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-fields-of-the-shire-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-fields-of-the-shire.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-film-burn.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-flexoki.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-frost.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-github-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-grain-orb.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-gruvbox-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-gruvbox-material.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-horizon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-inir.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-ink.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-kanagawa-dragon.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-kanagawa.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-liquid-glass.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-lucent-orng.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-lume.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-magical-girl.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-material-black.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-material-ocean.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-matrix.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-meadow.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-mercury.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-monokai-pro.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-monokai.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-monolith.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-neo-tokyo.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-nightowl.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-obsidian.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-one-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-orng.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-osaka-jade.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-palenight.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-polaroid.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-regalia-ivory.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-regalia.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-rose-pine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-sakura-look.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-sakura.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-samurai.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-shima.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-signal.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-solarized-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-spirit-forest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-synthwave84.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-terminal.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-tokyo-night.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-twilight.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-unit-01.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-vercel.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-vesper.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-vitesse-dark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-vitesse-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-y2k.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-zen-garden.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/iris-zenburn.json": {
       "class": "ryoku-only"
     },
     "data/runtime/runtime-files.txt": {
@@ -1667,7 +1889,7 @@
     },
     "qml/inir/modules/background/Background.qml": {
       "class": "patched",
-      "lines": 1880,
+      "lines": null,
       "upstream": "modules/background/Background.qml"
     },
     "qml/inir/modules/background/desktopItems/qmldir": {
@@ -1678,27 +1900,27 @@
     },
     "qml/inir/modules/background/widgets/AbstractBackgroundWidget.qml": {
       "class": "patched",
-      "lines": 296,
+      "lines": null,
       "upstream": "modules/background/widgets/AbstractBackgroundWidget.qml"
     },
     "qml/inir/modules/background/widgets/CustomImageWidget.qml": {
       "class": "patched",
-      "lines": 125,
+      "lines": null,
       "upstream": "modules/background/widgets/CustomImageWidget.qml"
     },
     "qml/inir/modules/background/widgets/DesktopEditToolbar.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": null,
       "upstream": "modules/background/widgets/DesktopEditToolbar.qml"
     },
     "qml/inir/modules/background/widgets/DesktopWidgetDesign.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/background/widgets/DesktopWidgetDesign.qml"
     },
     "qml/inir/modules/background/widgets/DesktopWidgetIdentity.qml": {
       "class": "patched",
-      "lines": 6,
+      "lines": null,
       "upstream": "modules/background/widgets/DesktopWidgetIdentity.qml"
     },
     "qml/inir/modules/background/widgets/DesktopWidgetShapes.qml": {
@@ -1707,12 +1929,12 @@
     },
     "qml/inir/modules/background/widgets/EditorialWidget.qml": {
       "class": "patched",
-      "lines": 9,
+      "lines": null,
       "upstream": "modules/background/widgets/EditorialWidget.qml"
     },
     "qml/inir/modules/background/widgets/ManifestPopover.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/background/widgets/ManifestPopover.qml"
     },
     "qml/inir/modules/background/widgets/OrganicEdgeConfig.js": {
@@ -1729,7 +1951,7 @@
     },
     "qml/inir/modules/background/widgets/WidgetEditAction.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": null,
       "upstream": "modules/background/widgets/WidgetEditAction.qml"
     },
     "qml/inir/modules/background/widgets/WidgetIdentityMark.qml": {
@@ -1746,7 +1968,7 @@
     },
     "qml/inir/modules/background/widgets/WidgetManagerPanel.qml": {
       "class": "patched",
-      "lines": 124,
+      "lines": null,
       "upstream": "modules/background/widgets/WidgetManagerPanel.qml"
     },
     "qml/inir/modules/background/widgets/WidgetPlacementControls.qml": {
@@ -1755,7 +1977,7 @@
     },
     "qml/inir/modules/background/widgets/WidgetQuickChoice.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/background/widgets/WidgetQuickChoice.qml"
     },
     "qml/inir/modules/background/widgets/WidgetQuickChoices.qml": {
@@ -1768,7 +1990,7 @@
     },
     "qml/inir/modules/background/widgets/WidgetQuickSection.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/background/widgets/WidgetQuickSection.qml"
     },
     "qml/inir/modules/background/widgets/WidgetQuickSlider.qml": {
@@ -1777,22 +1999,22 @@
     },
     "qml/inir/modules/background/widgets/WidgetQuickToggle.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/background/widgets/WidgetQuickToggle.qml"
     },
     "qml/inir/modules/background/widgets/WidgetShapePicker.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/background/widgets/WidgetShapePicker.qml"
     },
     "qml/inir/modules/background/widgets/WidgetSurface.qml": {
       "class": "patched",
-      "lines": 33,
+      "lines": null,
       "upstream": "modules/background/widgets/WidgetSurface.qml"
     },
     "qml/inir/modules/background/widgets/battery/BatteryWidget.qml": {
       "class": "patched",
-      "lines": 586,
+      "lines": null,
       "upstream": "modules/background/widgets/battery/BatteryWidget.qml"
     },
     "qml/inir/modules/background/widgets/battery/qmldir": {
@@ -1800,12 +2022,12 @@
     },
     "qml/inir/modules/background/widgets/calendar/CalendarUpcomingWidget.qml": {
       "class": "patched",
-      "lines": 383,
+      "lines": null,
       "upstream": "modules/background/widgets/calendar/CalendarUpcomingWidget.qml"
     },
     "qml/inir/modules/background/widgets/calendar/MonthCalendarWidget.qml": {
       "class": "patched",
-      "lines": 333,
+      "lines": null,
       "upstream": "modules/background/widgets/calendar/MonthCalendarWidget.qml"
     },
     "qml/inir/modules/background/widgets/calendar/qmldir": {
@@ -1813,17 +2035,17 @@
     },
     "qml/inir/modules/background/widgets/clock/AndroidStackedClock.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/background/widgets/clock/AndroidStackedClock.qml"
     },
     "qml/inir/modules/background/widgets/clock/ClockWidget.qml": {
       "class": "patched",
-      "lines": 43,
+      "lines": null,
       "upstream": "modules/background/widgets/clock/ClockWidget.qml"
     },
     "qml/inir/modules/background/widgets/clock/CookieClock.qml": {
       "class": "patched",
-      "lines": 1,
+      "lines": null,
       "upstream": "modules/background/widgets/clock/CookieClock.qml"
     },
     "qml/inir/modules/background/widgets/clock/CookieQuote.qml": {
@@ -1844,7 +2066,7 @@
     },
     "qml/inir/modules/background/widgets/clock/PixelClock.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/background/widgets/clock/PixelClock.qml"
     },
     "qml/inir/modules/background/widgets/clock/SecondHand.qml": {
@@ -1869,7 +2091,7 @@
     },
     "qml/inir/modules/background/widgets/clock/dateIndicator/RotatingDate.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/background/widgets/clock/dateIndicator/RotatingDate.qml"
     },
     "qml/inir/modules/background/widgets/clock/dateIndicator/qmldir": {
@@ -1899,12 +2121,12 @@
     },
     "qml/inir/modules/background/widgets/controls/ControlsInstrument.qml": {
       "class": "patched",
-      "lines": 6,
+      "lines": null,
       "upstream": "modules/background/widgets/controls/ControlsInstrument.qml"
     },
     "qml/inir/modules/background/widgets/controls/ControlsWidget.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/background/widgets/controls/ControlsWidget.qml"
     },
     "qml/inir/modules/background/widgets/controls/qmldir": {
@@ -1912,7 +2134,7 @@
     },
     "qml/inir/modules/background/widgets/dateBadge/DateBadgeWidget.qml": {
       "class": "patched",
-      "lines": 486,
+      "lines": null,
       "upstream": "modules/background/widgets/dateBadge/DateBadgeWidget.qml"
     },
     "qml/inir/modules/background/widgets/dateBadge/qmldir": {
@@ -1927,7 +2149,7 @@
     },
     "qml/inir/modules/background/widgets/imageConverter/ImageConverterWidget.qml": {
       "class": "patched",
-      "lines": 13,
+      "lines": null,
       "upstream": "modules/background/widgets/imageConverter/ImageConverterWidget.qml"
     },
     "qml/inir/modules/background/widgets/imageConverter/qmldir": {
@@ -1947,7 +2169,7 @@
     },
     "qml/inir/modules/background/widgets/instrument/InstrumentRing.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": null,
       "upstream": "modules/background/widgets/instrument/InstrumentRing.qml"
     },
     "qml/inir/modules/background/widgets/instrument/InstrumentScale.qml": {
@@ -1963,7 +2185,7 @@
     },
     "qml/inir/modules/background/widgets/japaneseTypography/JapaneseTypographyWidget.qml": {
       "class": "patched",
-      "lines": 26,
+      "lines": null,
       "upstream": "modules/background/widgets/japaneseTypography/JapaneseTypographyWidget.qml"
     },
     "qml/inir/modules/background/widgets/japaneseTypography/VerticalJapaneseText.qml": {
@@ -1975,12 +2197,12 @@
     },
     "qml/inir/modules/background/widgets/mediaControls/InstrumentPlayer.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "modules/background/widgets/mediaControls/InstrumentPlayer.qml"
     },
     "qml/inir/modules/background/widgets/mediaControls/MediaControlsWidget.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": null,
       "upstream": "modules/background/widgets/mediaControls/MediaControlsWidget.qml"
     },
     "qml/inir/modules/background/widgets/mediaControls/qmldir": {
@@ -1988,7 +2210,7 @@
     },
     "qml/inir/modules/background/widgets/newsTicker/NewsTickerWidget.qml": {
       "class": "patched",
-      "lines": 48,
+      "lines": null,
       "upstream": "modules/background/widgets/newsTicker/NewsTickerWidget.qml"
     },
     "qml/inir/modules/background/widgets/newsTicker/qmldir": {
@@ -1996,7 +2218,7 @@
     },
     "qml/inir/modules/background/widgets/notes/NotesWidget.qml": {
       "class": "patched",
-      "lines": 48,
+      "lines": null,
       "upstream": "modules/background/widgets/notes/NotesWidget.qml"
     },
     "qml/inir/modules/background/widgets/notes/qmldir": {
@@ -2011,7 +2233,7 @@
     },
     "qml/inir/modules/background/widgets/screenTime/ScreenTimeWidget.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/background/widgets/screenTime/ScreenTimeWidget.qml"
     },
     "qml/inir/modules/background/widgets/screenTime/qmldir": {
@@ -2026,7 +2248,7 @@
     },
     "qml/inir/modules/background/widgets/systemMonitor/SystemMonitorWidget.qml": {
       "class": "patched",
-      "lines": 1171,
+      "lines": null,
       "upstream": "modules/background/widgets/systemMonitor/SystemMonitorWidget.qml"
     },
     "qml/inir/modules/background/widgets/systemMonitor/qmldir": {
@@ -2034,7 +2256,7 @@
     },
     "qml/inir/modules/background/widgets/timers/TimerWidget.qml": {
       "class": "patched",
-      "lines": 179,
+      "lines": null,
       "upstream": "modules/background/widgets/timers/TimerWidget.qml"
     },
     "qml/inir/modules/background/widgets/timers/qmldir": {
@@ -2042,7 +2264,7 @@
     },
     "qml/inir/modules/background/widgets/todo/TodoWidget.qml": {
       "class": "patched",
-      "lines": 46,
+      "lines": null,
       "upstream": "modules/background/widgets/todo/TodoWidget.qml"
     },
     "qml/inir/modules/background/widgets/todo/qmldir": {
@@ -2050,7 +2272,7 @@
     },
     "qml/inir/modules/background/widgets/uptime/UptimeWidget.qml": {
       "class": "patched",
-      "lines": 295,
+      "lines": null,
       "upstream": "modules/background/widgets/uptime/UptimeWidget.qml"
     },
     "qml/inir/modules/background/widgets/uptime/qmldir": {
@@ -2058,7 +2280,7 @@
     },
     "qml/inir/modules/background/widgets/userCard/UserCardWidget.qml": {
       "class": "patched",
-      "lines": 101,
+      "lines": null,
       "upstream": "modules/background/widgets/userCard/UserCardWidget.qml"
     },
     "qml/inir/modules/background/widgets/userCard/qmldir": {
@@ -2066,7 +2288,7 @@
     },
     "qml/inir/modules/background/widgets/visualizer/VisualizerWidget.qml": {
       "class": "patched",
-      "lines": 20,
+      "lines": null,
       "upstream": "modules/background/widgets/visualizer/VisualizerWidget.qml"
     },
     "qml/inir/modules/background/widgets/visualizer/qmldir": {
@@ -2074,7 +2296,7 @@
     },
     "qml/inir/modules/background/widgets/weather/WeatherWidget.qml": {
       "class": "patched",
-      "lines": 854,
+      "lines": null,
       "upstream": "modules/background/widgets/weather/WeatherWidget.qml"
     },
     "qml/inir/modules/background/widgets/weather/qmldir": {
@@ -2082,7 +2304,7 @@
     },
     "qml/inir/modules/background/widgets/worldClock/WorldClockWidget.qml": {
       "class": "patched",
-      "lines": 946,
+      "lines": null,
       "upstream": "modules/background/widgets/worldClock/WorldClockWidget.qml"
     },
     "qml/inir/modules/background/widgets/worldClock/qmldir": {
@@ -2090,7 +2312,7 @@
     },
     "qml/inir/modules/cheatsheet/Cheatsheet.qml": {
       "class": "patched",
-      "lines": 386,
+      "lines": null,
       "upstream": "modules/cheatsheet/Cheatsheet.qml"
     },
     "qml/inir/modules/cheatsheet/CheatsheetElementLegend.qml": {
@@ -2099,17 +2321,17 @@
     },
     "qml/inir/modules/cheatsheet/CheatsheetKeybindRow.qml": {
       "class": "patched",
-      "lines": 192,
+      "lines": null,
       "upstream": "modules/cheatsheet/CheatsheetKeybindRow.qml"
     },
     "qml/inir/modules/cheatsheet/CheatsheetKeybinds.qml": {
       "class": "patched",
-      "lines": 403,
+      "lines": null,
       "upstream": "modules/cheatsheet/CheatsheetKeybinds.qml"
     },
     "qml/inir/modules/cheatsheet/CheatsheetNoResults.qml": {
       "class": "patched",
-      "lines": 31,
+      "lines": null,
       "upstream": "modules/cheatsheet/CheatsheetNoResults.qml"
     },
     "qml/inir/modules/cheatsheet/CheatsheetPeriodicTable.qml": {
@@ -2133,7 +2355,7 @@
     },
     "qml/inir/modules/closeConfirm/CloseConfirm.qml": {
       "class": "patched",
-      "lines": 123,
+      "lines": null,
       "upstream": "modules/closeConfirm/CloseConfirm.qml"
     },
     "qml/inir/modules/closeConfirm/qmldir": {
@@ -2147,7 +2369,7 @@
     },
     "qml/inir/modules/common/Directories.qml": {
       "class": "patched",
-      "lines": 171,
+      "lines": null,
       "upstream": "modules/common/Directories.qml"
     },
     "qml/inir/modules/common/Icons.qml": {
@@ -2159,7 +2381,8 @@
       "upstream": "modules/common/Images.qml"
     },
     "qml/inir/modules/common/IrisDefaults.js": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "modules/common/IrisDefaults.js"
     },
     "qml/inir/modules/common/MediaArtworkCache.qml": {
       "class": "identical",
@@ -2194,22 +2417,22 @@
     },
     "qml/inir/modules/common/functions/NotificationUtils.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/common/functions/NotificationUtils.qml"
     },
     "qml/inir/modules/common/functions/Session.qml": {
       "class": "patched",
-      "lines": 42,
+      "lines": null,
       "upstream": "modules/common/functions/Session.qml"
     },
     "qml/inir/modules/common/functions/ShellExec.qml": {
       "class": "patched",
-      "lines": 148,
+      "lines": null,
       "upstream": "modules/common/functions/ShellExec.qml"
     },
     "qml/inir/modules/common/functions/StringUtils.qml": {
       "class": "patched",
-      "lines": 41,
+      "lines": null,
       "upstream": "modules/common/functions/StringUtils.qml"
     },
     "qml/inir/modules/common/functions/fuzzysort.js": {
@@ -2252,17 +2475,17 @@
     },
     "qml/inir/modules/common/models/quickToggles/BluetoothToggle.qml": {
       "class": "patched",
-      "lines": 10,
+      "lines": null,
       "upstream": "modules/common/models/quickToggles/BluetoothToggle.qml"
     },
     "qml/inir/modules/common/models/quickToggles/CloudflareWarpToggle.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/common/models/quickToggles/CloudflareWarpToggle.qml"
     },
     "qml/inir/modules/common/models/quickToggles/ColorPickerToggle.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/common/models/quickToggles/ColorPickerToggle.qml"
     },
     "qml/inir/modules/common/models/quickToggles/DarkModeToggle.qml": {
@@ -2271,7 +2494,7 @@
     },
     "qml/inir/modules/common/models/quickToggles/EasyEffectsToggle.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/common/models/quickToggles/EasyEffectsToggle.qml"
     },
     "qml/inir/modules/common/models/quickToggles/GameModeToggle.qml": {
@@ -2280,7 +2503,7 @@
     },
     "qml/inir/modules/common/models/quickToggles/HotspotToggle.qml": {
       "class": "patched",
-      "lines": 36,
+      "lines": null,
       "upstream": "modules/common/models/quickToggles/HotspotToggle.qml"
     },
     "qml/inir/modules/common/models/quickToggles/IdleInhibitorToggle.qml": {
@@ -2301,7 +2524,7 @@
     },
     "qml/inir/modules/common/models/quickToggles/NightLightToggle.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": null,
       "upstream": "modules/common/models/quickToggles/NightLightToggle.qml"
     },
     "qml/inir/modules/common/models/quickToggles/NotificationToggle.qml": {
@@ -2322,7 +2545,7 @@
     },
     "qml/inir/modules/common/models/quickToggles/ScreenSnipToggle.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/common/models/quickToggles/ScreenSnipToggle.qml"
     },
     "qml/inir/modules/common/models/quickToggles/VpnToggle.qml": {
@@ -2344,7 +2567,7 @@
     },
     "qml/inir/modules/common/widgets/AudioVisualizerLayer.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/common/widgets/AudioVisualizerLayer.qml"
     },
     "qml/inir/modules/common/widgets/CavaProcess.qml": {
@@ -2353,7 +2576,7 @@
     },
     "qml/inir/modules/common/widgets/CavaSpectrum.qml": {
       "class": "patched",
-      "lines": 605,
+      "lines": null,
       "upstream": "modules/common/widgets/CavaSpectrum.qml"
     },
     "qml/inir/modules/common/widgets/CavaWavyLine.qml": {
@@ -2366,17 +2589,17 @@
     },
     "qml/inir/modules/common/widgets/CircularProgress.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": null,
       "upstream": "modules/common/widgets/CircularProgress.qml"
     },
     "qml/inir/modules/common/widgets/CompositorFocusGrab.qml": {
       "class": "patched",
-      "lines": 23,
+      "lines": null,
       "upstream": "modules/common/widgets/CompositorFocusGrab.qml"
     },
     "qml/inir/modules/common/widgets/ContextMenu.qml": {
       "class": "patched",
-      "lines": 6,
+      "lines": null,
       "upstream": "modules/common/widgets/ContextMenu.qml"
     },
     "qml/inir/modules/common/widgets/CookieFace.qml": {
@@ -2461,7 +2684,7 @@
     },
     "qml/inir/modules/common/widgets/MediaArtworkResolver.qml": {
       "class": "patched",
-      "lines": 40,
+      "lines": null,
       "upstream": "modules/common/widgets/MediaArtworkResolver.qml"
     },
     "qml/inir/modules/common/widgets/MediaCrossSlideImage.qml": {
@@ -2486,7 +2709,7 @@
     },
     "qml/inir/modules/common/widgets/NotificationAppIcon.qml": {
       "class": "patched",
-      "lines": 49,
+      "lines": null,
       "upstream": "modules/common/widgets/NotificationAppIcon.qml"
     },
     "qml/inir/modules/common/widgets/OrganicAudioBlob.frag": {
@@ -2523,7 +2746,7 @@
     },
     "qml/inir/modules/common/widgets/PanelSurface.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": null,
       "upstream": "modules/common/widgets/PanelSurface.qml"
     },
     "qml/inir/modules/common/widgets/PointingHandInteraction.qml": {
@@ -2560,7 +2783,7 @@
     },
     "qml/inir/modules/common/widgets/RippleButtonWithIcon.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/common/widgets/RippleButtonWithIcon.qml"
     },
     "qml/inir/modules/common/widgets/RoundCorner.qml": {
@@ -2589,12 +2812,12 @@
     },
     "qml/inir/modules/common/widgets/SmartAppIcon.qml": {
       "class": "patched",
-      "lines": 108,
+      "lines": null,
       "upstream": "modules/common/widgets/SmartAppIcon.qml"
     },
     "qml/inir/modules/common/widgets/StyledComboBox.qml": {
       "class": "patched",
-      "lines": 1,
+      "lines": null,
       "upstream": "snowarch/inir-hub:families/ii/kit/StyledComboBox.qml"
     },
     "qml/inir/modules/common/widgets/StyledDropShadow.qml": {
@@ -2615,7 +2838,7 @@
     },
     "qml/inir/modules/common/widgets/StyledListView.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": null,
       "upstream": "modules/common/widgets/StyledListView.qml"
     },
     "qml/inir/modules/common/widgets/StyledRectangularShadow.qml": {
@@ -2656,12 +2879,12 @@
     },
     "qml/inir/modules/common/widgets/TextInputContextMenu.qml": {
       "class": "patched",
-      "lines": 1,
+      "lines": null,
       "upstream": "modules/common/widgets/TextInputContextMenu.qml"
     },
     "qml/inir/modules/common/widgets/ThumbnailImage.qml": {
       "class": "patched",
-      "lines": 95,
+      "lines": null,
       "upstream": "modules/common/widgets/ThumbnailImage.qml"
     },
     "qml/inir/modules/common/widgets/Toolbar.qml": {
@@ -2678,7 +2901,7 @@
     },
     "qml/inir/modules/common/widgets/ToolbarTabButton.qml": {
       "class": "patched",
-      "lines": 130,
+      "lines": null,
       "upstream": "modules/common/widgets/ToolbarTabButton.qml"
     },
     "qml/inir/modules/common/widgets/VerticalButtonGroup.qml": {
@@ -2794,7 +3017,7 @@
     },
     "qml/inir/modules/common/widgets/shapes/shapes/rounded-polygon.js": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/common/widgets/shapes/shapes/rounded-polygon.js"
     },
     "qml/inir/modules/common/widgets/shapes/shapes/utils.js": {
@@ -2914,7 +3137,7 @@
     },
     "qml/inir/modules/ii/overlay/Overlay.qml": {
       "class": "patched",
-      "lines": 180,
+      "lines": null,
       "upstream": "modules/ii/overlay/Overlay.qml"
     },
     "qml/inir/modules/ii/overlay/OverlayBackground.qml": {
@@ -2923,17 +3146,17 @@
     },
     "qml/inir/modules/ii/overlay/OverlayContent.qml": {
       "class": "patched",
-      "lines": 65,
+      "lines": null,
       "upstream": "modules/ii/overlay/OverlayContent.qml"
     },
     "qml/inir/modules/ii/overlay/OverlayContext.qml": {
       "class": "patched",
-      "lines": 41,
+      "lines": null,
       "upstream": "modules/ii/overlay/OverlayContext.qml"
     },
     "qml/inir/modules/ii/overlay/OverlayLook.qml": {
       "class": "patched",
-      "lines": 72,
+      "lines": null,
       "upstream": "modules/ii/overlay/OverlayLook.qml"
     },
     "qml/inir/modules/ii/overlay/OverlayPanel.qml": {
@@ -2946,22 +3169,22 @@
     },
     "qml/inir/modules/ii/overlay/OverlayTaskbar.qml": {
       "class": "patched",
-      "lines": 287,
+      "lines": null,
       "upstream": "modules/ii/overlay/OverlayTaskbar.qml"
     },
     "qml/inir/modules/ii/overlay/OverlayWidgetDelegateChooser.qml": {
       "class": "patched",
-      "lines": 17,
+      "lines": null,
       "upstream": "modules/ii/overlay/OverlayWidgetDelegateChooser.qml"
     },
     "qml/inir/modules/ii/overlay/StyledOverlayWidget.qml": {
       "class": "patched",
-      "lines": 569,
+      "lines": null,
       "upstream": "modules/ii/overlay/StyledOverlayWidget.qml"
     },
     "qml/inir/modules/ii/overlay/crosshair/Crosshair.qml": {
       "class": "patched",
-      "lines": 1,
+      "lines": null,
       "upstream": "modules/ii/overlay/crosshair/Crosshair.qml"
     },
     "qml/inir/modules/ii/overlay/crosshair/CrosshairContent.qml": {
@@ -2980,7 +3203,7 @@
     },
     "qml/inir/modules/ii/overlay/floatingImage/FloatingImage.qml": {
       "class": "patched",
-      "lines": 259,
+      "lines": null,
       "upstream": "modules/ii/overlay/floatingImage/FloatingImage.qml"
     },
     "qml/inir/modules/ii/overlay/floatingImage/qmldir": {
@@ -2992,7 +3215,7 @@
     },
     "qml/inir/modules/ii/overlay/fpsLimiter/FpsLimiterContent.qml": {
       "class": "patched",
-      "lines": 123,
+      "lines": null,
       "upstream": "modules/ii/overlay/fpsLimiter/FpsLimiterContent.qml"
     },
     "qml/inir/modules/ii/overlay/fpsLimiter/qmldir": {
@@ -3000,7 +3223,7 @@
     },
     "qml/inir/modules/ii/overlay/gamePerformance/GamePerformance.qml": {
       "class": "patched",
-      "lines": 1065,
+      "lines": null,
       "upstream": "modules/ii/overlay/gamePerformance/GamePerformance.qml"
     },
     "qml/inir/modules/ii/overlay/gamePerformance/qmldir": {
@@ -3008,12 +3231,12 @@
     },
     "qml/inir/modules/ii/overlay/notes/Notes.qml": {
       "class": "patched",
-      "lines": 1,
+      "lines": null,
       "upstream": "modules/ii/overlay/notes/Notes.qml"
     },
     "qml/inir/modules/ii/overlay/notes/NotesContent.qml": {
       "class": "patched",
-      "lines": 317,
+      "lines": null,
       "upstream": "modules/ii/overlay/notes/NotesContent.qml"
     },
     "qml/inir/modules/ii/overlay/notes/qmldir": {
@@ -3021,7 +3244,7 @@
     },
     "qml/inir/modules/ii/overlay/notifications/Notifications.qml": {
       "class": "patched",
-      "lines": 293,
+      "lines": null,
       "upstream": "modules/ii/overlay/notifications/Notifications.qml"
     },
     "qml/inir/modules/ii/overlay/notifications/qmldir": {
@@ -3032,7 +3255,7 @@
     },
     "qml/inir/modules/ii/overlay/resources/Resources.qml": {
       "class": "patched",
-      "lines": 33,
+      "lines": null,
       "upstream": "modules/ii/overlay/resources/Resources.qml"
     },
     "qml/inir/modules/ii/overlay/resources/qmldir": {
@@ -3040,7 +3263,7 @@
     },
     "qml/inir/modules/ii/overlay/volumeMixer/VolumeMixer.qml": {
       "class": "patched",
-      "lines": 347,
+      "lines": null,
       "upstream": "modules/ii/overlay/volumeMixer/VolumeMixer.qml"
     },
     "qml/inir/modules/ii/overlay/volumeMixer/qmldir": {
@@ -3048,12 +3271,12 @@
     },
     "qml/inir/modules/iris/ShellIrisPanelsImpl.qml": {
       "class": "patched",
-      "lines": 187,
+      "lines": null,
       "upstream": "modules/iris/ShellIrisPanelsImpl.qml"
     },
     "qml/inir/modules/iris/background/IrisDesktopActions.qml": {
       "class": "patched",
-      "lines": 39,
+      "lines": null,
       "upstream": "modules/iris/background/IrisDesktopActions.qml"
     },
     "qml/inir/modules/iris/background/qmldir": {
@@ -3061,32 +3284,32 @@
     },
     "qml/inir/modules/iris/bar/IrisBar.qml": {
       "class": "patched",
-      "lines": 436,
+      "lines": null,
       "upstream": "modules/iris/bar/IrisBar.qml"
     },
     "qml/inir/modules/iris/bar/IrisCustomModule.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/iris/bar/IrisCustomModule.qml"
     },
     "qml/inir/modules/iris/bar/IrisIsland.qml": {
       "class": "patched",
-      "lines": 136,
+      "lines": null,
       "upstream": "modules/iris/bar/IrisIsland.qml"
     },
     "qml/inir/modules/iris/bar/IrisTools.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/bar/IrisTools.qml"
     },
     "qml/inir/modules/iris/bar/IrisTray.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/bar/IrisTray.qml"
     },
     "qml/inir/modules/iris/bar/island/DateMark.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/iris/bar/island/DateMark.qml"
     },
     "qml/inir/modules/iris/bar/island/Glyph.qml": {
@@ -3099,32 +3322,32 @@
     },
     "qml/inir/modules/iris/bar/island/IslandActivityPage.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/bar/island/IslandActivityPage.qml"
     },
     "qml/inir/modules/iris/bar/island/IslandBarZones.qml": {
       "class": "patched",
-      "lines": 16,
+      "lines": null,
       "upstream": "modules/iris/bar/island/IslandBarZones.qml"
     },
     "qml/inir/modules/iris/bar/island/IslandCompactColumn.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/iris/bar/island/IslandCompactColumn.qml"
     },
     "qml/inir/modules/iris/bar/island/IslandDesktopPage.qml": {
       "class": "patched",
-      "lines": 30,
+      "lines": null,
       "upstream": "modules/iris/bar/island/IslandDesktopPage.qml"
     },
     "qml/inir/modules/iris/bar/island/IslandMediaPage.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": null,
       "upstream": "modules/iris/bar/island/IslandMediaPage.qml"
     },
     "qml/inir/modules/iris/bar/island/IslandStackedClock.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/iris/bar/island/IslandStackedClock.qml"
     },
     "qml/inir/modules/iris/bar/island/LevelFace.qml": {
@@ -3155,7 +3378,7 @@
     },
     "qml/inir/modules/iris/closeConfirm/IrisCloseConfirmContent.qml": {
       "class": "patched",
-      "lines": 1,
+      "lines": null,
       "upstream": "modules/iris/closeConfirm/IrisCloseConfirmContent.qml"
     },
     "qml/inir/modules/iris/closeConfirm/qmldir": {
@@ -3167,7 +3390,7 @@
     },
     "qml/inir/modules/iris/components/IrisArtwork.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/components/IrisArtwork.qml"
     },
     "qml/inir/modules/iris/components/IrisBadge.qml": {
@@ -3184,7 +3407,7 @@
     },
     "qml/inir/modules/iris/components/IrisBubbleFace.qml": {
       "class": "patched",
-      "lines": 144,
+      "lines": null,
       "upstream": "modules/iris/components/IrisBubbleFace.qml"
     },
     "qml/inir/modules/iris/components/IrisBubbleGrip.qml": {
@@ -3201,17 +3424,17 @@
     },
     "qml/inir/modules/iris/components/IrisChip.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/components/IrisChip.qml"
     },
     "qml/inir/modules/iris/components/IrisClock.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/iris/components/IrisClock.qml"
     },
     "qml/inir/modules/iris/components/IrisColumnStrip.qml": {
       "class": "patched",
-      "lines": 30,
+      "lines": null,
       "upstream": "modules/iris/components/IrisColumnStrip.qml"
     },
     "qml/inir/modules/iris/components/IrisConfigDrag.qml": {
@@ -3224,12 +3447,12 @@
     },
     "qml/inir/modules/iris/components/IrisControlRow.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": null,
       "upstream": "modules/iris/components/IrisControlRow.qml"
     },
     "qml/inir/modules/iris/components/IrisDesktopMenu.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": null,
       "upstream": "modules/iris/components/IrisDesktopMenu.qml"
     },
     "qml/inir/modules/iris/components/IrisDeviceList.qml": {
@@ -3238,17 +3461,17 @@
     },
     "qml/inir/modules/iris/components/IrisDisplayList.qml": {
       "class": "patched",
-      "lines": 34,
+      "lines": null,
       "upstream": "modules/iris/components/IrisDisplayList.qml"
     },
     "qml/inir/modules/iris/components/IrisField.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/components/IrisField.qml"
     },
     "qml/inir/modules/iris/components/IrisGlassEdge.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/iris/components/IrisGlassEdge.qml"
     },
     "qml/inir/modules/iris/components/IrisGlassPane.qml": {
@@ -3285,27 +3508,27 @@
     },
     "qml/inir/modules/iris/components/IrisMark.qml": {
       "class": "patched",
-      "lines": 52,
+      "lines": null,
       "upstream": "modules/iris/components/IrisMark.qml"
     },
     "qml/inir/modules/iris/components/IrisMediaBackdrop.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/components/IrisMediaBackdrop.qml"
     },
     "qml/inir/modules/iris/components/IrisMediaCard.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/components/IrisMediaCard.qml"
     },
     "qml/inir/modules/iris/components/IrisMorphSurface.qml": {
       "class": "patched",
-      "lines": 9,
+      "lines": null,
       "upstream": "modules/iris/components/IrisMorphSurface.qml"
     },
     "qml/inir/modules/iris/components/IrisMotionMeter.qml": {
       "class": "patched",
-      "lines": 1,
+      "lines": null,
       "upstream": "modules/iris/components/IrisMotionMeter.qml"
     },
     "qml/inir/modules/iris/components/IrisNetworkList.qml": {
@@ -3326,7 +3549,7 @@
     },
     "qml/inir/modules/iris/components/IrisPlacePicker.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/components/IrisPlacePicker.qml"
     },
     "qml/inir/modules/iris/components/IrisPlayerChips.qml": {
@@ -3335,7 +3558,7 @@
     },
     "qml/inir/modules/iris/components/IrisPulse.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/components/IrisPulse.qml"
     },
     "qml/inir/modules/iris/components/IrisScrollBar.qml": {
@@ -3344,12 +3567,12 @@
     },
     "qml/inir/modules/iris/components/IrisScrubber.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "modules/iris/components/IrisScrubber.qml"
     },
     "qml/inir/modules/iris/components/IrisSegmented.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/components/IrisSegmented.qml"
     },
     "qml/inir/modules/iris/components/IrisSlider.qml": {
@@ -3362,7 +3585,7 @@
     },
     "qml/inir/modules/iris/components/IrisSurface.qml": {
       "class": "patched",
-      "lines": 23,
+      "lines": null,
       "upstream": "modules/iris/components/IrisSurface.qml"
     },
     "qml/inir/modules/iris/components/IrisSwitch.qml": {
@@ -3383,7 +3606,7 @@
     },
     "qml/inir/modules/iris/components/IrisTrayMenu.qml": {
       "class": "patched",
-      "lines": 1,
+      "lines": null,
       "upstream": "modules/iris/components/IrisTrayMenu.qml"
     },
     "qml/inir/modules/iris/components/IrisTrayStrip.qml": {
@@ -3392,7 +3615,7 @@
     },
     "qml/inir/modules/iris/components/IrisVisualizer.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/components/IrisVisualizer.qml"
     },
     "qml/inir/modules/iris/components/IrisWallpaperView.qml": {
@@ -3416,7 +3639,7 @@
     },
     "qml/inir/modules/iris/control/IrisControlGrid.qml": {
       "class": "patched",
-      "lines": 78,
+      "lines": null,
       "upstream": "modules/iris/control/IrisControlGrid.qml"
     },
     "qml/inir/modules/iris/control/IrisControlMark.qml": {
@@ -3425,12 +3648,12 @@
     },
     "qml/inir/modules/iris/control/IrisControlOptions.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": null,
       "upstream": "modules/iris/control/IrisControlOptions.qml"
     },
     "qml/inir/modules/iris/control/IrisQuickPanel.qml": {
       "class": "patched",
-      "lines": 13,
+      "lines": null,
       "upstream": "modules/iris/control/IrisQuickPanel.qml"
     },
     "qml/inir/modules/iris/control/qmldir": {
@@ -3438,7 +3661,7 @@
     },
     "qml/inir/modules/iris/critical/ShellIrisCriticalPanels.qml": {
       "class": "patched",
-      "lines": 13,
+      "lines": null,
       "upstream": "modules/iris/critical/ShellIrisCriticalPanels.qml"
     },
     "qml/inir/modules/iris/critical/qmldir": {
@@ -3446,23 +3669,24 @@
     },
     "qml/inir/modules/iris/dock/IrisDock.qml": {
       "class": "patched",
-      "lines": 388,
+      "lines": null,
       "upstream": "modules/iris/dock/IrisDock.qml"
     },
     "qml/inir/modules/iris/dock/IrisDockOrder.qml": {
       "class": "patched",
-      "lines": 89,
+      "lines": null,
       "upstream": "modules/iris/dock/IrisDockOrder.qml"
     },
     "qml/inir/modules/iris/dock/IrisDockSurface.qml": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "modules/iris/dock/IrisDockSurface.qml"
     },
     "qml/inir/modules/iris/dock/qmldir": {
       "class": "adapter"
     },
     "qml/inir/modules/iris/edit/IrisEditBar.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/iris/edit/IrisEditBar.qml"
     },
     "qml/inir/modules/iris/edit/IrisEditHistory.qml": {
@@ -3471,7 +3695,7 @@
     },
     "qml/inir/modules/iris/edit/IrisEditRows.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/edit/IrisEditRows.qml"
     },
     "qml/inir/modules/iris/edit/IrisPieceLibrary.qml": {
@@ -3484,7 +3708,7 @@
     },
     "qml/inir/modules/iris/edit/IrisThemeCard.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/edit/IrisThemeCard.qml"
     },
     "qml/inir/modules/iris/edit/IrisWidgetBar.qml": {
@@ -3495,13 +3719,16 @@
       "class": "adapter"
     },
     "qml/inir/modules/iris/equalizer/IrisEqBands.qml": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "modules/iris/equalizer/IrisEqBands.qml"
     },
     "qml/inir/modules/iris/equalizer/IrisEqPresets.qml": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "modules/iris/equalizer/IrisEqPresets.qml"
     },
     "qml/inir/modules/iris/equalizer/IrisEqualizerPanel.qml": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "modules/iris/equalizer/IrisEqualizerPanel.qml"
     },
     "qml/inir/modules/iris/equalizer/qmldir": {
       "class": "adapter"
@@ -3512,7 +3739,7 @@
     },
     "qml/inir/modules/iris/field/IrisField.frag": {
       "class": "patched",
-      "lines": 398,
+      "lines": null,
       "upstream": "modules/iris/field/IrisField.frag"
     },
     "qml/inir/modules/iris/field/IrisField.frag.qsb": {
@@ -3522,7 +3749,7 @@
     },
     "qml/inir/modules/iris/field/IrisField.qml": {
       "class": "patched",
-      "lines": 55,
+      "lines": null,
       "upstream": "modules/iris/field/IrisField.qml"
     },
     "qml/inir/modules/iris/field/IrisGlassBackdrops.qml": {
@@ -3535,7 +3762,7 @@
     },
     "qml/inir/modules/iris/field/IrisLeakPlate.frag": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "snowarch/inir-hub:families/iris/field/IrisLeakPlate.frag"
     },
     "qml/inir/modules/iris/field/IrisLeakPlate.frag.qsb": {
@@ -3551,7 +3778,7 @@
     },
     "qml/inir/modules/iris/frame/IrisFrame.qml": {
       "class": "patched",
-      "lines": 40,
+      "lines": null,
       "upstream": "modules/iris/frame/IrisFrame.qml"
     },
     "qml/inir/modules/iris/frame/IrisFramePulse.qml": {
@@ -3567,12 +3794,12 @@
     },
     "qml/inir/modules/iris/notificationPopup/IrisBanners.qml": {
       "class": "patched",
-      "lines": 11,
+      "lines": null,
       "upstream": "modules/iris/notificationPopup/IrisBanners.qml"
     },
     "qml/inir/modules/iris/notificationPopup/IrisNotificationPopup.qml": {
       "class": "patched",
-      "lines": 9,
+      "lines": null,
       "upstream": "modules/iris/notificationPopup/IrisNotificationPopup.qml"
     },
     "qml/inir/modules/iris/notificationPopup/qmldir": {
@@ -3580,7 +3807,7 @@
     },
     "qml/inir/modules/iris/onScreenDisplay/IrisOSD.qml": {
       "class": "patched",
-      "lines": 16,
+      "lines": null,
       "upstream": "modules/iris/onScreenDisplay/IrisOSD.qml"
     },
     "qml/inir/modules/iris/onScreenDisplay/qmldir": {
@@ -3588,7 +3815,7 @@
     },
     "qml/inir/modules/iris/palette/IrisPalette.qml": {
       "class": "patched",
-      "lines": 219,
+      "lines": null,
       "upstream": "modules/iris/palette/IrisPalette.qml"
     },
     "qml/inir/modules/iris/palette/qmldir": {
@@ -3596,7 +3823,7 @@
     },
     "qml/inir/modules/iris/pieces/IrisPieces.qml": {
       "class": "patched",
-      "lines": 34,
+      "lines": null,
       "upstream": "modules/iris/pieces/IrisPieces.qml"
     },
     "qml/inir/modules/iris/pieces/qmldir": {
@@ -3604,12 +3831,12 @@
     },
     "qml/inir/modules/iris/polkit/IrisPolkit.qml": {
       "class": "patched",
-      "lines": 45,
+      "lines": null,
       "upstream": "modules/iris/polkit/IrisPolkit.qml"
     },
     "qml/inir/modules/iris/polkit/IrisPolkitContent.qml": {
       "class": "patched",
-      "lines": 62,
+      "lines": null,
       "upstream": "modules/iris/polkit/IrisPolkitContent.qml"
     },
     "qml/inir/modules/iris/polkit/qmldir": {
@@ -3617,7 +3844,7 @@
     },
     "qml/inir/modules/iris/preview/IrisGroupPreview.qml": {
       "class": "patched",
-      "lines": 3193,
+      "lines": null,
       "upstream": "modules/iris/preview/IrisGroupPreview.qml"
     },
     "qml/inir/modules/iris/preview/IrisMotionLab.qml": {
@@ -3630,12 +3857,12 @@
     },
     "qml/inir/modules/iris/preview/IrisScreenPreview.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/iris/preview/IrisScreenPreview.qml"
     },
     "qml/inir/modules/iris/preview/IrisTargetPreview.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/preview/IrisTargetPreview.qml"
     },
     "qml/inir/modules/iris/preview/qmldir": {
@@ -3646,7 +3873,7 @@
     },
     "qml/inir/modules/iris/session/IrisSessionScreen.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/session/IrisSessionScreen.qml"
     },
     "qml/inir/modules/iris/session/qmldir": {
@@ -3654,86 +3881,88 @@
     },
     "qml/inir/modules/iris/settings/IrisAboutPage.qml": {
       "class": "patched",
-      "lines": 148,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisAboutPage.qml"
     },
     "qml/inir/modules/iris/settings/IrisGameModeCard.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisGameModeCard.qml"
     },
     "qml/inir/modules/iris/settings/IrisLinkCard.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisLinkCard.qml"
     },
     "qml/inir/modules/iris/settings/IrisLinkRow.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisLinkRow.qml"
     },
     "qml/inir/modules/iris/settings/IrisOptions.qml": {
       "class": "patched",
-      "lines": 778,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisOptions.qml"
     },
     "qml/inir/modules/iris/settings/IrisSearch.qml": {
       "class": "patched",
-      "lines": 13,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisSearch.qml"
     },
     "qml/inir/modules/iris/settings/IrisSetting.qml": {
       "class": "patched",
-      "lines": 36,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisSetting.qml"
     },
     "qml/inir/modules/iris/settings/IrisSettings.qml": {
       "class": "patched",
-      "lines": 515,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisSettings.qml"
     },
     "qml/inir/modules/iris/settings/IrisSettingsOverlay.qml": {
       "class": "patched",
-      "lines": 16,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisSettingsOverlay.qml"
     },
     "qml/inir/modules/iris/settings/IrisSettingsWindow.qml": {
       "class": "patched",
-      "lines": 22,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisSettingsWindow.qml"
     },
     "qml/inir/modules/iris/settings/IrisShortcutsPage.qml": {
       "class": "patched",
-      "lines": 622,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisShortcutsPage.qml"
     },
     "qml/inir/modules/iris/settings/IrisSquircle.qml": {
       "class": "patched",
-      "lines": 77,
+      "lines": null,
       "upstream": "snowarch/inir-hub:families/iris/components/IrisSquircle.qml"
     },
     "qml/inir/modules/iris/settings/IrisThemes.qml": {
       "class": "patched",
-      "lines": 201,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisThemes.qml"
     },
     "qml/inir/modules/iris/settings/IrisWallpaperCard.qml": {
       "class": "patched",
-      "lines": 29,
+      "lines": null,
       "upstream": "modules/iris/settings/IrisWallpaperCard.qml"
     },
     "qml/inir/modules/iris/settings/SettingsNativeDialogGuard.qml": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "modules/iris/settings/SettingsNativeDialogGuard.qml"
     },
     "qml/inir/modules/iris/settings/SettingsPageHost.qml": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "modules/iris/settings/SettingsPageHost.qml"
     },
     "qml/inir/modules/iris/settings/qmldir": {
       "class": "adapter"
     },
     "qml/inir/modules/iris/sidebar/IrisSidebar.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/iris/sidebar/IrisSidebar.qml"
     },
     "qml/inir/modules/iris/sidebar/IrisSidebarEdge.qml": {
@@ -3746,7 +3975,7 @@
     },
     "qml/inir/modules/iris/sidebar/IrisSidebarSection.qml": {
       "class": "patched",
-      "lines": 32,
+      "lines": null,
       "upstream": "modules/iris/sidebar/IrisSidebarSection.qml"
     },
     "qml/inir/modules/iris/sidebar/qmldir": {
@@ -3754,22 +3983,22 @@
     },
     "qml/inir/modules/iris/stage/CardHeader.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/stage/CardHeader.qml"
     },
     "qml/inir/modules/iris/stage/IrisCardContent.qml": {
       "class": "patched",
-      "lines": 176,
+      "lines": null,
       "upstream": "modules/iris/stage/IrisCardContent.qml"
     },
     "qml/inir/modules/iris/stage/IrisStage.qml": {
       "class": "patched",
-      "lines": 100,
+      "lines": null,
       "upstream": "modules/iris/stage/IrisStage.qml"
     },
     "qml/inir/modules/iris/stage/IrisWatchingCard.qml": {
       "class": "patched",
-      "lines": 11,
+      "lines": null,
       "upstream": "modules/iris/stage/IrisWatchingCard.qml"
     },
     "qml/inir/modules/iris/stage/qmldir": {
@@ -3777,7 +4006,7 @@
     },
     "qml/inir/modules/iris/studio/IrisStudio.qml": {
       "class": "patched",
-      "lines": 9,
+      "lines": null,
       "upstream": "modules/iris/studio/IrisStudio.qml"
     },
     "qml/inir/modules/iris/studio/qmldir": {
@@ -3797,12 +4026,12 @@
     },
     "qml/inir/modules/iris/wallpaper/IrisWallpaperPicker.qml": {
       "class": "patched",
-      "lines": 12,
+      "lines": null,
       "upstream": "modules/iris/wallpaper/IrisWallpaperPicker.qml"
     },
     "qml/inir/modules/iris/wallpaper/WallpaperDiscovery.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/wallpaper/WallpaperDiscovery.qml"
     },
     "qml/inir/modules/iris/wallpaper/WallpaperEmpty.qml": {
@@ -3811,7 +4040,7 @@
     },
     "qml/inir/modules/iris/wallpaper/WallpaperFolders.qml": {
       "class": "patched",
-      "lines": 6,
+      "lines": null,
       "upstream": "modules/iris/wallpaper/WallpaperFolders.qml"
     },
     "qml/inir/modules/iris/wallpaper/WallpaperGlyphButton.qml": {
@@ -3843,12 +4072,12 @@
     },
     "qml/inir/modules/iris/widgets/FaceChoice.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/widgets/FaceChoice.qml"
     },
     "qml/inir/modules/iris/widgets/FaceDial.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/iris/widgets/FaceDial.qml"
     },
     "qml/inir/modules/iris/widgets/FaceFigure.qml": {
@@ -3877,12 +4106,12 @@
     },
     "qml/inir/modules/iris/widgets/IrisClockFace.qml": {
       "class": "patched",
-      "lines": 9,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisClockFace.qml"
     },
     "qml/inir/modules/iris/widgets/IrisControlsFace.qml": {
       "class": "patched",
-      "lines": 9,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisControlsFace.qml"
     },
     "qml/inir/modules/iris/widgets/IrisDateFace.qml": {
@@ -3895,7 +4124,7 @@
     },
     "qml/inir/modules/iris/widgets/IrisFaceData.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisFaceData.qml"
     },
     "qml/inir/modules/iris/widgets/IrisNewsFace.qml": {
@@ -3908,7 +4137,7 @@
     },
     "qml/inir/modules/iris/widgets/IrisNowPlayingFace.qml": {
       "class": "patched",
-      "lines": 22,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisNowPlayingFace.qml"
     },
     "qml/inir/modules/iris/widgets/IrisProfileFace.qml": {
@@ -3917,7 +4146,7 @@
     },
     "qml/inir/modules/iris/widgets/IrisScreenTimeFace.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisScreenTimeFace.qml"
     },
     "qml/inir/modules/iris/widgets/IrisSizeGrip.qml": {
@@ -3926,7 +4155,7 @@
     },
     "qml/inir/modules/iris/widgets/IrisStackControls.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisStackControls.qml"
     },
     "qml/inir/modules/iris/widgets/IrisStackDots.qml": {
@@ -3935,12 +4164,12 @@
     },
     "qml/inir/modules/iris/widgets/IrisTimerFace.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisTimerFace.qml"
     },
     "qml/inir/modules/iris/widgets/IrisTodoFace.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisTodoFace.qml"
     },
     "qml/inir/modules/iris/widgets/IrisUptimeFace.qml": {
@@ -3949,27 +4178,27 @@
     },
     "qml/inir/modules/iris/widgets/IrisVitalsFace.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisVitalsFace.qml"
     },
     "qml/inir/modules/iris/widgets/IrisWeatherFace.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisWeatherFace.qml"
     },
     "qml/inir/modules/iris/widgets/IrisWidgetControls.qml": {
       "class": "patched",
-      "lines": 28,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisWidgetControls.qml"
     },
     "qml/inir/modules/iris/widgets/IrisWidgetFace.qml": {
       "class": "patched",
-      "lines": 55,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisWidgetFace.qml"
     },
     "qml/inir/modules/iris/widgets/IrisWidgetGallery.qml": {
       "class": "patched",
-      "lines": 8,
+      "lines": null,
       "upstream": "modules/iris/widgets/IrisWidgetGallery.qml"
     },
     "qml/inir/modules/iris/widgets/IrisWorldClockFace.qml": {
@@ -3981,22 +4210,22 @@
     },
     "qml/inir/modules/mediaControls/BarMediaPlayerItem.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/mediaControls/BarMediaPlayerItem.qml"
     },
     "qml/inir/modules/mediaControls/BarMediaPopup.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "modules/mediaControls/BarMediaPopup.qml"
     },
     "qml/inir/modules/mediaControls/MediaControls.qml": {
       "class": "patched",
-      "lines": 95,
+      "lines": null,
       "upstream": "modules/mediaControls/MediaControls.qml"
     },
     "qml/inir/modules/mediaControls/PlayerControl.qml": {
       "class": "patched",
-      "lines": 39,
+      "lines": null,
       "upstream": "modules/mediaControls/PlayerControl.qml"
     },
     "qml/inir/modules/mediaControls/components/MediaOrganicEdgeAura.qml": {
@@ -4013,7 +4242,7 @@
     },
     "qml/inir/modules/mediaControls/components/PlayerBase.qml": {
       "class": "patched",
-      "lines": 6,
+      "lines": null,
       "upstream": "modules/mediaControls/components/PlayerBase.qml"
     },
     "qml/inir/modules/mediaControls/components/PlayerControls.qml": {
@@ -4030,7 +4259,7 @@
     },
     "qml/inir/modules/mediaControls/components/PlayerProgress.qml": {
       "class": "patched",
-      "lines": 13,
+      "lines": null,
       "upstream": "modules/mediaControls/components/PlayerProgress.qml"
     },
     "qml/inir/modules/mediaControls/components/qmldir": {
@@ -4038,17 +4267,17 @@
     },
     "qml/inir/modules/mediaControls/presets/AlbumArtPlayer.qml": {
       "class": "patched",
-      "lines": 6,
+      "lines": null,
       "upstream": "modules/mediaControls/presets/AlbumArtPlayer.qml"
     },
     "qml/inir/modules/mediaControls/presets/ClassicPlayer.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/mediaControls/presets/ClassicPlayer.qml"
     },
     "qml/inir/modules/mediaControls/presets/CompactPlayer.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/mediaControls/presets/CompactPlayer.qml"
     },
     "qml/inir/modules/mediaControls/presets/ExpandingLyricsPlayer.qml": {
@@ -4057,7 +4286,7 @@
     },
     "qml/inir/modules/mediaControls/presets/FullPlayer.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/mediaControls/presets/FullPlayer.qml"
     },
     "qml/inir/modules/mediaControls/presets/LyricsPlayer.qml": {
@@ -4066,17 +4295,17 @@
     },
     "qml/inir/modules/mediaControls/presets/LyricsSplitPlayer.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "modules/mediaControls/presets/LyricsSplitPlayer.qml"
     },
     "qml/inir/modules/mediaControls/presets/MinimalPlayer.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/mediaControls/presets/MinimalPlayer.qml"
     },
     "qml/inir/modules/mediaControls/presets/VisualizerPlayer.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "modules/mediaControls/presets/VisualizerPlayer.qml"
     },
     "qml/inir/modules/mediaControls/presets/qmldir": {
@@ -4087,7 +4316,7 @@
     },
     "qml/inir/modules/regionSelector/RegionSelectorRouter.qml": {
       "class": "patched",
-      "lines": 52,
+      "lines": null,
       "upstream": "modules/regionSelector/RegionSelectorRouter.qml"
     },
     "qml/inir/modules/regionSelector/qmldir": {
@@ -4112,9 +4341,6 @@
       "class": "adapter"
     },
     "qml/inir/scripts/daemon/keyboard_lock_state_daemon.py": {
-      "class": "adapter"
-    },
-    "qml/inir/scripts/detect_sensors.py": {
       "class": "adapter"
     },
     "qml/inir/scripts/emoji/emoji-data.txt": {
@@ -4418,19 +4644,19 @@
       "class": "adapter"
     }
   },
-  "linesCounted": true,
-  "patchedLines": 23630,
+  "linesCounted": false,
+  "patchedLines": 0,
   "revisions": {
     "snowarch/iNiR": "48cdcecb0f6089cfbb7019054602eab28e154b3b",
     "snowarch/inir-hub": "295acfaca01cc44e3bd1994f3e9f4a5001424e1f"
   },
   "schema": 1,
   "summary": {
-    "adapter": 255,
+    "adapter": 254,
     "identical": 383,
     "patched": 206,
-    "ryoku-only": 94,
+    "ryoku-only": 161,
     "transformed-only": 200,
-    "unverified": 2
+    "unverified": 9
   }
 }

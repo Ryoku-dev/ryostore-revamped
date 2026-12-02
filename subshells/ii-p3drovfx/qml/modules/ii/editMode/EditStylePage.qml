@@ -6,6 +6,7 @@ import "../../../services"
 import "../../common"
 import "../../common/widgets"
 import "../../common/functions"
+import "../../../ryoku"
 
 /**
  * The Style catalogue's root: the presets, light or dark, the colour scheme -
@@ -56,7 +57,6 @@ StyledFlickable {
                     Wallpapers.apply(path, true);
                 else
                     Wallpapers.applyLightModeWallpaper(path);
-                return;
             }
         }
         Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode ${dark ? "dark" : "light"} --noswitch`]);
@@ -108,7 +108,7 @@ StyledFlickable {
             title: Translation.tr("Colours & Themes settings")
             subtitle: Translation.tr("Leaves Edit Mode")
             trailingKind: "chevron"
-            onActivated: GlobalStates.openSettingsFromEditMode("colors")
+            onActivated: RyokuPresets.openFromEditMode("style")
         }
 
         Item {

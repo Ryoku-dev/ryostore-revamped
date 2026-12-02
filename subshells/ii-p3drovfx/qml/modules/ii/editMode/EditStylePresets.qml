@@ -8,6 +8,7 @@ import "../../../services"
 import "../../common"
 import "../../common/widgets"
 import "../../common/functions"
+import "../../../ryoku"
 
 /**
  * Presets, at the top of the Style catalogue: save the look on the card,
@@ -210,6 +211,7 @@ ColumnLayout {
 
     // ── Save ─────────────────────────────────────────────────────────────────
     EditPanelRow {
+        visible: false
         Layout.fillWidth: true
         first: true
         last: !root.saving
@@ -327,6 +329,6 @@ ColumnLayout {
         valueText: PresetStore.updateCount > 0
             ? Translation.tr("%1 updates").arg(String(PresetStore.updateCount)) : ""
         trailingKind: "chevron"
-        onActivated: GlobalStates.openSettingsFromEditMode("presets", "store")
+        onActivated: RyokuPresets.openFromEditMode("subshells")
     }
 }

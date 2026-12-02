@@ -46,7 +46,7 @@ Item {
     readonly property int contentGridRow: controlsAtBottom ? 0 : 1
 
     function moveTab(delta) {
-        var modes = ["general", "drun"]
+        var modes = ["general", "drun", "theme"]
         var current = modes.indexOf(menu.mode)
         if (current < 0) return
         var next = Math.max(0, Math.min(modes.length - 1, current + delta))
@@ -212,18 +212,22 @@ Item {
                 Keys.onDownPressed: {
                     if (menu.mode === "general") generalList.moveSelection(1)
                     else if (menu.mode === "drun") drunList.moveSelection(1)
+                    else if (menu.mode === "theme") themeList.moveSelection(1)
                 }
                 Keys.onUpPressed: {
                     if (menu.mode === "general") generalList.moveSelection(-1)
                     else if (menu.mode === "drun") drunList.moveSelection(-1)
+                    else if (menu.mode === "theme") themeList.moveSelection(-1)
                 }
                 Keys.onReturnPressed: {
                     if (menu.mode === "general") generalList.activateCurrent()
                     else if (menu.mode === "drun") drunList.activateCurrent()
+                    else if (menu.mode === "theme") themeList.activateCurrent()
                 }
                 Keys.onEnterPressed: {
                     if (menu.mode === "general") generalList.activateCurrent()
                     else if (menu.mode === "drun") drunList.activateCurrent()
+                    else if (menu.mode === "theme") themeList.activateCurrent()
                 }
             }
 
@@ -285,6 +289,26 @@ Item {
             radius: Theme.largeRadius
             color: menu.mode === "theme" ? "transparent" : menu.listBg
             visible: menu.showStateRegion
+        }
+    }
+
+    ThemeList {
+        id: themeList
+        x: contentGrid.x + mainList.x
+        y: contentGrid.y + mainList.y
+        width: contentGrid.width
+        height: mainList.height
+        visible: menu.mode === "theme"
+        query: menu.query
+        leftColumnWidth: Math.max(0, mainList.width - Theme.gap * 2)
+        stateColumnWidth: Math.max(0, stateRegion.width - Theme.gap * 2)
+        columnGap: Theme.gap * 4
+        rowHoverColor: menu.controlHoverBg
+        rowSelectedColor: Theme.surfaceSubtle(1.18)
+        onHighlightedLabelChanged: label => UiState.setHakuMenuSelectionLabel(label)
+        onWallpaperRequested: menu.wallpaperRequested()
+        onLaunched: closeMenu => {
+            if (closeMenu) UiState.closeHakuMenu()
         }
     }
 }

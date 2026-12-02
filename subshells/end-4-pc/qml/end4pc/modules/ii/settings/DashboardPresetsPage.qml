@@ -14,14 +14,12 @@ Item {
 
     required property Item pager
     property int staggerMs: 45
-    property string source: "mine"
+    property string source: "themes"
     property var selected: null
 
+    // Ryoku: the item's store presets are the one source (Presets.qml).
     readonly property var sources: [
-        { id: "mine", name: Translation.tr("My presets"), icon: "person", model: Presets.folderModel, count: Presets.folderModel.count },
-        { id: "downloaded", name: Translation.tr("Downloaded"), icon: "cloud_download", model: Presets.onlineFolderModel, count: Presets.onlineFolderModel.count },
-        { id: "imported", name: Translation.tr("Imported"), icon: "upload", model: Presets.importedFolderModel, count: Presets.importedFolderModel.count },
-        { id: "online", name: Translation.tr("Browse online"), icon: "public", model: null, count: PresetsOnline.pending.length }
+        { id: "themes", name: Translation.tr("Themes"), icon: "palette", model: Presets.folderModel, count: Presets.folderModel.count }
     ]
     readonly property var currentModel: sources.find(s => s.id === source).model
     readonly property bool onlineEnabled: Config.options.profile.onlinePresets
@@ -88,6 +86,20 @@ Item {
     readonly property var barStyles: ["Hug", "Float", "Islands", "M3", "M3 Hug", "Panel", "Split Hug"]
 
     function summaryOf(data) {
+        // A store preset: its colours and light or dark (Ryoku applies both).
+        if (data?.system !== undefined || data?.components !== undefined) {
+            const scheme = String(data?.system?.colorscheme ?? "").replace(/^end-4-pc-/, "").replace(/-light$/, "");
+            const light = data?.system?.mode === "light";
+            const name = scheme !== "" ? (ColorSchemes.schemes[scheme]?.name ?? scheme) : "Material";
+            return {
+                theme: true,
+                title: scheme !== "" ? name + (light ? " " + Translation.tr("Light") : "") : "Material",
+                description: scheme !== "" ? Translation.tr("Its colours across the desktop") : Translation.tr("Ryoku's own colours"),
+                palette: name,
+                mode: data?.system?.mode === undefined ? "" : light ? Translation.tr("Light") : Translation.tr("Dark"),
+                wallpaper: ""
+            };
+        }
         const bar = data?.bar ?? {};
         const position = (bar.bottom ? 1 : 0) | (bar.vertical ? 2 : 0);
         const palette = data?.appearance?.palette ?? {};
@@ -348,7 +360,7 @@ Item {
             RippleButton {
                 id: importButton
                 glass: true
-                visible: root.source !== "online"
+                visible: false
                 implicitWidth: 44
                 implicitHeight: 44
                 buttonRadius: 22
@@ -465,7 +477,7 @@ Item {
 
                             StyledText {
                                 Layout.fillWidth: true
-                                text: PresetsOnline.displayName(cell.presetName).replace(/_/g, " ")
+                                text: cell.summary.title ?? PresetsOnline.displayName(cell.presetName).replace(/_/g, " ")
                                 font.pixelSize: Appearance.font.pixelSize.larger
                                 font.weight: Font.DemiBold
                                 color: "white"

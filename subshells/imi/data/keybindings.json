@@ -499,7 +499,7 @@
         "toggle"
       ],
       "id": "local-c7741e770d642e93",
-      "reason": "Upstream shortcut editModeToggle. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it. The same action is editMode toggle over IPC. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "reason": "Upstream shortcut editModeToggle, which upstream binds to Super+Shift+E. Quickshell's global shortcut registers on Hyprland only and Ryoku installs no bind for it (Super+Shift+E is unused by Ryoku; Super+Shift+D stays Ryoku's Stage Editor). The same action is editMode toggle over IPC; the imi desktop mounts Edit Mode's chrome while the mode is on. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "c7741e770d642e93",
       "status": "ported"
     },

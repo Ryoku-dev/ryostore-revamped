@@ -14,8 +14,8 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "6ead626f64650073b2822774cf03d065a797b09a75ba8e28bff337fa42ee7ebf",
-      "size": 2256,
+      "sha256": "02e79da1e6d931812e756a3603f8e445594122d8496470273fa82b3f617d3434",
+      "size": 2870,
       "source": "PROVENANCE.txt"
     },
     {
@@ -438,7 +438,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "ecac9eb558b6f82bb60b88239ff5afe3c8b818f08e190ce34b79ee175a67aee3",
+      "sha256": "0338bdaaa6515e774552201351b30a246b1143f2a513e0d555414cf667609760",
       "size": 10720,
       "source": "item.toml"
     },
@@ -478,16 +478,32 @@
       "destination": "qml/components/StatusCluster.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2fee43eac2fbaba1130e006c5b8986bfc253f9bb833dae401d641864f08edbfe",
-      "size": 3324,
+      "sha256": "874e7ac30aacf786b5be98c2278530a8acd0f61a11b29e1cc85f0b5e23021ecd",
+      "size": 3559,
       "source": "qml/components/StatusCluster.qml"
+    },
+    {
+      "destination": "qml/components/ThemeCatalog.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4dfeefd1ae204a1b9019c677ae299fa161c9ab23cdbcf91182de3b68f5ce0606",
+      "size": 7440,
+      "source": "qml/components/ThemeCatalog.js"
+    },
+    {
+      "destination": "qml/components/ThemePanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "549b805ac0ff42845c248be65089eb046ff02e156f3e4eaf9461e754b4bba687",
+      "size": 7931,
+      "source": "qml/components/ThemePanel.qml"
     },
     {
       "destination": "qml/components/UtilityButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b006d84d1a4948b0163617dd72578a6f47b9d135811c8e67dcc0ac4a6502f2ca",
-      "size": 1980,
+      "sha256": "718e0a71dab6bda2438f6b1e60725f9e2e50644eacdde4991bfd2efb8fff0ce4",
+      "size": 2201,
       "source": "qml/components/UtilityButton.qml"
     },
     {
@@ -502,8 +518,8 @@
       "destination": "qml/components/bar/chroma/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9dcdfb5c4e9d553e4b93c89a3ca351b5d8d11e1894aebe51dbc36e8f48257399",
-      "size": 4011,
+      "sha256": "4a87d78d8d40982efe3a2168202d89735fdff4b60437a4b93898446aa8c9b9e6",
+      "size": 4906,
       "source": "qml/components/bar/chroma/Main.qml"
     },
     {
@@ -574,169 +590,171 @@
   "id": "chroma",
   "parts": {
     "bar": {
-      "bytes": 45172,
+      "bytes": 62508,
       "files": [
         "qml/components/ClockModule.qml",
         "qml/components/MediaModule.qml",
         "qml/components/Palette.qml",
         "qml/components/StatusCluster.qml",
+        "qml/components/ThemeCatalog.js",
+        "qml/components/ThemePanel.qml",
         "qml/components/UtilityButton.qml",
         "qml/components/WorkspaceRail.qml",
         "qml/components/bar/chroma/Main.qml"
       ]
     },
     "colorscheme/chroma-aqua-circuit": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-aqua-circuit.json"
       ]
     },
     "colorscheme/chroma-aurora": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-aurora.json"
       ]
     },
     "colorscheme/chroma-candy-static": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-candy-static.json"
       ]
     },
     "colorscheme/chroma-catppuccin-mocha": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-catppuccin-mocha.json"
       ]
     },
     "colorscheme/chroma-dracula": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-dracula.json"
       ]
     },
     "colorscheme/chroma-ember": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-ember.json"
       ]
     },
     "colorscheme/chroma-everforest-dark": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-everforest-dark.json"
       ]
     },
     "colorscheme/chroma-glacier": {
-      "bytes": 19146,
+      "bytes": 19760,
       "files": [
         "data/colorschemes/chroma-glacier.json"
       ]
     },
     "colorscheme/chroma-gruvbox-dark": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-gruvbox-dark.json"
       ]
     },
     "colorscheme/chroma-kanagawa": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-kanagawa.json"
       ]
     },
     "colorscheme/chroma-matrix": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-matrix.json"
       ]
     },
     "colorscheme/chroma-midnight-signal": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-midnight-signal.json"
       ]
     },
     "colorscheme/chroma-mono-dark": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-mono-dark.json"
       ]
     },
     "colorscheme/chroma-mono-light": {
-      "bytes": 19146,
+      "bytes": 19760,
       "files": [
         "data/colorschemes/chroma-mono-light.json"
       ]
     },
     "colorscheme/chroma-moonlight": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-moonlight.json"
       ]
     },
     "colorscheme/chroma-nord": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-nord.json"
       ]
     },
     "colorscheme/chroma-paperwave": {
-      "bytes": 19146,
+      "bytes": 19760,
       "files": [
         "data/colorschemes/chroma-paperwave.json"
       ]
     },
     "colorscheme/chroma-rose-pine": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-rose-pine.json"
       ]
     },
     "colorscheme/chroma-sakura-day": {
-      "bytes": 19146,
+      "bytes": 19760,
       "files": [
         "data/colorschemes/chroma-sakura-day.json"
       ]
     },
     "colorscheme/chroma-solar-flare": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-solar-flare.json"
       ]
     },
     "colorscheme/chroma-sunlight": {
-      "bytes": 19146,
+      "bytes": 19760,
       "files": [
         "data/colorschemes/chroma-sunlight.json"
       ]
     },
     "colorscheme/chroma-tokyo-night": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-tokyo-night.json"
       ]
     },
     "colorscheme/chroma-toxic": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-toxic.json"
       ]
     },
     "colorscheme/chroma-ultraviolet": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-ultraviolet.json"
       ]
     },
     "colorscheme/chroma-voltage": {
-      "bytes": 19145,
+      "bytes": 19759,
       "files": [
         "data/colorschemes/chroma-voltage.json"
       ]
     },
     "core": {
-      "bytes": 18721,
+      "bytes": 19335,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -745,7 +763,7 @@
       ]
     },
     "desktop": {
-      "bytes": 3059099,
+      "bytes": 3076435,
       "files": [
         "data/colorschemes/chroma-aqua-circuit.json",
         "data/colorschemes/chroma-aurora.json",
@@ -803,6 +821,8 @@
         "qml/components/MediaModule.qml",
         "qml/components/Palette.qml",
         "qml/components/StatusCluster.qml",
+        "qml/components/ThemeCatalog.js",
+        "qml/components/ThemePanel.qml",
         "qml/components/UtilityButton.qml",
         "qml/components/WorkspaceRail.qml",
         "qml/components/bar/chroma/Main.qml",
@@ -817,157 +837,157 @@
       ]
     },
     "preset/chroma-aqua-circuit": {
-      "bytes": 18865,
+      "bytes": 19479,
       "files": [
         "data/presets/chroma-aqua-circuit.json"
       ]
     },
     "preset/chroma-aurora": {
-      "bytes": 18859,
+      "bytes": 19473,
       "files": [
         "data/presets/chroma-aurora.json"
       ]
     },
     "preset/chroma-candy-static": {
-      "bytes": 18865,
+      "bytes": 19479,
       "files": [
         "data/presets/chroma-candy-static.json"
       ]
     },
     "preset/chroma-catppuccin-mocha": {
-      "bytes": 18869,
+      "bytes": 19483,
       "files": [
         "data/presets/chroma-catppuccin-mocha.json"
       ]
     },
     "preset/chroma-default": {
-      "bytes": 18785,
+      "bytes": 19399,
       "files": [
         "data/presets/chroma-default.json"
       ]
     },
     "preset/chroma-dracula": {
-      "bytes": 18860,
+      "bytes": 19474,
       "files": [
         "data/presets/chroma-dracula.json"
       ]
     },
     "preset/chroma-ember": {
-      "bytes": 18858,
+      "bytes": 19472,
       "files": [
         "data/presets/chroma-ember.json"
       ]
     },
     "preset/chroma-everforest-dark": {
-      "bytes": 18868,
+      "bytes": 19482,
       "files": [
         "data/presets/chroma-everforest-dark.json"
       ]
     },
     "preset/chroma-glacier": {
-      "bytes": 18861,
+      "bytes": 19475,
       "files": [
         "data/presets/chroma-glacier.json"
       ]
     },
     "preset/chroma-gruvbox-dark": {
-      "bytes": 18865,
+      "bytes": 19479,
       "files": [
         "data/presets/chroma-gruvbox-dark.json"
       ]
     },
     "preset/chroma-kanagawa": {
-      "bytes": 18861,
+      "bytes": 19475,
       "files": [
         "data/presets/chroma-kanagawa.json"
       ]
     },
     "preset/chroma-matrix": {
-      "bytes": 18859,
+      "bytes": 19473,
       "files": [
         "data/presets/chroma-matrix.json"
       ]
     },
     "preset/chroma-midnight-signal": {
-      "bytes": 18868,
+      "bytes": 19482,
       "files": [
         "data/presets/chroma-midnight-signal.json"
       ]
     },
     "preset/chroma-mono-dark": {
-      "bytes": 18862,
+      "bytes": 19476,
       "files": [
         "data/presets/chroma-mono-dark.json"
       ]
     },
     "preset/chroma-mono-light": {
-      "bytes": 18864,
+      "bytes": 19478,
       "files": [
         "data/presets/chroma-mono-light.json"
       ]
     },
     "preset/chroma-moonlight": {
-      "bytes": 18862,
+      "bytes": 19476,
       "files": [
         "data/presets/chroma-moonlight.json"
       ]
     },
     "preset/chroma-nord": {
-      "bytes": 18857,
+      "bytes": 19471,
       "files": [
         "data/presets/chroma-nord.json"
       ]
     },
     "preset/chroma-paperwave": {
-      "bytes": 18863,
+      "bytes": 19477,
       "files": [
         "data/presets/chroma-paperwave.json"
       ]
     },
     "preset/chroma-rose-pine": {
-      "bytes": 18862,
+      "bytes": 19476,
       "files": [
         "data/presets/chroma-rose-pine.json"
       ]
     },
     "preset/chroma-sakura-day": {
-      "bytes": 18864,
+      "bytes": 19478,
       "files": [
         "data/presets/chroma-sakura-day.json"
       ]
     },
     "preset/chroma-solar-flare": {
-      "bytes": 18864,
+      "bytes": 19478,
       "files": [
         "data/presets/chroma-solar-flare.json"
       ]
     },
     "preset/chroma-sunlight": {
-      "bytes": 18862,
+      "bytes": 19476,
       "files": [
         "data/presets/chroma-sunlight.json"
       ]
     },
     "preset/chroma-tokyo-night": {
-      "bytes": 18864,
+      "bytes": 19478,
       "files": [
         "data/presets/chroma-tokyo-night.json"
       ]
     },
     "preset/chroma-toxic": {
-      "bytes": 18858,
+      "bytes": 19472,
       "files": [
         "data/presets/chroma-toxic.json"
       ]
     },
     "preset/chroma-ultraviolet": {
-      "bytes": 18864,
+      "bytes": 19478,
       "files": [
         "data/presets/chroma-ultraviolet.json"
       ]
     },
     "preset/chroma-voltage": {
-      "bytes": 18860,
+      "bytes": 19474,
       "files": [
         "data/presets/chroma-voltage.json"
       ]
@@ -2013,5 +2033,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.3.0"
+  "version": "1.3.1"
 }

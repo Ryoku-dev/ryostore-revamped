@@ -74,8 +74,8 @@ AppContainer {
         target: SettingsService
     }
 
-    // Colours, fonts and the terminal font belong to Ryoku Settings; the groups
-    // below are a read-only view of the current values.
+    // Colours, fonts and the terminal font belong to Ryoku Settings. Color Theme
+    // applies Minflair's theme through Ryoku (Core/Theme.qml); Fonts is read-only.
     AppGroup {
         title: "Ryoku Settings"
         icon: "tune"
@@ -107,7 +107,6 @@ AppContainer {
     AppGroup {
         title: "Color Theme"
         icon: "color-palette"
-        enabled: false
 
         SettingToggle {
             label: "Dynamic Colors"

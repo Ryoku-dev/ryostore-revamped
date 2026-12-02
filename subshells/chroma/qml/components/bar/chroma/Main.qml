@@ -7,6 +7,7 @@ import Quickshell.Wayland
 import shell.services
 import shell.barkit as Pill
 import "../.." as C
+import "../../ThemeCatalog.js" as Catalog
 
 // CHROMA bar for Ryoku.
 //
@@ -48,6 +49,25 @@ PanelWindow {
 
     C.Palette {
         id: chroma
+    }
+
+    // CHROMA's theme browser, loaded only while open (see ThemePanel.qml).
+    property bool themesOpen: false
+
+    function cycleTheme(step) {
+        const count = Catalog.themes.length
+        const next = ((Catalog.activeIndex(Shells.index ? Shells.index.lookApplied : null) + step) % count + count) % count
+        Quickshell.execDetached(["ryoku-shell", "shells", "apply", "chroma", Catalog.themes[next].preset])
+    }
+
+    LazyLoader {
+        active: win.themesOpen
+        C.ThemePanel {
+            screen: win.modelData
+            colors: chroma
+            barHeight: win.barHeight + win.outerMargin
+            onCloseRequested: win.themesOpen = false
+        }
     }
 
     // CHROMA's bar is a set of discrete modules floating in one horizontal
@@ -130,6 +150,9 @@ PanelWindow {
             C.StatusCluster {
                 height: parent.height
                 colors: chroma
+                themesOpen: win.themesOpen
+                onThemesToggled: win.themesOpen = !win.themesOpen
+                onThemeCycled: step => win.cycleTheme(step)
             }
 
             C.ClockModule {

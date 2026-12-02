@@ -2,30 +2,30 @@
   "absolute": {
     "baseline": {
       "cpuPct": 0.067,
-      "gpuMB": 221.5,
+      "gpuMB": 217.1,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 1009.2,
-      "unseenPidsPerMin": 30.0,
-      "wakeupsPerSec": 7.7
+      "pssMB": 1013.8,
+      "unseenPidsPerMin": 37.0,
+      "wakeupsPerSec": 7.8
     },
     "item": {
-      "cpuPct": 0.133,
-      "gpuMB": 295.9,
+      "cpuPct": 0.1,
+      "gpuMB": 299.9,
       "launchesPerMin": 0.0,
       "processes": 2,
-      "pssMB": 1065.0,
-      "unseenPidsPerMin": 38.0,
-      "wakeupsPerSec": 10.2
+      "pssMB": 1066.9,
+      "unseenPidsPerMin": 36.0,
+      "wakeupsPerSec": 9.0
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.07,
-    "gpuMB": 74.4,
+    "cpuPct": 0.03,
+    "gpuMB": 82.8,
     "launchesPerMin": 0.0,
-    "pssMB": 55.8,
-    "wakeupsPerSec": 2.5
+    "pssMB": 53.1,
+    "wakeupsPerSec": 1.2
   },
   "id": "caelestia",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-01T18:16:40-05:00",
-  "ryoku": "hub-design/tree-sidebar-v1-654-gf6e47ba94",
+  "measuredAt": "2026-12-01T21:31:10-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-670-gb89d67555",
   "tier": "standard",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

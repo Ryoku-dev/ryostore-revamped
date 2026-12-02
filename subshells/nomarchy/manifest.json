@@ -982,8 +982,8 @@
       "destination": "bin/omarchy-theme-set",
       "install": true,
       "mode": "0755",
-      "sha256": "797f6b71d47d7b296981f162a61fbe6dd7993f94f7ad5ea572afc28a81683df1",
-      "size": 4305,
+      "sha256": "ca092c1865e775da2e6617691434a28c96af9ead43a3b5d4d6037f38035cb6da",
+      "size": 4801,
       "source": "bin/omarchy-theme-set"
     },
     {
@@ -1326,8 +1326,8 @@
       "destination": "data/default/omarchy/omarchy-menu.jsonc",
       "install": true,
       "mode": "0644",
-      "sha256": "1388df337ef175e3bb67fe1a4641aa5381a5226696b7bb21b265e10b3cbe288d",
-      "size": 4070,
+      "sha256": "4d7f7af7516ac1f2c89c2e38764989d049862e89aecfecc26dd938750f507128",
+      "size": 4066,
       "source": "data/default/omarchy/omarchy-menu.jsonc"
     },
     {
@@ -1958,8 +1958,8 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "b6daa68769f35b8adc64f490f24f153f0c9fb5a8108b35dc0df2e76a89f64ce3",
-      "size": 45389,
+      "sha256": "b04859987798a1afce4927596188b28c75d04119147b76fbf62d2490801e87e5",
+      "size": 47956,
       "source": "data/upstream/divergence.json"
     },
     {
@@ -1982,7 +1982,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "e7e5e1f401ece88a35da5600dd4cfbd812a94a44597d1cb47c4f66b272ebe2a1",
+      "sha256": "ca81c44d9d78774f5311612fcdb396abc51200c62c24fe5388ab116ff0d6b7fa",
       "size": 3013,
       "source": "item.toml"
     },
@@ -3814,7 +3814,7 @@
   "id": "nomarchy",
   "parts": {
     "bar": {
-      "bytes": 3432436,
+      "bytes": 3432928,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -4313,7 +4313,7 @@
       ]
     },
     "desktop": {
-      "bytes": 23788139,
+      "bytes": 23791198,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -4760,7 +4760,7 @@
       ]
     },
     "launcher/nomarchy": {
-      "bytes": 1842816,
+      "bytes": 1843308,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -4971,7 +4971,7 @@
       ]
     },
     "powerMenu/nomarchy-system": {
-      "bytes": 1842196,
+      "bytes": 1842688,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -6473,5 +6473,5 @@
       "osd"
     ]
   },
-  "version": "1.2.1"
+  "version": "1.2.2"
 }

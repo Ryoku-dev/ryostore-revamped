@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.15,
-      "gpuMB": 266.6,
+      "cpuPct": 0.183,
+      "gpuMB": 270.6,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 1839.9,
+      "pssMB": 1837.0,
       "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 22.2
+      "wakeupsPerSec": 22.4
     },
     "item": {
-      "cpuPct": 0.233,
-      "gpuMB": 254.2,
-      "launchesPerMin": 8.0,
+      "cpuPct": 0.25,
+      "gpuMB": 255.3,
+      "launchesPerMin": 6.0,
       "processes": 2,
-      "pssMB": 1899.8,
-      "unseenPidsPerMin": 0.0,
+      "pssMB": 1904.9,
+      "unseenPidsPerMin": 2.0,
       "wakeupsPerSec": 29.9
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.08,
-    "gpuMB": -12.4,
-    "launchesPerMin": 8.0,
-    "pssMB": 59.9,
-    "wakeupsPerSec": 7.7
+    "cpuPct": 0.07,
+    "gpuMB": -15.3,
+    "launchesPerMin": 6.0,
+    "pssMB": 67.9,
+    "wakeupsPerSec": 7.5
   },
   "id": "ii-p3drovfx",
   "leftoverProcesses": [],
@@ -37,10 +37,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-12-01T18:25:51-05:00",
-  "ryoku": "hub-design/tree-sidebar-v1-654-gf6e47ba94",
+  "measuredAt": "2026-12-01T21:40:21-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-670-gb89d67555",
   "tier": "standard",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

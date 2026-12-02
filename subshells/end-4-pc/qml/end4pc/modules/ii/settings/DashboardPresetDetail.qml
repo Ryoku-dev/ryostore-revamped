@@ -124,7 +124,10 @@ Item {
         if (preset.source === "mine" && !(info.origin ?? "")) Presets.checkOwnership(preset.name);
     }
 
-    readonly property var facts: (online && onlineSummary === null) ? [] : [
+    readonly property var facts: info.theme ? [
+        { icon: "palette", label: Translation.tr("Colors"), value: info.palette ?? "" },
+        { icon: "contrast", label: Translation.tr("Mode"), value: info.mode !== "" ? info.mode : Translation.tr("Yours") }
+    ] : (online && onlineSummary === null) ? [] : [
         { icon: "toast", label: Translation.tr("Bar position"), value: info.barPosition ?? "" },
         { icon: "style", label: Translation.tr("Bar style"), value: info.barStyle ?? "" },
         { icon: "palette", label: Translation.tr("Colors"), value: info.palette ?? "" },
@@ -277,7 +280,7 @@ Item {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             visible: !root.renaming
-                            text: PresetsOnline.displayName(root.preset.name).replace(/_/g, " ")
+                            text: root.info.title ?? PresetsOnline.displayName(root.preset.name).replace(/_/g, " ")
                             font.pixelSize: 28
                             font.weight: Font.DemiBold
                             color: Appearance.colors.colOnSecondaryContainer

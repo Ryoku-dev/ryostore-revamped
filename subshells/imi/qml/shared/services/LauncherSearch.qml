@@ -1657,13 +1657,13 @@ function jsEvalMath(expr) {
         {
             action: "dark",
             execute: () => {
-                MaterialThemeLoader.openStyleSettings();
+                MaterialThemeLoader.setDarkMode(true);
             }
         },
         {
             action: "light",
             execute: () => {
-                MaterialThemeLoader.openStyleSettings();
+                MaterialThemeLoader.setDarkMode(false);
             }
         },
         {

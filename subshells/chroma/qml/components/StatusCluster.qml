@@ -11,6 +11,10 @@ Style.StyleRect {
     id: root
 
     required property var colors
+    // CHROMA's theme button: click toggles the theme browser, right-click cycles themes.
+    property bool themesOpen: false
+    signal themesToggled()
+    signal themeCycled(int step)
 
     readonly property real outputVolume: Audio.sink && Audio.sink.audio
         ? Math.max(0, Math.min(1, Audio.sink.audio.volume))
@@ -52,7 +56,9 @@ Style.StyleRect {
             colors: root.colors
             icon: "palette"
             accentIndex: 2
-            onClicked: ShellState.requestSurfaceActive("wallpaper", undefined)
+            active: root.themesOpen
+            onClicked: root.themesToggled()
+            onRightClicked: root.themeCycled(1)
         }
 
         C.UtilityButton {

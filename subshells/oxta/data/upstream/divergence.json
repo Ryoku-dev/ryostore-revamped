@@ -1426,6 +1426,9 @@
       "class": "transformed-only",
       "upstream": "modules/services/PowerProfileClient.qml"
     },
+    "qml/modules/services/PresetsService.qml": {
+      "class": "adapter"
+    },
     "qml/modules/services/ScreenRecorder.qml": {
       "class": "adapter"
     },
@@ -1829,6 +1832,15 @@
       "class": "transformed-only",
       "upstream": "modules/widgets/presets/PresetsButton.qml"
     },
+    "qml/modules/widgets/presets/PresetsPopup.qml": {
+      "class": "transformed-only",
+      "upstream": "modules/widgets/presets/PresetsPopup.qml"
+    },
+    "qml/modules/widgets/presets/PresetsTab.qml": {
+      "class": "patched",
+      "lines": null,
+      "upstream": "modules/widgets/presets/PresetsTab.qml"
+    },
     "qml/modules/widgets/presets/qmldir": {
       "class": "adapter"
     },
@@ -1875,10 +1887,10 @@
   },
   "schema": 1,
   "summary": {
-    "adapter": 106,
+    "adapter": 107,
     "identical": 212,
-    "patched": 28,
+    "patched": 29,
     "ryoku-only": 31,
-    "transformed-only": 116
+    "transformed-only": 117
   }
 }

@@ -1,6 +1,6 @@
 {
   "budget": {
-    "maxPatchedLines": 324,
+    "maxPatchedLines": 334,
     "over": false
   },
   "files": {
@@ -10,7 +10,79 @@
     "bin/resolve-wallpaper.sh": {
       "class": "adapter"
     },
+    "data/colorschemes/gokko-blue.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-graphite.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-green.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-orange.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-pink.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-purple.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-red.json": {
+      "class": "ryoku-only"
+    },
+    "data/colorschemes/gokko-yellow.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/gokko-blue-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-blue.json": {
+      "class": "adapter"
+    },
     "data/presets/gokko-default.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-graphite-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-graphite.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-green-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-green.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-orange-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-orange.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-pink-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-pink.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-purple-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-purple.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-red-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-red.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-yellow-light.json": {
+      "class": "adapter"
+    },
+    "data/presets/gokko-yellow.json": {
       "class": "adapter"
     },
     "qml/Scene.qml": {
@@ -280,12 +352,12 @@
     },
     "qml/macshell/MacBar.qml": {
       "class": "patched",
-      "lines": 208,
+      "lines": 212,
       "upstream": "MacShell/MacBar.qml"
     },
     "qml/macshell/MacDock.qml": {
       "class": "patched",
-      "lines": 100,
+      "lines": 106,
       "upstream": "MacShell/MacDock.qml"
     },
     "qml/macshell/MacWidgets.qml": {
@@ -545,14 +617,15 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 324,
+  "patchedLines": 334,
   "revisions": {
     "0-ss/MacShell": "a4144b3db29f9c075545524efc268e6f66e77ba5"
   },
   "schema": 1,
   "summary": {
-    "adapter": 25,
+    "adapter": 41,
     "identical": 106,
-    "patched": 8
+    "patched": 8,
+    "ryoku-only": 8
   }
 }

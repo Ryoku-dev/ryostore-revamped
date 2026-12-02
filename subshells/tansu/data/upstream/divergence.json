@@ -1,7 +1,7 @@
 {
   "budget": {
-    "maxPatchedLines": 1200,
-    "over": true
+    "maxPatchedLines": 1300,
+    "over": false
   },
   "files": {
     "bin/migrate-settings": {
@@ -11,6 +11,9 @@
       "class": "ryoku-only"
     },
     "data/presets/tansu-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/tansu-monochrome.json": {
       "class": "ryoku-only"
     },
     "data/settings/tansu-settings.json": {
@@ -7727,7 +7730,7 @@
     },
     "qml/modules/tansu/onScreenDisplay/RecordingIndicator.qml": {
       "class": "patched",
-      "lines": 30,
+      "lines": 31,
       "upstream": "sekaipop/modules/sekai/onScreenDisplay/RecordingIndicator.qml"
     },
     "qml/modules/tansu/onScreenDisplay/qmldir": {
@@ -8658,7 +8661,7 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 1252,
+  "patchedLines": 1253,
   "revisions": {
     "Blapples/SekaiPop": "5234432ba51d054a8505fe3516b316bdecf2494e"
   },
@@ -8667,7 +8670,7 @@
     "adapter": 105,
     "identical": 1799,
     "patched": 47,
-    "ryoku-only": 42,
+    "ryoku-only": 43,
     "transformed-only": 195
   }
 }

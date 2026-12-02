@@ -306,7 +306,7 @@
       "name": "Launcher",
       "description": "",
       "folder": "modules/launcher",
-      "entry": null
+      "entry": "qml/components/launcher/caelestia-launcher/Main.qml"
     },
     {
       "kind": "notification",

@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "enabled": true,
-  "reason": "",
+  "reason": "Budget 334 (from 324): +10 lines for the five theme call sites (Dock Appearance tiles and accent swatches, the Dark Mode menu item and Control Center tile) that hand the choice to MacHost.chooseAppearance/chooseAccent, which apply gokko-<accent>[-light] through Ryoku's shells apply; the logic lives in the MacHost adapter.",
   "origin": "upstream",
   "upstreams": [
     {
@@ -120,7 +120,7 @@
     "MacLock/hyprland.lua"
   ],
   "budget": {
-    "maxPatchedLines": 324
+    "maxPatchedLines": 334
   },
   "derive": [
     {

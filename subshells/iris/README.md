@@ -28,7 +28,7 @@ The iRiS notification banners, sidebars, control centre and wallpaper picker are
 
 iNiR's theme presets become colour schemes. `qml/inir/modules/common/ThemePresets.qml` is carried unchanged (imports renamed) as their source for the `inir-theme-presets` extractor; no `qmldir` lists it, so Shima never loads it and never writes a palette. The wallpaper and custom presets are not fixed palettes and give no scheme.
 
-Ordinary surfaces use the shared `shell.barkit.StyleRect`, including canonical content clipping. Colours and logical corner tokens follow `shell.services.Theme` and source Ui tokens live across Lithic, Material, Adwaita and Fluent. The island's fused field, meters, avatars and other geometric/data primitives retain their geometry. Appearance opens Ryoku's global Style settings; Shima does not own a separate desktop palette.
+Ordinary surfaces use the shared `shell.barkit.StyleRect`, including canonical content clipping. Colours and logical corner tokens follow `shell.services.Theme` and source Ui tokens live across Lithic, Material, Adwaita and Fluent. The island's fused field, meters, avatars and other geometric/data primitives retain their geometry. Appearance opens Ryoku's global Style settings; Shima does not own a separate desktop palette. Choosing a look also applies its `iris-<look>` preset, and the Studio's Colour theme row applies the colour presets, both with `ryoku-shell shells apply iris <preset>`.
 
 The vendored kit's legacy colour names and widget palette also read canonical
 Theme roles. A generated legacy palette can supply terminal data swatches, but

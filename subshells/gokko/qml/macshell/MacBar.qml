@@ -3714,7 +3714,7 @@ Scope {
                     }
                     m.push(msep());
                 }
-                m.push(mchk("Dark Mode", "", root.darkMode, function () { root.setAppearance(root.darkMode ? "light" : "dark"); }));
+                m.push(mchk("Dark Mode", "", root.darkMode, function () { MacHost.chooseAppearance(root, root.darkMode ? "light" : "dark"); }));
             } else if (name === "window") {
                 if (has) {
                     m.push(mi("Minimize", "", disp('hl.dsp.window.move({ workspace = "special:minimized", follow = false })')));
@@ -8172,7 +8172,7 @@ Scope {
                             kind: "contrast"
                             title: I18n.tr("Dark Mode")
                             subtitle: root.darkMode ? I18n.tr("On") : I18n.tr("Off")
-                            onClicked: root.setAppearance(root.darkMode ? "light" : "dark")
+                            onClicked: MacHost.chooseAppearance(root, root.darkMode ? "light" : "dark")
                         }
                     }
                     Component {

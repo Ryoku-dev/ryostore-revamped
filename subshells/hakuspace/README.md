@@ -76,8 +76,7 @@ These need something Ryoku does not host yet:
 - the task manager's process table, so End and Kill are unavailable;
 - removable drives in the dock;
 - the image editor (screenshot notifications open the file in the default app);
-- video wallpaper playback and cache settings (Ryogami's own);
-- HakuMenu's Theme tab (Ryoku's Style page owns colours).
+- video wallpaper playback and cache settings (Ryogami's own).
 
 ## Following upstream
 
@@ -91,7 +90,14 @@ new accent presets arrive on their own. Each accent is also a preset in either
 colour mode: `hakuspace-<accent>` (dark) and `hakuspace-<accent>-light`, the
 complete HakuSpace desktop with that scheme, light or dark set system-wide, and
 the focused window's border in the accent, as HakuSpace's style generator
-writes Hyprland's. The accent sets no font or wallpaper.
+writes Hyprland's. The accent sets no font or wallpaper. HakuMenu's Theme tab
+(type `~` or move to it) offers them as upstream does: Change Theme opens the
+action layer's theme page, whose Accent color list applies `hakuspace-<accent>`
+in the current mode, and Dark / Light Mode applies the current accent's preset in
+the other mode. The font rows open the item's Hub settings, which also hold the
+Cava (Audio wave), Dockbar and layout choices of upstream's tab; its Desktop Icons
+and Auto Random Wallpaper rows drove upstream scripts Ryoku does not ship
+(Ryogami owns wallpaper).
 
 - `qml/hakuspace/`: upstream's Hikai files.
 - `adapters/qml/hakuspace/services/`: Ryoku seams onto Ryoku's services, the Wm

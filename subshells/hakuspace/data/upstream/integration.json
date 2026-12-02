@@ -62,14 +62,9 @@
     "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/RecordSourcePage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
     "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ShellPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
     "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ShortcutPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
-    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
-    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeFontPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
-    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
-    "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemePage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
     "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeWaybarPage.qml": "Action layer pages that drive upstream-only scripts: Classic/Hikai backend switching, login-shell switching, Waybar themes, niri animation config, accent/font/size theming, desktop shortcuts and recorder source listing. Ryoku's Settings › Appearance › Style owns colours, light/dark and fonts; Ryoku owns compositor config.",
     "src/home/.config/quickshell/hakuspace/components/cava/**": "The Cava underbar: a screen-edge spectrum drawn by a second Quickshell process (cava.qml) fed by its own cava. Ryoku's own visualizer draws the screen-edge spectrum from the shared AudioBars feed, which the item's bar wave and dashboard use too.",
     "src/home/.config/quickshell/hakuspace/components/cava/CavaRenderer.qml": "The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
-    "src/home/.config/quickshell/hakuspace/components/hakumenu/ThemeList.qml": "HakuMenu's Theme tab drives upstream's theme scripts (hm_theme.sh: accent, Classic backend, desktop icons, wallpaper rotation). Ryoku's Style page owns colours and light/dark; the layout and Cava choices are on the item's Hub settings page.",
     "src/home/.config/quickshell/hakuspace/components/imageeditor/**": "The image editor needs upstream's ImageMagick backend (image_edit_ctl.py); Ryoku's screenshot tools (Ryoshot) edit captures.",
     "src/home/.config/quickshell/hakuspace/components/lock/LockReleaseOverlay.qml": "The Wayland session lock and its post-unlock reveal. Ryoku's lock process owns the session lock and PAM; the hakuspace-lock contribution draws inside it.",
     "src/home/.config/quickshell/hakuspace/components/settings/ActionLayerAnimationPreview.qml": "Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
@@ -322,6 +317,20 @@
     {
       "target": "qml/hakuspace/services/ClipboardHistory.qml",
       "reason": "Ryoku-owned bridge: clipboard_ctl.sh rows from Ryoku's clipboard history."
+    },
+    {
+      "target": "qml/hakuspace/components/actionmenu/pages/ThemeFontPage.qml",
+      "reason": "Ryoku seam: HakuSpace's font family and size are the item's own settings, so the Theme page's font rows open them in Hub instead of listing fc-list's fonts.",
+      "replaces": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeFontPage.qml"
+    },
+    {
+      "target": "qml/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml",
+      "reason": "Ryoku seam: HakuSpace's font family and size are the item's own settings, so the Theme page's font rows open them in Hub instead of listing fc-list's fonts.",
+      "replaces": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeFontSizePage.qml"
+    },
+    {
+      "target": "qml/hakuspace/services/HakuThemes.qml",
+      "reason": "Ryoku seam: HakuSpace's accents as its store presets (hakuspace-<accent>[-light]); the Theme tab and accent page apply them through Ryoku and mark the one in the shells index's lookApplied."
     }
   ],
   "identityExclusions": {},

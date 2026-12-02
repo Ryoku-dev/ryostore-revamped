@@ -342,7 +342,7 @@ Singleton {
         "ccEnabled": runtime.barUsers > 0 || runtime.sidebarUsers > 0,
         "notificationsEnabled": runtime.barUsers > 0,
         "osdReady": runtime.osdUsers > 0,
-        "accent": String(Ryoku.Theme.primary),
+        "accent": MacHost.appliedAccent || String(Ryoku.Theme.primary),
         "darkMode": Ryoku.Theme.dark,
         "appearanceMode": Ryoku.Theme.dark ? "dark" : "light",
         "wallpaperPath": runtime.hostWallpaper,
@@ -352,7 +352,7 @@ Singleton {
     })
     readonly property var dockHolds: ({
         "dockEnabled": runtime.dockUsers > 0 && runtime.dockShown > 0,
-        "accent": String(Ryoku.Theme.primary),
+        "accent": MacHost.appliedAccent || String(Ryoku.Theme.primary),
         "darkMode": Ryoku.Theme.dark,
         "appearanceMode": Ryoku.Theme.dark ? "dark" : "light",
         "wallpaperPath": runtime.hostWallpaper

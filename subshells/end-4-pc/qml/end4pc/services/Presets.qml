@@ -7,10 +7,13 @@ import Quickshell
 import "../modules/common"
 
 // Upstream presets rewrite the whole shell config, wallpaper and colours
-// through scripts that are not shipped here: in Ryoku the wallpaper and the
-// palette are not the item's to set. The models list the item's own preset
-// folders (empty unless the user puts files there) and every action is a
-// no-op, so the presets page shows empty lists rather than failing.
+// through scripts that are not shipped here. In Ryoku the presets are the
+// item's store presets (data/presets, end-4-pc-<scheme>[-light] and the
+// default), which the presets page lists as its one source; applying one runs
+// `ryoku-shell shells apply end-4-pc <preset>`, which changes the colours and
+// light or dark across the desktop and keeps the user's own look for "Restore
+// my previous look". Saving, sharing, importing and the online gallery have no
+// Ryoku apply path, so the page leaves them out and their actions do nothing.
 Singleton {
     id: root
 
@@ -22,7 +25,7 @@ Singleton {
 
     FolderListModel {
         id: presetsFolderModel
-        folder: Qt.resolvedUrl(Directories.userPresetsPath)
+        folder: Qt.resolvedUrl("../../../data/presets/")
         showDirs: false
         nameFilters: ["*.json"]
     }
@@ -110,6 +113,8 @@ Singleton {
     }
 
     function apply(name) {
+        if (!/^end-4-pc(-[a-z0-9-]+)?$/.test(name)) return
+        Quickshell.execDetached(["ryoku-shell", "shells", "apply", "end-4-pc", name])
     }
 
     function applyOnline(name) {

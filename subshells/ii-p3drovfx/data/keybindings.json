@@ -461,11 +461,19 @@
     },
     {
       "chord": "",
-      "command": [],
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "editMode",
+        "toggle"
+      ],
       "id": "ii-66bb93be56380cb3",
-      "reason": "Global shortcut with a computed name (registered per entry by upstream code); Ryoku installs no compositor bind for it.",
+      "reason": "IPC target `editMode` (toggle, open, close), live while an ii part is loaded; the full desktop mounts Edit Mode's chrome while the mode is on. Ryoku installs no bind for it; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "66bb93be56380cb3",
-      "status": "excluded"
+      "status": "ported"
     },
     {
       "chord": "",
@@ -476,7 +484,7 @@
         "quickshell:editModeToggle"
       ],
       "id": "ii-281efe7b02ce577d",
-      "reason": "Registered as Quickshell global shortcut while its ii panel is loaded. Ryoku installs no compositor bind; add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "reason": "Upstream binds Super+Shift+E to it. Registered as Quickshell global shortcut while an ii part is loaded; the full desktop mounts Edit Mode's chrome while the mode is on. Ryoku installs no compositor bind (Super+Shift+E is unused by Ryoku; Super+Shift+D stays Ryoku's Stage Editor); add a chord in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "281efe7b02ce577d",
       "status": "ported"
     },

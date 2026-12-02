@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import stage.modules.common as PlatformTime
+import stage as Stage
 import QtQuick
 import Quickshell
 import shell.services as HostServices
@@ -83,6 +84,32 @@ Scope {
         source: "shared/common/panels/windowSwitcher/WindowSwitcherPanel.qml"
     }
     WindowSwitcherPeek {}
+
+    // Edit Mode's chrome (shared/editor), which ii's family mounts beside the
+    // background. Loaded by URL only while the mode is on or on its way out:
+    // `editMode open` (or the editModeToggle shortcut) creates it with its
+    // surface, and it is destroyed once the exit has finished.
+    LazyLoader {
+        active: GlobalStates.editMode || GlobalStates.editProgress > 0
+        source: Qt.resolvedUrl("shared/editor/EditModeChrome.qml")
+    }
+    // Imi's Edit Mode and Ryoku's Stage Editor are two chromes framing the same
+    // desktop: the one asked for last takes the screen and the other closes.
+    Connections {
+        target: GlobalStates
+        function onEditModeChanged() {
+            if (GlobalStates.editMode && Stage.GlobalStates.editMode)
+                Stage.GlobalStates.closeEditMode();
+        }
+    }
+    Connections {
+        target: Stage.GlobalStates
+        function onEditModeChanged() {
+            if (Stage.GlobalStates.editMode && GlobalStates.editMode)
+                GlobalStates.closeEditMode();
+        }
+    }
+
     // background.wallpaperPath follows the host Session wallpaper (used by
     // the sidebar banner and search previews).
     function syncWallpaperPath() {

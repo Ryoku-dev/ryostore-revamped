@@ -8,8 +8,9 @@ import shell.services as Ryoku
 // themes, no matugen, no GTK / Qt / KDE / Discord theming). Every colour role
 // upstream's palettes carry is worked out here from Ryoku's Theme, so Theme,
 // ThemeSet, LockPalette, PadPalette and ScrapbookTheme stay as upstream wrote
-// them. A theme or mode change asked for from Tansu opens Ryoku Hub on its
-// Style page, the one place the whole system's look is chosen.
+// them. Picking Monochrome applies the tansu-monochrome preset through Ryoku;
+// picking Ryoku, or a mode change, opens Ryoku Hub on its Style page, the one
+// place the whole system's own look is chosen.
 //
 // The roles (see upstream for what each colours):
 //   border      a dark tinted neutral: outlines, shadows, dark text
@@ -59,14 +60,25 @@ Singleton {
         hoverTint: root.mix(root.lightest, root.accentA, 0.14),
         boardBg: root.mix(root.lightest, root.accentA, 0.04),
         boardDot: root.mix(root.lightest, root.accentA, 0.20),
-        mono: false
+        mono: root.current === "mono"
     })
 
-    // One theme: Ryoku's. (Project SEKAI's unit themes are not part of Tansu.)
+    // Ryoku's own colours, and upstream's Monochrome (extraGroups): picking it applies
+    // the tansu-monochrome preset, which recolours the whole desktop in its greys
+    // (Hub keeps "Restore my previous look"). The swatch is upstream's mono palette.
+    // (Project SEKAI's unit themes are not part of Tansu.)
     readonly property var baseGroups: [{ id: "ryoku", name: "Ryoku", c: root.palette }]
-    readonly property var groups: root.baseGroups
-    readonly property string current: "ryoku"
-    readonly property string currentName: "Ryoku"
+    readonly property var extraGroups: [
+        { id: "mono", name: "Monochrome", c: { mono: true, border: "#444444", A: "#f4f4f4", B: "#bdbdbd", deep: "#1a1a1a", rimHi: "#9a9a9a", bezel: "#333333", wallLight: "#bcbcbc", wallMid: "#757575", wallDark: "#4a4a4a", hardware: "#121212", divider: "#ececec", lens: "#6a6a6a", glint: "#d0d0d0", hoverTint: "#e9e9e9", boardBg: "#f4f4f4", boardDot: "#d4d4d4", lockMint: "#e6e6e6", lockPink: "#9e9e9e" } }
+    ]
+    readonly property var groups: root.baseGroups.concat(root.extraGroups)
+    // Monochrome is current while it is the preset Ryoku applied last (the shells
+    // index's lookApplied, kept until the user's look is restored).
+    readonly property string current: {
+        const applied = Ryoku.Shells.index ? Ryoku.Shells.index.lookApplied : null
+        return applied && applied.item === "tansu" && applied.preset === "tansu-monochrome" ? "mono" : "ryoku"
+    }
+    readonly property string currentName: root.current === "mono" ? "Monochrome" : "Ryoku"
     readonly property bool themeLoaded: true
     readonly property bool touched: true
     readonly property var customColors: null
@@ -105,10 +117,13 @@ Singleton {
         return root.palette
     }
 
-    // A theme picked in Tansu (Settings, Edit Desktop): the look is Ryoku's, so
-    // the pick is made in Hub.
+    // A theme picked in Tansu (Settings, Edit Desktop): Monochrome is applied to the
+    // whole desktop as its store preset; Ryoku's own colours are picked in Hub.
     function pickTheme(name, id) {
-        root.openStyle()
+        if (id === "mono")
+            Quickshell.execDetached(["ryoku-shell", "shells", "apply", "tansu", "tansu-monochrome"])
+        else
+            root.openStyle()
     }
 
     // Programmatic changes (a desktop preset, the Palette tool's undo) name a

@@ -240,6 +240,22 @@
       "transformed": "6ce3788f02505e0ad07515f2e89e15a7c5397ee558ca77475e293787b9f04f26",
       "upstream": "hakuimaku/hakuspace"
     },
+    "qml/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml": {
+      "blob": "648e8cdbc5c5739c431919e3fa94c4ef22e33a7d",
+      "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemeAccentPage.qml",
+      "sha256": "57a7d2c3106c616064a3649f22dff0a344e8dbe609f0a369fc77b477c9705c48",
+      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
+      "transformed": "57a7d2c3106c616064a3649f22dff0a344e8dbe609f0a369fc77b477c9705c48",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/actionmenu/pages/ThemePage.qml": {
+      "blob": "073a8ed61d1b0865f79dc99812ac8646ea6944d5",
+      "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/pages/ThemePage.qml",
+      "sha256": "6047162a09235c82f373c1f836b3eb14645b7feab7921d4ce8f38858a50a1673",
+      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
+      "transformed": "6047162a09235c82f373c1f836b3eb14645b7feab7921d4ce8f38858a50a1673",
+      "upstream": "hakuimaku/hakuspace"
+    },
     "qml/hakuspace/components/actionmenu/qmldir": {
       "blob": "08b9680de144f09c9128ba05ee82a610ca3e82eb",
       "path": "src/home/.config/quickshell/hakuspace/components/actionmenu/qmldir",
@@ -726,6 +742,14 @@
       "sha256": "761012e8a76b645c52984ce6e2fd5475f12aacfff62b282051c11ddc3b311ac8",
       "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
       "transformed": "761012e8a76b645c52984ce6e2fd5475f12aacfff62b282051c11ddc3b311ac8",
+      "upstream": "hakuimaku/hakuspace"
+    },
+    "qml/hakuspace/components/hakumenu/ThemeList.qml": {
+      "blob": "19731255a429b79721b1148d303a6fa7a133c3b4",
+      "path": "src/home/.config/quickshell/hakuspace/components/hakumenu/ThemeList.qml",
+      "sha256": "d24e7737ca9c01ddd94c2345fe8efe5da8f9bafe8b80aee12f29e9ba56ee37c1",
+      "since": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
+      "transformed": "d24e7737ca9c01ddd94c2345fe8efe5da8f9bafe8b80aee12f29e9ba56ee37c1",
       "upstream": "hakuimaku/hakuspace"
     },
     "qml/hakuspace/components/lock/InkDropletField.qml": {

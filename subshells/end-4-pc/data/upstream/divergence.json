@@ -84,7 +84,55 @@
       "class": "identical",
       "upstream": "scripts/colors/schemes/tokyonight.json"
     },
+    "data/presets/end-4-pc-catppuccin-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-catppuccin.json": {
+      "class": "ryoku-only"
+    },
     "data/presets/end-4-pc-default.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-dracula-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-dracula.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-everforest-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-everforest.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-gruvbox-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-gruvbox.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-nord-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-nord.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-onedark-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-onedark.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-rosepine-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-rosepine.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-tokyonight-light.json": {
+      "class": "ryoku-only"
+    },
+    "data/presets/end-4-pc-tokyonight.json": {
       "class": "ryoku-only"
     },
     "data/settings/end-4-pc-settings.json": {
@@ -2244,7 +2292,8 @@
       "upstream": "modules/ii/settings/DashboardPaletteCard.qml"
     },
     "qml/end4pc/modules/ii/settings/DashboardPresetDetail.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 7,
       "upstream": "modules/ii/settings/DashboardPresetDetail.qml"
     },
     "qml/end4pc/modules/ii/settings/DashboardPresetUploadGuide.qml": {
@@ -2252,7 +2301,8 @@
       "upstream": "modules/ii/settings/DashboardPresetUploadGuide.qml"
     },
     "qml/end4pc/modules/ii/settings/DashboardPresetsPage.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 26,
       "upstream": "modules/ii/settings/DashboardPresetsPage.qml"
     },
     "qml/end4pc/modules/ii/settings/DashboardResetCard.qml": {
@@ -2865,6 +2915,9 @@
       "class": "identical",
       "upstream": "scripts/ai/show-running-vllm-models.sh"
     },
+    "qml/end4pc/scripts/colors/switchwall.sh": {
+      "class": "adapter"
+    },
     "qml/end4pc/scripts/football/football.py": {
       "class": "identical",
       "upstream": "scripts/football/football.py"
@@ -3319,16 +3372,16 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 323,
+  "patchedLines": 356,
   "revisions": {
     "pctrade/end4-pC": "fdbcc083bc524ee8ec14251916740892ec7676c5"
   },
   "schema": 1,
   "summary": {
-    "adapter": 124,
+    "adapter": 125,
     "identical": 165,
-    "patched": 33,
-    "ryoku-only": 52,
-    "transformed-only": 490
+    "patched": 35,
+    "ryoku-only": 68,
+    "transformed-only": 488
   }
 }

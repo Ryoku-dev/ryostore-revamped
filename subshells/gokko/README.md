@@ -32,8 +32,9 @@ session actions, the wallpaper, Night Shift, Keep Awake, Do Not Disturb and
 updates to Ryoku. `qml/gokko/runtime/Runtime.qml` replaces MacShell's
 `shell.qml`: it loads each MacShell part only while one of Gokko's entries uses
 it, feeds the bar Ryoku's notifications and Ryogami's wallpaper, and holds
-MacShell's accent and light/dark to Ryoku Settings while writing the user's own
-values back to MacShell's files.
+MacShell's accent and light/dark to Ryoku Settings (the accent to the Gokko
+theme Ryoku applied last, while one is) while writing the user's own values
+back to MacShell's files.
 
 MacShell's look is Light or Dark plus one of eight accents (`accentChoices` in
 `MacDock.qml`). Each accent is a colour scheme, `gokko-<accent>`, on MacShell's

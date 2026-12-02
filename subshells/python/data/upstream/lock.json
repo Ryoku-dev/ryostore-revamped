@@ -2216,12 +2216,44 @@
       "transformed": "740a5ce79437d4358c0e2e8161666ddf67a51fa9c26128519dcf5aff58c2400d",
       "upstream": "ilyamiro/serpantinum"
     },
+    "qml/guide/theme/ThemePresetDelegate.qml": {
+      "blob": "ad149065b14b2f4fd0ced3a6c852a88ebcac5a20",
+      "path": "src/quickshell/guide/theme/ThemePresetDelegate.qml",
+      "sha256": "05c5b9eaede28e7443c9b62d2c3ad9981c5f39302fc5c9e694f24a2469e7e4f8",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "05c5b9eaede28e7443c9b62d2c3ad9981c5f39302fc5c9e694f24a2469e7e4f8",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/theme/ThemePresetTile.qml": {
+      "blob": "a67d135d07b816fcb5da651f0f308a3416889514",
+      "path": "src/quickshell/guide/theme/ThemePresetTile.qml",
+      "sha256": "1de2c23b46ab8689af4a3578744cf88ddb53dbf48a45516206645691538e723e",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "1de2c23b46ab8689af4a3578744cf88ddb53dbf48a45516206645691538e723e",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/theme/ThemePresetsSection.qml": {
+      "blob": "9bfd5eb19e3b53bbc084595b5e65d38f683640ea",
+      "path": "src/quickshell/guide/theme/ThemePresetsSection.qml",
+      "sha256": "12e4a6601126f15cc83f4692e08f1e2937185266b7be978a2d694bbdd19939d8",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "12e4a6601126f15cc83f4692e08f1e2937185266b7be978a2d694bbdd19939d8",
+      "upstream": "ilyamiro/serpantinum"
+    },
     "qml/guide/theme/ThemeTab.qml": {
       "blob": "a60835d312ed742333e7ad6e6a30ca2251c442a2",
       "path": "src/quickshell/guide/theme/ThemeTab.qml",
       "sha256": "94f3892954e2eaf66accae40c5a2c4d8e44b511bc2c59b495fb14b6085cda332",
       "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
       "transformed": "94f3892954e2eaf66accae40c5a2c4d8e44b511bc2c59b495fb14b6085cda332",
+      "upstream": "ilyamiro/serpantinum"
+    },
+    "qml/guide/theme/ThemeTabState.qml": {
+      "blob": "58708363c06298db80337a783bf5b42e40878f01",
+      "path": "src/quickshell/guide/theme/ThemeTabState.qml",
+      "sha256": "7df5b6e56bd9cde9b342a845cda0905fa86269d8ead54dadd6a10c06aa2d3217",
+      "since": "361968924cd7c954affbd00e6dc30340c6c4cb80",
+      "transformed": "7df5b6e56bd9cde9b342a845cda0905fa86269d8ead54dadd6a10c06aa2d3217",
       "upstream": "ilyamiro/serpantinum"
     },
     "qml/guide/wellbeing/DigitalWellbeingTab.qml": {

@@ -31,8 +31,7 @@ Singleton {
         "dashboard": "sidebar-left",
         "overview": "overview",
         "powermenu": "power",
-        "tools": "screenshot",
-        "presets": "settings"
+        "tools": "screenshot"
     })
 
     // The launcher is selected in launcher.json, which Shells.selected() does not read.

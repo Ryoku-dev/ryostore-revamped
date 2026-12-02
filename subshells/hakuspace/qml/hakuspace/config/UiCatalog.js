@@ -8,7 +8,8 @@ var taskManagerIcons = { menu: "", overview: "", cpu: "", memory: ""
 // Static hakuMenuModes presentation entries.
 var hakuMenuModes = [
     { key: "general", icon: "", label: "General" },
-    { key: "drun", icon: "", label: "Drun" }
+    { key: "drun", icon: "", label: "Drun" },
+    { key: "theme", icon: "", label: "Theme" }
 ]
 
 // Hikai-only shell controls remain separate from editable custom actions.
@@ -25,20 +26,11 @@ var hakuMenuGeneralItems = [
 // Shared explicit status-edge targets use the existing layout transaction.
 var statusBarLayouts = [{value: "topbar", label: "Topbar"}, {value: "leftbar", label: "Leftbar"}, {value: "taskbar", label: "Taskbar"}]
 
-// Static hakuMenuThemeItems presentation entries.
+// Static hakuMenuThemeItems presentation entries (Ryoku: rows that drove upstream-only scripts are on the item's Hub settings page or not shipped; see README).
 var hakuMenuThemeItems = [
     { label: "Change Theme", icon: "", action: "Change Theme", toggle: false, showState: false, statePath: "", stateKind: "bool" },
     { label: "Change Wallpaper", icon: "󰏜", action: "Change Wallpaper", toggle: false, showState: false, statePath: "", stateKind: "bool" },
-    { label: "Cava Underbar", icon: "󰝚", action: "Cava Underbar", toggle: true, showState: true, stateKey: "stateCavaEnabled", stateKind: "bool" },
-    { label: "Cava Dynamic Position", icon: "󰝚", action: "Cava Dynamic Position", toggle: true, showState: true, stateKey: "stateCavaDynamicPosition", stateKind: "bool" },
-    { label: "Cava Color Mode", icon: "󰝚", action: "Cava Color Mode", toggle: true, showState: true, stateKey: "stateCavaColorMode", stateKind: "cavaColor" },
-    { label: "Desktop Icons", icon: "", action: "Desktop Icons", toggle: true, showState: true, stateKey: "stateDesktopIconsEnabled", stateKind: "bool" },
-    { label: "Dockbar", icon: "󰧨", action: "Dockbar", toggle: true, showState: true, chromeKey: "dockbar" },
-    { label: "Auto Random Wallpaper", icon: "", action: "Auto Random Wallpaper", toggle: true, showState: true, stateKey: "randomWallpaper", stateKind: "bool" },
-    { label: "Dark / Light Mode", icon: "󰔎", action: "colorMode", toggle: true, showState: true, stateKind: "colorMode" },
-    { label: "Shell Layout", icon: "󰍜", action: "layout", shellLayoutSwitch: true },
-    { label: "Cava Position", icon: "󰝚", action: "cavaPosition", cavaPositionSwitch: true },
-    { label: "Shell Backend", icon: "󰆧", action: "Shell Backend", toggle: false, showState: false, stateKey: "stateShellBackend", stateKind: "backend", backendSwitch: true }
+    { label: "Dark / Light Mode", icon: "󰔎", action: "colorMode", toggle: true, showState: true, stateKind: "colorMode" }
 ]
 
 // Action Menu

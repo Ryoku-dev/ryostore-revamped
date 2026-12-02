@@ -2240,12 +2240,12 @@ Scope {
                             SThemeTile {
                                 t: pal; label: I18n.tr("Light"); dark: false
                                 selected: root.appearanceMode === "light"
-                                onClicked: root.setAppearance("light")
+                                onClicked: MacHost.chooseAppearance(root, "light")
                             }
                             SThemeTile {
                                 t: pal; label: I18n.tr("Dark"); dark: true
                                 selected: root.appearanceMode === "dark"
-                                onClicked: root.setAppearance("dark")
+                                onClicked: MacHost.chooseAppearance(root, "dark")
                             }
                             SThemeTile {
                                 t: pal; label: I18n.tr("Auto"); split: true
@@ -2288,7 +2288,7 @@ Scope {
                                     }
                                     MouseArea {
                                         anchors.fill: parent
-                                        onClicked: root.setLook("accent", sw.modelData.c)
+                                        onClicked: MacHost.chooseAccent(root, sw.modelData.c)
                                     }
                                 }
                             }

@@ -338,7 +338,7 @@ Item {
                     vertical: root.vertical
                     iconText: Appearance.m3colors.darkmode ? "light_mode" : "dark_mode"
                     onClicked: (e) => {
-                        MaterialThemeLoader.openStyleSettings();
+                        MaterialThemeLoader.toggleDarkMode();
                     }
                 }
             }
@@ -346,7 +346,7 @@ Item {
                 id: legacyDarkMode
                 CircleUtilButton {
                     onClicked: (e) => {
-                        MaterialThemeLoader.openStyleSettings();
+                        MaterialThemeLoader.toggleDarkMode();
                     }
                     MaterialSymbol {
                         horizontalAlignment: Qt.AlignHCenter

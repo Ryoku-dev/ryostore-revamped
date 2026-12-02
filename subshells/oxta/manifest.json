@@ -1502,32 +1502,32 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "83fd547d9b8642dd5c137adb08a625319ca34b9ceaad113e7cf97dfdecb518b6",
-      "size": 64053,
+      "sha256": "0c994493da88dac805a65648d4a5647013ee476b20979ff7d268b2dcc7030986",
+      "size": 64456,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "fdfe9f5f0f49171d4616726a390438a74bf1ef1444c6054f92214cebefe688fb",
-      "size": 21579,
+      "sha256": "617b511cb80f7bee65e07abc44d546082bc133bd776ac37cdc3d35fa651c958f",
+      "size": 21954,
       "source": "data/upstream/integration.json"
     },
     {
       "destination": "data/upstream/lock.json",
       "install": true,
       "mode": "0644",
-      "sha256": "fb08343dd67f1106214bf865e3ae73377eedc058e7aa4c1bf7b6df2457d02e18",
-      "size": 162787,
+      "sha256": "b392853b85e12bc779a69b19fe5d5703bccf9df2830ba98fb4798731fd307afd",
+      "size": 163671,
       "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "f727b262d9c0b9e8b9097cbf5afa71ac6c4ee281621bb894b1a1b87e5a049ac7",
-      "size": 2837,
+      "sha256": "530f7015085287c31ec91f3b8db3a27ee3172d37879206b7cab2bbed7d2c92e6",
+      "size": 2979,
       "source": "item.toml"
     },
     {
@@ -1606,8 +1606,8 @@
       "destination": "qml/components/bar/oxta/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3bf0a56a8cb185850d489bf3bdb80a4eaaa322e4938f38b98eaa2f686ba4d394",
-      "size": 5033,
+      "sha256": "c483eb0f0062294ef9a0a4598b276376b4991ff7bd484d8e03a91ea8966ea264",
+      "size": 5557,
       "source": "qml/components/bar/oxta/Main.qml"
     },
     {
@@ -3086,8 +3086,8 @@
       "destination": "qml/modules/services/OxtaDesktop.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "154d3196919a82a305629b58237abbe115314ba370ccc219f69ec0d6979781fe",
-      "size": 2947,
+      "sha256": "0760614953bca511dfd05134db501b73d45756b4d84264f3c5b0090652f7bb51",
+      "size": 2916,
       "source": "qml/modules/services/OxtaDesktop.qml"
     },
     {
@@ -3121,6 +3121,14 @@
       "sha256": "eefddb47942431948f8df907ca1e65f44b7b8b14957743b716ea1cb9d96dda2c",
       "size": 2252,
       "source": "qml/modules/services/PowerProfileClient.qml"
+    },
+    {
+      "destination": "qml/modules/services/PresetsService.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb25c86e36b836924dfd63634af685ab26189c9ee2ed07b23590be3c6c1775b4",
+      "size": 6044,
+      "source": "qml/modules/services/PresetsService.qml"
     },
     {
       "destination": "qml/modules/services/ScreenRecorder.qml",
@@ -3182,8 +3190,8 @@
       "destination": "qml/modules/services/Visibilities.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "558ece2b82f903bfbac0c0ff2df132ac5499fbca9b604acb78c66d2fbb5d0fee",
-      "size": 9356,
+      "sha256": "85fcfa8d7ba94a8651cefa4e791994260b8fe1656f0004242965e8d33a776700",
+      "size": 9560,
       "source": "qml/modules/services/Visibilities.qml"
     },
     {
@@ -3206,8 +3214,8 @@
       "destination": "qml/modules/services/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "f25e71d0f6ac066f410e34d0a7b945e2cbe2545db1f350b184cbbd3509d145f3",
-      "size": 1592,
+      "sha256": "5be67820dbd55a24af3bcdbc482db47d2512de2d047634b45df6f2889f12f21c",
+      "size": 1640,
       "source": "qml/modules/services/qmldir"
     },
     {
@@ -3979,11 +3987,27 @@
       "source": "qml/modules/widgets/presets/PresetsButton.qml"
     },
     {
+      "destination": "qml/modules/widgets/presets/PresetsPopup.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "475974b5bd7f6890400563ffc08771ae224dc056f587e72c2279dec518673fcd",
+      "size": 7139,
+      "source": "qml/modules/widgets/presets/PresetsPopup.qml"
+    },
+    {
+      "destination": "qml/modules/widgets/presets/PresetsTab.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e3c3b1ab38a508b03a2e76f5d853b1f8d920d4968ccdc7a007cdc44525f8e556",
+      "size": 70554,
+      "source": "qml/modules/widgets/presets/PresetsTab.qml"
+    },
+    {
       "destination": "qml/modules/widgets/presets/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "2e701af2aba53d66b4d1cee6cea7a638113b78cae860a6594ea6945ab7da1e74",
-      "size": 36,
+      "sha256": "02e7d9683e105726c9626b4bfc6fb19453fea1baa1b74511afcc5c75f6b7d85d",
+      "size": 100,
       "source": "qml/modules/widgets/presets/qmldir"
     },
     {
@@ -4118,7 +4142,7 @@
   "id": "oxta",
   "parts": {
     "bar": {
-      "bytes": 19277037,
+      "bytes": 19362294,
       "files": [
         "data/fonts/IosevkaNerdFontMono-Regular.ttf",
         "data/fonts/OFL-Iosevka.txt",
@@ -4248,6 +4272,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -4340,6 +4365,8 @@
         "qml/modules/widgets/powermenu/PowerMenuView.qml",
         "qml/modules/widgets/powermenu/qmldir",
         "qml/modules/widgets/presets/PresetsButton.qml",
+        "qml/modules/widgets/presets/PresetsPopup.qml",
+        "qml/modules/widgets/presets/PresetsTab.qml",
         "qml/modules/widgets/presets/qmldir",
         "qml/modules/widgets/tools/ToolsMenu.qml",
         "qml/modules/widgets/tools/ToolsMenuView.qml",
@@ -4348,7 +4375,7 @@
       ]
     },
     "clipboard/oxta-clipboard": {
-      "bytes": 2146357,
+      "bytes": 2153333,
       "files": [
         "qml/assets/emojis.json",
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
@@ -4415,6 +4442,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -4470,84 +4498,93 @@
       ]
     },
     "colorscheme/oxta-ayu": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-ayu.json"
       ]
     },
     "colorscheme/oxta-catppuccin": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-catppuccin.json"
       ]
     },
     "colorscheme/oxta-everforest": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-everforest.json"
       ]
     },
     "colorscheme/oxta-github": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-github.json"
       ]
     },
     "colorscheme/oxta-gruvbox": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-gruvbox.json"
       ]
     },
     "colorscheme/oxta-kanagawa": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-kanagawa.json"
       ]
     },
     "colorscheme/oxta-nord": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-nord.json"
       ]
     },
     "colorscheme/oxta-paradise": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-paradise.json"
       ]
     },
     "colorscheme/oxta-posterpole": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-posterpole.json"
       ]
     },
     "colorscheme/oxta-rose-pine": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-rose-pine.json"
       ]
     },
     "colorscheme/oxta-tokyonight": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-tokyonight.json"
       ]
     },
     "colorscheme/oxta-yoru": {
-      "bytes": 217687,
+      "bytes": 218398,
       "files": [
         "data/colorschemes/oxta-yoru.json"
       ]
     },
     "core": {
-      "bytes": 216841,
+      "bytes": 217552,
       "files": [
         "LICENSE",
         "NOTICE",
         "PROVENANCE.txt",
         "README.md",
+        "data/source/presets/Ambxst Default/info.json",
+        "data/source/presets/Caelestiax/info.json",
+        "data/source/presets/Dotsquared/info.json",
+        "data/source/presets/Frutiger Aero/info.json",
+        "data/source/presets/Frutiger Aqua/info.json",
+        "data/source/presets/GNOME/info.json",
+        "data/source/presets/Liquid Glass/info.json",
+        "data/source/presets/Manga/info.json",
+        "data/source/presets/Retro/info.json",
         "item.toml",
         "qml/translations/en.json",
         "qml/translations/es.json",
@@ -4556,7 +4593,7 @@
       ]
     },
     "desktop": {
-      "bytes": 21563363,
+      "bytes": 21649713,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/oxta-ayu.json",
@@ -4643,7 +4680,6 @@
         "data/source/presets/Ambxst Default/compositor.json",
         "data/source/presets/Ambxst Default/desktop.json",
         "data/source/presets/Ambxst Default/dock.json",
-        "data/source/presets/Ambxst Default/info.json",
         "data/source/presets/Ambxst Default/lockscreen.json",
         "data/source/presets/Ambxst Default/notch.json",
         "data/source/presets/Ambxst Default/overview.json",
@@ -4655,7 +4691,6 @@
         "data/source/presets/Caelestiax/compositor.json",
         "data/source/presets/Caelestiax/desktop.json",
         "data/source/presets/Caelestiax/dock.json",
-        "data/source/presets/Caelestiax/info.json",
         "data/source/presets/Caelestiax/lockscreen.json",
         "data/source/presets/Caelestiax/notch.json",
         "data/source/presets/Caelestiax/overview.json",
@@ -4666,7 +4701,6 @@
         "data/source/presets/Dotsquared/compositor.json",
         "data/source/presets/Dotsquared/desktop.json",
         "data/source/presets/Dotsquared/dock.json",
-        "data/source/presets/Dotsquared/info.json",
         "data/source/presets/Dotsquared/lockscreen.json",
         "data/source/presets/Dotsquared/notch.json",
         "data/source/presets/Dotsquared/overview.json",
@@ -4677,7 +4711,6 @@
         "data/source/presets/Frutiger Aero/compositor.json",
         "data/source/presets/Frutiger Aero/desktop.json",
         "data/source/presets/Frutiger Aero/dock.json",
-        "data/source/presets/Frutiger Aero/info.json",
         "data/source/presets/Frutiger Aero/lockscreen.json",
         "data/source/presets/Frutiger Aero/notch.json",
         "data/source/presets/Frutiger Aero/overview.json",
@@ -4688,7 +4721,6 @@
         "data/source/presets/Frutiger Aqua/compositor.json",
         "data/source/presets/Frutiger Aqua/desktop.json",
         "data/source/presets/Frutiger Aqua/dock.json",
-        "data/source/presets/Frutiger Aqua/info.json",
         "data/source/presets/Frutiger Aqua/lockscreen.json",
         "data/source/presets/Frutiger Aqua/notch.json",
         "data/source/presets/Frutiger Aqua/overview.json",
@@ -4699,7 +4731,6 @@
         "data/source/presets/GNOME/compositor.json",
         "data/source/presets/GNOME/desktop.json",
         "data/source/presets/GNOME/dock.json",
-        "data/source/presets/GNOME/info.json",
         "data/source/presets/GNOME/lockscreen.json",
         "data/source/presets/GNOME/notch.json",
         "data/source/presets/GNOME/overview.json",
@@ -4710,7 +4741,6 @@
         "data/source/presets/Liquid Glass/compositor.json",
         "data/source/presets/Liquid Glass/desktop.json",
         "data/source/presets/Liquid Glass/dock.json",
-        "data/source/presets/Liquid Glass/info.json",
         "data/source/presets/Liquid Glass/lockscreen.json",
         "data/source/presets/Liquid Glass/notch.json",
         "data/source/presets/Liquid Glass/overview.json",
@@ -4721,7 +4751,6 @@
         "data/source/presets/Manga/compositor.json",
         "data/source/presets/Manga/desktop.json",
         "data/source/presets/Manga/dock.json",
-        "data/source/presets/Manga/info.json",
         "data/source/presets/Manga/lockscreen.json",
         "data/source/presets/Manga/notch.json",
         "data/source/presets/Manga/overview.json",
@@ -4732,7 +4761,6 @@
         "data/source/presets/Retro/compositor.json",
         "data/source/presets/Retro/desktop.json",
         "data/source/presets/Retro/dock.json",
-        "data/source/presets/Retro/info.json",
         "data/source/presets/Retro/lockscreen.json",
         "data/source/presets/Retro/notch.json",
         "data/source/presets/Retro/overview.json",
@@ -4943,6 +4971,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -5050,6 +5079,8 @@
         "qml/modules/widgets/powermenu/PowerMenuView.qml",
         "qml/modules/widgets/powermenu/qmldir",
         "qml/modules/widgets/presets/PresetsButton.qml",
+        "qml/modules/widgets/presets/PresetsPopup.qml",
+        "qml/modules/widgets/presets/PresetsTab.qml",
         "qml/modules/widgets/presets/qmldir",
         "qml/modules/widgets/tools/ToolsMenu.qml",
         "qml/modules/widgets/tools/ToolsMenuView.qml",
@@ -5066,7 +5097,7 @@
       ]
     },
     "dock/oxta-dock": {
-      "bytes": 1524285,
+      "bytes": 1531261,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5137,6 +5168,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -5179,7 +5211,7 @@
       ]
     },
     "launcher/oxta-launcher": {
-      "bytes": 2145883,
+      "bytes": 2152859,
       "files": [
         "qml/assets/emojis.json",
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
@@ -5245,6 +5277,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -5300,7 +5333,7 @@
       ]
     },
     "lockscreen/oxta-lockscreen": {
-      "bytes": 1535835,
+      "bytes": 1542811,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5371,6 +5404,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -5415,7 +5449,7 @@
       ]
     },
     "notification/oxta-notification": {
-      "bytes": 1506326,
+      "bytes": 1513302,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5485,6 +5519,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -5525,7 +5560,7 @@
       ]
     },
     "osd/oxta-osd": {
-      "bytes": 1472153,
+      "bytes": 1479129,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5588,6 +5623,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -5628,7 +5664,7 @@
       ]
     },
     "overview/oxta-overview": {
-      "bytes": 1588470,
+      "bytes": 1595446,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5695,6 +5731,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -5744,7 +5781,7 @@
       ]
     },
     "powerMenu/oxta-powermenu": {
-      "bytes": 1489426,
+      "bytes": 1496402,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5808,6 +5845,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -5850,61 +5888,61 @@
       ]
     },
     "preset/oxta-caelestiax": {
-      "bytes": 236385,
+      "bytes": 237096,
       "files": [
         "data/presets/oxta-caelestiax.json"
       ]
     },
     "preset/oxta-default": {
-      "bytes": 236410,
+      "bytes": 237121,
       "files": [
         "data/presets/oxta-default.json"
       ]
     },
     "preset/oxta-dotsquared": {
-      "bytes": 236759,
+      "bytes": 237470,
       "files": [
         "data/presets/oxta-dotsquared.json"
       ]
     },
     "preset/oxta-frutiger-aero": {
-      "bytes": 238806,
+      "bytes": 239517,
       "files": [
         "data/presets/oxta-frutiger-aero.json"
       ]
     },
     "preset/oxta-frutiger-aqua": {
-      "bytes": 240121,
+      "bytes": 240832,
       "files": [
         "data/presets/oxta-frutiger-aqua.json"
       ]
     },
     "preset/oxta-gnome": {
-      "bytes": 236562,
+      "bytes": 237273,
       "files": [
         "data/presets/oxta-gnome.json"
       ]
     },
     "preset/oxta-liquid-glass": {
-      "bytes": 238053,
+      "bytes": 238764,
       "files": [
         "data/presets/oxta-liquid-glass.json"
       ]
     },
     "preset/oxta-manga": {
-      "bytes": 236566,
+      "bytes": 237277,
       "files": [
         "data/presets/oxta-manga.json"
       ]
     },
     "preset/oxta-retro": {
-      "bytes": 236585,
+      "bytes": 237296,
       "files": [
         "data/presets/oxta-retro.json"
       ]
     },
     "recording/oxta-recording": {
-      "bytes": 1488036,
+      "bytes": 1495012,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -5968,6 +6006,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -6008,13 +6047,13 @@
       ]
     },
     "settings/oxta-settings": {
-      "bytes": 235609,
+      "bytes": 236320,
       "files": [
         "data/settings/oxta-settings.json"
       ]
     },
     "sidebar/oxta-widgets": {
-      "bytes": 1604745,
+      "bytes": 1611721,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6087,6 +6126,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -6137,7 +6177,7 @@
       ]
     },
     "wallpaperPicker/oxta-wallpapers": {
-      "bytes": 1561785,
+      "bytes": 1568761,
       "files": [
         "qml/assets/fonts/phosphor/Phosphor-Bold.ttf",
         "qml/assets/ryoku/logo-mark.svg",
@@ -6200,6 +6240,7 @@
         "qml/modules/services/OxtaWallpapers.qml",
         "qml/modules/services/PomodoroIpc.qml",
         "qml/modules/services/PowerProfileClient.qml",
+        "qml/modules/services/PresetsService.qml",
         "qml/modules/services/ScreenRecorder.qml",
         "qml/modules/services/Screenshot.qml",
         "qml/modules/services/StateService.qml",
@@ -13284,5 +13325,5 @@
     "settingsWindow": "qml/modules/widgets/config/Main.qml",
     "standaloneBar": true
   },
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

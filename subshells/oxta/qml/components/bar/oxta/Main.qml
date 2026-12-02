@@ -4,6 +4,7 @@ import shell.services as Ryoku
 import "../../../modules/shell"
 import "../../../modules/corners"
 import "../../../modules/components"
+import "../../../modules/widgets/presets"
 import "../../../modules/tools"
 import "../../../modules/services"
 import "../../../modules/globals"
@@ -67,6 +68,17 @@ Item {
         Component.onDestruction: {
             if (Visibilities.contextMenu === contextMenu)
                 Visibilities.setContextMenu(null);
+        }
+    }
+
+    // Ambxst's presets switcher (upstream shell.qml's presetsLoader): the bar's
+    // magic wand opens it on the focused screen; applying a preset goes
+    // through Ryoku (PresetsService).
+    Loader {
+        id: presetsLoader
+        active: SuspendManager.wakeReady && (Visibilities.getForScreen(root.modelData.name) ? Visibilities.getForScreen(root.modelData.name).presets : false)
+        sourceComponent: PresetsPopup {
+            screen: root.modelData
         }
     }
 

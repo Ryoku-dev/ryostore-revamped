@@ -43,11 +43,26 @@
       "reason": "Ryoku's Recorder keeps the capture: upstream's record.sh command line (toggle, --pause, --fullscreen/--region/--window, --sound, --mic) becomes ryoku-shell record calls; pause or resume follows the Recorder's own state (ryoku-shell record status).",
       "replaces": "scripts/videos/record.sh",
       "target": "data/scripts/videos/record.sh"
+    },
+    {
+      "reason": "Ryoku stand-in for upstream's colour switcher, which every light/dark toggle, the colour picker and Edit Mode's style history call: --mode applies the applied theme preset of this item in that mode (`ryoku-shell shells apply`), or sets Ryoku's palette mode when there is none; --type sets the variant Ryoku's wallpaper palette is generated with; --color hands off to Settings > Style. The wallpaper is Ryogami's, so an image argument changes nothing.",
+      "replaces": "scripts/colors/switchwall.sh",
+      "target": "data/scripts/colors/switchwall.sh"
+    },
+    {
+      "reason": "Ryoku stand-in for upstream's preset script: the item's presets are its store presets, one per ii theme. `list` prints them from Ryoku's shells index, `load` applies one whole with `ryoku-shell shells apply` (colours and light or dark across the desktop), `revert` is Ryoku's Restore my previous look; saving, updating, deleting, importing and exporting have no Ryoku apply path and fail with a message.",
+      "replaces": "scripts/presets.sh",
+      "target": "data/scripts/presets.sh"
+    },
+    {
+      "reason": "Ryoku seam: the preset in use is the theme Ryoku applied last (its shells index's lookApplied) and reverting is there while Ryoku keeps the user's own look, instead of presets.sh's marker file in ~/.config/illogical-impulse.",
+      "replaces": "services/PresetStore.qml",
+      "target": "qml/services/PresetStore.qml"
     }
   ],
   "bindingSources": [],
   "budget": {
-    "maxPatchedLines": 420
+    "maxPatchedLines": 438
   },
   "derive": [
     {
@@ -125,7 +140,7 @@
   },
   "identityExclusions": {},
   "origin": "upstream",
-  "reason": "",
+  "reason": "Budget 438 (from 420): +18 lines for full-system theme pickers routed through Ryoku's shells apply (ColorPreviewButton, EditStylePresets, EditStylePage call qml/ryoku/RyokuPresets.qml).",
   "rules": [
     {
       "from": "assets/**",

@@ -16,6 +16,11 @@ Item {
     readonly property bool iconFontReady: true
 
     property var overrides: Config.getSetting("theme", {})
+    // The python-<theme> preset Ryoku applied last (the shells index's lookApplied), or "".
+    readonly property string appliedPreset: {
+        const applied = Ryoku.Shells.index ? Ryoku.Shells.index.lookApplied : null;
+        return applied && applied.item === "python" ? String(applied.preset || "") : "";
+    }
     readonly property int borderRadius: Ryoku.Theme.designRadius(overrides.borderRadius !== undefined ? Number(overrides.borderRadius) : 8, Ryoku.Theme.cuts.mid)
     readonly property int clampedBorderRadius: {
         if (!Ryoku.Theme.useSubshellDesign) return borderRadius;

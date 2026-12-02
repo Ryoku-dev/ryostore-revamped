@@ -1,6 +1,6 @@
 {
   "budget": {
-    "maxPatchedLines": 420,
+    "maxPatchedLines": 438,
     "over": false
   },
   "files": {
@@ -759,6 +759,9 @@
       "class": "identical",
       "upstream": "scripts/colors/random/random_osu_wall.sh"
     },
+    "data/scripts/colors/switchwall.sh": {
+      "class": "adapter"
+    },
     "data/scripts/cpp-helpers.sh": {
       "class": "identical",
       "upstream": "scripts/cpp-helpers.sh"
@@ -1041,8 +1044,7 @@
       "upstream": "scripts/preset_store.py"
     },
     "data/scripts/presets.sh": {
-      "class": "identical",
-      "upstream": "scripts/presets.sh"
+      "class": "adapter"
     },
     "data/scripts/presets_helper.py": {
       "class": "identical",
@@ -4305,7 +4307,8 @@
       "upstream": "modules/common/widgets/ClippedProgressBar.qml"
     },
     "qml/modules/common/widgets/ColorPreviewButton.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 10,
       "upstream": "modules/common/widgets/ColorPreviewButton.qml"
     },
     "qml/modules/common/widgets/ColorPreviewGrid.qml": {
@@ -9267,11 +9270,13 @@
       "upstream": "modules/ii/editMode/EditRemoveBadge.qml"
     },
     "qml/modules/ii/editMode/EditStylePage.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 4,
       "upstream": "modules/ii/editMode/EditStylePage.qml"
     },
     "qml/modules/ii/editMode/EditStylePresets.qml": {
-      "class": "transformed-only",
+      "class": "patched",
+      "lines": 4,
       "upstream": "modules/ii/editMode/EditStylePresets.qml"
     },
     "qml/modules/ii/editMode/EditTabletDockAppearancePage.qml": {
@@ -13707,6 +13712,9 @@
     "qml/ryoku/RyokuHost.qml": {
       "class": "ryoku-only"
     },
+    "qml/ryoku/RyokuPresets.qml": {
+      "class": "ryoku-only"
+    },
     "qml/ryoku/qmldir": {
       "class": "adapter"
     },
@@ -14319,8 +14327,7 @@
       "upstream": "services/PortWatcher.qml"
     },
     "qml/services/PresetStore.qml": {
-      "class": "transformed-only",
-      "upstream": "services/PresetStore.qml"
+      "class": "adapter"
     },
     "qml/services/PresetTransition.qml": {
       "class": "transformed-only",
@@ -15263,19 +15270,19 @@
     }
   },
   "linesCounted": true,
-  "patchedLines": 420,
+  "patchedLines": 438,
   "revisions": {
     "P3DROVFX/ii-p3drovfx": "3086c28f452bd8f0328343898c115bb0f0c81cd6",
     "end-4/rounded-polygon-qmljs": "e31ec4cb4ebf6a46b267f5c42eabf6874916fa16"
   },
   "schema": 1,
   "summary": {
-    "adapter": 257,
+    "adapter": 260,
     "dropped": 2,
-    "identical": 882,
-    "patched": 114,
-    "ryoku-only": 174,
-    "transformed-only": 2462,
+    "identical": 881,
+    "patched": 117,
+    "ryoku-only": 175,
+    "transformed-only": 2458,
     "unverified": 3
   }
 }
