@@ -1555,14 +1555,6 @@
       "source": "data/presets/python-zircon.json"
     },
     {
-      "destination": "data/upstream/UPDATE.md",
-      "install": true,
-      "mode": "0644",
-      "sha256": "43c15dd2d8d289217adae3f5f33eff1346ff75c8ef8ba70265d1ebd2a982d6e4",
-      "size": 49149,
-      "source": "data/upstream/UPDATE.md"
-    },
-    {
       "destination": "data/upstream/contrib-overrides.json",
       "install": true,
       "mode": "0644",
@@ -1601,14 +1593,6 @@
       "sha256": "9463ab76438bc86c407f2d73aa2230eac72124efe9b168f17d7394d4f5910861",
       "size": 284935,
       "source": "data/upstream/lock.json"
-    },
-    {
-      "destination": "data/upstream/report.json",
-      "install": true,
-      "mode": "0644",
-      "sha256": "cc920095e672a246284a6fbd21a61ec11341e34f7f7b02720dcb1ab01387d94a",
-      "size": 822219,
-      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",
@@ -9052,7 +9036,7 @@
       ]
     },
     "desktop": {
-      "bytes": 30854429,
+      "bytes": 29983061,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",
@@ -9245,13 +9229,11 @@
         "data/presets/python-turquoise.json",
         "data/presets/python-vesper.json",
         "data/presets/python-zircon.json",
-        "data/upstream/UPDATE.md",
         "data/upstream/contrib-overrides.json",
         "data/upstream/contributions.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
         "data/upstream/lock.json",
-        "data/upstream/report.json",
         "preview.webp",
         "qml/HostedPanel.qml",
         "qml/Scene.qml",

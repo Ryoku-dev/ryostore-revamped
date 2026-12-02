@@ -6725,7 +6725,7 @@
       "description": "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own.",
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "7141d493b131d26688c921ad86428d10265e1223c9ae70c7ae97eef79410ce60",
+      "manifestSha256": "11de94b13fb570b8aa3e4be34020a9ec4a3a2b1772303abee83dc0e2b6dd5f6a",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 4.25,
@@ -7217,8 +7217,8 @@
           "name": "Zircon"
         },
         "desktop": {
-          "bytes": 30854429,
-          "files": 996,
+          "bytes": 29983061,
+          "files": 994,
           "name": "Python"
         },
         "desktopWidgets/python": {
