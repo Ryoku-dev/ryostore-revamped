@@ -1293,7 +1293,7 @@
       "description": "Based on MacShell by Rickky (0-ss). Menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets, each selectable on its own.",
       "id": "gokko",
       "manifest": "manifest.json",
-      "manifestSha256": "80fc4913ebe9ed4216724b561e5da6b0cafa33e9e6028ac7ce24db50692a39bd",
+      "manifestSha256": "02773631a28faab053a45463bded89ff99986b07afc65edc270598b5c59125b6",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.15,
@@ -1882,7 +1882,7 @@
       "description": "P3DROVFX's fork of end-4's illogical-impulse (ii), on Ryoku: the Material 3 bar and vertical bar, dynamic island, dock, Overview and search, both sidebars, cheatsheet, session screen, wallpaper selector, OSD, notifications, polkit prompt, lock screen and the ii desktop widget library. Each part can be chosen on its own; the default preset brings the whole desktop. Colours follow Ryoku's palette.",
       "id": "ii-p3drovfx",
       "manifest": "manifest.json",
-      "manifestSha256": "a4f9948f6aedc1af7a7a113a73aaf328b28144b3bfc93e7df126984db36cecfe",
+      "manifestSha256": "8530e3153f88fa3b7748101918fad9c65aa47a775cc0d85ea6134c6b3eebfc2f",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.07,
@@ -2248,7 +2248,7 @@
           "name": "Zen Garden"
         },
         "desktop": {
-          "bytes": 47872720,
+          "bytes": 47872718,
           "files": 3906,
           "name": "ii-p3drovfx"
         },
@@ -3752,7 +3752,7 @@
       "description": "A full-desktop Material 3 shell: island bar with edit mode, dynamic island, sidebars, on-screen display, notification banners, session screen and vertical bar. Its dock, notification card, volume and brightness pill, password prompt, session screen and recording card are each selectable on their own. Colors from the shell matugen palette, compositor state through the host facade.",
       "id": "imi",
       "manifest": "manifest.json",
-      "manifestSha256": "e6158b7af73b0c47611799b0b196b237be51634f24a568f44280ca2ed8fdc13b",
+      "manifestSha256": "9fe77fd4afb3e6846343036c7c77f2a7dc137141eaf433fbdae6e2b22bf6ca7b",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.0,
@@ -4676,7 +4676,7 @@
       "description": "Shima adapts iNiR's island panels as a modular subshell, with independently selectable bar, dock, Spotlight, desktop widgets, OSD, session screen, shortcuts sheet and password prompt.",
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "dc48bf37b187f5b50f279a20edfaa9fd0c3fac8b3c714efae99696c9a2310596",
+      "manifestSha256": "fd03418e3164b57fc53bcd779e0a4296d8de9c907054acccc6bda03c8f37a18c",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.02,
@@ -4943,7 +4943,7 @@
           "name": "Zenburn"
         },
         "desktop": {
-          "bytes": 39870362,
+          "bytes": 39873164,
           "files": 1256,
           "name": "Shima"
         },

@@ -3049,6 +3049,22 @@
       "reason": "IPC target `mpris` (pauseAll, playPause, previous, next, select), live while a Shima part that shows media is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "2b163cd768d629fe",
       "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "iris",
+        "toggle"
+      ],
+      "id": "local-2030edad9c3c0170",
+      "reason": "IPC target `iris` (open, page, close, toggle, card, theme, settings, wallpaper, bubble), live while the iRiS bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "2030edad9c3c0170",
+      "status": "ported"
     }
   ],
   "schema": 1,
@@ -6195,6 +6211,55 @@
       ],
       "path": "services/deferred/PackageSearch.qml",
       "sha256": "bcb15073d6f9d84488e73b19d06012e16e150fabf3735af92df66174d639ce4f"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2030edad9c3c0170",
+          "line": 46,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
+          "target": "iris"
+        },
+        {
+          "chord": "",
+          "definition": "+ AnimeWatch.subtitles.map((t, i) => `${t.id}\\t${AnimeWatch.subtitleLabel(t, i)}`).join(\"\\n\")",
+          "id": "f043d0bda1f3d476",
+          "line": 496,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "46fdc37b55e905f0",
+          "line": 812,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "87099719a355960c",
+          "line": 813,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "a4f108ef3c2ef403",
+          "line": 818,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "7ca5ed63ce637444",
+          "line": 819,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/bar/IrisBar.qml",
+      "sha256": "790926e29e5e64cf3e1820d34c74524c2b04f6b84e150cecd0d119367cb46097"
     }
   ]
 }

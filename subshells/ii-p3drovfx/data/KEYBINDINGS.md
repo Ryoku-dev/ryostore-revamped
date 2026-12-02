@@ -1068,7 +1068,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/services/PresetStore.qml
 
-- L1008 `IpcHandler {`; keys: dynamic (380ac143f6c6e92b)
+- L991 `IpcHandler {`; keys: dynamic (380ac143f6c6e92b)
 
 ### qml/services/QuickshellRebuild.qml
 

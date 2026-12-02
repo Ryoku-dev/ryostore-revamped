@@ -618,7 +618,7 @@
         }
       ],
       "path": "qml/gokko/runtime/Runtime.qml",
-      "sha256": "a42c863feaca92df69d6ad3590a8f3ba4bcb4f9f1fc8647faf70577e44f09c3e"
+      "sha256": "f49f58ad5412d5a5e861811be943e430ee538a1d622f05d57cf7effa1cd54a38"
     },
     {
       "inventory": [
@@ -750,7 +750,7 @@
         }
       ],
       "path": "qml/macshell/MacBar.qml",
-      "sha256": "8950ff57c3c9fbb538394feaf6a7a7155d40dc1632c77605ca46ce3f374734a3"
+      "sha256": "5d5cfd9026230e4cbf4a169f975ba1dedf03133c57b9358ce9783691768dc6c5"
     },
     {
       "inventory": [
@@ -774,7 +774,7 @@
         }
       ],
       "path": "qml/macshell/MacDock.qml",
-      "sha256": "b862084725de220245c23357dcd8933414f90d9b850f273bfd1baf9c5408a079"
+      "sha256": "7523ff036697fbb5999eba616f6ad9d2247b3ec1c6fc57eb0fdd48cf29bfe237"
     },
     {
       "inventory": [

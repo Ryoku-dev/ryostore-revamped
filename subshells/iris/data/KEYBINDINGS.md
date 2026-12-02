@@ -383,6 +383,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | IF | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | dynamic / unnamed | qs -c shell ipc call mpris playPause | ported | IPC target &#x27;mpris&#x27; (pauseAll, playPause, previous, next, select), live while a Shima part that shows media is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call iris toggle | ported | IPC target &#x27;iris&#x27; (open, page, close, toggle, card, theme, settings, wallpaper, bubble), live while the iRiS bar is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
 
@@ -1024,3 +1025,12 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### services/deferred/PackageSearch.qml
 
 - L251 `if (i + 1 &lt; lines.length &amp;&amp; lines[i + 1].match(/^\s+/)) {`; keys: IF (c911bf4c73d12b1c)
+
+### qml/inir/modules/iris/bar/IrisBar.qml
+
+- L46 `IpcHandler {`; keys: dynamic (2030edad9c3c0170)
+- L496 `+ AnimeWatch.subtitles.map((t, i) =&gt; &#x27;${t.id}\t${AnimeWatch.subtitleLabel(t, i)}&#x27;).join(&quot;\n&quot;)`; keys: dynamic (f043d0bda1f3d476)
+- L812 `Shortcut {`; keys: dynamic (46fdc37b55e905f0)
+- L813 `sequence: &quot;Escape&quot;`; keys: ESCAPE (87099719a355960c)
+- L818 `Shortcut {`; keys: dynamic (a4f108ef3c2ef403)
+- L819 `sequence: &quot;Escape&quot;`; keys: ESCAPE (7ca5ed63ce637444)

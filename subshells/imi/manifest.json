@@ -582,7 +582,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "1ef4fcb953732ee72918bdbea8ed1d6c9a6311d6f09d32b3bc04736206b34884",
+      "sha256": "2c419e1c6e966c040116d022c9923c73f60f12b40c5afbbc8e21ee929d186591",
       "size": 27389,
       "source": "data/keybindings.json"
     },

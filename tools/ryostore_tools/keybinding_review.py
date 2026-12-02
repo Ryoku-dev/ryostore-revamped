@@ -73,7 +73,9 @@ def contribution_problems(root: Path, base: str) -> list[str]:
                 if not reviewed_source(value, path, content):
                     problems.append(f"{relative}/{path}: inventory and port every changed global shortcut")
             ledger_changed = relative + "/data/keybindings.json" in paths
-            if (new or local_bindings or ledger_changed) and relative + "/data/KEYBINDINGS.md" not in paths:
+            announcement = item / "data/KEYBINDINGS.md"
+            announced = announcement.is_file() and announcement.read_text() == render_ledger(value)
+            if (new or local_bindings or ledger_changed) and not announced:
                 problems.append(f"{relative}: announce shortcuts with tools/keybindings.py announce {relative}")
         except (ValueError, KeyError, TypeError) as error:
             problems.append(f"{relative}: invalid keybinding ledger: {error}")
