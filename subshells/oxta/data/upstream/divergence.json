@@ -1,6 +1,6 @@
 {
   "budget": {
-    "maxPatchedLines": 145,
+    "maxPatchedLines": 147,
     "over": false
   },
   "files": {
@@ -894,7 +894,7 @@
     },
     "qml/modules/bar/BarContent.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/bar/BarContent.qml"
     },
     "qml/modules/bar/BatteryIndicator.qml": {
@@ -955,7 +955,7 @@
     },
     "qml/modules/bar/clock/PomodoroSound.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/bar/clock/PomodoroSound.qml"
     },
     "qml/modules/bar/clock/qmldir": {
@@ -985,7 +985,7 @@
     },
     "qml/modules/bar/workspaces/Workspaces.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/bar/workspaces/Workspaces.qml"
     },
     "qml/modules/bar/workspaces/qmldir": {
@@ -1017,7 +1017,7 @@
     },
     "qml/modules/components/CircularWavyProgress.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/components/CircularWavyProgress.qml"
     },
     "qml/modules/components/ContextMenu.qml": {
@@ -1232,7 +1232,7 @@
     },
     "qml/modules/dock/DockContent.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 12,
       "upstream": "modules/dock/DockContent.qml"
     },
     "qml/modules/dock/qmldir": {
@@ -1263,7 +1263,7 @@
     },
     "qml/modules/notch/Notch.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/notch/Notch.qml"
     },
     "qml/modules/notch/NotchAnimationBehavior.qml": {
@@ -1272,7 +1272,7 @@
     },
     "qml/modules/notch/NotchContent.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/notch/NotchContent.qml"
     },
     "qml/modules/notch/NotchNotificationView.qml": {
@@ -1299,8 +1299,7 @@
       "upstream": "modules/notifications/NotificationAppIcon.qml"
     },
     "qml/modules/notifications/NotificationDelegate.qml": {
-      "class": "patched",
-      "lines": null,
+      "class": "transformed-only",
       "upstream": "modules/notifications/NotificationDelegate.qml"
     },
     "qml/modules/notifications/NotificationDismissButton.qml": {
@@ -1308,8 +1307,7 @@
       "upstream": "modules/notifications/NotificationDismissButton.qml"
     },
     "qml/modules/notifications/NotificationGroup.qml": {
-      "class": "patched",
-      "lines": null,
+      "class": "transformed-only",
       "upstream": "modules/notifications/NotificationGroup.qml"
     },
     "qml/modules/notifications/NotificationGroupExpandButton.qml": {
@@ -1317,8 +1315,7 @@
       "upstream": "modules/notifications/NotificationGroupExpandButton.qml"
     },
     "qml/modules/notifications/NotificationListView.qml": {
-      "class": "patched",
-      "lines": null,
+      "class": "transformed-only",
       "upstream": "modules/notifications/NotificationListView.qml"
     },
     "qml/modules/notifications/NotificationPopup.qml": {
@@ -1406,7 +1403,7 @@
     },
     "qml/modules/services/Notifications.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 4,
       "upstream": "modules/services/Notifications.qml"
     },
     "qml/modules/services/OxtaDesktop.qml": {
@@ -1473,7 +1470,7 @@
     },
     "qml/modules/shell/UnifiedShellPanel.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 3,
       "upstream": "modules/shell/UnifiedShellPanel.qml"
     },
     "qml/modules/shell/osd/OSD.qml": {
@@ -1497,7 +1494,7 @@
     },
     "qml/modules/theme/Icons.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 1,
       "upstream": "modules/theme/Icons.qml"
     },
     "qml/modules/theme/Styling.qml": {
@@ -1533,7 +1530,7 @@
     },
     "qml/modules/widgets/dashboard/LauncherButton.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/widgets/dashboard/LauncherButton.qml"
     },
     "qml/modules/widgets/dashboard/clipboard/ClipboardGaps.qml": {
@@ -1541,12 +1538,12 @@
     },
     "qml/modules/widgets/dashboard/clipboard/ClipboardPreview.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 4,
       "upstream": "modules/widgets/dashboard/clipboard/ClipboardPreview.qml"
     },
     "qml/modules/widgets/dashboard/clipboard/ClipboardTab.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 16,
       "upstream": "modules/widgets/dashboard/clipboard/ClipboardTab.qml"
     },
     "qml/modules/widgets/dashboard/clipboard/clipboard_utils.js": {
@@ -1562,7 +1559,7 @@
     },
     "qml/modules/widgets/dashboard/controls/AudioMixerPanel.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/widgets/dashboard/controls/AudioMixerPanel.qml"
     },
     "qml/modules/widgets/dashboard/controls/AudioVolumeEntry.qml": {
@@ -1575,7 +1572,7 @@
     },
     "qml/modules/widgets/dashboard/controls/BluetoothPanel.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/widgets/dashboard/controls/BluetoothPanel.qml"
     },
     "qml/modules/widgets/dashboard/controls/ColorButton.qml": {
@@ -1635,7 +1632,7 @@
     },
     "qml/modules/widgets/dashboard/controls/WifiPanel.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/widgets/dashboard/controls/WifiPanel.qml"
     },
     "qml/modules/widgets/dashboard/controls/qmldir": {
@@ -1715,12 +1712,12 @@
     },
     "qml/modules/widgets/dashboard/widgets/LockPlayer.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 6,
       "upstream": "modules/widgets/dashboard/widgets/LockPlayer.qml"
     },
     "qml/modules/widgets/dashboard/widgets/NotificationHistory.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/widgets/dashboard/widgets/NotificationHistory.qml"
     },
     "qml/modules/widgets/dashboard/widgets/QuickControls.qml": {
@@ -1737,7 +1734,7 @@
     },
     "qml/modules/widgets/dashboard/widgets/calendar/Calendar.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/widgets/dashboard/widgets/calendar/Calendar.qml"
     },
     "qml/modules/widgets/dashboard/widgets/calendar/CalendarDayButton.qml": {
@@ -1760,7 +1757,7 @@
     },
     "qml/modules/widgets/defaultview/DefaultView.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 2,
       "upstream": "modules/widgets/defaultview/DefaultView.qml"
     },
     "qml/modules/widgets/defaultview/NotificationIndicator.qml": {
@@ -1818,7 +1815,7 @@
     },
     "qml/modules/widgets/powermenu/PowerMenu.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 42,
       "upstream": "modules/widgets/powermenu/PowerMenu.qml"
     },
     "qml/modules/widgets/powermenu/PowerMenuView.qml": {
@@ -1838,7 +1835,7 @@
     },
     "qml/modules/widgets/presets/PresetsTab.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 6,
       "upstream": "modules/widgets/presets/PresetsTab.qml"
     },
     "qml/modules/widgets/presets/qmldir": {
@@ -1846,7 +1843,7 @@
     },
     "qml/modules/widgets/tools/ToolsMenu.qml": {
       "class": "patched",
-      "lines": null,
+      "lines": 3,
       "upstream": "modules/widgets/tools/ToolsMenu.qml"
     },
     "qml/modules/widgets/tools/ToolsMenuView.qml": {
@@ -1858,12 +1855,12 @@
     },
     "qml/translations/en.json": {
       "class": "patched",
-      "lines": null,
+      "lines": 8,
       "upstream": "translations/en.json"
     },
     "qml/translations/es.json": {
       "class": "patched",
-      "lines": null,
+      "lines": 8,
       "upstream": "translations/es.json"
     },
     "qml/translations/languages.json": {
@@ -1872,7 +1869,7 @@
     },
     "qml/translations/ru.json": {
       "class": "patched",
-      "lines": null,
+      "lines": 8,
       "upstream": "translations/ru.json"
     },
     "qml/version": {
@@ -1880,8 +1877,8 @@
       "upstream": "version"
     }
   },
-  "linesCounted": false,
-  "patchedLines": 0,
+  "linesCounted": true,
+  "patchedLines": 147,
   "revisions": {
     "Axenide/Ambxst": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2"
   },
@@ -1889,8 +1886,8 @@
   "summary": {
     "adapter": 107,
     "identical": 212,
-    "patched": 29,
+    "patched": 26,
     "ryoku-only": 31,
-    "transformed-only": 117
+    "transformed-only": 120
   }
 }

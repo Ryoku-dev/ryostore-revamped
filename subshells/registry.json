@@ -6426,14 +6426,14 @@
       "description": "Based on Ambxst by Axenide (https://github.com/Axenide/Ambxst). One unified panel per screen: the bar with its workspaces, tray, clock and pomodoro, the island that morphs into the launcher, dashboard and tools, and the dock, in Ambxst's gradient and halftone styles over Ryoku's palette. Its bar works on its own beside other designs, and its parts can be picked one by one.",
       "id": "oxta",
       "manifest": "manifest.json",
-      "manifestSha256": "d2075eda16ab1dfee18ac4a2c60fbffca8fe5690404ea6ac4e1f79aa87486814",
+      "manifestSha256": "7662a1eb013a0a777bf35ea59ec8b672ac9cd4ac653da9ae6f097a9741680a78",
       "metadata": {
         "resourceDelta": {
-          "cpuPct": 0.82,
-          "gpuMB": 137.2,
+          "cpuPct": 0.75,
+          "gpuMB": 141.3,
           "launchesPerMin": 0.0,
-          "pssMB": 69.5,
-          "wakeupsPerSec": 102.0
+          "pssMB": 56.7,
+          "wakeupsPerSec": 101.4
         },
         "resourceTier": "heavy",
         "standaloneBar": true
@@ -6442,7 +6442,7 @@
       "official": true,
       "parts": {
         "bar": {
-          "bytes": 19362294,
+          "bytes": 19362408,
           "files": 246,
           "name": "0xta"
         },
@@ -6512,7 +6512,7 @@
           "name": "Yoru"
         },
         "desktop": {
-          "bytes": 21649713,
+          "bytes": 21649717,
           "files": 517,
           "name": "0xta"
         },
@@ -6705,7 +6705,7 @@
       ],
       "upstream": "https://github.com/Axenide/Ambxst",
       "upstreamTracked": true,
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "accent": "#cba6f7",

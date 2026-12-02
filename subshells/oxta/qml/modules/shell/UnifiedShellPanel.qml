@@ -189,7 +189,7 @@ PanelWindow {
         anchors.fill: parent
 
         layer.enabled: true
-        layer.effect: Shadow {}
+        layer.effect: Shadow { autoPaddingEnabled: false } // fills the screen; auto padding shifts it a fraction of a pixel at fractional scales
 
         ScreenFrameContent {
             id: frameContent

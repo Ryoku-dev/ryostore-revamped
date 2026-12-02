@@ -1502,15 +1502,15 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "0c994493da88dac805a65648d4a5647013ee476b20979ff7d268b2dcc7030986",
-      "size": 64456,
+      "sha256": "efc15a8c716100028202956ff5b3d7bda6a5118aa121ec39dc6db42771c9d6ce",
+      "size": 64346,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "617b511cb80f7bee65e07abc44d546082bc133bd776ac37cdc3d35fa651c958f",
+      "sha256": "2faed4ccc74f01de81a92ae07a67b88b11a586c007ae0e3c486c741653e27f7d",
       "size": 21954,
       "source": "data/upstream/integration.json"
     },
@@ -1526,7 +1526,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "530f7015085287c31ec91f3b8db3a27ee3172d37879206b7cab2bbed7d2c92e6",
+      "sha256": "c061119d46aa4e0ed81b11d72a41e136dee31b22799b16af08a22297216877e3",
       "size": 2979,
       "source": "item.toml"
     },
@@ -3230,8 +3230,8 @@
       "destination": "qml/modules/shell/UnifiedShellPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b8034ce901f2927d7d4fe459bbdad1c9238bc3f9de7259d326815b41c094e49f",
-      "size": 12136,
+      "sha256": "55e1d9a15635405c05906b62b80c4b54fb27a80cfad9fb8227f5e40d9fad0e39",
+      "size": 12250,
       "source": "qml/modules/shell/UnifiedShellPanel.qml"
     },
     {
@@ -4142,7 +4142,7 @@
   "id": "oxta",
   "parts": {
     "bar": {
-      "bytes": 19362294,
+      "bytes": 19362408,
       "files": [
         "data/fonts/IosevkaNerdFontMono-Regular.ttf",
         "data/fonts/OFL-Iosevka.txt",
@@ -4593,7 +4593,7 @@
       ]
     },
     "desktop": {
-      "bytes": 21649713,
+      "bytes": 21649717,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/oxta-ayu.json",
@@ -13325,5 +13325,5 @@
     "settingsWindow": "qml/modules/widgets/config/Main.qml",
     "standaloneBar": true
   },
-  "version": "0.2.1"
+  "version": "0.2.2"
 }
