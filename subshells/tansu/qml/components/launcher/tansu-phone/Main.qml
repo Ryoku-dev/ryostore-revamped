@@ -9,8 +9,9 @@ import "../../../services"
 Scope {
     id: root
     property bool open: false
+    property bool mounted: false
     property var targetScreen: null
-    readonly property bool shown: root.open
+    readonly property bool shown: root.mounted
     readonly property var surface: surfaceLoader.item
 
     function screenFor(mon) {
@@ -21,6 +22,7 @@ Scope {
     function show(mon) {
         if (PhoneLink.panel) PhoneLink.panel.close();
         root.targetScreen = root.screenFor(mon);
+        root.mounted = true;
         root.open = true;
     }
     function hide() { root.open = false; }
@@ -32,12 +34,16 @@ Scope {
     }
     function search(text) { if (root.surface) root.surface.search(text); }
 
+    onOpenChanged: if (surfaceLoader.item) surfaceLoader.item.open = root.open
+
     Loader {
         id: surfaceLoader
-        active: root.open
+        active: root.mounted
+        onLoaded: item.open = root.open
         sourceComponent: LauncherWindow {
             screen: root.targetScreen
             onCloseRequested: root.hide()
+            onExitFinished: if (!root.open) root.mounted = false
         }
     }
 }

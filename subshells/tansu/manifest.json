@@ -86,16 +86,16 @@
       "destination": "data/upstream/divergence.json",
       "install": true,
       "mode": "0644",
-      "sha256": "c5eb0a44243b7cff275cc62a62d3ec1a2798f9d16848dca03b1c589853b43057",
-      "size": 323375,
+      "sha256": "074ea24152dbbc56a38b281abae872add5f417539907c9963fe12eb73667bebb",
+      "size": 323785,
       "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "db58044b6e1d11515d55d5d8d703ff56ae77140f6fcd8c26bfcd5646b52651d1",
-      "size": 165227,
+      "sha256": "3c812288d4bbd51a029806b10113a83b0f284df7ccbe6ae717ae124b93e4b2ce",
+      "size": 165564,
       "source": "data/upstream/integration.json"
     },
     {
@@ -110,7 +110,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "b9f6f04e9378e118fe81fdff2db738dc67c46e114f9f5561afabff8cd9d72ca7",
+      "sha256": "c842ffd255545174a5ca51089e23a2ee8dc3e0ff752bdbb7f2563478915717d4",
       "size": 4171,
       "source": "item.toml"
     },
@@ -13678,16 +13678,16 @@
       "destination": "qml/components/launcher/tansu-phone/LauncherWindow.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9b147673d4ad14bea6b4a5425005982cfa9383df169a40aab999dfdcc7142fb9",
-      "size": 2379,
+      "sha256": "5122a1f074a7e0f8fb02583cf18b6e3d610adf28020ef60ce18df7182a035dee",
+      "size": 4303,
       "source": "qml/components/launcher/tansu-phone/LauncherWindow.qml"
     },
     {
       "destination": "qml/components/launcher/tansu-phone/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3f3323b0ea20212ff97433d62cbc891d3b5601a00d677f8551644c1d308a26d6",
-      "size": 1519,
+      "sha256": "90e5a0c08e08196dcb6080d2ea4973ff9f20eff5be50ef3898301b0f05f33e76",
+      "size": 1772,
       "source": "qml/components/launcher/tansu-phone/Main.qml"
     },
     {
@@ -13830,8 +13830,8 @@
       "destination": "qml/components/powerMenu/tansu-power/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2c721841b2015e036007caa3d8c3633bd7152a384f276765082a32f975593018",
-      "size": 4192,
+      "sha256": "3c197c75735dacffb2eb7ae62126bf41812959a8c121702157157f6a28f1c372",
+      "size": 4442,
       "source": "qml/components/powerMenu/tansu-power/Main.qml"
     },
     {
@@ -17806,16 +17806,16 @@
       "destination": "tests/runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "875f6a1b21f318c0e85effcaee853c6636600c862577f1d80817e6576764cb2a",
-      "size": 9322,
+      "sha256": "bd0d9db26bdb2464ccad704f31cb30ba4a20bd87c1b5de17e0c2a565819c90c0",
+      "size": 11104,
       "source": "tests/runtime.qml"
     },
     {
       "destination": "tests/runtime_check.py",
       "install": true,
       "mode": "0644",
-      "sha256": "1ba7b658689d842e1d2e8c32d83770ca7652c66f48c4a3355247d96b94cff670",
-      "size": 8112,
+      "sha256": "3d7ef64a1a63b06b28c70c323d4bf6b2fcfaf6577d9d0477256ebeb17f7dbcca",
+      "size": 8947,
       "source": "tests/runtime_check.py"
     },
     {
@@ -21508,7 +21508,7 @@
       ]
     },
     "desktop": {
-      "bytes": 47204032,
+      "bytes": 47209823,
       "files": [
         "bin/migrate-settings",
         "data/KEYBINDINGS.md",
@@ -27345,7 +27345,7 @@
       ]
     },
     "launcher/tansu-phone": {
-      "bytes": 3983798,
+      "bytes": 3985975,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -36339,7 +36339,7 @@
       ]
     },
     "powerMenu/tansu-power": {
-      "bytes": 3606889,
+      "bytes": 3607139,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -42656,5 +42656,5 @@
       "notifications"
     ]
   },
-  "version": "3.0.2"
+  "version": "3.1.1"
 }

@@ -13,7 +13,7 @@ MODES = {"bar": ["bar"], "launcher": ["launcher"], "extras": ["extras"],
          "switch": ["extras", "bar", "launcher"], "settings": ["extras"],
          "bar-routing": ["bar", "launcher"], "bar-popups": ["bar"], "multi-bar": ["bar", "bar2"],
          "file-picker": ["extras"], "wallpaper-routing": ["extras"],
-         "launcher-handoff": ["extras", "bar", "launcher"]}
+         "launcher-handoff": ["extras", "bar", "launcher"], "power": ["power"]}
 
 
 def main():
@@ -48,7 +48,7 @@ def main():
                 env.update(PATH=str(tools) + ":" + env["PATH"], TANSU_COMMAND_LOG=str(commands))
             config = Path(env["XDG_CONFIG_HOME"]) / "ryoku"
             config.mkdir(parents=True)
-            (config / "barstyle-tansu.json").write_text('{"bar.scale":0.9,"future":{"preserved":true}}\n')
+            (config / "barstyle-tansu.json").write_text('{"panel.peek":80,"future":{"preserved":true}}\n')
             (config / "shell.json").write_text(json.dumps({"barStyle":"tansu" if "bar" in MODES[mode] else "orpheus", "subshell":"tansu" if "extras" in MODES[mode] else "", "theme":{"design":args.design,"colours":"ryoku","subshellDesign":args.subshell_design}}))
             env.update(TANSU_TEST_MODE=mode, TANSU_ITEM_ROOT=str(item),
                        TANSU_DESIGN=args.design, TANSU_SUBSHELL_DESIGN=args.subshell_design,
@@ -58,12 +58,22 @@ def main():
             for filename in ("firefox.desktop", "kitty.desktop", "org.kde.dolphin.desktop"):
                 installed = Path("/usr/share/applications") / filename
                 if installed.exists(): (apps / filename).symlink_to(installed)
+            if mode == "launcher":
+                (apps / "tansu-probe.desktop").write_text(
+                    "[Desktop Entry]\nType=Application\nName=Tansu Motion Probe\n"
+                    f"Exec=/usr/bin/touch {case / 'application-launched'}\n")
+                tools = case / "tools"
+                tools.mkdir(exist_ok=True)
+                host = tools / "ryoku-host"
+                host.write_text('#!/bin/sh\nwhile [ "$#" -gt 0 ] && [ "$1" != "--" ]; do shift; done\nshift\nexec "$@"\n')
+                host.chmod(0o755)
+                env["PATH"] = str(tools) + ":" + env["PATH"]
             source = Path(__file__).with_name("runtime.qml").read_text()
             source = source.replace('import "../qml/services" as Services', 'import "file://' + str(item / "qml/services") + '" as Services')
             source = source.replace('import "../qml/modules/common" as Common', 'import "file://' + str(item / "qml/modules/common") + '" as Common')
             entries = []
             for name in MODES[mode]:
-                path = item / "qml" / ("Scene.qml" if name == "extras" else "components/bar/tansu/Main.qml" if name.startswith("bar") else "components/launcher/tansu-phone/Main.qml" if name == "launcher" else name + "/Main.qml")
+                path = item / "qml" / ("Scene.qml" if name == "extras" else "components/bar/tansu/Main.qml" if name.startswith("bar") else "components/launcher/tansu-phone/Main.qml" if name == "launcher" else "components/powerMenu/tansu-power/Main.qml" if name == "power" else name + "/Main.qml")
                 if mode in ("mixed", "bar-routing") and name == "launcher":
                     path = item.parent / "python/qml/components/launcher/python/Main.qml"
                 entries.append(f'create({json.dumps(str(path))}, {json.dumps(name)});')
@@ -92,6 +102,8 @@ def main():
                 desktop.wait(lambda: "TANSU_UNLOADED" in log.read_text() or "TANSU_FAIL" in log.read_text(), qs,
                              "Unload failed; see " + str(log), seconds=30)
                 if "TANSU_FAIL" in log.read_text(): raise RuntimeError(log.read_text()[-8000:])
+                if mode == "launcher":
+                    assert (case / "application-launched").exists(), "Selected application did not launch"
                 unloaded = desktop.layers()
                 (case / "unloaded-layers.json").write_text(json.dumps(unloaded, indent=2))
                 assert not unloaded, unloaded
@@ -104,7 +116,7 @@ def main():
                       ("TANSU_FAIL", "ReferenceError:", "TypeError:", "Binding loop detected", "Cannot assign to", "is not a type"))]
             if errors or qs.returncode: raise RuntimeError(str(log) + "\n" + "\n".join(errors)[-6000:])
             saved = json.loads((config / "subshells/tansu/settings.json").read_text())
-            assert saved["future"] == {"preserved": True} and saved["time.use24h"] is False
+            assert saved["future"] == {"preserved": True} and saved["time"]["use24h"] is True
             if mode == "wallpaper-routing":
                 calls = [json.loads(line) for line in commands.read_text().splitlines()]
                 assert ["ryoku-shell", "hub", "open", "lock-screen"] in calls, calls

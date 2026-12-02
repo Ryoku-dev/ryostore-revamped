@@ -5,6 +5,14 @@
       "target": "qml/**/qmldir"
     },
     {
+      "reason": "Ryoku owns the standalone launcher controller and its animated phone window.",
+      "target": "qml/components/launcher/tansu-phone/*.qml"
+    },
+    {
+      "reason": "Ryoku owns the standalone power rail controller and its exit lifecycle.",
+      "target": "qml/components/powerMenu/tansu-power/Main.qml"
+    },
+    {
       "reason": "Paths resolve inside the unpacked store item; user files under the ryoku/subshells/tansu folders.",
       "target": "qml/modules/common/Directories.qml"
     },

@@ -27,10 +27,12 @@
       "upstream": "sekaipop/VERSION"
     },
     "qml/assets/fonts/GoogleSansFlex.ttf": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "sekaipop/assets/fonts/GoogleSansFlex.ttf"
     },
     "qml/assets/fonts/OFL-GoogleSansFlex.txt": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "sekaipop/assets/fonts/OFL-GoogleSansFlex.txt"
     },
     "qml/assets/icons/bold-duotone/4k.svg": {
       "class": "identical",
@@ -6776,13 +6778,13 @@
       "class": "adapter"
     },
     "qml/components/launcher/tansu-phone/LauncherWindow.qml": {
-      "class": "ryoku-only"
+      "class": "adapter"
     },
     "qml/components/launcher/tansu-phone/Main.qml": {
-      "class": "ryoku-only"
+      "class": "adapter"
     },
     "qml/components/launcher/tansu-phone/Preview.qml": {
-      "class": "ryoku-only"
+      "class": "adapter"
     },
     "qml/components/launcher/tansu-phone/qmldir": {
       "class": "adapter"
@@ -6833,7 +6835,7 @@
       "class": "adapter"
     },
     "qml/components/powerMenu/tansu-power/Main.qml": {
-      "class": "ryoku-only"
+      "class": "adapter"
     },
     "qml/components/powerMenu/tansu-power/component.toml": {
       "class": "ryoku-only"
@@ -6912,7 +6914,7 @@
     },
     "qml/modules/common/functions/Extras.js": {
       "class": "patched",
-      "lines": 45,
+      "lines": null,
       "upstream": "sekaipop/modules/common/functions/Extras.js"
     },
     "qml/modules/common/functions/FlipMath.js": {
@@ -6981,7 +6983,7 @@
     },
     "qml/modules/common/functions/QuickTiles.js": {
       "class": "patched",
-      "lines": 6,
+      "lines": null,
       "upstream": "sekaipop/modules/common/functions/QuickTiles.js"
     },
     "qml/modules/common/functions/ScreenThemes.js": {
@@ -7116,12 +7118,12 @@
     },
     "qml/modules/tansu/bar/Bar.qml": {
       "class": "patched",
-      "lines": 22,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/bar/Bar.qml"
     },
     "qml/modules/tansu/bar/BarTip.qml": {
       "class": "patched",
-      "lines": 28,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/bar/BarTip.qml"
     },
     "qml/modules/tansu/bar/BatteryIndicator.qml": {
@@ -7222,7 +7224,7 @@
     },
     "qml/modules/tansu/bar/Status_Bar.qml": {
       "class": "patched",
-      "lines": 36,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/bar/Status_Bar.qml"
     },
     "qml/modules/tansu/bar/TrayButton.qml": {
@@ -7239,7 +7241,7 @@
     },
     "qml/modules/tansu/bar/TrayPopups.qml": {
       "class": "patched",
-      "lines": 52,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/bar/TrayPopups.qml"
     },
     "qml/modules/tansu/bar/UpdatesBadge.qml": {
@@ -7248,7 +7250,7 @@
     },
     "qml/modules/tansu/bar/UtilButtons.qml": {
       "class": "patched",
-      "lines": 70,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/bar/UtilButtons.qml"
     },
     "qml/modules/tansu/bar/UtilKey.qml": {
@@ -7257,7 +7259,7 @@
     },
     "qml/modules/tansu/bar/UtilKeys.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/bar/UtilKeys.qml"
     },
     "qml/modules/tansu/bar/UtilPopup.qml": {
@@ -7289,7 +7291,7 @@
     },
     "qml/modules/tansu/cheatSheet/CheatSheet.qml": {
       "class": "patched",
-      "lines": 47,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/cheatSheet/CheatSheet.qml"
     },
     "qml/modules/tansu/cheatSheet/qmldir": {
@@ -7297,7 +7299,7 @@
     },
     "qml/modules/tansu/desktopWidgets/CalendarCardWidget.qml": {
       "class": "patched",
-      "lines": 37,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/CalendarCardWidget.qml"
     },
     "qml/modules/tansu/desktopWidgets/CalendarChip.qml": {
@@ -7318,7 +7320,7 @@
     },
     "qml/modules/tansu/desktopWidgets/ClockWidget.qml": {
       "class": "patched",
-      "lines": 50,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/ClockWidget.qml"
     },
     "qml/modules/tansu/desktopWidgets/FocusGate.qml": {
@@ -7331,7 +7333,7 @@
     },
     "qml/modules/tansu/desktopWidgets/ImageWidget.qml": {
       "class": "patched",
-      "lines": 45,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/ImageWidget.qml"
     },
     "qml/modules/tansu/desktopWidgets/KeysOnPoint.qml": {
@@ -7352,7 +7354,7 @@
     },
     "qml/modules/tansu/desktopWidgets/LyricsWidget.qml": {
       "class": "patched",
-      "lines": 38,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/LyricsWidget.qml"
     },
     "qml/modules/tansu/desktopWidgets/LyricsWord.qml": {
@@ -7361,32 +7363,32 @@
     },
     "qml/modules/tansu/desktopWidgets/PaletteWidget.qml": {
       "class": "patched",
-      "lines": 38,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/PaletteWidget.qml"
     },
     "qml/modules/tansu/desktopWidgets/StickyNote.qml": {
       "class": "patched",
-      "lines": 5,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/StickyNote.qml"
     },
     "qml/modules/tansu/desktopWidgets/StickyNotesWidget.qml": {
       "class": "patched",
-      "lines": 59,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/StickyNotesWidget.qml"
     },
     "qml/modules/tansu/desktopWidgets/TodoWidget.qml": {
       "class": "patched",
-      "lines": 39,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/TodoWidget.qml"
     },
     "qml/modules/tansu/desktopWidgets/UserCardWidget.qml": {
       "class": "patched",
-      "lines": 101,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/UserCardWidget.qml"
     },
     "qml/modules/tansu/desktopWidgets/WeatherCardWidget.qml": {
       "class": "patched",
-      "lines": 36,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/desktopWidgets/WeatherCardWidget.qml"
     },
     "qml/modules/tansu/desktopWidgets/qmldir": {
@@ -7394,7 +7396,7 @@
     },
     "qml/modules/tansu/dock/Dock.qml": {
       "class": "patched",
-      "lines": 7,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/dock/Dock.qml"
     },
     "qml/modules/tansu/dock/DockArtFrame.qml": {
@@ -7415,7 +7417,7 @@
     },
     "qml/modules/tansu/dock/DockClipboardCard.qml": {
       "class": "patched",
-      "lines": 49,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/dock/DockClipboardCard.qml"
     },
     "qml/modules/tansu/dock/DockDivider.qml": {
@@ -7499,7 +7501,7 @@
     },
     "qml/modules/tansu/editMode/EditChrome.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/editMode/EditChrome.qml"
     },
     "qml/modules/tansu/editMode/EditPreview.qml": {
@@ -7519,7 +7521,7 @@
     },
     "qml/modules/tansu/equalizer/EqualizerPopup.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/equalizer/EqualizerPopup.qml"
     },
     "qml/modules/tansu/equalizer/PadBody.qml": {
@@ -7552,7 +7554,7 @@
     },
     "qml/modules/tansu/equalizer/PadScreen.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/equalizer/PadScreen.qml"
     },
     "qml/modules/tansu/equalizer/PadShoulder.qml": {
@@ -7623,7 +7625,7 @@
     },
     "qml/modules/tansu/launcher/LauncherExtras.qml": {
       "class": "patched",
-      "lines": 22,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/launcher/LauncherExtras.qml"
     },
     "qml/modules/tansu/launcher/LauncherFace.qml": {
@@ -7636,7 +7638,7 @@
     },
     "qml/modules/tansu/launcher/LauncherPhone.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/launcher/LauncherPhone.qml"
     },
     "qml/modules/tansu/launcher/WebCard.qml": {
@@ -7655,7 +7657,7 @@
     },
     "qml/modules/tansu/lock/LockHost.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/lock/LockHost.qml"
     },
     "qml/modules/tansu/lock/LockLayoutTag.qml": {
@@ -7664,7 +7666,7 @@
     },
     "qml/modules/tansu/lock/LockLyrics.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/lock/LockLyrics.qml"
     },
     "qml/modules/tansu/lock/LockPanel.qml": {
@@ -7730,7 +7732,7 @@
     },
     "qml/modules/tansu/onScreenDisplay/RecordingIndicator.qml": {
       "class": "patched",
-      "lines": 31,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/onScreenDisplay/RecordingIndicator.qml"
     },
     "qml/modules/tansu/onScreenDisplay/qmldir": {
@@ -7803,7 +7805,7 @@
     },
     "qml/modules/tansu/quickPanel/GammaBrightnessSlider.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/quickPanel/GammaBrightnessSlider.qml"
     },
     "qml/modules/tansu/quickPanel/KeepAwakeDialog.qml": {
@@ -7828,7 +7830,7 @@
     },
     "qml/modules/tansu/quickPanel/PowerMenu.qml": {
       "class": "patched",
-      "lines": 11,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/quickPanel/PowerMenu.qml"
     },
     "qml/modules/tansu/quickPanel/PowerMenuScrim.qml": {
@@ -7837,12 +7839,12 @@
     },
     "qml/modules/tansu/quickPanel/QuickPanel.qml": {
       "class": "patched",
-      "lines": 53,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/quickPanel/QuickPanel.qml"
     },
     "qml/modules/tansu/quickPanel/QuickPanelFace.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/quickPanel/QuickPanelFace.qml"
     },
     "qml/modules/tansu/quickPanel/QuickToggle.qml": {
@@ -7914,7 +7916,7 @@
     },
     "qml/modules/tansu/settings/SettingsFace.qml": {
       "class": "patched",
-      "lines": 21,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/settings/SettingsFace.qml"
     },
     "qml/modules/tansu/settings/SettingsPage.qml": {
@@ -7982,7 +7984,7 @@
     },
     "qml/modules/tansu/visualizer/VisualizerCover.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/visualizer/VisualizerCover.qml"
     },
     "qml/modules/tansu/visualizer/VisualizerEngine.qml": {
@@ -7991,7 +7993,7 @@
     },
     "qml/modules/tansu/visualizer/VisualizerWidget.qml": {
       "class": "patched",
-      "lines": 187,
+      "lines": null,
       "upstream": "sekaipop/modules/sekai/visualizer/VisualizerWidget.qml"
     },
     "qml/modules/tansu/visualizer/qmldir": {
@@ -8061,12 +8063,12 @@
     },
     "qml/scripts/images/pick-custom-image.sh": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "sekaipop/scripts/images/pick-custom-image.sh"
     },
     "qml/scripts/images/pick-image.sh": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "sekaipop/scripts/images/pick-image.sh"
     },
     "qml/scripts/images/shrink-image.sh": {
@@ -8165,7 +8167,7 @@
     },
     "qml/services/AppSource.qml": {
       "class": "patched",
-      "lines": 3,
+      "lines": null,
       "upstream": "sekaipop/services/AppSource.qml"
     },
     "qml/services/AppThemeService.qml": {
@@ -8173,17 +8175,17 @@
     },
     "qml/services/BarLayoutService.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/services/BarLayoutService.qml"
     },
     "qml/services/BarPositionService.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/services/BarPositionService.qml"
     },
     "qml/services/BarStyleService.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/services/BarStyleService.qml"
     },
     "qml/services/BatterySource.qml": {
@@ -8213,7 +8215,7 @@
     },
     "qml/services/DiscordVoiceService.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "sekaipop/services/DiscordVoiceService.qml"
     },
     "qml/services/DockService.qml": {
@@ -8234,7 +8236,7 @@
     },
     "qml/services/FilesStackService.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/services/FilesStackService.qml"
     },
     "qml/services/FocusService.qml": {
@@ -8279,14 +8281,15 @@
     },
     "qml/services/LyricsService.qml": {
       "class": "patched",
-      "lines": 64,
+      "lines": null,
       "upstream": "sekaipop/services/LyricsService.qml"
     },
     "qml/services/MediaSource.qml": {
       "class": "adapter"
     },
     "qml/services/MediaTap.qml": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "sekaipop/services/MediaTap.qml"
     },
     "qml/services/NiriWorkspaces.qml": {
       "class": "adapter"
@@ -8312,7 +8315,8 @@
       "class": "adapter"
     },
     "qml/services/PhoneLink.qml": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "sekaipop/services/PhoneLink.qml"
     },
     "qml/services/PinnedAppsService.qml": {
       "class": "transformed-only",
@@ -8337,7 +8341,7 @@
     },
     "qml/services/PrivacyService.qml": {
       "class": "patched",
-      "lines": 2,
+      "lines": null,
       "upstream": "sekaipop/services/PrivacyService.qml"
     },
     "qml/services/QuickSource.qml": {
@@ -8350,7 +8354,8 @@
       "class": "adapter"
     },
     "qml/services/RyokuRoutes.qml": {
-      "class": "ryoku-only"
+      "class": "unverified",
+      "upstream": "sekaipop/services/RyokuRoutes.qml"
     },
     "qml/services/ScrollOverviewService.qml": {
       "class": "adapter"
@@ -8364,7 +8369,7 @@
     },
     "qml/services/ShellScale.qml": {
       "class": "patched",
-      "lines": 4,
+      "lines": null,
       "upstream": "sekaipop/services/ShellScale.qml"
     },
     "qml/services/StatusIconsService.qml": {
@@ -8660,17 +8665,18 @@
       "upstream": "sekaipop/shaders/visualizer/tide.frag.qsb"
     }
   },
-  "linesCounted": true,
-  "patchedLines": 1253,
+  "linesCounted": false,
+  "patchedLines": 0,
   "revisions": {
     "Blapples/SekaiPop": "5234432ba51d054a8505fe3516b316bdecf2494e"
   },
   "schema": 1,
   "summary": {
-    "adapter": 105,
+    "adapter": 109,
     "identical": 1799,
     "patched": 47,
-    "ryoku-only": 43,
-    "transformed-only": 195
+    "ryoku-only": 34,
+    "transformed-only": 195,
+    "unverified": 5
   }
 }

@@ -15,8 +15,9 @@ Scope {
     id: root
 
     property bool open: false
+    property bool mounted: false
     property var targetScreen: null
-    readonly property bool shown: PhoneLink.panel ? PhoneLink.panel.open && root.phoneRail : root.open
+    readonly property bool shown: PhoneLink.panel ? PhoneLink.panel.open && root.phoneRail : root.mounted
     property bool phoneRail: false
 
     function screenFor(mon) {
@@ -31,7 +32,9 @@ Scope {
             PhoneLink.panel.togglePowerOn(screen)
             return
         }
+        releaseTimer.stop()
         root.targetScreen = screen
+        root.mounted = true
         root.open = true
     }
     function hide() {
@@ -42,6 +45,7 @@ Scope {
             return
         }
         root.open = false
+        releaseTimer.restart()
     }
     function toggle(mon) {
         if (root.shown)
@@ -59,8 +63,14 @@ Scope {
         Ryoku.SessionActions.run(action)
     }
 
+    Timer {
+        id: releaseTimer
+        interval: 260
+        onTriggered: if (!root.open) root.mounted = false
+    }
+
     LazyLoader {
-        active: root.open && !PhoneLink.panel
+        active: root.mounted && !PhoneLink.panel
 
         PanelWindow {
             id: win
