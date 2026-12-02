@@ -5177,6 +5177,470 @@
       "reason": "IPC target `python-osd` (show, display), live while a Python part is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
       "sourceId": "fd028dded0ec8918",
       "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8b69c5a6aeed5db7",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8b69c5a6aeed5db7",
+      "status": "excluded"
+    },
+    {
+      "chord": "TAB",
+      "command": [],
+      "id": "local-f995b0c851c8aa6c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f995b0c851c8aa6c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-3934bcd2b685a7db",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3934bcd2b685a7db",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-df74624e920c9427",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "df74624e920c9427",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "topbar",
+        "toggleUpdate"
+      ],
+      "id": "local-b45d26386aa23b2f",
+      "reason": "IPC target `topbar` (toggleUpdate; forceReload and queueReload stay as no-ops so the ported scripts land, since Ryoku never reloads the whole shell), live while the Python bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "b45d26386aa23b2f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-76109ec84f002de9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "76109ec84f002de9",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+K",
+      "command": [],
+      "id": "local-956846303e9b03d8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "956846303e9b03d8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-3682b7f07da1904a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3682b7f07da1904a",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+PGDOWN",
+      "command": [],
+      "id": "local-8c081eb89a18000a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8c081eb89a18000a",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1fce5859e4de1451",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1fce5859e4de1451",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+PGUP",
+      "command": [],
+      "id": "local-440b5b7161cf47ea",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "440b5b7161cf47ea",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ef89625f52d1cea9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ef89625f52d1cea9",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+Q",
+      "command": [],
+      "id": "local-a5b19b6426dce186",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a5b19b6426dce186",
+      "status": "excluded"
+    },
+    {
+      "chord": "LEFT",
+      "command": [],
+      "id": "local-5f951b458c20f7bf",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5f951b458c20f7bf",
+      "status": "excluded"
+    },
+    {
+      "chord": "RIGHT",
+      "command": [],
+      "id": "local-6a771aee5a447bcc",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "6a771aee5a447bcc",
+      "status": "excluded"
+    },
+    {
+      "chord": "HOME",
+      "command": [],
+      "id": "local-77a240eb59856cb8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "77a240eb59856cb8",
+      "status": "excluded"
+    },
+    {
+      "chord": "END",
+      "command": [],
+      "id": "local-cbc49762cea81c86",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cbc49762cea81c86",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-d9ec310fc7c39d7a",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d9ec310fc7c39d7a",
+      "status": "excluded"
+    },
+    {
+      "chord": "TAB",
+      "command": [],
+      "id": "local-dcab3def04d10de9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "dcab3def04d10de9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-0439e3b6f19abe3f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0439e3b6f19abe3f",
+      "status": "excluded"
+    },
+    {
+      "chord": "BACKTAB",
+      "command": [],
+      "id": "local-94fe47162b917f08",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "94fe47162b917f08",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-02c4863caa0444c0",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "02c4863caa0444c0",
+      "status": "excluded"
+    },
+    {
+      "chord": "TAB",
+      "command": [],
+      "id": "local-d9c9f2eb890e3f58",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d9c9f2eb890e3f58",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "python-panels",
+        "clearNotifications"
+      ],
+      "id": "local-34a079e468208b31",
+      "reason": "IPC target `python-panels` (clearNotifications, embeddedSettings, handleCommand; forceReload is a no-op inside Ryoku's shell), live while a Python part that shows its panels is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "34a079e468208b31",
+      "status": "ported"
+    },
+    {
+      "chord": "TAB",
+      "command": [],
+      "id": "local-8763c4bb634964da",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8763c4bb634964da",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b2b739509ff8cfd1",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b2b739509ff8cfd1",
+      "status": "excluded"
+    },
+    {
+      "chord": "BACKTAB",
+      "command": [],
+      "id": "local-8df7eabbec93ed03",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8df7eabbec93ed03",
+      "status": "excluded"
+    },
+    {
+      "chord": "RETURN",
+      "command": [],
+      "id": "local-430e10af5ceb7313",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "430e10af5ceb7313",
+      "status": "excluded"
+    },
+    {
+      "chord": "ENTER",
+      "command": [],
+      "id": "local-094f24eeb3a348f8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "094f24eeb3a348f8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-7091754463d2fafd",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "7091754463d2fafd",
+      "status": "excluded"
+    },
+    {
+      "chord": "LEFT",
+      "command": [],
+      "id": "local-390f21b78850a238",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "390f21b78850a238",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-f2a7eeb775e27166",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f2a7eeb775e27166",
+      "status": "excluded"
+    },
+    {
+      "chord": "RIGHT",
+      "command": [],
+      "id": "local-653f31059b9b1ac9",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "653f31059b9b1ac9",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ec7eaa9a858caba2",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ec7eaa9a858caba2",
+      "status": "excluded"
+    },
+    {
+      "chord": "UP",
+      "command": [],
+      "id": "local-3cc798aff95d8a78",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3cc798aff95d8a78",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-fab94c12bd9bc0a5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "fab94c12bd9bc0a5",
+      "status": "excluded"
+    },
+    {
+      "chord": "DOWN",
+      "command": [],
+      "id": "local-b0b5059805e0ec14",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b0b5059805e0ec14",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-84bc2ff65d58f599",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "84bc2ff65d58f599",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-860ae15538603b10",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "860ae15538603b10",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ce41be9574d48d5e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ce41be9574d48d5e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1f0af360055ce9b4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1f0af360055ce9b4",
+      "status": "excluded"
+    },
+    {
+      "chord": "RETURN",
+      "command": [],
+      "id": "local-a809c5f0eecdd105",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a809c5f0eecdd105",
+      "status": "excluded"
+    },
+    {
+      "chord": "ENTER",
+      "command": [],
+      "id": "local-aa22b0543565ed98",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "aa22b0543565ed98",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+Z",
+      "command": [],
+      "id": "local-3a5897a1d0d42639",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "3a5897a1d0d42639",
+      "status": "excluded"
+    },
+    {
+      "chord": "CTRL+SHIFT+Z",
+      "command": [],
+      "id": "local-70de4f9a45f7abd2",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "70de4f9a45f7abd2",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ddac9821b547e4d8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ddac9821b547e4d8",
+      "status": "excluded"
+    },
+    {
+      "chord": "ESCAPE",
+      "command": [],
+      "id": "local-e0dfbaf7e8ff7c5d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "e0dfbaf7e8ff7c5d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1210d188a15b6679",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1210d188a15b6679",
+      "status": "excluded"
+    },
+    {
+      "chord": "TAB",
+      "command": [],
+      "id": "local-bc5070960c0ac135",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "bc5070960c0ac135",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-f94af6287c1fb6f0",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "f94af6287c1fb6f0",
+      "status": "excluded"
+    },
+    {
+      "chord": "BACKTAB",
+      "command": [],
+      "id": "local-cefe498dcb681580",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cefe498dcb681580",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ec4d5e56c139880b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ec4d5e56c139880b",
+      "status": "excluded"
+    },
+    {
+      "chord": "RETURN",
+      "command": [],
+      "id": "local-5145fc9c53edff70",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5145fc9c53edff70",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-5949abe9e4f0693c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "5949abe9e4f0693c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "floating",
+        "showSystemUsage"
+      ],
+      "id": "local-e011670c8f4e523a",
+      "reason": "IPC target `floating` (setIndex, showSystemUsage, showNotes; forceReload is a no-op), live while a Python part is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "e011670c8f4e523a",
+      "status": "ported"
     }
   ],
   "schema": 1,
@@ -5187,33 +5651,33 @@
           "chord": "",
           "definition": "Shortcut {",
           "id": "779f387d381a1e22",
-          "line": 35,
+          "line": 32,
           "source": "qml/calendar/CalendarPopup.qml"
         },
         {
           "chord": "LEFT",
           "definition": "sequence: \"Left\"",
           "id": "d7fc32f80dbe6bde",
-          "line": 36,
+          "line": 33,
           "source": "qml/calendar/CalendarPopup.qml"
         },
         {
           "chord": "",
           "definition": "Shortcut {",
           "id": "23655131fac68ff4",
-          "line": 47,
+          "line": 44,
           "source": "qml/calendar/CalendarPopup.qml"
         },
         {
           "chord": "RIGHT",
           "definition": "sequence: \"Right\"",
           "id": "35a31f4b6421368c",
-          "line": 48,
+          "line": 45,
           "source": "qml/calendar/CalendarPopup.qml"
         }
       ],
       "path": "qml/calendar/CalendarPopup.qml",
-      "sha256": "8f8e1177a4c4b350d1f85b3640a6a64af83000c06ceb0d3f26c1a2ce89f0d0ea"
+      "sha256": "d8be35ba581a1389ec879dc672ae251b362b76f0ec32e36d57fcc2f8f9abfb2a"
     },
     {
       "inventory": [
@@ -5335,13 +5799,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "8ec11ff7d255f401",
-          "line": 114,
+          "line": 128,
           "source": "qml/singletons/system/Runtime.qml",
           "target": "python"
         }
       ],
       "path": "qml/singletons/system/Runtime.qml",
-      "sha256": "f332ae13572e15defa3836c1dc915bb564f49c5ea1fae0864f0e28a49a6eb8ce"
+      "sha256": "2782f0bb9e734084a358dd1c32093f14b5ff55858afa73b8aaf869df2f9b7ead"
     },
     {
       "inventory": [
@@ -5349,13 +5813,13 @@
           "chord": "",
           "definition": "IpcHandler {",
           "id": "fd028dded0ec8918",
-          "line": 230,
+          "line": 286,
           "source": "qml/singletons/widgetcontrols/OsdController.qml",
           "target": "python-osd"
         }
       ],
       "path": "qml/singletons/widgetcontrols/OsdController.qml",
-      "sha256": "5218386df9533e84733cb44f620c5fba75f8d71de480b421fd4c0d925b012fa5"
+      "sha256": "3dfd86e43adb536acb72e89769eb9296cecfbba71ebc1a349840d543d82ceb20"
     },
     {
       "inventory": [
@@ -8047,6 +8511,494 @@
       "inventory": [],
       "path": "src/quickshell/widgets/faces/weather/WeatherFaceFull.qml",
       "sha256": "68aab6e0d6f92548c141b7fc73ddb79ae4e24833b95e01f211012fe95e9fcd9c"
+    },
+    {
+      "path": "qml/volume/VolumePopup.qml",
+      "sha256": "8505648fae580bdbcf7e9ffd4a5fa05b97516145beba19b2f2adbb6e5a52b5a2",
+      "inventory": [
+        {
+          "id": "8b69c5a6aeed5db7",
+          "source": "qml/volume/VolumePopup.qml",
+          "line": 60,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "f995b0c851c8aa6c",
+          "source": "qml/volume/VolumePopup.qml",
+          "line": 61,
+          "chord": "TAB",
+          "definition": "sequence: \"Tab\""
+        }
+      ]
+    },
+    {
+      "path": "qml/ShellOverlayWindow.qml",
+      "sha256": "d7430c375948ddae39a72a4c2d30c4befb78810b18dc153b0e55363ad7e26eb1",
+      "inventory": [
+        {
+          "id": "3934bcd2b685a7db",
+          "source": "qml/ShellOverlayWindow.qml",
+          "line": 102,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "df74624e920c9427",
+          "source": "qml/ShellOverlayWindow.qml",
+          "line": 103,
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\""
+        }
+      ]
+    },
+    {
+      "path": "qml/bar/Bar.qml",
+      "sha256": "363cdc29f712609a1bd6b5d3b3c2d7dad7986a98220c676ff5a7fbe55d38e4ec",
+      "inventory": [
+        {
+          "id": "b45d26386aa23b2f",
+          "source": "qml/bar/Bar.qml",
+          "line": 47,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "topbar"
+        }
+      ]
+    },
+    {
+      "path": "qml/guide/GuidePopup.qml",
+      "sha256": "5096cf7b49d3b9c6e1d6dd35634b483f93922d97bf7ebebccda5c2cd68f9684d",
+      "inventory": [
+        {
+          "id": "76109ec84f002de9",
+          "source": "qml/guide/GuidePopup.qml",
+          "line": 1070,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "956846303e9b03d8",
+          "source": "qml/guide/GuidePopup.qml",
+          "line": 1071,
+          "chord": "CTRL+K",
+          "definition": "sequences: [StandardKey.Find, \"Ctrl+K\"]"
+        },
+        {
+          "id": "3682b7f07da1904a",
+          "source": "qml/guide/GuidePopup.qml",
+          "line": 1075,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "8c081eb89a18000a",
+          "source": "qml/guide/GuidePopup.qml",
+          "line": 1076,
+          "chord": "CTRL+PGDOWN",
+          "definition": "sequences: [\"Ctrl+PgDown\", \"Ctrl+Tab\"]",
+          "chords": [
+            "CTRL+PGDOWN",
+            "CTRL+TAB"
+          ]
+        },
+        {
+          "id": "1fce5859e4de1451",
+          "source": "qml/guide/GuidePopup.qml",
+          "line": 1080,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "440b5b7161cf47ea",
+          "source": "qml/guide/GuidePopup.qml",
+          "line": 1081,
+          "chord": "CTRL+PGUP",
+          "definition": "sequences: [\"Ctrl+PgUp\", \"Ctrl+Shift+Tab\"]",
+          "chords": [
+            "CTRL+PGUP",
+            "CTRL+SHIFT+TAB"
+          ]
+        },
+        {
+          "id": "ef89625f52d1cea9",
+          "source": "qml/guide/GuidePopup.qml",
+          "line": 1085,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "a5b19b6426dce186",
+          "source": "qml/guide/GuidePopup.qml",
+          "line": 1086,
+          "chord": "CTRL+Q",
+          "definition": "sequences: [StandardKey.Close, \"Ctrl+Q\"]"
+        }
+      ]
+    },
+    {
+      "path": "qml/guide/wellbeing/WellbeingState.qml",
+      "sha256": "22dc66a09c2a76f10dbb324d065629bce039dec2b1e72af2b01c91d13f2defab",
+      "inventory": [
+        {
+          "id": "5f951b458c20f7bf",
+          "source": "qml/guide/wellbeing/WellbeingState.qml",
+          "line": 577,
+          "chord": "LEFT",
+          "definition": "Shortcut { sequence: \"Left\"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? -7 : -1) }"
+        },
+        {
+          "id": "6a771aee5a447bcc",
+          "source": "qml/guide/wellbeing/WellbeingState.qml",
+          "line": 578,
+          "chord": "RIGHT",
+          "definition": "Shortcut { sequence: \"Right\"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? 7 : 1) }"
+        },
+        {
+          "id": "77a240eb59856cb8",
+          "source": "qml/guide/wellbeing/WellbeingState.qml",
+          "line": 579,
+          "chord": "HOME",
+          "definition": "Shortcut { sequence: \"Home\"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(-7) }"
+        },
+        {
+          "id": "cbc49762cea81c86",
+          "source": "qml/guide/wellbeing/WellbeingState.qml",
+          "line": 580,
+          "chord": "END",
+          "definition": "Shortcut { sequence: \"End\"; enabled: tabRoot.visible && !tabRoot.isSettingsView; onActivated: changeDay(7) }"
+        }
+      ]
+    },
+    {
+      "path": "qml/media/MusicPopup.qml",
+      "sha256": "3bf9b5da0a2133ec3267106b987ac439ef4b23402c5eada2275a39a752e7496a",
+      "inventory": [
+        {
+          "id": "d9ec310fc7c39d7a",
+          "source": "qml/media/MusicPopup.qml",
+          "line": 60,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "dcab3def04d10de9",
+          "source": "qml/media/MusicPopup.qml",
+          "line": 61,
+          "chord": "TAB",
+          "definition": "sequence: \"Tab\""
+        },
+        {
+          "id": "0439e3b6f19abe3f",
+          "source": "qml/media/MusicPopup.qml",
+          "line": 68,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "94fe47162b917f08",
+          "source": "qml/media/MusicPopup.qml",
+          "line": 69,
+          "chord": "BACKTAB",
+          "definition": "sequence: \"Backtab\""
+        }
+      ]
+    },
+    {
+      "path": "qml/network/NetworkPopup.qml",
+      "sha256": "80c99d624fb650093b4c75a315238552dae30963cffc5f8a9636fc3bd9618e19",
+      "inventory": [
+        {
+          "id": "02c4863caa0444c0",
+          "source": "qml/network/NetworkPopup.qml",
+          "line": 412,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "d9c9f2eb890e3f58",
+          "source": "qml/network/NetworkPopup.qml",
+          "line": 413,
+          "chord": "TAB",
+          "definition": "sequence: \"Tab\""
+        }
+      ]
+    },
+    {
+      "path": "qml/panels/Host.qml",
+      "sha256": "2c0ba327746fd1a4831c64ca47f07d4a8f77a13fe9c9f872c220c090629ed014",
+      "inventory": [
+        {
+          "id": "34a079e468208b31",
+          "source": "qml/panels/Host.qml",
+          "line": 43,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "python-panels"
+        }
+      ]
+    },
+    {
+      "path": "qml/quickactions/Floating.qml",
+      "sha256": "a2134ed911f0b692465974ecc2ed8e6d3173c9921895588c5f891b4f6a6abc4a",
+      "inventory": [
+        {
+          "id": "8763c4bb634964da",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 568,
+          "chord": "TAB",
+          "definition": "Shortcut { enabled: floatingWidget.isSidebarVisible && !floatingWidget.hasInputFocus && !floatingWidget.childIntercepts(\"Tab\"); sequence: \"Tab\"; onActivated: floatingWidget.cycleTab(1) }"
+        },
+        {
+          "id": "b2b739509ff8cfd1",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 569,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "8df7eabbec93ed03",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 571,
+          "chord": "BACKTAB",
+          "definition": "sequence: \"Backtab\""
+        },
+        {
+          "id": "430e10af5ceb7313",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 575,
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: floatingWidget.isSidebarVisible && !floatingWidget.hasInputFocus && !floatingWidget.childIntercepts(\"Return\"); sequence: \"Return\"; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }"
+        },
+        {
+          "id": "094f24eeb3a348f8",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 576,
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: floatingWidget.isSidebarVisible && !floatingWidget.hasInputFocus && !floatingWidget.childIntercepts(\"Enter\"); sequence: \"Enter\"; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }"
+        },
+        {
+          "id": "7091754463d2fafd",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 578,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "390f21b78850a238",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 580,
+          "chord": "LEFT",
+          "definition": "sequence: \"Left\""
+        },
+        {
+          "id": "f2a7eeb775e27166",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 587,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "653f31059b9b1ac9",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 589,
+          "chord": "RIGHT",
+          "definition": "sequence: \"Right\""
+        },
+        {
+          "id": "ec7eaa9a858caba2",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 596,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "3cc798aff95d8a78",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 598,
+          "chord": "UP",
+          "definition": "sequence: \"Up\""
+        },
+        {
+          "id": "fab94c12bd9bc0a5",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 605,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "b0b5059805e0ec14",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 607,
+          "chord": "DOWN",
+          "definition": "sequence: \"Down\""
+        },
+        {
+          "id": "84bc2ff65d58f599",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 615,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "860ae15538603b10",
+          "source": "qml/quickactions/Floating.qml",
+          "line": 617,
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\""
+        }
+      ]
+    },
+    {
+      "path": "qml/quickactions/actions/Calculator.qml",
+      "sha256": "4edfbbbb46975fd2cc0fa8d46f8380beefd141fc2604a79f60ccf8be91ec5cca",
+      "inventory": [
+        {
+          "id": "ce41be9574d48d5e",
+          "source": "qml/quickactions/actions/Calculator.qml",
+          "line": 669,
+          "chord": "",
+          "definition": "delegate: Shortcut {"
+        },
+        {
+          "id": "1f0af360055ce9b4",
+          "source": "qml/quickactions/actions/Calculator.qml",
+          "line": 671,
+          "chord": "",
+          "definition": "sequence: modelData.seq"
+        },
+        {
+          "id": "a809c5f0eecdd105",
+          "source": "qml/quickactions/actions/Calculator.qml",
+          "line": 676,
+          "chord": "RETURN",
+          "definition": "Shortcut { enabled: root.shortcutsEnabled; sequence: \"Return\"; onActivated: root.handle(\"equals\") }"
+        },
+        {
+          "id": "aa22b0543565ed98",
+          "source": "qml/quickactions/actions/Calculator.qml",
+          "line": 677,
+          "chord": "ENTER",
+          "definition": "Shortcut { enabled: root.shortcutsEnabled; sequence: \"Enter\"; onActivated: root.handle(\"equals\") }"
+        }
+      ]
+    },
+    {
+      "path": "qml/quickactions/actions/DrawAction.qml",
+      "sha256": "5c251629b8dc271cc70c7874bd930cb320b4b8a209af4ec2381f8eb6216422e8",
+      "inventory": [
+        {
+          "id": "3a5897a1d0d42639",
+          "source": "qml/quickactions/actions/DrawAction.qml",
+          "line": 242,
+          "chord": "CTRL+Z",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Ctrl+Z\"; onActivated: root.undo() }"
+        },
+        {
+          "id": "70de4f9a45f7abd2",
+          "source": "qml/quickactions/actions/DrawAction.qml",
+          "line": 243,
+          "chord": "CTRL+SHIFT+Z",
+          "definition": "Shortcut { enabled: root.visible && root.isActiveTab; sequence: \"Ctrl+Shift+Z\"; onActivated: root.redo() }"
+        }
+      ]
+    },
+    {
+      "path": "qml/reusables/inputs/FilePicker.qml",
+      "sha256": "7f0c0995182bbf0a146ca4acd3972f91e394ea8fc13981f0036257ee82aecfe5",
+      "inventory": [
+        {
+          "id": "ddac9821b547e4d8",
+          "source": "qml/reusables/inputs/FilePicker.qml",
+          "line": 117,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "e0dfbaf7e8ff7c5d",
+          "source": "qml/reusables/inputs/FilePicker.qml",
+          "line": 118,
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\""
+        },
+        {
+          "id": "1210d188a15b6679",
+          "source": "qml/reusables/inputs/FilePicker.qml",
+          "line": 123,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "bc5070960c0ac135",
+          "source": "qml/reusables/inputs/FilePicker.qml",
+          "line": 124,
+          "chord": "TAB",
+          "definition": "sequence: \"Tab\""
+        },
+        {
+          "id": "f94af6287c1fb6f0",
+          "source": "qml/reusables/inputs/FilePicker.qml",
+          "line": 132,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "cefe498dcb681580",
+          "source": "qml/reusables/inputs/FilePicker.qml",
+          "line": 133,
+          "chord": "BACKTAB",
+          "definition": "sequences: [\"Backtab\", \"Shift+Tab\"]",
+          "chords": [
+            "BACKTAB",
+            "SHIFT+TAB"
+          ]
+        },
+        {
+          "id": "ec4d5e56c139880b",
+          "source": "qml/reusables/inputs/FilePicker.qml",
+          "line": 142,
+          "chord": "",
+          "definition": "Shortcut {"
+        },
+        {
+          "id": "5145fc9c53edff70",
+          "source": "qml/reusables/inputs/FilePicker.qml",
+          "line": 143,
+          "chord": "RETURN",
+          "definition": "sequences: [\"Return\", \"Enter\"]",
+          "chords": [
+            "RETURN",
+            "ENTER"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "qml/singletons/system/Config.qml",
+      "sha256": "8e87b089ab08366bfd0b88cfb491c60d7f0ead1d087fcdf07e0a82c9fec974ba",
+      "inventory": [
+        {
+          "id": "5949abe9e4f0693c",
+          "source": "qml/singletons/system/Config.qml",
+          "line": 264,
+          "chord": "",
+          "definition": "+ JSON.stringify({ path: path, value: value }) + \"\\n\";"
+        }
+      ]
+    },
+    {
+      "path": "qml/singletons/widgetcontrols/FloatingController.qml",
+      "sha256": "a0fc21d8d0a9b3190aeca358892790b9af812bfc21daa88eb42014a1ed95e703",
+      "inventory": [
+        {
+          "id": "e011670c8f4e523a",
+          "source": "qml/singletons/widgetcontrols/FloatingController.qml",
+          "line": 80,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "floating"
+        }
+      ]
     }
   ]
 }

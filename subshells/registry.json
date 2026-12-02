@@ -4676,7 +4676,7 @@
       "description": "Shima adapts iNiR's island panels as a modular subshell, with independently selectable bar, dock, Spotlight, desktop widgets, OSD, session screen, shortcuts sheet and password prompt.",
       "id": "iris",
       "manifest": "manifest.json",
-      "manifestSha256": "c7fbd82899ba79b9ddad8ac7b62d6d0d117b076db324092a26f6865069024889",
+      "manifestSha256": "2c2b9596aaf9ef8cd8778b70e63c60f129a359654f7643f077c63f8eefcd6620",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.05,
@@ -4943,7 +4943,7 @@
           "name": "Zenburn"
         },
         "desktop": {
-          "bytes": 40431681,
+          "bytes": 40433177,
           "files": 1303,
           "name": "Shima"
         },
@@ -6000,7 +6000,7 @@
       "description": "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own.",
       "id": "nomarchy",
       "manifest": "manifest.json",
-      "manifestSha256": "b0a4803e96cbbd95d7fd8e5e743c583b961aba65ecaa62242e73e27c6fdb4054",
+      "manifestSha256": "06be92040db5d0fb1d6c808f9a3ff789b2658b99a7e0cfcd4116fe92b5c95219",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.05,
@@ -6137,7 +6137,7 @@
           "name": "White"
         },
         "desktop": {
-          "bytes": 25000684,
+          "bytes": 25028647,
           "files": 654,
           "name": "Nomarchy"
         },
@@ -6725,7 +6725,7 @@
       "description": "Python brings Serpantinum's bars, panels, settings, launcher, dock and desktop faces to Ryoku while using Ryoku's compositor and system services. Its OSD, notification card, system panel and password prompt can each be chosen on their own.",
       "id": "python",
       "manifest": "manifest.json",
-      "manifestSha256": "11de94b13fb570b8aa3e4be34020a9ec4a3a2b1772303abee83dc0e2b6dd5f6a",
+      "manifestSha256": "7fe6c79b7ae5aee754e06c0938d478713e0b90a0ac783d7fcfd1137f1492798b",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 4.25,
@@ -7217,7 +7217,7 @@
           "name": "Zircon"
         },
         "desktop": {
-          "bytes": 29983061,
+          "bytes": 30027707,
           "files": 994,
           "name": "Python"
         },

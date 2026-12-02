@@ -30,8 +30,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "3d4b1eeaccb3e7f442800abcf8e30f1ed33839f61d8f3df57578fd3a57c207a3",
-      "size": 159006,
+      "sha256": "09c46aff979de64d34a63c9d4df4bbc60caf0d6c701d5c799c3d6cb660540f44",
+      "size": 172567,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -790,8 +790,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "e0836ad89fc217333446e4ad8ca4b31a606178203187f2a44d82cc2d08be290e",
-      "size": 312493,
+      "sha256": "a7602b6e144e69c70fe029c7233b006398981b4927f4fc646cbace632311b3b5",
+      "size": 343578,
       "source": "data/keybindings.json"
     },
     {
@@ -9036,7 +9036,7 @@
       ]
     },
     "desktop": {
-      "bytes": 29983061,
+      "bytes": 30027707,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/python-alexandrite.json",

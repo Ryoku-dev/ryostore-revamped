@@ -647,15 +647,70 @@ Unported definitions below are audit findings, not working shortcut claims.
 | DOWN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 | dynamic / unnamed | qs -c shell ipc call python settings | ported | IPC target &#x27;python&#x27; (settings, command), live while a Python part is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 | dynamic / unnamed | qs -c shell ipc call python-osd show &lt;kind&gt; | ported | IPC target &#x27;python-osd&#x27; (show, display), live while a Python part is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | qs -c shell ipc call topbar toggleUpdate | ported | IPC target &#x27;topbar&#x27; (toggleUpdate; forceReload and queueReload stay as no-ops so the ported scripts land, since Ryoku never reloads the whole shell), live while the Python bar is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+K | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+PGDOWN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+PGUP | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+Q | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| LEFT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RIGHT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| HOME | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| END | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| BACKTAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | qs -c shell ipc call python-panels clearNotifications | ported | IPC target &#x27;python-panels&#x27; (clearNotifications, embeddedSettings, handleCommand; forceReload is a no-op inside Ryoku&#x27;s shell), live while a Python part that shows its panels is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| BACKTAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RETURN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ENTER | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| LEFT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RIGHT | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| UP | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| DOWN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RETURN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ENTER | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+Z | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| CTRL+SHIFT+Z | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| ESCAPE | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| TAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| BACKTAB | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| RETURN | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | qs -c shell ipc call floating showSystemUsage | ported | IPC target &#x27;floating&#x27; (setIndex, showSystemUsage, showNotes; forceReload is a no-op), live while a Python part is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
 
 ### qml/calendar/CalendarPopup.qml
 
-- L35 `Shortcut {`; keys: dynamic (779f387d381a1e22)
-- L36 `sequence: &quot;Left&quot;`; keys: LEFT (d7fc32f80dbe6bde)
-- L47 `Shortcut {`; keys: dynamic (23655131fac68ff4)
-- L48 `sequence: &quot;Right&quot;`; keys: RIGHT (35a31f4b6421368c)
+- L32 `Shortcut {`; keys: dynamic (779f387d381a1e22)
+- L33 `sequence: &quot;Left&quot;`; keys: LEFT (d7fc32f80dbe6bde)
+- L44 `Shortcut {`; keys: dynamic (23655131fac68ff4)
+- L45 `sequence: &quot;Right&quot;`; keys: RIGHT (35a31f4b6421368c)
 
 ### qml/polkit/PythonPolkit.qml
 
@@ -686,11 +741,11 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/singletons/system/Runtime.qml
 
-- L114 `IpcHandler {`; keys: dynamic (8ec11ff7d255f401)
+- L128 `IpcHandler {`; keys: dynamic (8ec11ff7d255f401)
 
 ### qml/singletons/widgetcontrols/OsdController.qml
 
-- L230 `IpcHandler {`; keys: dynamic (fd028dded0ec8918)
+- L286 `IpcHandler {`; keys: dynamic (fd028dded0ec8918)
 
 ### src/quickshell/Main.qml
 
@@ -1246,3 +1301,100 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### src/quickshell/widgets/faces/weather/WeatherFaceFull.qml
 
+
+### qml/volume/VolumePopup.qml
+
+- L60 `Shortcut {`; keys: dynamic (8b69c5a6aeed5db7)
+- L61 `sequence: &quot;Tab&quot;`; keys: TAB (f995b0c851c8aa6c)
+
+### qml/ShellOverlayWindow.qml
+
+- L102 `Shortcut {`; keys: dynamic (3934bcd2b685a7db)
+- L103 `sequence: &quot;Escape&quot;`; keys: ESCAPE (df74624e920c9427)
+
+### qml/bar/Bar.qml
+
+- L47 `IpcHandler {`; keys: dynamic (b45d26386aa23b2f)
+
+### qml/guide/GuidePopup.qml
+
+- L1070 `Shortcut {`; keys: dynamic (76109ec84f002de9)
+- L1071 `sequences: [StandardKey.Find, &quot;Ctrl+K&quot;]`; keys: CTRL+K (956846303e9b03d8)
+- L1075 `Shortcut {`; keys: dynamic (3682b7f07da1904a)
+- L1076 `sequences: [&quot;Ctrl+PgDown&quot;, &quot;Ctrl+Tab&quot;]`; keys: CTRL+PGDOWN / CTRL+TAB (8c081eb89a18000a)
+- L1080 `Shortcut {`; keys: dynamic (1fce5859e4de1451)
+- L1081 `sequences: [&quot;Ctrl+PgUp&quot;, &quot;Ctrl+Shift+Tab&quot;]`; keys: CTRL+PGUP / CTRL+SHIFT+TAB (440b5b7161cf47ea)
+- L1085 `Shortcut {`; keys: dynamic (ef89625f52d1cea9)
+- L1086 `sequences: [StandardKey.Close, &quot;Ctrl+Q&quot;]`; keys: CTRL+Q (a5b19b6426dce186)
+
+### qml/guide/wellbeing/WellbeingState.qml
+
+- L577 `Shortcut { sequence: &quot;Left&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? -7 : -1) }`; keys: LEFT (5f951b458c20f7bf)
+- L578 `Shortcut { sequence: &quot;Right&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(tabRoot.isWeekView ? 7 : 1) }`; keys: RIGHT (6a771aee5a447bcc)
+- L579 `Shortcut { sequence: &quot;Home&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(-7) }`; keys: HOME (77a240eb59856cb8)
+- L580 `Shortcut { sequence: &quot;End&quot;; enabled: tabRoot.visible &amp;&amp; !tabRoot.isSettingsView; onActivated: changeDay(7) }`; keys: END (cbc49762cea81c86)
+
+### qml/media/MusicPopup.qml
+
+- L60 `Shortcut {`; keys: dynamic (d9ec310fc7c39d7a)
+- L61 `sequence: &quot;Tab&quot;`; keys: TAB (dcab3def04d10de9)
+- L68 `Shortcut {`; keys: dynamic (0439e3b6f19abe3f)
+- L69 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (94fe47162b917f08)
+
+### qml/network/NetworkPopup.qml
+
+- L412 `Shortcut {`; keys: dynamic (02c4863caa0444c0)
+- L413 `sequence: &quot;Tab&quot;`; keys: TAB (d9c9f2eb890e3f58)
+
+### qml/panels/Host.qml
+
+- L43 `IpcHandler {`; keys: dynamic (34a079e468208b31)
+
+### qml/quickactions/Floating.qml
+
+- L568 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Tab&quot;); sequence: &quot;Tab&quot;; onActivated: floatingWidget.cycleTab(1) }`; keys: TAB (8763c4bb634964da)
+- L569 `Shortcut {`; keys: dynamic (b2b739509ff8cfd1)
+- L571 `sequence: &quot;Backtab&quot;`; keys: BACKTAB (8df7eabbec93ed03)
+- L575 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Return&quot;); sequence: &quot;Return&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: RETURN (430e10af5ceb7313)
+- L576 `Shortcut { enabled: floatingWidget.isSidebarVisible &amp;&amp; !floatingWidget.hasInputFocus &amp;&amp; !floatingWidget.childIntercepts(&quot;Enter&quot;); sequence: &quot;Enter&quot;; onActivated: { floatingWidget.isExpanded = !floatingWidget.isExpanded; floatingWidget.kickTimer(); } }`; keys: ENTER (094f24eeb3a348f8)
+- L578 `Shortcut {`; keys: dynamic (7091754463d2fafd)
+- L580 `sequence: &quot;Left&quot;`; keys: LEFT (390f21b78850a238)
+- L587 `Shortcut {`; keys: dynamic (f2a7eeb775e27166)
+- L589 `sequence: &quot;Right&quot;`; keys: RIGHT (653f31059b9b1ac9)
+- L596 `Shortcut {`; keys: dynamic (ec7eaa9a858caba2)
+- L598 `sequence: &quot;Up&quot;`; keys: UP (3cc798aff95d8a78)
+- L605 `Shortcut {`; keys: dynamic (fab94c12bd9bc0a5)
+- L607 `sequence: &quot;Down&quot;`; keys: DOWN (b0b5059805e0ec14)
+- L615 `Shortcut {`; keys: dynamic (84bc2ff65d58f599)
+- L617 `sequence: &quot;Escape&quot;`; keys: ESCAPE (860ae15538603b10)
+
+### qml/quickactions/actions/Calculator.qml
+
+- L669 `delegate: Shortcut {`; keys: dynamic (ce41be9574d48d5e)
+- L671 `sequence: modelData.seq`; keys: dynamic (1f0af360055ce9b4)
+- L676 `Shortcut { enabled: root.shortcutsEnabled; sequence: &quot;Return&quot;; onActivated: root.handle(&quot;equals&quot;) }`; keys: RETURN (a809c5f0eecdd105)
+- L677 `Shortcut { enabled: root.shortcutsEnabled; sequence: &quot;Enter&quot;; onActivated: root.handle(&quot;equals&quot;) }`; keys: ENTER (aa22b0543565ed98)
+
+### qml/quickactions/actions/DrawAction.qml
+
+- L242 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab; sequence: &quot;Ctrl+Z&quot;; onActivated: root.undo() }`; keys: CTRL+Z (3a5897a1d0d42639)
+- L243 `Shortcut { enabled: root.visible &amp;&amp; root.isActiveTab; sequence: &quot;Ctrl+Shift+Z&quot;; onActivated: root.redo() }`; keys: CTRL+SHIFT+Z (70de4f9a45f7abd2)
+
+### qml/reusables/inputs/FilePicker.qml
+
+- L117 `Shortcut {`; keys: dynamic (ddac9821b547e4d8)
+- L118 `sequence: &quot;Escape&quot;`; keys: ESCAPE (e0dfbaf7e8ff7c5d)
+- L123 `Shortcut {`; keys: dynamic (1210d188a15b6679)
+- L124 `sequence: &quot;Tab&quot;`; keys: TAB (bc5070960c0ac135)
+- L132 `Shortcut {`; keys: dynamic (f94af6287c1fb6f0)
+- L133 `sequences: [&quot;Backtab&quot;, &quot;Shift+Tab&quot;]`; keys: BACKTAB / SHIFT+TAB (cefe498dcb681580)
+- L142 `Shortcut {`; keys: dynamic (ec4d5e56c139880b)
+- L143 `sequences: [&quot;Return&quot;, &quot;Enter&quot;]`; keys: RETURN / ENTER (5145fc9c53edff70)
+
+### qml/singletons/system/Config.qml
+
+- L264 `+ JSON.stringify({ path: path, value: value }) + &quot;\n&quot;;`; keys: dynamic (5949abe9e4f0693c)
+
+### qml/singletons/widgetcontrols/FloatingController.qml
+
+- L80 `IpcHandler {`; keys: dynamic (e011670c8f4e523a)

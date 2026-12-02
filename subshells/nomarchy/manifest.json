@@ -1142,8 +1142,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "9b8e300c7a7dc055b4152a996a71a46e4b0f5bb460be438fc3b818ee73e9c2c9",
-      "size": 118105,
+      "sha256": "c60f703dd332b8793b87121b97b74ca60561c30a68d716b3c5243e197647246d",
+      "size": 127952,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -2190,8 +2190,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "0206961881888a718118300b619dde0a414f0520270a94fa1be8fe460e910163",
-      "size": 217766,
+      "sha256": "f2945b4ff4e14f9b67fcbdd1f4d6c5405941782c8f962f1d878621c678068b4e",
+      "size": 235882,
       "source": "data/keybindings.json"
     },
     {
@@ -5917,7 +5917,7 @@
       ]
     },
     "desktop": {
-      "bytes": 25000684,
+      "bytes": 25028647,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",

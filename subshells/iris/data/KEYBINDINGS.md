@@ -391,6 +391,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
 | dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
 | dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
+| dynamic / unnamed | qs -c shell ipc call region screenshot | ported | IPC target &#x27;region&#x27; (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima&#x27;s full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
 
@@ -1042,3 +1043,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L77 `GlobalShortcut { name: &quot;regionRecord&quot;; description: &quot;Records the selected region&quot;; onPressed: root.record() }`; keys: dynamic (5113e76e48175efb)
 - L78 `GlobalShortcut { name: &quot;regionRecordWithSound&quot;; description: &quot;Records the selected region with the configured audio profile&quot;; onPressed: root.recordWithSound() }`; keys: dynamic (bfe9e6b6d8689c35)
 - L79 `GlobalShortcut { name: &quot;regionMenu&quot;; description: &quot;Opens the unified snip menu&quot;; onPressed: root.menu() }`; keys: dynamic (3a0d11cf415af040)
+
+### qml/inir/modules/regionSelector/RegionSelectorRouter.qml
+
+- L28 `IpcHandler {`; keys: dynamic (74f8fd44b14413f3)

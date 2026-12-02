@@ -78,8 +78,8 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "69f24b65823c7837aee6232e4c67ce62659828ba845c7cafd98fd1bdd3f6d29d",
-      "size": 111660,
+      "sha256": "92a68d6361622b89c04baa9cdeb3f919bb58431a21578a634aba827290740cd1",
+      "size": 112142,
       "source": "data/KEYBINDINGS.md"
     },
     {
@@ -470,8 +470,8 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "8d908825b6a638a32209315477cdfd4020c0abf70fb8b2e854fe21051ef8d1dc",
-      "size": 235037,
+      "sha256": "666562e215aeb40b5278900bd008a72c2b45827108f3bf989c29ae08bca0ed54",
+      "size": 236051,
       "source": "data/keybindings.json"
     },
     {
@@ -11749,7 +11749,7 @@
       ]
     },
     "desktop": {
-      "bytes": 40431681,
+      "bytes": 40433177,
       "files": [
         "data/KEYBINDINGS.md",
         "data/colorschemes/iris-angel-light.json",

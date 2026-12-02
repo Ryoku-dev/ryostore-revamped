@@ -3057,6 +3057,254 @@
       "reason": "The ShellIpc base type every Nomarchy IPC target derives from; it has no target of its own, and each concrete target (omarchy.bar, omarchy.menu, the panels) carries its own.",
       "sourceId": "31f69e10ced8efca",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-7616cbf6f44c17b7",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "7616cbf6f44c17b7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-66273bf5f856bbed",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "66273bf5f856bbed",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-863bcbe6943bf7a3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "863bcbe6943bf7a3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-19af2d5cd3dfd893",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "19af2d5cd3dfd893",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-2fb598d7da9303be",
+      "reason": "The IPC registry's disabled template handler: it only lends its built-in function names so the socket answers what a handler declares; it never answers IPC itself.",
+      "sourceId": "2fb598d7da9303be",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-9538dc242ab26cd6",
+      "reason": "The ShellIpc base type every Nomarchy IPC target derives from; it has no target of its own, and each concrete target (omarchy.bar, omarchy.menu, the panels) carries its own.",
+      "sourceId": "9538dc242ab26cd6",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-63c7ca177392487d",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "63c7ca177392487d",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-55164b482feeb9e0",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "55164b482feeb9e0",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-543a7471d4a98bb7",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "543a7471d4a98bb7",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-20d59e819e362986",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "20d59e819e362986",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-231ce327f31c8f40",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "231ce327f31c8f40",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-a495058567a25cfd",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "a495058567a25cfd",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-d2957e0d9cba39cb",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "d2957e0d9cba39cb",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-372793c98ebae2b8",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "372793c98ebae2b8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-346039669bff666f",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "346039669bff666f",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-566886d27232e4f4",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "566886d27232e4f4",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-69d2e45edfd138c5",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "69d2e45edfd138c5",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-8a4d8b1ed09feb28",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "8a4d8b1ed09feb28",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-0b0fc58859a8ae86",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "0b0fc58859a8ae86",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1e0bd6c6a4f9078c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1e0bd6c6a4f9078c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ff1cdb5de368c767",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ff1cdb5de368c767",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-c3f3e36af6a02cea",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "c3f3e36af6a02cea",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-788efbd69c58971e",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "788efbd69c58971e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-cc7024487bfcc5a3",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "cc7024487bfcc5a3",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-814ff7934ecabf99",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "814ff7934ecabf99",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-ce9f61980c84a333",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "ce9f61980c84a333",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-b8263ee34bfd0d5b",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "b8263ee34bfd0d5b",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1f24f259b32524ae",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1f24f259b32524ae",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-1874542d6f2aa17c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "1874542d6f2aa17c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-2be9b7f6f872495c",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "2be9b7f6f872495c",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "local-09099f541fa5f131",
+      "reason": "In-window shortcut or script line; it registers no global chord and ships with its file.",
+      "sourceId": "09099f541fa5f131",
+      "status": "excluded"
     }
   ],
   "schema": 1,
@@ -5397,6 +5645,255 @@
       ],
       "path": "shell/Commons/ShellIpc.qml",
       "sha256": "89164528841468fefe1684773fa107eded7adbcdaf1775ed508926678049abc7"
+    },
+    {
+      "path": "qml/nomarchy/Commons/InputDevices.qml",
+      "sha256": "9ef1612a0929822f18f4f8a367379043f9334fe3c0fe81690d53e76ce28b2e27",
+      "inventory": [
+        {
+          "id": "7616cbf6f44c17b7",
+          "source": "qml/nomarchy/Commons/InputDevices.qml",
+          "line": 46,
+          "chord": "",
+          "definition": "+ \"pid=${p#/proc/}; \""
+        },
+        {
+          "id": "66273bf5f856bbed",
+          "source": "qml/nomarchy/Commons/InputDevices.qml",
+          "line": 49,
+          "chord": "",
+          "definition": "+ \"[[ ${args[0]##*/} == \\\"inotifywait\\\" && ${args[4]:-} == \\\"create,delete,delete_self,moved_to\\\" && ${args[7]:-} == \\\"$2\\\" ]] || continue; \""
+        },
+        {
+          "id": "863bcbe6943bf7a3",
+          "source": "qml/nomarchy/Commons/InputDevices.qml",
+          "line": 51,
+          "chord": "",
+          "definition": "+ \"rest=${stat##*\\\\) }; read -r _ ppid _ <<< \\\"$rest\\\"; \""
+        },
+        {
+          "id": "19af2d5cd3dfd893",
+          "source": "qml/nomarchy/Commons/InputDevices.qml",
+          "line": 57,
+          "chord": "",
+          "definition": "+ \"exec inotifywait -m -q -e create,delete,delete_self,moved_to --format '%w|%e|%f' \\\"${dirs[@]}\\\"\","
+        }
+      ]
+    },
+    {
+      "path": "qml/nomarchy/Commons/IpcRegistry.qml",
+      "sha256": "3e3768c6a0833c5cf66a561d041d9d0adcf7dbf4faac3f74d1f7073c3e5e3e6d",
+      "inventory": [
+        {
+          "id": "2fb598d7da9303be",
+          "source": "qml/nomarchy/Commons/IpcRegistry.qml",
+          "line": 21,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": ""
+        }
+      ]
+    },
+    {
+      "path": "qml/nomarchy/Commons/ShellIpc.qml",
+      "sha256": "9989833fe3f7d1a27fa57b35a8254e23736339b6009bd59a9197267a88b3ab9e",
+      "inventory": [
+        {
+          "id": "9538dc242ab26cd6",
+          "source": "qml/nomarchy/Commons/ShellIpc.qml",
+          "line": 14,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": ""
+        }
+      ]
+    },
+    {
+      "path": "qml/plugins/panels/monitor/Panel.qml",
+      "sha256": "d224a987dea365cc884b617c81bac3869a2892528dad05196b2debbc1b8f055d",
+      "inventory": [
+        {
+          "id": "63c7ca177392487d",
+          "source": "qml/plugins/panels/monitor/Panel.qml",
+          "line": 528,
+          "chord": "",
+          "definition": "+ ' def size: (.transform // 0) as $t | ((((.mode // \"\") | capture(\"^(?<w>[0-9]+)x(?<h>[0-9]+)\"))? // {w: .width, h: .height}) as $c'"
+        },
+        {
+          "id": "55164b482feeb9e0",
+          "source": "qml/plugins/panels/monitor/Panel.qml",
+          "line": 549,
+          "chord": "",
+          "definition": "+ ' | {m: $m, r: (.r | tonumber)}] | max_by(.r) | .m) // .mode) else . end)'))"
+        },
+        {
+          "id": "543a7471d4a98bb7",
+          "source": "qml/plugins/panels/monitor/Panel.qml",
+          "line": 562,
+          "chord": "",
+          "definition": "+ ' | reduce range(0; length) as $k ({o: ., e: $edge}; if (.o[$k].mirror // \"\") != \"\"'"
+        },
+        {
+          "id": "20d59e819e362986",
+          "source": "qml/plugins/panels/monitor/Panel.qml",
+          "line": 729,
+          "chord": "",
+          "definition": "+ ' b=$(omarchy-brightness-display --no-osd 2>/dev/null | head -n 1 || true); jq -r --arg b \"${b%\\\\%}\" \"$1\" <<<\"$s\"',"
+        },
+        {
+          "id": "231ce327f31c8f40",
+          "source": "qml/plugins/panels/monitor/Panel.qml",
+          "line": 739,
+          "chord": "",
+          "definition": "+ ' | {name, make, model, enabled: (.disabled != true), focused: (.name == $f),'"
+        }
+      ]
+    },
+    {
+      "path": "qml/services/PluginRegistry.qml",
+      "sha256": "c7c6839ece83a0abf9c9b49352296de45429b299ebf4f116d36c6d854a2d03a5",
+      "inventory": [
+        {
+          "id": "a495058567a25cfd",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 848,
+          "chord": "",
+          "definition": "+ \"emit_manifest() { local kind=\\\"$1\\\"; local manifest=\\\"$2\\\"; local sub; local -a lines=(); \""
+        },
+        {
+          "id": "d2957e0d9cba39cb",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 850,
+          "chord": "",
+          "definition": "+ \"  if [[ ${manifest##*/} == \\\"manifest.json\\\" ]]; then sub=\\\"${manifest%/manifest.json}\\\"; else sub=\\\"${manifest%/*}\\\"; fi; \""
+        },
+        {
+          "id": "372793c98ebae2b8",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 851,
+          "chord": "",
+          "definition": "+ \"  sub=\\\"${sub%/}\\\"; \""
+        },
+        {
+          "id": "346039669bff666f",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 854,
+          "chord": "",
+          "definition": "+ \"  printf '===%s::%d::%s===\\\\n' \\\"$kind\\\" \\\"${#lines[@]}\\\" \\\"$sub\\\"; \""
+        },
+        {
+          "id": "566886d27232e4f4",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 855,
+          "chord": "",
+          "definition": "+ \"  if (( ${#lines[@]} > 0 )); then printf '%s\\\\n' \\\"${lines[@]}\\\"; fi; \""
+        },
+        {
+          "id": "69d2e45edfd138c5",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 858,
+          "chord": "",
+          "definition": "+ \"emit_record() { local kind=\\\"$1\\\" sub=\\\"$2\\\" body=\\\"$3\\\"; local -a lines=(); \""
+        },
+        {
+          "id": "8a4d8b1ed09feb28",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 861,
+          "chord": "",
+          "definition": "+ \"  printf '===%s::%d::%s===\\\\n' \\\"$kind\\\" \\\"${#lines[@]}\\\" \\\"$sub\\\"; \""
+        },
+        {
+          "id": "0b0fc58859a8ae86",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 862,
+          "chord": "",
+          "definition": "+ \"  if (( ${#lines[@]} > 0 )); then printf '%s\\\\n' \\\"${lines[@]}\\\"; fi; \""
+        },
+        {
+          "id": "1e0bd6c6a4f9078c",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 865,
+          "chord": "",
+          "definition": "+ \"scan_firstparty() { local dir=\\\"$1\\\"; \""
+        },
+        {
+          "id": "ff1cdb5de368c767",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 869,
+          "chord": "",
+          "definition": "+ \"plugin_stamp() { { stat -c '%Y' -- \\\"$1\\\"; find \\\"$1\\\" -type f -printf '%P:%T@:%s\\\\n' | sort; } | sha256sum | cut -d' ' -f1; }; \""
+        },
+        {
+          "id": "c3f3e36af6a02cea",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 870,
+          "chord": "",
+          "definition": "+ \"compat_result() { local sub=\\\"$1\\\" cache=\\\"$2\\\" stamp=\\\"$3\\\" key cached_stamp result provider; \""
+        },
+        {
+          "id": "788efbd69c58971e",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 878,
+          "chord": "",
+          "definition": "+ \"  else printf '%s' '{\\\"ok\\\":false,\\\"reason\\\":\\\"compatibility check failed\\\"}'; fi; \""
+        },
+        {
+          "id": "cc7024487bfcc5a3",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 887,
+          "chord": "",
+          "definition": "+ \"stage_copy() { local sub=\\\"$1\\\" stamp=\\\"$2\\\" root=\\\"$3\\\" name dest tmp rel old; \""
+        },
+        {
+          "id": "814ff7934ecabf99",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 888,
+          "chord": "",
+          "definition": "+ \"  name=\\\"${sub##*/}\\\"; dest=\\\"$root/$name-$(printf '%s\\\\n%s' \\\"$stamp\\\" nomarchy-kit | sha256sum | cut -c1-16)\\\"; \""
+        },
+        {
+          "id": "ce9f61980c84a333",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 894,
+          "chord": "",
+          "definition": "+ \"        sed -E -e 's/^([[:space:]]*)import QtQuick[[:space:]]*;?[[:space:]]*$/\\\\1import QtQuick 6.11/' -e 's/^([[:space:]]*)import[[:space:]]+qs\\\\.(Commons|Ui)([[:space:];]|$)/\\\\1import nomarchy.\\\\2\\\\3/' \\\"$sub/$rel\\\" > \\\"$tmp/$rel\\\" || { rm -rf -- \\\"$tmp\\\"; return 0; }; \""
+        },
+        {
+          "id": "b8263ee34bfd0d5b",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 895,
+          "chord": "",
+          "definition": "+ \"      else ln -s -- \\\"$sub/${rel#./}\\\" \\\"$tmp/$rel\\\" || { rm -rf -- \\\"$tmp\\\"; return 0; }; fi; \""
+        },
+        {
+          "id": "1f24f259b32524ae",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 903,
+          "chord": "",
+          "definition": "+ \"sweep_stages() { local dir=\\\"$1\\\" root=\\\"$2\\\" stage name; \""
+        },
+        {
+          "id": "1874542d6f2aa17c",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 908,
+          "chord": "",
+          "definition": "+ \"    name=\\\"${stage##*/}\\\"; name=\\\"${name%-*}\\\"; \""
+        },
+        {
+          "id": "2be9b7f6f872495c",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 912,
+          "chord": "",
+          "definition": "+ \"scan_thirdparty() { local dir=\\\"$1\\\" cache=\\\"${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-compat\\\" stages=\\\"${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-plugins\\\" result stamp; \""
+        },
+        {
+          "id": "09099f541fa5f131",
+          "source": "qml/services/PluginRegistry.qml",
+          "line": 915,
+          "chord": "",
+          "definition": "+ \"    [[ -f ${sub}manifest.json ]] || continue; sub=\\\"${sub%/}\\\"; \""
+        }
+      ]
     }
   ]
 }

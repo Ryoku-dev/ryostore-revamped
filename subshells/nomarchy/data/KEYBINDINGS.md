@@ -385,6 +385,37 @@ Unported definitions below are audit findings, not working shortcut claims.
 | dynamic / unnamed | not ported | excluded | Omarchy&#x27;s dynamic Hyprland global shortcuts (volume, brightness, panel toggles). Ryoku&#x27;s Host does not register them: chords belong to Ryoku Settings &gt; Windows &gt; Keyboard shortcuts, which can call the nomarchy IPC targets. |
 | dynamic / unnamed | not ported | excluded | The IPC registry&#x27;s disabled template handler: it only lends its built-in function names so the socket answers what a handler declares; it never answers IPC itself. |
 | dynamic / unnamed | not ported | excluded | The ShellIpc base type every Nomarchy IPC target derives from; it has no target of its own, and each concrete target (omarchy.bar, omarchy.menu, the panels) carries its own. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | The IPC registry&#x27;s disabled template handler: it only lends its built-in function names so the socket answers what a handler declares; it never answers IPC itself. |
+| dynamic / unnamed | not ported | excluded | The ShellIpc base type every Nomarchy IPC target derives from; it has no target of its own, and each concrete target (omarchy.bar, omarchy.menu, the panels) carries its own. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
 
@@ -845,3 +876,49 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### shell/Commons/ShellIpc.qml
 
 - L14 `IpcHandler {`; keys: dynamic (31f69e10ced8efca)
+
+### qml/nomarchy/Commons/InputDevices.qml
+
+- L46 `+ &quot;pid=${p#/proc/}; &quot;`; keys: dynamic (7616cbf6f44c17b7)
+- L49 `+ &quot;[[ ${args[0]##*/} == \&quot;inotifywait\&quot; &amp;&amp; ${args[4]:-} == \&quot;create,delete,delete_self,moved_to\&quot; &amp;&amp; ${args[7]:-} == \&quot;$2\&quot; ]] \|\| continue; &quot;`; keys: dynamic (66273bf5f856bbed)
+- L51 `+ &quot;rest=${stat##*\\) }; read -r _ ppid _ &lt;&lt;&lt; \&quot;$rest\&quot;; &quot;`; keys: dynamic (863bcbe6943bf7a3)
+- L57 `+ &quot;exec inotifywait -m -q -e create,delete,delete_self,moved_to --format &#x27;%w\|%e\|%f&#x27; \&quot;${dirs[@​]}\&quot;&quot;,`; keys: dynamic (19af2d5cd3dfd893)
+
+### qml/nomarchy/Commons/IpcRegistry.qml
+
+- L21 `IpcHandler {`; keys: dynamic (2fb598d7da9303be)
+
+### qml/nomarchy/Commons/ShellIpc.qml
+
+- L14 `IpcHandler {`; keys: dynamic (9538dc242ab26cd6)
+
+### qml/plugins/panels/monitor/Panel.qml
+
+- L528 `+ &#x27; def size: (.transform // 0) as $t \| ((((.mode // &quot;&quot;) \| capture(&quot;^(?&lt;w&gt;[0-9]+)x(?&lt;h&gt;[0-9]+)&quot;))? // {w: .width, h: .height}) as $c&#x27;`; keys: dynamic (63c7ca177392487d)
+- L549 `+ &#x27; \| {m: $m, r: (.r \| tonumber)}] \| max_by(.r) \| .m) // .mode) else . end)&#x27;))`; keys: dynamic (55164b482feeb9e0)
+- L562 `+ &#x27; \| reduce range(0; length) as $k ({o: ., e: $edge}; if (.o[$k].mirror // &quot;&quot;) != &quot;&quot;&#x27;`; keys: dynamic (543a7471d4a98bb7)
+- L729 `+ &#x27; b=$(omarchy-brightness-display --no-osd 2&gt;/dev/null \| head -n 1 \|\| true); jq -r --arg b &quot;${b%\\%}&quot; &quot;$1&quot; &lt;&lt;&lt;&quot;$s&quot;&#x27;,`; keys: dynamic (20d59e819e362986)
+- L739 `+ &#x27; \| {name, make, model, enabled: (.disabled != true), focused: (.name == $f),&#x27;`; keys: dynamic (231ce327f31c8f40)
+
+### qml/services/PluginRegistry.qml
+
+- L848 `+ &quot;emit_manifest() { local kind=\&quot;$1\&quot;; local manifest=\&quot;$2\&quot;; local sub; local -a lines=(); &quot;`; keys: dynamic (a495058567a25cfd)
+- L850 `+ &quot;  if [[ ${manifest##*/} == \&quot;manifest.json\&quot; ]]; then sub=\&quot;${manifest%/manifest.json}\&quot;; else sub=\&quot;${manifest%/*}\&quot;; fi; &quot;`; keys: dynamic (d2957e0d9cba39cb)
+- L851 `+ &quot;  sub=\&quot;${sub%/}\&quot;; &quot;`; keys: dynamic (372793c98ebae2b8)
+- L854 `+ &quot;  printf &#x27;===%s::%d::%s===\\n&#x27; \&quot;$kind\&quot; \&quot;${#lines[@​]}\&quot; \&quot;$sub\&quot;; &quot;`; keys: dynamic (346039669bff666f)
+- L855 `+ &quot;  if (( ${#lines[@​]} &gt; 0 )); then printf &#x27;%s\\n&#x27; \&quot;${lines[@​]}\&quot;; fi; &quot;`; keys: dynamic (566886d27232e4f4)
+- L858 `+ &quot;emit_record() { local kind=\&quot;$1\&quot; sub=\&quot;$2\&quot; body=\&quot;$3\&quot;; local -a lines=(); &quot;`; keys: dynamic (69d2e45edfd138c5)
+- L861 `+ &quot;  printf &#x27;===%s::%d::%s===\\n&#x27; \&quot;$kind\&quot; \&quot;${#lines[@​]}\&quot; \&quot;$sub\&quot;; &quot;`; keys: dynamic (8a4d8b1ed09feb28)
+- L862 `+ &quot;  if (( ${#lines[@​]} &gt; 0 )); then printf &#x27;%s\\n&#x27; \&quot;${lines[@​]}\&quot;; fi; &quot;`; keys: dynamic (0b0fc58859a8ae86)
+- L865 `+ &quot;scan_firstparty() { local dir=\&quot;$1\&quot;; &quot;`; keys: dynamic (1e0bd6c6a4f9078c)
+- L869 `+ &quot;plugin_stamp() { { stat -c &#x27;%Y&#x27; -- \&quot;$1\&quot;; find \&quot;$1\&quot; -type f -printf &#x27;%P:%T@​:%s\\n&#x27; \| sort; } \| sha256sum \| cut -d&#x27; &#x27; -f1; }; &quot;`; keys: dynamic (ff1cdb5de368c767)
+- L870 `+ &quot;compat_result() { local sub=\&quot;$1\&quot; cache=\&quot;$2\&quot; stamp=\&quot;$3\&quot; key cached_stamp result provider; &quot;`; keys: dynamic (c3f3e36af6a02cea)
+- L878 `+ &quot;  else printf &#x27;%s&#x27; &#x27;{\&quot;ok\&quot;:false,\&quot;reason\&quot;:\&quot;compatibility check failed\&quot;}&#x27;; fi; &quot;`; keys: dynamic (788efbd69c58971e)
+- L887 `+ &quot;stage_copy() { local sub=\&quot;$1\&quot; stamp=\&quot;$2\&quot; root=\&quot;$3\&quot; name dest tmp rel old; &quot;`; keys: dynamic (cc7024487bfcc5a3)
+- L888 `+ &quot;  name=\&quot;${sub##*/}\&quot;; dest=\&quot;$root/$name-$(printf &#x27;%s\\n%s&#x27; \&quot;$stamp\&quot; nomarchy-kit \| sha256sum \| cut -c1-16)\&quot;; &quot;`; keys: dynamic (814ff7934ecabf99)
+- L894 `+ &quot;        sed -E -e &#x27;s/^([[:space:]]*)import QtQuick[[:space:]]*;?[[:space:]]*$/\\1import QtQuick 6.11/&#x27; -e &#x27;s/^([[:space:]]*)import[[:space:]]+qs\\.(Commons\|Ui)([[:space:];]\|$)/\\1import nomarchy.\\2\\3/&#x27; \&quot;$sub/$rel\&quot; &gt; \&quot;$tmp/$rel\&quot; \|\| { rm -rf -- \&quot;$tmp\&quot;; return 0; }; &quot;`; keys: dynamic (ce9f61980c84a333)
+- L895 `+ &quot;      else ln -s -- \&quot;$sub/${rel#./}\&quot; \&quot;$tmp/$rel\&quot; \|\| { rm -rf -- \&quot;$tmp\&quot;; return 0; }; fi; &quot;`; keys: dynamic (b8263ee34bfd0d5b)
+- L903 `+ &quot;sweep_stages() { local dir=\&quot;$1\&quot; root=\&quot;$2\&quot; stage name; &quot;`; keys: dynamic (1f24f259b32524ae)
+- L908 `+ &quot;    name=\&quot;${stage##*/}\&quot;; name=\&quot;${name%-*}\&quot;; &quot;`; keys: dynamic (1874542d6f2aa17c)
+- L912 `+ &quot;scan_thirdparty() { local dir=\&quot;$1\&quot; cache=\&quot;${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-compat\&quot; stages=\&quot;${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-plugins\&quot; result stamp; &quot;`; keys: dynamic (2be9b7f6f872495c)
+- L915 `+ &quot;    [[ -f ${sub}manifest.json ]] \|\| continue; sub=\&quot;${sub%/}\&quot;; &quot;`; keys: dynamic (09099f541fa5f131)

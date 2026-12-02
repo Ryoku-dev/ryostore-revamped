@@ -3129,6 +3129,22 @@
       "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
       "sourceId": "3a0d11cf415af040",
       "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "region",
+        "screenshot"
+      ],
+      "id": "local-74f8fd44b14413f3",
+      "reason": "IPC target `region` (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima's full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "74f8fd44b14413f3",
+      "status": "ported"
     }
   ],
   "schema": 1,
@@ -6338,6 +6354,20 @@
       ],
       "path": "modules/shared/regionSelector/RegionSelectorRouter.qml",
       "sha256": "0120a41df9c25d5be98bc6522d018d796cc94d3e061c1789d83d69123a56efbc"
+    },
+    {
+      "path": "qml/inir/modules/regionSelector/RegionSelectorRouter.qml",
+      "sha256": "39da7abb79556386666505211e2071669d7713391582e62b86776329b2be3e4c",
+      "inventory": [
+        {
+          "id": "74f8fd44b14413f3",
+          "source": "qml/inir/modules/regionSelector/RegionSelectorRouter.qml",
+          "line": 28,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "region"
+        }
+      ]
     }
   ]
 }
