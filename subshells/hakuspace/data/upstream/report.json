@@ -1,0 +1,102 @@
+{
+  "acceptance": {
+    "measurements": "requires current record",
+    "native": "not run by updater",
+    "owner": "required"
+  },
+  "acceptedRevision": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
+  "adopted": [],
+  "automaticMerge": false,
+  "blockers": [
+    "Candidate static validation failed: subshells/hakuspace/data/presets/hakuspace-green-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-green.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-grey-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-grey.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-peach-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-peach.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-pink-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-pink.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-slate-blue-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-slate-blue.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-white-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-white.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-yellow-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-yellow.json: derived file is stale; regenerate it with tools/upstream.py"
+  ],
+  "candidate": "f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba",
+  "changes": [
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream documentation and screenshots; README.md credits the project and links them.",
+      "local": null,
+      "new": "README.md",
+      "old": "README.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream documentation and screenshots; README.md credits the project and links them.",
+      "local": null,
+      "new": "assets/screenshot/hikai-3.webp",
+      "old": "assets/screenshot/hikai-3.webp",
+      "status": "A"
+    }
+  ],
+  "conflicts": [],
+  "disabled": false,
+  "keybindingChanges": [],
+  "localCommits": [
+    {
+      "author": "carlos",
+      "sha": "4ec6c741772274812a4bb8d7beb5b6714b845878",
+      "subject": "Make every subshell's own theme picker apply its full themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "6be01ef4340865cd84e18a0948e198b88fdd31e2",
+      "subject": "Give every subshell its own recording UI, settings window and themes"
+    },
+    {
+      "author": "carlos",
+      "sha": "4c20ec4e24ed3ec053cfafb5d126cf4ca39ce828",
+      "subject": "Open the measured items to Hyperion testers"
+    },
+    {
+      "author": "carlos",
+      "sha": "6394d3a796b7952b13182b2107d2759c162d6312",
+      "subject": "Let Ryoku pull each part of a subshell on its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "afe1458e90202a5a22aa998ae46e81b18acda4bb",
+      "subject": "Review every changed shortcut in the item keybinding ledgers"
+    },
+    {
+      "author": "carlos",
+      "sha": "548c99ce7dd245809d91bfa1da567bc5793446ce",
+      "subject": "Record upstream lock and divergence for every tracked item"
+    },
+    {
+      "author": "carlos",
+      "sha": "81e08e0568b4bd4a0602991088ce2c7b9802dc36",
+      "subject": "Make every item part load in the lab and keep Ryoku's names its own"
+    },
+    {
+      "author": "carlos",
+      "sha": "ad8db2d9b707e1e108537e970354190f2b93def3",
+      "subject": "Add faithful ports and offer every subshell part on its own"
+    }
+  ],
+  "new": [],
+  "previous": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
+  "repository": "hakuimaku/hakuspace",
+  "schema": 2,
+  "upstreamCommits": [
+    {
+      "author": "hakuimaku",
+      "sha": "f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba",
+      "subject": "update README screenshot",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba"
+    }
+  ],
+  "upstreams": [
+    {
+      "accepted": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
+      "candidate": "f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba",
+      "previous": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
+      "repo": "hakuimaku/hakuspace"
+    }
+  ],
+  "warnings": []
+}
