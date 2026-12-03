@@ -11,10 +11,10 @@ import stage.modules.common as StageDirs
  *
  * The stage's own path service is extended with the handful of locations the
  * dock's services need (todo, reminders, sports cache, the recorder and the
- * localsend installer); everything shared reads through it. The dock's own
+ * localsend installer); everything shared reads through it. The item's
  * helpers (the localsend bridge, the browser and AI-usage scripts) live in
- * its vendored scripts directory, and its assets in its vendored assets
- * directory, so nothing depends on the upstream's install layout.
+ * its scripts directory, and its assets in its assets directory, so nothing
+ * depends on the upstream's install layout.
  */
 Singleton {
     id: root
@@ -31,9 +31,9 @@ Singleton {
     readonly property string shellConfig: StageDirs.Directories.shellConfig
     readonly property string shellConfigPath: StageDirs.Directories.shellConfigPath
 
-    // The dock's vendored helper tree and asset tree, inside the shell.
+    // The dock's own folder, and the item's helper and asset trees.
     readonly property string dockDir: String(Qt.resolvedUrl("..")).replace(/^file:\/\//, "")
-    readonly property string scriptPath: dockDir + "/scripts"
+    readonly property string scriptPath: String(Qt.resolvedUrl("../../scripts")).replace(/^file:\/\//, "")
     readonly property string assetsPath: String(Qt.resolvedUrl("../../assets")).replace(/^file:\/\//, "")
 
     // Per-service state files under the shared state dir.
@@ -59,9 +59,9 @@ Singleton {
     readonly property string notesAssetsDir: notesDir + "/assets"
     readonly property string notesLegacyBackupPath: notesPath + ".migrated"
     readonly property string notesLinkPreviewsCacheDir: cache + "/ryoku/link_previews"
-    // Ryoku's recorder CLI: same verbs the tile uses (bare toggle,
-    // --fullscreen, --region, --pause); it drives GPU Screen Recorder.
-    readonly property string recordScriptPath: "ryoku-cmd-record"
+    // The reference's record.sh command line on Ryoku's recorder (see
+    // scripts/videos/record.sh); the dock's own tools call the Recorder directly.
+    readonly property string recordScriptPath: root.scriptPath + "/videos/record.sh"
     readonly property string wallpaperSwitchScriptPath: StageDirs.Directories.wallpaperSwitchScriptPath
 
     readonly property string username: Quickshell.env("USER") || ""

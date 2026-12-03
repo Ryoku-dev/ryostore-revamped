@@ -222,7 +222,7 @@ Item {
                 anchors.fill: source
                 saturation: Appearance.angelEverywhere
                     ? Appearance.angel.blurSaturation
-                    : (Appearance.effectsEnabled ? 0.2 : 0)
+                    : (Appearance.effectsEnabled ? Appearance.aurora.backdropSaturation : 0)
                 blurEnabled: Appearance.effectsEnabled
                 blurMax: 64
                 blur: Appearance.effectsEnabled ? 1 : 0
@@ -377,6 +377,7 @@ Item {
                     implicitHeight: 16
                     position: MprisController.positionOf(root.player)
                     length: MprisController.lengthOf(root.player)
+                    live: MprisController.isLive(root.player)
                     canSeek: root.player?.canSeek ?? false
                     isPlaying: root.player?.isPlaying ?? false
                     highlightColor: Appearance.zzzEverywhere ? Appearance.zzz.metricFill
@@ -396,6 +397,8 @@ Item {
                     spacing: 4
 
                     StyledText {
+                        id: timeStartLabel
+                        Layout.preferredWidth: Math.max(timeStartLabel.implicitWidth, timeEndLabel.implicitWidth)
                         text: StringUtils.friendlyTimeForSeconds(MprisController.positionOf(root.player))
                         font.pixelSize: Appearance.font.pixelSize.smallest
                         font.family: Appearance.font.family.numbers
@@ -510,7 +513,11 @@ Item {
                     Item { Layout.fillWidth: true }
 
                     StyledText {
-                        text: StringUtils.friendlyTimeForSeconds(MprisController.lengthOf(root.player))
+                        // Both times as wide as the wider: the keys between them sit on the row's centre.
+                        id: timeEndLabel
+                        Layout.preferredWidth: Math.max(timeStartLabel.implicitWidth, timeEndLabel.implicitWidth)
+                        horizontalAlignment: Text.AlignRight
+                        text: (MprisController.isLive(root.player) ? Translation.tr("Live") : StringUtils.friendlyTimeForSeconds(MprisController.lengthOf(root.player)))
                         font.pixelSize: Appearance.font.pixelSize.smallest
                         font.family: Appearance.font.family.numbers
                         color: Appearance.zzzEverywhere ? Appearance.zzz.ink

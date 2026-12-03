@@ -2,30 +2,30 @@
   "absolute": {
     "baseline": {
       "cpuPct": 0.067,
-      "gpuMB": 237.5,
+      "gpuMB": 221.5,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 303.1,
-      "unseenPidsPerMin": 38.0,
-      "wakeupsPerSec": 8.3
+      "pssMB": 1009.2,
+      "unseenPidsPerMin": 30.0,
+      "wakeupsPerSec": 7.7
     },
     "item": {
-      "cpuPct": 0.35,
-      "gpuMB": 237.0,
-      "launchesPerMin": 193.0,
+      "cpuPct": 0.333,
+      "gpuMB": 228.5,
+      "launchesPerMin": 132.0,
       "processes": 2,
-      "pssMB": 313.9,
-      "unseenPidsPerMin": 104.0,
-      "wakeupsPerSec": 18.5
+      "pssMB": 1517.4,
+      "unseenPidsPerMin": 91.0,
+      "wakeupsPerSec": 16.0
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.28,
-    "gpuMB": -0.5,
-    "launchesPerMin": 193.0,
-    "pssMB": 10.8,
-    "wakeupsPerSec": 10.2
+    "cpuPct": 0.27,
+    "gpuMB": 7.0,
+    "launchesPerMin": 132.0,
+    "pssMB": 508.2,
+    "wakeupsPerSec": 8.3
   },
   "id": "karuma",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-11-07T16:10:29-05:00",
-  "ryoku": "v1.0.7-162-gad9146fd4",
+  "measuredAt": "2026-12-01T18:16:40-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-654-gf6e47ba94",
   "tier": "heavy",
-  "version": "1.0.2",
+  "version": "1.3.0",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

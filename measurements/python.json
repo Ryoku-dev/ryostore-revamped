@@ -1,31 +1,31 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.217,
-      "gpuMB": 145.8,
-      "launchesPerMin": 360.0,
+      "cpuPct": 0.05,
+      "gpuMB": 221.1,
+      "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 234.7,
-      "unseenPidsPerMin": 19.0,
-      "wakeupsPerSec": 12.1
+      "pssMB": 1021.2,
+      "unseenPidsPerMin": 35.0,
+      "wakeupsPerSec": 8.0
     },
     "item": {
-      "cpuPct": 2.316,
-      "gpuMB": 142.6,
-      "launchesPerMin": 357.0,
-      "processes": 4,
-      "pssMB": 301.1,
-      "unseenPidsPerMin": 20.0,
-      "wakeupsPerSec": 324.9
+      "cpuPct": 4.299,
+      "gpuMB": 221.6,
+      "launchesPerMin": 0.0,
+      "processes": 2,
+      "pssMB": 1069.2,
+      "unseenPidsPerMin": 34.0,
+      "wakeupsPerSec": 726.4
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 2.1,
-    "gpuMB": -3.2,
-    "launchesPerMin": -3.0,
-    "pssMB": 66.4,
-    "wakeupsPerSec": 312.8
+    "cpuPct": 4.25,
+    "gpuMB": 0.5,
+    "launchesPerMin": 0.0,
+    "pssMB": 48.0,
+    "wakeupsPerSec": 718.4
   },
   "id": "python",
   "leftoverProcesses": [],
@@ -36,10 +36,10 @@
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-11-17T06:20:55-05:00",
-  "ryoku": "0b942a151-qml+hyperion-dev-runtime-20261117",
+  "measuredAt": "2026-12-02T00:20:16-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-674-g9914a68ec",
   "tier": "heavy",
-  "version": "1.0.5",
+  "version": "1.4.0",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

@@ -38,7 +38,14 @@ Item {
         onTriggered: root.waveActive = false
     }
 
+    // Each sample re-armed the wave, so a steady reading kept the clock running
+    // and committed the whole layer ~9 times a second; only a ~5 point move
+    // stirs the surface now.
+    property real _wavedAt: 0
     onValueChanged: {
+        if (Math.abs(root.value - root._wavedAt) < 0.05)
+            return;
+        root._wavedAt = root.value;
         if (root.visible && root.isLive && root.fillRatio > 0.001 && root.fillRatio < 0.999) {
             root.waveActive = true;
             waveSettleTimer.restart();
@@ -104,7 +111,6 @@ Item {
     readonly property real fillRatio: Math.max(0.0, Math.min(1.0, root.value))
     readonly property real fillY: height * (1.0 - root.fillRatio)
     readonly property real waveAmp: (root.fillRatio < 0.99 && root.fillRatio > 0.01) ? root.waveAmpMax * Math.sin(root.fillRatio * Math.PI) : 0
-    readonly property real waveCenterOffset: root.waveAmp > 0 ? 0.375 * root.waveAmp * (Math.sin(root.wavePhase) - Math.cos(root.wavePhase)) : 0
 
 
 
@@ -229,14 +235,15 @@ Item {
         }
     }
 
-    Item {
+    WaveClip {
         id: waveClipBox
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        height: Math.min(parent.height, Math.max(0, (parent.height * root.fillRatio) - root.waveCenterOffset))
-        clip: true
+        anchors.fill: parent
         visible: root.value > 0
+        radius: fluidWave.radius
+        fillLevel: fluidWave.fillLevel
+        waveAmp: fluidWave.waveAmp
+        phase: fluidWave.phase
+        vertical: true
 
         Item {
             anchors.bottom: parent.bottom

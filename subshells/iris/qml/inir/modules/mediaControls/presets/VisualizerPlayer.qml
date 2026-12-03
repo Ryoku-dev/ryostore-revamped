@@ -195,6 +195,7 @@ Item {
                     implicitHeight: 16
                     position: playerBase.effectivePosition
                     length: playerBase.effectiveLength
+                    live: playerBase.effectiveIsLive
                     canSeek: playerBase.effectiveCanSeek
                     isPlaying: playerBase.effectiveIsPlaying
                     highlightColor: Appearance.zzzEverywhere ? (effectiveColors?.colPrimary ?? Appearance.zzz.accent)
@@ -218,6 +219,8 @@ Item {
                     spacing: 4
 
                     StyledText {
+                        id: timeStartLabel
+                        Layout.preferredWidth: Math.max(timeStartLabel.implicitWidth, timeEndLabel.implicitWidth)
                         text: StringUtils.friendlyTimeForSeconds(playerBase.effectivePosition)
                         font.pixelSize: Appearance.font.pixelSize.smallest
                         font.family: Appearance.font.family.numbers
@@ -275,7 +278,11 @@ Item {
                     Item { Layout.fillWidth: true }
 
                     StyledText {
-                        text: StringUtils.friendlyTimeForSeconds(playerBase.effectiveLength)
+                        // Both times as wide as the wider: the keys between them sit on the row's centre.
+                        id: timeEndLabel
+                        Layout.preferredWidth: Math.max(timeStartLabel.implicitWidth, timeEndLabel.implicitWidth)
+                        horizontalAlignment: Text.AlignRight
+                        text: playerBase.lengthText
                         font.pixelSize: Appearance.font.pixelSize.smallest
                         font.family: Appearance.font.family.numbers
                         color: Appearance.zzzEverywhere ? Appearance.zzz.ink

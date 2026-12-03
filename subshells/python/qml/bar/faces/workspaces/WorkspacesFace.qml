@@ -1,43 +1,26 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Ryoku.Ui.Singletons
 import "../../../reusables"
 import "../../../"
 import "../../"
 
-Item {
+BarFaceBase {
     id: root
 
-    property var module: null
-    property var widget: root
+    readonly property color moduleAccent: themeAccent("workspaces")
 
-    property string orientation: module ? module.orientation : "horizontal"
-    readonly property bool isVertical: orientation === "vertical"
+    readonly property string myOutput: (barWindow && barWindow.screen && barWindow.screen.name) ? barWindow.screen.name : ""
 
-    readonly property bool isCompact: module ? module.isCompact : false
-    readonly property var barWindow: module ? module.barWindow : null
-    readonly property bool moduleActive: module ? module.moduleActive : true
-    // The pills, numbers and pacman faces tint their slots with widget.barOpacity, and this face is their widget.
-    readonly property real barOpacity: module && module.barOpacity !== undefined ? module.barOpacity : ThemeBackend.elementOpacity
-
-    readonly property var wsList: Wm.workspaces
-
-    property int configRevision: 0
-
-    Connections {
-        target: (typeof Config !== "undefined") ? Config : null
-        function onSettingsLoaded() { root.configRevision++; }
-        function onRawSettingsChanged() { root.configRevision++; }
+    SubscriptionGate {
+        target: Compositor
+        wanted: root.moduleActive
     }
 
     property string workspacesStyle: {
         let dummy = configRevision;
         if (module && module.variant) return module.variant;
-        let bs = (typeof Config !== "undefined") ? Config.getSetting("bar", {}) : {};
-        if (bs && bs.workspacesStyle) return bs.workspacesStyle;
-        if (bs && bs.workspaces && bs.workspaces.style) return bs.workspaces.style;
-        return "pills";
+        return String(readSetting("workspacesStyle", "workspaces.style", "pills"));
     }
 
     property int baseWorkspaceCount: {
@@ -56,92 +39,73 @@ Item {
         return 8;
     }
 
-    property int workspaceCount: Math.max(2, (activeIndex >= baseWorkspaceCount) ? (activeIndex + 1) : baseWorkspaceCount)
+    readonly property var workspacesSettings: {
+        let dummy = configRevision;
+        if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar && Config.rawSettings.bar.workspaces)
+            return Config.rawSettings.bar.workspaces;
+        return {};
+    }
+
+    readonly property bool perMonitorNumbering: Compositor.supportsPerMonitorWorkspaceNumbering && workspacesSettings.perMonitorNumbering === true
+    readonly property var monitorBlock: {
+        let m = workspacesSettings.monitors;
+        return (perMonitorNumbering && m && m[myOutput]) ? m[myOutput] : null;
+    }
+    readonly property int blockSize: {
+        let n = monitorBlock ? Math.floor(Number(monitorBlock.count)) : 0;
+        return n >= 1 ? n : 0;
+    }
+    readonly property int hyprBase: {
+        let n = monitorBlock ? Math.floor(Number(monitorBlock.first)) : 0;
+        return (blockSize > 0 && n >= 1) ? n - 1 : 0;
+    }
+
+    property int activeIndex: {
+        let rev = Compositor.workspacesRevision;
+        if (rev < 0) return -1;
+        let idx = Compositor.activeWorkspaceIndexFor(myOutput);
+        if (idx < 0) return -1;
+        if (perMonitorNumbering) {
+            idx -= hyprBase;
+            if (blockSize > 0 && idx >= blockSize) return -1;
+        }
+        return idx >= 0 ? idx : -1;
+    }
+
+    property int workspaceCount: {
+        let rev = Compositor.workspacesRevision;
+        if (rev < 0) return 2;
+        let count = Compositor.workspaceCountFor(myOutput, baseWorkspaceCount);
+        if (blockSize > 0) count = Math.min(count, blockSize);
+        return Math.max(2, count);
+    }
+
+    readonly property ListModel slotModel: ListModel {}
+
+    function syncSlots() {
+        while (slotModel.count < workspaceCount) slotModel.append({ slot: slotModel.count });
+        while (slotModel.count > workspaceCount) slotModel.remove(slotModel.count - 1);
+    }
+
+    onWorkspaceCountChanged: syncSlots()
+    Component.onCompleted: syncSlots()
 
     property bool hideEmptyWorkspaces: {
         let dummy = configRevision;
-        if (typeof Config !== "undefined" && Config.rawSettings) {
-            let bar = Config.rawSettings.bar || {};
+        // Ryoku Settings keeps a separate switch for side bars.
+        if (isVertical && typeof Config !== "undefined" && Config.rawSettings) {
             let side = Config.rawSettings.sideBar || {};
-            if (isVertical && side.hideEmptyWorkspaces !== undefined)
-                return Boolean(side.hideEmptyWorkspaces);
-            if (isVertical && bar.sideHideEmptyWorkspaces !== undefined)
-                return Boolean(bar.sideHideEmptyWorkspaces);
-            if (bar.hideEmptyWorkspaces !== undefined)
-                return Boolean(bar.hideEmptyWorkspaces);
+            let bar = Config.rawSettings.bar || {};
+            if (side.hideEmptyWorkspaces !== undefined) return Boolean(side.hideEmptyWorkspaces);
+            if (bar.sideHideEmptyWorkspaces !== undefined) return Boolean(bar.sideHideEmptyWorkspaces);
         }
-        return false;
-    }
-
-    ListModel {
-        id: workspaceListModel
-    }
-
-    function syncModel() {
-        let target = workspaceCount;
-        while (workspaceListModel.count < target) {
-            workspaceListModel.append({ "modelData": workspaceListModel.count });
-        }
-        while (workspaceListModel.count > target) {
-            workspaceListModel.remove(workspaceListModel.count - 1);
-        }
-    }
-
-    onWorkspaceCountChanged: syncModel()
-
-    function findRepeater(obj) {
-        if (!obj) return null;
-        if (obj.model !== undefined && obj.count !== undefined && typeof obj.itemAt === "function") {
-            return obj;
-        }
-        if (obj.children) {
-            for (let i = 0; i < obj.children.length; i++) {
-                let res = findRepeater(obj.children[i]);
-                if (res) return res;
-            }
-        }
-        if (obj.data) {
-            for (let j = 0; j < obj.data.length; j++) {
-                let res = findRepeater(obj.data[j]);
-                if (res) return res;
-            }
-        }
-        return null;
-    }
-
-    function attachModel() {
-        if (faceLoader.item) {
-            faceLoader.item.widget = root;
-            let rep = findRepeater(faceLoader.item);
-            if (rep && rep.model !== workspaceListModel) {
-                rep.model = workspaceListModel;
-            }
-        }
-    }
-
-    function s(val) {
-        if (barWindow && typeof barWindow.cs === "function") return barWindow.cs(val);
-        if (barWindow && typeof barWindow.s === "function") return barWindow.s(val);
-        if (typeof Scaler !== "undefined" && typeof Scaler.s === "function") return Math.round(Scaler.s(val));
-        return val;
-    }
-
-    function numericSlot(workspace) {
-        let n = parseInt(workspace.name !== undefined && workspace.name !== "" ? workspace.name : workspace.id);
-        return (!isNaN(n) && n > 0) ? n : -1;
-    }
-
-    function wsForSlot(index) {
-        let list = wsList || [];
-        for (let i = 0; i < list.length; i++) {
-            if (!list[i].special && numericSlot(list[i]) === index + 1) return list[i];
-        }
-        return null;
+        return Boolean(readSetting("hideEmptyWorkspaces", "", false));
     }
 
     function isOccupied(index) {
-        let workspace = wsForSlot(index);
-        return workspace !== null && workspace.occupied === true;
+        let rev = Compositor.workspacesRevision;
+        if (rev < 0) return false;
+        return Compositor.isWorkspaceOccupied(myOutput, (perMonitorNumbering ? hyprBase : 0) + index);
     }
 
     function isShown(index) {
@@ -149,30 +113,46 @@ Item {
         return index <= activeIndex || isOccupied(index);
     }
 
+    readonly property var shownIndices: {
+        let rev = Compositor.workspacesRevision;
+        if (rev < 0) return [];
+        let _a = activeIndex;
+        let _c = workspaceCount;
+        let _h = hideEmptyWorkspaces;
+        let ids = [];
+        for (let i = 0; i < _c; i++) {
+            if (isShown(i)) ids.push(i);
+        }
+        return ids;
+    }
+    readonly property int shownCount: shownIndices.length
+
     function focusWorkspace(index) {
-        let workspace = wsForSlot(index);
-        Wm.focusWorkspace(workspace ? String(workspace.id) : String(index + 1));
+        Compositor.focusWorkspace(myOutput, (perMonitorNumbering ? hyprBase : 0) + index);
     }
-
-    property int activeIndex: {
-        let focused = Wm.focusedWorkspace;
-        if (!focused) return -1;
-        let slot = numericSlot(focused);
-        return slot > 0 ? slot - 1 : -1;
-    }
-    Component.onCompleted: syncModel()
-
-
 
     property real targetLength: (moduleActive && workspaceCount > 0 && faceLoader.item) ? (isVertical ? faceLoader.item.implicitHeight : faceLoader.item.implicitWidth) + s(isCompact ? 18 : 22) : 0
     implicitWidth: isVertical ? (parent ? parent.width : 0) : targetLength
     implicitHeight: isVertical ? targetLength : (parent ? parent.height : 0)
 
-    property real wheelAccumulator: 0
-    Timer {
-        id: wsWheelTimer
-        interval: 200
-        onTriggered: root.wheelAccumulator = 0
+    WheelStepper {
+        id: wsWheel
+        threshold: 120
+        resetInterval: 200
+        onStepped: delta => {
+            if (root.workspaceCount <= 1) return;
+            if (root.perMonitorNumbering) {
+                let cur = root.activeIndex;
+                let nextIndex = cur < 0
+                    ? (delta > 0 ? (root.workspaceCount - 1) : 0)
+                    : (delta > 0 ? ((cur - 1 + root.workspaceCount) % root.workspaceCount) : ((cur + 1) % root.workspaceCount));
+                if (nextIndex !== root.activeIndex) {
+                    root.focusWorkspace(nextIndex);
+                }
+            } else {
+                Compositor.stepWorkspace(root.myOutput, -delta, root.workspaceCount);
+            }
+        }
     }
 
     MouseArea {
@@ -181,28 +161,7 @@ Item {
         z: 10
         acceptedButtons: Qt.NoButton
         cursorShape: Qt.PointingHandCursor
-        onWheel: wheel => {
-            wsWheelTimer.restart();
-            root.wheelAccumulator += wheel.angleDelta.y;
-            const threshold = 120;
-            if (Math.abs(root.wheelAccumulator) >= threshold) {
-                let steps = Math.trunc(root.wheelAccumulator / threshold);
-                root.wheelAccumulator = root.wheelAccumulator % threshold;
-
-                if (root.workspaceCount > 1) {
-                    let cur = root.activeIndex;
-                    let nextIndex = 0;
-                    if (cur < 0) {
-                        nextIndex = steps > 0 ? (root.workspaceCount - 1) : 0;
-                    } else if (steps > 0) {
-                        nextIndex = (cur - 1 + root.workspaceCount) % root.workspaceCount;
-                    } else if (steps < 0) {
-                        nextIndex = (cur + 1) % root.workspaceCount;
-                    }
-                    if (nextIndex !== root.activeIndex) root.focusWorkspace(nextIndex);
-                }
-            }
-        }
+        onWheel: wheel => wsWheel.feed(wheel.angleDelta.y)
     }
 
     Loader {
@@ -216,15 +175,8 @@ Item {
         anchors.horizontalCenter: root.isVertical ? parent.horizontalCenter : undefined
         source: BarModuleRegistry.variantFaceFile("workspaces", root.workspacesStyle)
         onLoaded: {
-            attachModel();
-            attachTimer.restart();
+            if (item) item.widget = root;
         }
-    }
-
-    Timer {
-        id: attachTimer
-        interval: 0
-        onTriggered: root.attachModel()
     }
 
     Binding {

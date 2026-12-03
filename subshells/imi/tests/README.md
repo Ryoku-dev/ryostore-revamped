@@ -26,8 +26,7 @@ python3 subshells/imi/tests/install_check.py \
   --ryostore /path/to/built/ryostore --ryoku-root /path/to/hyperion
 ```
 
-This copies only Imi into a temporary catalogue. It proves paused installs are
-rejected, unpauses only that temporary registry, installs the real hashed bundle,
+This copies only Imi into a temporary catalogue, installs the real hashed bundle,
 checks inactive packing and dock-only preparation, applies the full preset,
 replaces its bar, and removes the item. Launcher choice, unrelated values and
 legacy `dock.ii` preferences must survive. The test prints a verified payload
@@ -77,8 +76,8 @@ Some old optional Imi settings links refer to files missing in its original
 Store item: BarScrollActionsConfig, BarTooltipsConfig, BarPopupsConfig,
 PerfMonitorConfig and DockWorkspaceConfig. These are not certified by the
 checks above. The optional expressive media font LED Dot-Matrix.ttf is also
-absent upstream. Downloads stay paused for fresh resource measurements and
-owner testing; do not relabel old measurements as 2.1 results.
+absent upstream. Imi was measured at its current version on nested Hyprland in
+the Hyperion lab on 2026-12-01; downloads are open to Hyperion testers.
 
 ## Live Hyperion appearance
 

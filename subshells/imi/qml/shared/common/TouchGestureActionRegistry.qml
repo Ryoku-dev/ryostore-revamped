@@ -326,7 +326,7 @@ Singleton {
             break;
 
         case "toggleLightDark":
-            MaterialThemeLoader.toggleLightDark();
+            MaterialThemeLoader.toggleDarkMode();
             break;
 
         case "scratchpad":

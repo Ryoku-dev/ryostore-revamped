@@ -2,105 +2,43 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
-import "."
+import shell.services as Ryoku
 
+// Upstream's recorder service on Ryoku's Recorder. Ryoku keeps the capture
+// (GPU Screen Recorder behind `ryoku-shell record`) and its state, so the card
+// reads that state instead of polling `pidof gpu-screen-recorder`, and its
+// buttons call the Recorder instead of `caelestia record`.
 Singleton {
     id: root
 
-    readonly property alias running: props.running
-    readonly property alias paused: props.paused
-    readonly property alias elapsed: props.elapsed
+    // true from the start request until the clip is saved, as upstream's
+    // optimistic `running` was
+    readonly property bool running: Ryoku.Recorder.active
+    readonly property bool paused: Ryoku.Recorder.paused
+    readonly property real elapsed: Ryoku.Recorder.elapsedSec
+    // upstream polled while a card held a Ref; the Recorder needs no poll
     property int refCount: 0
-    property bool needsStart
-    property list<string> startArgs
-    property bool needsStop
-    property bool needsPause
 
-    function start(extraArgs = []): void {
-        needsStart = true;
-        startArgs = extraArgs;
-        checkProc.running = true;
-    }
-
-    function stop(): void {
-        needsStop = true;
-        checkProc.running = true;
-    }
-
-    function togglePause(): void {
-        needsPause = true;
-        checkProc.running = true;
-    }
-
-    function ryokuStartArgs(): list<string> {
-        if (startArgs.includes("-sr"))
+    // upstream's `caelestia record` flags: -r region, -s sound, -sr both
+    function ryokuStartArgs(extraArgs: list<string>): list<string> {
+        if (extraArgs.includes("-sr"))
             return ["--region", "--with-desktop-audio"];
-        if (startArgs.includes("-r"))
+        if (extraArgs.includes("-r"))
             return ["--region"];
-        if (startArgs.includes("-s"))
+        if (extraArgs.includes("-s"))
             return ["--with-desktop-audio"];
         return [];
     }
 
-    function reconcile(isRunning: bool): void {
-        if (isRunning && needsStop) {
-            commandProc.exec(["ryoku-shell", "record", "stop"]);
-            props.running = false;
-            props.paused = false;
-        } else if (isRunning && needsPause) {
-            commandProc.exec(["ryoku-shell", "record", props.paused ? "resume" : "pause"]);
-            props.paused = !props.paused;
-        } else if (!isRunning && needsStart) {
-            commandProc.exec(["ryoku-shell", "record", "start", ...ryokuStartArgs()]);
-            props.running = true;
-            props.paused = false;
-            props.elapsed = 0;
-        } else if (isRunning !== props.running && !commandProc.running) {
-            props.running = isRunning;
-            props.paused = false;
-            props.elapsed = 0;
-        }
-        needsStart = false;
-        needsStop = false;
-        needsPause = false;
+    function start(extraArgs = []): void {
+        Ryoku.Recorder.start(root.ryokuStartArgs(extraArgs));
     }
 
-    PersistentProperties {
-        id: props
-        property bool running: false
-        property bool paused: false
-        property real elapsed: 0
-        reloadableId: "recorder"
+    function stop(): void {
+        Ryoku.Recorder.stop();
     }
 
-    Process {
-        id: checkProc
-        running: true
-        command: ["ryoku-shell", "record", "status"]
-        stdout: StdioCollector {
-            onStreamFinished: root.reconcile(text.trim() === "recording")
-        }
-    }
-
-    Process {
-        id: commandProc
-        onExited: checkProc.running = true
-    }
-
-    Timer {
-        interval: 1000
-        running: root.refCount > 0
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: checkProc.running = true
-    }
-
-    Connections {
-        function onSecondsChanged(): void {
-            props.elapsed++;
-        }
-        enabled: props.running && !props.paused
-        target: Time
+    function togglePause(): void {
+        Ryoku.Recorder.togglePause();
     }
 }

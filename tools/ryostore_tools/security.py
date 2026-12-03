@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import subprocess
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -46,14 +47,35 @@ def safe_relative(value: str) -> bool:
     return not path.is_absolute() and path.as_posix() == value and all(part not in ("", ".", "..") for part in path.parts)
 
 
+def _ignored(item_dir: Path) -> tuple[str, ...]:
+    """Paths git ignores under the item, relative to it; folders end in "/".
+
+    A local build must pack what a clean checkout holds: bytecode or caches a
+    run left beside the sources would otherwise land in the manifest here and
+    nowhere in CI. Outside a git checkout nothing is ignored."""
+    try:
+        listed = subprocess.run(
+            ["git", "-C", str(item_dir), "ls-files", "--others", "--ignored", "--exclude-standard", "--directory", "-z", "."],
+            capture_output=True, check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return ()
+    return tuple(entry.decode() for entry in listed.split(b"\0") if entry)
+
+
 def payload_files(item_dir: Path, label: str) -> list[tuple[str, Path]]:
     files: list[tuple[str, Path]] = []
     total = 0
+    ignored = _ignored(item_dir)
     for current, dir_names, file_names in os.walk(item_dir, followlinks=False):
         base = Path(current)
+        dir_names[:] = [name for name in dir_names
+                        if (base / name).relative_to(item_dir).as_posix() + "/" not in ignored]
         for name in sorted(dir_names) + sorted(file_names):
             candidate = base / name
             relative = candidate.relative_to(item_dir).as_posix()
+            if relative in ignored:
+                continue
             mode = candidate.lstat().st_mode
             if stat.S_ISLNK(mode):
                 raise SecurityError(f"{label}/{relative}: symlink is forbidden")

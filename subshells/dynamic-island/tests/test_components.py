@@ -11,12 +11,12 @@ class ComponentContract(unittest.TestCase):
     def test_focused_bar_entry(self):
         metadata = tomllib.loads((ITEM / "item.toml").read_text())
         shell = metadata["shell"]
-        self.assertEqual(shell["entry"], "qml/bar/Main.qml")
+        self.assertEqual(shell["entry"], "qml/components/bar/dynamic-island/Main.qml")
         self.assertTrue(shell["standaloneBar"])
         self.assertNotIn("barEntry", shell)
         self.assertNotIn("preset", shell)
         self.assertNotIn("dock", metadata.get("provides", {}))
-        self.assertTrue(metadata["downloadPaused"])
+        self.assertNotIn("downloadPaused", metadata)
 
     def test_native_unload_evidence(self):
         evidence = json.loads((ITEM / "screenshots/capture.json").read_text())
@@ -38,6 +38,19 @@ class ComponentContract(unittest.TestCase):
             self.assertEqual(evidence["states"]["launcher-search"]["report"]["launcher"]["query"], "term")
         for path in paths:
             self.assertTrue((ITEM / path).is_file(), path)
+
+    def test_default_preset_selects_every_part(self):
+        metadata = tomllib.loads((ITEM / "item.toml").read_text())
+        self.assertNotIn("componentsOnly", metadata["shell"])
+        preset = json.loads((ITEM / "data/presets/dynamic-island-default.json").read_text())
+        self.assertEqual(preset["components"], {
+            "bar": "dynamic-island",
+            "launcher": "dynamic-island",
+            "notification": "dynamic-island-banner",
+        })
+        card = (ITEM / "qml/components/notification/dynamic-island-banner/Main.qml").read_text()
+        for prop in ("notification", "us", "lifespanMs", "position", "showImages"):
+            self.assertRegex(card, rf"property \w+ {prop}\b")
 
 
 if __name__ == "__main__":

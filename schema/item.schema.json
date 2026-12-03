@@ -53,6 +53,13 @@
       "type": "string",
       "pattern": "^https://"
     },
+    "origin": {
+      "enum": [
+        "upstream",
+        "ryoku-original"
+      ],
+      "description": "ryoku-original: written for Ryoku, with no upstream URL; upstream: requires upstream"
+    },
     "accent": {
       "$ref": "#/$defs/colour"
     },
@@ -71,7 +78,9 @@
       }
     },
     "official": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": false,
+      "description": "true when members of the Ryoku-dev GitHub org made the item's Ryoku-side content (Official); false marks it Community. Setting it needs maintainer authorization"
     },
     "listed": {
       "type": "boolean",
@@ -149,6 +158,38 @@
           "$ref": "#/$defs/qmlPath",
           "description": "Independent bar entry; shell.entry then hosts only the complete subshell's extra services and surfaces."
         },
+        "settingsWindow": {
+          "$ref": "#/$defs/qmlPath",
+          "description": "The item's own settings window, opened by Super+. while the item is the active subshell. A controller root (shown, show(mon), hide(), toggle(mon)); it installs with the bar and the full desktop."
+        },
+        "barWindowManager": {
+          "$ref": "#/$defs/windowManager",
+          "description": "Limits the bar (barEntry, or entry with standaloneBar) and the full-desktop entry to one Ryoku window-manager provider; the item's other parts stay available everywhere. Never with requires.windowManager."
+        },
+        "barPaths": {
+          "$ref": "#/$defs/gatePaths",
+          "description": "Files only the gated bar and full desktop reach; the compositor lint allows barWindowManager's calls in them."
+        },
+        "sharedCompositorPaths": {
+          "$ref": "#/$defs/gatePaths",
+          "description": "Files both gated and ungated parts load whose calls of a gated compositor degrade to no-ops elsewhere; the compositor lint allows calls of every compositor a part is gated on in them. Needs a gated row or barWindowManager. Build-time only."
+        },
+        "barInclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "Files the bar part needs that its entry's closure cannot see (a path the bar computes). Build-time only: the manifest carries the resulting parts."
+        },
+        "shared": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "Files every part needs (fonts, sounds, icons used across parts); they go to core, which installs with any part. Build-time only."
+        },
+        "desktopOnly": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "Files only the full desktop loads, such as settings pages a registry names; a part's string literals and computed paths are not taken to reach them. Build-time only."
+        },
+        "barExclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "Files the bar's code names in string literals but never loads; the bar part's literals and computed paths are not taken to reach them. Build-time only."
+        },
         "subshellOwns": {
           "type": "array",
           "uniqueItems": true,
@@ -197,7 +238,8 @@
               "dock",
               "widgets",
               "cheatsheet",
-              "windowClose"
+              "windowClose",
+              "recording"
             ]
           }
         },
@@ -213,6 +255,7 @@
               "dock",
               "widgets",
               "cheatsheet",
+              "recording",
               "windowClose"
             ]
           },
@@ -291,28 +334,85 @@
           "default": false,
           "description": "The item supplies independent components only, without a full desktop preset."
         }
+      },
+      "dependentRequired": {
+        "barPaths": [
+          "barWindowManager"
+        ]
       }
     },
     "provides": {
       "type": "object",
       "additionalProperties": false,
+      "description": "Contributions by component kind (the kinds in tools/platform.json, except bar). Folders qml/components/<kind>/<id>/Main.qml are added automatically.",
       "properties": {
         "dock": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/dock"
-          }
+          "$ref": "#/$defs/components"
         },
         "launcher": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/launcher"
-          }
+          "$ref": "#/$defs/components"
         },
         "desktopWidgets": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/desktopWidgets"
+          }
+        },
+        "osd": {
+          "$ref": "#/$defs/components"
+        },
+        "notification": {
+          "$ref": "#/$defs/components"
+        },
+        "sidebar": {
+          "$ref": "#/$defs/components"
+        },
+        "clipboard": {
+          "$ref": "#/$defs/components"
+        },
+        "wallpaperPicker": {
+          "$ref": "#/$defs/components"
+        },
+        "cheatsheet": {
+          "$ref": "#/$defs/components"
+        },
+        "overview": {
+          "$ref": "#/$defs/components"
+        },
+        "powerMenu": {
+          "$ref": "#/$defs/components"
+        },
+        "recording": {
+          "$ref": "#/$defs/components"
+        },
+        "polkit": {
+          "$ref": "#/$defs/components"
+        },
+        "lockscreen": {
+          "$ref": "#/$defs/components"
+        },
+        "preset": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataFile",
+            "required": ["file"]
+          }
+        },
+        "colorscheme": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataFile",
+            "required": ["file"]
+          }
+        },
+        "settings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dataFile",
+            "oneOf": [
+              {"required": ["file"]},
+              {"required": ["entry"]}
+            ]
           }
         }
       }
@@ -346,6 +446,38 @@
           "$ref": "#/$defs/binPath"
         }
       }
+    },
+    "fonts": {
+      "type": "array",
+      "description": "Font families Ryoku installs for the user with the item (fontconfig), so a preset's system fonts resolve. NOTICE or PROVENANCE.txt must credit each family and name its licence file; the files install with the bar and desktop parts.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["family", "files", "license", "licenseFile"],
+        "properties": {
+          "family": {
+            "type": "string",
+            "minLength": 1,
+            "description": "the family name fc-match must resolve once the files are installed"
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^(?!.*(?:^|/)\\.\\.(?:/|$))(?!/)(?!.*//)[^\\\\\\u0000\\r\\n]+\\.(?:ttf|otf)$"
+            }
+          },
+          "license": {
+            "enum": ["OFL-1.1", "Apache-2.0", "MIT"]
+          },
+          "licenseFile": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -361,6 +493,42 @@
       "type": "string",
       "minLength": 1
     },
+    "windowManager": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A Ryoku window-manager provider name (`ryoku wm use <name>`).",
+      "examples": [
+        "hyprland",
+        "niri",
+        "wayfire"
+      ]
+    },
+    "gatePaths": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/ or bin/ (`*` and `?` within a segment, `**` across segments); a glob naming a folder covers every file under it. Each must match a file, and none may match a file an ungated part loads.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
+    },
+    "partGlobs": {
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Item-relative globs under qml/, bin/ or data/ (`*` and `?` within a segment, `**` across segments); a glob naming a folder covers every file under it. Each must match a file.",
+      "items": {
+        "type": "string",
+        "pattern": "^(?:qml|bin|data)(?:/(?!\\.\\.?(?:/|$))[^/\\\\\\u0000\\r\\n]+)*$"
+      }
+    },
+    "partGate": {
+      "description": "Shared by every contribution row: windowManager limits only this part to one compositor (it is unavailable and never loads elsewhere); paths names the files only this part reaches. Never with requires.windowManager.",
+      "dependentRequired": {
+        "paths": [
+          "windowManager"
+        ]
+      }
+    },
     "path": {
       "type": "string",
       "minLength": 1,
@@ -370,38 +538,21 @@
       "type": "string",
       "pattern": "^#[0-9A-Fa-f]{6}$"
     },
-    "dock": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "name",
-        "entry"
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/id"
-        },
-        "name": {
-          "$ref": "#/$defs/nonEmpty"
-        },
-        "entry": {
-          "$ref": "#/$defs/qmlPath"
-        },
-        "options": {
-          "$ref": "#/$defs/qmlPath"
-        },
-        "screenshots": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
-          }
-        }
+    "screenshotList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
       }
     },
-    "launcher": {
+    "components": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "component": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -411,7 +562,8 @@
       ],
       "properties": {
         "id": {
-          "$ref": "#/$defs/id"
+          "$ref": "#/$defs/id",
+          "description": "the selection value; unique per kind across the store"
         },
         "name": {
           "$ref": "#/$defs/nonEmpty"
@@ -425,15 +577,80 @@
         "preview": {
           "$ref": "#/$defs/qmlPath"
         },
+        "options": {
+          "$ref": "#/$defs/qmlPath",
+          "description": "a QML settings page (property string page, signal pageRequested(string), property var config)"
+        },
         "screenshots": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": {
-            "type": "string",
-            "pattern": "^screenshots/[^\\\\\\u0000\\r\\n]+$"
-          }
+          "$ref": "#/$defs/screenshotList"
+        },
+        "requiresRuntime": {
+          "type": "boolean",
+          "description": "the item's [lifecycle], [runtime] and [shell.env] apply while this contribution is selected"
+        },
+        "windowManager": {
+          "$ref": "#/$defs/windowManager",
+          "description": "limits this part alone to one compositor"
+        },
+        "paths": {
+          "$ref": "#/$defs/gatePaths"
+        },
+        "include": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part needs that its closure cannot see"
+        },
+        "exclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part's code names but never loads"
         }
-      }
+      },
+      "$ref": "#/$defs/partGate"
+    },
+    "dataFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "description": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^data/(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*//)[^\\\\\\u0000\\r\\n]+\\.json$"
+        },
+        "entry": {
+          "$ref": "#/$defs/qmlPath",
+          "description": "settings only: an embedded Hub page instead of a descriptor file"
+        },
+        "screenshots": {
+          "$ref": "#/$defs/screenshotList"
+        },
+        "windowManager": {
+          "$ref": "#/$defs/windowManager",
+          "description": "limits this part alone to one compositor"
+        },
+        "paths": {
+          "$ref": "#/$defs/gatePaths"
+        },
+        "include": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part needs that its closure cannot see"
+        },
+        "exclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part's code names but never loads"
+        }
+      },
+      "$ref": "#/$defs/partGate"
     },
     "desktopWidgets": {
       "type": "object",
@@ -447,6 +664,12 @@
         "id": {
           "$ref": "#/$defs/id"
         },
+        "name": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "description": {
+          "type": "string"
+        },
         "roster": {
           "$ref": "#/$defs/path"
         },
@@ -455,8 +678,30 @@
         },
         "options": {
           "$ref": "#/$defs/qmlPath"
+        },
+        "screenshots": {
+          "$ref": "#/$defs/screenshotList"
+        },
+        "requiresRuntime": {
+          "type": "boolean"
+        },
+        "windowManager": {
+          "$ref": "#/$defs/windowManager",
+          "description": "limits this part alone to one compositor"
+        },
+        "paths": {
+          "$ref": "#/$defs/gatePaths"
+        },
+        "include": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part needs that its closure cannot see"
+        },
+        "exclude": {
+          "$ref": "#/$defs/partGlobs",
+          "description": "files this part's code names but never loads"
         }
-      }
+      },
+      "$ref": "#/$defs/partGate"
     },
     "qmlPath": {
       "type": "string",

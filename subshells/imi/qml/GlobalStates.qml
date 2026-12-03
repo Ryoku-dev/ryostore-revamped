@@ -16,11 +16,10 @@ Singleton {
     property alias sidebarRightOpen: root.dashboardPanelOpen // Until all sidebars naming is fixed
 
     property bool barOpen: true
-    // Driven by PresetTransition while a preset is being applied. The bar slides
-    // off its edge (presetBarHidden) during the reload + widget stages and the
-    // palette crossfades (presetRecoloring) instead of snapping. They live here,
-    // not on PresetTransition, because the bar and MaterialThemeLoader already
-    // react to GlobalStates reliably.
+    // Preset-application holds. Imi's own preset store is retired (Ryoku's
+    // presets apply the whole desktop), so nothing raises these now; the bar,
+    // Config and the wallpaper transition still honour them. presetBarHidden
+    // slides the bar off its edge and presetRecoloring crossfades the palette.
     property bool presetBarHidden: false
     property bool presetRecoloring: false
     // True while the preset's heavy work runs (config sections, panel windows,
@@ -1792,9 +1791,19 @@ Singleton {
         onPressed: root.toggleVideoEditor()
     }
 
-    // Floating Recording Toolbar
+    // Floating Recording Toolbar. Imi ships no toolbar of its own: opening it (the
+    // `recordingToolbar` IPC target, the global shortcut) opens Ryoku's capture card
+    // (`ryoku-shell screenshot`, Super+S) instead, which records through Ryoku's Recorder.
     property bool recordingToolbarOpen: false
     property bool recordingToolbarOptionsOpen: false
+    onRecordingToolbarOpenChanged: {
+        if (!root.recordingToolbarOpen)
+            return;
+        root.recordingToolbarOpen = false;
+        root.recordingToolbarOptionsOpen = false;
+        root.recordingToolbarSection = "";
+        Quickshell.execDetached(["ryoku-shell", "screenshot"]);
+    }
 
     function openRecordingToolbar() {
         root.recordingToolbarOpen = true;
@@ -1833,6 +1842,7 @@ Singleton {
 
     function startRegionRecording(sound) {
         root.recordRegionRequested(!!sound);
+        Quickshell.execDetached([Directories.recordScriptPath, "--force-record", "--region"].concat(sound ? ["--sound"] : []));
     }
 
     IpcHandler {
@@ -2061,7 +2071,7 @@ Singleton {
 
 
     IpcHandler {
-        target: "osd"
+        target: "imi-osd"
 
         function trigger(): void {
             root.osdCurrentIndicator = "volume";
@@ -2089,7 +2099,7 @@ Singleton {
         // An on/off pill for things the shell cannot see by itself (a touchpad toggle
         // script, a vendor hotkey daemon). `state` is "on", "off" or "" for a plain notice;
         // `icon` is a Material Symbols name.
-        //   qs -c ii ipc call osd pill touch_app "Touchpad enabled" on
+        //   qs -c ii ipc call imi-osd pill touch_app "Touchpad enabled" on
         function pill(icon: string, label: string, state: string): void {
             root.osdPillRequested(icon, label, state);
         }
@@ -2572,11 +2582,6 @@ Singleton {
         animatedLeftSidebarWidth = leftSidebarTargetWidth;
         animatedRightSidebarWidth = rightSidebarTargetWidth;
         root.enforceSidebarStyle();
-        // Warm the preset chain: touching PresetTransition instantiates it (and,
-        // through its Connections, PresetStore), so the staged transition is
-        // ready to catch applyFinished and the `presetStore` IPC is callable
-        // whether or not the settings window has been opened yet.
-        void PresetTransition.active;
         // Instantiate sidebars immediately on startup on the primary/focused screen to keep them warm
         Qt.callLater(() => {
             root.activeLeftSidebarMonitor = HyprlandData.focusedMonitor?.name ?? Quickshell.primaryScreen?.name ?? "";
@@ -2652,7 +2657,7 @@ Singleton {
     }
 
     IpcHandler {
-        target: "phone"
+        target: "imi-phone"
 
         /** Opens the pad that types on the phone from the PC keyboard. */
         function keyboard(): void {

@@ -9,7 +9,7 @@ import Quickshell.Services.Pipewire
 import "Singletons"
 
 /**
- * 録 RECORD surface: drives gpu-screen-recorder through the ScreenRec singleton,
+ * 録 RECORD surface: drives Ryoku's recorder through the ScreenRec singleton,
  * built as a flat washi "capture card". The header carries the kanji, label and
  * a status slot (Idle / pulsing dot + elapsed m:ss / Get ready). A tappable
  * config stage shows the recording spec and folds open an options drawer (Frame
@@ -49,7 +49,7 @@ PillSurface {
 
     readonly property int countdown: ScreenRec.countdown
     readonly property bool counting: ScreenRec.counting
-    property int elapsed: 0
+    readonly property int elapsed: ScreenRec.elapsedSec
 
     property bool drawerOpen: false
     property bool chooserOpen: false
@@ -170,19 +170,10 @@ PillSurface {
         }
     }
 
-    Timer {
-        id: elapsedTimer
-        interval: 1000
-        repeat: true
-        running: ScreenRec.recording
-        onTriggered: root.elapsed += 1
-    }
-
     Connections {
         target: ScreenRec
         function onRecordingChanged() {
             if (ScreenRec.recording) {
-                root.elapsed = 0;
                 root.drawerOpen = false;
                 root.chooserOpen = false;
                 root.screenChooserOpen = false;
@@ -639,7 +630,7 @@ PillSurface {
                                 { label: "144", value: 144 }
                             ]
                             value: ScreenRec.fps
-                            onPicked: (v) => ScreenRec.fps = v
+                            onPicked: (v) => ScreenRec.setFps(v)
                         }
                     }
                     ORow {
@@ -652,7 +643,7 @@ PillSurface {
                                 { label: "Loss", value: "lossless" }
                             ]
                             value: ScreenRec.quality
-                            onPicked: (v) => ScreenRec.quality = v
+                            onPicked: (v) => ScreenRec.setQuality(v)
                         }
                     }
                     ORow {
@@ -660,7 +651,7 @@ PillSurface {
                         LinkToggle {
                             s: root.s
                             on: ScreenRec.captureCursor
-                            onToggled: ScreenRec.captureCursor = !ScreenRec.captureCursor
+                            onToggled: ScreenRec.setCaptureCursor(!ScreenRec.captureCursor)
                         }
                     }
                     ORow {

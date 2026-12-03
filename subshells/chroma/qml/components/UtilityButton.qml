@@ -18,6 +18,7 @@ Style.StyleRect {
 
     signal clicked()
     signal scrolled(int steps)
+    signal rightClicked()
 
     implicitWidth: label.length > 0
         ? Theme.iconLg + Theme.paddingLg + Theme.paddingMd
@@ -68,7 +69,13 @@ Style.StyleRect {
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
-        onClicked: root.clicked()
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: mouse => {
+            if (mouse.button === Qt.RightButton)
+                root.rightClicked()
+            else
+                root.clicked()
+        }
         onWheel: event => {
             if (root.scrollable)
                 root.scrolled(event.angleDelta.y > 0 ? 1 : -1)

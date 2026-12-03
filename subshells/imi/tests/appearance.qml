@@ -41,8 +41,8 @@ Scope {
         Platform.Wm._apply({ready:true,provider:"hyprland",caps:{focusGrab:true},outputs:Quickshell.screens.map(s => ({name:s.name,width:s.width,height:s.height,scale:1,activeWorkspace:"1"})),focusedOutput:Quickshell.screens[0].name,windows:[],workspaces:[]});
         const root = Quickshell.env("ITEM_ROOT") + "/qml/";
         create(root + "Scene.qml", {modelData:Quickshell.screens[0]});
-        create(root + "bar/Main.qml", {modelData:Quickshell.screens[0]});
-        create(root + "dock/Main.qml", {screen:Quickshell.screens[0]});
+        create(root + "components/bar/imi/Main.qml", {modelData:Quickshell.screens[0]});
+        create(root + "components/dock/ii/Main.qml", {screen:Quickshell.screens[0]});
         console.log("APPEARANCE_READY");
     }
     IpcHandler {

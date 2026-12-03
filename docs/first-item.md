@@ -20,9 +20,17 @@ python3 tools/new.py subshell my-bar --bar-only
 ```
 
 Pick one command, not both for the same item. The tool creates an item under
-`subshells/`, starting with `listed = false`. It also creates unique dock and
-launcher IDs, shortening long IDs safely. Keep those IDs stable after release.
-Remove parts your design does not implement; never advertise a placeholder.
+`subshells/`, starting with `listed = false` and `origin = "ryoku-original"`.
+It puts the dock and launcher in `qml/components/<kind>/<id>/` folders, which the
+build finds on its own, and adds a settings page for the bar and a default
+preset that selects every part. It gives each part a unique ID, shortening long
+IDs safely. Keep those IDs stable after release. Remove parts your design does
+not implement; never advertise a placeholder.
+
+Porting someone else's desktop? Add `--upstream owner/repo --revision <commit>`
+(and `--branch` when it is not `main`). The item then names its `upstream` and
+gets a `data/upstream/integration.json` for the update bot; see
+[porting.md](porting.md).
 
 `customization/` currently contains reserved categories only. Do not copy a
 subshell manifest into one and expect it to install. Discuss and implement its
@@ -33,7 +41,7 @@ category contract with maintainers first.
 | File | What you do |
 |---|---|
 | `item.toml` | Edit the name, ID, version, author, summary, licence, supported parts and paths. This is the item's description, not its file list. |
-| `qml/`, `bin/`, `data/` | Write the actual UI, necessary scripts and shipped assets. Keep each component independent and shared services in one place. |
+| `qml/`, `bin/`, `data/` | Write the actual UI, necessary scripts and shipped assets. Keep each component independent in its `qml/components/<kind>/<id>/` folder and shared services in one place. Presets, colour schemes and settings pages are JSON under `data/`. |
 | `README.md` | Explain use, components, dependencies, settings impact, recovery controls, testing and maintenance. Include the folder map. |
 | `LICENSE` | Preserve the actual redistribution licence text, not just its short ID. Keep upstream NOTICE files and credit each contributor. |
 | `preview.webp` | Replace the example with a real 1920×1080 native capture. |

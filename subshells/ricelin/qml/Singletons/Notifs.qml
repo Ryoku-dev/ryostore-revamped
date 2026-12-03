@@ -270,7 +270,8 @@ Singleton {
             touched = true;
             if (allowPopup) {
                 e[n.id] = Date.now() + (n.urgency === NotificationUrgency.Low ? 4000 : 6000);
-                if (!Flags.dnd || n.urgency === NotificationUrgency.Critical)
+                // the pill toasts only while ricelin-toast is the chosen notification design
+                if (Runtime.ownsToasts && (!Flags.dnd || n.urgency === NotificationUrgency.Critical))
                     fresh.push(n);
             }
         }

@@ -33,7 +33,7 @@ Variants {
                 screen: dockScope.modelData
 
                 WlrLayershell.namespace: "qs-dock-exclusion"
-                WlrLayershell.layer: dockWindow.dockOnTop ? WlrLayer.Top : WlrLayer.Bottom
+                WlrLayershell.layer: (Compositor.requiresBottomExclusionLayer || !dockWindow.dockOnTop) ? WlrLayer.Bottom : WlrLayer.Top
                 color: "transparent"
                 visible: universalDock.surfaceVisible && dockWindow.isEffectivelyExclusive
 
@@ -104,7 +104,9 @@ Variants {
                 WlrLayershell.namespace: "qs-dock"
                 WlrLayershell.layer: universalDock.stageEditing || dockWindow.dockOnTop || dockWindow.editMode
                     ? WlrLayer.Overlay : WlrLayer.Bottom
-                focusable: dockWindow.editMode
+                WlrLayershell.keyboardFocus: dockWindow.editMode
+                    ? Compositor.interactiveKeyboardFocus
+                    : WlrKeyboardFocus.None
                 color: "transparent"
                 exclusionMode: ExclusionMode.Ignore
 
@@ -154,6 +156,7 @@ Variants {
                     "focusRunning": true,
                     "showRunningIndicators": true,
                     "showRunningApps": true,
+                    "iconsOnly": false,
                     "runningScope": "auto"
                 })
 
@@ -223,23 +226,23 @@ Variants {
                     return Boolean(val);
                 }
 
-                // Workspace and output state comes from Ryoku's neutral WM seam.
-                readonly property string myOutput: (dockWindow.screen && dockWindow.screen.name) ? dockWindow.screen.name : ""
+                // Workspace and output state comes from the Compositor seam over Ryoku's WM.
+                readonly property string myOutput: (dockWindow.modelData && dockWindow.modelData.name) ? dockWindow.modelData.name : ""
                 readonly property string activeWorkspaceKey: {
                     const workspace = Wm.focusedWorkspace;
                     if (!workspace) return "";
                     return String(workspace.name !== undefined && workspace.name !== "" ? workspace.name : workspace.id);
                 }
                 property int activeIndex: {
-                    const fw = Wm.focusedWorkspace;
-                    if (!fw) return -1;
-                    let n = parseInt(fw.name !== undefined && fw.name !== "" ? fw.name : fw.id);
-                    return (!isNaN(n) && n > 0) ? n - 1 : -1;
+                    let rev = Compositor.workspacesRevision;
+                    if (rev < 0) return -1;
+                    return Compositor.activeWorkspaceIndexFor(myOutput);
                 }
 
                 readonly property bool isWorkspaceBusy: {
-                    const fw = Wm.focusedWorkspace;
-                    return fw ? (fw.occupied === true) : false;
+                    let rev = Compositor.workspacesRevision;
+                    if (rev < 0) return false;
+                    return Compositor.isWorkspaceOccupied(myOutput, activeIndex);
                 }
 
                 property bool autohide: rawDockSettings.autohide !== undefined ? rawDockSettings.autohide : false
@@ -312,6 +315,16 @@ Variants {
                     if (rawDockSettings && rawDockSettings.showRunningApps !== undefined) val = rawDockSettings.showRunningApps;
                     else if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings["dock.showRunningApps"] !== undefined) val = Config.rawSettings["dock.showRunningApps"];
                     if (val === undefined || val === null) return true;
+                    if (typeof val === "boolean") return val;
+                    if (typeof val === "string") return val.toLowerCase() === "true" || val === "1";
+                    return Boolean(val);
+                }
+
+                property bool dockIconsOnly: {
+                    let val = undefined;
+                    if (rawDockSettings && rawDockSettings.iconsOnly !== undefined) val = rawDockSettings.iconsOnly;
+                    else if (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings["dock.iconsOnly"] !== undefined) val = Config.rawSettings["dock.iconsOnly"];
+                    if (val === undefined || val === null) return false;
                     if (typeof val === "boolean") return val;
                     if (typeof val === "string") return val.toLowerCase() === "true" || val === "1";
                     return Boolean(val);
@@ -630,39 +643,23 @@ Variants {
                     && (!effectiveAutohide || isRevealed || hideAnimationActive
                         || dockContainer.revealProgress > 0.001)
 
-                property var rawBarSettings: {
-                    let trackedRevision = configRevision;
-                    return (typeof Config !== "undefined" && Config.rawSettings && Config.rawSettings.bar) ? Config.rawSettings.bar : ({});
-                }
+                property var rawBarSettings: SurfaceRegistry.barSettings
 
-                property string barPosition: (rawBarSettings && rawBarSettings.position !== undefined) ? rawBarSettings.position : "top"
-                property bool barAutohide: (rawBarSettings && rawBarSettings.autohide !== undefined) ? Boolean(rawBarSettings.autohide) : false
-                property real barHeight: (rawBarSettings && rawBarSettings.height !== undefined) ? s(rawBarSettings.height) : s(40)
+                property string barPosition: SurfaceRegistry.barPosition
+                property bool barAutohide: SurfaceRegistry.barAutohide
+                property real barHeight: s(SurfaceRegistry.barRawHeight)
+                property string barStyle: SurfaceRegistry.barStyle
+                readonly property bool isBarSolid: SurfaceRegistry.isSolidBar || SurfaceRegistry.isFillBar
 
-                property string barStyle: {
-                    let trackedRevision = configRevision;
-                    if (typeof Config === "undefined" || !Config.rawSettings || !Config.rawSettings.bar) return "modular";
-                    let s = Config.rawSettings.bar.style;
-                    if (typeof s === "string") return s;
-                    if (s && typeof s === "object") {
-                        if (s.fill || s.mode === "fill") return "fill";
-                        if (s.solid || s.mode === "solid") return "solid";
-                    }
-                    return "modular";
-                }
-                readonly property bool isBarSolid: barStyle === "solid" || barStyle === "fill"
+                readonly property bool isFullscreenActive: Compositor.isFullscreenOn(dockWindow.modelData)
 
-                readonly property bool isOsdFullscreen: (typeof OsdController !== "undefined") ? Boolean(OsdController.isFullscreen) : false
-                readonly property bool isToplevelFullscreen: Wm.outputHasFullscreen(
-                    dockWindow.screen ? dockWindow.screen.name : "")
-                readonly property bool isFullscreenActive: isOsdFullscreen || isToplevelFullscreen
-
-                readonly property bool isBarEffectivelyHidden: barAutohide || isFullscreenActive
+                readonly property bool isBarEffectivelyHidden: barAutohide || isFullscreenActive || !SurfaceRegistry.isBarEnabledOnScreen(dockWindow.modelData)
                 readonly property bool sameSideAsBar: (dockPosition === barPosition) && !isBarEffectivelyHidden
-                readonly property real barMarginOffset: (!isBarSolid && !barAutohide) ? s(4) : 0
+                readonly property real barMarginOffset: (barStyle !== "fill" && !barAutohide) ? s(4) : 0
                 readonly property real barOffset: sameSideAsBar ? (barHeight + barMarginOffset) : 0
 
                 readonly property bool isVertical: dockPosition === "left" || dockPosition === "right"
+                readonly property bool pythonBarField: SurfaceRegistry.windowOf("bars", myOutput) !== null
 
                 function s(val) {
                     return (typeof Scaler !== "undefined" && Scaler.s) ? Scaler.s(val) : val;
@@ -712,6 +709,8 @@ Variants {
                     function onStageEditingChanged() { dockWindow.publishInset(); dockWindow.checkHideTimer(); }
                 }
                 Component.onDestruction: {
+                    let screenName = dockWindow.registeredScreenName || ((modelData && modelData.name) ? modelData.name : "");
+                    SurfaceRegistry.unregisterWindow("docks", screenName, dockWindow);
                     GlobalStates.setDockInset(
                         dockWindow.modelData ? dockWindow.modelData.name : "", "", 0);
                     if (typeof DockAppMenuController !== "undefined"
@@ -999,6 +998,8 @@ Variants {
                         pickerFocusTimer.stop();
                         pickerFocusRetryTimer.stop();
                         pickerFocusFinalTimer.stop();
+                        dockWindow.allDesktopApps = [];
+                        pickerFilteredModel.clear();
                     }
                 }
 
@@ -1052,11 +1053,17 @@ Variants {
                     }
                 }
 
+                property string registeredScreenName: ""
+
                 Component.onCompleted: {
                     dockWindow._syncRunningInfo(true);
                     loadApps();
-                    loadAllDesktopApps();
                     initTimer.start();
+                    let screenName = (modelData && modelData.name) ? modelData.name : (dockWindow.screen ? dockWindow.screen.name : "");
+                    dockWindow.registeredScreenName = screenName;
+                    if (screenName) {
+                        SurfaceRegistry.registerWindow("docks", screenName, dockWindow);
+                    }
                 }
 
                 onConfigRevisionChanged: loadApps()
@@ -1065,7 +1072,9 @@ Variants {
                 Connections {
                     target: (typeof DesktopEntries !== "undefined" && DesktopEntries.applications) ? DesktopEntries.applications : null
                     function onValuesChanged() {
-                        dockWindow.loadAllDesktopApps();
+                        if (dockWindow.editMode) {
+                            dockWindow.loadAllDesktopApps();
+                        }
                     }
                 }
 
@@ -1284,14 +1293,13 @@ Variants {
                         NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
                     }
 
-                    property real revealProgress: dockWindow.isRevealed ? 1.0 : 0.0
-                    Behavior on revealProgress {
-                        enabled: dockWindow.initialized && !dockWindow.positionChanging
-                        NumberAnimation {
-                            duration: dockWindow.isRevealed ? 240 : 180
-                            easing.type: dockWindow.isRevealed ? Easing.OutCubic : Easing.InCubic
-                        }
+                    SpringProgress {
+                        id: dockReveal
+                        open: dockWindow.isRevealed
+                        animated: dockWindow.initialized && !dockWindow.positionChanging
                     }
+
+                    readonly property real revealProgress: dockReveal.value
 
                     width: (dockWindow.sameSideAsBar && dockWindow.isVertical)
                         ? Math.round(baseWidth * revealProgress)
@@ -1335,17 +1343,8 @@ Variants {
 
                     transform: Translate {
                         id: dockTransform
-                        x: (!dockWindow.sameSideAsBar && dockWindow.isVertical) ? (dockWindow.isRevealed ? 0 : dockContainer.hideOffset) : 0
-                        y: (!dockWindow.sameSideAsBar && !dockWindow.isVertical) ? (dockWindow.isRevealed ? 0 : dockContainer.hideOffset) : 0
-
-                        Behavior on x {
-                            enabled: dockWindow.visualContentActive && dockWindow.initialized && !dockWindow.positionChanging && !dockWindow.sameSideAsBar
-                            NumberAnimation { duration: 280; easing.type: Easing.OutQuint }
-                        }
-                        Behavior on y {
-                            enabled: dockWindow.visualContentActive && dockWindow.initialized && !dockWindow.positionChanging && !dockWindow.sameSideAsBar
-                            NumberAnimation { duration: 280; easing.type: Easing.OutQuint }
-                        }
+                        x: (!dockWindow.sameSideAsBar && dockWindow.isVertical) ? dockContainer.hideOffset * (1.0 - dockContainer.revealProgress) : 0
+                        y: (!dockWindow.sameSideAsBar && !dockWindow.isVertical) ? dockContainer.hideOffset * (1.0 - dockContainer.revealProgress) : 0
                     }
 
                     HoverHandler {
@@ -1378,21 +1377,25 @@ Variants {
                         }
                     }
 
-                    GlassFillets {
-                        id: dockFillets
-                        card: dockBg
-                        surfaceEnabled: dockWindow.dockBackground && filletRadius > 0.5
-                        opacity: (dockWindow.sameSideAsBar ? dockContainer.revealProgress : 1.0) * (ThemeBackend.liquidGlass ? 1.0 : dockContainer.outerCornerProgress)
-                        filletRadius: !dockContainer.fanFillets ? 0 : (ThemeBackend.liquidGlass ? dockWindow.outerCornerRadius * dockContainer.outerCornerProgress : (dockContainer.outerCornerProgress > 0.001 ? dockWindow.outerCornerRadius : 0))
-                        filletDir: dockWindow.dockPosition === "bottom" ? Qt.vector2d(0, 1)
-                                 : dockWindow.dockPosition === "top" ? Qt.vector2d(0, -1)
-                                 : dockWindow.dockPosition === "left" ? Qt.vector2d(-1, 0)
-                                 : Qt.vector2d(1, 0)
+                    // Upstream draws the dock from the shared surface field so it joins the
+                    // python bar; Ryoku can host this dock under any bar style, so the field is
+                    // used only where the python bar publishes its shape on this output.
+                    AttachedSurface {
+                        kind: "dock"
+                        blur: dockWindow.dockBackground
+                        offset: Qt.point(dockContainer.x + dockTransform.x, dockContainer.y + dockTransform.y)
+                        visible: dockWindow.pythonBarField && dockContainer.visible && dockContainer.width > 0 && dockContainer.height > 0
+                        color: ThemeBackend.liquidGlass ? "transparent" : Qt.alpha(ThemeBackend.dockLauncherBase, dockWindow.dockOpacity)
+                        rects: [{ x: 0, y: 0, w: dockContainer.width, h: dockContainer.height, r: [dockContainer.topLeftCorner, dockContainer.topRightCorner, dockContainer.bottomRightCorner, dockContainer.bottomLeftCorner] }]
+                        filletRadius: dockContainer.isAttached && dockContainer.fanFillets ? dockWindow.outerCornerRadius * dockContainer.outerCornerProgress : 0
+                        attachTo: dockContainer.isAttached && dockWindow.sameSideAsBar ? ["bar"] : []
+                        publishShape: dockContainer.isAttached && dockWindow.sameSideAsBar
+                        edges: dockContainer.isAttached && !dockWindow.sameSideAsBar ? [dockWindow.dockPosition] : []
                     }
 
                     Item {
                         anchors.fill: parent
-                        visible: dockWindow.dockBackground
+                        visible: !dockWindow.pythonBarField && dockWindow.dockBackground
 
                         WallpaperBlur {
                             anchors.fill: parent
@@ -1400,9 +1403,7 @@ Variants {
                             topRightRadius: dockContainer.topRightCorner
                             bottomLeftRadius: dockContainer.bottomLeftCorner
                             bottomRightRadius: dockContainer.bottomRightCorner
-                            surfaceEnabled: dockWindow.dockBackground
-                            filletRadius: dockFillets.filletRadius
-                            filletDir: dockFillets.filletDir
+                            surfaceEnabled: dockWindow.dockBackground && !dockWindow.pythonBarField
                         }
                     }
 
@@ -1431,7 +1432,7 @@ Variants {
                             topRightRadius: dockContainer.topRightCorner
                             bottomLeftRadius: dockContainer.bottomLeftCorner
                             bottomRightRadius: dockContainer.bottomRightCorner
-                            color: ThemeBackend.liquidGlass ? "transparent" : ThemeBackend.dockLauncherBase
+                            color: (ThemeBackend.liquidGlass || dockWindow.pythonBarField) ? "transparent" : ThemeBackend.dockLauncherBase
                             border.width: (!ThemeBackend.liquidGlass && (dockWindow.dockFloating || dockWindow.editMode || dockContainer.outerCornerProgress < 0.99)) ? 1 : 0
                             border.color: (dockWindow.dockFloating || dockWindow.editMode || dockContainer.outerCornerProgress < 0.99) ? Qt.alpha(ThemeBackend.dockLauncherSurface1, 0.4 * (1.0 - dockContainer.outerCornerProgress * 0.5)) : "transparent"
                             clipContent: true
@@ -1440,7 +1441,7 @@ Variants {
                     }
 
                     ShaderEffect {
-                        visible: !ThemeBackend.liquidGlass && dockContainer.outerCornerProgress > 0.001 && dockWindow.outerCornerRadius > 0.5 && (!dockWindow.sameSideAsBar || (dockWindow.isVertical ? dockContainer.width : dockContainer.height) >= dockWindow.outerCornerRadius)
+                        visible: !dockWindow.pythonBarField && !ThemeBackend.liquidGlass && dockContainer.outerCornerProgress > 0.001 && dockWindow.outerCornerRadius > 0.5 && (!dockWindow.sameSideAsBar || (dockWindow.isVertical ? dockContainer.width : dockContainer.height) >= dockWindow.outerCornerRadius)
                         opacity: dockContainer.outerCornerProgress * (dockWindow.sameSideAsBar ? dockContainer.revealProgress : 1.0)
                         x: {
                             if (dockWindow.dockPosition === "left") return 0;
@@ -1466,7 +1467,7 @@ Variants {
                     }
 
                     ShaderEffect {
-                        visible: !ThemeBackend.liquidGlass && dockContainer.outerCornerProgress > 0.001 && dockWindow.outerCornerRadius > 0.5 && (!dockWindow.sameSideAsBar || (dockWindow.isVertical ? dockContainer.width : dockContainer.height) >= dockWindow.outerCornerRadius)
+                        visible: !dockWindow.pythonBarField && !ThemeBackend.liquidGlass && dockContainer.outerCornerProgress > 0.001 && dockWindow.outerCornerRadius > 0.5 && (!dockWindow.sameSideAsBar || (dockWindow.isVertical ? dockContainer.width : dockContainer.height) >= dockWindow.outerCornerRadius)
                         opacity: dockContainer.outerCornerProgress * (dockWindow.sameSideAsBar ? dockContainer.revealProgress : 1.0)
                         x: {
                             if (dockWindow.dockPosition === "left") return 0;
@@ -1728,7 +1729,7 @@ Variants {
                                                 anchors.fill: parent
                                                 radius: dockButton.cornerRadius
                                                 clipContent: true
-                                                color: dockBtnGlass.active ? "transparent" : Qt.alpha(btnMa.pressed ? Qt.darker(dockButton.btnColor, 1.12) : (btnMa.containsMouse ? Qt.lighter(dockButton.btnColor, 1.12) : dockButton.btnColor), ThemeBackend.elementOpacity)
+                                                color: (dockWindow.dockIconsOnly || dockBtnGlass.active) ? "transparent" : Qt.alpha(btnMa.pressed ? Qt.darker(dockButton.btnColor, 1.12) : (btnMa.containsMouse ? Qt.lighter(dockButton.btnColor, 1.12) : dockButton.btnColor), ThemeBackend.elementOpacity)
 
                                                 Behavior on color {
                                                     enabled: dockWindow.visualContentActive
@@ -1737,6 +1738,7 @@ Variants {
 
                                                 GlassFill {
                                                     id: dockBtnGlass
+                                                    allowed: !dockWindow.dockIconsOnly
                                                     anchors.fill: parent
                                                     radius: parent.radius
                                                     tintColor: dockButton.btnColor
@@ -1791,11 +1793,13 @@ Variants {
                                                     }
                                                 }
 
-                                                BarKit.SymbolIcon {
+                                                Text {
                                                     anchors.centerIn: parent
-                                                    visible: !appIcon.visible
-                                                    name: "view-app-grid"
-                                                    size: dockWindow.s(Math.round(dockWindow.dockElementSize * 0.52))
+                                                    visible: !appIcon.visible && appIcon.status !== Image.Loading
+                                                    text: dockButton.name ? dockButton.name.charAt(0).toUpperCase() : "?"
+                                                    font.family: ThemeBackend.fontFamily
+                                                    font.pixelSize: dockWindow.s(Math.round(dockWindow.dockElementSize * 0.42))
+                                                    font.weight: Font.Bold
                                                     color: ThemeBackend.dockLauncherText
                                                 }
 
@@ -1803,6 +1807,7 @@ Variants {
                                                     anchors.fill: parent
                                                     radius: dockButton.cornerRadius
                                                     color: AuditTheme.Theme.onSurface
+                                                    visible: !dockWindow.dockIconsOnly
                                                     opacity: dockButton.flashOpacity
                                                     PropertyAnimation on opacity {
                                                         id: btnFlashAnim
@@ -2212,10 +2217,11 @@ Variants {
                                                 anchors.fill: parent
                                                 radius: runningDockButton.cornerRadius
                                                 clipContent: true
-                                                color: runningBtnGlass.active ? "transparent" : Qt.alpha(runningBtnMa.pressed ? Qt.darker(runningDockButton.btnColor, 1.12) : (runningBtnMa.containsMouse ? Qt.lighter(runningDockButton.btnColor, 1.12) : runningDockButton.btnColor), ThemeBackend.elementOpacity)
+                                                color: (dockWindow.dockIconsOnly || runningBtnGlass.active) ? "transparent" : Qt.alpha(runningBtnMa.pressed ? Qt.darker(runningDockButton.btnColor, 1.12) : (runningBtnMa.containsMouse ? Qt.lighter(runningDockButton.btnColor, 1.12) : runningDockButton.btnColor), ThemeBackend.elementOpacity)
 
                                                 GlassFill {
                                                     id: runningBtnGlass
+                                                    allowed: !dockWindow.dockIconsOnly
                                                     anchors.fill: parent
                                                     radius: parent.radius
                                                     tintColor: runningDockButton.btnColor
@@ -2265,7 +2271,7 @@ Variants {
 
                                                 Text {
                                                     anchors.centerIn: parent
-                                                    visible: runningAppIcon.source === "" || runningAppIcon.failedLoad || runningAppIcon.status === Image.Error
+                                                    visible: !runningAppIcon.visible && runningAppIcon.status !== Image.Loading
                                                     text: model.name ? model.name.charAt(0).toUpperCase() : "?"
                                                     font.family: ThemeBackend.fontFamily
                                                     font.pixelSize: dockWindow.s(Math.round(dockWindow.dockElementSize * 0.42))
@@ -2277,6 +2283,7 @@ Variants {
                                                     anchors.fill: parent
                                                     radius: runningDockButton.cornerRadius
                                                     color: AuditTheme.Theme.onSurface
+                                                    visible: !dockWindow.dockIconsOnly
                                                     opacity: runningDockButton.flashOpacity
                                                     PropertyAnimation on opacity {
                                                         id: runningBtnFlashAnim

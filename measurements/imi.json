@@ -1,45 +1,46 @@
 {
   "absolute": {
     "baseline": {
-      "cpuPct": 0.1,
-      "gpuMB": 223.3,
+      "cpuPct": 0.183,
+      "gpuMB": 270.6,
       "launchesPerMin": 0.0,
       "processes": 1,
-      "pssMB": 297.7,
+      "pssMB": 1837.0,
       "unseenPidsPerMin": 0.0,
-      "wakeupsPerSec": 11.9
+      "wakeupsPerSec": 22.4
     },
     "item": {
-      "cpuPct": 0.167,
-      "gpuMB": 229.1,
-      "launchesPerMin": 22.0,
-      "processes": 2,
-      "pssMB": 472.8,
-      "unseenPidsPerMin": 2.0,
-      "wakeupsPerSec": 18.5
+      "cpuPct": 0.183,
+      "gpuMB": 274.0,
+      "launchesPerMin": 21.0,
+      "processes": 1,
+      "pssMB": 1929.6,
+      "unseenPidsPerMin": 4.0,
+      "wakeupsPerSec": 27.1
     }
   },
   "baseline": "orpheus",
   "delta": {
-    "cpuPct": 0.07,
-    "gpuMB": 5.8,
-    "launchesPerMin": 22.0,
-    "pssMB": 175.1,
-    "wakeupsPerSec": 6.6
+    "cpuPct": 0.0,
+    "gpuMB": 3.4,
+    "launchesPerMin": 21.0,
+    "pssMB": 92.6,
+    "wakeupsPerSec": 4.7
   },
   "id": "imi",
   "leftoverProcesses": [],
   "machine": {
     "gpu": "amdgpu: Advanced Micro Devices, Inc. [AMD/ATI] Phoenix1 (rev c1)",
     "outputs": [
+      "WAYLAND-1 1280x720",
       "HEADLESS-2 1920x1080"
     ],
     "scale": 1.0
   },
-  "measuredAt": "2026-11-07T16:28:37-05:00",
-  "ryoku": "v1.0.7-162-gad9146fd4",
+  "measuredAt": "2026-12-01T21:40:21-05:00",
+  "ryoku": "hub-design/tree-sidebar-v1-670-gb89d67555",
   "tier": "heavy",
-  "version": "2.0.2",
+  "version": "2.3.1",
   "window": {
     "lingerSeconds": 10,
     "sampleSeconds": 60,

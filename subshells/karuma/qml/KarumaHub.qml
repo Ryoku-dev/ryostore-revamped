@@ -22,7 +22,7 @@ import "KarumaSchema.js" as Schema
  *
  * It owns no state of its own. Every control writes through `pal.config`
  * (KarumaConfig), the object the bar renders from, so a change repaints the
- * running bar at once and is saved to style.json a moment later.
+ * running bar at once and is saved to settings.json a moment later.
  */
 FloatingWindow {
     id: win
@@ -383,7 +383,7 @@ FloatingWindow {
         anchors.right: parent.right
         label: I18n.tr("Restore defaults")
         desc: resetRow.what
-        source: "style.json"
+        source: "settings.json"
         controlWidth: 100
         Btn {
             anchors.right: parent.right
@@ -567,7 +567,7 @@ FloatingWindow {
                     anchors.left: parent.left; anchors.right: parent.right
                     label: I18n.tr("Thickness")
                     desc: I18n.tr("Logical height of Top/Bottom Karuma. Side rails use their own width control under Geometry.")
-                    source: "style.json"; unit: "px"; value: String(win.conf.height)
+                    source: "settings.json"; unit: "px"; value: String(win.conf.height)
                     controlWidth: Math.min(240, Math.max(160, Math.round(lookCard.width * 0.34)))
                     Slid {
                         anchors.fill: parent
@@ -581,7 +581,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Bar size")
                     desc: I18n.tr("Scales the whole strip together: its height, icons, text and spacing.")
-                    source: "style.json"
+                    source: "settings.json"
                     unit: "%"
                     value: String(Math.round(win.conf.scale * 100))
                     controlWidth: Math.min(240, Math.max(160, Math.round(lookCard.width * 0.34)))
@@ -597,7 +597,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Background opacity")
                     desc: I18n.tr("How solid the strip's paper is. The ink on it stays fully drawn.")
-                    source: "style.json"
+                    source: "settings.json"
                     unit: "%"
                     value: String(Math.round(win.conf.opacity * 100))
                     controlWidth: Math.min(240, Math.max(160, Math.round(lookCard.width * 0.34)))
@@ -615,7 +615,7 @@ FloatingWindow {
                     desc: win.conf.layout === "islands"
                         ? I18n.tr("Three separate left, centre and right paper islands.")
                         : I18n.tr("One continuous paper strip across the bar.")
-                    source: "style.json"
+                    source: "settings.json"
                     Seg {
                         anchors.left: parent.left; anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
@@ -632,7 +632,7 @@ FloatingWindow {
                     desc: win.conf.layout === "islands"
                         ? I18n.tr("Add outer space around the three islands.")
                         : I18n.tr("Lift the strip off the screen edges. Off is a full-width bar.")
-                    source: "style.json"
+                    source: "settings.json"
                     Sw {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                         on: win.conf.floating
@@ -649,7 +649,7 @@ FloatingWindow {
                         : (win.conf.floating
                             ? I18n.tr("The ends of the floating strip.")
                             : I18n.tr("A full-width strip is always square. Turn on Floating to choose."))
-                    source: "style.json"
+                    source: "settings.json"
                     enabled: win.conf.layout === "islands" || win.conf.floating
                     opacity: enabled ? 1 : 0.5
                     Seg {
@@ -668,7 +668,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Outer radius")
                     desc: I18n.tr("Rounded surfaces use this radius. Pill still follows half the surface thickness.")
-                    source: "style.json"; unit: "px"; value: String(win.conf.cornerRadius)
+                    source: "settings.json"; unit: "px"; value: String(win.conf.cornerRadius)
                     controlWidth: Math.min(240, Math.max(160, Math.round(lookCard.width * 0.34)))
                     Slid {
                         anchors.fill: parent
@@ -682,7 +682,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Inner curve")
                     desc: I18n.tr("Offsets the automatically concentric module radius. Zero is mathematically matched.")
-                    source: "style.json"; unit: "px"; value: (win.conf.innerRadiusBias > 0 ? "+" : "") + String(win.conf.innerRadiusBias)
+                    source: "settings.json"; unit: "px"; value: (win.conf.innerRadiusBias > 0 ? "+" : "") + String(win.conf.innerRadiusBias)
                     controlWidth: Math.min(240, Math.max(160, Math.round(lookCard.width * 0.34)))
                     Slid {
                         anchors.fill: parent
@@ -696,7 +696,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Border width")
                     desc: I18n.tr("Outline thickness for the strip, islands and treated modules.")
-                    source: "style.json"; unit: "px"; value: String(win.conf.borderWidth)
+                    source: "settings.json"; unit: "px"; value: String(win.conf.borderWidth)
                     controlWidth: Math.min(240, Math.max(160, Math.round(lookCard.width * 0.34)))
                     Slid {
                         anchors.fill: parent
@@ -710,7 +710,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Border opacity")
                     desc: I18n.tr("How strongly the paper edge is drawn.")
-                    source: "style.json"; unit: "%"; value: String(Math.round(win.conf.borderOpacity * 100))
+                    source: "settings.json"; unit: "%"; value: String(Math.round(win.conf.borderOpacity * 100))
                     controlWidth: Math.min(240, Math.max(160, Math.round(lookCard.width * 0.34)))
                     Slid {
                         anchors.fill: parent
@@ -784,7 +784,7 @@ FloatingWindow {
                     block: true
                     label: I18n.tr("Workspace style")
                     desc: I18n.tr(Schema.WORKSPACE_STYLES.filter(function (w) { return w.id === win.conf.workspaceStyle; })[0].desc) + " " + I18n.tr("Applies to the running bar at once.")
-                    source: "style.json"
+                    source: "settings.json"
 
                     Row {
                         id: wsStyles
@@ -890,7 +890,7 @@ FloatingWindow {
                     controlWidth: 54
                     label: I18n.tr("Animations")
                     desc: I18n.tr("Fades, slides and transitions on the strip, its pop-ups and menus, and this hub. Off makes every change immediate.")
-                    source: "style.json"
+                    source: "settings.json"
                     Sw {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                         on: win.conf.animations
@@ -927,7 +927,7 @@ FloatingWindow {
                     controlWidth: 54
                     label: I18n.tr("Show time")
                     desc: I18n.tr("The clock itself. The date can stay on its own.")
-                    source: "style.json"
+                    source: "settings.json"
                     Sw {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                         on: win.conf.showClock
@@ -940,7 +940,7 @@ FloatingWindow {
                     divider: true; block: true
                     label: I18n.tr("Time format")
                     desc: I18n.tr("Reads") + " " + Qt.formatTime(win.now, win.conf.hours === "24h" ? "HH:mm" : "h:mm AP")
-                    source: "style.json"
+                    source: "settings.json"
                     enabled: win.conf.showClock
                     opacity: win.conf.showClock ? 1 : 0.5
                     Seg {
@@ -963,7 +963,7 @@ FloatingWindow {
                     controlWidth: 54
                     label: I18n.tr("Show date")
                     desc: I18n.tr("Beside the time, or alone when the time is off. On a very crowded strip the date steps aside first.")
-                    source: "style.json"
+                    source: "settings.json"
                     Sw {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                         on: win.conf.showDate
@@ -1130,7 +1130,7 @@ FloatingWindow {
                     desc: win.conf.indicator === "disabled" ? I18n.tr("Progress is disabled.")
                         : win.conf.indicator === "music" ? I18n.tr("Follow the current track position when the player reports a duration.")
                         : I18n.tr("Fill from midnight to midnight using the local time.")
-                    source: "style.json"
+                    source: "settings.json"
                     Seg {
                         anchors.left: parent.left; anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
@@ -1151,7 +1151,7 @@ FloatingWindow {
                     block: true
                     label: I18n.tr("Style")
                     desc: I18n.tr("Choose how progress is drawn. Accent uses the live Ryoku primary colour.")
-                    source: "style.json"
+                    source: "settings.json"
                     Chips {
                         anchors.left: parent.left; anchors.right: parent.right
                         options: ["none", "hairline", "track", "fill", "accent"]
@@ -1168,7 +1168,7 @@ FloatingWindow {
                     desc: win.conf.layout === "islands" && win.conf.progressPlacement === "auto"
                         ? I18n.tr("Automatic keeps progress on the centre island. It never crosses the transparent channels.")
                         : I18n.tr("Attach progress to a module, lane/island, or deliberately span the whole Karuma surface.")
-                    source: "style.json"
+                    source: "settings.json"
                     Chips {
                         anchors.left: parent.left; anchors.right: parent.right
                         options: ["auto", "module", "left", "center", "right", "whole"]
@@ -1183,7 +1183,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Thickness")
                     desc: I18n.tr("Track thickness in logical pixels.")
-                    source: "style.json"; unit: "px"; value: String(win.conf.progressThickness)
+                    source: "settings.json"; unit: "px"; value: String(win.conf.progressThickness)
                     controlWidth: Math.min(240, Math.max(160, Math.round(parent.width * 0.34)))
                     Slid { anchors.fill: parent; from: 1; to: 8; value: win.conf.progressThickness; onModified: value => win.cfg.set("progressThickness", Math.round(value)) }
                 }
@@ -1192,7 +1192,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Opacity")
                     desc: I18n.tr("Strength of the filled portion and playhead.")
-                    source: "style.json"; unit: "%"; value: String(Math.round(win.conf.progressOpacity * 100))
+                    source: "settings.json"; unit: "%"; value: String(Math.round(win.conf.progressOpacity * 100))
                     controlWidth: Math.min(240, Math.max(160, Math.round(parent.width * 0.34)))
                     Slid { anchors.fill: parent; from: 0.1; to: 1; value: win.conf.progressOpacity; onModified: value => win.cfg.set("progressOpacity", Math.round(value * 100) / 100) }
                 }
@@ -1241,7 +1241,7 @@ FloatingWindow {
                         controlWidth: 54
                         label: I18n.tr(modelData.label)
                         desc: I18n.tr(modelData.desc)
-                        source: "style.json"
+                        source: "settings.json"
                         Sw {
                             anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                             on: win.conf.quickHidden.indexOf(modelData.id) < 0
@@ -1291,7 +1291,7 @@ FloatingWindow {
                     desc: win.conf.fullscreenMode === "hide"
                         ? I18n.tr("Hide the visible Karuma surface while the active output is fullscreen. The reserve band stays stable when enabled below.")
                         : I18n.tr("Keep Karuma visible above fullscreen windows.")
-                    source: "style.json"
+                    source: "settings.json"
                     Seg {
                         anchors.left: parent.left; anchors.right: parent.right
                         options: [I18n.tr("Hide"), I18n.tr("Keep visible")]
@@ -1307,7 +1307,7 @@ FloatingWindow {
                     desc: win.conf.reserveSpace
                         ? I18n.tr("Reserve the Karuma band so tiled windows never sit underneath it.")
                         : I18n.tr("Overlay application geometry. Useful for fully floating or auto-managed desktop layouts.")
-                    source: "style.json"
+                    source: "settings.json"
                     Seg {
                         anchors.left: parent.left; anchors.right: parent.right
                         options: [I18n.tr("Reserve"), I18n.tr("Overlay")]
@@ -1348,7 +1348,7 @@ FloatingWindow {
                     desc: (win.conf.edge === "left" || win.conf.edge === "right")
                         ? I18n.tr("Vertical Rail renderer. Text and plugins stay upright; Karuma does not rotate a horizontal bar.")
                         : I18n.tr("Horizontal renderer on the selected edge.")
-                    source: "style.json"
+                    source: "settings.json"
                     Seg {
                         anchors.left: parent.left; anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
@@ -1367,7 +1367,7 @@ FloatingWindow {
                     divider: true; block: true
                     label: I18n.tr("Alignment")
                     desc: I18n.tr("Where a shortened bar sits along its edge.")
-                    source: "style.json"
+                    source: "settings.json"
                     Seg {
                         anchors.left: parent.left; anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
@@ -1382,7 +1382,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Length")
                     desc: I18n.tr("Percentage of the usable screen edge occupied by Karuma.")
-                    source: "style.json"; unit: "%"; value: String(win.conf.length)
+                    source: "settings.json"; unit: "%"; value: String(win.conf.length)
                     controlWidth: Math.min(240, Math.max(160, Math.round(parent.width * 0.34)))
                     Slid { anchors.fill: parent; from: 28; to: 100; value: win.conf.length; onModified: value => win.cfg.set("length", Math.round(value)) }
                 }
@@ -1392,7 +1392,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Lane spread")
                     desc: I18n.tr("0% packs the three lanes together using Island separation; 100% pushes them to the classic outer / centre / outer positions.")
-                    source: "style.json"; unit: "%"; value: String(Math.round(win.conf.laneSpread * 100))
+                    source: "settings.json"; unit: "%"; value: String(Math.round(win.conf.laneSpread * 100))
                     controlWidth: Math.min(240, Math.max(160, Math.round(parent.width * 0.34)))
                     Slid { anchors.fill: parent; from: 0; to: 1; value: win.conf.laneSpread; onModified: value => win.cfg.set("laneSpread", Math.round(value * 100) / 100) }
                 }
@@ -1402,7 +1402,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Rail width")
                     desc: I18n.tr("Thickness of the native Left/Right renderer. Stored even while Karuma is horizontal.")
-                    source: "style.json"; unit: "px"; value: String(win.conf.railWidth)
+                    source: "settings.json"; unit: "px"; value: String(win.conf.railWidth)
                     controlWidth: Math.min(240, Math.max(160, Math.round(parent.width * 0.34)))
                     Slid { anchors.fill: parent; from: 44; to: 128; value: win.conf.railWidth; onModified: value => win.cfg.set("railWidth", Math.round(value)) }
                 }
@@ -1528,7 +1528,7 @@ FloatingWindow {
                     anchors.left: parent.left; anchors.right: parent.right
                     label: I18n.tr("Text scale")
                     desc: I18n.tr("Changes Karuma type without changing the surface or icon geometry.")
-                    source: "style.json"; unit: "%"; value: String(Math.round(win.conf.textScale * 100))
+                    source: "settings.json"; unit: "%"; value: String(Math.round(win.conf.textScale * 100))
                     controlWidth: Math.min(240, Math.max(160, Math.round(parent.width * 0.34)))
                     Slid { anchors.fill: parent; from: 0.65; to: 1.8; value: win.conf.textScale; onModified: value => win.cfg.set("textScale", Math.round(value * 100) / 100) }
                 }
@@ -1537,7 +1537,7 @@ FloatingWindow {
                     divider: true
                     label: I18n.tr("Icon scale")
                     desc: I18n.tr("Scales seals, stamps and iconography independently of text.")
-                    source: "style.json"; unit: "%"; value: String(Math.round(win.conf.iconScale * 100))
+                    source: "settings.json"; unit: "%"; value: String(Math.round(win.conf.iconScale * 100))
                     controlWidth: Math.min(240, Math.max(160, Math.round(parent.width * 0.34)))
                     Slid { anchors.fill: parent; from: 0.65; to: 1.8; value: win.conf.iconScale; onModified: value => win.cfg.set("iconScale", Math.round(value * 100) / 100) }
                 }
@@ -1564,7 +1564,7 @@ FloatingWindow {
                         block: true
                         label: I18n.tr(modelData.label)
                         desc: I18n.tr(modelData.desc)
-                        source: "style.json"
+                        source: "settings.json"
                         Field {
                             anchors.left: parent.left; anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
@@ -1615,7 +1615,7 @@ FloatingWindow {
                         controlWidth: 58
                         label: I18n.tr(modelData.label)
                         desc: win.conf.floating ? I18n.tr(modelData.desc) : I18n.tr("Used while the bar floats.")
-                        source: "style.json"; unit: "px"
+                        source: "settings.json"; unit: "px"
                         value: String(win.conf.gap[modelData.key])
                         enabled: win.conf.floating
                         opacity: win.conf.floating ? 1 : 0.5
@@ -1638,7 +1638,7 @@ FloatingWindow {
                     controlWidth: 58
                     label: I18n.tr("Module gap")
                     desc: I18n.tr("Space between neighbouring modules inside a lane.")
-                    source: "style.json"; unit: "px"; value: String(win.conf.moduleGap)
+                    source: "settings.json"; unit: "px"; value: String(win.conf.moduleGap)
                     Step {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                         from: 0; to: 40; value: win.conf.moduleGap
@@ -1651,7 +1651,7 @@ FloatingWindow {
                     controlWidth: 58
                     label: I18n.tr("Island padding")
                     desc: I18n.tr("Paper breathing room around each populated lane in Islands mode.")
-                    source: "style.json"; unit: "px"; value: String(win.conf.islandPad)
+                    source: "settings.json"; unit: "px"; value: String(win.conf.islandPad)
                     Step {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                         from: 0; to: 28; value: win.conf.islandPad
@@ -1664,7 +1664,7 @@ FloatingWindow {
                     controlWidth: 58
                     label: I18n.tr("Island separation")
                     desc: I18n.tr("Gap between lanes when Lane spread is packed. Increasing spread progressively opens the layout toward the screen edges.")
-                    source: "style.json"; unit: "px"; value: String(win.conf.islandGap)
+                    source: "settings.json"; unit: "px"; value: String(win.conf.islandGap)
                     Step {
                         anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter
                         from: 0; to: 48; value: win.conf.islandGap

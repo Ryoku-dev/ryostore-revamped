@@ -9,69 +9,58 @@ import Quickshell.Io
 import Ryoku.Ui.Singletons
 import shell.services as Ryoku
 import "../reusables"
+import "../popouts"
 import "../singletons/widgetcontrols"
 import "../"
 
-PanelWindow {
+PopoutMenuWindow {
     id: dockAppMenuWindow
 
     screen: DockAppMenuController.screen
-
     WlrLayershell.namespace: "dockappmenu"
     WlrLayershell.layer: WlrLayer.Overlay
     focusable: false
-    exclusionMode: ExclusionMode.Ignore
-    color: "transparent"
 
-    onIsVisibleChanged: {
-        if (isVisible) {
-            closeAnim.stop();
-            openAnim.restart();
+    menuOpen: DockAppMenuController.isVisible
+    anchorX: DockAppMenuController.targetX
+    anchorY: DockAppMenuController.targetY
+    menuX: clampedX
+    menuY: clampedY
+    menuWidth: s(248)
+    menuHeight: contentCol.implicitHeight
+    closeDuration: 90
+
+    readonly property bool isVisible: DockAppMenuController.isVisible
+    readonly property real targetX: DockAppMenuController.targetX
+    readonly property real targetY: DockAppMenuController.targetY
+    readonly property string dockPosition: DockAppMenuController.dockPosition
+    property var windowsList: DockAppMenuController.windows
+    readonly property bool hasWindows: windowsList && windowsList.length > 0
+
+    onMenuOpenChanged: {
+        if (menuOpen) {
+            autoCloseTimer.interval = 2400;
+            autoCloseTimer.restart();
         } else {
-            openAnim.stop();
-            closeAnim.restart();
+            autoCloseTimer.stop();
         }
     }
 
-    Item {
-        id: maskTarget
-        x: dockAppMenuWindow.clampedX
-        y: dockAppMenuWindow.clampedY
-        width: dockAppMenuWindow.menuWidth
-        height: dockAppMenuWindow.menuHeight
+    Component.onCompleted: {
+        if (menuOpen) {
+            autoCloseTimer.interval = 2400;
+            autoCloseTimer.restart();
+        }
     }
-
-    mask: Region {
-        item: (dockAppMenuWindow.isVisible || menuContainer.animProgress > 0.001) ? maskTarget : null
-    }
-
-    anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true
-    }
-
-    function s(val) { return (typeof Scaler !== "undefined") ? Scaler.s(val) : val; }
-
-    property bool isVisible: DockAppMenuController.isVisible
-    property real targetX: DockAppMenuController.targetX
-    property real targetY: DockAppMenuController.targetY
-    property string dockPosition: DockAppMenuController.dockPosition
-    property var windowsList: []
-    readonly property bool hasWindows: windowsList && windowsList.length > 0
 
     Connections {
         target: DockAppMenuController
         function onMenuTriggered() {
             dockAppMenuWindow.windowsList = DockAppMenuController.windows;
-            closeAnim.stop();
-            openAnim.restart();
+            dockAppMenuWindow.restartOpenAnim();
+            autoCloseTimer.interval = 2400;
+            autoCloseTimer.restart();
         }
-    }
-
-    Connections {
-        target: DockAppMenuController
         function onWindowsChanged() {
             if (DockAppMenuController.isVisible) {
                 dockAppMenuWindow.windowsList = DockAppMenuController.windows;
@@ -86,17 +75,17 @@ PanelWindow {
         });
     }
 
-    property real cornerRadius: ThemeBackend.borderRadius !== undefined && ThemeBackend.borderRadius !== null
+    readonly property real cornerRadius: ThemeBackend.borderRadius !== undefined && ThemeBackend.borderRadius !== null
         ? ThemeBackend.borderRadius
         : s(12)
+    readonly property real boxRadius: Math.max(0, Math.min(cornerRadius, s(18.5)))
+    readonly property real itemRadius: Math.max(s(8), boxRadius - s(4))
+    readonly property real windowItemRadius: Math.max(s(7), boxRadius - s(4))
 
-    property real menuWidth: s(248)
-    property real menuHeight: contentCol.implicitHeight
-    property real menuOffset: s(16) + (dockSettings.floating ? s(8) : 0)
+    readonly property real menuOffset: s(16) + (dockSettings.floating ? s(8) : 0)
+    readonly property real dockButtonSize: DockAppMenuController.buttonSize > 0 ? DockAppMenuController.buttonSize : (dockSettings.elementSize ? s(dockSettings.elementSize) : s(44))
 
-    property real dockButtonSize: DockAppMenuController.buttonSize > 0 ? DockAppMenuController.buttonSize : (dockSettings.elementSize ? s(dockSettings.elementSize) : s(44))
-
-    property real computedTargetX: {
+    readonly property real computedTargetX: {
         let w = menuWidth;
         let halfBtn = dockButtonSize / 2;
         if (dockPosition === "left") {
@@ -108,7 +97,7 @@ PanelWindow {
         }
     }
 
-    property real computedTargetY: {
+    readonly property real computedTargetY: {
         let h = menuHeight;
         let halfBtn = dockButtonSize / 2;
         if (dockPosition === "top") {
@@ -120,346 +109,273 @@ PanelWindow {
         }
     }
 
-    property real edgeMargin: s(12)
+    readonly property real edgeMargin: s(12)
 
-    property real clampedX: {
+    readonly property real clampedX: {
         let maxX = dockAppMenuWindow.width - menuWidth - edgeMargin;
         let x = isNaN(computedTargetX) ? edgeMargin : computedTargetX;
         return Math.max(edgeMargin, Math.min(maxX, x));
     }
 
-    property real clampedY: {
+    readonly property real clampedY: {
         let maxY = dockAppMenuWindow.height - menuHeight - edgeMargin;
         let y = isNaN(computedTargetY) ? edgeMargin : computedTargetY;
         return Math.max(edgeMargin, Math.min(maxY, y));
     }
 
-    visible: isVisible || menuContainer.animProgress > 0.001
+    HoverHandler {
+        id: menuHover
+        onHoveredChanged: {
+            if (hovered) {
+                autoCloseTimer.stop();
+            } else if (dockAppMenuWindow.isVisible) {
+                autoCloseTimer.interval = 800;
+                autoCloseTimer.restart();
+            }
+        }
+    }
 
+    Timer {
+        id: autoCloseTimer
+        interval: 2400
+        repeat: false
+        onTriggered: {
+            if (!menuHover.hovered) DockAppMenuController.hide();
+        }
+    }
 
-    Item {
-        id: rootContainer
-        anchors.fill: parent
+    ColumnLayout {
+        id: contentCol
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        spacing: dockAppMenuWindow.s(4)
 
-        Item {
-            id: menuContainer
+        HyperionShape.StyleRect {
+            Layout.fillWidth: true
+            Layout.preferredHeight: dockAppMenuWindow.s(32) + dockAppMenuWindow.s(8)
+            color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+            radius: dockAppMenuWindow.boxRadius
+            clipContent: true
 
-            property real animProgress: 0.0
-
-            NumberAnimation {
-                id: openAnim
-                target: menuContainer
-                property: "animProgress"
-                from: menuContainer.animProgress > 0.8 ? 0.2 : 0.0
-                to: 1.0
-                duration: 150
-                easing.type: Easing.OutBack
-                easing.overshoot: 1.05
+            WallpaperBlur {
+                z: -1
+                anchors.fill: parent
+                radius: parent.radius
             }
 
-            NumberAnimation {
-                id: closeAnim
-                target: menuContainer
-                property: "animProgress"
-                to: 0.0
-                duration: 90
-                easing.type: Easing.InCubic
-                onFinished: {
-                    if (!dockAppMenuWindow.isVisible) {
-                        menuContainer.animProgress = 0.0;
-                    }
-                }
-            }
+            Item {
+                anchors.fill: parent
+                anchors.margins: dockAppMenuWindow.s(4)
 
-            HoverHandler {
-                id: menuHover
-                onHoveredChanged: {
-                    if (hovered) {
-                        autoCloseTimer.stop();
-                    } else if (dockAppMenuWindow.isVisible) {
-                        autoCloseTimer.interval = 800;
-                        autoCloseTimer.restart();
-                    }
-                }
-            }
-
-            Timer {
-                id: autoCloseTimer
-                interval: 2400
-                repeat: false
-                onTriggered: {
-                    if (!menuHover.hovered) DockAppMenuController.hide();
-                }
-            }
-
-            Connections {
-                target: dockAppMenuWindow
-                function onIsVisibleChanged() {
-                    if (dockAppMenuWindow.isVisible) {
-                        autoCloseTimer.interval = 2400;
-                        autoCloseTimer.restart();
-                    } else {
-                        autoCloseTimer.stop();
-                    }
-                }
-            }
-
-            Connections {
-                target: DockAppMenuController
-                function onMenuTriggered() {
-                    autoCloseTimer.interval = 2400;
-                    autoCloseTimer.restart();
-                }
-            }
-
-            x: dockAppMenuWindow.clampedX
-            y: dockAppMenuWindow.clampedY
-            width: dockAppMenuWindow.menuWidth
-            height: dockAppMenuWindow.menuHeight
-
-            opacity: Math.max(0.0, Math.min(1.0, animProgress * 2.5))
-
-            transform: Scale {
-                origin.x: dockAppMenuWindow.targetX - dockAppMenuWindow.clampedX
-                origin.y: dockAppMenuWindow.targetY - dockAppMenuWindow.clampedY
-                xScale: Math.max(0.0, menuContainer.animProgress)
-                yScale: Math.max(0.0, menuContainer.animProgress)
-            }
-
-            ColumnLayout {
-                id: contentCol
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.top: parent.top
-                spacing: dockAppMenuWindow.s(4)
-
-                HyperionShape.StyleRect {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: dockAppMenuWindow.s(32) + dockAppMenuWindow.s(8)
-                    color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-                    radius: dockAppMenuWindow.cornerRadius
-                    clipContent: true
-
-                    WallpaperBlur {
-                        z: -1
-                        anchors.fill: parent
-                        radius: parent.radius
-                    }
-
-                    Item {
-                        anchors.fill: parent
-                        anchors.margins: dockAppMenuWindow.s(4)
-
-                        ClickButton {
-                            anchors.fill: parent
-                            cornerRadius: dockAppMenuWindow.s(8)
-                            contentAlignment: Qt.AlignLeft
-                            horizontalPadding: dockAppMenuWindow.s(40)
-                            textFontSize: dockAppMenuWindow.s(12)
-                            buttonText: DockAppMenuController.appName || DockAppMenuController.desktopId
-                            accentColor: ThemeBackend.surface0
-                            bgOpacity: ThemeBackend.elementOpacity
-                            textColor: ThemeBackend.text
-                            onClicked: {
-                                if (dockAppMenuWindow.hasWindows) {
-                                    const win = dockAppMenuWindow.windowsList[0];
-                                    if (win && win.id !== undefined) Wm.focusWindow(win.id);
-                                } else if (DockAppMenuController.desktopId) {
-                                    Ryoku.Dock.activate(DockAppMenuController.desktopId);
-                                }
-                                DockAppMenuController.hide();
-                            }
+                ClickButton {
+                    anchors.fill: parent
+                    cornerRadius: dockAppMenuWindow.itemRadius
+                    contentAlignment: Qt.AlignLeft
+                    horizontalPadding: dockAppMenuWindow.s(40)
+                    textFontSize: dockAppMenuWindow.s(12)
+                    buttonText: DockAppMenuController.appName || DockAppMenuController.desktopId
+                    accentColor: ThemeBackend.surface0
+                    bgOpacity: ThemeBackend.elementOpacity
+                    textColor: ThemeBackend.text
+                    onClicked: {
+                        if (dockAppMenuWindow.hasWindows) {
+                            const win = dockAppMenuWindow.windowsList[0];
+                            if (win && win.id !== undefined) Wm.focusWindow(win.id);
+                        } else if (DockAppMenuController.desktopId) {
+                            Ryoku.Dock.activate(DockAppMenuController.desktopId);
                         }
-
-                        Image {
-                            anchors.left: parent.left
-                            anchors.leftMargin: dockAppMenuWindow.s(10)
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: dockAppMenuWindow.s(20)
-                            height: dockAppMenuWindow.s(20)
-                            source: DockAppMenuController.appIcon ? Ryoku.Icons.path(DockAppMenuController.appIcon, true) : ""
-                            sourceSize.width: width
-                            sourceSize.height: height
-                            fillMode: Image.PreserveAspectFit
-                            visible: status === Image.Ready
-                        }
-
-                        HyperionShape.StyleRect {
-                            visible: dockAppMenuWindow.hasWindows
-                            anchors.right: parent.right
-                            anchors.rightMargin: dockAppMenuWindow.s(8)
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: Math.max(height, badgeText.implicitWidth + dockAppMenuWindow.s(10))
-                            height: dockAppMenuWindow.s(18)
-                            radius: height / 2
-                            color: Qt.alpha(ThemeBackend.base, 0.6)
-
-                            Text {
-                                id: badgeText
-                                anchors.centerIn: parent
-                                text: String(dockAppMenuWindow.windowsList ? dockAppMenuWindow.windowsList.length : 0)
-                                color: ThemeBackend.subtext0
-                                font.pixelSize: dockAppMenuWindow.s(10)
-                                font.weight: Font.Bold
-                            }
-                        }
+                        DockAppMenuController.hide();
                     }
+                }
+
+                Image {
+                    anchors.left: parent.left
+                    anchors.leftMargin: dockAppMenuWindow.s(10)
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: dockAppMenuWindow.s(20)
+                    height: dockAppMenuWindow.s(20)
+                    source: DockAppMenuController.appIcon ? Ryoku.Icons.path(DockAppMenuController.appIcon, true) : ""
+                    sourceSize.width: width
+                    sourceSize.height: height
+                    fillMode: Image.PreserveAspectFit
+                    visible: status === Image.Ready && !AppMatcher.iconMissing(source)
                 }
 
                 HyperionShape.StyleRect {
                     visible: dockAppMenuWindow.hasWindows
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: windowsCol.implicitHeight + dockAppMenuWindow.s(8)
-                    color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-                    radius: dockAppMenuWindow.cornerRadius
-                    clipContent: true
+                    anchors.right: parent.right
+                    anchors.rightMargin: dockAppMenuWindow.s(8)
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: Math.max(height, badgeText.implicitWidth + dockAppMenuWindow.s(10))
+                    height: dockAppMenuWindow.s(18)
+                    radius: height / 2
+                    color: Qt.alpha(ThemeBackend.base, 0.6)
 
-                    WallpaperBlur {
-                        z: -1
-                        anchors.fill: parent
-                        radius: parent.radius
+                    Text {
+                        id: badgeText
+                        anchors.centerIn: parent
+                        text: String(dockAppMenuWindow.windowsList ? dockAppMenuWindow.windowsList.length : 0)
+                        color: ThemeBackend.subtext0
+                        font.pixelSize: dockAppMenuWindow.s(10)
+                        font.weight: Font.Bold
                     }
+                }
+            }
+        }
 
-                    ColumnLayout {
-                        id: windowsCol
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.verticalCenter: parent.verticalCenter
-                        anchors.margins: dockAppMenuWindow.s(4)
-                        spacing: dockAppMenuWindow.s(2)
+        HyperionShape.StyleRect {
+            visible: dockAppMenuWindow.hasWindows
+            Layout.fillWidth: true
+            Layout.preferredHeight: windowsCol.implicitHeight + dockAppMenuWindow.s(8)
+            color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+            radius: dockAppMenuWindow.boxRadius
+            clipContent: true
 
-                        Repeater {
-                            model: dockAppMenuWindow.windowsList
+            WallpaperBlur {
+                z: -1
+                anchors.fill: parent
+                radius: parent.radius
+            }
 
-                            delegate: RowLayout {
-                                id: windowRow
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: dockAppMenuWindow.s(30)
-                                spacing: 0
+            ColumnLayout {
+                id: windowsCol
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.margins: dockAppMenuWindow.s(4)
+                spacing: dockAppMenuWindow.s(2)
 
-                                HoverHandler { id: rowHover }
+                Repeater {
+                    model: dockAppMenuWindow.windowsList
 
-                                ClickButton {
-                                    Layout.fillWidth: true
-                                    Layout.fillHeight: true
-                                    cornerRadius: dockAppMenuWindow.s(7)
-                                    contentAlignment: Qt.AlignLeft
-                                    horizontalPadding: dockAppMenuWindow.s(8)
-                                    buttonIcon: "󰖲"
-                                    iconFontSize: dockAppMenuWindow.s(13)
-                                    textFontSize: dockAppMenuWindow.s(11)
-                                    buttonText: {
-                                        let t = modelData.title || I18n.t("guide.dock.window_menu.untitled", "Untitled");
-                                        let ws = (modelData.workspaceLabel !== undefined && modelData.workspaceLabel !== "") ? (" [" + modelData.workspaceLabel + "]") : "";
-                                        return t + ws;
-                                    }
-                                    accentColor: modelData.focused ? ThemeBackend.mauve : ThemeBackend.surface0
-                                    bgOpacity: ThemeBackend.elementOpacity
-                                    textColor: modelData.focused ? ThemeBackend.crust : ThemeBackend.text
-                                    onClicked: {
-                                        if (modelData && modelData.id !== undefined) {
-                                            Wm.focusWindow(modelData.id);
-                                        }
-                                        DockAppMenuController.hide();
-                                    }
+                    delegate: RowLayout {
+                        id: windowRow
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: dockAppMenuWindow.s(30)
+                        spacing: 0
+
+                        HoverHandler { id: rowHover }
+
+                        ClickButton {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            cornerRadius: dockAppMenuWindow.windowItemRadius
+                            contentAlignment: Qt.AlignLeft
+                            horizontalPadding: dockAppMenuWindow.s(8)
+                            buttonIcon: "󰖲"
+                            iconFontSize: dockAppMenuWindow.s(13)
+                            textFontSize: dockAppMenuWindow.s(11)
+                            buttonText: {
+                                let t = modelData.title || I18n.t("guide.dock.window_menu.untitled", "Untitled");
+                                let ws = (modelData.workspaceLabel !== undefined && modelData.workspaceLabel !== "") ? (" [" + modelData.workspaceLabel + "]") : "";
+                                return t + ws;
+                            }
+                            accentColor: modelData.focused ? ThemeBackend.mauve : ThemeBackend.surface0
+                            bgOpacity: ThemeBackend.elementOpacity
+                            textColor: modelData.focused ? ThemeBackend.crust : ThemeBackend.text
+                            onClicked: {
+                                if (modelData && modelData.id !== undefined) {
+                                    Wm.focusWindow(modelData.id);
                                 }
+                                DockAppMenuController.hide();
+                            }
+                        }
 
-                                Item {
-                                    Layout.preferredWidth: rowHover.hovered ? dockAppMenuWindow.s(30) + dockAppMenuWindow.s(2) : 0
-                                    Layout.fillHeight: true
-                                    clip: true
-                                    Behavior on Layout.preferredWidth {
-                                        NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
-                                    }
+                        Item {
+                            Layout.preferredWidth: rowHover.hovered ? dockAppMenuWindow.s(30) + dockAppMenuWindow.s(2) : 0
+                            Layout.fillHeight: true
+                            clip: true
+                            Behavior on Layout.preferredWidth {
+                                NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
+                            }
 
-                                    CloseButton {
-                                        x: parent.width - width
-                                        width: dockAppMenuWindow.s(30)
-                                        height: dockAppMenuWindow.s(30)
-                                        size: dockAppMenuWindow.s(30)
-                                        cornerRadius: dockAppMenuWindow.s(7)
-                                        accentColor: ThemeBackend.surface0
-                                        bgOpacity: ThemeBackend.elementOpacity
-                                        textColor: ThemeBackend.red
-                                        iconFontSize: dockAppMenuWindow.s(13)
-                                        opacity: rowHover.hovered ? 1.0 : 0.0
-                                        Behavior on opacity {
-                                            NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
-                                        }
-                                        onClicked: {
-                                            if (modelData && modelData.id !== undefined) {
-                                                Wm.closeWindow(modelData.id);
-                                            }
-                                            DockAppMenuController.hide();
-                                        }
+                            CloseButton {
+                                x: parent.width - width
+                                width: dockAppMenuWindow.s(30)
+                                height: dockAppMenuWindow.s(30)
+                                size: dockAppMenuWindow.s(30)
+                                cornerRadius: dockAppMenuWindow.windowItemRadius
+                                accentColor: ThemeBackend.surface0
+                                bgOpacity: ThemeBackend.elementOpacity
+                                textColor: ThemeBackend.red
+                                iconFontSize: dockAppMenuWindow.s(13)
+                                opacity: rowHover.hovered ? 1.0 : 0.0
+                                Behavior on opacity {
+                                    NumberAnimation { duration: 250; easing.type: Easing.OutCubic }
+                                }
+                                onClicked: {
+                                    if (modelData && modelData.id !== undefined) {
+                                        Wm.closeWindow(modelData.id);
                                     }
+                                    DockAppMenuController.hide();
                                 }
                             }
                         }
                     }
                 }
+            }
+        }
 
-                HyperionShape.StyleRect {
+        HyperionShape.StyleRect {
+            Layout.fillWidth: true
+            Layout.preferredHeight: actionsCol.implicitHeight + dockAppMenuWindow.s(8)
+            color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
+            radius: dockAppMenuWindow.boxRadius
+            clipContent: true
+
+            WallpaperBlur {
+                z: -1
+                anchors.fill: parent
+                radius: parent.radius
+            }
+
+            ColumnLayout {
+                id: actionsCol
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.margins: dockAppMenuWindow.s(4)
+                spacing: dockAppMenuWindow.s(2)
+
+                ClickButton {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: actionsCol.implicitHeight + dockAppMenuWindow.s(8)
-                    color: Qt.alpha(ThemeBackend.base, ThemeBackend.elementOpacity)
-                    radius: dockAppMenuWindow.cornerRadius
-                    clipContent: true
-
-                    WallpaperBlur {
-                        z: -1
-                        anchors.fill: parent
-                        radius: parent.radius
+                    Layout.preferredHeight: dockAppMenuWindow.s(29)
+                    cornerRadius: dockAppMenuWindow.itemRadius
+                    contentAlignment: Qt.AlignLeft
+                    horizontalPadding: dockAppMenuWindow.s(8)
+                    buttonIcon: "󰐕"
+                    iconFontSize: dockAppMenuWindow.s(14)
+                    textFontSize: dockAppMenuWindow.s(11)
+                    buttonText: I18n.t("guide.dock.window_menu.new_window", "New window")
+                    accentColor: ThemeBackend.surface0
+                    bgOpacity: ThemeBackend.elementOpacity
+                    textColor: ThemeBackend.text
+                    onClicked: {
+                        const desktopId = DockAppMenuController.desktopId;
+                        const entry = desktopId ? Ryoku.Dock.entryFor(desktopId) : null;
+                        if (entry) Ryoku.AppLaunch.run(entry, null);
+                        else if (desktopId) Ryoku.Dock.activate(desktopId);
+                        DockAppMenuController.hide();
                     }
+                }
 
-                    ColumnLayout {
-                        id: actionsCol
-                        anchors.left: parent.left
-                        anchors.right: parent.right
-                        anchors.verticalCenter: parent.verticalCenter
-                        anchors.margins: dockAppMenuWindow.s(4)
-                        spacing: dockAppMenuWindow.s(2)
-
-                        ClickButton {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: dockAppMenuWindow.s(29)
-                            cornerRadius: dockAppMenuWindow.s(8)
-                            contentAlignment: Qt.AlignLeft
-                            horizontalPadding: dockAppMenuWindow.s(8)
-                            buttonIcon: "󰐕"
-                            iconFontSize: dockAppMenuWindow.s(14)
-                            textFontSize: dockAppMenuWindow.s(11)
-                            buttonText: I18n.t("guide.dock.window_menu.new_window", "New window")
-                            accentColor: ThemeBackend.surface0
-                            bgOpacity: ThemeBackend.elementOpacity
-                            textColor: ThemeBackend.text
-                            onClicked: {
-                                const desktopId = DockAppMenuController.desktopId;
-                                const entry = desktopId ? Ryoku.Dock.entryFor(desktopId) : null;
-                                if (entry) Ryoku.AppLaunch.run(entry, null);
-                                else if (desktopId) Ryoku.Dock.activate(desktopId);
-                                DockAppMenuController.hide();
-                            }
-                        }
-
-                        ClickButton {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: dockAppMenuWindow.s(29)
-                            cornerRadius: dockAppMenuWindow.s(8)
-                            contentAlignment: Qt.AlignLeft
-                            horizontalPadding: dockAppMenuWindow.s(8)
-                            buttonIcon: DockAppMenuController.isPinned ? "󰤰" : "󰤱"
-                            iconFontSize: dockAppMenuWindow.s(14)
-                            textFontSize: dockAppMenuWindow.s(11)
-                            buttonText: DockAppMenuController.isPinned ? I18n.t("guide.dock.window_menu.unpin", "Unpin from dock") : I18n.t("guide.dock.window_menu.pin", "Pin to dock")
-                            accentColor: ThemeBackend.surface0
-                            bgOpacity: ThemeBackend.elementOpacity
-                            textColor: ThemeBackend.text
-                            onClicked: {
-                                Ryoku.Dock.togglePin(DockAppMenuController.desktopId);
-                                DockAppMenuController.hide();
-                            }
-                        }
+                ClickButton {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: dockAppMenuWindow.s(29)
+                    cornerRadius: dockAppMenuWindow.itemRadius
+                    contentAlignment: Qt.AlignLeft
+                    horizontalPadding: dockAppMenuWindow.s(8)
+                    buttonIcon: DockAppMenuController.isPinned ? "󰤰" : "󰤱"
+                    iconFontSize: dockAppMenuWindow.s(14)
+                    textFontSize: dockAppMenuWindow.s(11)
+                    buttonText: DockAppMenuController.isPinned ? I18n.t("guide.dock.window_menu.unpin", "Unpin from dock") : I18n.t("guide.dock.window_menu.pin", "Pin to dock")
+                    accentColor: ThemeBackend.surface0
+                    bgOpacity: ThemeBackend.elementOpacity
+                    textColor: ThemeBackend.text
+                    onClicked: {
+                        Ryoku.Dock.togglePin(DockAppMenuController.desktopId);
+                        DockAppMenuController.hide();
                     }
                 }
             }

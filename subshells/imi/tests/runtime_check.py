@@ -42,7 +42,7 @@ def main():
             env["IMI_ITEM_ROOT"]=str(item)
             env["IMI_CORE_ROOT"]=str(args.ryoku_root.resolve())
             qml=case/"shell.qml"
-            creates="\n".join('create("'+str(item/"qml"/("Scene.qml" if name=="full" else "dock/Main.qml" if name.startswith("dock") else "bar/Main.qml"))+'", "'+name+'");' for name in MODES[mode])
+            creates="\n".join('create("'+str(item/"qml"/("Scene.qml" if name=="full" else "components/dock/ii/Main.qml" if name.startswith("dock") else "components/bar/imi/Main.qml"))+'", "'+name+'");' for name in MODES[mode])
             source=Path(__file__).with_name("runtime.qml").read_text().replace('// CREATE_ENTRIES',creates).replace('import "../qml/shared" as Lifecycle','import "file://'+str(item/'qml/shared')+'" as Lifecycle').replace('import "../qml" as Imi','import "file://'+str(item/'qml')+'" as Imi').replace('import "../qml/dock" as Design','import "file://'+str(item/'qml/dock')+'" as Design').replace('import "../qml/shared/services" as Services','import "file://'+str(item/'qml/shared/services')+'" as Services')
             if mode == "core-settings":
                 source=Path(__file__).with_name("platform-settings.qml").read_text()

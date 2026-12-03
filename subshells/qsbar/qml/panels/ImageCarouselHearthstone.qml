@@ -218,7 +218,9 @@ PanelWindow {
         var path = filtered[selFilt].filePath; if (!path) return
         if (isThemeMode) {
             var name = Model.nameForPath(path)
-            applyThemeProc.command = ["env", "RYOKU_PATH=" + root.omarchyInstallRoot, "true", name]
+            // The rows are Ryoku's installed colour schemes (folder name = scheme id); Ryoku applies
+            // the picked one. QSBar has no theme presets of its own beyond qsbar-default.
+            applyThemeProc.command = ["ryoku-shell", "theme", name]
             applyThemeProc.running = false; applyThemeProc.running = true
         } else {
             applyBgProc.command = ["ryogami", "wallpaper", "set", path]

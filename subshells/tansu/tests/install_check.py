@@ -31,8 +31,6 @@ def main():
     notes = []
     build(catalogue, ["subshells/tansu"], check=False, notes=notes)
     (base / "build-notes.json").write_text(json.dumps(notes, indent=2))
-    registry_path = catalogue / "subshells/registry.json"
-    registry = json.loads(registry_path.read_text())
     home = base / "home"
     home.mkdir()
     runtime = base / "run"
@@ -53,12 +51,6 @@ def main():
         if success and result.returncode: raise RuntimeError(result.stdout + result.stderr)
         return result
 
-    paused = run("install", "subshells", "tansu", success=False)
-    assert paused.returncode and "paused" in (paused.stdout + paused.stderr).lower()
-    # Only the disposable mirror is unpaused; the authored item stays paused.
-    registry["subshells"][0]["downloadPaused"] = False
-    registry["subshells"][0].pop("downloadPauseReason", None)
-    registry_path.write_text(json.dumps(registry))
     run("install", "subshells", "tansu")
     config = home / ".config/ryoku"
     config.mkdir(parents=True, exist_ok=True)
@@ -98,7 +90,7 @@ def main():
     assert state["dock"]["design"] == "ryoku" and launch["variant"] == ""
     assert state["unrelated"] == 42 and launch["hiddenApps"] == ["preserved.desktop"]
     assert not unpacked.exists()
-    (base / "result.json").write_text(json.dumps({"pausedInstallRejected":True,"inactiveStaysPacked":True,
+    (base / "result.json").write_text(json.dumps({"inactiveStaysPacked":True,
         "launcherOnlyPrepared":True,"barKeepsPlatformNotifications":True,"fullPresetApplied":True,
         "dockPreserved":True,"mixedBarKeepsPhoneOwnership":True,"removalPreservesUnrelatedSettings":True,
         "providerDetection":"RYOKU_WM=hyprland in private environment; no live WM calls",

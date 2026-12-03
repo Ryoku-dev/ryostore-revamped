@@ -59,7 +59,7 @@ def main():
             case = Path(env["HOME"]).parent.resolve()
             config = Path(env["XDG_CONFIG_HOME"]) / "ryoku"
             (config / "subshells/tansu").mkdir(parents=True)
-            (config / "subshells/tansu/config.json").write_text(json.dumps({"bar.scale": 0.9, "panel.peek": 100,
+            (config / "subshells/tansu/settings.json").write_text(json.dumps({"bar.scale": 0.9, "panel.peek": 100,
                 "bar.compactWindow": True, "panel.hotEdge": False, "settings.page": "bar"}))
             theme = {"design": args.design, "colours": "wallpaper", "contrast": "standard", "tint": "off"}
             (config / "shell.json").write_text(json.dumps({"barStyle": "tansu" if mode != "launcher" else "orpheus",
@@ -76,9 +76,10 @@ def main():
             (cache / "ryogami/wallpaper").mkdir(parents=True)
             wallpapers = [wallpaper, *list(wallpaper.parent.glob("*.jpg"))[:9]]
             (cache / "ryogami/wallpaper/index.json").write_text(json.dumps({str(i): {"path":str(path), "name":path.stem, "type":"static", "thumb":str(path), "thumb_sm":str(path)} for i, path in enumerate(dict.fromkeys(wallpapers))}))
-            source = Path(__file__).with_name("capture.qml").read_text().replace('import "../qml/shared/services" as Services', 'import "file://' + str(item / "qml/shared/services") + '" as Services')
+            source = Path(__file__).with_name("capture.qml").read_text().replace('import "../qml/services" as Services', 'import "file://' + str(item / "qml/services") + '" as Services')
             entries = ["extras", "bar", "launcher"] if mode == "subshell" else [mode]
-            source = source.replace("// CREATE_ENTRIES", "\n".join('create(' + json.dumps(str(item / "qml" / ("Scene.qml" if name == "extras" else name + "/Main.qml"))) + ', ' + json.dumps(name) + ');' for name in entries))
+            paths = {"extras": "Scene.qml", "bar": "components/bar/tansu/Main.qml", "launcher": "components/launcher/tansu-phone/Main.qml"}
+            source = source.replace("// CREATE_ENTRIES", "\n".join('create(' + json.dumps(str(item / "qml" / paths[name])) + ', ' + json.dumps(name) + ');' for name in entries))
             qml = case / "shell.qml"
             qml.write_text(source)
             log = case / "qs.log"

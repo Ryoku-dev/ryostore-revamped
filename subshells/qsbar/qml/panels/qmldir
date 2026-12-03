@@ -26,3 +26,4 @@ TrayPanel TrayPanel.qml
 VolumePanel VolumePanel.qml
 WorkspacePanel WorkspacePanel.qml
 PluginPanel PluginPanel.qml
+PickerRoot PickerRoot.qml

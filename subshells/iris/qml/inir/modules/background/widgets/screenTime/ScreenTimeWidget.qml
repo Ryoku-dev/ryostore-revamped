@@ -25,7 +25,7 @@ AbstractBackgroundWidget {
     Loader {
         id: instrumentBody
         anchors.fill: parent
-        active: !root.irisFaced
+        active: root.materialShown
         sourceComponent: ScreenTimeInstrument { widget: root }
     }
 }

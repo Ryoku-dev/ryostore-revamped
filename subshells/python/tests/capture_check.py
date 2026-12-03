@@ -60,7 +60,8 @@ def main():
             desktop.run(["gsettings", "set", "org.gnome.desktop.interface", "icon-theme", "Papirus-Dark"], env=env)
             qml = case / "shell.qml"
             names = ["full","bar","dock","launcher"] if mode == "subshell" else [mode]
-            creates = "\n".join(f'create("{item}/qml/{"Scene.qml" if name == "full" else name + "/Main.qml"}", "{name}");' for name in names)
+            entries = {"full": "Scene.qml", "bar": "components/bar/python/Main.qml", "dock": "components/dock/python/Main.qml", "launcher": "components/launcher/python/Main.qml"}
+            creates = "\n".join(f'create("{item}/qml/{entries[name]}", "{name}");' for name in names)
             source = Path(__file__).with_name("capture.qml").read_text().replace('import "../qml" as Python', f'import "file://{item / "qml"}" as Python').replace("// CREATE_ENTRIES", creates)
             qml.write_text(source)
             log = case / "qs.log"

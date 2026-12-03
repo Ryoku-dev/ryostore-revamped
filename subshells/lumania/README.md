@@ -1,5 +1,7 @@
 # Lumania
 
+Based on Lumania Shell by rover (https://github.com/rover-001/lumania-shell).
+
 A thin frame around the screen with seven notches hung on it, ported from
 [Lumania Shell](https://github.com/rover-001/lumania-shell) by rover.
 
@@ -37,11 +39,32 @@ wallpaper, the theme, network and power.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the frame and its notches. `components/`, `island/`, `power/`, `tray/`, `workspaces/`, `control/`, `wallpaper/`, `search/` and `settings/` each implement one frame feature. `GlobalState.qml` preserves frame geometry settings. The unused preview-only dock prototype was removed: it had no runtime host and referenced configuration fields the frame did not supply.
+`qml/components/bar/lumania/Main.qml` owns the frame and the notches that belong to it: island, tray, workspaces, control centre, search and settings. `components/` (FrameCorner, FluidSpring), `island/`, `power/`, `tray/`, `workspaces/`, `control/`, `wallpaper/`, `search/` and `settings/` each implement one frame feature; `shared/FrameScreen.qml` holds the per-output facts the frame and both selectable notches read from the `Wm` facade. `GlobalState.qml` preserves frame geometry settings. The unused preview-only dock prototype was removed: it had no runtime host and referenced configuration fields the frame did not supply.
 
-Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
-selected launcher through `ShellState`; this item never creates a sibling dock
-or launcher as a side effect. There is no full-desktop preset or extra Scene.
+Each part is selectable on its own:
+
+| Kind | Id | Entry |
+|---|---|---|
+| bar | `lumania` | `qml/components/bar/lumania/Main.qml` |
+| powerMenu | `lumania-power` (Lumania Power Notch) | `qml/components/powerMenu/lumania-power/Main.qml` |
+| wallpaperPicker | `lumania-wallpapers` (Lumania Filmstrip) | `qml/components/wallpaperPicker/lumania-wallpapers/Main.qml` |
+| preset | `lumania-default` | `data/presets/lumania-default.json` |
+
+Desktop > Subshells > Lumania applies `lumania-default`: the frame, the power
+notch and the filmstrip together, which is the upstream desktop. Selecting only
+the bar changes only `barStyle`; the frame then has no power notch or filmstrip,
+and Ryoku's power menu and wallpaper picker answer their routes.
+
+The power notch and the filmstrip each hang from every output while they are
+selected, in their upstream place and with the frame's settings, whichever bar
+is active. They tuck under the edge while windows are open and lift on hover.
+`ryoku-shell power` raises the power notch on the focused output and gives it
+the keyboard until an action runs or Escape closes it. Super+W opens the
+filmstrip pinned; a pick goes to Ryogami.
+
+Launcher buttons request Ryoku's selected launcher through `ShellState`; this
+item never creates a sibling dock or launcher as a side effect. There is no
+extra Scene.
 
 Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
 `shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
@@ -75,11 +98,11 @@ native crops and capture JSON with the wallpaper hash, palette command, state,
 layer snapshots and artifact/log paths. No compositing or retouching is used;
 WebP encoding is lossless. The private bus intentionally has no system services:
 network/Bluetooth/audio can be unavailable, and those pictures do not certify
-hardware integration. Downloads remain paused for fresh resource measurements
-and owner testing. Existing measurements have not been relabelled.
+hardware integration. Downloads are open: the item was measured at its current
+version in the Hyperion lab on 2026-12-01 (`measurements/lumania.json`).
 
 The packed-install check uses the real Store backend with a generated catalogue
-only in scratch. It verifies paused downloads are rejected, inactive source stays
+only in scratch. It verifies inactive source stays
 packed, selected components preserve other choices, payload hashes match, and
 removal preserves unrelated settings:
 
@@ -95,7 +118,9 @@ The dated result and limitations are recorded in
 
 rover / rover-001, lumania-shell (MIT), with the original Store contribution by dodo986.
 
-This item now shares the `subshells/` catalogue with full presets. Its
-`componentsOnly` declaration keeps the bar and any real launcher independently
-selectable. Capture ledgers retain the paths, hashes and timestamps from the
-original native runs before the folder move; the images were not recaptured.
+This item shares the `subshells/` catalogue with full presets: its frame, power
+notch and filmstrip are each selectable, and `lumania-default` applies them
+together. Capture ledgers retain the paths, hashes and timestamps from the
+original native runs before the folder move; the images were not recaptured,
+so the frame captures still show the power notch and filmstrip drawn by the
+frame itself.

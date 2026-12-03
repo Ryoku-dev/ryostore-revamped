@@ -5,6 +5,7 @@ import "../../.."
 import "../../../shared/services"
 import "../../../shared/common"
 import Quickshell
+import shell.services as ShellServices
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 
@@ -125,7 +126,7 @@ QtObject {
                 : [Directories.recordScriptPath, "--fullscreen"]);
             return;
         case "recordPause":
-            Quickshell.execDetached([Directories.recordScriptPath, "--pause"]);
+            ShellServices.Recorder.togglePause();
             return;
         case "liveDraw":
             LiveDraw.toggle();
@@ -140,7 +141,7 @@ QtObject {
             Quickshell.execDetached(["wpctl", "set-mute", "@DEFAULT_SOURCE@", "toggle"]);
             return;
         case "darkMode":
-            HyprlandData.dispatch(`exec ${Directories.wallpaperSwitchScriptPath} --mode ${Appearance.m3colors.darkmode ? "light" : "dark"} --noswitch`);
+            MaterialThemeLoader.toggleDarkMode();
             return;
         case "performance":
             if (PowerProfiles.hasPerformanceProfile) {

@@ -436,10 +436,11 @@ Singleton {
 
     // ═══════════════════════════ PRIVACY + SCREEN RECORDING ══════════════════
     // Ryoku owns recording: the shell's Recorder service tracks the active
-    // session, so the island mirrors it instead of pgrep-ing recorders.
+    // session, so the island mirrors it (state and elapsed time, pauses left
+    // out) instead of pgrep-ing recorders or counting seconds itself.
     property bool micInUse: false
     property bool camInUse: false
-    property int recordSeconds: 0
+    readonly property int recordSeconds: Shell.Recorder.elapsedSec
     readonly property bool recording: Shell.Recorder.anyActive
     Process {
         id: privacyProc
@@ -458,14 +459,12 @@ Singleton {
         }
     }
     Timer { interval: 3000; repeat: true; triggeredOnStart: true; running: root.active && (Config.s.showPrivacy); onTriggered: privacyProc.running = true }
-    Timer { interval: 1000; repeat: true; running: root.active && (root.recording); onTriggered: root.recordSeconds++ }
     Connections {
         target: Shell.Recorder
         function onAnyActiveChanged() {
-            if (Shell.Recorder.anyActive) {
-                root.recordSeconds = 0;
+            if (Shell.Recorder.anyActive)
                 root.flash("osd", "radio_button_checked", "Screen Recording", -1, Theme.red, 2000);
-            } else root.flash("osd", "stop_circle", "Recording Saved", -1, null, 2000);
+            else root.flash("osd", "stop_circle", "Recording Saved", -1, null, 2000);
         }
     }
     function stopRecording() { Shell.Recorder.stop(); }

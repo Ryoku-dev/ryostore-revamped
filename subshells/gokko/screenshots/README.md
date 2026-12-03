@@ -1,7 +1,9 @@
 # Gokko 0.4.1 native images
 
-All 12 images show current native UI with Lithic, Ryoku colours, standard
-contrast, tint off and dark mode. Other appearances are verified by the live
+These images were captured from Gokko 0.4.1, before 0.5.0 re-adopted MacShell's
+own files; they are historical until 0.5.0 is captured. All 12 showed the native
+UI of that release with Lithic, Ryoku colours, standard contrast, tint off and
+dark mode. Other appearances were verified by the live
 96-state matrix. Captures use actual output/direct grim regions; there is no
 compositing or retouching. Imi's WebP files and each preview.webp are lossless
 format encodings of the native PNG output.

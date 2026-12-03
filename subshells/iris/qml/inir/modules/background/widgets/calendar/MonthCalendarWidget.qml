@@ -102,11 +102,12 @@ AbstractBackgroundWidget {
     }
 
     function weekdayLabels(): var {
-        const sundayFirst = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
+        // In the shell's language: English initials sat under a month named in the system's.
         const start = root.weekStart === 0 ? 0 : 1
         const labels = []
         for (let i = 0; i < 7; ++i)
-            labels.push(sundayFirst[(start + i) % 7])
+            labels.push(Translation.locale.standaloneDayName((start + i) % 7, Locale.ShortFormat)
+                .replace(/\.$/, "").slice(0, 2).replace(/^./, c => c.toUpperCase()))
         return labels
     }
 
@@ -165,166 +166,178 @@ AbstractBackgroundWidget {
         }
     }
 
-    WidgetSurface {
-        irisPresentation: root.widgetIris
+    Loader {
         anchors.fill: parent
-        regionBrightness: root.regionBrightness
-        surfaceRadius: root.cornerRadiusOverride >= 0 ? root.cornerRadiusOverride : root.widgetCardRadius
-        surfaceOpacity: root.backgroundOpacity
-        surfaceBorderWidth: root.borderWidth
-        surfaceBorderOpacity: root.borderOpacity
-        surfaceColor: root.widgetSurfaceInk
-        colorMode: root.colorMode
-        surfaceAccent: root.widgetAccent
-        surfaceFill: root.widgetPlateColor
-        surfaceUseBlur: root.effectiveBlur
-        screenX: root.x
-        screenY: root.y
-        screenWidth: root.scaledScreenWidth
-        screenHeight: root.scaledScreenHeight
-        shown: !root.irisFaced && !root.instrument
-            && (root.backgroundOpacity > 0 || root.borderWidth > 0 || root.effectiveBlur)
+        active: root.materialShown
+        sourceComponent: Item {
+            WidgetSurface {
+                irisPresentation: root.widgetIris
+                anchors.fill: parent
+                regionBrightness: root.regionBrightness
+                surfaceRadius: root.cornerRadiusOverride >= 0 ? root.cornerRadiusOverride : root.widgetCardRadius
+                surfaceOpacity: root.backgroundOpacity
+                surfaceBorderWidth: root.borderWidth
+                surfaceBorderOpacity: root.borderOpacity
+                surfaceColor: root.widgetSurfaceInk
+                colorMode: root.colorMode
+                surfaceAccent: root.widgetAccent
+                surfaceFill: root.widgetPlateColor
+                surfaceUseBlur: root.effectiveBlur
+                screenX: root.x
+                screenY: root.y
+                screenWidth: root.scaledScreenWidth
+                screenHeight: root.scaledScreenHeight
+                shown: root.materialShown && !root.instrument
+                    && (root.backgroundOpacity > 0 || root.borderWidth > 0 || root.effectiveBlur)
+            }
+        }
     }
 
-    ColumnLayout {
-        visible: !root.irisFaced
+    Loader {
         anchors.fill: parent
-        anchors.margins: Math.round(14 * root.scaleFactor)
-        spacing: Math.round(8 * root.scaleFactor)
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: Math.round(5 * root.scaleFactor)
-
+        active: root.materialShown
+        sourceComponent: Item {
             ColumnLayout {
-                Layout.fillWidth: true
-                spacing: 0
-                InstrumentLabel {
-                    visible: root.instrument
-                    text: Translation.tr("Calendar / %1").arg(root.viewingDate.getFullYear())
-                    color: root.widgetAccentVisible
-                    scaleFactor: root.scaleFactor
-                    strong: true
-                }
-                StyledText {
-                    text: root.viewingDate.toLocaleDateString(Qt.locale(), "MMMM")
-                    font.capitalization: Font.Capitalize
-                    color: root.ink
-                    font.family: root.widgetTitleFamily
-                    font.pixelSize: Math.round(Appearance.font.pixelSize.larger
-                        * root.widgetTitleScale * root.scaleFactor)
-                    font.weight: root.widgetTitleWeight
-                    font.letterSpacing: root.widgetTitleTracking
-                }
-                StyledText {
-                    visible: !root.instrument
-                    text: String(root.viewingDate.getFullYear())
-                    color: root.inkMuted
-                    font.pixelSize: Math.round(Appearance.font.pixelSize.smaller * root.scaleFactor)
-                    font.family: root.widgetNumbersFamily
-                }
-            }
+                visible: root.materialShown
+                anchors.fill: parent
+                anchors.margins: Math.round(14 * root.scaleFactor)
+                spacing: Math.round(8 * root.scaleFactor)
 
-            Repeater {
-                model: [
-                    { icon: "chevron_left", delta: -1, tip: "Previous month" },
-                    { icon: "today", delta: 0, tip: "Today" },
-                    { icon: "chevron_right", delta: 1, tip: "Next month" }
-                ]
-                RippleButton {
-                    required property var modelData
-                    Layout.preferredWidth: Math.round((root.instrument ? 28 : 32) * root.scaleFactor)
-                    Layout.preferredHeight: Math.round((root.instrument ? 28 : 32) * root.scaleFactor)
-                    buttonRadius: root.instrument ? root.widgetControlRadius : Appearance.rounding.full
-                    colBackground: modelData.delta === 0 && root.monthShift === 0
-                        ? (root.instrument
-                            ? ColorUtils.applyAlpha(root.accentMark, 0.16) : root.accentFace)
-                        : "transparent"
-                    colBackgroundHover: ColorUtils.applyAlpha(root.ink, 0.08)
-                    colRipple: ColorUtils.applyAlpha(root.ink, 0.12)
-                    releaseAction: () => {
-                        if (modelData.delta === 0) root.monthShift = 0
-                        else root.monthShift += modelData.delta
-                    }
-                    contentItem: MaterialSymbol {
-                        anchors.centerIn: parent
-                        text: modelData.icon
-                        iconSize: Math.round((root.instrument ? 15 : 17) * root.scaleFactor)
-                        color: modelData.delta === 0 && root.monthShift === 0
-                            ? root.accentMarkInk : root.ink
-                    }
-                    StyledToolTip { text: Translation.tr(modelData.tip) }
-                }
-            }
-        }
-
-        // Instrument hairline rule: the header reads as a measured caption
-        // over the grid, not a card header.
-        Rectangle {
-            Layout.fillWidth: true
-            visible: root.instrument && root.instrumentRule
-            height: Math.max(1, Math.round(1 * root.scaleFactor))
-            color: ColorUtils.applyAlpha(root.ink, 0.16)
-        }
-
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 0
-            Repeater {
-                model: root.weekdayLabels()
-                StyledText {
-                    required property string modelData
+                RowLayout {
                     Layout.fillWidth: true
-                    horizontalAlignment: Text.AlignHCenter
-                    text: modelData
-                    color: root.inkMuted
-                    font.pixelSize: Math.round(Appearance.font.pixelSize.smaller * root.scaleFactor)
-                    font.weight: Font.DemiBold
-                    font.capitalization: root.instrument && !root.widgetIris ? Font.AllUppercase : Font.MixedCase
-                    font.letterSpacing: root.instrument
-                        ? Math.round(1.4 * root.scaleFactor) : 0
+                    spacing: Math.round(5 * root.scaleFactor)
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 0
+                        InstrumentLabel {
+                            visible: root.instrument
+                            text: Translation.tr("Calendar / %1").arg(root.viewingDate.getFullYear())
+                            color: root.widgetAccentVisible
+                            scaleFactor: root.scaleFactor
+                            strong: true
+                        }
+                        StyledText {
+                            text: root.viewingDate.toLocaleDateString(Translation.locale, "MMMM")
+                            font.capitalization: Font.Capitalize
+                            color: root.ink
+                            font.family: root.widgetTitleFamily
+                            font.pixelSize: Math.round(Appearance.font.pixelSize.larger
+                                * root.widgetTitleScale * root.scaleFactor)
+                            font.weight: root.widgetTitleWeight
+                            font.letterSpacing: root.widgetTitleTracking
+                        }
+                        StyledText {
+                            visible: !root.instrument
+                            text: String(root.viewingDate.getFullYear())
+                            color: root.inkMuted
+                            font.pixelSize: Math.round(Appearance.font.pixelSize.smaller * root.scaleFactor)
+                            font.family: root.widgetNumbersFamily
+                        }
+                    }
+
+                    Repeater {
+                        model: [
+                            { icon: "chevron_left", delta: -1, tip: "Previous month" },
+                            { icon: "today", delta: 0, tip: "Today" },
+                            { icon: "chevron_right", delta: 1, tip: "Next month" }
+                        ]
+                        RippleButton {
+                            required property var modelData
+                            Layout.preferredWidth: Math.round((root.instrument ? 28 : 32) * root.scaleFactor)
+                            Layout.preferredHeight: Math.round((root.instrument ? 28 : 32) * root.scaleFactor)
+                            buttonRadius: root.instrument ? root.widgetControlRadius : Appearance.rounding.full
+                            colBackground: modelData.delta === 0 && root.monthShift === 0
+                                ? (root.instrument
+                                    ? ColorUtils.applyAlpha(root.accentMark, 0.16) : root.accentFace)
+                                : "transparent"
+                            colBackgroundHover: ColorUtils.applyAlpha(root.ink, 0.08)
+                            colRipple: ColorUtils.applyAlpha(root.ink, 0.12)
+                            releaseAction: () => {
+                                if (modelData.delta === 0) root.monthShift = 0
+                                else root.monthShift += modelData.delta
+                            }
+                            contentItem: MaterialSymbol {
+                                anchors.centerIn: parent
+                                text: modelData.icon
+                                iconSize: Math.round((root.instrument ? 15 : 17) * root.scaleFactor)
+                                color: modelData.delta === 0 && root.monthShift === 0
+                                    ? root.accentMarkInk : root.ink
+                            }
+                            StyledToolTip { text: Translation.tr(modelData.tip) }
+                        }
+                    }
                 }
-            }
-        }
 
-        GridLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            columns: 7
-            columnSpacing: Math.round(2 * root.scaleFactor)
-            rowSpacing: Math.round(3 * root.scaleFactor)
+                // Instrument hairline rule: the header reads as a measured caption
+                // over the grid, not a card header.
+                Rectangle {
+                    Layout.fillWidth: true
+                    visible: root.instrument && root.instrumentRule
+                    height: Math.max(1, Math.round(1 * root.scaleFactor))
+                    color: ColorUtils.applyAlpha(root.ink, 0.16)
+                }
 
-            Repeater {
-                model: root.monthCells()
-                Item {
-                    id: dayCell
-                    required property var modelData
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 0
+                    Repeater {
+                        model: root.weekdayLabels()
+                        StyledText {
+                            required property string modelData
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignHCenter
+                            text: modelData
+                            color: root.inkMuted
+                            font.pixelSize: Math.round(Appearance.font.pixelSize.smaller * root.scaleFactor)
+                            font.weight: Font.DemiBold
+                            font.capitalization: root.instrument && !root.widgetIris ? Font.AllUppercase : Font.MixedCase
+                            font.letterSpacing: root.instrument
+                                ? Math.round(1.4 * root.scaleFactor) : 0
+                        }
+                    }
+                }
+
+                GridLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    visible: dayCell.modelData.currentMonth || root.showAdjacentDays
+                    columns: 7
+                    columnSpacing: Math.round(2 * root.scaleFactor)
+                    rowSpacing: Math.round(3 * root.scaleFactor)
 
-                    Rectangle {
-                        anchors.centerIn: parent
-                        width: Math.min(parent.width, parent.height, Math.round(36 * root.scaleFactor))
-                        height: width
-                        radius: Appearance.rounding.full
-                        // Instrument: today is a signal mark — hairline accent
-                        // ring with accent ink, not a filled pill.
-                        color: !root.instrument && dayCell.modelData.isToday
-                            ? root.accentFace : "transparent"
-                        border.width: root.instrument && dayCell.modelData.isToday
-                            ? Math.max(1.5, Math.round(1.5 * root.scaleFactor)) : 0
-                        border.color: root.accentMark
+                    Repeater {
+                        model: root.monthCells()
+                        Item {
+                            id: dayCell
+                            required property var modelData
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            visible: dayCell.modelData.currentMonth || root.showAdjacentDays
 
-                        StyledText {
-                            anchors.centerIn: parent
-                            text: dayCell.modelData.day
-                            color: dayCell.modelData.isToday
-                                ? root.accentMarkInk : root.ink
-                            opacity: dayCell.modelData.currentMonth ? 1 : 0.32
-                            font.pixelSize: Math.round(Appearance.font.pixelSize.small * root.scaleFactor)
-                            font.weight: dayCell.modelData.isToday ? Font.Bold : Font.Normal
-                            font.family: root.widgetNumbersFamily
+                            Rectangle {
+                                anchors.centerIn: parent
+                                width: Math.min(parent.width, parent.height, Math.round(36 * root.scaleFactor))
+                                height: width
+                                radius: Appearance.rounding.full
+                                // Instrument: today is a signal mark — hairline accent
+                                // ring with accent ink, not a filled pill.
+                                color: !root.instrument && dayCell.modelData.isToday
+                                    ? root.accentFace : "transparent"
+                                border.width: root.instrument && dayCell.modelData.isToday
+                                    ? Math.max(1.5, Math.round(1.5 * root.scaleFactor)) : 0
+                                border.color: root.accentMark
+
+                                StyledText {
+                                    anchors.centerIn: parent
+                                    text: dayCell.modelData.day
+                                    color: dayCell.modelData.isToday
+                                        ? root.accentMarkInk : root.ink
+                                    opacity: dayCell.modelData.currentMonth ? 1 : 0.32
+                                    font.pixelSize: Math.round(Appearance.font.pixelSize.small * root.scaleFactor)
+                                    font.weight: dayCell.modelData.isToday ? Font.Bold : Font.Normal
+                                    font.family: root.widgetNumbersFamily
+                                }
+                            }
                         }
                     }
                 }

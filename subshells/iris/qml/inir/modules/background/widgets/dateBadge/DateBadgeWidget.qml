@@ -51,236 +51,278 @@ AbstractBackgroundWidget {
         return ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) ? 366 : 365
     }
 
-    WidgetSurface {
-        irisPresentation: root.widgetIris
+    Loader {
         anchors.fill: parent
-        shown: !root.irisFaced && root.badgeStyle !== "seal" && !root.instrument
-        regionBrightness: root.regionBrightness
-        surfaceRadius: root.cornerRadiusOverride >= 0 ? root.cornerRadiusOverride : root.widgetCardRadius
-        surfaceOpacity: root.backgroundOpacity
-        surfaceBorderWidth: root.borderWidth
-        surfaceBorderOpacity: root.borderOpacity
-        surfaceColor: root.widgetInk
-        colorMode: root.colorMode
-        surfaceAccent: root.widgetAccent
-        surfaceFill: root.widgetPlateColor
-        surfaceUseBlur: root.effectiveBlur
-        screenX: root.x; screenY: root.y
-        screenWidth: root.scaledScreenWidth; screenHeight: root.scaledScreenHeight
-    }
-
-    MaterialShape {
-        anchors.centerIn: parent
-        implicitSize: Math.min(root.width, root.height)
-        visible: !root.irisFaced && root.badgeStyle === "seal"
-        shape: MaterialShape.Shape.Cookie12Sided
-        color: ColorUtils.applyAlpha(root.widgetPlateColor, root.backgroundOpacity)
-        strokeColor: ColorUtils.applyAlpha(root.widgetAccent, root.borderOpacity)
-        strokeWidth: root.borderWidth
-    }
-
-    Rectangle {
-        visible: !root.irisFaced && root.badgeStyle === "ticket" && root.horizontal
-        x: 10 * root.scaleFactor
-        y: 10 * root.scaleFactor
-        width: root.width * 0.36
-        height: root.height - 20 * root.scaleFactor
-        radius: Math.min(root.widgetCardRadius, width / 2)
-        color: root.widgetSemanticContainer(root.widgetPrimaryRole)
-    }
-
-    Rectangle {
-        visible: !root.irisFaced && root.badgeStyle === "stacked" && root.showBackground
-        x: 16 * root.scaleFactor
-        y: 12 * root.scaleFactor
-        width: root.width - 32 * root.scaleFactor
-        height: 4 * root.scaleFactor
-        radius: height / 2
-        color: root.widgetAccentVisible
-    }
-
-    StyledText {
-        id: dayNumber
-        visible: !root.irisFaced && !root.instrument
-        x: root.horizontal ? 10 * root.scaleFactor : 0
-        y: root.horizontal ? (root.height - height) / 2 : root.height * 0.14
-        width: root.horizontal ? root.width * 0.36 : root.width
-        height: root.height * 0.45
-        text: Qt.locale().toString(root.today, "d")
-        horizontalAlignment: Text.AlignHCenter
-        verticalAlignment: Text.AlignVCenter
-        color: root.horizontal ? root.widgetSemanticOnContainer(root.widgetPrimaryRole)
-            : root.widgetAccentVisible
-        font.family: root.widgetNumbersFamily
-        font.pixelSize: Math.min(height, 80 * root.scaleFactor)
-        font.weight: root.widgetTitleWeight
-        fontSizeMode: Text.Fit
-        minimumPixelSize: 16
-    }
-
-    ColumnLayout {
-        visible: !root.irisFaced && !root.instrument
-        x: root.horizontal ? root.width * 0.36 + 24 * root.scaleFactor : root.width * 0.14
-        y: root.horizontal ? (root.height - implicitHeight) / 2 : root.height * 0.59
-        width: root.horizontal ? root.width - x - 14 * root.scaleFactor : root.width * 0.72
-        spacing: 2 * root.scaleFactor
-
-        StyledText {
-            Layout.fillWidth: true
-            text: Qt.locale().toString(root.today, "dddd")
-            horizontalAlignment: root.horizontal ? Text.AlignLeft : Text.AlignHCenter
-            color: root.widgetInk
-            font.pixelSize: Appearance.font.pixelSize.small * root.scaleFactor
-            font.weight: root.widgetLabelWeight
-            elide: Text.ElideRight
+        active: root.materialShown
+        sourceComponent: Item {
+            WidgetSurface {
+                irisPresentation: root.widgetIris
+                anchors.fill: parent
+                shown: root.materialShown && root.badgeStyle !== "seal" && !root.instrument
+                regionBrightness: root.regionBrightness
+                surfaceRadius: root.cornerRadiusOverride >= 0 ? root.cornerRadiusOverride : root.widgetCardRadius
+                surfaceOpacity: root.backgroundOpacity
+                surfaceBorderWidth: root.borderWidth
+                surfaceBorderOpacity: root.borderOpacity
+                surfaceColor: root.widgetInk
+                colorMode: root.colorMode
+                surfaceAccent: root.widgetAccent
+                surfaceFill: root.widgetPlateColor
+                surfaceUseBlur: root.effectiveBlur
+                screenX: root.x; screenY: root.y
+                screenWidth: root.scaledScreenWidth; screenHeight: root.scaledScreenHeight
+            }
         }
-        StyledText {
-            Layout.fillWidth: true
-            text: Qt.locale().toString(root.today, root.showYear ? "MMM yyyy" : "MMMM")
-            horizontalAlignment: root.horizontal ? Text.AlignLeft : Text.AlignHCenter
-            color: root.widgetInkMuted
-            font.pixelSize: Appearance.font.pixelSize.smallest * root.scaleFactor
-            elide: Text.ElideRight
+    }
+
+    Loader {
+        anchors.fill: parent
+        active: root.materialShown
+        sourceComponent: Item {
+            MaterialShape {
+                anchors.centerIn: parent
+                implicitSize: Math.min(root.width, root.height)
+                visible: root.materialShown && root.badgeStyle === "seal"
+                shape: MaterialShape.Shape.Cookie12Sided
+                color: ColorUtils.applyAlpha(root.widgetPlateColor, root.backgroundOpacity)
+                strokeColor: ColorUtils.applyAlpha(root.widgetAccent, root.borderOpacity)
+                strokeWidth: root.borderWidth
+            }
+        }
+    }
+
+    Loader {
+        anchors.fill: parent
+        active: root.materialShown
+        sourceComponent: Item {
+            Rectangle {
+                visible: root.materialShown && root.badgeStyle === "ticket" && root.horizontal
+                x: 10 * root.scaleFactor
+                y: 10 * root.scaleFactor
+                width: root.width * 0.36
+                height: root.height - 20 * root.scaleFactor
+                radius: Math.min(root.widgetCardRadius, width / 2)
+                color: root.widgetSemanticContainer(root.widgetPrimaryRole)
+            }
+        }
+    }
+
+    Loader {
+        anchors.fill: parent
+        active: root.materialShown
+        sourceComponent: Item {
+            Rectangle {
+                visible: root.materialShown && root.badgeStyle === "stacked" && root.showBackground
+                x: 16 * root.scaleFactor
+                y: 12 * root.scaleFactor
+                width: root.width - 32 * root.scaleFactor
+                height: 4 * root.scaleFactor
+                radius: height / 2
+                color: root.widgetAccentVisible
+            }
+        }
+    }
+
+    Loader {
+        anchors.fill: parent
+        active: root.materialShown
+        sourceComponent: Item {
+            StyledText {
+                id: dayNumber
+                visible: root.materialShown && !root.instrument
+                x: root.horizontal ? 10 * root.scaleFactor : 0
+                y: root.horizontal ? (root.height - height) / 2 : root.height * 0.14
+                width: root.horizontal ? root.width * 0.36 : root.width
+                height: root.height * 0.45
+                text: Qt.locale().toString(root.today, "d")
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                color: root.horizontal ? root.widgetSemanticOnContainer(root.widgetPrimaryRole)
+                    : root.widgetAccentVisible
+                font.family: root.widgetNumbersFamily
+                font.pixelSize: Math.min(height, 80 * root.scaleFactor)
+                font.weight: root.widgetTitleWeight
+                fontSizeMode: Text.Fit
+                minimumPixelSize: 16
+            }
+        }
+    }
+
+    Loader {
+        anchors.fill: parent
+        active: root.materialShown
+        sourceComponent: Item {
+            ColumnLayout {
+                visible: root.materialShown && !root.instrument
+                x: root.horizontal ? root.width * 0.36 + 24 * root.scaleFactor : root.width * 0.14
+                y: root.horizontal ? (root.height - implicitHeight) / 2 : root.height * 0.59
+                width: root.horizontal ? root.width - x - 14 * root.scaleFactor : root.width * 0.72
+                spacing: 2 * root.scaleFactor
+
+                StyledText {
+                    Layout.fillWidth: true
+                    text: Translation.locale.toString(root.today, "dddd")
+                    horizontalAlignment: root.horizontal ? Text.AlignLeft : Text.AlignHCenter
+                    color: root.widgetInk
+                    font.pixelSize: Appearance.font.pixelSize.small * root.scaleFactor
+                    font.weight: root.widgetLabelWeight
+                    elide: Text.ElideRight
+                }
+                StyledText {
+                    Layout.fillWidth: true
+                    text: Translation.locale.toString(root.today, root.showYear ? "MMM yyyy" : "MMMM")
+                    horizontalAlignment: root.horizontal ? Text.AlignLeft : Text.AlignHCenter
+                    color: root.widgetInkMuted
+                    font.pixelSize: Appearance.font.pixelSize.smallest * root.scaleFactor
+                    elide: Text.ElideRight
+                }
+            }
         }
     }
 
     // Instrument: a borderless calendar index/almanac. The date is treated as
     // an address in the year, not another progress gauge or clock face.
-    Item {
+    Loader {
         anchors.fill: parent
-        visible: !root.irisFaced && opacity > 0
-        opacity: root.instrument ? 1 : 0
-        enabled: root.instrument
-        Behavior on opacity {
-            enabled: root.animationsActive
-            NumberAnimation { duration: Appearance.animation.elementMoveFast.duration }
-        }
-
-        RowLayout {
-            anchors.fill: parent
-            anchors.margins: Math.round(12 * root.scaleFactor)
-            spacing: Math.round(12 * root.scaleFactor)
-
+        active: root.materialShown
+        sourceComponent: Item {
             Item {
-                id: dateIndexHero
-                Layout.preferredWidth: Math.max(Math.round(74 * root.scaleFactor), parent.width * 0.42)
-                Layout.fillHeight: true
-
-                // Two registration corners frame the hero without becoming a card.
-                Item {
-                    visible: root.instrumentMarks
-                    anchors.fill: parent
-                    opacity: 0.9
-
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        width: Math.round(18 * root.scaleFactor)
-                        height: Math.max(2, Math.round(2 * root.scaleFactor))
-                        color: root.widgetAccentVisible
-                    }
-                    Rectangle {
-                        anchors.left: parent.left
-                        anchors.top: parent.top
-                        width: Math.max(2, Math.round(2 * root.scaleFactor))
-                        height: Math.round(18 * root.scaleFactor)
-                        color: root.widgetAccentVisible
-                    }
-                    Rectangle {
-                        anchors.right: parent.right
-                        anchors.bottom: parent.bottom
-                        width: Math.round(18 * root.scaleFactor)
-                        height: Math.max(2, Math.round(2 * root.scaleFactor))
-                        color: root.widgetAccentVisible
-                    }
-                    Rectangle {
-                        anchors.right: parent.right
-                        anchors.bottom: parent.bottom
-                        width: Math.max(2, Math.round(2 * root.scaleFactor))
-                        height: Math.round(18 * root.scaleFactor)
-                        color: root.widgetAccentVisible
-                    }
-                }
-
-                StyledText {
-                    anchors.centerIn: parent
-                    width: parent.width * 0.86
-                    height: parent.height * 0.8
-                    text: Qt.locale().toString(root.today, "dd")
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                    color: root.widgetInk
-                    font.family: root.widgetNumbersFamily
-                    font.pixelSize: Math.round(parent.height * 0.7)
-                    font.weight: Font.Bold
-                    font.features: ({ "tnum": 1 })
-                    fontSizeMode: Text.Fit
-                    minimumPixelSize: 24
-                }
-            }
-
-            ColumnLayout {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                spacing: Math.round(2 * root.scaleFactor)
-
-                StyledText {
-                    Layout.fillWidth: true
-                    visible: root.showWeekday
-                    text: root.widgetCase(Qt.locale().toString(root.today, "dddd"))
-                    elide: Text.ElideRight
-                    color: root.widgetAccentVisible
-                    font {
-                        family: root.widgetBodyFamily
-                        pixelSize: Math.max(9, Math.round(10 * root.scaleFactor))
-                        weight: Font.DemiBold
-                        letterSpacing: root.widgetIris ? 0 : Math.round(1.5 * root.scaleFactor)
-                        capitalization: root.widgetIris ? Font.MixedCase : Font.AllUppercase
-                    }
-                }
-
-                StyledText {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    verticalAlignment: Text.AlignVCenter
-                    text: root.widgetCase(Qt.locale().toString(root.today, "MMMM"))
-                    elide: Text.ElideRight
-                    color: root.widgetInk
-                    fontSizeMode: Text.Fit
-                    minimumPixelSize: Math.round(16 * root.scaleFactor)
-                    font {
-                        family: root.widgetTitleFamily
-                        pixelSize: Math.round(30 * root.scaleFactor)
-                        weight: root.widgetTitleWeight
-                        letterSpacing: -0.4
-                    }
+                anchors.fill: parent
+                visible: root.materialShown && opacity > 0
+                opacity: root.instrument ? 1 : 0
+                enabled: root.instrument
+                Behavior on opacity {
+                    enabled: root.animationsActive
+                    NumberAnimation { duration: Appearance.animation.elementMoveFast.duration }
                 }
 
                 RowLayout {
-                    Layout.fillWidth: true
-                    spacing: Math.round(6 * root.scaleFactor)
+                    anchors.fill: parent
+                    anchors.margins: Math.round(12 * root.scaleFactor)
+                    spacing: Math.round(12 * root.scaleFactor)
 
-                    StyledText {
-                        visible: root.showYear
-                        text: String(root.today.getFullYear())
-                        color: root.widgetInkMuted
-                        font.family: root.widgetNumbersFamily
-                        font.pixelSize: Math.round(11 * root.scaleFactor)
-                        font.weight: Font.DemiBold
+                    Item {
+                        id: dateIndexHero
+                        Layout.preferredWidth: Math.max(Math.round(74 * root.scaleFactor), parent.width * 0.42)
+                        Layout.fillHeight: true
+
+                        // Two registration corners frame the hero without becoming a card.
+                        Item {
+                            visible: root.instrumentMarks
+                            anchors.fill: parent
+                            opacity: 0.9
+
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.top: parent.top
+                                width: Math.round(18 * root.scaleFactor)
+                                height: Math.max(2, Math.round(2 * root.scaleFactor))
+                                color: root.widgetAccentVisible
+                            }
+                            Rectangle {
+                                anchors.left: parent.left
+                                anchors.top: parent.top
+                                width: Math.max(2, Math.round(2 * root.scaleFactor))
+                                height: Math.round(18 * root.scaleFactor)
+                                color: root.widgetAccentVisible
+                            }
+                            Rectangle {
+                                anchors.right: parent.right
+                                anchors.bottom: parent.bottom
+                                width: Math.round(18 * root.scaleFactor)
+                                height: Math.max(2, Math.round(2 * root.scaleFactor))
+                                color: root.widgetAccentVisible
+                            }
+                            Rectangle {
+                                anchors.right: parent.right
+                                anchors.bottom: parent.bottom
+                                width: Math.max(2, Math.round(2 * root.scaleFactor))
+                                height: Math.round(18 * root.scaleFactor)
+                                color: root.widgetAccentVisible
+                            }
+                        }
+
+                        StyledText {
+                            anchors.centerIn: parent
+                            width: parent.width * 0.86
+                            height: parent.height * 0.8
+                            text: Qt.locale().toString(root.today, "dd")
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                            color: root.widgetInk
+                            font.family: root.widgetNumbersFamily
+                            font.pixelSize: Math.round(parent.height * 0.7)
+                            font.weight: Font.Bold
+                            font.features: ({ "tnum": 1 })
+                            fontSizeMode: Text.Fit
+                            minimumPixelSize: 24
+                        }
                     }
 
-                    Item { Layout.fillWidth: true }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        spacing: Math.round(2 * root.scaleFactor)
 
-                    StyledText {
-                        visible: root.showOrdinal
-                        text: Translation.tr("Day") + " " + root.dayOfYear + " / " + root.daysInYear
-                        color: root.widgetInkMuted
-                        font {
-                            family: root.widgetBodyFamily
-                            pixelSize: Math.max(8, Math.round(9 * root.scaleFactor))
-                            weight: Font.DemiBold
-                            letterSpacing: root.widgetIris ? 0 : Math.round(1.0 * root.scaleFactor)
-                            capitalization: root.widgetIris ? Font.MixedCase : Font.AllUppercase
+                        StyledText {
+                            Layout.fillWidth: true
+                            visible: root.showWeekday
+                            text: root.widgetCase(Translation.locale.toString(root.today, "dddd"))
+                            elide: Text.ElideRight
+                            color: root.widgetAccentVisible
+                            font {
+                                family: root.widgetBodyFamily
+                                pixelSize: Math.max(9, Math.round(10 * root.scaleFactor))
+                                weight: Font.DemiBold
+                                letterSpacing: root.widgetIris ? 0 : Math.round(1.5 * root.scaleFactor)
+                                capitalization: root.widgetIris ? Font.MixedCase : Font.AllUppercase
+                            }
+                        }
+
+                        StyledText {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            verticalAlignment: Text.AlignVCenter
+                            text: root.widgetCase(Translation.locale.toString(root.today, "MMMM"))
+                            elide: Text.ElideRight
+                            color: root.widgetInk
+                            fontSizeMode: Text.Fit
+                            minimumPixelSize: Math.round(16 * root.scaleFactor)
+                            font {
+                                family: root.widgetTitleFamily
+                                pixelSize: Math.round(30 * root.scaleFactor)
+                                weight: root.widgetTitleWeight
+                                letterSpacing: -0.4
+                            }
+                        }
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: Math.round(6 * root.scaleFactor)
+
+                            StyledText {
+                                visible: root.showYear
+                                text: String(root.today.getFullYear())
+                                color: root.widgetInkMuted
+                                font.family: root.widgetNumbersFamily
+                                font.pixelSize: Math.round(11 * root.scaleFactor)
+                                font.weight: Font.DemiBold
+                            }
+
+                            Item { Layout.fillWidth: true }
+
+                            StyledText {
+                                visible: root.showOrdinal
+                                text: Translation.tr("Day") + " " + root.dayOfYear + " / " + root.daysInYear
+                                color: root.widgetInkMuted
+                                font {
+                                    family: root.widgetBodyFamily
+                                    pixelSize: Math.max(8, Math.round(9 * root.scaleFactor))
+                                    weight: Font.DemiBold
+                                    letterSpacing: root.widgetIris ? 0 : Math.round(1.0 * root.scaleFactor)
+                                    capitalization: root.widgetIris ? Font.MixedCase : Font.AllUppercase
+                                }
+                            }
                         }
                     }
                 }

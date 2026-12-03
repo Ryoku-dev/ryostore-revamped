@@ -12,7 +12,7 @@ import "../../shared/services"
  * Leads with the bar's own workspace widget, live. Under it: its style and colour (cards
  * that try themselves on it), the numerals and the active indicator (with a track that
  * plays the indicator's behaviour), what each workspace shows as tiles, the numbers
- * as cards, the icon shape and the arranger. Search indexes sections/WorkspacesOptionsSection.qml
+ * as cards and the icon shape. Search indexes sections/WorkspacesOptionsSection.qml
  * for everything the panes and tiles draw.
  */
 Item {
@@ -258,11 +258,6 @@ Item {
                     text: Translation.tr("Click button text to configure active indicator, window count dots, hover effects, and app icons in dock style.")
                 }
             }
-        }
-
-        WorkspacesArrangerPane {
-            Layout.fillWidth: true
-            Layout.topMargin: workspacesRoot.sectionGap
         }
     }
 

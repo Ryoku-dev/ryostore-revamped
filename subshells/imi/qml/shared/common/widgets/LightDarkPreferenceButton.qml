@@ -18,25 +18,17 @@ RippleButton {
     colBackground: Appearance.colors.colLayer2
     toggled: Appearance.m3colors.darkmode === dark
     onClicked: {
+        // The separate wallpaper goes with the mode; the mode is the theme's.
         if (Config.options?.background?.useSeparateLightModeWallpaper) {
-            if (dark) {
-                const darkPath = Config.options.background.wallpaperPath;
-                if (darkPath && darkPath !== "") {
-                    Wallpapers.apply(darkPath, true);
-                } else {
-                    Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode dark --noswitch`]);
-                }
-            } else {
-                const lightPath = Config.options.background.lightModeWallpaperPath;
-                if (lightPath && lightPath !== "") {
-                    Wallpapers.applyLightModeWallpaper(lightPath);
-                } else {
-                    Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode light --noswitch`]);
-                }
+            const path = dark ? Config.options.background.wallpaperPath : Config.options.background.lightModeWallpaperPath;
+            if (path && path !== "") {
+                if (dark)
+                    Wallpapers.apply(path, true);
+                else
+                    Wallpapers.applyLightModeWallpaper(path);
             }
-        } else {
-            Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode ${dark ? "dark" : "light"} --noswitch`]);
         }
+        MaterialThemeLoader.setDarkMode(dark);
     }
     contentItem: Item {
         anchors.centerIn: parent

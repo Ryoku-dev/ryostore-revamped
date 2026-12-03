@@ -43,6 +43,16 @@
       "status": "platform"
     },
     {
+      "chord": "SUPER+PERIOD",
+      "command": [
+        "ryoku-shell",
+        "subshell-settings"
+      ],
+      "id": "shell.subshellSettings",
+      "reason": "Ryoku owns this global shortcut; the package must not replace its handler.",
+      "status": "platform"
+    },
+    {
       "chord": "",
       "command": [],
       "id": "upstream-5cf7585dd72ff7a8",
@@ -3023,6 +3033,118 @@
       "reason": "Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update.",
       "sourceId": "c911bf4c73d12b1c",
       "status": "unported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "mpris",
+        "playPause"
+      ],
+      "id": "local-2b163cd768d629fe",
+      "reason": "IPC target `mpris` (pauseAll, playPause, previous, next, select), live while a Shima part that shows media is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "2b163cd768d629fe",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "iris",
+        "toggle"
+      ],
+      "id": "local-2030edad9c3c0170",
+      "reason": "IPC target `iris` (open, page, close, toggle, card, theme, settings, wallpaper, bubble), live while the iRiS bar is loaded. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "2030edad9c3c0170",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "region",
+        "screenshot"
+      ],
+      "id": "local-132f5fa545e02f7f",
+      "reason": "IPC target `region` (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima's full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "132f5fa545e02f7f",
+      "status": "ported"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-b803ef8c313ea2d8",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "b803ef8c313ea2d8",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-d33e52b32bd0999e",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "d33e52b32bd0999e",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-ef00031ea74aaf25",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "ef00031ea74aaf25",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-5113e76e48175efb",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "5113e76e48175efb",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-bfe9e6b6d8689c35",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "bfe9e6b6d8689c35",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [],
+      "id": "upstream-3a0d11cf415af040",
+      "reason": "Hyprland global shortcut for iNiR's in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku's provider catalogue owns; the port keeps only the `region` IPC router and registers no global shortcut.",
+      "sourceId": "3a0d11cf415af040",
+      "status": "excluded"
+    },
+    {
+      "chord": "",
+      "command": [
+        "qs",
+        "-c",
+        "shell",
+        "ipc",
+        "call",
+        "region",
+        "screenshot"
+      ],
+      "id": "local-74f8fd44b14413f3",
+      "reason": "IPC target `region` (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima's full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings > Windows > Keyboard shortcuts.",
+      "sourceId": "74f8fd44b14413f3",
+      "status": "ported"
     }
   ],
   "schema": 1,
@@ -5332,49 +5454,15 @@
       "inventory": [
         {
           "chord": "",
-          "definition": "GlobalShortcut { name: \"regionScreenshot\"; description: \"Takes a screenshot of the selected region\"; onPressed: root.screenshot() }",
-          "id": "c26bc19ad2f52665",
-          "line": 54,
-          "source": "modules/regionSelector/RegionSelectorRouter.qml"
-        },
-        {
-          "chord": "",
-          "definition": "GlobalShortcut { name: \"regionSearch\"; description: \"Searches the selected region\"; onPressed: root.search() }",
-          "id": "5ee932acb6d95164",
-          "line": 55,
-          "source": "modules/regionSelector/RegionSelectorRouter.qml"
-        },
-        {
-          "chord": "",
-          "definition": "GlobalShortcut { name: \"regionOcr\"; description: \"Recognizes text in the selected region\"; onPressed: root.ocr() }",
-          "id": "7e56052e43c04837",
-          "line": 56,
-          "source": "modules/regionSelector/RegionSelectorRouter.qml"
-        },
-        {
-          "chord": "",
-          "definition": "GlobalShortcut { name: \"regionRecord\"; description: \"Records the selected region\"; onPressed: root.record() }",
-          "id": "bcc35f7785871cb1",
-          "line": 57,
-          "source": "modules/regionSelector/RegionSelectorRouter.qml"
-        },
-        {
-          "chord": "",
-          "definition": "GlobalShortcut { name: \"regionRecordWithSound\"; description: \"Records the selected region with the configured audio profile\"; onPressed: root.recordWithSound() }",
-          "id": "264ccd22e2c30622",
-          "line": 58,
-          "source": "modules/regionSelector/RegionSelectorRouter.qml"
-        },
-        {
-          "chord": "",
-          "definition": "GlobalShortcut { name: \"regionMenu\"; description: \"Opens the unified snip menu\"; onPressed: root.menu() }",
-          "id": "5a0acc7dd42b4cee",
-          "line": 59,
-          "source": "modules/regionSelector/RegionSelectorRouter.qml"
+          "definition": "IpcHandler {",
+          "id": "2b163cd768d629fe",
+          "line": 1556,
+          "source": "qml/inir/services/MprisController.qml",
+          "target": "mpris"
         }
       ],
-      "path": "modules/regionSelector/RegionSelectorRouter.qml",
-      "sha256": "3814cde462ad223010abd55dd6f12642ae0e210a4d974cdc757519a3e038d11d"
+      "path": "qml/inir/services/MprisController.qml",
+      "sha256": "f7636e44dd0cbb14ee37ff5f3250b90f86e57abfe7afe4f532f665e3878d90e7"
     },
     {
       "inventory": [
@@ -6155,6 +6243,131 @@
       ],
       "path": "services/deferred/PackageSearch.qml",
       "sha256": "bcb15073d6f9d84488e73b19d06012e16e150fabf3735af92df66174d639ce4f"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "2030edad9c3c0170",
+          "line": 46,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml",
+          "target": "iris"
+        },
+        {
+          "chord": "",
+          "definition": "+ AnimeWatch.subtitles.map((t, i) => `${t.id}\\t${AnimeWatch.subtitleLabel(t, i)}`).join(\"\\n\")",
+          "id": "f043d0bda1f3d476",
+          "line": 496,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "46fdc37b55e905f0",
+          "line": 812,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "87099719a355960c",
+          "line": 813,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "",
+          "definition": "Shortcut {",
+          "id": "a4f108ef3c2ef403",
+          "line": 818,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        },
+        {
+          "chord": "ESCAPE",
+          "definition": "sequence: \"Escape\"",
+          "id": "7ca5ed63ce637444",
+          "line": 819,
+          "source": "qml/inir/modules/iris/bar/IrisBar.qml"
+        }
+      ],
+      "path": "qml/inir/modules/iris/bar/IrisBar.qml",
+      "sha256": "790926e29e5e64cf3e1820d34c74524c2b04f6b84e150cecd0d119367cb46097"
+    },
+    {
+      "inventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "132f5fa545e02f7f",
+          "line": 41,
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml",
+          "target": "region"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionScreenshot\"; description: \"Takes a screenshot of the selected region\"; onPressed: root.screenshot() }",
+          "id": "b803ef8c313ea2d8",
+          "line": 74,
+          "name": "regionScreenshot",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionSearch\"; description: \"Searches the selected region\"; onPressed: root.search() }",
+          "id": "d33e52b32bd0999e",
+          "line": 75,
+          "name": "regionSearch",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionOcr\"; description: \"Recognizes text in the selected region\"; onPressed: root.ocr() }",
+          "id": "ef00031ea74aaf25",
+          "line": 76,
+          "name": "regionOcr",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionRecord\"; description: \"Records the selected region\"; onPressed: root.record() }",
+          "id": "5113e76e48175efb",
+          "line": 77,
+          "name": "regionRecord",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionRecordWithSound\"; description: \"Records the selected region with the configured audio profile\"; onPressed: root.recordWithSound() }",
+          "id": "bfe9e6b6d8689c35",
+          "line": 78,
+          "name": "regionRecordWithSound",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        },
+        {
+          "chord": "",
+          "definition": "GlobalShortcut { name: \"regionMenu\"; description: \"Opens the unified snip menu\"; onPressed: root.menu() }",
+          "id": "3a0d11cf415af040",
+          "line": 79,
+          "name": "regionMenu",
+          "source": "modules/shared/regionSelector/RegionSelectorRouter.qml"
+        }
+      ],
+      "path": "modules/shared/regionSelector/RegionSelectorRouter.qml",
+      "sha256": "0120a41df9c25d5be98bc6522d018d796cc94d3e061c1789d83d69123a56efbc"
+    },
+    {
+      "path": "qml/inir/modules/regionSelector/RegionSelectorRouter.qml",
+      "sha256": "39da7abb79556386666505211e2071669d7713391582e62b86776329b2be3e4c",
+      "inventory": [
+        {
+          "id": "74f8fd44b14413f3",
+          "source": "qml/inir/modules/regionSelector/RegionSelectorRouter.qml",
+          "line": 28,
+          "chord": "",
+          "definition": "IpcHandler {",
+          "target": "region"
+        }
+      ]
     }
   ]
 }

@@ -253,7 +253,7 @@
     "ryoku/ui/Singletons/Tokens.qml": "2882ca17c3ea9d28a55badc904849148821e3e47cc2c495c27ef7ac3dc2a5428"
   },
   "sourceSha256": {
-    "qml/bar/Main.qml": "38a924baf82c85421760e5139d3214b7d34de2c5fc3ee1b2e5438d618957f6d0",
+    "qml/components/bar/chroma/Main.qml": "38a924baf82c85421760e5139d3214b7d34de2c5fc3ee1b2e5438d618957f6d0",
     "qml/components/ClockModule.qml": "42af2e5b5391113f8654619bd80b77c61f6ad28216c957c6a12bbdfbc63cc788",
     "qml/components/MediaModule.qml": "49eff7c83ad131ae24572bf588691474108c7c49ba37581ad264c95592c5e41c",
     "qml/components/Palette.qml": "d6ab86c55831424850684e5f2081f07b8a1c396b06a90d713586476aa08adf42",

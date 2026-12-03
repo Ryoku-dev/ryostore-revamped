@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Ryoku.Ui.Singletons
 
 Item {
@@ -59,12 +58,6 @@ Item {
         }
     }
 
-    Process {
-        id: toggleProc
-        command: ["ryoku-shell", "record", "stop"]
-        onExited: root.refreshRecordingStatus()
-    }
-
     TooltipMixin { id: tip; root: rootMod.root; owner: rootMod; text: rootMod.tooltipText }
 
     MouseArea {
@@ -74,7 +67,7 @@ Item {
         onExited:  { tip.hide() }
         onClicked: {
             tip.hide()
-            toggleProc.running = false; toggleProc.running = true
+            root.stopScreenRecording()
         }
     }
 }

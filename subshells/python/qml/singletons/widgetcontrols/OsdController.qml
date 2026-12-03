@@ -2,8 +2,6 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Bluetooth
-import Quickshell.Networking
 import Quickshell.Services.Pipewire
 import "../../"
 import shell.services as Ryoku
@@ -11,29 +9,32 @@ import shell.services as Ryoku
 Item {
     id: controller
 
-    readonly property bool barActive: Runtime.barActive
-
     property bool isVisible: false
     property string kind: "volume"
-    property int briVal: 0
+    property int briVal: Brightness.value
     property string stateVal: "off"
+    property string layoutName: ""
     property var screen: null
     property bool isHovered: false
     property bool isFullscreen: false
 
-    readonly property PwNode activeSink: Ryoku.Audio.defaultSink || (Ryoku.Audio.outputs && Ryoku.Audio.outputs.length > 0 ? Ryoku.Audio.outputs[0] : null)
-    readonly property real sysVolume: activeSink && activeSink.audio ? Math.round(activeSink.audio.volume * 100) : 0
-    readonly property bool sysMuted: activeSink && activeSink.audio ? activeSink.audio.muted : false
+    readonly property bool barActive: Runtime.barActive
 
-    readonly property PwNode activeSource: Ryoku.Audio.defaultSource || (Ryoku.Audio.inputs && Ryoku.Audio.inputs.length > 0 ? Ryoku.Audio.inputs[0] : null)
-    readonly property real sysMicVolume: activeSource && activeSource.audio ? Math.round(activeSource.audio.volume * 100) : 0
-    readonly property bool sysMicMuted: activeSource && activeSource.audio ? activeSource.audio.muted : false
+    readonly property PwNode activeSink: Audio.effectiveSink
+    readonly property real sysVolume: Audio.sinkVolumePercent
+    readonly property bool sysMuted: Audio.sinkMuted
 
-    readonly property bool wifiRadioEnabled: Networking.wifiEnabled
-    readonly property bool btRadioEnabled: Boolean(Bluetooth.defaultAdapter && Bluetooth.defaultAdapter.enabled)
-    readonly property bool sysAirplane: !wifiRadioEnabled && !btRadioEnabled
+    readonly property PwNode activeSource: Audio.effectiveSource
+    readonly property real sysMicVolume: Audio.sourceVolumePercent
+    readonly property bool sysMicMuted: Audio.sourceMuted
 
-    property int sysBrightness: 0
+    readonly property bool wifiRadioEnabled: Connectivity.wifiEnabled
+    readonly property bool btRadioEnabled: Connectivity.bluetoothEnabled
+    readonly property bool sysAirplane: Connectivity.airplaneMode
+
+    readonly property int sysBrightness: Brightness.value
+    readonly property bool brightnessInitialized: Brightness.initialized
+    readonly property string brightnessBackend: Brightness.backend
 
     property real lastVolume: -1
     property bool lastMuted: false
@@ -43,9 +44,87 @@ Item {
     property int lastCapsLock: -1
     property int lastNumLock: -1
     property int lastBrightness: -1
-    property bool brightnessInitialized: false
     property bool kbInitialized: false
+    property bool wantsKeyboardLayout: false
+    property bool kbLayoutInitialized: false
+    property bool kbLayoutSettling: false
+    property string lastKeyboardLayout: ""
     property bool isInitialized: false
+
+    function readWantsKeyboardLayout() {
+        if (typeof Config === "undefined") return false;
+        let osd = (Config.rawSettings && Config.rawSettings.osd) ? Config.rawSettings.osd : null;
+        if (!osd && typeof Config.getSetting === "function") {
+            osd = Config.getSetting("osd", null);
+        }
+        if (!osd || osd.showKeyboardLayout !== true) return false;
+        return osd.orientation !== "vertical";
+    }
+
+    function syncKeyboardLayoutSetting() {
+        let enabled = readWantsKeyboardLayout();
+        if (enabled === controller.wantsKeyboardLayout) return;
+        if (enabled) {
+            controller.kbLayoutInitialized = false;
+            controller.lastKeyboardLayout = "";
+            controller.wantsKeyboardLayout = true;
+            if (Compositor.keyboardLayoutReady) {
+                controller.lastKeyboardLayout = Compositor.keyboardLayoutFull || Compositor.keyboardLayout;
+                controller.kbLayoutInitialized = true;
+            }
+        } else {
+            kbLayoutSettleTimer.stop();
+            controller.kbLayoutSettling = false;
+            controller.kbLayoutInitialized = false;
+            controller.lastKeyboardLayout = "";
+            controller.wantsKeyboardLayout = false;
+        }
+    }
+
+    function handleKeyboardLayoutUpdate() {
+        if (!controller.wantsKeyboardLayout || !Compositor.keyboardLayoutReady) return;
+        let current = Compositor.keyboardLayoutFull || Compositor.keyboardLayout;
+        if (!current) return;
+        if (!controller.kbLayoutInitialized || !controller.isInitialized || controller.kbLayoutSettling) {
+            controller.lastKeyboardLayout = current;
+            controller.kbLayoutInitialized = true;
+            return;
+        }
+        if (current !== controller.lastKeyboardLayout) {
+            controller.lastKeyboardLayout = current;
+            controller.show("layout", Compositor.keyboardLayout);
+        }
+    }
+
+    Timer {
+        id: kbLayoutSettleTimer
+        interval: 250
+        repeat: false
+        onTriggered: {
+            controller.kbLayoutSettling = false;
+            if (controller.wantsKeyboardLayout && Compositor.keyboardLayoutReady) {
+                controller.lastKeyboardLayout = Compositor.keyboardLayoutFull || Compositor.keyboardLayout;
+                controller.kbLayoutInitialized = true;
+            }
+        }
+    }
+
+    Connections {
+        target: (typeof Config !== "undefined") ? Config : null
+        function onSettingsLoaded() { controller.syncKeyboardLayoutSetting(); }
+        function onRawSettingsChanged() { controller.syncKeyboardLayoutSetting(); }
+    }
+
+    Connections {
+        target: Compositor
+        enabled: controller.wantsKeyboardLayout
+        function onKeyboardLayoutFullChanged() { controller.handleKeyboardLayoutUpdate(); }
+        function onKeyboardLayoutReadyChanged() { controller.handleKeyboardLayoutUpdate(); }
+    }
+
+    Component.onCompleted: {
+        controller.syncKeyboardLayoutSetting();
+    }
 
     Timer {
         id: hideTimer
@@ -70,6 +149,10 @@ Item {
             controller.lastMicMuted = controller.sysMicMuted;
             controller.lastAirplane = controller.sysAirplane;
             controller.lastBrightness = controller.sysBrightness;
+            if (controller.wantsKeyboardLayout && Compositor.keyboardLayoutReady) {
+                controller.lastKeyboardLayout = Compositor.keyboardLayoutFull || Compositor.keyboardLayout;
+                controller.kbLayoutInitialized = true;
+            }
             controller.isInitialized = true;
         }
     }
@@ -114,14 +197,27 @@ Item {
         }
     }
 
+    onBrightnessInitializedChanged: {
+        if (controller.brightnessInitialized) {
+            controller.lastBrightness = controller.sysBrightness;
+            controller.briVal = controller.sysBrightness;
+        }
+    }
+
     onSysBrightnessChanged: {
-        if (!controller.isInitialized) return;
+        controller.briVal = controller.sysBrightness;
+        if (!controller.isInitialized || !controller.brightnessInitialized) {
+            controller.lastBrightness = controller.sysBrightness;
+            return;
+        }
         if (controller.lastBrightness !== controller.sysBrightness) {
             controller.lastBrightness = controller.sysBrightness;
             controller.show("brightness");
         }
     }
 
+    // Upstream reads lock keys from serpantinum-core; Ryoku keeps the sysfs/evdev
+    // watcher, running only while the bar is up.
     Process {
         id: kbWatcher
         running: controller.barActive
@@ -166,53 +262,13 @@ Item {
         }
     }
 
-    Process {
-        id: briWatcher
-        running: controller.barActive
-        command: ["bash", Caching.scriptsPath + "/brightness.sh", "watch"]
-        stdout: SplitParser {
-            onRead: data => {
-                briFetchDebounce.restart();
-            }
-        }
-    }
-
-    Timer {
-        id: briFetchDebounce
-        interval: 30
-        repeat: false
-        onTriggered: {
-            briFetcher.running = false;
-            briFetcher.running = true;
-        }
-    }
-
-    Process {
-        id: briFetcher
-        running: controller.barActive
-        command: ["bash", Caching.scriptsPath + "/brightness.sh", "get"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let out = this.text.trim();
-                if (out !== "") {
-                    let val = parseInt(out);
-                    if (!isNaN(val)) {
-                        if (!controller.brightnessInitialized) {
-                            controller.lastBrightness = val;
-                            controller.brightnessInitialized = true;
-                        }
-                        controller.sysBrightness = val;
-                        controller.briVal = val;
-                    }
-                }
-            }
-        }
-    }
-
     function show(k, v, scr) {
         controller.kind = k || "volume";
         if (controller.kind === "brightness" && v !== undefined) {
             controller.briVal = parseInt(v) || 0;
+        } else if (controller.kind === "layout") {
+            controller.stateVal = (v !== undefined && v !== "") ? v.toString() : Compositor.keyboardLayout;
+            controller.layoutName = Compositor.keyboardLayoutFull;
         } else if (v !== undefined) {
             controller.stateVal = v.toString();
         }
@@ -228,7 +284,7 @@ Item {
     }
 
     IpcHandler {
-        target: "osd"
+        target: "python-osd"
 
         function show(kind: string): void {
             controller.show(kind);

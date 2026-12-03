@@ -19,13 +19,19 @@ QtObject {
         return u;
     }
 
-    readonly property string home: Quickshell.env("HOME")
-    readonly property string xdgRuntimeDir: Quickshell.env("XDG_RUNTIME_DIR")
-
+    readonly property string home: Quickshell.env("HOME") || ""
+    readonly property string xdgRuntimeDir: Quickshell.env("XDG_RUNTIME_DIR") || ""
+    readonly property string xdgConfigHome: Quickshell.env("XDG_CONFIG_HOME") || (home + "/.config")
+    readonly property string xdgDataHome: Quickshell.env("XDG_DATA_HOME") || (home + "/.local/share")
+    readonly property string xdgStateHome: Quickshell.env("XDG_STATE_HOME") || (home + "/.local/state")
+    readonly property string xdgCacheHome: Quickshell.env("XDG_CACHE_HOME") || (home + "/.cache")
+    readonly property string xdgPicturesDir: Quickshell.env("XDG_PICTURES_DIR") || (home + "/Pictures")
 
     // Persistent data on disk
-    readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME") || (home + "/.cache")) + "/ryoku/python"
-    readonly property string stateDir: (Quickshell.env("XDG_STATE_HOME") || (home + "/.local/state")) + "/ryoku/python"
+    readonly property string configDir: xdgConfigHome + "/ryoku/python"
+    readonly property string dataDir: xdgDataHome + "/ryoku/python"
+    readonly property string stateDir: xdgStateHome + "/ryoku/python"
+    readonly property string cacheDir: xdgCacheHome + "/ryoku/python"
 
     // Ephemeral data in RAM (tmpfs); ryoku's compositor name replaces the
     // upstream's, so a stray "serpantinum" run-dir never shadows this one.
@@ -36,43 +42,46 @@ QtObject {
     readonly property string scriptsPath: payloadDir + "/scripts"
     readonly property string watchersPath: payloadDir + "/watchers"
 
-    function getCacheDir(widgetName) {
-        if (!widgetName || widgetName === "serpantinum" || cacheDir.endsWith("/" + widgetName)) {
-            Quickshell.execDetached(["mkdir", "-p", cacheDir]);
-            return cacheDir;
+    // Each directory is created once per session, not on every lookup.
+    property var _ensuredDirs: ({})
+
+    function _ensureDir(dirPath) {
+        if (!dirPath || _ensuredDirs[dirPath]) return;
+        _ensuredDirs[dirPath] = true;
+        Quickshell.execDetached(["mkdir", "-p", dirPath]);
+    }
+
+    function _ensureSubdir(base, sub) {
+        if (!sub || sub === "serpantinum" || base.endsWith("/" + sub)) {
+            _ensureDir(base);
+            return base;
         }
-        var finalPath = cacheDir + "/" + widgetName;
-        Quickshell.execDetached(["mkdir", "-p", finalPath]);
+        let finalPath = base + "/" + sub;
+        _ensureDir(finalPath);
         return finalPath;
+    }
+
+    function getConfigDir(widgetName) {
+        return _ensureSubdir(configDir, widgetName);
+    }
+
+    function getDataDir(widgetName) {
+        return _ensureSubdir(dataDir, widgetName);
+    }
+
+    function getCacheDir(widgetName) {
+        return _ensureSubdir(cacheDir, widgetName);
     }
 
     function getStateDir(widgetName) {
-        if (!widgetName || widgetName === "serpantinum" || stateDir.endsWith("/" + widgetName)) {
-            Quickshell.execDetached(["mkdir", "-p", stateDir]);
-            return stateDir;
-        }
-        var finalPath = stateDir + "/" + widgetName;
-        Quickshell.execDetached(["mkdir", "-p", finalPath]);
-        return finalPath;
+        return _ensureSubdir(stateDir, widgetName);
     }
 
     function getRunDir(widgetName) {
-        if (!widgetName || widgetName === "serpantinum" || runDir.endsWith("/" + widgetName)) {
-            Quickshell.execDetached(["mkdir", "-p", runDir]);
-            return runDir;
-        }
-        var finalPath = runDir + "/" + widgetName;
-        Quickshell.execDetached(["mkdir", "-p", finalPath]);
-        return finalPath;
+        return _ensureSubdir(runDir, widgetName);
     }
 
     function getLogDir(widgetName) {
-        if (!widgetName || widgetName === "serpantinum" || logDir.endsWith("/" + widgetName)) {
-            Quickshell.execDetached(["mkdir", "-p", logDir]);
-            return logDir;
-        }
-        var finalPath = logDir + "/" + widgetName;
-        Quickshell.execDetached(["mkdir", "-p", finalPath]);
-        return finalPath;
+        return _ensureSubdir(logDir, widgetName);
     }
 }

@@ -798,22 +798,18 @@ Item {
         }
     }
 
+    // The image picker is the wallpaper picker part `qsbar-picker`
+    // (qml/components/wallpaperPicker/qsbar-picker/), not a bar popup. The bar
+    // asks Ryoku's wallpaper-picker route for it, so whichever picker is
+    // selected answers; PickerRequest carries the mode to qsbar's own picker.
+    // The route toggles, as the bar's button did.
     function openImagePicker(mode, screen) {
-        if (imagePickerVisible && imagePickerMode !== mode)
-            imagePickerVisible = false
-        if (screen && screen.name !== "") activatePopupScreen(screen)
-        else activateFocusedPopupScreen()
-        mediaBrowserVisible = false
-        imagePickerMode = mode
-        imagePickerVisible = true
+        closePopups()
+        PickerRequest.mode = mode
+        Ryoku.ShellState.requestSurfaceActive("wallpaper-picker", screen && screen.name ? screen.name : "")
     }
 
     function toggleImagePicker(mode, screen) {
-        if (imagePickerVisible && imagePickerMode === mode) {
-            imagePickerVisible = false
-            return
-        }
-
         openImagePicker(mode, screen)
     }
 
@@ -1931,15 +1927,13 @@ Item {
     // spam). Detected once by makoDetectProc below.
     property bool _makoAvailable: false
     readonly property string notificationsStatePath: Quickshell.env("HOME") + "/.local/state/ryoku/notifications.json"
-    property bool screenRecording: false
-    property int screenRecordingElapsed: 0
-    property string _screenRecordingPid: ""
-    property string _screenRecordingElapsedProbePid: ""
-    property int _screenRecordingBaseElapsed: 0
-    property real _screenRecordingBaseMs: 0
-    readonly property string screenRecordingStatePath: (Quickshell.env("RYOKU_STATE_PATH") || (Quickshell.env("HOME") + "/.local/state/ryoku")) + "/recorder-status.json"
-    property bool _recordingRefreshPending: false
-    property bool _gsrAvailable: true
+    // Ryoku's recorder owns every capture and its clock (pauses left out); the
+    // bar only mirrors it, so nothing here probes GSR or reads its status file.
+    readonly property bool screenRecording: Ryoku.Recorder.active
+    readonly property int screenRecordingElapsed: Ryoku.Recorder.elapsedSec
+    function stopScreenRecording() {
+        Ryoku.Recorder.stop()
+    }
     property string voxState: "idle"          // idle/recording/transcribing
     property string voxHint: ""
     property bool voxAvailable: true
@@ -2016,44 +2010,6 @@ Item {
         // actually installed. Without this guard the Process fails to spawn on
         // every refresh (mako is not a Ryoku dependency), spamming the log.
         if (_makoAvailable && !dndProc.running) dndProc.running = true
-    }
-    function refreshRecordingStatus() {
-        if (!_gsrAvailable) return
-        if (recordingPidProc.running) {
-            _recordingRefreshPending = true
-            return
-        }
-        recordingPidProc.running = true
-    }
-    function reconcileSlowStatusIndicators() {
-        refreshRecordingStatus()
-    }
-    function setScreenRecordingPid(pid) {
-        pid = String(pid || "").trim()
-        if (pid === _screenRecordingPid) return
-
-        _screenRecordingPid = pid
-        if (pid === "") {
-            screenRecording = false
-            screenRecordingElapsed = 0
-            _screenRecordingBaseElapsed = 0
-            _screenRecordingBaseMs = 0
-            _screenRecordingElapsedProbePid = ""
-            return
-        }
-
-        screenRecording = true
-        screenRecordingElapsed = 0
-        _screenRecordingBaseElapsed = 0
-        _screenRecordingBaseMs = Date.now()
-        _screenRecordingElapsedProbePid = pid
-        recordingElapsedProc.command = ["ps", "-o", "etimes=", "-p", pid]
-        recordingElapsedProc.running = false
-        recordingElapsedProc.running = true
-    }
-    function updateScreenRecordingElapsed() {
-        if (!screenRecording || _screenRecordingBaseMs <= 0) return
-        screenRecordingElapsed = _screenRecordingBaseElapsed + Math.floor((Date.now() - _screenRecordingBaseMs) / 1000)
     }
     function refreshVoxtypeStatus() {
         if (!voxAvailable && !modStatus) return
@@ -2186,84 +2142,12 @@ Item {
         }
     }
 
-    // Detection rides GSR's IPC socket, the Ryoku-scoped liveness check: a foreign
-    // gpu-screen-recorder is invisible to it. When it is up, the recorder-status.json
-    // the backend writes carries the pid the elapsed clock probes.
-    Process {
-        id: recordingPidProc
-        command: ["sh", "-c",
-            "command -v gsr-cli >/dev/null 2>&1 || exit 127; "
-            + "gsr-cli -ipc \"${XDG_RUNTIME_DIR:-/tmp}/ryoku-gsr.sock\" status >/dev/null 2>&1 || exit 1; "
-            + "cat \"${RYOKU_STATE_PATH:-$HOME/.local/state/ryoku}/recorder-status.json\" 2>/dev/null"]
-        running: false
-        onExited: (exitCode) => {
-            if (exitCode === 127) theme._gsrAvailable = false
-            if (exitCode !== 0) theme.setScreenRecordingPid("")
-            if (theme._recordingRefreshPending) {
-                theme._recordingRefreshPending = false
-                theme.refreshRecordingStatus()
-            }
-        }
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var pid = ""
-                try { pid = String(JSON.parse(this.text || "{}").recorderPid || "") } catch (e) { pid = "" }
-                theme.setScreenRecordingPid(pid)
-            }
-        }
-    }
-
-    FileView {
-        id: screenRecordingStateFile
-        path: theme.screenRecordingStatePath
-        watchChanges: true
-        printErrors: false
-        onFileChanged: {
-            screenRecordingStateFile.reload()
-            theme.refreshRecordingStatus()
-        }
-        onLoaded: theme.refreshRecordingStatus()
-        onLoadFailed: theme.refreshRecordingStatus()
-    }
-
-    Process {
-        id: recordingElapsedProc
-        command: ["true"]
-        running: false
-        stdout: StdioCollector {
-            onStreamFinished: {
-                if (theme._screenRecordingElapsedProbePid !== theme._screenRecordingPid) return
-                var elapsed = parseInt(this.text.trim())
-                if (isNaN(elapsed)) elapsed = 0
-                theme._screenRecordingBaseElapsed = Math.max(0, elapsed)
-                theme._screenRecordingBaseMs = Date.now()
-                theme.updateScreenRecordingElapsed()
-            }
-        }
-    }
-
     Timer {
         interval: 1500
         running: theme._statusPollingWanted
         repeat: true
         triggeredOnStart: true
         onTriggered: theme.refreshStatusIndicators()
-    }
-
-    Timer {
-        interval: 45000
-        running: theme._statusPollingWanted
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: theme.reconcileSlowStatusIndicators()
-    }
-
-    Timer {
-        interval: 1000
-        running: theme.screenRecording
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: theme.updateScreenRecordingElapsed()
     }
 
     Process {

@@ -11,6 +11,14 @@
       "source": "LICENSE"
     },
     {
+      "destination": "NOTICE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "15a770b464f376f725658c6929f01d5f6223475bf95fcfde2c058405d4118f96",
+      "size": 1138,
+      "source": "NOTICE"
+    },
+    {
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
@@ -22,56 +30,744 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "1223344471840a0f8b8b1d05332489d45820bfa0c26a2d1687fe320cfd2113c4",
-      "size": 2360,
+      "sha256": "3546c02c1bc511246a8d96611122d3a3e8c6f4bf67f54a27d667fc7b46d6d6b3",
+      "size": 4769,
       "source": "README.md"
     },
     {
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "61a39d380d4b3d78eed4bfeb24fd50ee7ecff9f9c6cb541e4b1a5e0a9065f72a",
-      "size": 13737,
+      "sha256": "22b77c22fbf826018bba8e0391bfb19f3ace7c646ca03bd91eeac8d709b30ff3",
+      "size": 13874,
       "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-catppuccin-frappe.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8add1450f28e102b21b0a299fcd335c77b77e2ead2ab9572d33e8c0d90b75b8f",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-catppuccin-frappe.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-catppuccin-latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "df4ca254c28e5b8b1ece6844b3ca07b8e1f094c606f9f8968c0447c9f196f092",
+      "size": 425,
+      "source": "data/colorschemes/caelestia-catppuccin-latte.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-catppuccin-macchiato.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dd360e61d0b2f3b30b8790ee8525b54c311a27338c872a561315c7fa1979ca7b",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-catppuccin-macchiato.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-catppuccin-mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9431242a9d0d24d0f4eaf229641ddb63646419c433638513cc4f0f7758d34035",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-catppuccin-mocha.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-darkgreen-hard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d5045e3586ff9202af3f006dbeb856bf8cfae68c7e52fe5b5a7c683769a7ae9e",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-darkgreen-hard.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-darkgreen.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "73aefdad3c0997f0596daf11144be2b1a0cfbb2cbfdd277b0471c760b7097337",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-darkgreen.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b396f6cafcc54919253b071a01ccf0a583f828df88fb161f304e6ba3fdd19a4f",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-dracula.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-everblush.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "be9c4410288359f5085358c4ca542bc9fa33a79bed59721b61e61abf8a745c55",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-everblush.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-everforest-hard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2d86e1fcfc4e99b706838d05edb2767d4046f859e3ab698104378a68f84d6277",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-everforest-hard.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-everforest-soft.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8b7c7eb91e1697e09e9060ea8a7aedc93f1b9798b6460337688df3b08ebafb7d",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-everforest-soft.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "83efa3854124e4afd0dddd44f343d839d445ac4288b80ff9359780ecae2950e2",
+      "size": 846,
+      "source": "data/colorschemes/caelestia-everforest.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-gruvbox-hard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a129e831fc023ce98141b2a24909a6fb6c12e04adfba7f8c6e9a5daee98761cf",
+      "size": 846,
+      "source": "data/colorschemes/caelestia-gruvbox-hard.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-gruvbox-soft.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3348bba10ef6d32a70d8aa8a4a5cb8c54d036ba82662925eeade2b2a87a1de4d",
+      "size": 846,
+      "source": "data/colorschemes/caelestia-gruvbox-soft.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c0730f7eb147e01cdc96158e0286de51e095fd7b639e4c692f6362a83ec585cc",
+      "size": 846,
+      "source": "data/colorschemes/caelestia-gruvbox.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2014caa3bef42bbd0eb6d2d2d6f4183ef4c276dc7f00f35cebf0628368199477",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-nord.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-oldworld.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "28970af2c1c3ed8b52336df9a76602c440fd4933769d1e5417ed3ccb21ff26ce",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-oldworld.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-onedark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d3937ae824d19da91f6f2f0e27f1d08ea13f34c9ce5db66331dcdbd3e4ede1cb",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-onedark.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-rosepine-dawn.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "679eb416c1ed6025402c4f471b0d621823accf6ed83985d61a7eccde9a3f18ba",
+      "size": 425,
+      "source": "data/colorschemes/caelestia-rosepine-dawn.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-rosepine-moon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2dac1af3fc35808ddbab0ddf293fa0a986228620850f96e7ee22ae3435d0cb9d",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-rosepine-moon.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-rosepine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2898bad7241359a8a1bcb71d3d158be2f0c989ee0eb2d7eabb1b7e93d3393c58",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-rosepine.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-shadotheme.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "57b063302f14d5da2d8da4a9b8bb28be9afa94427363979537be28f8b727a3cb",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-shadotheme.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-signature.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ce8c0aa6826f84578379aa5b4765843f47e36f492a93c53c68aff3ee67f1c72f",
+      "size": 846,
+      "source": "data/colorschemes/caelestia-signature.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-solarized.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8507f9bb5a58cc8db97864706eb554294e5b4590ccd44e7d5a5ed7c84678ec3e",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-solarized.json"
+    },
+    {
+      "destination": "data/colorschemes/caelestia-tokyonight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e91810131c0fe867ed2c2d57b76d093b75030dbb00a46db888574d0c5374941",
+      "size": 424,
+      "source": "data/colorschemes/caelestia-tokyonight.json"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "62591359916f5d8355ce99875b61c7012608aaaed60e98e1ab509db051129029",
-      "size": 29116,
+      "sha256": "edb892c527ae8bd419e81f29e0fa781efea4dc42c2938c2657a0977634dfdeb9",
+      "size": 29398,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/caelestia-catppuccin-frappe.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de638a7e4545de578db3ab93a5aeaa7dab7e2141ffa480734f153bd5e1a5e795",
+      "size": 209,
+      "source": "data/presets/caelestia-catppuccin-frappe.json"
+    },
+    {
+      "destination": "data/presets/caelestia-catppuccin-latte.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0c920039dd7d6c83bb24c3123d4bc75b75c5354bb75055b5803e189670feba10",
+      "size": 209,
+      "source": "data/presets/caelestia-catppuccin-latte.json"
+    },
+    {
+      "destination": "data/presets/caelestia-catppuccin-macchiato.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42594d8a7cd3a0538e82f65eb00b301121e8c15e2c65ea3b58667999258194a1",
+      "size": 212,
+      "source": "data/presets/caelestia-catppuccin-macchiato.json"
+    },
+    {
+      "destination": "data/presets/caelestia-catppuccin-mocha.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a50761b01413a538a38fd0b3df847530aea5f22d79a31632253a6e88913f72c",
+      "size": 208,
+      "source": "data/presets/caelestia-catppuccin-mocha.json"
+    },
+    {
+      "destination": "data/presets/caelestia-darkgreen-hard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cc4f7aed4188612918248de9be81b70d08611e99f89b68e72ec266e8f736047e",
+      "size": 206,
+      "source": "data/presets/caelestia-darkgreen-hard.json"
+    },
+    {
+      "destination": "data/presets/caelestia-darkgreen.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dde14b301327b8bb2a6b205cdd5df8cb7dcf842c9140c852108dfb5a2a0dd063",
+      "size": 201,
+      "source": "data/presets/caelestia-darkgreen.json"
+    },
+    {
+      "destination": "data/presets/caelestia-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "538e61afbd50a6c48f987a152fb5854738847ac23a2e4e845e1a884eb58b7627",
+      "size": 121,
+      "source": "data/presets/caelestia-default.json"
+    },
+    {
+      "destination": "data/presets/caelestia-dracula.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "690a3bbc4be4f59bf5ad63219326db891e7a5d329d1b7cc4b7bd4b62e9b369c6",
+      "size": 199,
+      "source": "data/presets/caelestia-dracula.json"
+    },
+    {
+      "destination": "data/presets/caelestia-everblush.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd3bc55d1d5cb3a9f0b29d66fb809d446d9f9e18ef5981e562d68bd784a3b2cf",
+      "size": 201,
+      "source": "data/presets/caelestia-everblush.json"
+    },
+    {
+      "destination": "data/presets/caelestia-everforest-hard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f46b6836a562f87f5e4827c20187a43ea406d02549d3da444c6d6aa849de4ceb",
+      "size": 207,
+      "source": "data/presets/caelestia-everforest-hard.json"
+    },
+    {
+      "destination": "data/presets/caelestia-everforest-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d0c74be478b69a0918a9f1e12a25bcf84bf9f0bd026c0f5115183cb5097cd40a",
+      "size": 203,
+      "source": "data/presets/caelestia-everforest-light.json"
+    },
+    {
+      "destination": "data/presets/caelestia-everforest-soft.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6f980f15405ed18626e1c9ad308a935513cac306426b26d0e36fea52295bb2f7",
+      "size": 207,
+      "source": "data/presets/caelestia-everforest-soft.json"
+    },
+    {
+      "destination": "data/presets/caelestia-everforest.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9986dfda03a18cece55199d56e85c122a689034b2880de973f5a60f4e5d57a35",
+      "size": 202,
+      "source": "data/presets/caelestia-everforest.json"
+    },
+    {
+      "destination": "data/presets/caelestia-gruvbox-hard-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "88548008c0783d5dcd5ae9e5f835b297a87eec321d6c662cc011a947c5cbbf8f",
+      "size": 205,
+      "source": "data/presets/caelestia-gruvbox-hard-light.json"
+    },
+    {
+      "destination": "data/presets/caelestia-gruvbox-hard.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ff519016c1cab00cf857f35f3e049e253630b9c80cde6e937b0216becce61858",
+      "size": 204,
+      "source": "data/presets/caelestia-gruvbox-hard.json"
+    },
+    {
+      "destination": "data/presets/caelestia-gruvbox-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7f4511d481176de6f773d6bb08bab80db794cf15248ab5d2281b59cd6303b4b8",
+      "size": 200,
+      "source": "data/presets/caelestia-gruvbox-light.json"
+    },
+    {
+      "destination": "data/presets/caelestia-gruvbox-soft-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d035da7e6db4a4979e4bf608fa9ef57ca6927d61e75616acaaafd5c8eb8c81e5",
+      "size": 205,
+      "source": "data/presets/caelestia-gruvbox-soft-light.json"
+    },
+    {
+      "destination": "data/presets/caelestia-gruvbox-soft.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "db1c9b4177b8eb76c0705f2d73438484c9b91482df6808160f529fa7abc27845",
+      "size": 204,
+      "source": "data/presets/caelestia-gruvbox-soft.json"
+    },
+    {
+      "destination": "data/presets/caelestia-gruvbox.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ba58f1585d4e11b283dff4709c4796d56defac25ea8c6deaac12df56ab7e192",
+      "size": 199,
+      "source": "data/presets/caelestia-gruvbox.json"
+    },
+    {
+      "destination": "data/presets/caelestia-nord.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd26f47309ee1af7e4e2d2c9f5dce8603cb4bebeeccf8cec3412bd09730bb578",
+      "size": 196,
+      "source": "data/presets/caelestia-nord.json"
+    },
+    {
+      "destination": "data/presets/caelestia-oldworld.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6a7b4e4fa42b3896db08094241df5d09fb75515e40c79b34206ae84b3bb6da54",
+      "size": 200,
+      "source": "data/presets/caelestia-oldworld.json"
+    },
+    {
+      "destination": "data/presets/caelestia-onedark.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "12cdc5bc43c25382869eabaedda693f8021cee36b7d47f132b162291f5779a97",
+      "size": 199,
+      "source": "data/presets/caelestia-onedark.json"
+    },
+    {
+      "destination": "data/presets/caelestia-rosepine-dawn.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc5503ed161060cc53ef311efd8cc72990b3ac8829f50d6a9119dcee90656d94",
+      "size": 206,
+      "source": "data/presets/caelestia-rosepine-dawn.json"
+    },
+    {
+      "destination": "data/presets/caelestia-rosepine-moon.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de5dd9b1feeb4cf44641dea42af7a6bed572fea69096757e5f4917091f1f909c",
+      "size": 205,
+      "source": "data/presets/caelestia-rosepine-moon.json"
+    },
+    {
+      "destination": "data/presets/caelestia-rosepine.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a340c8b9a7e2fcdf6cf99e85bd9992753753a8858548f51ba0fbfa1e2ad2d02e",
+      "size": 200,
+      "source": "data/presets/caelestia-rosepine.json"
+    },
+    {
+      "destination": "data/presets/caelestia-shadotheme.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3cde066d4e1afe79c3463c1c822d150114eb45a688f424941afb76dc3dabbbaf",
+      "size": 202,
+      "source": "data/presets/caelestia-shadotheme.json"
+    },
+    {
+      "destination": "data/presets/caelestia-signature-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7ce3851e093419ec35676214031c9c8609b28378551d14fcbe21999c4ae3633a",
+      "size": 202,
+      "source": "data/presets/caelestia-signature-light.json"
+    },
+    {
+      "destination": "data/presets/caelestia-signature.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "95900e805998317c18ff53e2592c8b146207bfe7488d20db1e79f790766cccd0",
+      "size": 201,
+      "source": "data/presets/caelestia-signature.json"
+    },
+    {
+      "destination": "data/presets/caelestia-solarized.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c02e0affe9cf4cbdbbc2a49a0ff37fbe1106f4d26bb39d3d9498dd6e309328c",
+      "size": 201,
+      "source": "data/presets/caelestia-solarized.json"
+    },
+    {
+      "destination": "data/presets/caelestia-tokyonight.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0657ee21677c9dea02fde021a56f5ae5500eb9be792ea3cb5952c9e8e8e2d3fa",
+      "size": 202,
+      "source": "data/presets/caelestia-tokyonight.json"
+    },
+    {
+      "destination": "data/source/schemes/caelestia/default/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7d3caea361fe814936f6253596f6cd6aeee9b18d0f69d0b35f5043631b11c802",
+      "size": 2367,
+      "source": "data/source/schemes/caelestia/default/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/caelestia/default/light.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5af50994a4911658a5bf1ccbd5a7c04b582bef3e721f7b9cf76e0adc6fc07364",
+      "size": 2367,
+      "source": "data/source/schemes/caelestia/default/light.txt"
+    },
+    {
+      "destination": "data/source/schemes/catppuccin/frappe/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1096988ae95b2851ca5a7f4dc13130ef04d8af42d723ab9c8ef3e53bd1fdf4d7",
+      "size": 2105,
+      "source": "data/source/schemes/catppuccin/frappe/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/catppuccin/latte/light.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fc49d79b71d33ea21fe40db2550a5f068533d39cedf1c22249b808da390449e2",
+      "size": 2105,
+      "source": "data/source/schemes/catppuccin/latte/light.txt"
+    },
+    {
+      "destination": "data/source/schemes/catppuccin/macchiato/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "93b69120f77b08d7d0272d35f73d3a32a2185ff7cfc3f8af33d754fb42f49a71",
+      "size": 2105,
+      "source": "data/source/schemes/catppuccin/macchiato/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/catppuccin/mocha/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "330b0311894108a7ac52789b5ae5eac5d4dc520785354ab8fdd17243ca8c44ea",
+      "size": 2105,
+      "source": "data/source/schemes/catppuccin/mocha/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/darkgreen/hard/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b67cb37a20047df9dea4e84076e0a087d99b02d6957b4bbe3c6bb602a6089e3d",
+      "size": 2105,
+      "source": "data/source/schemes/darkgreen/hard/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/darkgreen/medium/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "632db88254aafc8964f38fecf16ae25bcbc804f10a4af0367399bdfa9613469b",
+      "size": 2105,
+      "source": "data/source/schemes/darkgreen/medium/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/dracula/medium/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "be8b909d1784e40c0d0139c035533fe5bcf2e294b4928b093e8686118a9dc03f",
+      "size": 2106,
+      "source": "data/source/schemes/dracula/medium/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/everblush/medium/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "46cd80717fb37a9aa46fc0cefa35c10c73c444d77f8b58b6b1bdecaee81a67b3",
+      "size": 2106,
+      "source": "data/source/schemes/everblush/medium/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/everforest/hard/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ac998c220465b550a1e828cf343ecd5e39230333f63626535957960ffc6a681",
+      "size": 2106,
+      "source": "data/source/schemes/everforest/hard/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/everforest/medium/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bdf79cd39d828657357878ddedc2bd1606b08e50d52a4bd29f03a20239695492",
+      "size": 2106,
+      "source": "data/source/schemes/everforest/medium/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/everforest/medium/light.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c69dbcadb1e95149fa70128839825c9e3eec4fd0171d3b6f4db703375a76974",
+      "size": 2106,
+      "source": "data/source/schemes/everforest/medium/light.txt"
+    },
+    {
+      "destination": "data/source/schemes/everforest/soft/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0a2a44d022ac6b00ab36144450129ac921cdb5db9f669b5a1f28a48db98ecba6",
+      "size": 2106,
+      "source": "data/source/schemes/everforest/soft/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/gruvbox/hard/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "04e9f4506d3dc9782be1f68f65dc6568c579fa2175fbc4efb512062b4c47192f",
+      "size": 2105,
+      "source": "data/source/schemes/gruvbox/hard/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/gruvbox/hard/light.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "723f915d7148bd83ff028c8bdd3add5928c35cecb9297d483129bae2d9c3eaeb",
+      "size": 2105,
+      "source": "data/source/schemes/gruvbox/hard/light.txt"
+    },
+    {
+      "destination": "data/source/schemes/gruvbox/medium/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d023d621c8e74c260b51c9dee63b0418ef52714de6004b757968653387dcc77f",
+      "size": 2105,
+      "source": "data/source/schemes/gruvbox/medium/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/gruvbox/medium/light.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3445e13466ef4fd9722af33094a37e07767ccb64fff2a5d30c8682f30b3e6cee",
+      "size": 2105,
+      "source": "data/source/schemes/gruvbox/medium/light.txt"
+    },
+    {
+      "destination": "data/source/schemes/gruvbox/soft/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c4cc93f43b74966c3f930d731646dd4b8a205b38497c08af8e6434216ceae33",
+      "size": 2105,
+      "source": "data/source/schemes/gruvbox/soft/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/gruvbox/soft/light.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "82dc1bed46a40139a1d98c7fe9aea07cd874e1578188bc4dddec5c174cb50628",
+      "size": 2105,
+      "source": "data/source/schemes/gruvbox/soft/light.txt"
+    },
+    {
+      "destination": "data/source/schemes/nord/medium/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9c123d41d7eff939d2553a37707d2417c73286821c871bf857573364bf0921ae",
+      "size": 2106,
+      "source": "data/source/schemes/nord/medium/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/oldworld/default/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e7055327e7391b624789a9bd0d6cddd44e7f81cebd3a3b984afca3d7e6709c49",
+      "size": 2105,
+      "source": "data/source/schemes/oldworld/default/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/onedark/default/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9f1d465ae05869f35b5cdc0dbf37e2490f8b65507c8f3af2448f6844dada7e0d",
+      "size": 2105,
+      "source": "data/source/schemes/onedark/default/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/rosepine/dawn/light.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "07fd0b2f782d0da790de5bd1ebc58a1c343396db5188a6d80261f69da3e089cf",
+      "size": 2105,
+      "source": "data/source/schemes/rosepine/dawn/light.txt"
+    },
+    {
+      "destination": "data/source/schemes/rosepine/main/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "55526c9288495dd63703746e22d7bad52cbc9ee29103a1c4f794f0548f695c7a",
+      "size": 2105,
+      "source": "data/source/schemes/rosepine/main/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/rosepine/moon/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e8baa7b7aff8f593c5114a62a9801f78c52786a31b21a191be59bdb759a06e4e",
+      "size": 2105,
+      "source": "data/source/schemes/rosepine/moon/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/shadotheme/default/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "19636f0ed6359e22e680fd59e13e3becad7ca8e69fba11f895e3960b209cfeed",
+      "size": 2105,
+      "source": "data/source/schemes/shadotheme/default/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/solarized/medium/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "816dd8fd5099ee34baf1bbffcdb8e564f28284625fb4ad6c2b8d1f24753de1f3",
+      "size": 2106,
+      "source": "data/source/schemes/solarized/medium/dark.txt"
+    },
+    {
+      "destination": "data/source/schemes/tokyonight/medium/dark.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e211c881a1606bd7e6d1a1b47f8f563b44725a6fcb4c449b660394a6b3014569",
+      "size": 2106,
+      "source": "data/source/schemes/tokyonight/medium/dark.txt"
+    },
+    {
+      "destination": "data/upstream/contributions.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a4c5351cee5c415334333ddb5e05130294ca5d08b56d489f67979c68a7c24712",
+      "size": 11111,
+      "source": "data/upstream/contributions.json"
+    },
+    {
+      "destination": "data/upstream/divergence.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9a70ed7c7f71fed2f70a5ae2b667faf1eb2533ec731b816a3a473a07ff17a160",
+      "size": 57667,
+      "source": "data/upstream/divergence.json"
     },
     {
       "destination": "data/upstream/integration.json",
       "install": true,
       "mode": "0644",
-      "sha256": "091294a679a1902d81e94c3127d200d0aed62da519f56897c68711ea3a438c5a",
-      "size": 25102,
+      "sha256": "de44878b4e2819886b90b002143126ca259bce0bbaf863339df724a3083bb0c6",
+      "size": 7233,
       "source": "data/upstream/integration.json"
+    },
+    {
+      "destination": "data/upstream/lock.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "462f1f3a8764a276cfedfae76171e818be3cd35c894fd18e7df94397c9658763",
+      "size": 123392,
+      "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "d5d2bfe061a0e938ee9a89734ae98989b5e16e2fd2777b78f7636410c23ec6da",
-      "size": 811,
+      "sha256": "38a474f57f8ddd1f3e9c534b436e2b62e817066d1d1aef57ae702d61718ed08b",
+      "size": 1041,
       "source": "item.toml"
     },
     {
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "64e83ad424d0732ace1e6283f9e3e40d952ed2f6986b2e201011c021056d1cd8",
-      "size": 76354,
+      "sha256": "92483d8b1a942af286ab5bb03373bf6c84ce32569bb153b705bbf4e85b149aac",
+      "size": 133742,
       "source": "preview.webp"
     },
     {
       "destination": "qml/Scene.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "572904d2c394e0ac4401023a326ac93d859b8d499eb971e0f8b75ec42de8a65d",
-      "size": 3679,
+      "sha256": "0e412987701b639cb1b8204be6be84ffadb26960a5c7fa379ffa69aae3cd7cd8",
+      "size": 4091,
       "source": "qml/Scene.qml"
     },
     {
@@ -539,6 +1235,22 @@
       "source": "qml/components/images/qmldir"
     },
     {
+      "destination": "qml/components/launcher/caelestia-launcher/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "90be4c730018768f26bc234db4570dc489336461310098687105403bcfd7785e",
+      "size": 7553,
+      "source": "qml/components/launcher/caelestia-launcher/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/caelestia-launcher/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc370c87d6dfd1a713f2c51dcee053c19498193ea810dfd000f509448dba1350",
+      "size": 387,
+      "source": "qml/components/launcher/caelestia-launcher/component.toml"
+    },
+    {
       "destination": "qml/components/misc/CustomShortcut.qml",
       "install": true,
       "mode": "0644",
@@ -577,6 +1289,22 @@
       "sha256": "7a86499cd1401178c24b33c77ba8e3212b45fc2e094119c226f79db41919a8ba",
       "size": 298,
       "source": "qml/components/qmldir"
+    },
+    {
+      "destination": "qml/components/recording/caelestia-recording/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "54bef14790ae3fd33625f3ebc270a5222f04f5ba8cad6b4cea03a9d62662897f",
+      "size": 2055,
+      "source": "qml/components/recording/caelestia-recording/Main.qml"
+    },
+    {
+      "destination": "qml/components/recording/caelestia-recording/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2337265a4cf1dcde2f858f7e8bf39bfe13ab5cf414553234b87899b51fa4070e",
+      "size": 246,
+      "source": "qml/components/recording/caelestia-recording/component.toml"
     },
     {
       "destination": "qml/components/widgets/CoverArt.qml",
@@ -694,8 +1422,8 @@
       "destination": "qml/config/GlobalConfig.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1c968bf39c02a5acfd1625dca2362bb10a75dee6522d051359c34b859c1a9630",
-      "size": 78100,
+      "sha256": "fd9536799aaabaa9084829e08a8ea25a54c02f7df8e8d4bb4566646372b4688d",
+      "size": 78304,
       "source": "qml/config/GlobalConfig.qml"
     },
     {
@@ -1342,8 +2070,8 @@
       "destination": "qml/modules/drawers/Regions.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "04e52f5f082237c4cfd6ef3941afce89c75048f138133526bc72f79f7d8fcc63",
-      "size": 2344,
+      "sha256": "bdfeaa64252131b51ba85e5f52f73154714587958ad983a44cf08f8bd957605d",
+      "size": 2338,
       "source": "qml/modules/drawers/Regions.qml"
     },
     {
@@ -1486,8 +2214,8 @@
       "destination": "qml/modules/launcher/services/Schemes.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "94c21d141f3d383133795ddc7e42fddd453f7ffb889d59687d17de0a500d90c3",
-      "size": 2068,
+      "sha256": "4e102af9c48cb47514c8ca8f7893ddfcd1c2c4979062f93bbab9931fd0f9a19f",
+      "size": 3253,
       "source": "qml/modules/launcher/services/Schemes.qml"
     },
     {
@@ -2614,8 +3342,8 @@
       "destination": "qml/port/models/FileSystemModel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e7af3289a820bab634db06ea1153eeb40a79a2e33fd7e1ecd67b9f9dc9fb502e",
-      "size": 3784,
+      "sha256": "182a297f99de43f66b0da158eb79e0554f63239ec91440c3d9bbc7a8b4fe7e94",
+      "size": 4105,
       "source": "qml/port/models/FileSystemModel.qml"
     },
     {
@@ -3022,8 +3750,8 @@
       "destination": "qml/services/Recorder.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "637814c03b8cab1c587c60d91f6cadfdca0da03d869ae7ee1f24a2cc2e358eff",
-      "size": 2853,
+      "sha256": "bf3839008023d05e57aaef060a6c91f7380e9977119757a01632afd40f9d4a9a",
+      "size": 1467,
       "source": "qml/services/Recorder.qml"
     },
     {
@@ -3081,6 +3809,14 @@
       "sha256": "0df8f082e45fcd882eb1c4acc0e74bc19c4240e22bbe9e8bf80bf0ab694dbd65",
       "size": 494,
       "source": "qml/services/qmldir"
+    },
+    {
+      "destination": "qml/settings/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f20bd8389fd0528b992a2e17db3d3181399628e622823d0dc1f0e766d28c54fe",
+      "size": 1687,
+      "source": "qml/settings/Main.qml"
     },
     {
       "destination": "qml/utils/Icons.qml",
@@ -3196,6 +3932,1333 @@
     }
   ],
   "id": "caelestia",
+  "parts": {
+    "colorscheme/caelestia-catppuccin-frappe": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-catppuccin-frappe.json"
+      ]
+    },
+    "colorscheme/caelestia-catppuccin-latte": {
+      "bytes": 44656,
+      "files": [
+        "data/colorschemes/caelestia-catppuccin-latte.json"
+      ]
+    },
+    "colorscheme/caelestia-catppuccin-macchiato": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-catppuccin-macchiato.json"
+      ]
+    },
+    "colorscheme/caelestia-catppuccin-mocha": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-catppuccin-mocha.json"
+      ]
+    },
+    "colorscheme/caelestia-darkgreen": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-darkgreen.json"
+      ]
+    },
+    "colorscheme/caelestia-darkgreen-hard": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-darkgreen-hard.json"
+      ]
+    },
+    "colorscheme/caelestia-dracula": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-dracula.json"
+      ]
+    },
+    "colorscheme/caelestia-everblush": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-everblush.json"
+      ]
+    },
+    "colorscheme/caelestia-everforest": {
+      "bytes": 45077,
+      "files": [
+        "data/colorschemes/caelestia-everforest.json"
+      ]
+    },
+    "colorscheme/caelestia-everforest-hard": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-everforest-hard.json"
+      ]
+    },
+    "colorscheme/caelestia-everforest-soft": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-everforest-soft.json"
+      ]
+    },
+    "colorscheme/caelestia-gruvbox": {
+      "bytes": 45077,
+      "files": [
+        "data/colorschemes/caelestia-gruvbox.json"
+      ]
+    },
+    "colorscheme/caelestia-gruvbox-hard": {
+      "bytes": 45077,
+      "files": [
+        "data/colorschemes/caelestia-gruvbox-hard.json"
+      ]
+    },
+    "colorscheme/caelestia-gruvbox-soft": {
+      "bytes": 45077,
+      "files": [
+        "data/colorschemes/caelestia-gruvbox-soft.json"
+      ]
+    },
+    "colorscheme/caelestia-nord": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-nord.json"
+      ]
+    },
+    "colorscheme/caelestia-oldworld": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-oldworld.json"
+      ]
+    },
+    "colorscheme/caelestia-onedark": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-onedark.json"
+      ]
+    },
+    "colorscheme/caelestia-rosepine": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-rosepine.json"
+      ]
+    },
+    "colorscheme/caelestia-rosepine-dawn": {
+      "bytes": 44656,
+      "files": [
+        "data/colorschemes/caelestia-rosepine-dawn.json"
+      ]
+    },
+    "colorscheme/caelestia-rosepine-moon": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-rosepine-moon.json"
+      ]
+    },
+    "colorscheme/caelestia-shadotheme": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-shadotheme.json"
+      ]
+    },
+    "colorscheme/caelestia-signature": {
+      "bytes": 45077,
+      "files": [
+        "data/colorschemes/caelestia-signature.json"
+      ]
+    },
+    "colorscheme/caelestia-solarized": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-solarized.json"
+      ]
+    },
+    "colorscheme/caelestia-tokyonight": {
+      "bytes": 44655,
+      "files": [
+        "data/colorschemes/caelestia-tokyonight.json"
+      ]
+    },
+    "core": {
+      "bytes": 44231,
+      "files": [
+        "LICENSE",
+        "NOTICE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 2529921,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/colorschemes/caelestia-catppuccin-frappe.json",
+        "data/colorschemes/caelestia-catppuccin-latte.json",
+        "data/colorschemes/caelestia-catppuccin-macchiato.json",
+        "data/colorschemes/caelestia-catppuccin-mocha.json",
+        "data/colorschemes/caelestia-darkgreen-hard.json",
+        "data/colorschemes/caelestia-darkgreen.json",
+        "data/colorschemes/caelestia-dracula.json",
+        "data/colorschemes/caelestia-everblush.json",
+        "data/colorschemes/caelestia-everforest-hard.json",
+        "data/colorschemes/caelestia-everforest-soft.json",
+        "data/colorschemes/caelestia-everforest.json",
+        "data/colorschemes/caelestia-gruvbox-hard.json",
+        "data/colorschemes/caelestia-gruvbox-soft.json",
+        "data/colorschemes/caelestia-gruvbox.json",
+        "data/colorschemes/caelestia-nord.json",
+        "data/colorschemes/caelestia-oldworld.json",
+        "data/colorschemes/caelestia-onedark.json",
+        "data/colorschemes/caelestia-rosepine-dawn.json",
+        "data/colorschemes/caelestia-rosepine-moon.json",
+        "data/colorschemes/caelestia-rosepine.json",
+        "data/colorschemes/caelestia-shadotheme.json",
+        "data/colorschemes/caelestia-signature.json",
+        "data/colorschemes/caelestia-solarized.json",
+        "data/colorschemes/caelestia-tokyonight.json",
+        "data/keybindings.json",
+        "data/presets/caelestia-catppuccin-frappe.json",
+        "data/presets/caelestia-catppuccin-latte.json",
+        "data/presets/caelestia-catppuccin-macchiato.json",
+        "data/presets/caelestia-catppuccin-mocha.json",
+        "data/presets/caelestia-darkgreen-hard.json",
+        "data/presets/caelestia-darkgreen.json",
+        "data/presets/caelestia-default.json",
+        "data/presets/caelestia-dracula.json",
+        "data/presets/caelestia-everblush.json",
+        "data/presets/caelestia-everforest-hard.json",
+        "data/presets/caelestia-everforest-light.json",
+        "data/presets/caelestia-everforest-soft.json",
+        "data/presets/caelestia-everforest.json",
+        "data/presets/caelestia-gruvbox-hard-light.json",
+        "data/presets/caelestia-gruvbox-hard.json",
+        "data/presets/caelestia-gruvbox-light.json",
+        "data/presets/caelestia-gruvbox-soft-light.json",
+        "data/presets/caelestia-gruvbox-soft.json",
+        "data/presets/caelestia-gruvbox.json",
+        "data/presets/caelestia-nord.json",
+        "data/presets/caelestia-oldworld.json",
+        "data/presets/caelestia-onedark.json",
+        "data/presets/caelestia-rosepine-dawn.json",
+        "data/presets/caelestia-rosepine-moon.json",
+        "data/presets/caelestia-rosepine.json",
+        "data/presets/caelestia-shadotheme.json",
+        "data/presets/caelestia-signature-light.json",
+        "data/presets/caelestia-signature.json",
+        "data/presets/caelestia-solarized.json",
+        "data/presets/caelestia-tokyonight.json",
+        "data/source/schemes/caelestia/default/dark.txt",
+        "data/source/schemes/caelestia/default/light.txt",
+        "data/source/schemes/catppuccin/frappe/dark.txt",
+        "data/source/schemes/catppuccin/latte/light.txt",
+        "data/source/schemes/catppuccin/macchiato/dark.txt",
+        "data/source/schemes/catppuccin/mocha/dark.txt",
+        "data/source/schemes/darkgreen/hard/dark.txt",
+        "data/source/schemes/darkgreen/medium/dark.txt",
+        "data/source/schemes/dracula/medium/dark.txt",
+        "data/source/schemes/everblush/medium/dark.txt",
+        "data/source/schemes/everforest/hard/dark.txt",
+        "data/source/schemes/everforest/medium/dark.txt",
+        "data/source/schemes/everforest/medium/light.txt",
+        "data/source/schemes/everforest/soft/dark.txt",
+        "data/source/schemes/gruvbox/hard/dark.txt",
+        "data/source/schemes/gruvbox/hard/light.txt",
+        "data/source/schemes/gruvbox/medium/dark.txt",
+        "data/source/schemes/gruvbox/medium/light.txt",
+        "data/source/schemes/gruvbox/soft/dark.txt",
+        "data/source/schemes/gruvbox/soft/light.txt",
+        "data/source/schemes/nord/medium/dark.txt",
+        "data/source/schemes/oldworld/default/dark.txt",
+        "data/source/schemes/onedark/default/dark.txt",
+        "data/source/schemes/rosepine/dawn/light.txt",
+        "data/source/schemes/rosepine/main/dark.txt",
+        "data/source/schemes/rosepine/moon/dark.txt",
+        "data/source/schemes/shadotheme/default/dark.txt",
+        "data/source/schemes/solarized/medium/dark.txt",
+        "data/source/schemes/tokyonight/medium/dark.txt",
+        "data/upstream/contributions.json",
+        "data/upstream/divergence.json",
+        "data/upstream/integration.json",
+        "data/upstream/lock.json",
+        "preview.webp",
+        "qml/Scene.qml",
+        "qml/assets/bongocat.gif",
+        "qml/assets/kurukuru.gif",
+        "qml/assets/logo.svg",
+        "qml/assets/preview.webp",
+        "qml/components/AnchorAnim.qml",
+        "qml/components/Anim.qml",
+        "qml/components/AnimLoader.qml",
+        "qml/components/CAnim.qml",
+        "qml/components/ClipRect.qml",
+        "qml/components/Logo.qml",
+        "qml/components/MaterialIcon.qml",
+        "qml/components/ScreenState.qml",
+        "qml/components/StateLayer.qml",
+        "qml/components/StyledRect.qml",
+        "qml/components/StyledText.qml",
+        "qml/components/containers/StyledFlickable.qml",
+        "qml/components/containers/StyledListView.qml",
+        "qml/components/containers/StyledWindow.qml",
+        "qml/components/containers/VerticalFadeFlickable.qml",
+        "qml/components/containers/VerticalFadeListView.qml",
+        "qml/components/containers/qmldir",
+        "qml/components/controls/ButtonBase.qml",
+        "qml/components/controls/CircularIndicator.qml",
+        "qml/components/controls/CircularProgress.qml",
+        "qml/components/controls/CustomMouseArea.qml",
+        "qml/components/controls/FilledSlider.qml",
+        "qml/components/controls/IconButton.qml",
+        "qml/components/controls/IconTextButton.qml",
+        "qml/components/controls/LoadingIndicator.qml",
+        "qml/components/controls/Menu.qml",
+        "qml/components/controls/MenuItem.qml",
+        "qml/components/controls/SearchBar.qml",
+        "qml/components/controls/SplitButton.qml",
+        "qml/components/controls/StyledProgressBar.qml",
+        "qml/components/controls/StyledRadioButton.qml",
+        "qml/components/controls/StyledScrollBar.qml",
+        "qml/components/controls/StyledSlider.qml",
+        "qml/components/controls/StyledSpinBox.qml",
+        "qml/components/controls/StyledSwitch.qml",
+        "qml/components/controls/StyledTextField.qml",
+        "qml/components/controls/TextButton.qml",
+        "qml/components/controls/TextFieldBase.qml",
+        "qml/components/controls/qmldir",
+        "qml/components/effects/ColouredIcon.qml",
+        "qml/components/effects/Colouriser.qml",
+        "qml/components/effects/Elevation.qml",
+        "qml/components/effects/Mask.qml",
+        "qml/components/effects/qmldir",
+        "qml/components/filedialog/CurrentItem.qml",
+        "qml/components/filedialog/DialogButtons.qml",
+        "qml/components/filedialog/FileDialog.qml",
+        "qml/components/filedialog/FolderContents.qml",
+        "qml/components/filedialog/HeaderBar.qml",
+        "qml/components/filedialog/Sidebar.qml",
+        "qml/components/filedialog/Sizes.qml",
+        "qml/components/filedialog/qmldir",
+        "qml/components/images/FadeImage.qml",
+        "qml/components/images/qmldir",
+        "qml/components/launcher/caelestia-launcher/Main.qml",
+        "qml/components/launcher/caelestia-launcher/component.toml",
+        "qml/components/misc/CustomShortcut.qml",
+        "qml/components/misc/FocusGrab.qml",
+        "qml/components/misc/Ref.qml",
+        "qml/components/misc/qmldir",
+        "qml/components/qmldir",
+        "qml/components/recording/caelestia-recording/Main.qml",
+        "qml/components/recording/caelestia-recording/component.toml",
+        "qml/components/widgets/CoverArt.qml",
+        "qml/components/widgets/ExtraIndicator.qml",
+        "qml/components/widgets/WallpaperImpl.qml",
+        "qml/components/widgets/WavyTopRect.qml",
+        "qml/components/widgets/qmldir",
+        "qml/config/BarWorkspaceCapitalisation.qml",
+        "qml/config/BarWorkspaceDisplay.qml",
+        "qml/config/ClockFormat.qml",
+        "qml/config/Config.qml",
+        "qml/config/ConfigList.qml",
+        "qml/config/DataUnit.qml",
+        "qml/config/DockWindowGrouping.qml",
+        "qml/config/FontBuilder.js",
+        "qml/config/FontStyle.qml",
+        "qml/config/GlobalConfig.qml",
+        "qml/config/GpuType.qml",
+        "qml/config/LyricsBackend.qml",
+        "qml/config/Name.qml",
+        "qml/config/NotifsFullscreen.qml",
+        "qml/config/TemperatureUnit.qml",
+        "qml/config/TokenConfig.qml",
+        "qml/config/Tokens.qml",
+        "qml/config/WallpaperTransition.qml",
+        "qml/config/qmldir",
+        "qml/modules/bar/Bar.qml",
+        "qml/modules/bar/BarWrapper.qml",
+        "qml/modules/bar/components/ActiveWindow.qml",
+        "qml/modules/bar/components/Clock.qml",
+        "qml/modules/bar/components/OsIcon.qml",
+        "qml/modules/bar/components/Power.qml",
+        "qml/modules/bar/components/StatusIcons.qml",
+        "qml/modules/bar/components/Tray.qml",
+        "qml/modules/bar/components/TrayItem.qml",
+        "qml/modules/bar/components/qmldir",
+        "qml/modules/bar/components/status/BatteryStatus.qml",
+        "qml/modules/bar/components/status/BluetoothStatus.qml",
+        "qml/modules/bar/components/status/LockStatus.qml",
+        "qml/modules/bar/components/status/qmldir",
+        "qml/modules/bar/components/workspaces/ActiveIndicator.qml",
+        "qml/modules/bar/components/workspaces/GapMarkers.qml",
+        "qml/modules/bar/components/workspaces/OccupiedBg.qml",
+        "qml/modules/bar/components/workspaces/SpecialWorkspaces.qml",
+        "qml/modules/bar/components/workspaces/Workspace.qml",
+        "qml/modules/bar/components/workspaces/Workspaces.qml",
+        "qml/modules/bar/components/workspaces/qmldir",
+        "qml/modules/bar/popouts/ActiveWindow.qml",
+        "qml/modules/bar/popouts/AudioPopout.qml",
+        "qml/modules/bar/popouts/Battery.qml",
+        "qml/modules/bar/popouts/Bluetooth.qml",
+        "qml/modules/bar/popouts/ClipWrapper.qml",
+        "qml/modules/bar/popouts/Content.qml",
+        "qml/modules/bar/popouts/LockStatus.qml",
+        "qml/modules/bar/popouts/Network.qml",
+        "qml/modules/bar/popouts/PopoutState.qml",
+        "qml/modules/bar/popouts/TrayMenu.qml",
+        "qml/modules/bar/popouts/WirelessPassword.qml",
+        "qml/modules/bar/popouts/Wrapper.qml",
+        "qml/modules/bar/popouts/kblayout/KbLayout.qml",
+        "qml/modules/bar/popouts/kblayout/KbLayoutModel.qml",
+        "qml/modules/bar/popouts/kblayout/qmldir",
+        "qml/modules/bar/popouts/qmldir",
+        "qml/modules/bar/qmldir",
+        "qml/modules/dashboard/Content.qml",
+        "qml/modules/dashboard/Dash.qml",
+        "qml/modules/dashboard/Media.qml",
+        "qml/modules/dashboard/Performance.qml",
+        "qml/modules/dashboard/Tabs.qml",
+        "qml/modules/dashboard/WeatherTab.qml",
+        "qml/modules/dashboard/Wrapper.qml",
+        "qml/modules/dashboard/dash/Calendar.qml",
+        "qml/modules/dashboard/dash/DateTime.qml",
+        "qml/modules/dashboard/dash/Media.qml",
+        "qml/modules/dashboard/dash/Resources.qml",
+        "qml/modules/dashboard/dash/SmallWeather.qml",
+        "qml/modules/dashboard/dash/User.qml",
+        "qml/modules/dashboard/dash/qmldir",
+        "qml/modules/dashboard/media/BackgroundShapes.qml",
+        "qml/modules/dashboard/media/CoverVisualiser.qml",
+        "qml/modules/dashboard/media/Details.qml",
+        "qml/modules/dashboard/media/LyricList.qml",
+        "qml/modules/dashboard/media/LyricsAndSelector.qml",
+        "qml/modules/dashboard/media/LyricsInfo.qml",
+        "qml/modules/dashboard/media/qmldir",
+        "qml/modules/dashboard/performance/BatteryTank.qml",
+        "qml/modules/dashboard/performance/HeroCard.qml",
+        "qml/modules/dashboard/performance/MemoryCard.qml",
+        "qml/modules/dashboard/performance/NetworkCard.qml",
+        "qml/modules/dashboard/performance/StorageCard.qml",
+        "qml/modules/dashboard/performance/qmldir",
+        "qml/modules/dashboard/qmldir",
+        "qml/modules/drawers/ContentWindow.qml",
+        "qml/modules/drawers/Drawers.qml",
+        "qml/modules/drawers/Exclusions.qml",
+        "qml/modules/drawers/Interactions.qml",
+        "qml/modules/drawers/Panels.qml",
+        "qml/modules/drawers/Regions.qml",
+        "qml/modules/drawers/qmldir",
+        "qml/modules/launcher/AppList.qml",
+        "qml/modules/launcher/Content.qml",
+        "qml/modules/launcher/ContentList.qml",
+        "qml/modules/launcher/WallpaperList.qml",
+        "qml/modules/launcher/Wrapper.qml",
+        "qml/modules/launcher/items/ActionItem.qml",
+        "qml/modules/launcher/items/AppItem.qml",
+        "qml/modules/launcher/items/CalcItem.qml",
+        "qml/modules/launcher/items/SchemeItem.qml",
+        "qml/modules/launcher/items/VariantItem.qml",
+        "qml/modules/launcher/items/WallpaperItem.qml",
+        "qml/modules/launcher/items/qmldir",
+        "qml/modules/launcher/qmldir",
+        "qml/modules/launcher/services/Actions.qml",
+        "qml/modules/launcher/services/Apps.qml",
+        "qml/modules/launcher/services/M3Variants.qml",
+        "qml/modules/launcher/services/Schemes.qml",
+        "qml/modules/launcher/services/qmldir",
+        "qml/modules/nexus/NavPane.qml",
+        "qml/modules/nexus/Nexus.qml",
+        "qml/modules/nexus/NexusState.qml",
+        "qml/modules/nexus/PageCompRegistry.qml",
+        "qml/modules/nexus/PageRegistry.qml",
+        "qml/modules/nexus/Pages.qml",
+        "qml/modules/nexus/WindowFactory.qml",
+        "qml/modules/nexus/common/AnimatedLogo.qml",
+        "qml/modules/nexus/common/AudioDeviceList.qml",
+        "qml/modules/nexus/common/BlobPopup.qml",
+        "qml/modules/nexus/common/ConnectedRect.qml",
+        "qml/modules/nexus/common/DialogRowButton.qml",
+        "qml/modules/nexus/common/DialogSelectButton.qml",
+        "qml/modules/nexus/common/EthernetSection.qml",
+        "qml/modules/nexus/common/InfoRow.qml",
+        "qml/modules/nexus/common/ItemList.qml",
+        "qml/modules/nexus/common/ListEditor.qml",
+        "qml/modules/nexus/common/NavRow.qml",
+        "qml/modules/nexus/common/NetworkList.qml",
+        "qml/modules/nexus/common/PageBase.qml",
+        "qml/modules/nexus/common/PopupRow.qml",
+        "qml/modules/nexus/common/RowButton.qml",
+        "qml/modules/nexus/common/SectionHeader.qml",
+        "qml/modules/nexus/common/SelectRow.qml",
+        "qml/modules/nexus/common/SliderRow.qml",
+        "qml/modules/nexus/common/StackPage.qml",
+        "qml/modules/nexus/common/StepperRow.qml",
+        "qml/modules/nexus/common/TextFieldRow.qml",
+        "qml/modules/nexus/common/ToggleRow.qml",
+        "qml/modules/nexus/common/WallItem.qml",
+        "qml/modules/nexus/common/qmldir",
+        "qml/modules/nexus/navpane/NavLocations.qml",
+        "qml/modules/nexus/navpane/qmldir",
+        "qml/modules/nexus/pages/AboutPage.qml",
+        "qml/modules/nexus/pages/AppsPage.qml",
+        "qml/modules/nexus/pages/AudioPage.qml",
+        "qml/modules/nexus/pages/BluetoothPage.qml",
+        "qml/modules/nexus/pages/LanguageAndRegion.qml",
+        "qml/modules/nexus/pages/NetworkPage.qml",
+        "qml/modules/nexus/pages/PanelsPage.qml",
+        "qml/modules/nexus/pages/ServicesPage.qml",
+        "qml/modules/nexus/pages/WallpaperAndStyle.qml",
+        "qml/modules/nexus/pages/apps/AllApps.qml",
+        "qml/modules/nexus/pages/apps/AppInfo.qml",
+        "qml/modules/nexus/pages/apps/qmldir",
+        "qml/modules/nexus/pages/audio/AppVolumes.qml",
+        "qml/modules/nexus/pages/audio/qmldir",
+        "qml/modules/nexus/pages/bluetooth/BluetoothPairing.qml",
+        "qml/modules/nexus/pages/bluetooth/BtDeviceInfo.qml",
+        "qml/modules/nexus/pages/bluetooth/qmldir",
+        "qml/modules/nexus/pages/network/AddNetworkPage.qml",
+        "qml/modules/nexus/pages/network/AddVpnPage.qml",
+        "qml/modules/nexus/pages/network/AllNetworksPage.qml",
+        "qml/modules/nexus/pages/network/EthernetDetailPage.qml",
+        "qml/modules/nexus/pages/network/NetworkDetailPage.qml",
+        "qml/modules/nexus/pages/network/SavedNetworksPage.qml",
+        "qml/modules/nexus/pages/network/qmldir",
+        "qml/modules/nexus/pages/panels/DashboardPanel.qml",
+        "qml/modules/nexus/pages/panels/LauncherPanel.qml",
+        "qml/modules/nexus/pages/panels/SidebarPanel.qml",
+        "qml/modules/nexus/pages/panels/TaskbarPanel.qml",
+        "qml/modules/nexus/pages/panels/UtilitiesPanel.qml",
+        "qml/modules/nexus/pages/panels/qmldir",
+        "qml/modules/nexus/pages/panels/taskbar/BarActiveWindow.qml",
+        "qml/modules/nexus/pages/panels/taskbar/BarClock.qml",
+        "qml/modules/nexus/pages/panels/taskbar/BarStatusIcons.qml",
+        "qml/modules/nexus/pages/panels/taskbar/BarTray.qml",
+        "qml/modules/nexus/pages/panels/taskbar/BarWorkspaces.qml",
+        "qml/modules/nexus/pages/panels/taskbar/qmldir",
+        "qml/modules/nexus/pages/qmldir",
+        "qml/modules/nexus/pages/services/NotificationsPage.qml",
+        "qml/modules/nexus/pages/services/qmldir",
+        "qml/modules/nexus/pages/wallandstyle/ColourSelect.qml",
+        "qml/modules/nexus/pages/wallandstyle/WallpaperCategory.qml",
+        "qml/modules/nexus/pages/wallandstyle/WallpaperSelect.qml",
+        "qml/modules/nexus/pages/wallandstyle/qmldir",
+        "qml/modules/nexus/qmldir",
+        "qml/modules/notifications/Content.qml",
+        "qml/modules/notifications/Notification.qml",
+        "qml/modules/notifications/Wrapper.qml",
+        "qml/modules/notifications/qmldir",
+        "qml/modules/osd/Content.qml",
+        "qml/modules/osd/Wrapper.qml",
+        "qml/modules/osd/qmldir",
+        "qml/modules/session/Content.qml",
+        "qml/modules/session/Wrapper.qml",
+        "qml/modules/session/qmldir",
+        "qml/modules/sidebar/Content.qml",
+        "qml/modules/sidebar/Notif.qml",
+        "qml/modules/sidebar/NotifActionList.qml",
+        "qml/modules/sidebar/NotifDock.qml",
+        "qml/modules/sidebar/NotifDockList.qml",
+        "qml/modules/sidebar/NotifGroup.qml",
+        "qml/modules/sidebar/NotifGroupList.qml",
+        "qml/modules/sidebar/Props.qml",
+        "qml/modules/sidebar/Wrapper.qml",
+        "qml/modules/sidebar/qmldir",
+        "qml/modules/utilities/Background.qml",
+        "qml/modules/utilities/Content.qml",
+        "qml/modules/utilities/RecordingDeleteModal.qml",
+        "qml/modules/utilities/Wrapper.qml",
+        "qml/modules/utilities/cards/IdleInhibit.qml",
+        "qml/modules/utilities/cards/Record.qml",
+        "qml/modules/utilities/cards/RecordingList.qml",
+        "qml/modules/utilities/cards/Toggles.qml",
+        "qml/modules/utilities/cards/qmldir",
+        "qml/modules/utilities/qmldir",
+        "qml/modules/utilities/toasts/ToastItem.qml",
+        "qml/modules/utilities/toasts/Toasts.qml",
+        "qml/modules/utilities/toasts/qmldir",
+        "qml/modules/windowinfo/Buttons.qml",
+        "qml/modules/windowinfo/Details.qml",
+        "qml/modules/windowinfo/Preview.qml",
+        "qml/modules/windowinfo/WindowInfo.qml",
+        "qml/modules/windowinfo/qmldir",
+        "qml/port/components/AnimatedRepeater.qml",
+        "qml/port/components/ButtonRow.qml",
+        "qml/port/components/CircularIndicatorManager.qml",
+        "qml/port/components/LazyListView.qml",
+        "qml/port/components/LinearIndicatorManager.qml",
+        "qml/port/components/LinearIndicatorSegment.qml",
+        "qml/port/components/RoundedMask.qml",
+        "qml/port/components/SparklineItem.qml",
+        "qml/port/components/VisualiserBars.qml",
+        "qml/port/components/WavyLine.qml",
+        "qml/port/components/qmldir",
+        "qml/port/core/CUtils.qml",
+        "qml/port/core/Qalculator.qml",
+        "qml/port/core/Requests.qml",
+        "qml/port/core/Toast.qml",
+        "qml/port/core/Toaster.qml",
+        "qml/port/core/qmldir",
+        "qml/port/i18n/Tr.qml",
+        "qml/port/i18n/Units.qml",
+        "qml/port/i18n/qmldir",
+        "qml/port/images/IUtils.qml",
+        "qml/port/images/ImageAnalyser.qml",
+        "qml/port/images/qmldir",
+        "qml/port/models/AppDb.qml",
+        "qml/port/models/FileSystemModel.qml",
+        "qml/port/models/qmldir",
+        "qml/port/multimedia/Visual.qml",
+        "qml/port/multimedia/qmldir",
+        "qml/port/services/AudioCollector.qml",
+        "qml/port/services/BeatTracker.qml",
+        "qml/port/services/CavaProvider.qml",
+        "qml/port/services/Cpu.qml",
+        "qml/port/services/DiskInfo.qml",
+        "qml/port/services/Gpu.qml",
+        "qml/port/services/Lyrics.qml",
+        "qml/port/services/Memory.qml",
+        "qml/port/services/NetworkUsage.qml",
+        "qml/port/services/ServiceRef.qml",
+        "qml/port/services/SessionManager.qml",
+        "qml/port/services/Storage.qml",
+        "qml/port/services/SystemMonitor.qml",
+        "qml/port/services/Weather.qml",
+        "qml/port/services/qmldir",
+        "qml/port/shaders/Shaders.qml",
+        "qml/port/shaders/crossfade.frag",
+        "qml/port/shaders/crossfade.frag.qsb",
+        "qml/port/shaders/qmldir",
+        "qml/port/shapes/LICENSE",
+        "qml/port/shapes/MaterialShape.qml",
+        "qml/port/shapes/geometry/offset.js",
+        "qml/port/shapes/graphics/matrix.js",
+        "qml/port/shapes/material-shapes.js",
+        "qml/port/shapes/qmldir",
+        "qml/port/shapes/shapes/corner-rounding.js",
+        "qml/port/shapes/shapes/cubic.js",
+        "qml/port/shapes/shapes/feature-mapping.js",
+        "qml/port/shapes/shapes/feature.js",
+        "qml/port/shapes/shapes/float-mapping.js",
+        "qml/port/shapes/shapes/morph.js",
+        "qml/port/shapes/shapes/point.js",
+        "qml/port/shapes/shapes/polygon-measure.js",
+        "qml/port/shapes/shapes/rounded-corner.js",
+        "qml/port/shapes/shapes/rounded-polygon.js",
+        "qml/port/shapes/shapes/utils.js",
+        "qml/port/state/PersistentState.qml",
+        "qml/port/state/RuntimeState.qml",
+        "qml/port/state/qmldir",
+        "qml/services/Audio.qml",
+        "qml/services/Brightness.qml",
+        "qml/services/Colours.qml",
+        "qml/services/Hypr.qml",
+        "qml/services/Nmcli.qml",
+        "qml/services/NotifData.qml",
+        "qml/services/Notifs.qml",
+        "qml/services/Players.qml",
+        "qml/services/Recorder.qml",
+        "qml/services/Screens.qml",
+        "qml/services/ShellState.qml",
+        "qml/services/Time.qml",
+        "qml/services/VPN.qml",
+        "qml/services/Wallpapers.qml",
+        "qml/services/Weather.qml",
+        "qml/services/qmldir",
+        "qml/settings/Main.qml",
+        "qml/utils/Icons.qml",
+        "qml/utils/Images.qml",
+        "qml/utils/NetworkConnection.qml",
+        "qml/utils/Paths.qml",
+        "qml/utils/Searcher.qml",
+        "qml/utils/Strings.qml",
+        "qml/utils/SysInfo.qml",
+        "qml/utils/qmldir",
+        "qml/utils/scripts/fuzzysort.js",
+        "qml/utils/scripts/fzf.js",
+        "screenshots/bar-bluetooth.webp",
+        "screenshots/performance.webp",
+        "screenshots/session.webp",
+        "screenshots/settings.webp"
+      ]
+    },
+    "launcher/caelestia-launcher": {
+      "bytes": 656433,
+      "files": [
+        "qml/assets/logo.svg",
+        "qml/assets/preview.webp",
+        "qml/components/Anim.qml",
+        "qml/components/CAnim.qml",
+        "qml/components/ClipRect.qml",
+        "qml/components/MaterialIcon.qml",
+        "qml/components/ScreenState.qml",
+        "qml/components/StateLayer.qml",
+        "qml/components/StyledRect.qml",
+        "qml/components/StyledText.qml",
+        "qml/components/containers/StyledListView.qml",
+        "qml/components/containers/StyledWindow.qml",
+        "qml/components/containers/qmldir",
+        "qml/components/controls/ButtonBase.qml",
+        "qml/components/controls/CustomMouseArea.qml",
+        "qml/components/controls/IconButton.qml",
+        "qml/components/controls/SearchBar.qml",
+        "qml/components/controls/StyledScrollBar.qml",
+        "qml/components/controls/TextFieldBase.qml",
+        "qml/components/controls/qmldir",
+        "qml/components/effects/Elevation.qml",
+        "qml/components/effects/qmldir",
+        "qml/components/launcher/caelestia-launcher/Main.qml",
+        "qml/components/misc/CustomShortcut.qml",
+        "qml/components/misc/qmldir",
+        "qml/components/qmldir",
+        "qml/config/ClockFormat.qml",
+        "qml/config/Config.qml",
+        "qml/config/ConfigList.qml",
+        "qml/config/DataUnit.qml",
+        "qml/config/FontBuilder.js",
+        "qml/config/FontStyle.qml",
+        "qml/config/GlobalConfig.qml",
+        "qml/config/NotifsFullscreen.qml",
+        "qml/config/TemperatureUnit.qml",
+        "qml/config/TokenConfig.qml",
+        "qml/config/Tokens.qml",
+        "qml/config/qmldir",
+        "qml/modules/launcher/AppList.qml",
+        "qml/modules/launcher/Content.qml",
+        "qml/modules/launcher/ContentList.qml",
+        "qml/modules/launcher/WallpaperList.qml",
+        "qml/modules/launcher/Wrapper.qml",
+        "qml/modules/launcher/items/ActionItem.qml",
+        "qml/modules/launcher/items/AppItem.qml",
+        "qml/modules/launcher/items/CalcItem.qml",
+        "qml/modules/launcher/items/SchemeItem.qml",
+        "qml/modules/launcher/items/VariantItem.qml",
+        "qml/modules/launcher/items/WallpaperItem.qml",
+        "qml/modules/launcher/items/qmldir",
+        "qml/modules/launcher/qmldir",
+        "qml/modules/launcher/services/Actions.qml",
+        "qml/modules/launcher/services/Apps.qml",
+        "qml/modules/launcher/services/M3Variants.qml",
+        "qml/modules/launcher/services/Schemes.qml",
+        "qml/modules/launcher/services/qmldir",
+        "qml/port/components/RoundedMask.qml",
+        "qml/port/components/qmldir",
+        "qml/port/core/CUtils.qml",
+        "qml/port/core/Qalculator.qml",
+        "qml/port/core/Requests.qml",
+        "qml/port/core/Toast.qml",
+        "qml/port/core/Toaster.qml",
+        "qml/port/core/qmldir",
+        "qml/port/i18n/Tr.qml",
+        "qml/port/i18n/Units.qml",
+        "qml/port/i18n/qmldir",
+        "qml/port/images/IUtils.qml",
+        "qml/port/images/ImageAnalyser.qml",
+        "qml/port/images/qmldir",
+        "qml/port/models/AppDb.qml",
+        "qml/port/models/FileSystemModel.qml",
+        "qml/port/models/qmldir",
+        "qml/port/multimedia/Visual.qml",
+        "qml/port/multimedia/qmldir",
+        "qml/port/services/AudioCollector.qml",
+        "qml/port/services/BeatTracker.qml",
+        "qml/port/services/CavaProvider.qml",
+        "qml/port/services/Cpu.qml",
+        "qml/port/services/DiskInfo.qml",
+        "qml/port/services/Gpu.qml",
+        "qml/port/services/Lyrics.qml",
+        "qml/port/services/Memory.qml",
+        "qml/port/services/NetworkUsage.qml",
+        "qml/port/services/SessionManager.qml",
+        "qml/port/services/Storage.qml",
+        "qml/port/services/Weather.qml",
+        "qml/port/services/qmldir",
+        "qml/port/state/PersistentState.qml",
+        "qml/port/state/RuntimeState.qml",
+        "qml/port/state/qmldir",
+        "qml/services/Audio.qml",
+        "qml/services/Brightness.qml",
+        "qml/services/Colours.qml",
+        "qml/services/Hypr.qml",
+        "qml/services/Nmcli.qml",
+        "qml/services/NotifData.qml",
+        "qml/services/Notifs.qml",
+        "qml/services/Players.qml",
+        "qml/services/Recorder.qml",
+        "qml/services/Screens.qml",
+        "qml/services/ShellState.qml",
+        "qml/services/Time.qml",
+        "qml/services/VPN.qml",
+        "qml/services/Wallpapers.qml",
+        "qml/services/Weather.qml",
+        "qml/services/qmldir",
+        "qml/utils/Icons.qml",
+        "qml/utils/Images.qml",
+        "qml/utils/NetworkConnection.qml",
+        "qml/utils/Paths.qml",
+        "qml/utils/Searcher.qml",
+        "qml/utils/Strings.qml",
+        "qml/utils/SysInfo.qml",
+        "qml/utils/qmldir",
+        "qml/utils/scripts/fuzzysort.js",
+        "qml/utils/scripts/fzf.js"
+      ]
+    },
+    "preset/caelestia-catppuccin-frappe": {
+      "bytes": 44440,
+      "files": [
+        "data/presets/caelestia-catppuccin-frappe.json"
+      ]
+    },
+    "preset/caelestia-catppuccin-latte": {
+      "bytes": 44440,
+      "files": [
+        "data/presets/caelestia-catppuccin-latte.json"
+      ]
+    },
+    "preset/caelestia-catppuccin-macchiato": {
+      "bytes": 44443,
+      "files": [
+        "data/presets/caelestia-catppuccin-macchiato.json"
+      ]
+    },
+    "preset/caelestia-catppuccin-mocha": {
+      "bytes": 44439,
+      "files": [
+        "data/presets/caelestia-catppuccin-mocha.json"
+      ]
+    },
+    "preset/caelestia-darkgreen": {
+      "bytes": 44432,
+      "files": [
+        "data/presets/caelestia-darkgreen.json"
+      ]
+    },
+    "preset/caelestia-darkgreen-hard": {
+      "bytes": 44437,
+      "files": [
+        "data/presets/caelestia-darkgreen-hard.json"
+      ]
+    },
+    "preset/caelestia-default": {
+      "bytes": 44352,
+      "files": [
+        "data/presets/caelestia-default.json"
+      ]
+    },
+    "preset/caelestia-dracula": {
+      "bytes": 44430,
+      "files": [
+        "data/presets/caelestia-dracula.json"
+      ]
+    },
+    "preset/caelestia-everblush": {
+      "bytes": 44432,
+      "files": [
+        "data/presets/caelestia-everblush.json"
+      ]
+    },
+    "preset/caelestia-everforest": {
+      "bytes": 44433,
+      "files": [
+        "data/presets/caelestia-everforest.json"
+      ]
+    },
+    "preset/caelestia-everforest-hard": {
+      "bytes": 44438,
+      "files": [
+        "data/presets/caelestia-everforest-hard.json"
+      ]
+    },
+    "preset/caelestia-everforest-light": {
+      "bytes": 44434,
+      "files": [
+        "data/presets/caelestia-everforest-light.json"
+      ]
+    },
+    "preset/caelestia-everforest-soft": {
+      "bytes": 44438,
+      "files": [
+        "data/presets/caelestia-everforest-soft.json"
+      ]
+    },
+    "preset/caelestia-gruvbox": {
+      "bytes": 44430,
+      "files": [
+        "data/presets/caelestia-gruvbox.json"
+      ]
+    },
+    "preset/caelestia-gruvbox-hard": {
+      "bytes": 44435,
+      "files": [
+        "data/presets/caelestia-gruvbox-hard.json"
+      ]
+    },
+    "preset/caelestia-gruvbox-hard-light": {
+      "bytes": 44436,
+      "files": [
+        "data/presets/caelestia-gruvbox-hard-light.json"
+      ]
+    },
+    "preset/caelestia-gruvbox-light": {
+      "bytes": 44431,
+      "files": [
+        "data/presets/caelestia-gruvbox-light.json"
+      ]
+    },
+    "preset/caelestia-gruvbox-soft": {
+      "bytes": 44435,
+      "files": [
+        "data/presets/caelestia-gruvbox-soft.json"
+      ]
+    },
+    "preset/caelestia-gruvbox-soft-light": {
+      "bytes": 44436,
+      "files": [
+        "data/presets/caelestia-gruvbox-soft-light.json"
+      ]
+    },
+    "preset/caelestia-nord": {
+      "bytes": 44427,
+      "files": [
+        "data/presets/caelestia-nord.json"
+      ]
+    },
+    "preset/caelestia-oldworld": {
+      "bytes": 44431,
+      "files": [
+        "data/presets/caelestia-oldworld.json"
+      ]
+    },
+    "preset/caelestia-onedark": {
+      "bytes": 44430,
+      "files": [
+        "data/presets/caelestia-onedark.json"
+      ]
+    },
+    "preset/caelestia-rosepine": {
+      "bytes": 44431,
+      "files": [
+        "data/presets/caelestia-rosepine.json"
+      ]
+    },
+    "preset/caelestia-rosepine-dawn": {
+      "bytes": 44437,
+      "files": [
+        "data/presets/caelestia-rosepine-dawn.json"
+      ]
+    },
+    "preset/caelestia-rosepine-moon": {
+      "bytes": 44436,
+      "files": [
+        "data/presets/caelestia-rosepine-moon.json"
+      ]
+    },
+    "preset/caelestia-shadotheme": {
+      "bytes": 44433,
+      "files": [
+        "data/presets/caelestia-shadotheme.json"
+      ]
+    },
+    "preset/caelestia-signature": {
+      "bytes": 44432,
+      "files": [
+        "data/presets/caelestia-signature.json"
+      ]
+    },
+    "preset/caelestia-signature-light": {
+      "bytes": 44433,
+      "files": [
+        "data/presets/caelestia-signature-light.json"
+      ]
+    },
+    "preset/caelestia-solarized": {
+      "bytes": 44432,
+      "files": [
+        "data/presets/caelestia-solarized.json"
+      ]
+    },
+    "preset/caelestia-tokyonight": {
+      "bytes": 44433,
+      "files": [
+        "data/presets/caelestia-tokyonight.json"
+      ]
+    },
+    "recording/caelestia-recording": {
+      "bytes": 1623565,
+      "files": [
+        "qml/assets/logo.svg",
+        "qml/assets/preview.webp",
+        "qml/components/AnchorAnim.qml",
+        "qml/components/Anim.qml",
+        "qml/components/AnimLoader.qml",
+        "qml/components/CAnim.qml",
+        "qml/components/ClipRect.qml",
+        "qml/components/Logo.qml",
+        "qml/components/MaterialIcon.qml",
+        "qml/components/ScreenState.qml",
+        "qml/components/StateLayer.qml",
+        "qml/components/StyledRect.qml",
+        "qml/components/StyledText.qml",
+        "qml/components/containers/StyledFlickable.qml",
+        "qml/components/containers/StyledListView.qml",
+        "qml/components/containers/StyledWindow.qml",
+        "qml/components/containers/VerticalFadeFlickable.qml",
+        "qml/components/containers/VerticalFadeListView.qml",
+        "qml/components/containers/qmldir",
+        "qml/components/controls/ButtonBase.qml",
+        "qml/components/controls/CircularIndicator.qml",
+        "qml/components/controls/CircularProgress.qml",
+        "qml/components/controls/CustomMouseArea.qml",
+        "qml/components/controls/FilledSlider.qml",
+        "qml/components/controls/IconButton.qml",
+        "qml/components/controls/IconTextButton.qml",
+        "qml/components/controls/LoadingIndicator.qml",
+        "qml/components/controls/Menu.qml",
+        "qml/components/controls/MenuItem.qml",
+        "qml/components/controls/SearchBar.qml",
+        "qml/components/controls/SplitButton.qml",
+        "qml/components/controls/StyledProgressBar.qml",
+        "qml/components/controls/StyledRadioButton.qml",
+        "qml/components/controls/StyledScrollBar.qml",
+        "qml/components/controls/StyledSlider.qml",
+        "qml/components/controls/StyledSpinBox.qml",
+        "qml/components/controls/StyledSwitch.qml",
+        "qml/components/controls/StyledTextField.qml",
+        "qml/components/controls/TextButton.qml",
+        "qml/components/controls/TextFieldBase.qml",
+        "qml/components/controls/qmldir",
+        "qml/components/effects/ColouredIcon.qml",
+        "qml/components/effects/Colouriser.qml",
+        "qml/components/effects/Elevation.qml",
+        "qml/components/effects/Mask.qml",
+        "qml/components/effects/qmldir",
+        "qml/components/filedialog/CurrentItem.qml",
+        "qml/components/filedialog/DialogButtons.qml",
+        "qml/components/filedialog/FileDialog.qml",
+        "qml/components/filedialog/FolderContents.qml",
+        "qml/components/filedialog/HeaderBar.qml",
+        "qml/components/filedialog/Sidebar.qml",
+        "qml/components/filedialog/Sizes.qml",
+        "qml/components/filedialog/qmldir",
+        "qml/components/images/FadeImage.qml",
+        "qml/components/images/qmldir",
+        "qml/components/misc/CustomShortcut.qml",
+        "qml/components/misc/FocusGrab.qml",
+        "qml/components/misc/Ref.qml",
+        "qml/components/misc/qmldir",
+        "qml/components/qmldir",
+        "qml/components/recording/caelestia-recording/Main.qml",
+        "qml/components/widgets/CoverArt.qml",
+        "qml/components/widgets/ExtraIndicator.qml",
+        "qml/components/widgets/WallpaperImpl.qml",
+        "qml/components/widgets/qmldir",
+        "qml/config/BarWorkspaceCapitalisation.qml",
+        "qml/config/BarWorkspaceDisplay.qml",
+        "qml/config/ClockFormat.qml",
+        "qml/config/Config.qml",
+        "qml/config/ConfigList.qml",
+        "qml/config/DataUnit.qml",
+        "qml/config/FontBuilder.js",
+        "qml/config/FontStyle.qml",
+        "qml/config/GlobalConfig.qml",
+        "qml/config/GpuType.qml",
+        "qml/config/NotifsFullscreen.qml",
+        "qml/config/TemperatureUnit.qml",
+        "qml/config/TokenConfig.qml",
+        "qml/config/Tokens.qml",
+        "qml/config/qmldir",
+        "qml/modules/bar/Bar.qml",
+        "qml/modules/bar/BarWrapper.qml",
+        "qml/modules/bar/components/ActiveWindow.qml",
+        "qml/modules/bar/components/Clock.qml",
+        "qml/modules/bar/components/OsIcon.qml",
+        "qml/modules/bar/components/Power.qml",
+        "qml/modules/bar/components/StatusIcons.qml",
+        "qml/modules/bar/components/Tray.qml",
+        "qml/modules/bar/components/TrayItem.qml",
+        "qml/modules/bar/components/qmldir",
+        "qml/modules/bar/components/status/BatteryStatus.qml",
+        "qml/modules/bar/components/status/BluetoothStatus.qml",
+        "qml/modules/bar/components/status/LockStatus.qml",
+        "qml/modules/bar/components/status/qmldir",
+        "qml/modules/bar/components/workspaces/ActiveIndicator.qml",
+        "qml/modules/bar/components/workspaces/GapMarkers.qml",
+        "qml/modules/bar/components/workspaces/OccupiedBg.qml",
+        "qml/modules/bar/components/workspaces/SpecialWorkspaces.qml",
+        "qml/modules/bar/components/workspaces/Workspace.qml",
+        "qml/modules/bar/components/workspaces/Workspaces.qml",
+        "qml/modules/bar/components/workspaces/qmldir",
+        "qml/modules/bar/popouts/ActiveWindow.qml",
+        "qml/modules/bar/popouts/AudioPopout.qml",
+        "qml/modules/bar/popouts/Battery.qml",
+        "qml/modules/bar/popouts/Bluetooth.qml",
+        "qml/modules/bar/popouts/ClipWrapper.qml",
+        "qml/modules/bar/popouts/Content.qml",
+        "qml/modules/bar/popouts/LockStatus.qml",
+        "qml/modules/bar/popouts/Network.qml",
+        "qml/modules/bar/popouts/PopoutState.qml",
+        "qml/modules/bar/popouts/TrayMenu.qml",
+        "qml/modules/bar/popouts/WirelessPassword.qml",
+        "qml/modules/bar/popouts/Wrapper.qml",
+        "qml/modules/bar/popouts/kblayout/KbLayout.qml",
+        "qml/modules/bar/popouts/kblayout/KbLayoutModel.qml",
+        "qml/modules/bar/popouts/kblayout/qmldir",
+        "qml/modules/bar/popouts/qmldir",
+        "qml/modules/bar/qmldir",
+        "qml/modules/dashboard/Content.qml",
+        "qml/modules/dashboard/Dash.qml",
+        "qml/modules/dashboard/Media.qml",
+        "qml/modules/dashboard/Performance.qml",
+        "qml/modules/dashboard/Tabs.qml",
+        "qml/modules/dashboard/WeatherTab.qml",
+        "qml/modules/dashboard/Wrapper.qml",
+        "qml/modules/dashboard/dash/Calendar.qml",
+        "qml/modules/dashboard/dash/DateTime.qml",
+        "qml/modules/dashboard/dash/Media.qml",
+        "qml/modules/dashboard/dash/Resources.qml",
+        "qml/modules/dashboard/dash/SmallWeather.qml",
+        "qml/modules/dashboard/dash/User.qml",
+        "qml/modules/dashboard/dash/qmldir",
+        "qml/modules/dashboard/media/BackgroundShapes.qml",
+        "qml/modules/dashboard/media/CoverVisualiser.qml",
+        "qml/modules/dashboard/media/Details.qml",
+        "qml/modules/dashboard/media/LyricList.qml",
+        "qml/modules/dashboard/media/LyricsAndSelector.qml",
+        "qml/modules/dashboard/media/LyricsInfo.qml",
+        "qml/modules/dashboard/media/qmldir",
+        "qml/modules/dashboard/performance/BatteryTank.qml",
+        "qml/modules/dashboard/performance/HeroCard.qml",
+        "qml/modules/dashboard/performance/MemoryCard.qml",
+        "qml/modules/dashboard/performance/NetworkCard.qml",
+        "qml/modules/dashboard/performance/StorageCard.qml",
+        "qml/modules/dashboard/performance/qmldir",
+        "qml/modules/dashboard/qmldir",
+        "qml/modules/drawers/ContentWindow.qml",
+        "qml/modules/drawers/Interactions.qml",
+        "qml/modules/drawers/Panels.qml",
+        "qml/modules/drawers/Regions.qml",
+        "qml/modules/drawers/qmldir",
+        "qml/modules/launcher/AppList.qml",
+        "qml/modules/launcher/Content.qml",
+        "qml/modules/launcher/ContentList.qml",
+        "qml/modules/launcher/WallpaperList.qml",
+        "qml/modules/launcher/Wrapper.qml",
+        "qml/modules/launcher/items/ActionItem.qml",
+        "qml/modules/launcher/items/AppItem.qml",
+        "qml/modules/launcher/items/CalcItem.qml",
+        "qml/modules/launcher/items/SchemeItem.qml",
+        "qml/modules/launcher/items/VariantItem.qml",
+        "qml/modules/launcher/items/WallpaperItem.qml",
+        "qml/modules/launcher/items/qmldir",
+        "qml/modules/launcher/qmldir",
+        "qml/modules/launcher/services/Actions.qml",
+        "qml/modules/launcher/services/Apps.qml",
+        "qml/modules/launcher/services/M3Variants.qml",
+        "qml/modules/launcher/services/Schemes.qml",
+        "qml/modules/launcher/services/qmldir",
+        "qml/modules/nexus/NavPane.qml",
+        "qml/modules/nexus/Nexus.qml",
+        "qml/modules/nexus/NexusState.qml",
+        "qml/modules/nexus/PageCompRegistry.qml",
+        "qml/modules/nexus/PageRegistry.qml",
+        "qml/modules/nexus/Pages.qml",
+        "qml/modules/nexus/WindowFactory.qml",
+        "qml/modules/nexus/common/AnimatedLogo.qml",
+        "qml/modules/nexus/common/AudioDeviceList.qml",
+        "qml/modules/nexus/common/BlobPopup.qml",
+        "qml/modules/nexus/common/ConnectedRect.qml",
+        "qml/modules/nexus/common/DialogRowButton.qml",
+        "qml/modules/nexus/common/DialogSelectButton.qml",
+        "qml/modules/nexus/common/EthernetSection.qml",
+        "qml/modules/nexus/common/InfoRow.qml",
+        "qml/modules/nexus/common/ItemList.qml",
+        "qml/modules/nexus/common/ListEditor.qml",
+        "qml/modules/nexus/common/NavRow.qml",
+        "qml/modules/nexus/common/NetworkList.qml",
+        "qml/modules/nexus/common/PageBase.qml",
+        "qml/modules/nexus/common/PopupRow.qml",
+        "qml/modules/nexus/common/RowButton.qml",
+        "qml/modules/nexus/common/SectionHeader.qml",
+        "qml/modules/nexus/common/SelectRow.qml",
+        "qml/modules/nexus/common/SliderRow.qml",
+        "qml/modules/nexus/common/StackPage.qml",
+        "qml/modules/nexus/common/StepperRow.qml",
+        "qml/modules/nexus/common/TextFieldRow.qml",
+        "qml/modules/nexus/common/ToggleRow.qml",
+        "qml/modules/nexus/common/WallItem.qml",
+        "qml/modules/nexus/common/qmldir",
+        "qml/modules/nexus/navpane/NavLocations.qml",
+        "qml/modules/nexus/navpane/qmldir",
+        "qml/modules/nexus/pages/AboutPage.qml",
+        "qml/modules/nexus/pages/AppsPage.qml",
+        "qml/modules/nexus/pages/AudioPage.qml",
+        "qml/modules/nexus/pages/BluetoothPage.qml",
+        "qml/modules/nexus/pages/LanguageAndRegion.qml",
+        "qml/modules/nexus/pages/NetworkPage.qml",
+        "qml/modules/nexus/pages/PanelsPage.qml",
+        "qml/modules/nexus/pages/ServicesPage.qml",
+        "qml/modules/nexus/pages/WallpaperAndStyle.qml",
+        "qml/modules/nexus/pages/apps/AllApps.qml",
+        "qml/modules/nexus/pages/apps/AppInfo.qml",
+        "qml/modules/nexus/pages/apps/qmldir",
+        "qml/modules/nexus/pages/audio/AppVolumes.qml",
+        "qml/modules/nexus/pages/audio/qmldir",
+        "qml/modules/nexus/pages/bluetooth/BluetoothPairing.qml",
+        "qml/modules/nexus/pages/bluetooth/BtDeviceInfo.qml",
+        "qml/modules/nexus/pages/bluetooth/qmldir",
+        "qml/modules/nexus/pages/network/AddNetworkPage.qml",
+        "qml/modules/nexus/pages/network/AddVpnPage.qml",
+        "qml/modules/nexus/pages/network/AllNetworksPage.qml",
+        "qml/modules/nexus/pages/network/EthernetDetailPage.qml",
+        "qml/modules/nexus/pages/network/NetworkDetailPage.qml",
+        "qml/modules/nexus/pages/network/SavedNetworksPage.qml",
+        "qml/modules/nexus/pages/network/qmldir",
+        "qml/modules/nexus/pages/panels/DashboardPanel.qml",
+        "qml/modules/nexus/pages/panels/LauncherPanel.qml",
+        "qml/modules/nexus/pages/panels/SidebarPanel.qml",
+        "qml/modules/nexus/pages/panels/TaskbarPanel.qml",
+        "qml/modules/nexus/pages/panels/UtilitiesPanel.qml",
+        "qml/modules/nexus/pages/panels/qmldir",
+        "qml/modules/nexus/pages/panels/taskbar/BarActiveWindow.qml",
+        "qml/modules/nexus/pages/panels/taskbar/BarClock.qml",
+        "qml/modules/nexus/pages/panels/taskbar/BarStatusIcons.qml",
+        "qml/modules/nexus/pages/panels/taskbar/BarTray.qml",
+        "qml/modules/nexus/pages/panels/taskbar/BarWorkspaces.qml",
+        "qml/modules/nexus/pages/panels/taskbar/qmldir",
+        "qml/modules/nexus/pages/qmldir",
+        "qml/modules/nexus/pages/services/NotificationsPage.qml",
+        "qml/modules/nexus/pages/services/qmldir",
+        "qml/modules/nexus/pages/wallandstyle/ColourSelect.qml",
+        "qml/modules/nexus/pages/wallandstyle/WallpaperCategory.qml",
+        "qml/modules/nexus/pages/wallandstyle/WallpaperSelect.qml",
+        "qml/modules/nexus/pages/wallandstyle/qmldir",
+        "qml/modules/nexus/qmldir",
+        "qml/modules/notifications/Content.qml",
+        "qml/modules/notifications/Notification.qml",
+        "qml/modules/notifications/Wrapper.qml",
+        "qml/modules/notifications/qmldir",
+        "qml/modules/osd/Content.qml",
+        "qml/modules/osd/Wrapper.qml",
+        "qml/modules/osd/qmldir",
+        "qml/modules/session/Content.qml",
+        "qml/modules/session/Wrapper.qml",
+        "qml/modules/session/qmldir",
+        "qml/modules/sidebar/Content.qml",
+        "qml/modules/sidebar/Notif.qml",
+        "qml/modules/sidebar/NotifActionList.qml",
+        "qml/modules/sidebar/NotifDock.qml",
+        "qml/modules/sidebar/NotifDockList.qml",
+        "qml/modules/sidebar/NotifGroup.qml",
+        "qml/modules/sidebar/NotifGroupList.qml",
+        "qml/modules/sidebar/Props.qml",
+        "qml/modules/sidebar/Wrapper.qml",
+        "qml/modules/sidebar/qmldir",
+        "qml/modules/utilities/Content.qml",
+        "qml/modules/utilities/RecordingDeleteModal.qml",
+        "qml/modules/utilities/Wrapper.qml",
+        "qml/modules/utilities/cards/IdleInhibit.qml",
+        "qml/modules/utilities/cards/Record.qml",
+        "qml/modules/utilities/cards/RecordingList.qml",
+        "qml/modules/utilities/cards/Toggles.qml",
+        "qml/modules/utilities/cards/qmldir",
+        "qml/modules/utilities/qmldir",
+        "qml/modules/utilities/toasts/ToastItem.qml",
+        "qml/modules/utilities/toasts/Toasts.qml",
+        "qml/modules/utilities/toasts/qmldir",
+        "qml/modules/windowinfo/Buttons.qml",
+        "qml/modules/windowinfo/Details.qml",
+        "qml/modules/windowinfo/Preview.qml",
+        "qml/modules/windowinfo/WindowInfo.qml",
+        "qml/modules/windowinfo/qmldir",
+        "qml/port/components/AnimatedRepeater.qml",
+        "qml/port/components/ButtonRow.qml",
+        "qml/port/components/CircularIndicatorManager.qml",
+        "qml/port/components/LazyListView.qml",
+        "qml/port/components/LinearIndicatorManager.qml",
+        "qml/port/components/LinearIndicatorSegment.qml",
+        "qml/port/components/RoundedMask.qml",
+        "qml/port/components/SparklineItem.qml",
+        "qml/port/components/WavyLine.qml",
+        "qml/port/components/qmldir",
+        "qml/port/core/CUtils.qml",
+        "qml/port/core/Qalculator.qml",
+        "qml/port/core/Requests.qml",
+        "qml/port/core/Toast.qml",
+        "qml/port/core/Toaster.qml",
+        "qml/port/core/qmldir",
+        "qml/port/i18n/Tr.qml",
+        "qml/port/i18n/Units.qml",
+        "qml/port/i18n/qmldir",
+        "qml/port/images/IUtils.qml",
+        "qml/port/images/ImageAnalyser.qml",
+        "qml/port/images/qmldir",
+        "qml/port/models/AppDb.qml",
+        "qml/port/models/FileSystemModel.qml",
+        "qml/port/models/qmldir",
+        "qml/port/multimedia/Visual.qml",
+        "qml/port/multimedia/qmldir",
+        "qml/port/services/AudioCollector.qml",
+        "qml/port/services/BeatTracker.qml",
+        "qml/port/services/CavaProvider.qml",
+        "qml/port/services/Cpu.qml",
+        "qml/port/services/DiskInfo.qml",
+        "qml/port/services/Gpu.qml",
+        "qml/port/services/Lyrics.qml",
+        "qml/port/services/Memory.qml",
+        "qml/port/services/NetworkUsage.qml",
+        "qml/port/services/ServiceRef.qml",
+        "qml/port/services/SessionManager.qml",
+        "qml/port/services/Storage.qml",
+        "qml/port/services/Weather.qml",
+        "qml/port/services/qmldir",
+        "qml/port/shaders/Shaders.qml",
+        "qml/port/shaders/crossfade.frag.qsb",
+        "qml/port/shaders/qmldir",
+        "qml/port/shapes/MaterialShape.qml",
+        "qml/port/shapes/geometry/offset.js",
+        "qml/port/shapes/graphics/matrix.js",
+        "qml/port/shapes/material-shapes.js",
+        "qml/port/shapes/qmldir",
+        "qml/port/shapes/shapes/corner-rounding.js",
+        "qml/port/shapes/shapes/cubic.js",
+        "qml/port/shapes/shapes/feature-mapping.js",
+        "qml/port/shapes/shapes/feature.js",
+        "qml/port/shapes/shapes/float-mapping.js",
+        "qml/port/shapes/shapes/morph.js",
+        "qml/port/shapes/shapes/point.js",
+        "qml/port/shapes/shapes/polygon-measure.js",
+        "qml/port/shapes/shapes/rounded-corner.js",
+        "qml/port/shapes/shapes/rounded-polygon.js",
+        "qml/port/shapes/shapes/utils.js",
+        "qml/port/state/PersistentState.qml",
+        "qml/port/state/RuntimeState.qml",
+        "qml/port/state/qmldir",
+        "qml/services/Audio.qml",
+        "qml/services/Brightness.qml",
+        "qml/services/Colours.qml",
+        "qml/services/Hypr.qml",
+        "qml/services/Nmcli.qml",
+        "qml/services/NotifData.qml",
+        "qml/services/Notifs.qml",
+        "qml/services/Players.qml",
+        "qml/services/Recorder.qml",
+        "qml/services/Screens.qml",
+        "qml/services/ShellState.qml",
+        "qml/services/Time.qml",
+        "qml/services/VPN.qml",
+        "qml/services/Wallpapers.qml",
+        "qml/services/Weather.qml",
+        "qml/services/qmldir",
+        "qml/utils/Icons.qml",
+        "qml/utils/Images.qml",
+        "qml/utils/NetworkConnection.qml",
+        "qml/utils/Paths.qml",
+        "qml/utils/Searcher.qml",
+        "qml/utils/Strings.qml",
+        "qml/utils/SysInfo.qml",
+        "qml/utils/qmldir",
+        "qml/utils/scripts/fuzzysort.js",
+        "qml/utils/scripts/fzf.js"
+      ]
+    }
+  },
   "schema": 1,
   "shell": {
     "entry": "qml/Scene.qml",
@@ -3209,9 +5272,1164 @@
     ],
     "ownsSetting": {},
     "provides": {
-      "desktopWidgets": [],
-      "dock": [],
-      "launcher": []
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#1e2d60",
+              "mOnSecondary": "#2a2f44",
+              "mOnSurface": "#e4e1e7",
+              "mOnSurfaceVariant": "#c6c5d1",
+              "mOnTertiary": "#4c1f49",
+              "mOutline": "#8f909a",
+              "mPrimary": "#b7c4ff",
+              "mSecondary": "#c1c5e0",
+              "mShadow": "#000000",
+              "mSurface": "#131317",
+              "mSurfaceVariant": "#45464f",
+              "mTertiary": "#f1b3e6"
+            }
+          },
+          "file": "data/colorschemes/caelestia-catppuccin-frappe.json",
+          "id": "caelestia-catppuccin-frappe",
+          "name": "Catppuccin Frappe"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#ba1a1a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#191c1e",
+              "mOnSurfaceVariant": "#41484e",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#6e757c",
+              "mPrimary": "#3e7b9f",
+              "mSecondary": "#4c6170",
+              "mShadow": "#000000",
+              "mSurface": "#f8f9fc",
+              "mSurfaceVariant": "#dce3eb",
+              "mTertiary": "#8f659a"
+            }
+          },
+          "file": "data/colorschemes/caelestia-catppuccin-latte.json",
+          "id": "caelestia-catppuccin-latte",
+          "name": "Catppuccin Latte"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#232c60",
+              "mOnSecondary": "#2c2f44",
+              "mOnSurface": "#e4e1e7",
+              "mOnSurfaceVariant": "#c6c5d1",
+              "mOnTertiary": "#4c1f48",
+              "mOutline": "#90909a",
+              "mPrimary": "#bac3ff",
+              "mSecondary": "#c3c5e0",
+              "mShadow": "#000000",
+              "mSurface": "#131317",
+              "mSurfaceVariant": "#46464f",
+              "mTertiary": "#f1b3e5"
+            }
+          },
+          "file": "data/colorschemes/caelestia-catppuccin-macchiato.json",
+          "id": "caelestia-catppuccin-macchiato",
+          "name": "Catppuccin Macchiato"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#2a2a60",
+              "mOnSecondary": "#2e2e44",
+              "mOnSurface": "#e5e1e7",
+              "mOnSurfaceVariant": "#c8c5d1",
+              "mOnTertiary": "#4e1e44",
+              "mOutline": "#918f9a",
+              "mPrimary": "#c2c1ff",
+              "mSecondary": "#c6c4e0",
+              "mShadow": "#000000",
+              "mSurface": "#131317",
+              "mSurfaceVariant": "#47464f",
+              "mTertiary": "#f5b2e0"
+            }
+          },
+          "file": "data/colorschemes/caelestia-catppuccin-mocha.json",
+          "id": "caelestia-catppuccin-mocha",
+          "name": "Catppuccin Mocha"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#c66e73",
+              "mOnError": "#f5f4f6",
+              "mOnPrimary": "#091f11",
+              "mOnSecondary": "#043a14",
+              "mOnSurface": "#f5f5f6",
+              "mOnSurfaceVariant": "#c9c9c9",
+              "mOnTertiary": "#f5f4f6",
+              "mOutline": "#979797",
+              "mPrimary": "#24bd5c",
+              "mSecondary": "#24bd5c",
+              "mShadow": "#000000",
+              "mSurface": "#1e1e24",
+              "mSurfaceVariant": "#23262c",
+              "mTertiary": "#32653e"
+            }
+          },
+          "file": "data/colorschemes/caelestia-darkgreen.json",
+          "id": "caelestia-darkgreen",
+          "name": "Darkgreen"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#c66e73",
+              "mOnError": "#f5f4f6",
+              "mOnPrimary": "#091f11",
+              "mOnSecondary": "#043a14",
+              "mOnSurface": "#f5f5f6",
+              "mOnSurfaceVariant": "#c9c9c9",
+              "mOnTertiary": "#f5f4f6",
+              "mOutline": "#838383",
+              "mPrimary": "#24bd5c",
+              "mSecondary": "#24bd5c",
+              "mShadow": "#000000",
+              "mSurface": "#050505",
+              "mSurfaceVariant": "#0a0a0b",
+              "mTertiary": "#32653e"
+            }
+          },
+          "file": "data/colorschemes/caelestia-darkgreen-hard.json",
+          "id": "caelestia-darkgreen-hard",
+          "name": "Darkgreen Hard"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff5555",
+              "mOnError": "#282a36",
+              "mOnPrimary": "#282a36",
+              "mOnSecondary": "#282a36",
+              "mOnSurface": "#f8f8f2",
+              "mOnSurfaceVariant": "#f8f8f2",
+              "mOnTertiary": "#282a36",
+              "mOutline": "#6272a4",
+              "mPrimary": "#bd93f9",
+              "mSecondary": "#50fa7b",
+              "mShadow": "#000000",
+              "mSurface": "#343746",
+              "mSurfaceVariant": "#3e4153",
+              "mTertiary": "#ff79c6"
+            }
+          },
+          "file": "data/colorschemes/caelestia-dracula.json",
+          "id": "caelestia-dracula",
+          "name": "Dracula"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e57474",
+              "mOnError": "#141b1e",
+              "mOnPrimary": "#141b1e",
+              "mOnSecondary": "#141b1e",
+              "mOnSurface": "#e8e8e8",
+              "mOnSurfaceVariant": "#b3b9be",
+              "mOnTertiary": "#141b1e",
+              "mOutline": "#8a8f94",
+              "mPrimary": "#8ccfb0",
+              "mSecondary": "#e5c76b",
+              "mShadow": "#000000",
+              "mSurface": "#232a2d",
+              "mSurfaceVariant": "#2e3538",
+              "mTertiary": "#e5a5c5"
+            }
+          },
+          "file": "data/colorschemes/caelestia-everblush.json",
+          "id": "caelestia-everblush",
+          "name": "Everblush"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e67e80",
+              "mOnError": "#2d353b",
+              "mOnPrimary": "#2d353b",
+              "mOnSecondary": "#2d353b",
+              "mOnSurface": "#d3c6aa",
+              "mOnSurfaceVariant": "#9da9a0",
+              "mOnTertiary": "#2d353b",
+              "mOutline": "#859289",
+              "mPrimary": "#7fbbb3",
+              "mSecondary": "#83c092",
+              "mShadow": "#000000",
+              "mSurface": "#343f44",
+              "mSurfaceVariant": "#3d484d",
+              "mTertiary": "#a7c080"
+            },
+            "light": {
+              "mError": "#f85552",
+              "mOnError": "#fffbf0",
+              "mOnPrimary": "#fffbf0",
+              "mOnSecondary": "#fffbf0",
+              "mOnSurface": "#5c6a72",
+              "mOnSurfaceVariant": "#6f7c84",
+              "mOnTertiary": "#fffbf0",
+              "mOutline": "#939f91",
+              "mPrimary": "#3a94c5",
+              "mSecondary": "#35a77c",
+              "mShadow": "#000000",
+              "mSurface": "#f3ead3",
+              "mSurfaceVariant": "#eae4ca",
+              "mTertiary": "#8da101"
+            }
+          },
+          "file": "data/colorschemes/caelestia-everforest.json",
+          "id": "caelestia-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e67e80",
+              "mOnError": "#1e2326",
+              "mOnPrimary": "#1e2326",
+              "mOnSecondary": "#1e2326",
+              "mOnSurface": "#d3c6aa",
+              "mOnSurfaceVariant": "#9da9a0",
+              "mOnTertiary": "#1e2326",
+              "mOutline": "#859289",
+              "mPrimary": "#7fbbb3",
+              "mSecondary": "#83c092",
+              "mShadow": "#000000",
+              "mSurface": "#252b2e",
+              "mSurfaceVariant": "#374145",
+              "mTertiary": "#a7c080"
+            }
+          },
+          "file": "data/colorschemes/caelestia-everforest-hard.json",
+          "id": "caelestia-everforest-hard",
+          "name": "Everforest Hard"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#e67e80",
+              "mOnError": "#323c41",
+              "mOnPrimary": "#323c41",
+              "mOnSecondary": "#323c41",
+              "mOnSurface": "#d3c6aa",
+              "mOnSurfaceVariant": "#9da9a0",
+              "mOnTertiary": "#323c41",
+              "mOutline": "#859289",
+              "mPrimary": "#7fbbb3",
+              "mSecondary": "#83c092",
+              "mShadow": "#000000",
+              "mSurface": "#3a454a",
+              "mSurfaceVariant": "#434e53",
+              "mTertiary": "#a7c080"
+            }
+          },
+          "file": "data/colorschemes/caelestia-everforest-soft.json",
+          "id": "caelestia-everforest-soft",
+          "name": "Everforest Soft"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#00363d",
+              "mOnSecondary": "#173539",
+              "mOnSurface": "#e0e3e4",
+              "mOnSurfaceVariant": "#bec8ca",
+              "mOnTertiary": "#402357",
+              "mOutline": "#889394",
+              "mPrimary": "#81d3e0",
+              "mSecondary": "#adccd1",
+              "mShadow": "#000000",
+              "mSurface": "#101415",
+              "mSurfaceVariant": "#3e494a",
+              "mTertiary": "#ddb9f7"
+            },
+            "light": {
+              "mError": "#ba1a1a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#1d1c15",
+              "mOnSurfaceVariant": "#4a4738",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#797564",
+              "mPrimary": "#6b5f10",
+              "mSecondary": "#655f3c",
+              "mShadow": "#000000",
+              "mSurface": "#fef9ee",
+              "mSurfaceVariant": "#e9e2cf",
+              "mTertiary": "#5c7e43"
+            }
+          },
+          "file": "data/colorschemes/caelestia-gruvbox.json",
+          "id": "caelestia-gruvbox",
+          "name": "Gruvbox"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#003640",
+              "mOnSecondary": "#18343b",
+              "mOnSurface": "#e0e3e4",
+              "mOnSurfaceVariant": "#bec8cc",
+              "mOnTertiary": "#432255",
+              "mOutline": "#889296",
+              "mPrimary": "#85d2e7",
+              "mSecondary": "#aecbd4",
+              "mShadow": "#000000",
+              "mSurface": "#101415",
+              "mSurfaceVariant": "#3f484b",
+              "mTertiary": "#e1b7f5"
+            },
+            "light": {
+              "mError": "#ba1a1a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#1c1c16",
+              "mOnSurfaceVariant": "#494739",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#777565",
+              "mPrimary": "#636116",
+              "mSecondary": "#62603e",
+              "mShadow": "#000000",
+              "mSurface": "#fdf9ef",
+              "mSurfaceVariant": "#e7e3d0",
+              "mTertiary": "#547f4a"
+            }
+          },
+          "file": "data/colorschemes/caelestia-gruvbox-hard.json",
+          "id": "caelestia-gruvbox-hard",
+          "name": "Gruvbox Hard"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#4c2700",
+              "mOnSecondary": "#432b16",
+              "mOnSurface": "#ece0d9",
+              "mOnSurfaceVariant": "#d6c3b5",
+              "mOnTertiary": "#2f3300",
+              "mOutline": "#9f8e81",
+              "mPrimary": "#ffb878",
+              "mSecondary": "#e5bfa1",
+              "mShadow": "#000000",
+              "mSurface": "#18120e",
+              "mSurfaceVariant": "#52443a",
+              "mTertiary": "#c6cc7a"
+            },
+            "light": {
+              "mError": "#ba1a1a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#1d1b15",
+              "mOnSurfaceVariant": "#4b4738",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#7a7464",
+              "mPrimary": "#867425",
+              "mSecondary": "#675e3c",
+              "mShadow": "#000000",
+              "mSurface": "#fff9ee",
+              "mSurfaceVariant": "#eae2ce",
+              "mTertiary": "#5f7d41"
+            }
+          },
+          "file": "data/colorschemes/caelestia-gruvbox-soft.json",
+          "id": "caelestia-gruvbox-soft",
+          "name": "Gruvbox Soft"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#bf616a",
+              "mOnError": "#2e3440",
+              "mOnPrimary": "#2e3440",
+              "mOnSecondary": "#2e3440",
+              "mOnSurface": "#eceff4",
+              "mOnSurfaceVariant": "#d8dee9",
+              "mOnTertiary": "#2e3440",
+              "mOutline": "#616e88",
+              "mPrimary": "#88c0d0",
+              "mSecondary": "#81a1c1",
+              "mShadow": "#000000",
+              "mSurface": "#3b4252",
+              "mSurfaceVariant": "#434c5e",
+              "mTertiary": "#5e81ac"
+            }
+          },
+          "file": "data/colorschemes/caelestia-nord.json",
+          "id": "caelestia-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#0b3060",
+              "mOnSecondary": "#263144",
+              "mOnSurface": "#e3e2e7",
+              "mOnSurfaceVariant": "#c4c6d0",
+              "mOnTertiary": "#49204e",
+              "mOutline": "#8e909a",
+              "mPrimary": "#aac7ff",
+              "mSecondary": "#bcc7df",
+              "mShadow": "#000000",
+              "mSurface": "#121317",
+              "mSurfaceVariant": "#43474f",
+              "mTertiary": "#ecb4ed"
+            }
+          },
+          "file": "data/colorschemes/caelestia-oldworld.json",
+          "id": "caelestia-oldworld",
+          "name": "Oldworld"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#05305f",
+              "mOnSecondary": "#253144",
+              "mOnSurface": "#e3e2e7",
+              "mOnSurfaceVariant": "#c3c6d0",
+              "mOnTertiary": "#48204e",
+              "mOutline": "#8d919a",
+              "mPrimary": "#a8c8ff",
+              "mSecondary": "#bbc7df",
+              "mShadow": "#000000",
+              "mSurface": "#121317",
+              "mSurfaceVariant": "#43474f",
+              "mTertiary": "#ebb5ec"
+            }
+          },
+          "file": "data/colorschemes/caelestia-onedark.json",
+          "id": "caelestia-onedark",
+          "name": "Onedark"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#31285f",
+              "mOnSecondary": "#312e44",
+              "mOnSurface": "#e5e1e7",
+              "mOnSurfaceVariant": "#c9c4d0",
+              "mOnTertiary": "#501d41",
+              "mOutline": "#938f9a",
+              "mPrimary": "#c9bfff",
+              "mSecondary": "#c9c3e0",
+              "mShadow": "#000000",
+              "mSurface": "#141317",
+              "mSurfaceVariant": "#48454f",
+              "mTertiary": "#f9b1dc"
+            }
+          },
+          "file": "data/colorschemes/caelestia-rosepine.json",
+          "id": "caelestia-rosepine",
+          "name": "Rosepine"
+        },
+        {
+          "data": {
+            "light": {
+              "mError": "#ba1a1a",
+              "mOnError": "#ffffff",
+              "mOnPrimary": "#ffffff",
+              "mOnSecondary": "#ffffff",
+              "mOnSurface": "#1e1b15",
+              "mOnSurfaceVariant": "#4c4638",
+              "mOnTertiary": "#ffffff",
+              "mOutline": "#7b7464",
+              "mPrimary": "#897324",
+              "mSecondary": "#695e3b",
+              "mShadow": "#000000",
+              "mSurface": "#fff8f0",
+              "mSurfaceVariant": "#ebe2ce",
+              "mTertiary": "#647d3e"
+            }
+          },
+          "file": "data/colorschemes/caelestia-rosepine-dawn.json",
+          "id": "caelestia-rosepine-dawn",
+          "name": "Rosepine Dawn"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#2e2960",
+              "mOnSecondary": "#302e44",
+              "mOnSurface": "#e5e1e7",
+              "mOnSurfaceVariant": "#c9c5d0",
+              "mOnTertiary": "#501d41",
+              "mOutline": "#928f9a",
+              "mPrimary": "#c6bfff",
+              "mSecondary": "#c8c3e0",
+              "mShadow": "#000000",
+              "mSurface": "#141317",
+              "mSurfaceVariant": "#47454f",
+              "mTertiary": "#f9b1dd"
+            }
+          },
+          "file": "data/colorschemes/caelestia-rosepine-moon.json",
+          "id": "caelestia-rosepine-moon",
+          "name": "Rosepine Moon"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ffb4ab",
+              "mOnError": "#690005",
+              "mOnPrimary": "#282b60",
+              "mOnSecondary": "#2e2f44",
+              "mOnSurface": "#e5e1e7",
+              "mOnSurfaceVariant": "#c7c5d1",
+              "mOnTertiary": "#4e1e45",
+              "mOutline": "#918f9a",
+              "mPrimary": "#bfc1ff",
+              "mSecondary": "#c5c4e0",
+              "mShadow": "#000000",
+              "mSurface": "#131317",
+              "mSurfaceVariant": "#46464f",
+              "mTertiary": "#f4b2e2"
+            }
+          },
+          "file": "data/colorschemes/caelestia-shadotheme.json",
+          "id": "caelestia-shadotheme",
+          "name": "Shadotheme"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#fa746f",
+              "mOnError": "#490006",
+              "mOnPrimary": "#0d4845",
+              "mOnSecondary": "#2c4543",
+              "mOnSurface": "#dce8e6",
+              "mOnSurfaceVariant": "#a2adac",
+              "mOnTertiary": "#2e5c72",
+              "mOutline": "#6d7876",
+              "mPrimary": "#9bd0cc",
+              "mSecondary": "#b0ccc9",
+              "mShadow": "#000000",
+              "mSurface": "#0a0f0f",
+              "mSurfaceVariant": "#1d2827",
+              "mTertiary": "#d5efff"
+            },
+            "light": {
+              "mError": "#a83836",
+              "mOnError": "#fff7f6",
+              "mOnPrimary": "#e1fffc",
+              "mOnSecondary": "#e2fffc",
+              "mOnSurface": "#2a3433",
+              "mOnSurfaceVariant": "#566160",
+              "mOnTertiary": "#f4faff",
+              "mOutline": "#727d7c",
+              "mPrimary": "#1c6a66",
+              "mSecondary": "#4a6462",
+              "mShadow": "#000000",
+              "mSurface": "#f6faf9",
+              "mSurfaceVariant": "#d9e5e3",
+              "mTertiary": "#37647b"
+            }
+          },
+          "file": "data/colorschemes/caelestia-signature.json",
+          "id": "caelestia-signature",
+          "name": "Caelestia"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#dc322f",
+              "mOnError": "#002b36",
+              "mOnPrimary": "#002b36",
+              "mOnSecondary": "#002b36",
+              "mOnSurface": "#fdf6e3",
+              "mOnSurfaceVariant": "#93a1a1",
+              "mOnTertiary": "#002b36",
+              "mOutline": "#586e75",
+              "mPrimary": "#268bd2",
+              "mSecondary": "#2aa198",
+              "mShadow": "#000000",
+              "mSurface": "#073642",
+              "mSurfaceVariant": "#094b59",
+              "mTertiary": "#6c71c4"
+            }
+          },
+          "file": "data/colorschemes/caelestia-solarized.json",
+          "id": "caelestia-solarized",
+          "name": "Solarized"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#f7768e",
+              "mOnError": "#1a1b26",
+              "mOnPrimary": "#1a1b26",
+              "mOnSecondary": "#1a1b26",
+              "mOnSurface": "#c0caf5",
+              "mOnSurfaceVariant": "#a9b1d6",
+              "mOnTertiary": "#1a1b26",
+              "mOutline": "#565f89",
+              "mPrimary": "#7aa2f7",
+              "mSecondary": "#9ece6a",
+              "mShadow": "#000000",
+              "mSurface": "#24283b",
+              "mSurfaceVariant": "#2a2f41",
+              "mTertiary": "#bb9af7"
+            }
+          },
+          "file": "data/colorschemes/caelestia-tokyonight.json",
+          "id": "caelestia-tokyonight",
+          "name": "Tokyonight"
+        }
+      ],
+      "launcher": [
+        {
+          "description": "Caelestia's launcher drawer: app search, and behind \">\" its actions, among them the calculator, colour schemes, wallpapers and session commands. It slides out of Caelestia's frame when the whole Caelestia desktop is selected, otherwise out of the bottom edge of the screen on its own.",
+          "entry": "qml/components/launcher/caelestia-launcher/Main.qml",
+          "id": "caelestia-launcher",
+          "name": "Caelestia Launcher"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-catppuccin-frappe",
+              "mode": "dark"
+            }
+          },
+          "description": "The Catppuccin Frappe theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-catppuccin-frappe.json",
+          "id": "caelestia-catppuccin-frappe",
+          "name": "Catppuccin Frappe"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-catppuccin-latte",
+              "mode": "light"
+            }
+          },
+          "description": "The Catppuccin Latte theme in light mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-catppuccin-latte.json",
+          "id": "caelestia-catppuccin-latte",
+          "name": "Catppuccin Latte"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-catppuccin-macchiato",
+              "mode": "dark"
+            }
+          },
+          "description": "The Catppuccin Macchiato theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-catppuccin-macchiato.json",
+          "id": "caelestia-catppuccin-macchiato",
+          "name": "Catppuccin Macchiato"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-catppuccin-mocha",
+              "mode": "dark"
+            }
+          },
+          "description": "The Catppuccin Mocha theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-catppuccin-mocha.json",
+          "id": "caelestia-catppuccin-mocha",
+          "name": "Catppuccin Mocha"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-darkgreen",
+              "mode": "dark"
+            }
+          },
+          "description": "The Darkgreen theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-darkgreen.json",
+          "id": "caelestia-darkgreen",
+          "name": "Darkgreen"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-darkgreen-hard",
+              "mode": "dark"
+            }
+          },
+          "description": "The Darkgreen Hard theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-darkgreen-hard.json",
+          "id": "caelestia-darkgreen-hard",
+          "name": "Darkgreen Hard"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {}
+          },
+          "description": "The complete Caelestia frame, with its launcher drawer on Ryoku's launcher route and its recorder card.",
+          "file": "data/presets/caelestia-default.json",
+          "id": "caelestia-default",
+          "name": "Caelestia"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-dracula",
+              "mode": "dark"
+            }
+          },
+          "description": "The Dracula theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-dracula.json",
+          "id": "caelestia-dracula",
+          "name": "Dracula"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-everblush",
+              "mode": "dark"
+            }
+          },
+          "description": "The Everblush theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-everblush.json",
+          "id": "caelestia-everblush",
+          "name": "Everblush"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-everforest",
+              "mode": "dark"
+            }
+          },
+          "description": "The Everforest theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-everforest.json",
+          "id": "caelestia-everforest",
+          "name": "Everforest"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-everforest-hard",
+              "mode": "dark"
+            }
+          },
+          "description": "The Everforest Hard theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-everforest-hard.json",
+          "id": "caelestia-everforest-hard",
+          "name": "Everforest Hard"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-everforest",
+              "mode": "light"
+            }
+          },
+          "description": "The Everforest theme in light mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-everforest-light.json",
+          "id": "caelestia-everforest-light",
+          "name": "Everforest Light"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-everforest-soft",
+              "mode": "dark"
+            }
+          },
+          "description": "The Everforest Soft theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-everforest-soft.json",
+          "id": "caelestia-everforest-soft",
+          "name": "Everforest Soft"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-gruvbox",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruvbox theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-gruvbox.json",
+          "id": "caelestia-gruvbox",
+          "name": "Gruvbox"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-gruvbox-hard",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruvbox Hard theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-gruvbox-hard.json",
+          "id": "caelestia-gruvbox-hard",
+          "name": "Gruvbox Hard"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-gruvbox-hard",
+              "mode": "light"
+            }
+          },
+          "description": "The Gruvbox Hard theme in light mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-gruvbox-hard-light.json",
+          "id": "caelestia-gruvbox-hard-light",
+          "name": "Gruvbox Hard Light"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-gruvbox",
+              "mode": "light"
+            }
+          },
+          "description": "The Gruvbox theme in light mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-gruvbox-light.json",
+          "id": "caelestia-gruvbox-light",
+          "name": "Gruvbox Light"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-gruvbox-soft",
+              "mode": "dark"
+            }
+          },
+          "description": "The Gruvbox Soft theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-gruvbox-soft.json",
+          "id": "caelestia-gruvbox-soft",
+          "name": "Gruvbox Soft"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-gruvbox-soft",
+              "mode": "light"
+            }
+          },
+          "description": "The Gruvbox Soft theme in light mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-gruvbox-soft-light.json",
+          "id": "caelestia-gruvbox-soft-light",
+          "name": "Gruvbox Soft Light"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-nord",
+              "mode": "dark"
+            }
+          },
+          "description": "The Nord theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-nord.json",
+          "id": "caelestia-nord",
+          "name": "Nord"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-oldworld",
+              "mode": "dark"
+            }
+          },
+          "description": "The Oldworld theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-oldworld.json",
+          "id": "caelestia-oldworld",
+          "name": "Oldworld"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-onedark",
+              "mode": "dark"
+            }
+          },
+          "description": "The Onedark theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-onedark.json",
+          "id": "caelestia-onedark",
+          "name": "Onedark"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-rosepine",
+              "mode": "dark"
+            }
+          },
+          "description": "The Rosepine theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-rosepine.json",
+          "id": "caelestia-rosepine",
+          "name": "Rosepine"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-rosepine-dawn",
+              "mode": "light"
+            }
+          },
+          "description": "The Rosepine Dawn theme in light mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-rosepine-dawn.json",
+          "id": "caelestia-rosepine-dawn",
+          "name": "Rosepine Dawn"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-rosepine-moon",
+              "mode": "dark"
+            }
+          },
+          "description": "The Rosepine Moon theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-rosepine-moon.json",
+          "id": "caelestia-rosepine-moon",
+          "name": "Rosepine Moon"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-shadotheme",
+              "mode": "dark"
+            }
+          },
+          "description": "The Shadotheme theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-shadotheme.json",
+          "id": "caelestia-shadotheme",
+          "name": "Shadotheme"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-signature",
+              "mode": "dark"
+            }
+          },
+          "description": "The Caelestia theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-signature.json",
+          "id": "caelestia-signature",
+          "name": "Caelestia"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-signature",
+              "mode": "light"
+            }
+          },
+          "description": "The Caelestia theme in light mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-signature-light.json",
+          "id": "caelestia-signature-light",
+          "name": "Caelestia Light"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-solarized",
+              "mode": "dark"
+            }
+          },
+          "description": "The Solarized theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-solarized.json",
+          "id": "caelestia-solarized",
+          "name": "Solarized"
+        },
+        {
+          "data": {
+            "components": {
+              "launcher": "caelestia-launcher",
+              "recording": "caelestia-recording"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "caelestia-tokyonight",
+              "mode": "dark"
+            }
+          },
+          "description": "The Tokyonight theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/caelestia-tokyonight.json",
+          "id": "caelestia-tokyonight",
+          "name": "Tokyonight"
+        }
+      ],
+      "recording": [
+        {
+          "description": "Caelestia's screen recorder card in the bottom-right corner while a capture runs: the blinking REC pill, the recording time, pause and stop.",
+          "entry": "qml/components/recording/caelestia-recording/Main.qml",
+          "id": "caelestia-recording",
+          "name": "Caelestia Recorder Card"
+        }
+      ]
     },
     "runtime": {},
     "settings": {
@@ -3219,7 +6437,8 @@
       "call": "",
       "hubEditor": "",
       "ipc": ""
-    }
+    },
+    "settingsWindow": "qml/settings/Main.qml"
   },
-  "version": "2.0.1"
+  "version": "2.2.1"
 }

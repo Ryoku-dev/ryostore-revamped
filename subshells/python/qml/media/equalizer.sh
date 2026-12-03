@@ -12,10 +12,21 @@ TEST_PID_FILE="$QS_RUN_MUSIC/channel_test.pid"
 
 mkdir -p "$PRESET_DIR"
 
-if [ ! -f "$STATE_FILE" ]; then
-    echo '{"b1": 0, "b2": 0, "b3": 0, "b4": 0, "b5": 0, "b6": 0, "b7": 0, "b8": 0, "b9": 0, "b10": 0, "preset": "Flat", "pending": false, "balance": 0, "mono": false, "swap": false, "dynamics": "off"}' > "$STATE_FILE"
-elif ! jq -e 'has("balance") and has("mono") and has("swap") and has("dynamics")' "$STATE_FILE" >/dev/null 2>&1; then
-    updated=$(jq -c '.balance //= 0 | .mono //= false | .swap //= false | .dynamics //= "off"' "$STATE_FILE") &&
+declare -A PRESETS=(
+    [Flat]="0 0 0 0 0 0 0 0 0 0"
+    [Bass]="5 7 5 2 1 0 0 0 1 2"
+    [Treble]="-2 -1 0 1 2 3 4 5 6 6"
+    [Vocal]="-2 -1 1 3 5 5 4 2 1 0"
+    [Pop]="2 4 2 0 1 2 4 2 1 2"
+    [Rock]="5 4 2 -1 -2 -1 2 4 5 6"
+    [Jazz]="3 3 1 1 1 1 2 1 2 3"
+    [Classic]="0 1 2 2 2 2 1 2 3 4"
+)
+
+if [ ! -s "$STATE_FILE" ]; then
+    echo '{"b1": 0, "b2": 0, "b3": 0, "b4": 0, "b5": 0, "b6": 0, "b7": 0, "b8": 0, "b9": 0, "b10": 0, "preset": "Flat", "pending": false, "balance": 0, "mono": false, "swap": false, "dynamics": "off", "dyneq": false}' > "$STATE_FILE"
+elif ! jq -e 'has("balance") and has("mono") and has("swap") and has("dynamics") and has("dyneq")' "$STATE_FILE" >/dev/null 2>&1; then
+    updated=$(jq -c '.balance //= 0 | .mono //= false | .swap //= false | .dynamics //= "off" | .dyneq //= false' "$STATE_FILE") &&
         echo "$updated" > "$STATE_FILE"
 fi
 
@@ -84,6 +95,11 @@ try:
     dynamics = str(data.get('dynamics', 'off'))
     if dynamics not in ('off', 'balanced', 'night'):
         dynamics = 'off'
+    # Dynamic EQ: the manual bands step aside and EasyEffects' loudness
+    # compensation shapes the curve to the listening level instead.
+    dyneq = bool(data.get('dyneq', False))
+    if dyneq:
+        gains = [0.0] * 10
 
     bands = {}
 
@@ -122,6 +138,19 @@ try:
                 'split-channels': False
         }
     }
+
+    if dyneq:
+        output['plugins_order'].append('loudness')
+        output['loudness'] = {
+            'bypass': False,
+            'clipping': False,
+            'clipping-range': 6.0,
+            'fft': '4096',
+            'input-gain': 0.0,
+            'output-gain': 0.0,
+            'std': 'ISO 226-2003',
+            'volume': -6.0
+        }
 
     if mono or swap:
         output['plugins_order'].append('stereo_tools')
@@ -230,6 +259,7 @@ save_preset() {
     mono=$(jq -r '.mono // false' "$STATE_FILE")
     swap=$(jq -r '.swap // false' "$STATE_FILE")
     dynamics=$(jq -r '.dynamics // "off"' "$STATE_FILE")
+    dyneq=$(jq -r '.dyneq // false' "$STATE_FILE")
 
     jq -n -c \
         --arg b1 "$1" \
@@ -247,6 +277,7 @@ save_preset() {
         --argjson mono "$mono" \
         --argjson swap "$swap" \
         --arg dynamics "$dynamics" \
+        --argjson dyneq "$dyneq" \
         '{
             "b1": $b1,
             "b2": $b2,
@@ -263,7 +294,8 @@ save_preset() {
             "balance": $balance,
             "mono": $mono,
             "swap": $swap,
-            "dynamics": $dynamics
+            "dynamics": $dynamics,
+            "dyneq": $dyneq
         }' > "$STATE_FILE"
 }
 
@@ -372,6 +404,14 @@ case $cmd in
         apply_eq
         ;;
 
+    "set_dyneq")
+        [ "$arg1" = "true" ] || [ "$arg1" = "false" ] || exit 1
+        jq -c --argjson val "$arg1" '.dyneq = $val' \
+            "$STATE_FILE" > "$STATE_FILE.tmp.$$" || exit 1
+        mv -f "$STATE_FILE.tmp.$$" "$STATE_FILE"
+        apply_eq
+        ;;
+
     "set_mono"|"set_swap")
         [ "$arg1" = "true" ] || [ "$arg1" = "false" ] || exit 1
         key=${cmd#set_}
@@ -406,40 +446,8 @@ case $cmd in
         ;;
 
     "preset")
-        case $arg1 in
-            "Flat")
-                save_preset 0 0 0 0 0 0 0 0 0 0 "Flat"
-                ;;
-
-            "Bass")
-                save_preset 5 7 5 2 1 0 0 0 1 2 "Bass"
-                ;;
-
-            "Treble")
-                save_preset -2 -1 0 1 2 3 4 5 6 6 "Treble"
-                ;;
-
-            "Vocal")
-                save_preset -2 -1 1 3 5 5 4 2 1 0 "Vocal"
-                ;;
-
-            "Pop")
-                save_preset 2 4 2 0 1 2 4 2 1 2 "Pop"
-                ;;
-
-            "Rock")
-                save_preset 5 4 2 -1 -2 -1 2 4 5 6 "Rock"
-                ;;
-
-            "Jazz")
-                save_preset 3 3 1 1 1 1 2 1 2 3 "Jazz"
-                ;;
-
-            "Classic")
-                save_preset 0 1 2 2 2 2 1 2 3 4 "Classic"
-                ;;
-        esac
-
+        [ -n "${PRESETS[$arg1]:-}" ] || exit 1
+        save_preset ${PRESETS[$arg1]} "$arg1"
         apply_eq
         ;;
 esac

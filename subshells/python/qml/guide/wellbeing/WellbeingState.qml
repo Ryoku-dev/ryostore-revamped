@@ -5,6 +5,7 @@ import Quickshell.Io
 import "../"
 import "../../"
 import "../../reusables"
+import "WellbeingStats.js" as Stats
 
 GuideTab {
     id: tabRoot
@@ -14,10 +15,10 @@ GuideTab {
     property alias weekAppListModel: weekAppListModel
     property alias weekListModel: weekListModel
 
-    readonly property color textMain: ThemeBackend.liquidGlass ? ThemeBackend.text : ThemeBackend.text
-    readonly property color textSub: ThemeBackend.liquidGlass ? ThemeBackend.text : ThemeBackend.subtext0
-    readonly property color textDim: ThemeBackend.liquidGlass ? ThemeBackend.text : ThemeBackend.overlay0
-    readonly property color textAccent: ThemeBackend.liquidGlass ? ThemeBackend.text : ThemeBackend.mauve
+    readonly property color textMain: ThemeBackend.text
+    readonly property color textSub: ThemeBackend.subtext0
+    readonly property color textDim: ThemeBackend.overlay0
+    readonly property color textAccent: ThemeBackend.mauve
 
     readonly property var monthNames: [
         I18n.t("guide.wellbeing.months.january"),
@@ -69,7 +70,10 @@ GuideTab {
 
     property bool hourlyCleared: false
 
+    property string lastLiveRaw: ""
+
     function resetHourly() {
+        tabRoot.lastLiveRaw = "";
         tabRoot.hourlyCleared = true;
         tabRoot.hourlyData = new Array(48).fill(0);
         tabRoot.maxHourlyTotal = 1;
@@ -97,10 +101,8 @@ GuideTab {
     Behavior on settingsViewFocus { NumberAnimation { duration: 550; easing.type: Easing.OutExpo } }
 
     property bool isFirstLoad: true
-    readonly property bool isTodaySelected: getIsoDate(tabRoot.activeDate) === getIsoDate(new Date())
-
-    readonly property string scriptsDir: rootObj.appPaths.qsDir + "/guide/wellbeing"
-    readonly property string stateFilePath: rootObj.appPaths.getRunDir("focustime") + "/focustime_state.json"
+    property string todayIso: getIsoDate(new Date())
+    readonly property bool isTodaySelected: getIsoDate(tabRoot.activeDate) === tabRoot.todayIso
 
     property real introHeader: 0.0
     property real introStats: 0.0
@@ -161,7 +163,49 @@ GuideTab {
         onTriggered: requestDataUpdate()
     }
 
+    function scheduleMidnight() {
+        let now = new Date();
+        let next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 500);
+        midnightTimer.interval = Math.max(1000, next - now);
+        midnightTimer.restart();
+    }
+
+    function rollDay() {
+        let now = new Date();
+        let cur = getIsoDate(now);
+        if (cur !== tabRoot.todayIso) {
+            let prev = tabRoot.todayIso;
+            let followGlobal = getIsoDate(tabRoot.globalDate) === prev;
+            let followApp = getIsoDate(tabRoot.appDate) === prev;
+            tabRoot.todayIso = cur;
+            if (followGlobal) tabRoot.globalDate = now;
+            if (followApp) tabRoot.appDate = now;
+            if ((tabRoot.selectedAppClass === "" && followGlobal) || (tabRoot.selectedAppClass !== "" && followApp)) {
+                tabRoot.isFirstLoad = true;
+                if (tabRoot.visible) tabRoot.requestDataUpdate();
+            }
+        }
+        scheduleMidnight();
+    }
+
+    Timer {
+        id: midnightTimer
+        repeat: false
+        onTriggered: tabRoot.rollDay()
+    }
+
+    Connections {
+        target: I18n
+        function onLanguageChanged() { tabRoot.lastLiveRaw = ""; }
+    }
+
+    Connections {
+        target: DesktopEntries.applications
+        function onValuesChanged() { tabRoot.lastLiveRaw = ""; }
+    }
+
     function activateTab() {
+        tabRoot.lastLiveRaw = "";
         dataUpdateDebounceTimer.restart();
         introHeader = 0.0; introStats = 0.0; introMidLeft = 0.0;
         introMidRight = 0.0; introBottom = 0.0; introAppBars = 0.0;
@@ -169,10 +213,14 @@ GuideTab {
     }
 
     onVisibleChanged: {
-        if (visible) activateTab();
+        if (visible) {
+            rollDay();
+            activateTab();
+        }
     }
 
     Component.onCompleted: {
+        scheduleMidnight();
         if (visible) activateTab();
     }
 
@@ -264,56 +312,23 @@ GuideTab {
         tabRoot.weekTotalSeconds = wk;
     }
 
+    // Ryoku seam: upstream reads serpantinum-core's live focus-state file and asks
+    // `serpantinum-core screentime stats` for history. Ryoku's shell already keeps
+    // screen time (shell.services ScreenTime); WellbeingStats.js turns its days
+    // into the same statistics in-process, refreshed when they change while the
+    // tab is open.
     function requestDataUpdate() {
-        if (tabRoot.selectedAppClass === "" && getIsoDate(tabRoot.activeDate) === getIsoDate(new Date())) {
-            liveFileReader.running = true;
-        } else {
-            let cmd = ["python3", tabRoot.scriptsDir + "/get_stats.py", getIsoDate(tabRoot.activeDate)];
-            if (tabRoot.selectedAppClass !== "") {
-                cmd.push("--app");
-                cmd.push(tabRoot.selectedAppClass);
-            }
-            cmd.push("--db-dir");
-            cmd.push(rootObj.appPaths.getStateDir("focustime"));
-            statsPoller.command = cmd;
-            statsPoller.running = true;
-        }
+        let data = Stats.statsFor(Ryoku.ScreenTime.days, getIsoDate(tabRoot.activeDate), tabRoot.selectedAppClass);
+        let raw = JSON.stringify(data);
+        if (!tabRoot.isFirstLoad && raw === tabRoot.lastLiveRaw) return;
+        tabRoot.updateFromData(data);
+        tabRoot.lastLiveRaw = raw;
     }
 
-    Process {
-        id: liveFileReader
-        command: ["cat", tabRoot.stateFilePath]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let raw = this.text.trim();
-                if (raw === "") return;
-                try {
-                    let data = JSON.parse(raw);
-                    tabRoot.updateFromData(data);
-                } catch(e) {}
-            }
-        }
-    }
-
-    Timer {
-        interval: 1000
-        running: tabRoot.isTodaySelected && tabRoot.visible
-        repeat: true
-        onTriggered: tabRoot.requestDataUpdate()
-    }
-
-    Process {
-        id: statsPoller
-        stdout: StdioCollector {
-            onStreamFinished: {
-                let raw = this.text.trim();
-                if (raw === "") return;
-                try {
-                    let data = JSON.parse(raw);
-                    tabRoot.updateFromData(data);
-                } catch(e) {}
-            }
-        }
+    Connections {
+        target: Ryoku.ScreenTime
+        enabled: tabRoot.visible
+        function onDaysChanged() { tabRoot.requestDataUpdate(); }
     }
 
     function getIsoDate(d) {
@@ -324,7 +339,7 @@ GuideTab {
     function getFancyDate(d) {
         let monthName = tabRoot.monthNames[d.getMonth()];
         let dateNum = d.getDate();
-        let isToday = getIsoDate(d) === getIsoDate(new Date());
+        let isToday = getIsoDate(d) === tabRoot.todayIso;
         return isToday ? I18n.t("guide.wellbeing.today") : `${monthName} ${dateNum}`;
     }
 

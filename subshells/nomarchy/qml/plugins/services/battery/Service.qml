@@ -12,6 +12,10 @@ Item {
   property string pendingPowerSource: ""
   readonly property string activePowerProfile: Ryoku.PowerProfiles.profile
   readonly property bool powerSaverOnBattery: UPower.onBattery && activePowerProfile === "power-saver"
+  // Ryoku: the power panel's hooks. Ryoku's profile service updates on its own,
+  // and there is no charge limit to watch.
+  readonly property int chargeLimitSignals: 0
+  function refreshPowerProfile() {}
 
   function applyPowerProfile() {
     pendingPowerSource = UPower.onBattery ? "battery" : "ac"

@@ -19,11 +19,19 @@ That keeps Chroma a bar style rather than a second shell embedded inside Ryoku.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the signal strip. `qml/components/` contains its palette mapping, workspace strip, media module, status cluster, clock and utility buttons. It has no separate launcher, dock, full-desktop extras or settings window.
+`qml/components/bar/chroma/Main.qml` owns the signal strip. `qml/components/` contains its palette mapping, workspace strip, media module, status cluster, clock and utility buttons. It has no separate launcher, dock, full-desktop extras or settings window.
 
 Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
 selected launcher through `ShellState`; this item never creates a sibling dock
-or launcher as a side effect. There is no full-desktop preset or extra Scene.
+or launcher as a side effect. Chroma has no other desktop part, so its
+`chroma-default` preset (`data/presets/chroma-default.json`), applied when the
+whole subshell is chosen, selects this bar alone. There is no extra Scene.
+
+CHROMA's own theme browser (25 palettes: the Chroma originals, community
+classics, Chroma Dark and Light, and Monochrome) arrives as colour schemes and
+presets, `chroma-<theme>` (`chroma-voltage`, `chroma-sunlight`, ...): each
+selects the bar and wears its scheme in the theme's light or dark. See
+PROVENANCE.txt for how the palettes map onto Ryoku's roles.
 
 Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
 `shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
@@ -57,11 +65,11 @@ native crops and capture JSON with the wallpaper hash, palette command, state,
 layer snapshots and artifact/log paths. No compositing or retouching is used;
 WebP encoding is lossless. The private bus intentionally has no system services:
 network/Bluetooth/audio can be unavailable, and those pictures do not certify
-hardware integration. Downloads remain paused for fresh resource measurements
-and owner testing. Existing measurements have not been relabelled.
+hardware integration. Downloads are open: the item was measured at its current
+version in the Hyperion lab on 2026-12-01 (`measurements/chroma.json`).
 
 The packed-install check uses the real Store backend with a generated catalogue
-only in scratch. It verifies paused downloads are rejected, inactive source stays
+only in scratch. It verifies inactive source stays
 packed, selected components preserve other choices, payload hashes match, and
 removal preserves unrelated settings:
 
@@ -78,6 +86,6 @@ The dated result and limitations are recorded in
 aethctl, chroma-shell (MIT), including the signal-strip visual language.
 
 This item now shares the `subshells/` catalogue with full presets. Its
-`componentsOnly` declaration keeps the bar and any real launcher independently
-selectable. Capture ledgers retain the paths, hashes and timestamps from the
+`chroma-default` preset is the complete subshell: the bar, which stays
+independently selectable. Capture ledgers retain the paths, hashes and timestamps from the
 original native runs before the folder move; the images were not recaptured.

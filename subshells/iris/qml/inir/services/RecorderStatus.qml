@@ -5,17 +5,21 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import inir.modules.common
+import shell.services as Ryoku
 
 Singleton {
     id: root
 
-    property bool isRecording: false
-    property bool available: true
-    property int recorderPid: 0
-    property string requestedAudioMode: "none"
-    property string activeAudioMode: "none"
-    property bool audioFallback: false
-    property bool hasAudioMetadata: false
+    // Ryoku's Recorder keeps the capture and reads its state (recorder-status.json,
+    // GPU Screen Recorder's socket) for every surface; this service forwards it, so
+    // nothing here watches the file or polls.
+    readonly property bool isRecording: Ryoku.Recorder.active
+    readonly property bool available: Ryoku.Recorder.available
+    readonly property int recorderPid: Ryoku.Recorder.recorderPid
+    readonly property string activeAudioMode: root.isRecording ? root.normalizeAudioMode(Ryoku.Recorder.activeAudioMode) : "none"
+    readonly property string requestedAudioMode: root.activeAudioMode
+    readonly property bool audioFallback: Ryoku.Recorder.audioFallback
+    readonly property bool hasAudioMetadata: Ryoku.Recorder.live
     property bool hasStoredAudioMode: false
     property bool hasStoredSystemAudioSource: false
     property bool hasStoredMicrophoneSource: false
@@ -37,11 +41,10 @@ Singleton {
             ? root.legacyAudioSource : configured
     }
     readonly property string effectiveAudioMode: isRecording && hasAudioMetadata ? activeAudioMode : configuredAudioMode
-    readonly property string recorderStatusPath: (Quickshell.env("XDG_STATE_HOME") || (Quickshell.env("HOME") + "/.local/state")) + "/ryoku/recorder-status.json"
     // Timestamp (ms since epoch) when recording started, 0 when not recording
-    property real recordingStartTime: 0
-    // Elapsed seconds since recording started, updated every second
-    property int elapsedSeconds: 0
+    readonly property real recordingStartTime: Ryoku.Recorder.startedAt * 1000
+    // Seconds recorded, pauses left out, updated every second while recording
+    readonly property int elapsedSeconds: Ryoku.Recorder.elapsedSec
 
     function normalizeAudioMode(mode: string): string {
         switch (mode) {
@@ -106,120 +109,11 @@ Singleton {
             storedConfigProcess.running = true
     }
 
-    function resetAudioMetadata(): void {
-        requestedAudioMode = "none"
-        activeAudioMode = "none"
-        audioFallback = false
-        hasAudioMetadata = false
+    // Kept for upstream's callers: the Recorder sees a start or a stop on its own.
+    function refreshStatus(): void {
+        Ryoku.Recorder.refreshStatus()
     }
-
-    // The backend's status file exists exactly while a capture runs and carries
-    // its launch time: reading it on change shows a start at once, from any entry
-    // point, with the clock counting from the real launch rather than first sight.
-    function applyStatusFile(): void {
-        if (!root.available) {
-            root.isRecording = false
-            root.resetAudioMetadata()
-            return
-        }
-        let payload
-        try {
-            payload = JSON.parse(statusFile.text() || "{}")
-        } catch (error) {
-            payload = {}
-        }
-        const payloadPid = Number(payload.recorderPid ?? 0)
-        if (payloadPid <= 0) {
-            root.resetAudioMetadata()
-            return
-        }
-        const launched = Number(payload.startedAt ?? 0) * 1000
-        if (launched > 0)
-            root.recordingStartTime = launched
-        if (!root.isRecording)
-            root.isRecording = true
-        if (root.recordingStartTime > 0)
-            root.elapsedSeconds = Math.floor((Date.now() - root.recordingStartTime) / 1000)
-        root.recorderPid = payloadPid
-        root.requestedAudioMode = root.normalizeAudioMode(String(payload.requestedAudioMode ?? "system"))
-        root.activeAudioMode = root.normalizeAudioMode(String(payload.activeAudioMode ?? "none"))
-        root.audioFallback = payload.audioFallback === true
-        root.hasAudioMetadata = true
-    }
-
-    FileView {
-        id: statusFile
-        path: root.recorderStatusPath
-        blockLoading: true
-        watchChanges: true
-        printErrors: false
-        onFileChanged: reload()
-        onLoaded: root.applyStatusFile()
-        onLoadFailed: {
-            if (root.isRecording)
-                root.isRecording = false
-            root.refreshStatus()
-        }
-    }
-
-    onIsRecordingChanged: {
-        if (isRecording) {
-            if (recordingStartTime <= 0)
-                recordingStartTime = Date.now()
-            elapsedSeconds = Math.floor((Date.now() - recordingStartTime) / 1000)
-        } else {
-            recordingStartTime = 0
-            elapsedSeconds = 0
-            recorderPid = 0
-            resetAudioMetadata()
-        }
-    }
-
-    function refreshStatus() {
-        if (root.available && !checkProcess.running)
-            checkProcess.running = true
-    }
-
-    // Idle poll: a backstop for a stale status file; the file watch notices a start.
-    Timer {
-        id: idlePollTimer
-        interval: 5000
-        running: root.available && Config.ready && !root.isRecording
-        repeat: true
-        onTriggered: root.refreshStatus()
-    }
-
-    // Active poll: 1s tick while recording (elapsed counter + stop detection)
-    Timer {
-        id: activePollTimer
-        interval: 1000
-        running: root.available && root.isRecording
-        repeat: true
-        onTriggered: {
-            if (root.recordingStartTime > 0)
-                root.elapsedSeconds = Math.floor((Date.now() - root.recordingStartTime) / 1000)
-            root.refreshStatus()
-        }
-    }
-
-    // Quick recheck after a recording action (start/stop) to catch state change fast
     function scheduleQuickCheck(): void {
-        if (!root.available)
-            return
-        quickCheckTimer.attemptsRemaining = 6
-        quickCheckTimer.restart()
-    }
-    Timer {
-        id: quickCheckTimer
-        property int attemptsRemaining: 0
-        interval: 350
-        repeat: true
-        onTriggered: {
-            root.refreshStatus()
-            attemptsRemaining = Math.max(0, attemptsRemaining - 1)
-            if (root.isRecording || attemptsRemaining <= 0)
-                stop()
-        }
     }
 
     Connections {
@@ -230,10 +124,7 @@ Singleton {
         }
     }
 
-    Component.onCompleted: {
-        Qt.callLater(root.refreshStatus)
-        Qt.callLater(root.refreshStoredAudioConfig)
-    }
+    Component.onCompleted: Qt.callLater(root.refreshStoredAudioConfig)
 
     Process {
         id: storedConfigProcess
@@ -247,31 +138,6 @@ Singleton {
                 root.parseStoredAudioConfig(storedConfigCollector.text)
             else
                 root.resetStoredAudioConfig()
-        }
-    }
-
-    // GSR's IPC socket backs the status file up (a backend killed outright leaves
-    // a stale file). The socket comes up a moment after launch, so a negative
-    // answer inside the first seconds of a capture is the socket warming up.
-    readonly property int socketWarmupMs: 5000
-    Process {
-        id: checkProcess
-        command: ["sh", "-c",
-            "command -v gsr-cli >/dev/null 2>&1 || exit 127; "
-            + "exec gsr-cli -ipc \"$1\" status",
-            "ryoku-gsr-status",
-            (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/ryoku-gsr.sock"]
-        onExited: (exitCode, exitStatus) => {
-            if (exitCode === 127) {
-                root.available = false
-                root.isRecording = false
-                return
-            }
-            const warming = root.isRecording && root.recordingStartTime > 0
-                && Date.now() - root.recordingStartTime < root.socketWarmupMs
-            root.isRecording = exitCode === 0 || warming
-            if (root.isRecording && !root.hasAudioMetadata)
-                statusFile.reload()
         }
     }
 }

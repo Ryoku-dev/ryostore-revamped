@@ -18,11 +18,13 @@ IrisWidgetFace {
     readonly property var player: MprisController.activePlayer
     readonly property bool hasPlayer: root.player !== null && root.player !== undefined
     readonly property bool playing: root.hasPlayer && media.effectiveIsPlaying
-    readonly property bool restsWhenPaused: Boolean(root.widget.irisOption("rest", true))
+    // A paused player stays awake by default: resting hid what a tap could have resumed.
+    readonly property bool restsWhenPaused: Boolean(root.widget.irisOption("rest", false))
     readonly property bool resting: !root.hasPlayer || (root.restsWhenPaused && !root.playing && restDelay.elapsed)
     readonly property string art: root.hasPlayer ? media.displayedArtFilePath : ""
     readonly property color artLight: IrisStyle.vividHighlight(media.colorQuantizer?.colors?.[0] ?? root.accent, root.accent)
-    readonly property real progress: media.effectiveLength > 0 ? Math.min(1, media.effectivePosition / media.effectiveLength) : 0
+    readonly property real progress: media.effectiveIsLive ? 1
+        : media.effectiveLength > 0 ? Math.min(1, media.effectivePosition / media.effectiveLength) : 0
     readonly property bool lyricsWanted: root.large && root.live && root.hasPlayer
         && Boolean(root.widget.irisOption("lyrics", true))
     readonly property bool lyricsReady: root.lyricsWanted && LyricsService.status === "ok" && LyricsService.lyricsLines.length > 0
@@ -98,7 +100,7 @@ IrisWidgetFace {
         radius: height / 2
         color: root.fill
         Rectangle {
-            width: parent.width * root.progress
+            width: Math.round(parent.width * root.progress * 2) / 2
             height: parent.height
             radius: height / 2
             color: root.ink
@@ -284,7 +286,7 @@ IrisWidgetFace {
             Item { Layout.fillHeight: true }
             Progress {
                 Layout.fillWidth: true
-                visible: media.effectiveLength > 0
+                visible: media.effectiveIsLive || media.effectiveLength > 0
             }
             Transport {
                 Layout.topMargin: root.dp(6)
@@ -383,7 +385,7 @@ IrisWidgetFace {
 
         Progress {
             Layout.fillWidth: true
-            visible: media.effectiveLength > 0
+            visible: media.effectiveIsLive || media.effectiveLength > 0
         }
         RowLayout {
             Layout.fillWidth: true
@@ -400,7 +402,7 @@ IrisWidgetFace {
             Item { Layout.fillWidth: true }
             FaceText {
                 face: root
-                text: StringUtils.friendlyTimeForSeconds(media.effectiveLength)
+                text: media.lengthText
                 color: root.inkTertiary
                 font.family: root.fontNumbers
                 font.features: ({ "tnum": 1 })

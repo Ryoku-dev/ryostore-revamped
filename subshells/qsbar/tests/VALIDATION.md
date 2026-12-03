@@ -1,6 +1,6 @@
 # Eight-bar Hyperion v2 validation, 2026-11-29
 
-The eight items use `qml/bar/Main.qml`, declare `standaloneBar = true`, and
+The eight items use `qml/components/bar/<id>/Main.qml`, declare `standaloneBar = true`, and
 remain paused for new resource measurements and owner testing. No measurement
 was carried forward under a new version. There is no full-desktop preset, dock,
 or extra Scene in these items.
@@ -8,8 +8,8 @@ or extra Scene in these items.
 | Item and version | Actual component boundary | Inspected native states in the item's `screenshots/` |
 |---|---|---|
 | QS Bar 1.1.0 | Multi-output bar, existing forms/widgets/popouts/settings; Dock is a bar form | `bar.webp`, `settings.webp`, `layout.webp` |
-| Ricelin 1.3.0 | Bar/pill and popouts; independently loadable `qml/launcher/{Main,Content,Preview}.qml` | `bar.webp`, `expanded.webp`, `calendar.webp`, `settings.webp`, `launcher.webp`, `launcher-search.webp` |
-| Dynamic Island 1.1.0 | Bar/islands, controls/timer/notifications/settings; independently loadable `qml/launcher/{Main,Content,Preview}.qml` | `bar.webp`, `controls.webp`, `timer.webp`, `settings.webp`, `launcher.webp`, `launcher-search.webp` |
+| Ricelin 1.3.0 | Bar/pill and popouts; independently loadable `qml/components/launcher/ricelin/{Main,Content,Preview}.qml` | `bar.webp`, `expanded.webp`, `calendar.webp`, `settings.webp`, `launcher.webp`, `launcher-search.webp` |
+| Dynamic Island 1.1.0 | Bar/islands, controls/timer/notifications/settings; independently loadable `qml/components/launcher/dynamic-island/{Main,Content,Preview}.qml` | `bar.webp`, `controls.webp`, `timer.webp`, `settings.webp`, `launcher.webp`, `launcher-search.webp` |
 | Karuma 1.1.0 | Bar/side rail, attached popouts and settings | `bar.webp`, `quick.webp`, `settings.webp` |
 | Orbit 1.1.0 | Bar trajectory with attached status popouts | `bar.webp`, `network.webp`, `audio.webp` |
 | Sukunabikona 1.1.0 | Mutually exclusive rail and compact bar forms | `rail.webp`, `compact.webp` |

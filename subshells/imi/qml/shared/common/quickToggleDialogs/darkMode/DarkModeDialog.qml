@@ -41,11 +41,7 @@ WindowDialog {
             checked: Appearance.m3colors.darkmode
             onCheckedChanged: {
                 if (checked !== Appearance.m3colors.darkmode) {
-                    if (checked) {
-                        Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "dark", "--noswitch"]);
-                    } else {
-                        Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "light", "--noswitch"]);
-                    }
+                    MaterialThemeLoader.setDarkMode(checked);
                 }
             }
         }

@@ -41,9 +41,15 @@ Item {
     { id: "shutdown", glyph: "\uF011", label: "Power off", hoverBg: Qt.rgba(235, 75, 75, 0.32) }
   ]
 
+  // Raised by Ryoku's power route (`ryoku-shell power`) while this notch is the
+  // selected power menu, as if the pointer were over it.
+  property bool forced: false
+  signal actionRun()
+
   function runPowerAction(action) {
     if (!action) return
     SessionActions.run(action)
+    root.actionRun()
   }
 
   readonly property int sessionCount: sessionActions.length
@@ -67,15 +73,16 @@ Item {
   }
 
   readonly property bool isPointerOver: notchHover.hovered || edgeTriggerHover.hovered
+  readonly property bool raised: !root.hasOpenApps || root.isPointerOver || root.forced
 
-  readonly property real targetReveal: (!root.hasOpenApps || root.isPointerOver) ? 1.0 : 0.0
+  readonly property real targetReveal: root.raised ? 1.0 : 0.0
   property real revealProgress: targetReveal
 
   Behavior on revealProgress {
     NumberAnimation {
-      duration: (!root.hasOpenApps || root.isPointerOver) ? 340 : 280
-      easing.type: (!root.hasOpenApps || root.isPointerOver) ? Easing.OutBack : Easing.OutCubic
-      easing.overshoot: (!root.hasOpenApps || root.isPointerOver) ? 1.08 : 1.0
+      duration: root.raised ? 340 : 280
+      easing.type: root.raised ? Easing.OutBack : Easing.OutCubic
+      easing.overshoot: root.raised ? 1.08 : 1.0
     }
   }
 

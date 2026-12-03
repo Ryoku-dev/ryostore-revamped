@@ -101,6 +101,10 @@ Item {
     function flash(which) {
         if (!armed || suppressed)
             return false;
+        // volume and brightness feedback is the ricelin-osd part: another chosen
+        // OSD design draws it instead of the pill
+        if ((which === "volume" || which === "brightness") && !Runtime.ownsOsd)
+            return false;
         if (which !== "workspace" && !onFocusedMonitor)
             return false;
         if (which === "track" && flashing && (kind === "volume" || kind === "brightness"))

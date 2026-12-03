@@ -17,7 +17,7 @@ import Quickshell.Io
  * its exact transition, palette and state path.
  *
  * The folder resolves through one chain, first hit wins: an explicit
- * `wallpaperDir` in flags.json, then Ryogami's own `paths.wallpaper` from
+ * `wallpaperDir` in Ricelin's settings.json, then Ryogami's own `paths.wallpaper` from
  * ~/.config/ryoku/ryogami.json, then ~/Pictures/Wallpapers (Ryogami's default)
  * for a box that never configured one.
  *

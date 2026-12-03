@@ -62,13 +62,6 @@ def main():
             raise RuntimeError(result.stdout + result.stderr)
         return result
 
-    rejected = run("install", "subshells", item_id, success=False)
-    assert rejected.returncode and "paused" in (rejected.stdout + rejected.stderr).lower()
-    registry_path = catalogue / "subshells/registry.json"
-    registry = json.loads(registry_path.read_text())
-    registry["subshells"][0]["downloadPaused"] = False
-    registry["subshells"][0].pop("downloadPauseReason", None)
-    registry_path.write_text(json.dumps(registry))
     run("install", "subshells", item_id)
     config = home / ".config/ryoku"
     config.mkdir(parents=True, exist_ok=True)
@@ -114,7 +107,7 @@ def main():
     assert state["dock"]["design"] == "ryoku" and launch["variant"] == ""
     assert state["unrelated"] == 42 and launch["hiddenApps"] == ["preserved.desktop"]
     assert not unpacked.exists()
-    result = dict(pausedInstallRejected=True, inactiveStaysPacked=True, independentLauncherPrepared=True,
+    result = dict(inactiveStaysPacked=True, independentLauncherPrepared=True,
         separateBarEntry=True, barDoesNotOwnFullPolicy=True, fullPresetApplied=True,
         mixedBarKeepsFullPolicy=True, removalPreservesUnrelatedSettings=True, payloadRoot=str(payload))
     (base / "result.json").write_text(json.dumps(result, indent=2) + "\n")

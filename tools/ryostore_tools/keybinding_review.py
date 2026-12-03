@@ -66,14 +66,16 @@ def contribution_problems(root: Path, base: str) -> list[str]:
             problems.extend(f"{relative}: {problem}" for problem in ledger_problems(value, acceptance=new))
             declared = {row.get("id") for row in value["bindings"] if row.get("status") == "platform"}
             if not {row["id"] for row in RESERVED.values()} <= declared:
-                problems.append(f"{relative}: document all four Ryoku-owned shortcuts")
+                problems.append(f"{relative}: document every Ryoku-owned shortcut")
             for path, content in local_bindings:
                 for chord in reserved_registrations(path, content):
                     problems.append(f"{relative}/{path}: packages must not register reserved Ryoku chord {chord}")
                 if not reviewed_source(value, path, content):
                     problems.append(f"{relative}/{path}: inventory and port every changed global shortcut")
             ledger_changed = relative + "/data/keybindings.json" in paths
-            if (new or local_bindings or ledger_changed) and relative + "/data/KEYBINDINGS.md" not in paths:
+            announcement = item / "data/KEYBINDINGS.md"
+            announced = announcement.is_file() and announcement.read_text() == render_ledger(value)
+            if (new or local_bindings or ledger_changed) and not announced:
                 problems.append(f"{relative}: announce shortcuts with tools/keybindings.py announce {relative}")
         except (ValueError, KeyError, TypeError) as error:
             problems.append(f"{relative}: invalid keybinding ledger: {error}")

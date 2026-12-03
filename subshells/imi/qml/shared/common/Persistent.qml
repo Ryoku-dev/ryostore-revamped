@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import shell.services as HostServices
 
 Singleton {
     id: root
@@ -134,6 +135,33 @@ Singleton {
         if (root.ready && Config.ready) {
             root.tryMigrateAndSyncUserData();
         }
+        root.syncRecorder();
+    }
+
+    // The bar's record indicator, the island's recording face and the record buttons
+    // read screenRecord, which the reference's record.sh wrote. Ryoku's Recorder owns
+    // recording, so its state is mirrored here; scripts/videos/record.sh turns the
+    // buttons into `ryoku-shell record` calls.
+    function syncRecorder() {
+        const rec = HostServices.Recorder;
+        const state = root.states.screenRecord;
+        const loading = rec.phase === "starting" || rec.phase === "stopping";
+        if (state.active !== rec.active)
+            state.active = rec.active;
+        if (state.loading !== loading)
+            state.loading = loading;
+        if (state.paused !== rec.paused)
+            state.paused = rec.paused;
+        if (state.seconds !== rec.elapsedSec)
+            state.seconds = rec.elapsedSec;
+    }
+    Component.onCompleted: root.syncRecorder()
+    Connections {
+        target: HostServices.Recorder
+        function onActiveChanged() { root.syncRecorder(); }
+        function onPhaseChanged() { root.syncRecorder(); }
+        function onPausedChanged() { root.syncRecorder(); }
+        function onElapsedSecChanged() { root.syncRecorder(); }
     }
 
     /**
@@ -356,12 +384,6 @@ Singleton {
                 // The last wallpapers applied, newest first (see
                 // Wallpapers.recordRecent). The desktop menu's strip.
                 property list<string> recentWallpapers: []
-                // Preset names, most recently applied first (PresetStore.applyPreset).
-                property list<string> recentPresets: []
-                // How Edit Mode's Style catalogue orders the presets:
-                // "recent", "name" or "newest", and whether it is reversed.
-                property string presetSort: "recent"
-                property bool presetSortReversed: false
                 property JsonObject mediaMode: JsonObject {
                     property real userScrollOffset: 0
                     property real localMediaVolume: 0.8

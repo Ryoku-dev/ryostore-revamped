@@ -1,25 +1,23 @@
 id = "lumania"
 name = "Lumania"
-version = "1.1.1"
+version = "1.2.1"
 summary = "Notches on a screen frame"
-description = "A thin desktop frame with dedicated notches for media, workspaces, tray, controls, wallpaper, search, and session actions."
+description = "A thin desktop frame with dedicated notches for media, workspaces, tray, controls, wallpaper, search, and session actions. The power notch and the wallpaper filmstrip are also selectable on their own as a power menu and a wallpaper picker."
 license = "MIT"
 authors = ["rover", "dodo986"]
 tags = ["frame", "notches", "workspaces", "media", "wallpaper"]
 upstream = "https://github.com/rover-001/lumania-shell"
+origin = "upstream"
 preview = "preview.webp"
-official = false
+official = true
 
-downloadPaused = true
-downloadPauseReason = "lumania v2 migration awaits fresh resource measurements and owner testing."
 
 screenshots = ["screenshots/frame.webp", "screenshots/controls.webp", "screenshots/settings.webp", "screenshots/workspaces.webp"]
 
 [shell]
-componentsOnly = true
 standaloneBar = true
 barScreenshots = ["screenshots/frame.webp", "screenshots/controls.webp", "screenshots/settings.webp", "screenshots/workspaces.webp"]
-entry = "qml/bar/Main.qml"
+entry = "qml/components/bar/lumania/Main.qml"
 frameHost = "each"
 owns = []
 modules = []
@@ -31,3 +29,12 @@ args = []
 
 [requires]
 qmlModules = ["Lithic"]
+
+# qml/components/powerMenu/lumania-power/ and
+# qml/components/wallpaperPicker/lumania-wallpapers/ are found without a row.
+
+[[provides.preset]]
+id = "lumania-default"
+name = "Lumania"
+description = "The frame with its power notch and wallpaper filmstrip."
+file = "data/presets/lumania-default.json"

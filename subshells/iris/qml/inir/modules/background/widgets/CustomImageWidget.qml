@@ -364,12 +364,16 @@ AbstractBackgroundWidget {
         onFolderChanged: Qt.callLater(root.rebuildMediaPaths)
     }
 
+    // Moving media plays only while the desktop under it is seen: behind windows each frame redraws the
+    // whole desktop window for nobody, and a paused video holds its last frame.
+    readonly property bool mediaLive: root.motionActive && root.visible
+
     Timer {
         id: rotationTimer
         interval: root.intervalSeconds * 1000
         repeat: true
         running: root.sourceMode === "folder" && root.mediaPaths.length > 1
-            && !root.rotationPaused && root.motionActive && root.visible
+            && !root.rotationPaused && root.mediaLive
         onTriggered: root.advance(1, root.rotationOrder === "random")
     }
 
@@ -407,7 +411,7 @@ AbstractBackgroundWidget {
 
         function syncVideoPlayback(): void {
             if (!slot.isVideo || slot.sourcePath.length === 0) return
-            if (slot.shouldPlay && root.powerActive && root.visible) {
+            if (slot.shouldPlay && root.mediaLive) {
                 videoPlayer.play()
             } else if (slot.videoHasFrame) {
                 videoPlayer.pause()
@@ -426,8 +430,7 @@ AbstractBackgroundWidget {
 
         Connections {
             target: root
-            function onPowerActiveChanged(): void { slot.syncVideoPlayback() }
-            function onVisibleChanged(): void { slot.syncVideoPlayback() }
+            function onMediaLiveChanged(): void { slot.syncVideoPlayback() }
         }
 
         StyledImage {
@@ -449,8 +452,7 @@ AbstractBackgroundWidget {
             fillMode: root.fitMode === "contain" ? Image.PreserveAspectFit : Image.PreserveAspectCrop
             asynchronous: true
             cache: false
-            playing: slot.shouldPlay && root.powerActive && root.visible
-                && Appearance.animationsEnabled
+            playing: slot.shouldPlay && root.mediaLive && Appearance.animationsEnabled
             smooth: true
         }
 
@@ -469,7 +471,7 @@ AbstractBackgroundWidget {
                 const size = videoOutput.videoSink.videoSize
                 if (size.width <= 0 || size.height <= 0) return
                 slot.videoHasFrame = true
-                if (!slot.shouldPlay || !root.powerActive || !root.visible)
+                if (!slot.shouldPlay || !root.mediaLive)
                     slot.syncVideoPlayback()
             }
         }

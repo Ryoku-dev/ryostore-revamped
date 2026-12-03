@@ -76,7 +76,7 @@ Scope {
             case "apply": {
                 const found = IrisThemes.find(arg)
                 if (!found) return "Unknown theme: run `qs -c shell ipc call iris theme list`"
-                IrisThemes.apply(found)
+                IrisThemes.wear(found)
                 return found.name
             }
             case "colours": {

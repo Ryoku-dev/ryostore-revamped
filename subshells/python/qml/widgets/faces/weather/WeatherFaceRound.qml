@@ -11,6 +11,8 @@ Item {
     anchors.fill: parent
     clip: true
 
+    property bool previewMode: false
+
     property real minWidth: 90
     property real minHeight: 90
     property real maxWidth: 600
@@ -49,6 +51,7 @@ Item {
     }
 
     property string formattedTemp: root.tempNumber + "°"
+    readonly property bool christmasRunning: Festive.decorations && root.visible
 
     HyperionShape.StyleRect {
         id: pillBackground
@@ -65,6 +68,20 @@ Item {
             anchors.fill: parent
             radius: parent.radius
             visible: !root.ryokuBare
+        }
+
+        Loader {
+            active: Festive.decorations
+            anchors.fill: parent
+            enabled: false
+            sourceComponent: Component {
+                WeatherRoundChristmasDecor {
+                    mode: "pill"
+                    faceSize: root.faceSize
+                    pillRadius: root.pillRadius
+                    running: root.christmasRunning
+                }
+            }
         }
 
         Item {
@@ -150,6 +167,21 @@ Item {
                         font.pixelSize: tempContainer.height * 0.30
                     }
                 }
+            }
+        }
+    }
+
+    Loader {
+        active: Festive.decorations
+        anchors.fill: parent
+        enabled: false
+        z: 5
+        sourceComponent: Component {
+            WeatherRoundChristmasDecor {
+                mode: "overlay"
+                faceSize: root.faceSize
+                pillRadius: root.pillRadius
+                running: root.christmasRunning
             }
         }
     }

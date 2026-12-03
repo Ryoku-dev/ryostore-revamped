@@ -8,6 +8,7 @@ import "../../../shared/common/widgets"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import shell.services as ShellServices
 import "../../shared"
 import "../../shared/cards"
 
@@ -504,7 +505,7 @@ Item {
                         colBackgroundHover: Appearance.colors.colSecondaryContainerHover
 
                         onClicked: {
-                            Quickshell.execDetached([Directories.recordScriptPath, "--pause"]);
+                            ShellServices.Recorder.togglePause();
                         }
 
                         contentItem: Item {

@@ -25,6 +25,7 @@ GuideTab {
         { key: "exclusive", id: "exclusive", fallback: false },
         { key: "smartAutohide", id: "smart_autohide", fallback: true },
         { key: "cascadeScale", id: "cascade_scale", fallback: false },
+        { key: "iconsOnly", id: "icons_only", fallback: false },
         { key: "enableScrolling", id: "scrolling", fallback: false },
         { key: "overrideBoundsCorrection", id: "override_bounds", fallback: false }
     ]

@@ -13,6 +13,13 @@ import ".."
 Scope {
     id: root
 
+    // I18n.t answers with the key itself when no language file carries it;
+    // these prompt strings are not in Serpantinum's language files.
+    function tr(key, fallback) {
+        const text = I18n.t(key);
+        return text === key ? fallback : text;
+    }
+
     property var targetScreen: null
 
     function focusedScreen() {
@@ -106,7 +113,7 @@ Scope {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: RyokuServices.Polkit.message || I18n.t("polkit.default_message", "Authentication required")
+                                text: RyokuServices.Polkit.message || root.tr("polkit.default_message", "Authentication required")
                                 color: ThemeBackend.text
                                 font.family: ThemeBackend.fontFamily
                                 font.pixelSize: 14
@@ -143,7 +150,7 @@ Scope {
                         echoMode: RyokuServices.Polkit.echo ? TextInput.Normal : TextInput.Password
                         placeholderText: {
                             const prompt = RyokuServices.Polkit.prompt.trim();
-                            return prompt.length > 0 ? prompt.replace(/:\s*$/, "") : I18n.t("polkit.password_placeholder", "Password");
+                            return prompt.length > 0 ? prompt.replace(/:\s*$/, "") : root.tr("polkit.password_placeholder", "Password");
                         }
                         font.family: ThemeBackend.fontFamily
                         color: ThemeBackend.text
@@ -162,14 +169,14 @@ Scope {
 
                         Button {
                             Layout.fillWidth: true
-                            text: I18n.t("common.cancel", "Cancel")
+                            text: root.tr("common.cancel", "Cancel")
                             onClicked: RyokuServices.Polkit.cancel()
                         }
 
                         Button {
                             Layout.fillWidth: true
                             enabled: RyokuServices.Polkit.active && !RyokuServices.Polkit.busy
-                            text: RyokuServices.Polkit.busy ? I18n.t("polkit.checking", "Checking...") : I18n.t("polkit.authenticate", "Authenticate")
+                            text: RyokuServices.Polkit.busy ? root.tr("polkit.checking", "Checking...") : root.tr("polkit.authenticate", "Authenticate")
                             onClicked: RyokuServices.Polkit.submit(input.text)
                         }
                     }

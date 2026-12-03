@@ -14,8 +14,16 @@ Item {
     property string fontFamily: /Nerd Font|\bNF[MP]?\b/.test(root.globalFont) ? root.globalFont : root.shippedNerdFont
     readonly property string iconFont: "JetBrainsMono Nerd Font Mono"
     readonly property bool iconFontReady: true
+    // Upstream lists the fonts it bundles; Ryoku's Fonts page owns fonts, so
+    // pickers start from the system families.
+    readonly property var bundledNames: []
 
     property var overrides: Config.getSetting("theme", {})
+    // The python-<theme> preset Ryoku applied last (the shells index's lookApplied), or "".
+    readonly property string appliedPreset: {
+        const applied = Ryoku.Shells.index ? Ryoku.Shells.index.lookApplied : null;
+        return applied && applied.item === "python" ? String(applied.preset || "") : "";
+    }
     readonly property int borderRadius: Ryoku.Theme.designRadius(overrides.borderRadius !== undefined ? Number(overrides.borderRadius) : 8, Ryoku.Theme.cuts.mid)
     readonly property int clampedBorderRadius: {
         if (!Ryoku.Theme.useSubshellDesign) return borderRadius;
@@ -80,6 +88,8 @@ Item {
     readonly property color onSecondaryContainer: Ryoku.Theme.onSecondaryContainer
     readonly property color lavender: mix(root.blue, root.mauve, 0.45)
     readonly property color flamingo: mix(root.peach, root.pink, 0.5)
+
+    readonly property var accentNames: ["mauve", "blue", "sapphire", "teal", "green", "yellow", "peach", "red", "maroon", "pink"]
 
     readonly property var matugenColors: ({
         "primary": root.mauve.toString(),
