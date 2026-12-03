@@ -5,42 +5,45 @@ from pathlib import Path
 import re
 
 from .merge import UpdatePlan
-from .model import ANNOUNCEMENT, CONFIG, CREDITS, REPORT, Integration, UpstreamError, local_path
-from .report import json_bytes, local_commits, markdown, record
+from .model import ANNOUNCEMENT, CONFIG, CREDITS, REPORT, Integration, UpstreamError, json_bytes, local_path
+from .report import local_commits, markdown, record
 from .repository import preflight_outputs
 
 
-def apply_plan(root: Path, item: Path, integration: Integration, plan: UpdatePlan, validate=None, generate=None) -> dict:
+PAUSE_REASON = 'downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."'
+
+
+def paused_metadata(metadata: str) -> str:
+    """Bump the port's patch version and keep downloads paused until the owner accepts the update."""
+    version = re.search(r'^version = "(\d+)\.(\d+)\.(\d+)"$', metadata, re.MULTILINE)
+    if not version:
+        raise UpstreamError("Cannot safely bump the port's patch version")
+    metadata = metadata[:version.start()] + f'version = "{version[1]}.{version[2]}.{int(version[3]) + 1}"' + metadata[version.end():]
+    if not re.search(r"^downloadPaused\s*=", metadata, re.MULTILINE):
+        first_table = re.search(r"^\[", metadata, re.MULTILINE)
+        offset = first_table.start() if first_table else len(metadata)
+        return metadata[:offset] + "downloadPaused = true\n" + PAUSE_REASON + "\n\n" + metadata[offset:]
+    metadata = re.sub(r"^downloadPaused\s*=.*$", "downloadPaused = true", metadata, flags=re.MULTILINE)
+    if re.search(r"^downloadPauseReason\s*=", metadata, re.MULTILINE):
+        return re.sub(r"^downloadPauseReason\s*=.*$", PAUSE_REASON, metadata, count=1, flags=re.MULTILINE)
+    return metadata.replace("downloadPaused = true", "downloadPaused = true\n" + PAUSE_REASON, 1)
+
+
+def apply_plan(root: Path, item: Path, integration: Integration, plan: UpdatePlan, validate=None, generate=None, derive=None) -> dict:
+    """Write the plan transactionally: runtime files, lock, conflicts, advanced pins, derived contributions and
+    generated outputs. Any failure restores every touched file."""
     if plan.disabled:
         raise UpstreamError("Disabled integration: " + integration.raw["reason"])
     if generate:
         preflight_outputs(root)
     contributors = local_commits(root, item)
     report = record(plan, integration, contributors)
-    if plan.previous == plan.candidate and not plan.blockers:
+    if not plan.advanced and not plan.writes and not plan.blockers:
         return report
     writes = dict(plan.writes)
-    if not plan.blockers:
-        updated = dict(integration.raw, revision=plan.candidate)
-        writes[CONFIG] = json_bytes(updated)
-        metadata = (item / "item.toml").read_text()
-        version = re.search(r'^version = "(\d+)\.(\d+)\.(\d+)"$', metadata, re.MULTILINE)
-        if not version:
-            raise UpstreamError("Cannot safely bump the port's patch version")
-        new_version = f"{version[1]}.{version[2]}.{int(version[3]) + 1}"
-        metadata = metadata[:version.start()] + f'version = "{new_version}"' + metadata[version.end():]
-        if not re.search(r"^downloadPaused\s*=", metadata, re.MULTILINE):
-            first_table = re.search(r"^\[", metadata, re.MULTILINE)
-            offset = first_table.start() if first_table else len(metadata)
-            metadata = metadata[:offset] + 'downloadPaused = true\ndownloadPauseReason = "Upstream update awaits native, resource and owner acceptance."\n\n' + metadata[offset:]
-        else:
-            metadata = re.sub(r"^downloadPaused\s*=.*$", "downloadPaused = true", metadata, flags=re.MULTILINE)
-            reason = 'downloadPauseReason = "Upstream update awaits native, resource and owner acceptance."'
-            if re.search(r"^downloadPauseReason\s*=", metadata, re.MULTILINE):
-                metadata = re.sub(r"^downloadPauseReason\s*=.*$", reason, metadata, count=1, flags=re.MULTILINE)
-            else:
-                metadata = metadata.replace("downloadPaused = true", "downloadPaused = true\n" + reason, 1)
-        writes["item.toml"] = metadata.encode()
+    if plan.advanced:
+        writes[CONFIG] = json_bytes(integration.with_revisions(plan.revisions))
+        writes["item.toml"] = paused_metadata((item / "item.toml").read_text()).encode()
     previous_credits = json.loads((item / CREDITS).read_text()) if (item / CREDITS).exists() else {"schema": 1, "upstream": [], "local": []}
     for field, rows in (("upstream", plan.commits), ("local", contributors)):
         merged = {row["sha"]: row for row in previous_credits[field]}
@@ -51,10 +54,13 @@ def apply_plan(root: Path, item: Path, integration: Integration, plan: UpdatePla
     writes[ANNOUNCEMENT] = markdown(item.name, report).encode()
     originals = {}
 
-    def write(path, data):
-        path = local_path(root, path.relative_to(root).as_posix())
+    def remember(path: Path) -> None:
         if path not in originals:
             originals[path] = (path.read_bytes(), path.stat().st_mode & 0o777) if path.exists() else None
+
+    def write(path, data):
+        path = local_path(root, path.relative_to(root).as_posix())
+        remember(path)
         path.parent.mkdir(parents=True, exist_ok=True)
         if data is None:
             path.unlink(missing_ok=True)
@@ -65,6 +71,10 @@ def apply_plan(root: Path, item: Path, integration: Integration, plan: UpdatePla
     try:
         for relative, data in writes.items():
             write(local_path(item, relative), data)
+        if derive:
+            for relative in derive(False)["changed"]:
+                remember(local_path(item, relative))
+            derive(True)
         if validate:
             validate()
         if generate:

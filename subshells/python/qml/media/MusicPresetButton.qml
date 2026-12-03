@@ -16,7 +16,11 @@ ClickButton {
     textFontSize: root.s(11.5)
     horizontalPadding: 0
     property bool isActivePreset: root.eqData && root.eqData.preset === name
-    accentColor: isActivePreset ? (ThemeBackend.mauve) : (ThemeBackend.surface0)
-    textColor: isActivePreset ? (ThemeBackend.base) : (ThemeBackend.subtext0)
+    accentColor: isActivePreset
+        ? (Festive.decorations ? Festive.green : (ThemeBackend.mauve))
+        : (ThemeBackend.surface0)
+    textColor: isActivePreset
+        ? (Festive.decorations ? Festive.cream : (ThemeBackend.base))
+        : (ThemeBackend.subtext0)
     onClicked: root.applyPresetOptimistically(name)
 }

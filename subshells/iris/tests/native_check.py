@@ -26,6 +26,12 @@ def case_processes(home):
             pass
     return result
 
+def part_entry(product, kind, name="Main.qml"):
+    # Each part lives at qml/components/<kind>/<rowId>/, and the products here differ in row ids.
+    meta = tomllib.loads((product/"item.toml").read_text())
+    row = meta["id"] if kind == "bar" else meta["provides"][kind][0]["id"]
+    return product/"qml/components"/kind/row/name
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ryoku-root", type=Path, required=True)
@@ -50,7 +56,7 @@ def main():
             env["QML_IMPORT_PATH"] = str(other / "qml") + ":" + env["QML_IMPORT_PATH"]
             env["QML2_IMPORT_PATH"] = env["QML_IMPORT_PATH"]
             env["CATALOGUE_ITEM_ROOT"] = str(item)
-            env["CATALOGUE_WIDGET_ROSTER"] = (item/"qml/desktop/roster.json").read_text()
+            env["CATALOGUE_WIDGET_ROSTER"] = (item/"qml/components/desktopWidgets/inir/roster.json").read_text()
             env["CATALOGUE_WALLPAPER"] = str(args.wallpaper.resolve()) if args.wallpaper else ""
             env["PATH"] = str(item / "bin") + ":" + env["PATH"]
             env["XDG_BIN_HOME"] = str(Path(env["HOME"])/".local/bin")
@@ -74,12 +80,12 @@ def main():
             for product in [item,other]:
                 product_id = tomllib.loads((product/"item.toml").read_text())["id"]
                 records.append({"id":product_id,"category":"subshells","source":"store","prepared":True,"inUse":True,
-                    "entry":str(product/"qml/bar/Main.qml"),"subshellEntry":str(product/"qml/Scene.qml"),
-                    "provides":{"launcher":[{"id":"spotlight" if product_id=="iris" else "nomarchy","entry":str(product/"qml/launcher/Main.qml"),"preview":str(product/"qml/launcher/Preview.qml")} ]}})
+                    "entry":str(part_entry(product,"bar")),"subshellEntry":str(product/"qml/Scene.qml"),
+                    "provides":{"launcher":[{"id":"spotlight" if product_id=="iris" else "nomarchy","entry":str(part_entry(product,"launcher")),"preview":str(part_entry(product,"launcher","Preview.qml"))} ]}})
             (store/"shells.json").write_text(json.dumps({"schema":1,"active":state["barStyle"],"subshell":state["subshell"],"items":records}))
             case = Path(env["HOME"]).parent
             source = Path(__file__).with_name("native.qml").read_text()
-            creates = "\n".join('create("'+(str(core/"ryoku/shell/quickshell/shell/modules/launcher/Launcher.qml") if name=="platform" else str(item / "qml" / ("Scene.qml" if name=="full" else "dock/Dock.qml" if name=="dock" else name+"/Main.qml")))+'", "'+name+'");' for name in MODES[mode])
+            creates = "\n".join('create("'+(str(core/"ryoku/shell/quickshell/shell/modules/launcher/Launcher.qml") if name=="platform" else str(item/"qml/Scene.qml" if name=="full" else part_entry(item,name)))+'", "'+name+'");' for name in MODES[mode])
             if mode == "widgets": creates += '\nshowWidgets(["clock"]);'
             if mode == "styles": creates += '\nshowWidgets(["clock","worldClock"]);'
             qml = case / "shell.qml"; qml.write_text(source.replace("// CREATE_ENTRIES", creates))
@@ -165,7 +171,7 @@ def main():
                 if mode in ["routing","mixed"]:
                     routed=json.loads(call("inspect"))
                     assert routed["platform"]["id"] == variant and routed["platform"]["ready"], routed
-                    assert str(launcher_item/"qml/launcher/Main.qml") in routed["platform"]["source"], routed
+                    assert str(part_entry(launcher_item,"launcher")) in routed["platform"]["source"], routed
                 if mode == "bar-settings":
                     paints = {}
                     for design in ["lithic","material","adwaita","fluent"]:
@@ -193,7 +199,7 @@ def main():
                     assert not switched["bar"] and switched["full"] and switched["launcher"]["open"], switched
                     state["barStyle"]=other.name
                     (config/"shell.json").write_text(json.dumps(state))
-                    call("create",str(other/"qml/bar/Main.qml"),"replacement");time.sleep(3)
+                    call("create",str(part_entry(other,"bar")),"replacement");time.sleep(3)
                     assert not any(row["namespace"] == 'quickshell:iris-chassis' for row in snapshot("switch"))
                 if mode == "widgets" and not args.capture:
                     for row in json.loads(env["CATALOGUE_WIDGET_ROSTER"]):

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import importlib.util
 from pathlib import Path
 import shutil
@@ -55,19 +56,30 @@ class CommandTests(unittest.TestCase):
         build(self.root, [], check=False)
         self.assertEqual(build(self.root, [], check=True), [])
 
+    def shell(self, destination: Path) -> dict:
+        from ryostore_tools.catalogue import load_item
+        return json.loads(load_item(self.root, "subshells", destination).manifest_bytes)["shell"]
+
     def test_subshell_template_has_independent_components_with_unique_ids(self) -> None:
-        import tomllib
         for name in ("first-shell", "second-shell"):
             destination = new_tool.scaffold(self.root, "subshell", name)
-            metadata = tomllib.loads((destination / "item.toml").read_text())
-            self.assertTrue(metadata["shell"]["standaloneBar"])
+            shell = self.shell(destination)
+            self.assertTrue(shell["standaloneBar"])
+            preset, = shell["provides"]["preset"]
+            self.assertEqual(preset["id"], name + "-default")
+            self.assertEqual(preset["data"]["components"]["bar"], name)
             for kind in ("dock", "launcher"):
-                part = metadata["provides"][kind][0]
+                part, = shell["provides"][kind]
                 self.assertEqual(part["id"], name + "-" + kind)
-                self.assertEqual(metadata["shell"]["preset"][kind], part["id"])
+                self.assertEqual(part["entry"], f"qml/components/{kind}/{name}-{kind}/Main.qml")
+                self.assertEqual(preset["data"]["components"][kind], part["id"])
                 source = (destination / part["entry"]).read_text()
                 self.assertNotIn("../bar", source)
                 self.assertNotIn('color: "#', source)
+            self.assertEqual(shell["provides"]["launcher"][0]["preview"], f"qml/components/launcher/{name}-launcher/Preview.qml")
+            settings, = shell["provides"]["settings"]
+            self.assertEqual(settings["data"]["store"], "item")
+            self.assertIn(f"/ryoku/subshells/{name}/settings.json", (destination / f"qml/components/bar/{name}/Main.qml").read_text())
 
     def test_scaffold_refuses_existing_item(self) -> None:
         new_tool.scaffold(self.root, "subshells", "twice")
@@ -75,21 +87,40 @@ class CommandTests(unittest.TestCase):
             new_tool.scaffold(self.root, "subshells", "twice")
 
     def test_long_subshell_names_produce_valid_distinct_components(self) -> None:
-        import tomllib
-        from ryostore_tools.catalogue import load_item
+        from ryostore_tools.catalogue import ID_PATTERN
 
         ids = ["a-valid-long-subshell-name", "a-valid-long-subshell-other", "a" * 31,
                "example-subshell", "example-subshell-foo", "example-subshell-very-long-name"]
-        seen = {"dock": set(), "launcher": set()}
+        seen = {"dock": set(), "launcher": set(), "settings": set()}
         for item_id in ids:
             destination = new_tool.scaffold(self.root, "subshell", item_id)
-            load_item(self.root, "subshells", destination)
-            metadata = tomllib.loads((destination / "item.toml").read_text())
+            shell = self.shell(destination)
             for kind in seen:
-                component_id = metadata["provides"][kind][0]["id"]
+                component_id = shell["provides"][kind][0]["id"]
                 self.assertNotIn(component_id, seen[kind])
                 seen[kind].add(component_id)
-                self.assertEqual(metadata["shell"]["preset"][kind], component_id)
+            presets = shell["provides"].get("preset", [])
+            if ID_PATTERN.fullmatch(item_id + "-default"):
+                self.assertEqual(presets[0]["data"]["components"]["launcher"], shell["provides"]["launcher"][0]["id"])
+            else:
+                self.assertEqual(presets, [])
+
+    def test_port_scaffold_writes_a_schema_two_integration(self) -> None:
+        from ryostore_tools.upstream.model import Integration
+
+        destination = new_tool.scaffold(self.root, "subshell", "ported", upstream="owner/repo", revision="a" * 40)
+        value = json.loads((destination / "data/upstream/integration.json").read_text())
+        self.assertEqual(value["schema"], 2)
+        self.assertEqual(value["origin"], "upstream")
+        self.assertEqual(value["upstreams"], [{"repo": "owner/repo", "branch": "main", "revision": "a" * 40}])
+        item = (destination / "item.toml").read_text()
+        self.assertIn('upstream = "https://github.com/owner/repo"', item)
+        self.assertNotIn("origin =", item)
+        Integration.load(destination)
+        self.shell(destination)
+        with self.assertRaisesRegex(ValueError, "revision"):
+            new_tool.scaffold(self.root, "subshell", "unpinned", upstream="owner/repo")
+        self.assertFalse((self.root / "subshells/unpinned").exists())
 
     def test_runner_selects_supported_test_commands(self) -> None:
         item = self.root / "subshells/sample/tests"

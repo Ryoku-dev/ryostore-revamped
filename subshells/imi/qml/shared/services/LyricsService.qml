@@ -18,10 +18,8 @@ Singleton {
     id: root
 
     readonly property bool lyricsEnabled: Config.options.lyricsService.enable
-    readonly property bool geniusEnabled: Config.options.lyricsService.enableGenius
     readonly property bool lrclibEnabled: Config.options.lyricsService.enableLrclib
     readonly property bool betterlyricsEnabled: Config.options.lyricsService.enableBetterlyrics ?? true
-    readonly property bool ytmusicEnabled: Config.options.lyricsService.enableYtmusic
     readonly property bool lrcmuxEnabled: Config.options.lyricsService.enableLrcmux ?? true
     readonly property bool neteaseEnabled: Config.options.lyricsService.enableNetease ?? true
     readonly property string lyricsProvider: Config.options.lyricsService.lyricsProvider ?? "auto"
@@ -66,10 +64,6 @@ Singleton {
         && (root.lyricsProvider === "netease"
             || (root.lyricsProvider === "auto" && betterlyrics.settled && !root.betterlyricsHasWords
                 && lrcmux.settled && !(lrcmux.enabled && lrcmux.hasSyncedLines)))
-    readonly property bool effectiveGeniusEnabled: lyricsEnabled && geniusEnabled && isInitialized
-        && !localLyricsLoading && !hasLocalLyricsFile
-    readonly property bool effectiveYtmusicEnabled: lyricsEnabled && ytmusicEnabled && isInitialized
-        && (root.activePlayer?.trackTitle?.length > 0) && !localLyricsLoading && !hasLocalLyricsFile
 
     // Active synced provider resolution:
     // Local / custom lyrics take ultimate precedence (via lrclib overrideLines).
@@ -139,7 +133,7 @@ Singleton {
         && (root.activePlayer?.trackTitle?.length > 0)
         && !root.usingCustomLyrics && !root.usingLocalLyrics
         && (root.localLyricsLoading || !root.searchGraceElapsed || betterlyrics.loading || lrclib.loading
-            || lrcmux.loading || netease.loading || genius.fetching || ytmusic.fetching)
+            || lrcmux.loading || netease.loading)
 
     Binding {
         target: LocalLyrics
@@ -180,22 +174,6 @@ Singleton {
             enabled: root.neteaseEnabled,
             searching: netease.loading,
             found: netease.lines.length > 0
-        },
-        {
-            key: "ytmusic",
-            label: "YouTube Music",
-            icon: "smart_display",
-            enabled: root.ytmusicEnabled,
-            searching: ytmusic.fetching,
-            found: ytmusic.lyricsString.length > 0
-        },
-        {
-            key: "genius",
-            label: "Genius",
-            icon: "music_note",
-            enabled: root.geniusEnabled,
-            searching: genius.fetching,
-            found: genius.lyricsString.length > 0
         }
     ]
 
@@ -234,13 +212,9 @@ Singleton {
         root.initiliazeLyrics();
     }
 
-    readonly property alias geniusHasLyrics: genius.hasString
-
     // Resolved plain lyrics based on active provider setting:
-    // "auto"   → lrclib plain → ytmusic → genius (first non-empty wins)
+    // "auto"   → betterlyrics plain → lrclib plain (first non-empty wins)
     // "lrclib" → lrclib plain only
-    // "ytmusic"→ ytmusic only
-    // "genius" → genius only
     readonly property string plainLyrics: {
         // A local TXT is intentionally shown before online providers. An LRC
         // is represented by lrclib.overrideLines and therefore bypasses this
@@ -265,20 +239,11 @@ Singleton {
         if (provider === "lrclib") return lrclib.plainLyricsText;
         if (provider === "lrcmux") return lrcmux.plainLyricsText;
         if (provider === "netease") return netease.plainLyricsText;
-        if (provider === "ytmusic") return ytmusic.lyricsString;
-        if (provider === "genius")  return genius.lyricsString;
         // auto fallback chain
         if (betterlyrics.plainLyricsText.length > 0) return betterlyrics.plainLyricsText;
         if (lrclib.plainLyricsText.length > 0)  return lrclib.plainLyricsText;
-        if (ytmusic.lyricsString.length > 0)     return ytmusic.lyricsString;
-        if (genius.lyricsString.length > 0)      return genius.lyricsString;
         return "";
     }
-
-    property int mediaModeOpenCount: 0 // we increase this number when we enable the media mode and decrease it when we close it, we cant use a boolean because it doesnot work on multiple monitor toggle
-
-    // We use this flag to change shell color just once, otherwise it will be called 3-4 times depending on the user's monitor count
-    property bool shellColorChanged: false
 
     // Function to initialize the lyrics service, to prevent unnecessary API calls when no lyrics UI is being use
     // Its being called in LyricsStatic, LyricsScroller and LyricsFlickable files
@@ -286,23 +251,6 @@ Singleton {
         if (!root.isInitialized)
             root.beginSearchGrace();
         root.isInitialized = true
-        if (root.activePlayer) {
-            if (effectiveGeniusEnabled)
-                genius.fetchLyrics(root.activePlayer?.trackArtist ?? "", root.activePlayer?.trackTitle ?? "")
-            if (effectiveYtmusicEnabled)
-                ytmusic.fetchLyrics(root.activePlayer?.trackArtist ?? "", root.activePlayer?.trackTitle ?? "")
-        }
-    }
-
-    function filterLyricLines(lyrics) { // for clearing the metadata in genius lyrics
-        return lyrics
-            .split("\n")
-            .filter(line => {
-                const trimmed = line.trim()
-                return !(trimmed.startsWith("[") && trimmed.endsWith("]"))
-            })
-            .slice(1)
-            .join("\n")
     }
 
     function getLineDuration(index) {
@@ -359,21 +307,6 @@ Singleton {
         onTriggered: root.activePlayer.positionChanged()
     }
 
-    Component.onCompleted: firstFetchDelay.restart()
-    Timer {
-        id: firstFetchDelay
-        running: false
-        interval: 1000
-        onTriggered: {
-            if (root.activePlayer) {
-                if (effectiveGeniusEnabled)
-                    genius.fetchLyrics(root.activePlayer.trackArtist, root.activePlayer.trackTitle)
-                if (effectiveYtmusicEnabled)
-                    ytmusic.fetchLyrics(root.activePlayer.trackArtist, root.activePlayer.trackTitle)
-            }
-        }
-    }
-
     BetterLyrics {
         id: betterlyrics
         enabled: effectiveBetterlyricsEnabled
@@ -414,85 +347,6 @@ Singleton {
         overrideLyrics: root.effectiveOverrideLyrics
     }
 
-    GeniusLyrics {
-        id: genius
-        readonly property string trackTitle: root.activePlayer?.trackTitle ?? ""
-        onTrackTitleChanged: {
-            if (root.activePlayer) {
-                if (!effectiveGeniusEnabled) return;
-                genius.hasString = false
-                genius.fetchLyrics(root.activePlayer.trackArtist, root.activePlayer.trackTitle)
-            }
-        }
-        property string lyricsString: ""
-        property bool hasString: false
-        onLyricsUpdated: (lyrics) => {
-            if (!effectiveGeniusEnabled) return
-            genius.hasString = true
-            genius.lyricsString = filterLyricLines(lyrics)
-        }
-    }
-
-    onIsInitializedChanged: {
-        if (isInitialized && root.activePlayer) {
-            if (effectiveGeniusEnabled)
-                genius.fetchLyrics(root.activePlayer?.trackArtist ?? "", root.activePlayer?.trackTitle ?? "")
-            if (effectiveYtmusicEnabled)
-                ytmusic.fetchLyrics(root.activePlayer?.trackArtist ?? "", root.activePlayer?.trackTitle ?? "")
-        }
-    }
-
-    YTMusicLyrics {
-        id: ytmusic
-        readonly property string trackTitle: root.activePlayer?.trackTitle ?? ""
-        onTrackTitleChanged: {
-            if (root.activePlayer) {
-                if (!effectiveYtmusicEnabled) return;
-                ytmusic.lyricsString = ""
-                ytmusic.fetchLyrics(root.activePlayer?.trackArtist ?? "", root.activePlayer?.trackTitle ?? "")
-            }
-        }
-        property string lyricsString: ""
-        onLyricsUpdated: (lyrics) => {
-            if (!effectiveYtmusicEnabled) return
-            ytmusic.lyricsString = lyrics
-        }
-    }
-    
-    onCurrentTrackIdChanged: {
-        shellColorChanged = false // reseting at each track change
-        lastAppliedShellColor = ""
-        root.beginSearchGrace();
-
-        if (!currentTrackId) {
-            genius.lyricsString = ""
-            ytmusic.lyricsString = ""
-            return;
-        }
-
-        if (effectiveGeniusEnabled)
-            genius.fetchLyrics(root.activePlayer?.trackArtist ?? "", root.activePlayer?.trackTitle ?? "")
-        if (effectiveYtmusicEnabled)
-            ytmusic.fetchLyrics(root.activePlayer?.trackArtist ?? "", root.activePlayer?.trackTitle ?? "")
-    }
-
-    property string lastAppliedShellColor: ""
-
-    onMediaModeOpenCountChanged: {
-        if (mediaModeOpenCount <= 0) {
-            lastAppliedShellColor = "";
-            shellColorChanged = false;
-        }
-    }
-
-    // Called from MediaMode to sync shell theme colors with the album artwork
-    function changeShellColor(color, force = false) {
-        if (mediaModeOpenCount <= 0) return;
-        const colorStr = String(color ?? "").trim();
-        if (!colorStr || (colorStr === lastAppliedShellColor && !force)) return;
-        Quickshell.execDetached([`${Directories.wallpaperSwitchScriptPath}`, "--noswitch", "--color", colorStr]);
-        lastAppliedShellColor = colorStr;
-        shellColorChanged = true;
-    }
+    onCurrentTrackIdChanged: root.beginSearchGrace()
 }
 

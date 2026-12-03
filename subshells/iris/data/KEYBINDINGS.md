@@ -10,6 +10,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+V | ryoku-shell clipboard | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | SUPER+COMMA | ryoku-shell hub open | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | dynamic / unnamed | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | SUPER+TAB | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | SUPER+SHIFT+E | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
@@ -381,6 +382,16 @@ Unported definitions below are audit findings, not working shortcut claims.
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | IF | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
+| dynamic / unnamed | qs -c shell ipc call mpris playPause | ported | IPC target &#x27;mpris&#x27; (pauseAll, playPause, previous, next, select), live while a Shima part that shows media is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call iris toggle | ported | IPC target &#x27;iris&#x27; (open, page, close, toggle, card, theme, settings, wallpaper, bubble), live while the iRiS bar is loaded. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | qs -c shell ipc call region screenshot | ported | IPC target &#x27;region&#x27; (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima&#x27;s full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
+| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
+| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
+| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
+| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
+| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
+| dynamic / unnamed | not ported | excluded | Hyprland global shortcut for iNiR&#x27;s in-shell region selector. Ryoku delegates region capture to ryoshot, whose chords Ryoku&#x27;s provider catalogue owns; the port keeps only the &#x27;region&#x27; IPC router and registers no global shortcut. |
+| dynamic / unnamed | qs -c shell ipc call region screenshot | ported | IPC target &#x27;region&#x27; (screenshot, search, googleLens, ocr, record, recordWithSound, menu, dismiss, current), live while Shima&#x27;s full panels are loaded; every verb opens ryoshot with the matching tool. Add a chord for it in Ryoku Settings &gt; Windows &gt; Keyboard shortcuts. |
 
 ## Upstream definitions
 
@@ -830,14 +841,9 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 - L32 `for (let i = 0; i &lt; a.length; i++) {`; keys: FOR (9ca999836c034a4f)
 
-### modules/regionSelector/RegionSelectorRouter.qml
+### qml/inir/services/MprisController.qml
 
-- L54 `GlobalShortcut { name: &quot;regionScreenshot&quot;; description: &quot;Takes a screenshot of the selected region&quot;; onPressed: root.screenshot() }`; keys: dynamic (c26bc19ad2f52665)
-- L55 `GlobalShortcut { name: &quot;regionSearch&quot;; description: &quot;Searches the selected region&quot;; onPressed: root.search() }`; keys: dynamic (5ee932acb6d95164)
-- L56 `GlobalShortcut { name: &quot;regionOcr&quot;; description: &quot;Recognizes text in the selected region&quot;; onPressed: root.ocr() }`; keys: dynamic (7e56052e43c04837)
-- L57 `GlobalShortcut { name: &quot;regionRecord&quot;; description: &quot;Records the selected region&quot;; onPressed: root.record() }`; keys: dynamic (bcc35f7785871cb1)
-- L58 `GlobalShortcut { name: &quot;regionRecordWithSound&quot;; description: &quot;Records the selected region with the configured audio profile&quot;; onPressed: root.recordWithSound() }`; keys: dynamic (264ccd22e2c30622)
-- L59 `GlobalShortcut { name: &quot;regionMenu&quot;; description: &quot;Opens the unified snip menu&quot;; onPressed: root.menu() }`; keys: dynamic (5a0acc7dd42b4cee)
+- L1556 `IpcHandler {`; keys: dynamic (2b163cd768d629fe)
 
 ### services/AppSearch.qml
 
@@ -1018,3 +1024,26 @@ Unported definitions below are audit findings, not working shortcut claims.
 ### services/deferred/PackageSearch.qml
 
 - L251 `if (i + 1 &lt; lines.length &amp;&amp; lines[i + 1].match(/^\s+/)) {`; keys: IF (c911bf4c73d12b1c)
+
+### qml/inir/modules/iris/bar/IrisBar.qml
+
+- L46 `IpcHandler {`; keys: dynamic (2030edad9c3c0170)
+- L496 `+ AnimeWatch.subtitles.map((t, i) =&gt; &#x27;${t.id}\t${AnimeWatch.subtitleLabel(t, i)}&#x27;).join(&quot;\n&quot;)`; keys: dynamic (f043d0bda1f3d476)
+- L812 `Shortcut {`; keys: dynamic (46fdc37b55e905f0)
+- L813 `sequence: &quot;Escape&quot;`; keys: ESCAPE (87099719a355960c)
+- L818 `Shortcut {`; keys: dynamic (a4f108ef3c2ef403)
+- L819 `sequence: &quot;Escape&quot;`; keys: ESCAPE (7ca5ed63ce637444)
+
+### modules/shared/regionSelector/RegionSelectorRouter.qml
+
+- L41 `IpcHandler {`; keys: dynamic (132f5fa545e02f7f)
+- L74 `GlobalShortcut { name: &quot;regionScreenshot&quot;; description: &quot;Takes a screenshot of the selected region&quot;; onPressed: root.screenshot() }`; keys: dynamic (b803ef8c313ea2d8)
+- L75 `GlobalShortcut { name: &quot;regionSearch&quot;; description: &quot;Searches the selected region&quot;; onPressed: root.search() }`; keys: dynamic (d33e52b32bd0999e)
+- L76 `GlobalShortcut { name: &quot;regionOcr&quot;; description: &quot;Recognizes text in the selected region&quot;; onPressed: root.ocr() }`; keys: dynamic (ef00031ea74aaf25)
+- L77 `GlobalShortcut { name: &quot;regionRecord&quot;; description: &quot;Records the selected region&quot;; onPressed: root.record() }`; keys: dynamic (5113e76e48175efb)
+- L78 `GlobalShortcut { name: &quot;regionRecordWithSound&quot;; description: &quot;Records the selected region with the configured audio profile&quot;; onPressed: root.recordWithSound() }`; keys: dynamic (bfe9e6b6d8689c35)
+- L79 `GlobalShortcut { name: &quot;regionMenu&quot;; description: &quot;Opens the unified snip menu&quot;; onPressed: root.menu() }`; keys: dynamic (3a0d11cf415af040)
+
+### qml/inir/modules/regionSelector/RegionSelectorRouter.qml
+
+- L28 `IpcHandler {`; keys: dynamic (74f8fd44b14413f3)

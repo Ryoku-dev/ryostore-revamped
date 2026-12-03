@@ -5,6 +5,9 @@ import Quickshell
 import Quickshell.Io
 import "../../"
 import "../../reusables"
+import ".."
+import "../../bar/faces/christmas"
+import "../../widgets/faces/christmas"
 
 Item {
     id: root
@@ -12,6 +15,8 @@ Item {
     property int requestedLayoutTemplate: 2
 
     property bool isActiveTab: typeof isCurrentTarget !== "undefined" ? isCurrentTarget : true
+    readonly property bool widgetVisible: parent !== null && parent.visible !== undefined ? parent.visible : true
+    readonly property bool christmasRunning: Festive.decorations && root.widgetVisible && root.isActiveTab
 
     property string iconFont: ThemeBackend.iconFont
     property string safeActiveEdge: typeof activeEdge !== "undefined" ? activeEdge : "left"
@@ -68,9 +73,15 @@ Item {
     property color solidBgColor: ThemeBackend.mantle
     property color themeBaseColor: ThemeBackend.base
     
-    property color panelBgColor: Qt.rgba(themeBaseColor.r, themeBaseColor.g, themeBaseColor.b, ThemeBackend.glassActive ? ThemeBackend.elementOpacity : 0.85)
-    property color popupBgColor: Qt.rgba(themeBaseColor.r, themeBaseColor.g, themeBaseColor.b, ThemeBackend.glassActive ? ThemeBackend.elementOpacity : 0.98)
-    property color panelBorderColor: Qt.rgba(baseTextColor.r, baseTextColor.g, baseTextColor.b, 0.15)
+    property color panelBgColor: {
+        let base = Festive.decorations ? Qt.tint(themeBaseColor, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.16)) : themeBaseColor;
+        return Qt.rgba(base.r, base.g, base.b, ThemeBackend.glassActive ? ThemeBackend.elementOpacity : 0.85);
+    }
+    property color popupBgColor: {
+        let base = Festive.decorations ? Qt.tint(themeBaseColor, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.14)) : themeBaseColor;
+        return Qt.rgba(base.r, base.g, base.b, ThemeBackend.glassActive ? ThemeBackend.elementOpacity : 0.98);
+    }
+    property color panelBorderColor: Festive.decorations ? Qt.alpha(Festive.gold, 0.3) : Qt.rgba(baseTextColor.r, baseTextColor.g, baseTextColor.b, 0.15)
 
     property real minZoom: 0.1
     property real maxZoom: 5.0
@@ -114,15 +125,14 @@ Item {
     FileView {
         id: palettesFile
         path: Caching.getStateDir("quickactions") + "/palettes.json"
-        onDataChanged: {
-            if (data) {
-                try {
-                    let parsed = JSON.parse(data);
-                    if (parsed && parsed.length > 0) {
-                        root.colorPalettes = parsed;
-                    }
-                } catch(e) {}
-            }
+        printErrors: false
+        onLoaded: {
+            try {
+                let parsed = JSON.parse(text());
+                if (parsed && parsed.length > 0) {
+                    root.colorPalettes = parsed;
+                }
+            } catch(e) {}
         }
     }
 
@@ -130,8 +140,7 @@ Item {
         id: paletteSaveTimer
         interval: 500
         onTriggered: {
-            let jsonStr = JSON.stringify(root.colorPalettes);
-            Quickshell.exec(["sh", "-c", "echo '" + jsonStr + "' > " + palettesFile.path]);
+            palettesFile.setText(JSON.stringify(root.colorPalettes) + "\n");
         }
     }
 
@@ -437,6 +446,7 @@ Item {
                     }
 
                     MouseArea {
+                        id: drawArea
                         anchors.fill: parent
                         enabled: root.isActiveTab
                         acceptedButtons: Qt.LeftButton | Qt.RightButton
@@ -462,7 +472,11 @@ Item {
                             }
                         }
 
-                        onPressed: (mouse) => {
+                        function isTouchSynth(mouse) {
+                            return mouse.source !== undefined && mouse.source !== Qt.MouseEventNotSynthesized;
+                        }
+
+                        function beginStroke(mouse) {
                             root.showSizeConfig = false;
                             root.showColorPicker = false;
                             
@@ -506,8 +520,8 @@ Item {
                             drawCanvas.requestPaint();
                         }
 
-                        onPositionChanged: (mouse) => {
-                            if (pressed && root.currentTool !== "fill") {
+                        function extendStroke(mouse) {
+                            if (root.currentAction && root.currentTool !== "fill") {
                                 var segment = {
                                     x1: drawCanvas.lastX, y1: drawCanvas.lastY,
                                     x2: mouse.x, y2: mouse.y
@@ -540,8 +554,78 @@ Item {
                             }
                         }
 
-                        onReleased: (mouse) => root.finishStroke()
+                        onPressed: (mouse) => { if (!isTouchSynth(mouse)) beginStroke(mouse) }
+                        onPositionChanged: (mouse) => { if (pressed && !isTouchSynth(mouse)) extendStroke(mouse) }
+                        onReleased: (mouse) => { if (!isTouchSynth(mouse)) root.finishStroke() }
                         onCanceled: root.finishStroke()
+                    }
+
+                    DragHandler {
+                        id: touchDraw
+                        target: null
+                        enabled: root.isActiveTab
+                        acceptedDevices: PointerDevice.TouchScreen | PointerDevice.Stylus
+                        dragThreshold: 0
+                        minimumPointCount: 1
+                        maximumPointCount: 1
+
+                        onActiveChanged: {
+                            if (active) {
+                                var p = centroid.position;
+                                drawArea.beginStroke({ x: p.x, y: p.y, button: Qt.LeftButton });
+                            } else {
+                                root.finishStroke();
+                            }
+                        }
+
+                        onCentroidChanged: {
+                            if (active) {
+                                var p = centroid.position;
+                                drawArea.extendStroke({ x: p.x, y: p.y });
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Loader {
+            anchors.fill: parent
+            z: 4
+            enabled: false
+            active: Festive.decorations
+            sourceComponent: Component {
+                Item {
+                    anchors.fill: parent
+                    enabled: false
+
+                    FestiveTimeline {
+                        id: cornerStarTimeline
+                        running: root.christmasRunning
+                    }
+
+                    Repeater {
+                        model: [
+                            { fx: 0.06, fy: 0.12, sz: 7.5, period: 1500 },
+                            { fx: 0.12, fy: 0.08, sz: 5.5, period: 1900 },
+                            { fx: 0.06, fy: 0.88, sz: 6.5, period: 1700 },
+                            { fx: 0.94, fy: 0.88, sz: 7.0, period: 1400 }
+                        ]
+                        delegate: Item {
+                            id: cornerStar
+                            required property var modelData
+                            x: parent.width * modelData.fx - width / 2
+                            y: parent.height * modelData.fy - height / 2
+                            width: modelData.sz * root.s(1)
+                            height: width
+                            readonly property real tw: 0.3 + 0.7 * (Festive.sparkleTwinkle(cornerStarTimeline.elapsed * 1000, modelData.period) - 0.25) / 0.75
+                            opacity: 0.45 * tw
+                            scale: 0.65 + 0.35 * tw
+                            rotation: 45 * tw
+                            Rectangle { anchors.centerIn: parent; width: parent.width; height: Math.max(1, parent.width * 0.14); radius: height / 2; color: Festive.gold }
+                            Rectangle { anchors.centerIn: parent; width: Math.max(1, parent.width * 0.14); height: parent.width; radius: width / 2; color: Festive.gold }
+                            Rectangle { anchors.centerIn: parent; width: parent.width * 0.34; height: width; radius: width / 2; color: Festive.cream }
+                        }
                     }
                 }
             }
@@ -557,10 +641,31 @@ Item {
             spacing: s(12)
 
             HyperionShape.StyleRect {
+                id: zoomPill
                 width: zoomRow.width + s(24)
                 height: s(44)
                 radius: ThemeBackend.borderRadius
                 color: root.panelBgColor
+
+                Loader {
+                    anchors.centerIn: parent
+                    z: -2
+                    active: Festive.decorations
+                    sourceComponent: Component {
+                        FloatingControlGlow {
+                            readonly property real cu: Math.max(0.5, zoomPill.height / 36)
+                            targetWidth: zoomPill.width
+                            targetHeight: zoomPill.height
+                            padX: 24 * cu
+                            padY: 18 * cu
+                            tintColor: Festive.green
+                            active: true
+                            running: root.christmasRunning
+                            peakAlpha: 0.32
+                            midAlpha: 0.14
+                        }
+                    }
+                }
 
                 WallpaperBlur {
                     z: -1
@@ -580,7 +685,7 @@ Item {
                         buttonIcon: "\uF068"
                         iconFontSize: root.s(14)
                         accentColor: isHoveredOrHighlighted ? ThemeBackend.surface0 : "transparent"
-                        textColor: root.baseTextColor
+                        textColor: Festive.decorations && isHoveredOrHighlighted ? Festive.gold : root.baseTextColor
                         onClicked: cameraRig.zoomBy(1.0 / 1.25)
                     }
 
@@ -591,7 +696,7 @@ Item {
                             color: zoomResetMouse.containsMouse ? ThemeBackend.surface0 : "transparent"
                         }
                         Text {
-                            anchors.centerIn: parent; text: Math.round(zoomContainer.scale * 100) + "%"; font.pixelSize: s(12); color: root.baseTextColor; font.bold: true
+                            anchors.centerIn: parent; text: Math.round(zoomContainer.scale * 100) + "%"; font.pixelSize: s(12); color: Festive.decorations && zoomResetMouse.containsMouse ? Festive.gold : root.baseTextColor; font.bold: true
                         }
                         MouseArea {
                             id: zoomResetMouse; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
@@ -610,20 +715,34 @@ Item {
                         buttonIcon: "\uF067"
                         iconFontSize: root.s(14)
                         accentColor: isHoveredOrHighlighted ? ThemeBackend.surface0 : "transparent"
-                        textColor: root.baseTextColor
+                        textColor: Festive.decorations && isHoveredOrHighlighted ? Festive.gold : root.baseTextColor
                         onClicked: cameraRig.zoomBy(1.25)
+                    }
+                }
+
+                Loader {
+                    anchors.fill: parent
+                    z: 2
+                    active: Festive.decorations
+                    sourceComponent: Component {
+                        FloatingButtonChristmasDecor {
+                            anchors.fill: parent
+                            cornerRadius: zoomPill.radius
+                            outerOnLeft: !I18n.rtl
+                        }
                     }
                 }
             }
             
             IconButton {
+                id: exportDrawBtn
                 width: root.s(44)
                 height: root.s(44)
                 cornerRadius: ThemeBackend.borderRadius
                 buttonIcon: "\uF019"
                 iconFontSize: root.s(14)
                 accentColor: isHoveredOrHighlighted ? ThemeBackend.surface0 : root.panelBgColor
-                textColor: root.baseTextColor
+                textColor: Festive.decorations && isHoveredOrHighlighted ? Festive.gold : root.baseTextColor
                 onClicked: {
                     var outDir = root.picturesDir !== "" ? root.picturesDir : "/tmp";
                     Quickshell.execDetached(["mkdir", "-p", outDir]);
@@ -636,16 +755,52 @@ Item {
                         }
                     });
                 }
+
+                Loader {
+                    anchors.centerIn: parent
+                    z: -1
+                    active: Festive.decorations
+                    sourceComponent: Component {
+                        FloatingControlGlow {
+                            readonly property real cu: Math.max(0.5, exportDrawBtn.height / 36)
+                            targetWidth: exportDrawBtn.width
+                            targetHeight: exportDrawBtn.height
+                            padX: 18 * cu
+                            padY: 18 * cu
+                            tintColor: exportDrawBtn.isHoveredOrHighlighted ? Festive.gold : Festive.red
+                            active: exportDrawBtn.isHoveredOrHighlighted
+                            running: root.christmasRunning
+                            inactiveOpacity: 0.35
+                            peakAlpha: 0.38
+                            midAlpha: 0.16
+                        }
+                    }
+                }
+
+                Loader {
+                    anchors.fill: parent
+                    z: 2
+                    active: Festive.decorations
+                    sourceComponent: Component {
+                        WidgetControlOver {
+                            detailKind: "star"
+                            accentColor: Festive.red
+                            running: root.christmasRunning
+                            seed: 6309
+                        }
+                    }
+                }
             }
 
             IconButton {
+                id: copyDrawBtn
                 width: root.s(44)
                 height: root.s(44)
                 cornerRadius: ThemeBackend.borderRadius
                 buttonIcon: "\uF0C5"
                 iconFontSize: root.s(14)
                 accentColor: isHoveredOrHighlighted ? ThemeBackend.surface0 : root.panelBgColor
-                textColor: root.baseTextColor
+                textColor: Festive.decorations && isHoveredOrHighlighted ? Festive.gold : root.baseTextColor
                 onClicked: {
                     var tempPath = Caching.getRunDir("quickactions") + "/drawing_clip.png";
                     root.exportDrawing(tempPath, function(success) {
@@ -656,6 +811,20 @@ Item {
                             Quickshell.execDetached(["notify-send", "-a", I18n.t("quickactions.draw.notification.app_name") || "DrawAction", I18n.t("quickactions.draw.notification.failed_title") || "Export failed", I18n.t("quickactions.draw.notification.failed_body") || "Could not save drawing"]);
                         }
                     });
+                }
+
+                Loader {
+                    anchors.fill: parent
+                    z: 2
+                    active: Festive.decorations
+                    sourceComponent: Component {
+                        WidgetControlOver {
+                            detailKind: ""
+                            showSnowCap: true
+                            running: root.christmasRunning
+                            seed: 6313
+                        }
+                    }
                 }
             }
         }
@@ -672,6 +841,41 @@ Item {
                 z: -1
                 anchors.fill: parent
                 radius: parent.radius
+            }
+
+            Loader {
+                anchors.centerIn: parent
+                z: -2
+                active: Festive.decorations && root.showSizeConfig
+                sourceComponent: Component {
+                    FloatingControlGlow {
+                        readonly property real cu: Math.max(0.5, sizeConfigPopup.height / 48)
+                        targetWidth: sizeConfigPopup.width
+                        targetHeight: sizeConfigPopup.height
+                        padX: 28 * cu
+                        padY: 22 * cu
+                        tintColor: Festive.green
+                        active: true
+                        running: root.christmasRunning && root.showSizeConfig
+                        peakAlpha: 0.34
+                        midAlpha: 0.14
+                    }
+                }
+            }
+
+            Loader {
+                anchors.fill: parent
+                z: 2
+                active: Festive.decorations && root.showSizeConfig
+                sourceComponent: Component {
+                    WidgetControlOver {
+                        detailKind: "holly"
+                        showSnowCap: true
+                        accentColor: Festive.red
+                        running: root.christmasRunning && root.showSizeConfig
+                        seed: 6321
+                    }
+                }
             }
             
             anchors.bottom: toolbar.top
@@ -690,30 +894,66 @@ Item {
                 Text {
                     text: root.currentTool === "eraser" ? "\uF12D" : (root.currentTool === "brush" ? "\uF1FC" : "\uF040")
                     font.family: root.iconFont
-                    color: root.baseTextColor
+                    color: Festive.decorations ? Festive.gold : root.baseTextColor
                     font.pixelSize: s(16)
-                    opacity: 0.7
+                    opacity: Festive.decorations ? 0.92 : 0.7
                 }
 
                 HyperionShape.StyleRect {
                     Layout.fillWidth: true
                     height: s(6)
                     radius: s(3)
-                    color: Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.1)
+                    color: Festive.decorations ? Qt.alpha(Qt.darker(Festive.red, 1.7), 0.55) : Qt.rgba(ThemeBackend.text.r, ThemeBackend.text.g, ThemeBackend.text.b, 0.1)
                     
                     HyperionShape.StyleRect {
+                        id: sizeSliderFill
                         width: parent.width * root.currentSizeRatio
                         height: parent.height
                         radius: parent.radius
-                        color: ThemeBackend.mauve
+                        color: Festive.decorations ? Festive.green : ThemeBackend.mauve
+
+                        Loader {
+                            anchors.fill: parent
+                            active: Festive.decorations
+                            sourceComponent: Component {
+                                FloatingCandyStripes {
+                                    anchors.fill: parent
+                                    cornerRadius: sizeSliderFill.radius
+                                    stripeScale: 1.9
+                                }
+                            }
+                        }
                     }
 
                     Rectangle {
+                        id: sizeSliderHandle
                         width: s(18); height: s(18)
                         radius: width/2
-                        color: ThemeBackend.mauve
+                        color: Festive.decorations ? Festive.red : ThemeBackend.mauve
+                        border.width: Festive.decorations ? root.s(1.6) : 0
+                        border.color: Festive.decorations ? Festive.gold : "transparent"
                         x: (parent.width * root.currentSizeRatio) - (width/2)
                         anchors.verticalCenter: parent.verticalCenter
+
+                        Loader {
+                            anchors.centerIn: parent
+                            z: -1
+                            active: Festive.decorations
+                            sourceComponent: Component {
+                                FloatingControlGlow {
+                                    readonly property real cu: Math.max(0.5, sizeSliderHandle.height / 18)
+                                    targetWidth: sizeSliderHandle.width
+                                    targetHeight: sizeSliderHandle.height
+                                    padX: 16 * cu
+                                    padY: 16 * cu
+                                    tintColor: Festive.gold
+                                    active: true
+                                    running: root.christmasRunning && root.showSizeConfig
+                                    peakAlpha: 0.42
+                                    midAlpha: 0.18
+                                }
+                            }
+                        }
                     }
 
                     MouseArea {
@@ -738,6 +978,8 @@ Item {
                     height: s(28)
                     color: ThemeBackend.surface0
                     radius: ThemeBackend.borderRadius
+                    border.width: Festive.decorations ? 1 : 0
+                    border.color: Festive.decorations ? Qt.alpha(Festive.gold, 0.35) : "transparent"
                     
                     TextInput {
                         anchors.fill: parent
@@ -788,6 +1030,8 @@ Item {
                         height: width
                         radius: width / 2
                         color: root.currentTool === "eraser" ? "transparent" : root.currentColor
+                        border.width: root.currentTool === "eraser" ? s(1.5) : 0
+                        border.color: Qt.alpha(root.baseTextColor, 0.7)
                     }
                 }
             }
@@ -805,6 +1049,48 @@ Item {
                 z: -1
                 anchors.fill: parent
                 radius: parent.radius
+            }
+
+            Loader {
+                anchors.fill: parent
+                z: 2
+                active: Festive.decorations && root.showColorPicker
+                sourceComponent: Component {
+                    Item {
+                        anchors.fill: parent
+                        enabled: false
+
+                        WidgetGarland {
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            u: root.s(0.85)
+                            running: root.christmasRunning && root.showColorPicker
+                            inset: root.s(26)
+                            hookY: root.s(2.5)
+                            sag: root.s(4)
+                            bulbScale: 0.65
+                            seed: 6361
+                        }
+
+                        FestiveHolly {
+                            u: root.s(0.62)
+                            leafColor: Festive.green
+                            berryColor: Festive.red
+                            x: root.s(6)
+                            y: root.s(2)
+                        }
+
+                        FestiveHolly {
+                            u: root.s(0.62)
+                            mirrored: true
+                            leafColor: Festive.green
+                            berryColor: Festive.red
+                            x: parent.width - width - root.s(6)
+                            y: root.s(2)
+                        }
+                    }
+                }
             }
             
             anchors.bottom: toolbar.top
@@ -991,6 +1277,8 @@ Item {
                         height: s(28)
                         color: ThemeBackend.surface0
                         radius: ThemeBackend.borderRadius
+                        border.width: Festive.decorations ? 1 : 0
+                        border.color: Festive.decorations ? Qt.alpha(Festive.gold, 0.35) : "transparent"
                         
                         TextInput {
                             id: hexInput
@@ -1026,10 +1314,82 @@ Item {
             
             color: root.panelBgColor
 
+            Loader {
+                anchors.centerIn: parent
+                z: -2
+                active: Festive.decorations
+                sourceComponent: Component {
+                    FloatingControlGlow {
+                        readonly property real cu: Math.max(0.5, toolbar.height / 40)
+                        targetWidth: toolbar.width
+                        targetHeight: toolbar.height
+                        padX: 34 * cu
+                        padY: 22 * cu
+                        tintColor: Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.2))
+                        active: true
+                        running: root.christmasRunning
+                        peakAlpha: 0.34
+                        midAlpha: 0.14
+                    }
+                }
+            }
+
             WallpaperBlur {
                 z: -1
                 anchors.fill: parent
                 radius: parent.radius
+            }
+
+            Loader {
+                anchors.fill: parent
+                z: 5
+                active: Festive.decorations
+                sourceComponent: Component {
+                    Item {
+                        anchors.fill: parent
+                        enabled: false
+
+                        WidgetGarland {
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            u: root.s(0.72)
+                            running: root.christmasRunning
+                            inset: root.s(22)
+                            hookY: root.s(1.5)
+                            sag: root.s(2.8)
+                            bulbScale: 0.58
+                            seed: 6397
+                        }
+
+                        FestiveHolly {
+                            u: root.s(0.54)
+                            visible: !I18n.rtl
+                            leafColor: Festive.green
+                            berryColor: Festive.red
+                            x: -root.s(3)
+                            y: -root.s(3)
+                        }
+
+                        FestiveHolly {
+                            u: root.s(0.54)
+                            visible: I18n.rtl
+                            mirrored: true
+                            leafColor: Festive.green
+                            berryColor: Festive.red
+                            x: parent.width - width + root.s(3)
+                            y: -root.s(3)
+                        }
+
+                        SantaHat {
+                            u: root.s(0.46)
+                            swaying: root.christmasRunning && visible
+                            baseRotation: I18n.rtl ? -18 : 18
+                            x: I18n.rtl ? -width * 0.34 : parent.width - width * 0.66
+                            y: -height * 0.54
+                        }
+                    }
+                }
             }
 
             Row {
@@ -1045,7 +1405,7 @@ Item {
                     iconFontSize: root.s(14)
                     enabled: root.canUndo
                     accentColor: isHoveredOrHighlighted && root.canUndo ? ThemeBackend.surface0 : "transparent"
-                    textColor: root.baseTextColor
+                    textColor: Festive.decorations && isHoveredOrHighlighted && root.canUndo ? Festive.gold : root.baseTextColor
                     onClicked: root.undo()
                 }
 
@@ -1057,7 +1417,7 @@ Item {
                     iconFontSize: root.s(14)
                     enabled: root.canRedo
                     accentColor: isHoveredOrHighlighted && root.canRedo ? ThemeBackend.surface0 : "transparent"
-                    textColor: root.baseTextColor
+                    textColor: Festive.decorations && isHoveredOrHighlighted && root.canRedo ? Festive.gold : root.baseTextColor
                     onClicked: root.redo()
                 }
 
@@ -1077,8 +1437,42 @@ Item {
                         y: 0
                         height: s(32)
                         radius: ThemeBackend.borderRadius
-                        color: ThemeBackend.surface1
+                        color: Festive.decorations ? Festive.green : ThemeBackend.surface1
                         z: 0
+
+                        Loader {
+                            anchors.centerIn: parent
+                            z: -1
+                            active: Festive.decorations
+                            sourceComponent: Component {
+                                FloatingControlGlow {
+                                    readonly property real cu: Math.max(0.5, toolsActiveHighlight.height / 32)
+                                    targetWidth: toolsActiveHighlight.width
+                                    targetHeight: toolsActiveHighlight.height
+                                    padX: 18 * cu
+                                    padY: 16 * cu
+                                    tintColor: Festive.gold
+                                    active: true
+                                    running: root.christmasRunning
+                                    peakAlpha: 0.4
+                                    midAlpha: 0.16
+                                }
+                            }
+                        }
+
+                        Loader {
+                            anchors.fill: parent
+                            z: 2
+                            active: Festive.decorations
+                            sourceComponent: Component {
+                                WidgetControlOver {
+                                    detailKind: ""
+                                    showSnowCap: true
+                                    running: root.christmasRunning
+                                    seed: 6341
+                                }
+                            }
+                        }
 
                         property int prevIdx: 0
                         property int curIdx: root.currentToolIndex
@@ -1125,7 +1519,7 @@ Item {
                                 buttonIcon: modelData.icon
                                 iconFontSize: root.s(14)
                                 accentColor: isHoveredOrHighlighted && root.currentTool !== modelData.id ? ThemeBackend.surface0 : "transparent"
-                                textColor: root.currentTool === modelData.id ? ThemeBackend.mauve : root.baseTextColor
+                                textColor: root.currentTool === modelData.id ? (Festive.decorations ? Festive.cream : ThemeBackend.mauve) : root.baseTextColor
                                 action_highlight: root.currentTool === modelData.id
                                 onClicked: {
                                     if (modelData.id === "pen" || modelData.id === "brush" || modelData.id === "eraser") {
@@ -1162,11 +1556,48 @@ Item {
                         spacing: s(6)
 
                         HyperionShape.StyleRect {
+                            id: primarySwatch
                             width: s(26)
                             height: s(26)
                             radius: width / 2
                             color: root.primaryColor
+                            border.width: Festive.decorations && root.activeColorSlot === 0 ? root.s(1.6) : 0
+                            border.color: Festive.decorations ? Festive.gold : "transparent"
                             anchors.verticalCenter: parent.verticalCenter
+
+                            Loader {
+                                anchors.fill: parent
+                                z: 2
+                                active: Festive.decorations
+                                sourceComponent: Component {
+                                    Item {
+                                        anchors.fill: parent
+                                        enabled: false
+                                        readonly property real cu: Math.max(0.5, primarySwatch.height / 24)
+
+                                        Rectangle {
+                                            anchors.horizontalCenter: parent.horizontalCenter
+                                            y: -2.4 * parent.cu
+                                            width: 6.2 * parent.cu
+                                            height: 3.0 * parent.cu
+                                            radius: 0.9 * parent.cu
+                                            color: Festive.gold
+                                            border.width: Math.max(0.5, 0.45 * parent.cu)
+                                            border.color: Qt.darker(Festive.gold, 1.5)
+                                        }
+
+                                        Rectangle {
+                                            x: parent.width * 0.24
+                                            y: parent.height * 0.22
+                                            width: 3.6 * parent.cu
+                                            height: width
+                                            radius: width / 2
+                                            color: Festive.snow
+                                            opacity: 0.65
+                                        }
+                                    }
+                                }
+                            }
 
                             MouseArea {
                                 anchors.fill: parent
@@ -1189,7 +1620,7 @@ Item {
                             buttonIcon: "\uF0EC"
                             iconFontSize: root.s(12)
                             accentColor: isHoveredOrHighlighted ? ThemeBackend.surface0 : "transparent"
-                            textColor: root.baseTextColor
+                            textColor: Festive.decorations && isHoveredOrHighlighted ? Festive.gold : root.baseTextColor
                             anchors.verticalCenter: parent.verticalCenter
                             onClicked: {
                                 let temp = root.primaryHSV;
@@ -1199,11 +1630,48 @@ Item {
                         }
 
                         HyperionShape.StyleRect {
+                            id: secondarySwatch
                             width: s(26)
                             height: s(26)
                             radius: width / 2
                             color: root.secondaryColor
+                            border.width: Festive.decorations && root.activeColorSlot === 1 ? root.s(1.6) : 0
+                            border.color: Festive.decorations ? Festive.gold : "transparent"
                             anchors.verticalCenter: parent.verticalCenter
+
+                            Loader {
+                                anchors.fill: parent
+                                z: 2
+                                active: Festive.decorations
+                                sourceComponent: Component {
+                                    Item {
+                                        anchors.fill: parent
+                                        enabled: false
+                                        readonly property real cu: Math.max(0.5, secondarySwatch.height / 24)
+
+                                        Rectangle {
+                                            anchors.horizontalCenter: parent.horizontalCenter
+                                            y: -2.4 * parent.cu
+                                            width: 6.2 * parent.cu
+                                            height: 3.0 * parent.cu
+                                            radius: 0.9 * parent.cu
+                                            color: Festive.gold
+                                            border.width: Math.max(0.5, 0.45 * parent.cu)
+                                            border.color: Qt.darker(Festive.gold, 1.5)
+                                        }
+
+                                        Rectangle {
+                                            x: parent.width * 0.24
+                                            y: parent.height * 0.22
+                                            width: 3.6 * parent.cu
+                                            height: width
+                                            radius: width / 2
+                                            color: Festive.snow
+                                            opacity: 0.65
+                                        }
+                                    }
+                                }
+                            }
 
                             MouseArea {
                                 anchors.fill: parent
@@ -1234,8 +1702,8 @@ Item {
                     cornerRadius: ThemeBackend.borderRadius
                     buttonIcon: "\uF1F8"
                     iconFontSize: root.s(14)
-                    accentColor: isHoveredOrHighlighted ? ThemeBackend.surface0 : "transparent"
-                    textColor: ThemeBackend.red
+                    accentColor: isHoveredOrHighlighted ? (Festive.decorations ? Qt.alpha(Festive.red, 0.22) : ThemeBackend.surface0) : "transparent"
+                    textColor: Festive.decorations ? Festive.red : ThemeBackend.red
                     onClicked: {
                         root.commitAction({ type: "clear" });
                         drawCanvas._clearPending = true;

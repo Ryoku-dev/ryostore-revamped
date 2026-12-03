@@ -64,7 +64,7 @@ preview.webp. Two behaviour changes on top of the public port:
   `quickshell:island...`.
 
 2026-11-29 Hyperion v2 migration
-`qml/bar/Main.qml` owns the per-screen island, banners and settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/launcher/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
+`qml/components/bar/dynamic-island/Main.qml` owns the per-screen island, banners and settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/components/launcher/dynamic-island/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
 Uses canonical live Ryoku palette/style roles and StyleRect; launcher requests
 route to the platform selection. Existing source licences and credits are kept.
 Native media and runtime provenance: screenshots/capture.json and screenshots/launcher-capture.json.
@@ -73,3 +73,13 @@ wallpaper (SHA256 5284474963857d64aa196ac0fed737a9c73d03f1d0719de10cff7e20d62350
 with a matugen dry-run palette; no fake UI, compositing or retouching. Original
 raw PNGs, real layer snapshots and logs remain at the artifact paths in those
 JSON files. New downloads stay paused pending actual measurements and owner test.
+
+2026-11-30 Component decomposition (1.2.0)
+The glass banner (upstream NotifCard, banner variant) is also offered as the
+notification contribution `dynamic-island-banner`, one card in Ryoku's
+notification column (qml/components/notification/dynamic-island-banner/Main.qml).
+Notifs.qml lifts toasts into the island's own stacked banners only while this
+item's bar is loaded and no other notification design is selected; the
+notification sound and banner takeover no longer run while only the card is
+loaded. `componentsOnly` is dropped and the `dynamic-island-default` preset
+selects the bar, the banner card and the launcher together.

@@ -5,6 +5,7 @@ import "../../../shared/services"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import shell.services as ShellServices
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
 
@@ -72,7 +73,7 @@ Item {
             visible: active
             sourceComponent: CircleUtilButton {
                 Layout.alignment: Qt.AlignVCenter
-                onClicked: Quickshell.execDetached([Directories.recordScriptPath, "--pause"])
+                onClicked: ShellServices.Recorder.togglePause()
                 MaterialSymbol {
                     horizontalAlignment: Qt.AlignHCenter
                     fill: 1
@@ -169,11 +170,7 @@ Item {
             sourceComponent: CircleUtilButton {
                 Layout.alignment: Qt.AlignVCenter
                 onClicked: event => {
-                    if (Appearance.m3colors.darkmode) {
-                        Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode light --noswitch`])
-                    } else {
-                        Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode dark --noswitch`])
-                    }
+                    MaterialThemeLoader.toggleDarkMode();
                 }
                 MaterialSymbol {
                     horizontalAlignment: Qt.AlignHCenter

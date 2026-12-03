@@ -1,6 +1,7 @@
 import QtQuick 6.11
 import Ryoku.Ui.Singletons
 import nomarchy.Commons
+import nomarchy.Commons as Commons
 import nomarchy.Ui
 
 BarWidget {
@@ -11,6 +12,7 @@ BarWidget {
   readonly property var toplevel: Wm.focusedWindow
   readonly property string title: toplevel ? (toplevel.title || toplevel.appId || "") : ""
   readonly property int maxLabelWidth: Number(setting("maxWidth", 280))
+  readonly property bool tooltipHovered: visible && opacity > 0 && mouseArea.containsMouse
 
   visible: title !== "" && !vertical
   implicitWidth: visible ? Math.min(maxLabelWidth, labelText.implicitWidth) + Style.spacing.controlPaddingX * 2 : 0
@@ -33,7 +35,7 @@ BarWidget {
       anchors.left: parent.left
       width: parent.width
       text: root.title
-      color: root.bar ? root.bar.barForeground : Color.foreground
+      color: root.bar ? root.bar.barForeground : Commons.Color.foreground
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
       font.pixelSize: Style.font.body
       elide: Text.ElideRight
@@ -42,6 +44,7 @@ BarWidget {
   }
 
   MouseArea {
+    id: mouseArea
     anchors.fill: parent
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton

@@ -408,11 +408,10 @@ Item {
                 }
 
                 readonly property bool hasSyncedLines: LyricsService.syncedLines.length > 0
-                readonly property bool geniusEnabled: Config.options.lyricsService.enableGenius
                 readonly property bool lrclibEnabled: Config.options.lyricsService.enableLrclib
 
                 Component.onCompleted: {
-                    if (!geniusEnabled && !lrclibEnabled) return
+                    if (!lrclibEnabled) return
                     LyricsService.initiliazeLyrics()
                 }
 

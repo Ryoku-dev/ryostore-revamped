@@ -14,33 +14,25 @@
       "destination": "NOTICE",
       "install": true,
       "mode": "0644",
-      "sha256": "67ea20b595ab5b92eed84ae1995c3d656e22003ac524ce96684b3b52d8e429a7",
-      "size": 647,
+      "sha256": "d7def42ba27ea9d80dd06da9a4b691171614731a69b73aefddaea13e08ad59f3",
+      "size": 1723,
       "source": "NOTICE"
     },
     {
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "f32b144bbf630291d130c1116b5bd8eade6032bd9687b298aa11b5133186472b",
-      "size": 2127,
+      "sha256": "1a8863c52c74358842c239dcc259a5508575f6251c7f3c9c734219bc14abe6eb",
+      "size": 1542,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "d26e50719c0f5110fa762d32c262d9c2edd56ecfcc1aee40479b617133601205",
-      "size": 5639,
+      "sha256": "6cd04557b94bd4768c871657d107d420efa7591eee8c4c526d8f1c9b053c4095",
+      "size": 3387,
       "source": "README.md"
-    },
-    {
-      "destination": "bin/about-info.sh",
-      "install": true,
-      "mode": "0644",
-      "sha256": "1cdc824712160d0b6a7d29578d15d53c79f33a15e9441e38ab96f46d311b607c",
-      "size": 5145,
-      "source": "bin/about-info.sh"
     },
     {
       "destination": "bin/gokko-icons.py",
@@ -62,24 +54,264 @@
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "a76841d0b2671e641cff525d610d3c7b671188b7a5a05d2a1e60d84b488fb28a",
-      "size": 3465,
+      "sha256": "7195030a6b6ee38923d7d7f12e12555ec8fa99b51c77d017501ec325b188d375",
+      "size": 13070,
       "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/colorschemes/gokko-blue.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c42a7dd01d02bd91c6edb3e268640bb508e3753c7c90ef1f4535d76e4fd633c9",
+      "size": 432,
+      "source": "data/colorschemes/gokko-blue.json"
+    },
+    {
+      "destination": "data/colorschemes/gokko-graphite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "835e3da078caa2749c322f80b8db01750e24dd09c3d465267cbbb973fe30d20b",
+      "size": 432,
+      "source": "data/colorschemes/gokko-graphite.json"
+    },
+    {
+      "destination": "data/colorschemes/gokko-green.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "838c482fc9a672d33704adc16234dab8dece45df0079cc356dfe07666127758a",
+      "size": 432,
+      "source": "data/colorschemes/gokko-green.json"
+    },
+    {
+      "destination": "data/colorschemes/gokko-orange.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d09439212a8e146818fc86d7f7a20660c58cd32884904674f5d4b1bad430ec2c",
+      "size": 432,
+      "source": "data/colorschemes/gokko-orange.json"
+    },
+    {
+      "destination": "data/colorschemes/gokko-pink.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "270ea8688160cc37e60703fe77c64b57b0a6cb0cf421006d6970fb9e6ad0e634",
+      "size": 432,
+      "source": "data/colorschemes/gokko-pink.json"
+    },
+    {
+      "destination": "data/colorschemes/gokko-purple.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "763137b714c2db0c257454c6b3bc68f33b7ec42c70b21634254ae1bea43eae9a",
+      "size": 432,
+      "source": "data/colorschemes/gokko-purple.json"
+    },
+    {
+      "destination": "data/colorschemes/gokko-red.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d5d585752d4a98b0686ef692ceff11fd019d66e36e7cbe9fb8ffed45d1d6e62",
+      "size": 432,
+      "source": "data/colorschemes/gokko-red.json"
+    },
+    {
+      "destination": "data/colorschemes/gokko-yellow.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3e51463051cea7c4cd31fe5685f71e5a0b5d908ff677c33d7e6732c4ea7583fa",
+      "size": 432,
+      "source": "data/colorschemes/gokko-yellow.json"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "70221b1e162750392de44193c92803df125098b8c15d481e01bb973f0a621619",
-      "size": 5632,
+      "sha256": "63d09e440925d3edfb03c0029e8d5ebd2e035a468624c289ad554b834fd26d5e",
+      "size": 25948,
       "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/presets/gokko-blue-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f55587130d62f7a86bfcc6286e5f9feb96b23934d26ea3445c30145af3b5ae55",
+      "size": 404,
+      "source": "data/presets/gokko-blue-light.json"
+    },
+    {
+      "destination": "data/presets/gokko-blue.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "08a595f6dbaaac42e5e5c740713caa13a3c2b6abed22a61b35c520af0ef0ddfc",
+      "size": 403,
+      "source": "data/presets/gokko-blue.json"
+    },
+    {
+      "destination": "data/presets/gokko-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "005ff8a39439e826eff56dc851fd422393a9690b87c4d11ea5a4361e00c758f3",
+      "size": 332,
+      "source": "data/presets/gokko-default.json"
+    },
+    {
+      "destination": "data/presets/gokko-graphite-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5b6adeb07f4c2e491468999439d08c22a3e50628cca066eb0aa306915a56f5b5",
+      "size": 408,
+      "source": "data/presets/gokko-graphite-light.json"
+    },
+    {
+      "destination": "data/presets/gokko-graphite.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8012e4b53140aa9e6be32cbcaeb5df216013d91fbffda186f8614eded6953fc6",
+      "size": 407,
+      "source": "data/presets/gokko-graphite.json"
+    },
+    {
+      "destination": "data/presets/gokko-green-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4cef14600f075e91165658b0ce3cb215f142e7ae5c707f8ec1769ac76af3f463",
+      "size": 405,
+      "source": "data/presets/gokko-green-light.json"
+    },
+    {
+      "destination": "data/presets/gokko-green.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1f3d1e34249df4c78459ddf3482ee4c08bf8536bab1210da4c8f30444aa1017a",
+      "size": 404,
+      "source": "data/presets/gokko-green.json"
+    },
+    {
+      "destination": "data/presets/gokko-orange-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "43d6b2c3fa63ac3da7b2581db6b75bf9084ce6b60d544d84fb0c62466646b94d",
+      "size": 406,
+      "source": "data/presets/gokko-orange-light.json"
+    },
+    {
+      "destination": "data/presets/gokko-orange.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "704afed845f929f30b6b4fcd9ea36ab4fd9556f528d1a586c59b36190a4ee2b3",
+      "size": 405,
+      "source": "data/presets/gokko-orange.json"
+    },
+    {
+      "destination": "data/presets/gokko-pink-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cbd2d2a6ebb7fba876a166303b0028b90b59585b3385838c894c570f1b7ff66c",
+      "size": 404,
+      "source": "data/presets/gokko-pink-light.json"
+    },
+    {
+      "destination": "data/presets/gokko-pink.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9bb3c0590a0d8241423e3246a4ba73e8840dc2ef78aec9b9ca446b1b15a7c929",
+      "size": 403,
+      "source": "data/presets/gokko-pink.json"
+    },
+    {
+      "destination": "data/presets/gokko-purple-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dd8956bd7a095d5f80c1961f3fb0f700ff1ebdd6317b3e2926fa7933f66ecb26",
+      "size": 406,
+      "source": "data/presets/gokko-purple-light.json"
+    },
+    {
+      "destination": "data/presets/gokko-purple.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "49af9239dd419a415547852ee4d2888e170dae2e6f22fe9f9fb43d775f070194",
+      "size": 405,
+      "source": "data/presets/gokko-purple.json"
+    },
+    {
+      "destination": "data/presets/gokko-red-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8863b9d060f50ff0f1465d48a6f446664f325419a57d5f4387798aa547999580",
+      "size": 403,
+      "source": "data/presets/gokko-red-light.json"
+    },
+    {
+      "destination": "data/presets/gokko-red.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7b614569906bee1d472844424d85823834b397ed7193d27bf89c29bea66d5f97",
+      "size": 402,
+      "source": "data/presets/gokko-red.json"
+    },
+    {
+      "destination": "data/presets/gokko-yellow-light.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3b3abe7853c630fa4fadcc808483b8e71568fc13a6221e4113b8973fb454b16a",
+      "size": 406,
+      "source": "data/presets/gokko-yellow-light.json"
+    },
+    {
+      "destination": "data/presets/gokko-yellow.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "77817f7b8588542482d2dd5c7f2599b15aeb50369d28c6a73b300a75f895e5a8",
+      "size": 405,
+      "source": "data/presets/gokko-yellow.json"
+    },
+    {
+      "destination": "data/upstream/contrib-overrides.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "639cd5ccdb2361bf48d567a2bf637f6194aa6aa2ea29b9baf53de654df41caf3",
+      "size": 577,
+      "source": "data/upstream/contrib-overrides.json"
+    },
+    {
+      "destination": "data/upstream/contributions.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fc73ba86606156ebb6f0ff5fc9dabdcad3b3d1d82543951eb65cbfd6088740a6",
+      "size": 4504,
+      "source": "data/upstream/contributions.json"
+    },
+    {
+      "destination": "data/upstream/divergence.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0deff6f8c6348539fb640a9687c5f5b0a75c11120d65be8297094109b0877247",
+      "size": 17692,
+      "source": "data/upstream/divergence.json"
+    },
+    {
+      "destination": "data/upstream/integration.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "34fbd523c870c2149470d25f5f51c388fecefdacda66feeee92695910393ccaf",
+      "size": 7702,
+      "source": "data/upstream/integration.json"
+    },
+    {
+      "destination": "data/upstream/lock.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "da9c2daa02175a864507a4a68a4eec80368aed06c93949f27ad8f0412f0e5dfe",
+      "size": 46887,
+      "source": "data/upstream/lock.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "ea4686b8b8535505ca16b4297b49df3fa7bb757cc438f7af99bbda5a4161d530",
-      "size": 1583,
+      "sha256": "1270f1d2536853ea3a6939a656208d7cfd8079346cf7601cb51ebfdf2afa3050",
+      "size": 3759,
       "source": "item.toml"
     },
     {
@@ -94,1000 +326,1096 @@
       "destination": "qml/Scene.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "78f0be7869c63ca2855772773d79c84e3e670346f4e32ca9b2c3b67d912a2cd1",
-      "size": 1144,
+      "sha256": "60c90399c3193cffbf9e80c13130783e9f5a9b2fd9e3c7ef00d3ef0ab55b14f0",
+      "size": 1034,
       "source": "qml/Scene.qml"
     },
     {
-      "destination": "qml/VERSION",
+      "destination": "qml/components/bar/gokko/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e2f7bb608ebc9e24092ffcb796ad0aa83f0015afe23635f017df52273150f00d",
-      "size": 6,
-      "source": "qml/VERSION"
+      "sha256": "6e99793b8ebde22f568a86028a88424d81698e21ac7d35ed82ef19cf9d444d4c",
+      "size": 377,
+      "source": "qml/components/bar/gokko/Main.qml"
     },
     {
-      "destination": "qml/bar/Main.qml",
+      "destination": "qml/components/clipboard/gokko-clipboard/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ff9b539a9f4f37eed49ec8e0d639d30d401a8957453ebcf991f9210b4e25f480",
-      "size": 363,
-      "source": "qml/bar/Main.qml"
+      "sha256": "aec7861280ab669ac2c8c2f12ebb08cdf768ab8fc207dd085e0c30e2457dc8f3",
+      "size": 1023,
+      "source": "qml/components/clipboard/gokko-clipboard/Main.qml"
     },
     {
-      "destination": "qml/dock/Main.qml",
+      "destination": "qml/components/desktopWidgets/gokko-widgets/Widget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "88ab74b46abc8e3cb8db85a9897e70b57903c29942ad8ee4c6b5b4f7ada6af46",
-      "size": 719,
-      "source": "qml/dock/Main.qml"
+      "sha256": "6f76134da26086815773aba2b1946693b20bc1835d5089cb20f38d0cd0a13091",
+      "size": 1808,
+      "source": "qml/components/desktopWidgets/gokko-widgets/Widget.qml"
     },
     {
-      "destination": "qml/gokko/apps/AboutApp.qml",
+      "destination": "qml/components/desktopWidgets/gokko-widgets/roster.json",
       "install": true,
       "mode": "0644",
-      "sha256": "1c128851e7325b1595d8ce87f6803b450390860afd816742834cb6670db5c041",
-      "size": 16196,
-      "source": "qml/gokko/apps/AboutApp.qml"
+      "sha256": "1cf941edfb0e034c057fa3883d1c37635547c715aabdc65be407d6770df8d876",
+      "size": 762,
+      "source": "qml/components/desktopWidgets/gokko-widgets/roster.json"
     },
     {
-      "destination": "qml/gokko/apps/ClockApp.qml",
+      "destination": "qml/components/dock/gokko-dock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "63739712af7ce31326f081c3e28692b6c0ee9c300f9d1582125d24afc8962b5c",
-      "size": 65820,
-      "source": "qml/gokko/apps/ClockApp.qml"
+      "sha256": "b6d1865a69c136648f78621bec60f1fdd0c565b41cc059cb3f963d52759c3b74",
+      "size": 1091,
+      "source": "qml/components/dock/gokko-dock/Main.qml"
     },
     {
-      "destination": "qml/gokko/assets/apple-logo-black.svg",
+      "destination": "qml/components/launcher/gokko-spotlight/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7f5fa66d02c85f8664be7bc10b3e04751d2dbea35e4494df50eac41e0f9cd1ff",
-      "size": 675,
-      "source": "qml/gokko/assets/apple-logo-black.svg"
+      "sha256": "ca357a5a86d55b481613c757ad612ad56cb5ded06395e7235b9397cc3ac2839d",
+      "size": 1200,
+      "source": "qml/components/launcher/gokko-spotlight/Main.qml"
     },
     {
-      "destination": "qml/gokko/assets/apple-logo-white.svg",
+      "destination": "qml/components/launcher/gokko-spotlight/Preview.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "347bb2985675dafb25e95730503539ba843140fc6ca75004eddb5abbd389cc55",
-      "size": 675,
-      "source": "qml/gokko/assets/apple-logo-white.svg"
+      "sha256": "2c4eebe4c8cceecc66ceba9c565614a54ef1886163b36c1a7c1f11b690598444",
+      "size": 717,
+      "source": "qml/components/launcher/gokko-spotlight/Preview.qml"
     },
     {
-      "destination": "qml/gokko/assets/credits/vsoultann.png",
+      "destination": "qml/components/lockscreen/gokko-lock/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "2bf85eb42b8bf603af9b56af4c6d81937f7273d6acbba5411e824adbf9bca552",
-      "size": 54057,
-      "source": "qml/gokko/assets/credits/vsoultann.png"
+      "sha256": "b7da73699658ed145c5ac976c99a11a736e78631c034e888d0d3ceed8795d07d",
+      "size": 4833,
+      "source": "qml/components/lockscreen/gokko-lock/Main.qml"
     },
     {
-      "destination": "qml/gokko/assets/folder.svg",
+      "destination": "qml/components/osd/gokko-osd/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cb015a281fcb60505f1c1d7b0d2cbd8e8d698dd2c6c21f23088252643dc58932",
-      "size": 665,
-      "source": "qml/gokko/assets/folder.svg"
+      "sha256": "40284f023a7e5b2a9a60f4ae23869f82ba141ca9e8ca66708edbe2a2f1feb398",
+      "size": 1220,
+      "source": "qml/components/osd/gokko-osd/Main.qml"
     },
     {
-      "destination": "qml/gokko/assets/fonts/OpenRunde-Regular.otf",
+      "destination": "qml/components/overview/gokko-switcher/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8398c8adfc2b41a21cd1c0e00dbbd81c2ce3877cc5c9843bebd3e0b7b43cfbcc",
-      "size": 312956,
-      "source": "qml/gokko/assets/fonts/OpenRunde-Regular.otf"
+      "sha256": "285c0e33ac6e486c75bbbb240b4aaeaddf88883accc8fb0e8a002805b3f07ae8",
+      "size": 1068,
+      "source": "qml/components/overview/gokko-switcher/Main.qml"
     },
     {
-      "destination": "qml/gokko/assets/fonts/OpenRunde-Semibold.otf",
+      "destination": "qml/components/sidebar/gokko-control-center/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "39d6c706cfbb9cad2a7ea2bfdbe12c4384185d8625a21208a39cbdfe1ea1790c",
-      "size": 315896,
-      "source": "qml/gokko/assets/fonts/OpenRunde-Semibold.otf"
+      "sha256": "0bd3c21e3d4b5638d977ac91656ccaa90a8ad229f84a578d47201f4be2427ae4",
+      "size": 1384,
+      "source": "qml/components/sidebar/gokko-control-center/Main.qml"
     },
     {
-      "destination": "qml/gokko/assets/idle-music-note.png",
+      "destination": "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "30270ddde51d71d9df5053eb0683d6a29f198b3f5f0c6c6d9350ddb9b1733391",
-      "size": 191082,
-      "source": "qml/gokko/assets/idle-music-note.png"
-    },
-    {
-      "destination": "qml/gokko/assets/macshell-logo.png",
-      "install": true,
-      "mode": "0644",
-      "sha256": "25b92b21e537282cad539266aee0515176374d112a55349e777a4d047feb9f53",
-      "size": 215746,
-      "source": "qml/gokko/assets/macshell-logo.png"
-    },
-    {
-      "destination": "qml/gokko/assets/music-app.svg",
-      "install": true,
-      "mode": "0644",
-      "sha256": "dc8f1e4942cf4d3adb155b2dcd9c9a600448cd629d961cef26d96462b0e118fd",
-      "size": 5449,
-      "source": "qml/gokko/assets/music-app.svg"
-    },
-    {
-      "destination": "qml/gokko/assets/music-note.svg",
-      "install": true,
-      "mode": "0644",
-      "sha256": "14d6cdfdaa6ddbfdb85326973b1a8748d561232adc0db7aa4cbae965258f9217",
-      "size": 4040,
-      "source": "qml/gokko/assets/music-note.svg"
-    },
-    {
-      "destination": "qml/gokko/assets/nixos-logo-black.svg",
-      "install": true,
-      "mode": "0644",
-      "sha256": "2ef4b843bfc96423c99360fac06f4e75b25822f89c5f0bc6bf06368a3a574343",
-      "size": 778,
-      "source": "qml/gokko/assets/nixos-logo-black.svg"
-    },
-    {
-      "destination": "qml/gokko/assets/nixos-logo-white.svg",
-      "install": true,
-      "mode": "0644",
-      "sha256": "54fe9c3d2b7b7b82e762cd481d2ff8e3c9192a047785b5bde68881506c14834d",
-      "size": 778,
-      "source": "qml/gokko/assets/nixos-logo-white.svg"
-    },
-    {
-      "destination": "qml/gokko/bar/BarBackground.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "b837c1d6492028cccec2c3cf2f65aa3e6f48042e8934c3b6dfc19310557c7309",
-      "size": 2207,
-      "source": "qml/gokko/bar/BarBackground.qml"
-    },
-    {
-      "destination": "qml/gokko/bar/BarSurface.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "5aaee6af3bc65d348e4d932aa1f071623c4cf6da7196a6fde1a003d2bb32fd0b",
-      "size": 218309,
-      "source": "qml/gokko/bar/BarSurface.qml"
-    },
-    {
-      "destination": "qml/gokko/bar/BarView.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "bcfeb3c4bce215a30557147e95e596f92afa7ff4ba63da0aeba98f9b2a62edc3",
-      "size": 1233,
-      "source": "qml/gokko/bar/BarView.qml"
-    },
-    {
-      "destination": "qml/gokko/bar/NotificationLink.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "e350a374f01fb9b8f46cc051214a86976694950eef5ef8fc75f2dba31f934b81",
-      "size": 716,
-      "source": "qml/gokko/bar/NotificationLink.qml"
-    },
-    {
-      "destination": "qml/gokko/bar/ScreenshotOverlay.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "15d55814fc11bbff3bc2ad5078013114fd7b7711f493e35fc22224c1e9e74882",
-      "size": 9574,
-      "source": "qml/gokko/bar/ScreenshotOverlay.qml"
-    },
-    {
-      "destination": "qml/gokko/bar/WallpaperPicker.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "083114e093a338e35ff0a0e9a1a62f583363c5f0b058cbfe58424d928a0d45af",
-      "size": 25622,
-      "source": "qml/gokko/bar/WallpaperPicker.qml"
-    },
-    {
-      "destination": "qml/gokko/bar/WindowSwitcher.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "2e1386ba11ad5c4bf6805c63263334166bd75d039485948bd16ddc6ff7e0e560",
-      "size": 11639,
-      "source": "qml/gokko/bar/WindowSwitcher.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/AudioRow.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "07a287f183089b82805a06260f138f7dd99d72b64ff0f00a920ef412be9d3ab9",
-      "size": 2381,
-      "source": "qml/gokko/controls/AudioRow.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/Backdrop.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "a801536db4115b76d92037a877532a6ece0a3094e5625229a0a25989a599dcd9",
-      "size": 11459,
-      "source": "qml/gokko/controls/Backdrop.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/CCBtn.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "2cfdda56e25a75a03b33fdf5fa1ce171085336804e5ba51e25267d78092db435",
-      "size": 4170,
-      "source": "qml/gokko/controls/CCBtn.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/CCPill.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "bdfc39cdfd57ec5328d0201232b365271b271926580c5480134da32b2d4f2384",
-      "size": 1644,
-      "source": "qml/gokko/controls/CCPill.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/CCSlider.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "fe4bf49e06e28171c5180e4648e646900ddab1c830f9f45f504a2b7611e3fd17",
-      "size": 7521,
-      "source": "qml/gokko/controls/CCSlider.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/CCTile.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "4958da2d5a085cc4af7b95cf9e53463be93ece5d6cd21b4937d2f02f41487e45",
-      "size": 2517,
-      "source": "qml/gokko/controls/CCTile.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/ContourGlow.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "36c5bbc12b0f264cb8941d9b031e90390f5396d0fdc6995d4b2413663cd851d1",
-      "size": 1306,
-      "source": "qml/gokko/controls/ContourGlow.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/CornerBorder.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "96e72bb7924adc41619cd86656f7b00c16016b3904db0d269c34c26f67fef842",
-      "size": 524,
-      "source": "qml/gokko/controls/CornerBorder.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/Desktop.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "b4bf35a26aeef4305645587764bec9be67a4490e96e365f8773adf2f170654f7",
-      "size": 23073,
-      "source": "qml/gokko/controls/Desktop.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/Dissolve.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "0e2a84d7076965e4955eda719ae7ed7ef2e8f552b877a5b4bcd700568771c163",
-      "size": 1619,
-      "source": "qml/gokko/controls/Dissolve.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/GGlass.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "5838abe40e8f2f86ea5e940226f99f4fa42d902fff6226c5eb917fbb1235a448",
-      "size": 3993,
-      "source": "qml/gokko/controls/GGlass.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/GlassCtx.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "05e4fc2059052f0f998f43aa51467c86f77df24a135b46bba1644dcfb3347a17",
-      "size": 1998,
-      "source": "qml/gokko/controls/GlassCtx.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/GlassSegmented.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "86a5a72c12f92841ead9a7c826368a3f7ea5212cf962c60586ef9ce7ae6c3fc9",
-      "size": 13465,
-      "source": "qml/gokko/controls/GlassSegmented.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/GlassSlab.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "e39b234c58570d382b9587166398cd2da7628ae9958bb4652680c4bfd330e9a5",
-      "size": 5023,
-      "source": "qml/gokko/controls/GlassSlab.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/GlassSlider.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "6a6a0fbadb9569541e2191749d7602c24219f7a2b5efb065a1e956232d36495d",
-      "size": 9406,
-      "source": "qml/gokko/controls/GlassSlider.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/GlassSwitch.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "8f4e02054491c778ab7b49ba5b3e38bbdc7fc66eea096c58e997d2a658d38bf4",
-      "size": 10506,
-      "source": "qml/gokko/controls/GlassSwitch.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/Glyph.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "df8a65c3bf8d70db43e3af196722c1dd3bb878edc85b547443c0e844839ed65e",
-      "size": 17507,
-      "source": "qml/gokko/controls/Glyph.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/LGlass.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "174f038a52c8bcedebde298704cd4601c7b7a029f002324a2de28943b35896c7",
-      "size": 6595,
-      "source": "qml/gokko/controls/LGlass.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/LiveWall.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "0e2347b05753f60e4f248f04fe2f981b376ef529de902b4df010508bd5df0de5",
-      "size": 2003,
-      "source": "qml/gokko/controls/LiveWall.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/MarqueeText.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "5a56fa683cfc89fc14a7f23483c3be2161f5c6a980e4a4c66fad98099150d958",
-      "size": 3237,
-      "source": "qml/gokko/controls/MarqueeText.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/MenuBorder.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "5ef85d42a7c9f34d17b16cee0a340c27fdbab7dbd2e7019e19ea497d1e77fb4c",
-      "size": 1544,
-      "source": "qml/gokko/controls/MenuBorder.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/MorphText.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "fed824c3b43888c1d9c03cdbc4ed58a6f81f163dbb7ead8597956f6407ec5c25",
-      "size": 7251,
-      "source": "qml/gokko/controls/MorphText.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/NotifBody.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "32c1268a1a85b092166430f1eed2ec0b751bfb819f34ac67a9920b30d4eb2a93",
-      "size": 4906,
-      "source": "qml/gokko/controls/NotifBody.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/OutputSnapshot.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "5e099ba2556eae4cb0a542fbb38aa345519c535527d264f212bf7cbdf8e0c399",
-      "size": 1920,
-      "source": "qml/gokko/controls/OutputSnapshot.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/PSwitch.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "872933954820951ea5f9b515111cd2b665e5544cf592575c1abf6938678fa435",
-      "size": 971,
-      "source": "qml/gokko/controls/PSwitch.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/PopGlassCtx.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "a0c914133bfb4a64dd6f7540d7a99b9e805ad580ebfca369ed796ab8fe1336b1",
-      "size": 2320,
-      "source": "qml/gokko/controls/PopGlassCtx.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SButton.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "fb87bf952fd7fa4d91aadaa8ecab93cecb11bba7b9016bb3859c69fc100b2800",
-      "size": 1423,
-      "source": "qml/gokko/controls/SButton.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SCard.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "fc7024762b8800b8def31218ded0494035aa6f1d20f6c671ca9dc422eb9753e7",
-      "size": 802,
-      "source": "qml/gokko/controls/SCard.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SGlyph.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "93c490872311039a80a038c03cfd7c9d6330c416e091f3cb12e67f9423f477ef",
-      "size": 5597,
-      "source": "qml/gokko/controls/SGlyph.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SLabel.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "87870e8c62cd4ca5e05be1b872d7ee9955ce6a7ae4daba014dea2eb08fb4d64c",
-      "size": 765,
-      "source": "qml/gokko/controls/SLabel.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SPopUp.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "008cbb7e4ceb939b8fa5aca38422f8ed85e267c12f0679d28236757c2f0b4321",
-      "size": 5709,
-      "source": "qml/gokko/controls/SPopUp.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SRow.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "5b28e67ee8564b4d7c6fcca15fde8a7e99821840131dd4a2ae66c32e566ee3fa",
-      "size": 2075,
-      "source": "qml/gokko/controls/SRow.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SSegmented.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "2e10fa4b3a7bbfe3dd4083eec615a20b7a18366a31d47a09618f089301e5d442",
-      "size": 990,
-      "source": "qml/gokko/controls/SSegmented.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SSlider.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "fe8243fcc9d6f7ad4e2ccaf22e8d88e388db5d9da102ee9469b9cbe4cdcde03a",
-      "size": 1049,
-      "source": "qml/gokko/controls/SSlider.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SSwitch.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "bcb04d871dd398505fcaca89ad6f9c0980597535f4fabb4c1318b351c126c967",
-      "size": 1017,
-      "source": "qml/gokko/controls/SSwitch.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/ScreenGeom.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "0db5dfbe79752427e02a0a1da1480ddaacdf421340191a4e830fee838ba7eca5",
-      "size": 2024,
-      "source": "qml/gokko/controls/ScreenGeom.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/SearchPalette.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "6502c3770acebfd52a48b8bb8c8e11b5528958d734f4c773bdbac16be94403d2",
-      "size": 1394,
-      "source": "qml/gokko/controls/SearchPalette.qml"
-    },
-    {
-      "destination": "qml/gokko/controls/Wheel.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "e815cac4cd3565855d83d0194986a80d916aa1971cff50ec5201608ff171d1e4",
-      "size": 1786,
-      "source": "qml/gokko/controls/Wheel.qml"
-    },
-    {
-      "destination": "qml/gokko/dock/DockSurface.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "16dd22fc97e3792d4da0592ba63841b2fe9879d720c8aa34a1a151f4a7e20e6c",
-      "size": 63160,
-      "source": "qml/gokko/dock/DockSurface.qml"
-    },
-    {
-      "destination": "qml/gokko/launcher/SpotlightWindow.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "f167957275354e7eb3554e0c5dfb64fe5edf0cef62f96e1689aca97334fd4edc",
-      "size": 72440,
-      "source": "qml/gokko/launcher/SpotlightWindow.qml"
-    },
-    {
-      "destination": "qml/gokko/lib/EmojiData.js",
-      "install": true,
-      "mode": "0644",
-      "sha256": "756d20c194929668ba505129a4d502567045572c3786e4d3bf59318726738fc1",
-      "size": 70904,
-      "source": "qml/gokko/lib/EmojiData.js"
-    },
-    {
-      "destination": "qml/gokko/lib/Fonts.js",
-      "install": true,
-      "mode": "0644",
-      "sha256": "51a7ae8e1cd5c522b6014bc1a4bb57416f8fe1e2d969e5405512710fe165eb6b",
-      "size": 466,
-      "source": "qml/gokko/lib/Fonts.js"
-    },
-    {
-      "destination": "qml/gokko/lib/I18n.js",
-      "install": true,
-      "mode": "0644",
-      "sha256": "fb7970352e287179669c9e651f545ee5aea5a4d938da8537d3a6741462a2ca35",
-      "size": 1053,
-      "source": "qml/gokko/lib/I18n.js"
-    },
-    {
-      "destination": "qml/gokko/lib/lang/ru.js",
-      "install": true,
-      "mode": "0644",
-      "sha256": "fd98c757a468b8e6503f111725652c1374e79db79294968223290c9fee7adf12",
-      "size": 46595,
-      "source": "qml/gokko/lib/lang/ru.js"
-    },
-    {
-      "destination": "qml/gokko/models/BarModel.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "6a332c3d71a2b6d29cec8db2509c757bdff5cd60d755e51c5969b777a8c9333d",
-      "size": 159673,
-      "source": "qml/gokko/models/BarModel.qml"
-    },
-    {
-      "destination": "qml/gokko/models/DockModel.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "555cc00d169119d6b4c2e13a22db88339a89411c2fd9ee82f82e2603945431d4",
-      "size": 59324,
-      "source": "qml/gokko/models/DockModel.qml"
-    },
-    {
-      "destination": "qml/gokko/models/LauncherModel.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "d30129a97a6733ad49b4825d18bbf2b2532e8b77340cf00c5fef33492856bdc3",
-      "size": 33310,
-      "source": "qml/gokko/models/LauncherModel.qml"
+      "sha256": "54142b7bb1148f47d2c99ff3fe6440d9633f7fda6f471a7eb88f93149f4646d2",
+      "size": 1067,
+      "source": "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml"
     },
     {
       "destination": "qml/gokko/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "ade856e124fadd235ee0bed29dc114797cf7a1a47b79f0a5a3f5973e50bbc9a2",
-      "size": 3688,
+      "sha256": "06114a1ed672d4509efd3f6f64158bc7da53675bb91c87d14c80dec8908b229f",
+      "size": 89,
       "source": "qml/gokko/qmldir"
-    },
-    {
-      "destination": "qml/gokko/runtime/Appearance.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "c910e8b8dfddae5c69f7a102d434edd9d7c0f438988748b948f4c8d9427ff279",
-      "size": 2742,
-      "source": "qml/gokko/runtime/Appearance.qml"
-    },
-    {
-      "destination": "qml/gokko/runtime/Applications.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "11ab0bd6d48f9b97c99dc8245ea25ce4fe603786adfd4f49cbbaeaf2bd421705",
-      "size": 1500,
-      "source": "qml/gokko/runtime/Applications.qml"
-    },
-    {
-      "destination": "qml/gokko/runtime/GlassShader.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "0186f99ade7f73fab388b2523610a0ded641245e608727d191e04d7982c08f69",
-      "size": 1598,
-      "source": "qml/gokko/runtime/GlassShader.qml"
-    },
-    {
-      "destination": "qml/gokko/runtime/Preferences.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "862956196df13d102ba25b05ea1616f2924d9adc7e75749f37fe6d775a6ae7c5",
-      "size": 2565,
-      "source": "qml/gokko/runtime/Preferences.qml"
     },
     {
       "destination": "qml/gokko/runtime/Runtime.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "964c6cf04c2b6f14397c88d59da8332770a650372b5ba2bd9ffed6e8be24172e",
-      "size": 17271,
+      "sha256": "f49f58ad5412d5a5e861811be943e430ee538a1d622f05d57cf7effa1cd54a38",
+      "size": 23007,
       "source": "qml/gokko/runtime/Runtime.qml"
     },
     {
-      "destination": "qml/gokko/runtime/WmBridge.qml",
+      "destination": "qml/gokko/widgets/FaceHost.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9e382cd38a5421bcd41c42361ba5caa240b2edbfdfa1c4ffa2ad2ed51d72f225",
-      "size": 7549,
-      "source": "qml/gokko/runtime/WmBridge.qml"
+      "sha256": "b2cdf4bd5e787d52d103f85fbc32311035f52086a29d82a9e8b7d4c4ae95c445",
+      "size": 5833,
+      "source": "qml/gokko/widgets/FaceHost.qml"
     },
     {
-      "destination": "qml/gokko/settings/SettingsWindow.qml",
+      "destination": "qml/maclock/ClockGlyph.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "bb157c935d333a214b4b065b5498b63584dc6c229fa34517feeb6b0fdb3eecfb",
-      "size": 57963,
-      "source": "qml/gokko/settings/SettingsWindow.qml"
+      "sha256": "c6d5aee900e241a088f94447a8db850d29999548d09f637a31186bcc6655ffad",
+      "size": 3109,
+      "source": "qml/maclock/ClockGlyph.qml"
     },
     {
-      "destination": "qml/gokko/settings/pages/AboutPage.qml",
+      "destination": "qml/maclock/ContourGlow.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e01e9e6f61977e25eec24eaf96d3511e0a2d2e2c58265872f4584870a40d6e84",
-      "size": 3896,
-      "source": "qml/gokko/settings/pages/AboutPage.qml"
+      "sha256": "cee641011698c21d089d9937457d3e03c2dc698af7b73d586bde624d214c9e87",
+      "size": 1079,
+      "source": "qml/maclock/ContourGlow.qml"
     },
     {
-      "destination": "qml/gokko/settings/pages/AppearancePage.qml",
+      "destination": "qml/maclock/Glass.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "70a81074679df3953047a5e1f3b93293cca3f19ef2959bcd79139c8ed2d6d5d0",
-      "size": 6144,
-      "source": "qml/gokko/settings/pages/AppearancePage.qml"
+      "sha256": "ab3df4cb73b2acea141abef259309c59b45c529bc3b2749961c8eb869373671a",
+      "size": 2750,
+      "source": "qml/maclock/Glass.qml"
     },
     {
-      "destination": "qml/gokko/settings/pages/AppsPage.qml",
+      "destination": "qml/maclock/Glyph.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f43c6e1120f02c739bd400c5cc004d27c8556daddbb96f5fa8334ffd021b5f67",
-      "size": 2670,
-      "source": "qml/gokko/settings/pages/AppsPage.qml"
+      "sha256": "e12373fe51ccef66380673fbf6145df8d1275caa925adffeea0f1efec880cfc7",
+      "size": 14979,
+      "source": "qml/maclock/Glyph.qml"
     },
     {
-      "destination": "qml/gokko/settings/pages/BatteryPage.qml",
+      "destination": "qml/maclock/I18n.js",
       "install": true,
       "mode": "0644",
-      "sha256": "f0c2ebdd4d4ac60fb0fd2e8a7c6653126887dcfee554eb2644ca7cbf375306a7",
-      "size": 5105,
-      "source": "qml/gokko/settings/pages/BatteryPage.qml"
+      "sha256": "86caa100d7a4b6e0680a733aa20eb582465437d75552af58719c9c1a4874419b",
+      "size": 1289,
+      "source": "qml/maclock/I18n.js"
     },
     {
-      "destination": "qml/gokko/settings/pages/BehaviorPage.qml",
+      "destination": "qml/maclock/LockScreen.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "7c68e247ad221ab1c49eb5eea536d9f33cd86c8c014bd7b137a04dc8364be274",
-      "size": 5786,
-      "source": "qml/gokko/settings/pages/BehaviorPage.qml"
+      "sha256": "8fddf897de90a75e83125e4c8c27ff4b90d05d3768d0073e5fd4d1eb4159a5dc",
+      "size": 95539,
+      "source": "qml/maclock/LockScreen.qml"
     },
     {
-      "destination": "qml/gokko/settings/pages/BtPage.qml",
+      "destination": "qml/maclock/MorphGlyph.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d4310cc24abb9de2d597c4cf0b8f5d083bb2ecaffffa575e18793716178d4d20",
-      "size": 7657,
-      "source": "qml/gokko/settings/pages/BtPage.qml"
+      "sha256": "e77b8eca1525ef4887c77a5bb29ba18d306cf46d2492d49555147189eec8cde0",
+      "size": 1984,
+      "source": "qml/maclock/MorphGlyph.qml"
     },
     {
-      "destination": "qml/gokko/settings/pages/CCPage.qml",
+      "destination": "qml/maclock/MorphText.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "4926278267547aeb1ef6c41a538626aa845791ccd1550210d638be65276be831",
-      "size": 1878,
-      "source": "qml/gokko/settings/pages/CCPage.qml"
+      "sha256": "97acb9c29bec3dec066c1ded186e18827337436b8c32826b07beb3624fa8f096",
+      "size": 7158,
+      "source": "qml/maclock/MorphText.qml"
     },
     {
-      "destination": "qml/gokko/settings/pages/DesktopDockPage.qml",
+      "destination": "qml/maclock/burn.frag",
       "install": true,
       "mode": "0644",
-      "sha256": "289a164773a2aac55e7956f3210b889cf4dbd7e8b86a922a1b35f1f2f7069bfc",
-      "size": 2405,
-      "source": "qml/gokko/settings/pages/DesktopDockPage.qml"
+      "sha256": "cb398e32c09db79e52e1bd7c08a140762f5b17f5f8b859b79272de0dbab08fe2",
+      "size": 2146,
+      "source": "qml/maclock/burn.frag"
     },
     {
-      "destination": "qml/gokko/settings/pages/DisplaysPage.qml",
+      "destination": "qml/maclock/burn.frag.qsb",
       "install": true,
       "mode": "0644",
-      "sha256": "c41b8f0757f2cb6b63e11583dc1009313a2499fa0ea93fe7668ef45e1dcada75",
-      "size": 10527,
-      "source": "qml/gokko/settings/pages/DisplaysPage.qml"
+      "sha256": "f7057c1e8af670f60070a7b2635d06c84276cf69c13c7d7f9470949833b20a69",
+      "size": 4206,
+      "source": "qml/maclock/burn.frag.qsb"
     },
     {
-      "destination": "qml/gokko/settings/pages/DockPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "9cb5e066202e048e225d585d3fbe9e2e959f3cccd5c9627e55d95785551f80e7",
-      "size": 8774,
-      "source": "qml/gokko/settings/pages/DockPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/FocusPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "2e177fc5e5f0e7c45e819bd270369dccf607cf2fd7ef3773aa1986c9f1c3f77d",
-      "size": 1745,
-      "source": "qml/gokko/settings/pages/FocusPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/GeneralPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "b7f1a4c0f1c1233fd4a1a70a44f62ae28ea823ebd81f8b8c7b89021e5891c4d1",
-      "size": 2857,
-      "source": "qml/gokko/settings/pages/GeneralPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/LauncherPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "046e04a4138aad35fa6ccff6fdb3c439f060a2ea778948888892f05afcd8b684",
-      "size": 1635,
-      "source": "qml/gokko/settings/pages/LauncherPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/MenuBarPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "72817757fe7edd798d0242243e03911f539be1340a0055f764666d4e47eae211",
-      "size": 23778,
-      "source": "qml/gokko/settings/pages/MenuBarPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/NetworkPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "bfc7d6e68d3a533640d073e4e87856a8039c9a1fc7c194c1ffd204787511af9f",
-      "size": 3133,
-      "source": "qml/gokko/settings/pages/NetworkPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/NotifPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "bd2a4b9fdc9c856e9dccd022b15bea4342081095c5c2326ebd59f89d3df960c8",
-      "size": 2850,
-      "source": "qml/gokko/settings/pages/NotifPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/SoundPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "9bd6598debac2314a3fb198f569053b131ee9e841a0a7774e64e410f0a63b300",
-      "size": 5067,
-      "source": "qml/gokko/settings/pages/SoundPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/UsersPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "821ccb66aa053f1f015d1fe5177658b802d1e708675c7360af5a9d065aabbc52",
-      "size": 4424,
-      "source": "qml/gokko/settings/pages/UsersPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/WallpaperPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "0c0a1758090b7b907547148a481a9b8d107938cd556690aca92de4dfd0ae3aee",
-      "size": 1512,
-      "source": "qml/gokko/settings/pages/WallpaperPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/WidgetsPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "8bd8a9a42a3a29024413faa8ab3688fcfee74a320ea815ba1a21b1b896dc2b91",
-      "size": 14937,
-      "source": "qml/gokko/settings/pages/WidgetsPage.qml"
-    },
-    {
-      "destination": "qml/gokko/settings/pages/WifiPage.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "159aa6ccc95e4a082221faeff22f513569ebc7b5e315cd4208e7acc72e7f1e9a",
-      "size": 10695,
-      "source": "qml/gokko/settings/pages/WifiPage.qml"
-    },
-    {
-      "destination": "qml/gokko/shaders/contourglow.frag",
+      "destination": "qml/maclock/contourglow.frag",
       "install": true,
       "mode": "0644",
       "sha256": "4677f7224000a835d0251e491fd8790048de51878bddb0c8d635c7b8b679e579",
       "size": 1757,
-      "source": "qml/gokko/shaders/contourglow.frag"
+      "source": "qml/maclock/contourglow.frag"
     },
     {
-      "destination": "qml/gokko/shaders/contourglow.frag.qsb",
+      "destination": "qml/maclock/contourglow.frag.qsb",
       "install": true,
       "mode": "0644",
       "sha256": "5fd314b9c433fd7890e810129d9d07cd0b9146bb7464cc26122393a44f06f5f8",
       "size": 2847,
-      "source": "qml/gokko/shaders/contourglow.frag.qsb"
+      "source": "qml/maclock/contourglow.frag.qsb"
     },
     {
-      "destination": "qml/gokko/shaders/dockglass.frag",
+      "destination": "qml/maclock/fade.frag",
       "install": true,
       "mode": "0644",
-      "sha256": "f1ebcf553c2dfb007050799f6c44d74556c2b49e4aac661c77f39b94ded0a631",
-      "size": 9186,
-      "source": "qml/gokko/shaders/dockglass.frag"
+      "sha256": "c613824a8e60f06b7e1361b8e4ddf56b05cd2e8bf6ec8469f3a9481e46e97ed5",
+      "size": 746,
+      "source": "qml/maclock/fade.frag"
     },
     {
-      "destination": "qml/gokko/shaders/dockglass.frag.qsb",
+      "destination": "qml/maclock/fade.frag.qsb",
       "install": true,
       "mode": "0644",
-      "sha256": "6d253bea1eea5c21479786bd21eb6c1459b5f0ad0d30bf2e6d3fbae9b59f2477",
-      "size": 11516,
-      "source": "qml/gokko/shaders/dockglass.frag.qsb"
+      "sha256": "4750978bad3058392990b3caff9498b54e03d8d72a7ebeb3c476e6294890601a",
+      "size": 1513,
+      "source": "qml/maclock/fade.frag.qsb"
     },
     {
-      "destination": "qml/gokko/shaders/dust.frag",
+      "destination": "qml/maclock/fonts/OpenRunde-Regular.otf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8398c8adfc2b41a21cd1c0e00dbbd81c2ce3877cc5c9843bebd3e0b7b43cfbcc",
+      "size": 312956,
+      "source": "qml/maclock/fonts/OpenRunde-Regular.otf"
+    },
+    {
+      "destination": "qml/maclock/fonts/OpenRunde-Semibold.otf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "39d6c706cfbb9cad2a7ea2bfdbe12c4384185d8625a21208a39cbdfe1ea1790c",
+      "size": 315896,
+      "source": "qml/maclock/fonts/OpenRunde-Semibold.otf"
+    },
+    {
+      "destination": "qml/maclock/glasstext.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2f4feef2797fefaef9eae8cf6822ceb060257d6f8f13a26b55a76e0e26fa9dd8",
+      "size": 4782,
+      "source": "qml/maclock/glasstext.frag"
+    },
+    {
+      "destination": "qml/maclock/glasstext.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e58211227bf1a395a687169b6cdb8f05ae54332de891150a5614c1e3dbdf660e",
+      "size": 6204,
+      "source": "qml/maclock/glasstext.frag.qsb"
+    },
+    {
+      "destination": "qml/maclock/liquidglass.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2d271780c560d4eab742b4906f503d524d2a00c7f4f2570d0c1e2b96a7888f35",
+      "size": 8333,
+      "source": "qml/maclock/liquidglass.frag"
+    },
+    {
+      "destination": "qml/maclock/liquidglass.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d0b03039be856592b1bcbc54f1ff694e2dbb1ea91187e5aadcb4a67f401f6155",
+      "size": 11450,
+      "source": "qml/maclock/liquidglass.frag.qsb"
+    },
+    {
+      "destination": "qml/maclock/ripple.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cd0121c3c770a3494538270d1ad485eabfc3d8c5dbc4a98c08c145ccbf912fe6",
+      "size": 1559,
+      "source": "qml/maclock/ripple.frag"
+    },
+    {
+      "destination": "qml/macshell/AboutApp.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5eb8117d613c9b5783d02f874e89c9ab5d3819b2d568f135070e7988324acbd1",
+      "size": 17816,
+      "source": "qml/macshell/AboutApp.qml"
+    },
+    {
+      "destination": "qml/macshell/CCHaloLayer.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "785a9ea40f726913bdb1f359aeda8a62afbcd0ccf5b101c7039b5328f020d6a7",
+      "size": 5056,
+      "source": "qml/macshell/CCHaloLayer.qml"
+    },
+    {
+      "destination": "qml/macshell/CalendarWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0f59d52b7d1866b40c30f6c0d2767f42ada9c7efd1dfa5aaa904022f4753b89e",
+      "size": 19101,
+      "source": "qml/macshell/CalendarWidget.qml"
+    },
+    {
+      "destination": "qml/macshell/CaptureGate.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dd809f02e70f5b1920747a153674a9c5e192f6ee249f69d0977c288ed790965b",
+      "size": 1493,
+      "source": "qml/macshell/CaptureGate.js"
+    },
+    {
+      "destination": "qml/macshell/CardWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c5d341a220a8b936788ce67e3bb5cbdfe924368278c7340730f9d8350ccc68bc",
+      "size": 12015,
+      "source": "qml/macshell/CardWidget.qml"
+    },
+    {
+      "destination": "qml/macshell/ClockApp.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c6295e069bae680f9d2e020b46848ace3580dc95f8baa0c3642e4ebda2ed5aad",
+      "size": 64260,
+      "source": "qml/macshell/ClockApp.qml"
+    },
+    {
+      "destination": "qml/macshell/ClockGlyph.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c6d5aee900e241a088f94447a8db850d29999548d09f637a31186bcc6655ffad",
+      "size": 3109,
+      "source": "qml/macshell/ClockGlyph.qml"
+    },
+    {
+      "destination": "qml/macshell/ClockWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "46a5053030d0221b06c698033d42c8009b1c12f277ad0e562b95465c77e9fe17",
+      "size": 15950,
+      "source": "qml/macshell/ClockWidget.qml"
+    },
+    {
+      "destination": "qml/macshell/CornerBorder.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9dea2f400dbc1700cfad57eeb93af84b34c843b05cbd7c4b0189f3d3882728fd",
+      "size": 3239,
+      "source": "qml/macshell/CornerBorder.qml"
+    },
+    {
+      "destination": "qml/macshell/Desktop.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "32a039936e792a2324f0f875b07cf339e549bf8ffb0f2df66f1a8835ca17a1eb",
+      "size": 105231,
+      "source": "qml/macshell/Desktop.qml"
+    },
+    {
+      "destination": "qml/macshell/DesktopIcon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74b64ba0ba7fed1f661963a7015741cc472e363ac32678c656851c8926010b9f",
+      "size": 3595,
+      "source": "qml/macshell/DesktopIcon.qml"
+    },
+    {
+      "destination": "qml/macshell/DesktopSheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8eb37d84fbfcdcd181e9d722790c2eecb54d94fcfdd5cc9c2b9842fc6bc96fbe",
+      "size": 4578,
+      "source": "qml/macshell/DesktopSheet.qml"
+    },
+    {
+      "destination": "qml/macshell/Dissolve.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1ba63950619e50df1bf710bcff87a37eb04cdb9b238bcb405742b6eb65447770",
+      "size": 1570,
+      "source": "qml/macshell/Dissolve.qml"
+    },
+    {
+      "destination": "qml/macshell/DockGlassPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1fe9c165ce30910e5810810e3cf19be9d18e3bed6f082000c981e72c3c2507da",
+      "size": 12339,
+      "source": "qml/macshell/DockGlassPanel.qml"
+    },
+    {
+      "destination": "qml/macshell/EdgeBlur.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2b92a4e68383060560b455efb3f2d14a0e017da0cf66a46e527ecdf2f9f8f418",
+      "size": 1578,
+      "source": "qml/macshell/EdgeBlur.qml"
+    },
+    {
+      "destination": "qml/macshell/EmojiData.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "756d20c194929668ba505129a4d502567045572c3786e4d3bf59318726738fc1",
+      "size": 70904,
+      "source": "qml/macshell/EmojiData.js"
+    },
+    {
+      "destination": "qml/macshell/ExtraWidgets.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "002eea8b25d37c6a84ce5a61bd7d3c9228e7736bae3cf7ea1eb145d41f72cc3d",
+      "size": 46688,
+      "source": "qml/macshell/ExtraWidgets.qml"
+    },
+    {
+      "destination": "qml/macshell/FeatherBlur.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a90258c0a3b02394e78ebda1ab535d39ab4b38b7e626841cf8c4b5b37c874deb",
+      "size": 6366,
+      "source": "qml/macshell/FeatherBlur.qml"
+    },
+    {
+      "destination": "qml/macshell/Fonts.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "51a7ae8e1cd5c522b6014bc1a4bb57416f8fe1e2d969e5405512710fe165eb6b",
+      "size": 466,
+      "source": "qml/macshell/Fonts.js"
+    },
+    {
+      "destination": "qml/macshell/GlassCapture.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d34a6b7c3d822fc6b9b75dab0bba1d186df0530612d407291ba459183de214f",
+      "size": 8555,
+      "source": "qml/macshell/GlassCapture.qml"
+    },
+    {
+      "destination": "qml/macshell/GlassSegmented.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a33a30f0de87d421cd033e93fd715c10d15f9edcfa69e203d5dff08d91f3a2a8",
+      "size": 13379,
+      "source": "qml/macshell/GlassSegmented.qml"
+    },
+    {
+      "destination": "qml/macshell/GlassShape.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "73d098b9b200ad6075a558c9a0b91734a78e284f922dcb2602121f7a6076e9a0",
+      "size": 3863,
+      "source": "qml/macshell/GlassShape.js"
+    },
+    {
+      "destination": "qml/macshell/GlassSlab.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "91365c979a7ae5c0d712f7161d198e32245ea99f1a579094d57a434449eb55ca",
+      "size": 4921,
+      "source": "qml/macshell/GlassSlab.qml"
+    },
+    {
+      "destination": "qml/macshell/GlassSlider.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4e414a0bcff5f8ea778de3acf5ee0657647f38b0c27828463b2c53eb0d3f6344",
+      "size": 9223,
+      "source": "qml/macshell/GlassSlider.qml"
+    },
+    {
+      "destination": "qml/macshell/GlassSwitch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fbfdf14c264ee30eb16f37f899eeaa40edaaa920b5302323090fe2370577d9ca",
+      "size": 10273,
+      "source": "qml/macshell/GlassSwitch.qml"
+    },
+    {
+      "destination": "qml/macshell/I18n.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "bbf7b31f981418a6826752d3a15f63179ddc3641705833949a9d8eb72494e046",
+      "size": 1096,
+      "source": "qml/macshell/I18n.js"
+    },
+    {
+      "destination": "qml/macshell/ImageWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "aeea6af41f8c5ad95dface4f5d1b76e28d9cc1b182384ffb47e6b2a345af5c5e",
+      "size": 3006,
+      "source": "qml/macshell/ImageWidget.qml"
+    },
+    {
+      "destination": "qml/macshell/LiquidKnob.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4f0706643b8afe970a32fddc2b3796d18155a9e5ca89c9b0053b8eeaea8de5c8",
+      "size": 4920,
+      "source": "qml/macshell/LiquidKnob.qml"
+    },
+    {
+      "destination": "qml/macshell/LiquidScrollBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "de4ad3a8d505dba5d58cd76f236e2af2852c26b65b607655800022938237ab3e",
+      "size": 4075,
+      "source": "qml/macshell/LiquidScrollBar.qml"
+    },
+    {
+      "destination": "qml/macshell/LiquidSlider.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4bd489e6e03deab610939c47d5b7a441776fd95ce6137987484c0074cfbb98a0",
+      "size": 3875,
+      "source": "qml/macshell/LiquidSlider.qml"
+    },
+    {
+      "destination": "qml/macshell/LiquidSwitch.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8ec89e8e5915ef0982bd58f1ebd9b89ed6f60281129f7e3c6675f14dc22fdb86",
+      "size": 4296,
+      "source": "qml/macshell/LiquidSwitch.qml"
+    },
+    {
+      "destination": "qml/macshell/LiveWall.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a10afb2fd44e58fa3ac51e01c73ae0a9e3c6c6f9ce7052ec63aef56f4d706887",
+      "size": 1965,
+      "source": "qml/macshell/LiveWall.qml"
+    },
+    {
+      "destination": "qml/macshell/MacBar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5d5cfd9026230e4cbf4a169f975ba1dedf03133c57b9358ce9783691768dc6c5",
+      "size": 650335,
+      "source": "qml/macshell/MacBar.qml"
+    },
+    {
+      "destination": "qml/macshell/MacDock.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7523ff036697fbb5999eba616f6ad9d2247b3ec1c6fc57eb0fdd48cf29bfe237",
+      "size": 373644,
+      "source": "qml/macshell/MacDock.qml"
+    },
+    {
+      "destination": "qml/macshell/MacWidgets.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "42e15fd89291a15cd4c45c321a5dee849444f77371dd24398a7b15bf4c1ac944",
+      "size": 47620,
+      "source": "qml/macshell/MacWidgets.qml"
+    },
+    {
+      "destination": "qml/macshell/MarqueeText.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7e48fc3d4ad74878a4a7fde71b9e2f1e1361b6756c6c4c027c9523910521095d",
+      "size": 3144,
+      "source": "qml/macshell/MarqueeText.qml"
+    },
+    {
+      "destination": "qml/macshell/MenuBorder.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d91fdd3487e358c8649f62f609202c6e6ad3259d6860f0c393454954dbf227ad",
+      "size": 1634,
+      "source": "qml/macshell/MenuBorder.qml"
+    },
+    {
+      "destination": "qml/macshell/MorphGlyph.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6a7c0fd34d5712fd65558beee481d722976068fec7c026ba215c1a57bddd02f4",
+      "size": 1985,
+      "source": "qml/macshell/MorphGlyph.qml"
+    },
+    {
+      "destination": "qml/macshell/MorphText.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "97acb9c29bec3dec066c1ded186e18827337436b8c32826b07beb3624fa8f096",
+      "size": 7158,
+      "source": "qml/macshell/MorphText.qml"
+    },
+    {
+      "destination": "qml/macshell/PictureSheet.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a218f790c2f5cb41f5e09829b28b1d2de17a0158a07d95664926fe36cde84755",
+      "size": 6235,
+      "source": "qml/macshell/PictureSheet.qml"
+    },
+    {
+      "destination": "qml/macshell/PlayerArt.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7550f300d043fb476b7b655dbffdfcd6c00a5c6a858276c1072f38375cc3121e",
+      "size": 6940,
+      "source": "qml/macshell/PlayerArt.qml"
+    },
+    {
+      "destination": "qml/macshell/PlayerBtn.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "663af0369292f6faa811418f4fe324a79aa22d875c778d4179fe1ecf57c87fa6",
+      "size": 3767,
+      "source": "qml/macshell/PlayerBtn.qml"
+    },
+    {
+      "destination": "qml/macshell/PlayerGlyph.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9072d438b29a5b4328de8820869059997a4eb350998dac2a875358fcc764ca00",
+      "size": 5179,
+      "source": "qml/macshell/PlayerGlyph.qml"
+    },
+    {
+      "destination": "qml/macshell/PlayerWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6974915424a65d79184363e252750aa2ea7cda89e05a16baa866d369424d838b",
+      "size": 35591,
+      "source": "qml/macshell/PlayerWidget.qml"
+    },
+    {
+      "destination": "qml/macshell/ResizeKnob.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6c7a766ad2fdaf1facfc7d49ea7bda82955a4ebed6a3992f5d79ab5d9026d044",
+      "size": 6578,
+      "source": "qml/macshell/ResizeKnob.qml"
+    },
+    {
+      "destination": "qml/macshell/SPopUp.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "29a7cb2354e9ca074840bac9cef195e819450ca2d69bcf9aa4f6e3cf07236971",
+      "size": 5365,
+      "source": "qml/macshell/SPopUp.qml"
+    },
+    {
+      "destination": "qml/macshell/SafeCapture.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2c73edc03df4323ecd71d2b0c715f905834b310b228be9291e1e5d24fb9f8e20",
+      "size": 10781,
+      "source": "qml/macshell/SafeCapture.qml"
+    },
+    {
+      "destination": "qml/macshell/Spring.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "10cb444d65ac6a51628e525d9287d656146aba479d52105bcb9eb707b10789ae",
+      "size": 3028,
+      "source": "qml/macshell/Spring.qml"
+    },
+    {
+      "destination": "qml/macshell/TLGlyph.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c9180fd8f207fff3de21bbfbf19c1f642dcd0707838d786f64f757e409048e7a",
+      "size": 1828,
+      "source": "qml/macshell/TLGlyph.qml"
+    },
+    {
+      "destination": "qml/macshell/VERSION",
+      "install": true,
+      "mode": "0644",
+      "sha256": "27ecff1fcdaf65ab46c1bb99c1072d6d134a0e8dd97dd95cfa88696b9ed453b2",
+      "size": 6,
+      "source": "qml/macshell/VERSION"
+    },
+    {
+      "destination": "qml/macshell/WGlyph.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f3c5df0b55f425ba36fa9293aec3ceeb032fb8742bd2823f73bf21ea9a1c8ba7",
+      "size": 16250,
+      "source": "qml/macshell/WGlyph.qml"
+    },
+    {
+      "destination": "qml/macshell/WeatherHourCol.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b89dc69d88b34560b72c18548857016cfe74e58e96eaac874837ff901a12f42e",
+      "size": 1038,
+      "source": "qml/macshell/WeatherHourCol.qml"
+    },
+    {
+      "destination": "qml/macshell/WeatherIcon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d291c095abca784c7a26147ca0053b3e10eb34baa510c15d4a683b8cc6478d7f",
+      "size": 5473,
+      "source": "qml/macshell/WeatherIcon.qml"
+    },
+    {
+      "destination": "qml/macshell/WeatherWidget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3cf767c8631fa22879248f00a41872f3f393c8f1aab3a31c58755e3cb97bb201",
+      "size": 20331,
+      "source": "qml/macshell/WeatherWidget.qml"
+    },
+    {
+      "destination": "qml/macshell/Wheel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2f832fc93600265c61bde55982326b976b4a7619565f4f2229dcee12b11fcce8",
+      "size": 1691,
+      "source": "qml/macshell/Wheel.qml"
+    },
+    {
+      "destination": "qml/macshell/WidgetVisual.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7d819e686470ba0ad1fec573a4ba4669bb2d09308931f09eeb0e524330bd14d8",
+      "size": 8803,
+      "source": "qml/macshell/WidgetVisual.qml"
+    },
+    {
+      "destination": "qml/macshell/apple-logo-black.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9144765c0de2149f165f6b2d7a520a689f5243c2526537d906d39ca4a4b2d142",
+      "size": 16131,
+      "source": "qml/macshell/apple-logo-black.svg"
+    },
+    {
+      "destination": "qml/macshell/apple-logo-white.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "109fe1cdd4be93f1543a33517c671aab2dd4c8fdbbab188c08e12ee7104a99f6",
+      "size": 16131,
+      "source": "qml/macshell/apple-logo-white.svg"
+    },
+    {
+      "destination": "qml/macshell/assets/about-info.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "1cdc824712160d0b6a7d29578d15d53c79f33a15e9441e38ab96f46d311b607c",
+      "size": 5145,
+      "source": "qml/macshell/assets/about-info.sh"
+    },
+    {
+      "destination": "qml/macshell/assets/apps-dock.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "671a090af1c223c71e50377d18d04eaf449ebd9a9a3db8177972a883b46d19a0",
+      "size": 995,
+      "source": "qml/macshell/assets/apps-dock.svg"
+    },
+    {
+      "destination": "qml/macshell/assets/brightness.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "03c8c407099621dd58cf4d0fca9af6c3547f6ca7edb731accfd68b9ff5f97514",
+      "size": 1991,
+      "source": "qml/macshell/assets/brightness.sh"
+    },
+    {
+      "destination": "qml/macshell/assets/credits/0-ss.jpg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cf4e03e99f180faef8fa3369a3fae40ae22e2bf7fdff46c93c4e0cdd99527e6b",
+      "size": 9180,
+      "source": "qml/macshell/assets/credits/0-ss.jpg"
+    },
+    {
+      "destination": "qml/macshell/assets/credits/vsoultann.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2bf85eb42b8bf603af9b56af4c6d81937f7273d6acbba5411e824adbf9bca552",
+      "size": 54057,
+      "source": "qml/macshell/assets/credits/vsoultann.png"
+    },
+    {
+      "destination": "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8398c8adfc2b41a21cd1c0e00dbbd81c2ce3877cc5c9843bebd3e0b7b43cfbcc",
+      "size": 312956,
+      "source": "qml/macshell/assets/fonts/OpenRunde-Regular.otf"
+    },
+    {
+      "destination": "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+      "install": true,
+      "mode": "0644",
+      "sha256": "39d6c706cfbb9cad2a7ea2bfdbe12c4384185d8625a21208a39cbdfe1ea1790c",
+      "size": 315896,
+      "source": "qml/macshell/assets/fonts/OpenRunde-Semibold.otf"
+    },
+    {
+      "destination": "qml/macshell/assets/idle-music-note.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "30270ddde51d71d9df5053eb0683d6a29f198b3f5f0c6c6d9350ddb9b1733391",
+      "size": 191082,
+      "source": "qml/macshell/assets/idle-music-note.png"
+    },
+    {
+      "destination": "qml/macshell/assets/macshell-logo.png",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a8a9ca69c42b0356276dccca6c207c15d9912b6e4c9ea2cecf270a7e9a7c9d04",
+      "size": 1602138,
+      "source": "qml/macshell/assets/macshell-logo.png"
+    },
+    {
+      "destination": "qml/macshell/assets/music-app.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "dc8f1e4942cf4d3adb155b2dcd9c9a600448cd629d961cef26d96462b0e118fd",
+      "size": 5449,
+      "source": "qml/macshell/assets/music-app.svg"
+    },
+    {
+      "destination": "qml/macshell/assets/music-note.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "14d6cdfdaa6ddbfdb85326973b1a8748d561232adc0db7aa4cbae965258f9217",
+      "size": 4040,
+      "source": "qml/macshell/assets/music-note.svg"
+    },
+    {
+      "destination": "qml/macshell/assets/open-folder.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "dcb867df5564a01027a2b3e3d9fc3d5b1e5e146a8bb162d89b5832ebcbd4e818",
+      "size": 2716,
+      "source": "qml/macshell/assets/open-folder.sh"
+    },
+    {
+      "destination": "qml/macshell/assets/open-path.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "2723a61478855181ecf123021a78c9189109c091e4a58eb5b5687f0c48fe0a9e",
+      "size": 1695,
+      "source": "qml/macshell/assets/open-path.sh"
+    },
+    {
+      "destination": "qml/macshell/assets/recent-files.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "afe1226cc54b24012463065b2a64b27013c1ff463a3bc70b52a01dde91a94fbf",
+      "size": 2469,
+      "source": "qml/macshell/assets/recent-files.sh"
+    },
+    {
+      "destination": "qml/macshell/assets/tone.sh",
+      "install": true,
+      "mode": "0755",
+      "sha256": "55aa758b0164c2e929f7eede0411caa7ffa44a7f840f9d09f70c0bc989a13a43",
+      "size": 1986,
+      "source": "qml/macshell/assets/tone.sh"
+    },
+    {
+      "destination": "qml/macshell/burn.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "cb398e32c09db79e52e1bd7c08a140762f5b17f5f8b859b79272de0dbab08fe2",
+      "size": 2146,
+      "source": "qml/macshell/burn.frag"
+    },
+    {
+      "destination": "qml/macshell/burn.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f7057c1e8af670f60070a7b2635d06c84276cf69c13c7d7f9470949833b20a69",
+      "size": 4206,
+      "source": "qml/macshell/burn.frag.qsb"
+    },
+    {
+      "destination": "qml/macshell/contourglow.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4677f7224000a835d0251e491fd8790048de51878bddb0c8d635c7b8b679e579",
+      "size": 1757,
+      "source": "qml/macshell/contourglow.frag"
+    },
+    {
+      "destination": "qml/macshell/contourglow.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5fd314b9c433fd7890e810129d9d07cd0b9146bb7464cc26122393a44f06f5f8",
+      "size": 2847,
+      "source": "qml/macshell/contourglow.frag.qsb"
+    },
+    {
+      "destination": "qml/macshell/dockglass.frag",
+      "install": true,
+      "mode": "0644",
+      "sha256": "ef1de12cee0207e75602ceccca154310d49f8958a03064c805f168b538c365e8",
+      "size": 8972,
+      "source": "qml/macshell/dockglass.frag"
+    },
+    {
+      "destination": "qml/macshell/dockglass.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9b943756bbade5dc541d8025994fe3b2b05aac0056dde07dd68cc6be4f1047fc",
+      "size": 11547,
+      "source": "qml/macshell/dockglass.frag.qsb"
+    },
+    {
+      "destination": "qml/macshell/dust.frag",
       "install": true,
       "mode": "0644",
       "sha256": "df220fb441294153943d3aff37aeeb56bced5763b94a9bdd6068981fdd891a3d",
       "size": 2012,
-      "source": "qml/gokko/shaders/dust.frag"
+      "source": "qml/macshell/dust.frag"
     },
     {
-      "destination": "qml/gokko/shaders/dust.frag.qsb",
+      "destination": "qml/macshell/dust.frag.qsb",
       "install": true,
       "mode": "0644",
       "sha256": "b486a2a264e49fb89c99c70176cdb08a2f529287ef435c5662631843a52a7c66",
       "size": 3848,
-      "source": "qml/gokko/shaders/dust.frag.qsb"
+      "source": "qml/macshell/dust.frag.qsb"
     },
     {
-      "destination": "qml/gokko/shaders/liquidglass.frag",
+      "destination": "qml/macshell/fade.frag",
       "install": true,
       "mode": "0644",
-      "sha256": "17c803e919d156cfff3c285fc2b11a59548b8b757e191190269ee0b81b2f336b",
-      "size": 10145,
-      "source": "qml/gokko/shaders/liquidglass.frag"
+      "sha256": "c613824a8e60f06b7e1361b8e4ddf56b05cd2e8bf6ec8469f3a9481e46e97ed5",
+      "size": 746,
+      "source": "qml/macshell/fade.frag"
     },
     {
-      "destination": "qml/gokko/shaders/liquidglass.frag.qsb",
+      "destination": "qml/macshell/fade.frag.qsb",
       "install": true,
       "mode": "0644",
-      "sha256": "4e4d7e4410829859b25a832c40c510fbd2aafdfc42639b1ff3d59973955676f0",
-      "size": 12212,
-      "source": "qml/gokko/shaders/liquidglass.frag.qsb"
+      "sha256": "4750978bad3058392990b3caff9498b54e03d8d72a7ebeb3c476e6294890601a",
+      "size": 1513,
+      "source": "qml/macshell/fade.frag.qsb"
     },
     {
-      "destination": "qml/gokko/widgets/CalendarWidget.qml",
+      "destination": "qml/macshell/folder.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "0252d15a8e207ae37ce8a918b223bcb9eb325a3f14d5b4fe0bf876b843935b05",
-      "size": 16452,
-      "source": "qml/gokko/widgets/CalendarWidget.qml"
+      "sha256": "cb015a281fcb60505f1c1d7b0d2cbd8e8d698dd2c6c21f23088252643dc58932",
+      "size": 665,
+      "source": "qml/macshell/folder.svg"
     },
     {
-      "destination": "qml/gokko/widgets/ClockWidget.qml",
+      "destination": "qml/macshell/genie.frag",
       "install": true,
       "mode": "0644",
-      "sha256": "be0f4ab13ae0c079216be1e50ff9f1ccb4a95522fc3fe34b4bddc96aa2044e71",
-      "size": 12909,
-      "source": "qml/gokko/widgets/ClockWidget.qml"
+      "sha256": "1c3420c589a04d6d80001e02b52970830cc160cb32dd2719a1cb6e1cf7b9f3a3",
+      "size": 746,
+      "source": "qml/macshell/genie.frag"
     },
     {
-      "destination": "qml/gokko/widgets/DesktopWidgets.qml",
+      "destination": "qml/macshell/genie.frag.qsb",
       "install": true,
       "mode": "0644",
-      "sha256": "06806350f3619b8854a1334ef9fc83023203242cb061cdb8e608409bea697057",
-      "size": 43677,
-      "source": "qml/gokko/widgets/DesktopWidgets.qml"
+      "sha256": "5deec8dc6863280c0afd51620f5450a1c18ed2a42af63e27fc8563465a00f7ee",
+      "size": 1555,
+      "source": "qml/macshell/genie.frag.qsb"
     },
     {
-      "destination": "qml/gokko/widgets/ImageWidget.qml",
+      "destination": "qml/macshell/genie.vert",
       "install": true,
       "mode": "0644",
-      "sha256": "bcb9b29392fc565516acc79e684c65a23276c7b9160f87c89e29696c46f0122a",
-      "size": 3076,
-      "source": "qml/gokko/widgets/ImageWidget.qml"
+      "sha256": "8d849b55b4364507b789a4f47feaf9874363ef92aa1bdd0ca4a966838007efef",
+      "size": 2104,
+      "source": "qml/macshell/genie.vert"
     },
     {
-      "destination": "qml/gokko/widgets/PlayerArt.qml",
+      "destination": "qml/macshell/genie.vert.qsb",
       "install": true,
       "mode": "0644",
-      "sha256": "2df1111ec3dd999ee1b818c45417c057ca5531b5bd19ff1be92cd3b665670467",
-      "size": 7029,
-      "source": "qml/gokko/widgets/PlayerArt.qml"
+      "sha256": "a6e9fac09d8079d718b017d8ac8cb298dba1166bec3941773d838d0ea8aa3268",
+      "size": 2582,
+      "source": "qml/macshell/genie.vert.qsb"
     },
     {
-      "destination": "qml/gokko/widgets/PlayerBtn.qml",
+      "destination": "qml/macshell/lang/es.js",
       "install": true,
       "mode": "0644",
-      "sha256": "26b430f60807d015aa5c4ff85f0747929db107622639a3848082e8aa68659f6a",
-      "size": 3885,
-      "source": "qml/gokko/widgets/PlayerBtn.qml"
+      "sha256": "d6c16b712ffddd2657b6ac57a43a8cda1f1ef0716291282cdf5b0c8d2d2e809c",
+      "size": 38440,
+      "source": "qml/macshell/lang/es.js"
     },
     {
-      "destination": "qml/gokko/widgets/PlayerGlyph.qml",
+      "destination": "qml/macshell/lang/ru.js",
       "install": true,
       "mode": "0644",
-      "sha256": "f1ce25580589ded6f0bfa57ede620430fcad23131364624f1edc539618f10538",
-      "size": 5272,
-      "source": "qml/gokko/widgets/PlayerGlyph.qml"
+      "sha256": "f77e2deaab297cfcba0553655ab0bf546d8f8b0552b5b39a42ffe06b80173f46",
+      "size": 48930,
+      "source": "qml/macshell/lang/ru.js"
     },
     {
-      "destination": "qml/gokko/widgets/PlayerWidget.qml",
+      "destination": "qml/macshell/liquidglass-fixed.frag.qsb",
       "install": true,
       "mode": "0644",
-      "sha256": "3ffb6fdbacf40c302113c6560e637ada8baf1051f12ae7b1b6b5d39bd4c459ff",
-      "size": 32621,
-      "source": "qml/gokko/widgets/PlayerWidget.qml"
+      "sha256": "198f55bfc0dadbc1a31785f54eb54d65b57129cd321cfbf5f2a68da5144588fb",
+      "size": 14506,
+      "source": "qml/macshell/liquidglass-fixed.frag.qsb"
     },
     {
-      "destination": "qml/gokko/widgets/WGlyph.qml",
+      "destination": "qml/macshell/liquidglass.frag",
       "install": true,
       "mode": "0644",
-      "sha256": "c2cc83f5ae4e5954cb2fbc1f50837726f42d25043debfe455df76d5d92640a3c",
-      "size": 15594,
-      "source": "qml/gokko/widgets/WGlyph.qml"
+      "sha256": "22084cbdeb80690649992fd504ba49f1954ad90e3622590abef8143678a5b6a1",
+      "size": 10916,
+      "source": "qml/macshell/liquidglass.frag"
     },
     {
-      "destination": "qml/gokko/widgets/WeatherHourCol.qml",
+      "destination": "qml/macshell/liquidglass.frag.qsb",
       "install": true,
       "mode": "0644",
-      "sha256": "e35c0ea8b5d0e1cc53933579719e20dd896cea4488b0431e69f8ec95d6eae557",
-      "size": 1092,
-      "source": "qml/gokko/widgets/WeatherHourCol.qml"
+      "sha256": "8d9292ca1891f9a40587f3034092c6f71ecfc9180c039995bee257156490884e",
+      "size": 13864,
+      "source": "qml/macshell/liquidglass.frag.qsb"
     },
     {
-      "destination": "qml/gokko/widgets/WeatherIcon.qml",
+      "destination": "qml/macshell/qmldir",
       "install": true,
       "mode": "0644",
-      "sha256": "7c88c383cb3a9172fe4aa708ca847fb413b20e43844c5c6b7e5f09b6d84d195d",
-      "size": 5511,
-      "source": "qml/gokko/widgets/WeatherIcon.qml"
+      "sha256": "cb96df4fb6993a4cdaf2e39e22902498810530b26907aa181611cf1dd9ff726d",
+      "size": 118,
+      "source": "qml/macshell/qmldir"
     },
     {
-      "destination": "qml/gokko/widgets/WeatherWidget.qml",
+      "destination": "qml/macshell/ryoku/Hyprland.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "47656476fda55079c13c7adf0abd974370991ca129e5d8e16dcc943c4ca77838",
-      "size": 17709,
-      "source": "qml/gokko/widgets/WeatherWidget.qml"
+      "sha256": "e1255d945843b595eff814ba4b8b414e846ac917693f988219027992aff9d93f",
+      "size": 16287,
+      "source": "qml/macshell/ryoku/Hyprland.qml"
     },
     {
-      "destination": "qml/gokko/widgets/WidgetVisual.qml",
+      "destination": "qml/macshell/ryoku/MacHost.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e1bfad6d20b1bac3e53e0a12d95e5d76ba8698106f606675b14e826ecb1d1b5a",
-      "size": 8886,
-      "source": "qml/gokko/widgets/WidgetVisual.qml"
+      "sha256": "39399b2c2491e5070f81c79ec852cece52573d0217d63d72c6e7b042e7af9523",
+      "size": 4292,
+      "source": "qml/macshell/ryoku/MacHost.qml"
     },
     {
-      "destination": "qml/launcher/Main.qml",
+      "destination": "qml/macshell/ryoku/ScreenGeom.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "16cf89cf5c1be6fb8e76a7c0c8dbb84ed4228a6332eefca98325db565d6fb86a",
-      "size": 1268,
-      "source": "qml/launcher/Main.qml"
+      "sha256": "0db5dfbe79752427e02a0a1da1480ddaacdf421340191a4e830fee838ba7eca5",
+      "size": 2024,
+      "source": "qml/macshell/ryoku/ScreenGeom.qml"
     },
     {
-      "destination": "qml/launcher/Preview.qml",
+      "destination": "qml/macshell/tintcard.frag",
       "install": true,
       "mode": "0644",
-      "sha256": "639f5b2f2cf91c9081cdc308d896ed8aaa82e89c78a091dde211b4ea063f216f",
-      "size": 537,
-      "source": "qml/launcher/Preview.qml"
+      "sha256": "fcb5040b7dee6bd3bace55ce8f5295b6d1fd3903772b2d357ea5d712da5f53c5",
+      "size": 1306,
+      "source": "qml/macshell/tintcard.frag"
+    },
+    {
+      "destination": "qml/macshell/tintcard.frag.qsb",
+      "install": true,
+      "mode": "0644",
+      "sha256": "7b5e5c627cd42c9acbec0ba2cb1c48860a4c9dd84313ec7d343034d545dd212c",
+      "size": 2540,
+      "source": "qml/macshell/tintcard.frag.qsb"
     },
     {
       "destination": "screenshots/README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "c4ccc058ab2a61c2ea659f4e87254cc93170bc2a7e22df35f5647daa4f6f7a2e",
-      "size": 1481,
+      "sha256": "6002926cd3c808bf6f6a3f5c6dcbc1dd208ffb913b8bc1871f495c6f0684bde8",
+      "size": 1625,
       "source": "screenshots/README.md"
     },
     {
@@ -1198,25 +1526,9 @@
       "destination": "tests/README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "8ffca98112c962047a524597fc68194a0a902c044ea0d3145b710ac71bc4c08c",
-      "size": 5568,
+      "sha256": "db976ce51c76cdd33acb29232e137e7698d868ee5bd7f63a498065d01eb5d7cd",
+      "size": 2026,
       "source": "tests/README.md"
-    },
-    {
-      "destination": "tests/appearance.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "46b027dfad83f66c622ffa84e4dfdb31e58774a48565677c84924b5b515e041b",
-      "size": 4430,
-      "source": "tests/appearance.qml"
-    },
-    {
-      "destination": "tests/appearance_check.py",
-      "install": true,
-      "mode": "0644",
-      "sha256": "79b305238c51e1b402b91697e9d24784d12acb6285b3ec5f763e48b8abfa2bb3",
-      "size": 5477,
-      "source": "tests/appearance_check.py"
     },
     {
       "destination": "tests/capture-wallpaper.svg",
@@ -1227,51 +1539,19 @@
       "source": "tests/capture-wallpaper.svg"
     },
     {
-      "destination": "tests/capture.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "b8af818e82c64ac962a53d89abec5844234ee8c2e109f571703d036b43995df6",
-      "size": 3691,
-      "source": "tests/capture.qml"
-    },
-    {
-      "destination": "tests/capture_check.py",
-      "install": true,
-      "mode": "0644",
-      "sha256": "e07ce55b1227f01f263721de91d7f89ccb0f5bbc914d07f2943ab29f84e11723",
-      "size": 5136,
-      "source": "tests/capture_check.py"
-    },
-    {
       "destination": "tests/install_check.py",
       "install": true,
       "mode": "0644",
-      "sha256": "ce7464dda1f161af6972ca396efc3a05c3377e9c83098614cc19a07a7ef39568",
-      "size": 5739,
+      "sha256": "2f7c7a9fe043c87dbe80f059334de9a07820f68be7d0d9e0d364b4938984a218",
+      "size": 5224,
       "source": "tests/install_check.py"
-    },
-    {
-      "destination": "tests/runtime.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "3ea0303165ea39190ad112692e4f93d8df6b907fddb9244bf5f38afcd67f98d2",
-      "size": 7602,
-      "source": "tests/runtime.qml"
-    },
-    {
-      "destination": "tests/runtime_check.py",
-      "install": true,
-      "mode": "0644",
-      "sha256": "db9c066ed7edcb8244b696060564d81439e8ae61e89a02e1ca9af04203d133fd",
-      "size": 4707,
-      "source": "tests/runtime_check.py"
     },
     {
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "96ae7ea14e12991f7000fa92b1cc6251bdc60aeb285bef2a1d46f8561805d383",
-      "size": 1138,
+      "sha256": "c23df86e93a1c982350bdc8781a03e22478c94c4f8b97928f38ffc6d53e3dcba",
+      "size": 3905,
       "source": "tests/test_components.py"
     },
     {
@@ -1286,15 +1566,1018 @@
       "destination": "tests/validation.md",
       "install": true,
       "mode": "0644",
-      "sha256": "676f65f38e09aaafe60c962706bfd7dd10399e270d7af0293343a5d92235e73b",
-      "size": 3119,
+      "sha256": "6e152aa5914f6c6a70a2f850a174e5b9b193eab4a79222a96f64a4560fbe45fd",
+      "size": 925,
       "source": "tests/validation.md"
     }
   ],
   "id": "gokko",
+  "parts": {
+    "bar": {
+      "bytes": 3980788,
+      "files": [
+        "qml/components/bar/gokko/Main.qml",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml"
+      ]
+    },
+    "clipboard/gokko-clipboard": {
+      "bytes": 3981434,
+      "files": [
+        "qml/components/clipboard/gokko-clipboard/Main.qml",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml"
+      ]
+    },
+    "colorscheme/gokko-blue": {
+      "bytes": 39353,
+      "files": [
+        "data/colorschemes/gokko-blue.json"
+      ]
+    },
+    "colorscheme/gokko-graphite": {
+      "bytes": 39353,
+      "files": [
+        "data/colorschemes/gokko-graphite.json"
+      ]
+    },
+    "colorscheme/gokko-green": {
+      "bytes": 39353,
+      "files": [
+        "data/colorschemes/gokko-green.json"
+      ]
+    },
+    "colorscheme/gokko-orange": {
+      "bytes": 39353,
+      "files": [
+        "data/colorschemes/gokko-orange.json"
+      ]
+    },
+    "colorscheme/gokko-pink": {
+      "bytes": 39353,
+      "files": [
+        "data/colorschemes/gokko-pink.json"
+      ]
+    },
+    "colorscheme/gokko-purple": {
+      "bytes": 39353,
+      "files": [
+        "data/colorschemes/gokko-purple.json"
+      ]
+    },
+    "colorscheme/gokko-red": {
+      "bytes": 39353,
+      "files": [
+        "data/colorschemes/gokko-red.json"
+      ]
+    },
+    "colorscheme/gokko-yellow": {
+      "bytes": 39353,
+      "files": [
+        "data/colorschemes/gokko-yellow.json"
+      ]
+    },
+    "core": {
+      "bytes": 38921,
+      "files": [
+        "LICENSE",
+        "NOTICE",
+        "PROVENANCE.txt",
+        "README.md",
+        "bin/resolve-wallpaper.sh",
+        "item.toml",
+        "qml/gokko/qmldir",
+        "qml/macshell/dockglass.frag.qsb",
+        "qml/macshell/liquidglass.frag.qsb",
+        "qml/macshell/qmldir"
+      ]
+    },
+    "desktop": {
+      "bytes": 8780111,
+      "files": [
+        "bin/gokko-icons.py",
+        "data/KEYBINDINGS.md",
+        "data/colorschemes/gokko-blue.json",
+        "data/colorschemes/gokko-graphite.json",
+        "data/colorschemes/gokko-green.json",
+        "data/colorschemes/gokko-orange.json",
+        "data/colorschemes/gokko-pink.json",
+        "data/colorschemes/gokko-purple.json",
+        "data/colorschemes/gokko-red.json",
+        "data/colorschemes/gokko-yellow.json",
+        "data/keybindings.json",
+        "data/presets/gokko-blue-light.json",
+        "data/presets/gokko-blue.json",
+        "data/presets/gokko-default.json",
+        "data/presets/gokko-graphite-light.json",
+        "data/presets/gokko-graphite.json",
+        "data/presets/gokko-green-light.json",
+        "data/presets/gokko-green.json",
+        "data/presets/gokko-orange-light.json",
+        "data/presets/gokko-orange.json",
+        "data/presets/gokko-pink-light.json",
+        "data/presets/gokko-pink.json",
+        "data/presets/gokko-purple-light.json",
+        "data/presets/gokko-purple.json",
+        "data/presets/gokko-red-light.json",
+        "data/presets/gokko-red.json",
+        "data/presets/gokko-yellow-light.json",
+        "data/presets/gokko-yellow.json",
+        "data/upstream/contrib-overrides.json",
+        "data/upstream/contributions.json",
+        "data/upstream/divergence.json",
+        "data/upstream/integration.json",
+        "data/upstream/lock.json",
+        "preview.webp",
+        "qml/Scene.qml",
+        "qml/components/bar/gokko/Main.qml",
+        "qml/components/clipboard/gokko-clipboard/Main.qml",
+        "qml/components/desktopWidgets/gokko-widgets/Widget.qml",
+        "qml/components/desktopWidgets/gokko-widgets/roster.json",
+        "qml/components/dock/gokko-dock/Main.qml",
+        "qml/components/launcher/gokko-spotlight/Main.qml",
+        "qml/components/launcher/gokko-spotlight/Preview.qml",
+        "qml/components/lockscreen/gokko-lock/Main.qml",
+        "qml/components/osd/gokko-osd/Main.qml",
+        "qml/components/overview/gokko-switcher/Main.qml",
+        "qml/components/sidebar/gokko-control-center/Main.qml",
+        "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/gokko/widgets/FaceHost.qml",
+        "qml/maclock/ClockGlyph.qml",
+        "qml/maclock/ContourGlow.qml",
+        "qml/maclock/Glass.qml",
+        "qml/maclock/Glyph.qml",
+        "qml/maclock/I18n.js",
+        "qml/maclock/LockScreen.qml",
+        "qml/maclock/MorphGlyph.qml",
+        "qml/maclock/MorphText.qml",
+        "qml/maclock/burn.frag",
+        "qml/maclock/burn.frag.qsb",
+        "qml/maclock/contourglow.frag",
+        "qml/maclock/contourglow.frag.qsb",
+        "qml/maclock/fade.frag",
+        "qml/maclock/fade.frag.qsb",
+        "qml/maclock/fonts/OpenRunde-Regular.otf",
+        "qml/maclock/fonts/OpenRunde-Semibold.otf",
+        "qml/maclock/glasstext.frag",
+        "qml/maclock/glasstext.frag.qsb",
+        "qml/maclock/liquidglass.frag",
+        "qml/maclock/liquidglass.frag.qsb",
+        "qml/maclock/ripple.frag",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CCHaloLayer.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/CardWidget.qml",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockGlyph.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/Desktop.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/DesktopSheet.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EdgeBlur.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/ExtraWidgets.qml",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidKnob.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiquidSlider.qml",
+        "qml/macshell/LiquidSwitch.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MacWidgets.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphGlyph.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PictureSheet.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/Spring.qml",
+        "qml/macshell/TLGlyph.qml",
+        "qml/macshell/VERSION",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/idle-music-note.png",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/music-app.svg",
+        "qml/macshell/assets/music-note.svg",
+        "qml/macshell/assets/open-folder.sh",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/burn.frag",
+        "qml/macshell/burn.frag.qsb",
+        "qml/macshell/contourglow.frag",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/fade.frag",
+        "qml/macshell/fade.frag.qsb",
+        "qml/macshell/folder.svg",
+        "qml/macshell/genie.frag",
+        "qml/macshell/genie.frag.qsb",
+        "qml/macshell/genie.vert",
+        "qml/macshell/genie.vert.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass-fixed.frag.qsb",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml",
+        "qml/macshell/tintcard.frag",
+        "qml/macshell/tintcard.frag.qsb",
+        "screenshots/README.md",
+        "screenshots/bar/calendar.png",
+        "screenshots/bar/control-center.png",
+        "screenshots/bar/desktop.png",
+        "screenshots/capture.json",
+        "screenshots/dock/compact.png",
+        "screenshots/dock/desktop.png",
+        "screenshots/dock/hover.png",
+        "screenshots/launcher/apps.png",
+        "screenshots/launcher/emoji.png",
+        "screenshots/launcher/home.png",
+        "screenshots/subshell/control-center.png",
+        "screenshots/subshell/desktop.png",
+        "screenshots/subshell/widgets.png",
+        "tests/README.md",
+        "tests/capture-wallpaper.svg",
+        "tests/install_check.py",
+        "tests/test_components.py",
+        "tests/test_icons.py",
+        "tests/validation.md"
+      ]
+    },
+    "desktopWidgets/gokko-widgets": {
+      "bytes": 3988814,
+      "files": [
+        "qml/components/desktopWidgets/gokko-widgets/Widget.qml",
+        "qml/components/desktopWidgets/gokko-widgets/roster.json",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/gokko/widgets/FaceHost.qml",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml"
+      ]
+    },
+    "dock/gokko-dock": {
+      "bytes": 3981502,
+      "files": [
+        "qml/components/dock/gokko-dock/Main.qml",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml"
+      ]
+    },
+    "launcher/gokko-spotlight": {
+      "bytes": 3982328,
+      "files": [
+        "qml/components/launcher/gokko-spotlight/Main.qml",
+        "qml/components/launcher/gokko-spotlight/Preview.qml",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml"
+      ]
+    },
+    "lockscreen/gokko-lock": {
+      "bytes": 826713,
+      "files": [
+        "qml/components/lockscreen/gokko-lock/Main.qml",
+        "qml/maclock/ClockGlyph.qml",
+        "qml/maclock/ContourGlow.qml",
+        "qml/maclock/Glass.qml",
+        "qml/maclock/Glyph.qml",
+        "qml/maclock/I18n.js",
+        "qml/maclock/LockScreen.qml",
+        "qml/maclock/MorphGlyph.qml",
+        "qml/maclock/MorphText.qml",
+        "qml/maclock/burn.frag.qsb",
+        "qml/maclock/contourglow.frag.qsb",
+        "qml/maclock/fade.frag.qsb",
+        "qml/maclock/fonts/OpenRunde-Regular.otf",
+        "qml/maclock/fonts/OpenRunde-Semibold.otf",
+        "qml/maclock/glasstext.frag.qsb",
+        "qml/maclock/liquidglass.frag.qsb"
+      ]
+    },
+    "osd/gokko-osd": {
+      "bytes": 3981631,
+      "files": [
+        "qml/components/osd/gokko-osd/Main.qml",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml"
+      ]
+    },
+    "overview/gokko-switcher": {
+      "bytes": 3981479,
+      "files": [
+        "qml/components/overview/gokko-switcher/Main.qml",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml"
+      ]
+    },
+    "preset/gokko-blue": {
+      "bytes": 39324,
+      "files": [
+        "data/presets/gokko-blue.json"
+      ]
+    },
+    "preset/gokko-blue-light": {
+      "bytes": 39325,
+      "files": [
+        "data/presets/gokko-blue-light.json"
+      ]
+    },
+    "preset/gokko-default": {
+      "bytes": 39253,
+      "files": [
+        "data/presets/gokko-default.json"
+      ]
+    },
+    "preset/gokko-graphite": {
+      "bytes": 39328,
+      "files": [
+        "data/presets/gokko-graphite.json"
+      ]
+    },
+    "preset/gokko-graphite-light": {
+      "bytes": 39329,
+      "files": [
+        "data/presets/gokko-graphite-light.json"
+      ]
+    },
+    "preset/gokko-green": {
+      "bytes": 39325,
+      "files": [
+        "data/presets/gokko-green.json"
+      ]
+    },
+    "preset/gokko-green-light": {
+      "bytes": 39326,
+      "files": [
+        "data/presets/gokko-green-light.json"
+      ]
+    },
+    "preset/gokko-orange": {
+      "bytes": 39326,
+      "files": [
+        "data/presets/gokko-orange.json"
+      ]
+    },
+    "preset/gokko-orange-light": {
+      "bytes": 39327,
+      "files": [
+        "data/presets/gokko-orange-light.json"
+      ]
+    },
+    "preset/gokko-pink": {
+      "bytes": 39324,
+      "files": [
+        "data/presets/gokko-pink.json"
+      ]
+    },
+    "preset/gokko-pink-light": {
+      "bytes": 39325,
+      "files": [
+        "data/presets/gokko-pink-light.json"
+      ]
+    },
+    "preset/gokko-purple": {
+      "bytes": 39326,
+      "files": [
+        "data/presets/gokko-purple.json"
+      ]
+    },
+    "preset/gokko-purple-light": {
+      "bytes": 39327,
+      "files": [
+        "data/presets/gokko-purple-light.json"
+      ]
+    },
+    "preset/gokko-red": {
+      "bytes": 39323,
+      "files": [
+        "data/presets/gokko-red.json"
+      ]
+    },
+    "preset/gokko-red-light": {
+      "bytes": 39324,
+      "files": [
+        "data/presets/gokko-red-light.json"
+      ]
+    },
+    "preset/gokko-yellow": {
+      "bytes": 39326,
+      "files": [
+        "data/presets/gokko-yellow.json"
+      ]
+    },
+    "preset/gokko-yellow-light": {
+      "bytes": 39327,
+      "files": [
+        "data/presets/gokko-yellow-light.json"
+      ]
+    },
+    "sidebar/gokko-control-center": {
+      "bytes": 3981795,
+      "files": [
+        "qml/components/sidebar/gokko-control-center/Main.qml",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml"
+      ]
+    },
+    "wallpaperPicker/gokko-wallpapers": {
+      "bytes": 3981478,
+      "files": [
+        "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml",
+        "qml/gokko/runtime/Runtime.qml",
+        "qml/macshell/AboutApp.qml",
+        "qml/macshell/CalendarWidget.qml",
+        "qml/macshell/CaptureGate.js",
+        "qml/macshell/ClockApp.qml",
+        "qml/macshell/ClockWidget.qml",
+        "qml/macshell/CornerBorder.qml",
+        "qml/macshell/DesktopIcon.qml",
+        "qml/macshell/Dissolve.qml",
+        "qml/macshell/DockGlassPanel.qml",
+        "qml/macshell/EmojiData.js",
+        "qml/macshell/FeatherBlur.qml",
+        "qml/macshell/Fonts.js",
+        "qml/macshell/GlassCapture.qml",
+        "qml/macshell/GlassSegmented.qml",
+        "qml/macshell/GlassShape.js",
+        "qml/macshell/GlassSlab.qml",
+        "qml/macshell/GlassSlider.qml",
+        "qml/macshell/GlassSwitch.qml",
+        "qml/macshell/I18n.js",
+        "qml/macshell/ImageWidget.qml",
+        "qml/macshell/LiquidScrollBar.qml",
+        "qml/macshell/LiveWall.qml",
+        "qml/macshell/MacBar.qml",
+        "qml/macshell/MacDock.qml",
+        "qml/macshell/MarqueeText.qml",
+        "qml/macshell/MenuBorder.qml",
+        "qml/macshell/MorphText.qml",
+        "qml/macshell/PlayerArt.qml",
+        "qml/macshell/PlayerBtn.qml",
+        "qml/macshell/PlayerGlyph.qml",
+        "qml/macshell/PlayerWidget.qml",
+        "qml/macshell/ResizeKnob.qml",
+        "qml/macshell/SPopUp.qml",
+        "qml/macshell/SafeCapture.qml",
+        "qml/macshell/WGlyph.qml",
+        "qml/macshell/WeatherHourCol.qml",
+        "qml/macshell/WeatherIcon.qml",
+        "qml/macshell/WeatherWidget.qml",
+        "qml/macshell/Wheel.qml",
+        "qml/macshell/WidgetVisual.qml",
+        "qml/macshell/apple-logo-black.svg",
+        "qml/macshell/apple-logo-white.svg",
+        "qml/macshell/assets/about-info.sh",
+        "qml/macshell/assets/apps-dock.svg",
+        "qml/macshell/assets/brightness.sh",
+        "qml/macshell/assets/credits/0-ss.jpg",
+        "qml/macshell/assets/credits/vsoultann.png",
+        "qml/macshell/assets/fonts/OpenRunde-Regular.otf",
+        "qml/macshell/assets/fonts/OpenRunde-Semibold.otf",
+        "qml/macshell/assets/macshell-logo.png",
+        "qml/macshell/assets/open-path.sh",
+        "qml/macshell/assets/recent-files.sh",
+        "qml/macshell/assets/tone.sh",
+        "qml/macshell/contourglow.frag.qsb",
+        "qml/macshell/dockglass.frag",
+        "qml/macshell/dust.frag.qsb",
+        "qml/macshell/lang/es.js",
+        "qml/macshell/lang/ru.js",
+        "qml/macshell/liquidglass.frag",
+        "qml/macshell/ryoku/Hyprland.qml",
+        "qml/macshell/ryoku/MacHost.qml",
+        "qml/macshell/ryoku/ScreenGeom.qml"
+      ]
+    }
+  },
   "schema": 1,
   "shell": {
-    "barEntry": "qml/bar/Main.qml",
+    "barEntry": "qml/components/bar/gokko/Main.qml",
     "barScreenshots": [
       "screenshots/bar/desktop.png",
       "screenshots/bar/control-center.png",
@@ -1305,22 +2588,306 @@
     "frameHost": "primary",
     "lifecycle": {},
     "modules": [
-      "gokko"
+      "gokko",
+      "macshell"
     ],
     "owns": [
       "notifications",
-      "notificationSound"
+      "notificationSound",
+      "recording"
     ],
     "ownsSetting": {},
-    "preset": {
-      "dock": "gokko-dock",
-      "launcher": "gokko-spotlight"
-    },
     "provides": {
-      "desktopWidgets": [],
+      "clipboard": [
+        {
+          "description": "Spotlight opened on its clipboard history.",
+          "entry": "qml/components/clipboard/gokko-clipboard/Main.qml",
+          "id": "gokko-clipboard",
+          "name": "Gokko Clipboard"
+        }
+      ],
+      "colorscheme": [
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#f5f5f7",
+              "mPrimary": "#0a84ff",
+              "mSurface": "#1e1e1e",
+              "mSurfaceVariant": "#2b2b2d"
+            },
+            "light": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#1d1d1f",
+              "mPrimary": "#0a84ff",
+              "mSurface": "#f5f5f7",
+              "mSurfaceVariant": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/gokko-blue.json",
+          "id": "gokko-blue",
+          "name": "Blue"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#f5f5f7",
+              "mPrimary": "#8e8e93",
+              "mSurface": "#1e1e1e",
+              "mSurfaceVariant": "#2b2b2d"
+            },
+            "light": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#1d1d1f",
+              "mPrimary": "#8e8e93",
+              "mSurface": "#f5f5f7",
+              "mSurfaceVariant": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/gokko-graphite.json",
+          "id": "gokko-graphite",
+          "name": "Graphite"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#f5f5f7",
+              "mPrimary": "#30d158",
+              "mSurface": "#1e1e1e",
+              "mSurfaceVariant": "#2b2b2d"
+            },
+            "light": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#1d1d1f",
+              "mPrimary": "#30d158",
+              "mSurface": "#f5f5f7",
+              "mSurfaceVariant": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/gokko-green.json",
+          "id": "gokko-green",
+          "name": "Green"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#f5f5f7",
+              "mPrimary": "#ff9f0a",
+              "mSurface": "#1e1e1e",
+              "mSurfaceVariant": "#2b2b2d"
+            },
+            "light": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#1d1d1f",
+              "mPrimary": "#ff9f0a",
+              "mSurface": "#f5f5f7",
+              "mSurfaceVariant": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/gokko-orange.json",
+          "id": "gokko-orange",
+          "name": "Orange"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#f5f5f7",
+              "mPrimary": "#ff375f",
+              "mSurface": "#1e1e1e",
+              "mSurfaceVariant": "#2b2b2d"
+            },
+            "light": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#1d1d1f",
+              "mPrimary": "#ff375f",
+              "mSurface": "#f5f5f7",
+              "mSurfaceVariant": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/gokko-pink.json",
+          "id": "gokko-pink",
+          "name": "Pink"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#f5f5f7",
+              "mPrimary": "#bf5af2",
+              "mSurface": "#1e1e1e",
+              "mSurfaceVariant": "#2b2b2d"
+            },
+            "light": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#1d1d1f",
+              "mPrimary": "#bf5af2",
+              "mSurface": "#f5f5f7",
+              "mSurfaceVariant": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/gokko-purple.json",
+          "id": "gokko-purple",
+          "name": "Purple"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#f5f5f7",
+              "mPrimary": "#ff453a",
+              "mSurface": "#1e1e1e",
+              "mSurfaceVariant": "#2b2b2d"
+            },
+            "light": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#1d1d1f",
+              "mPrimary": "#ff453a",
+              "mSurface": "#f5f5f7",
+              "mSurfaceVariant": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/gokko-red.json",
+          "id": "gokko-red",
+          "name": "Red"
+        },
+        {
+          "data": {
+            "dark": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#f5f5f7",
+              "mPrimary": "#ffd60a",
+              "mSurface": "#1e1e1e",
+              "mSurfaceVariant": "#2b2b2d"
+            },
+            "light": {
+              "mError": "#ff453a",
+              "mOnError": "#000000",
+              "mOnPrimary": "#000000",
+              "mOnSurface": "#1d1d1f",
+              "mPrimary": "#ffd60a",
+              "mSurface": "#f5f5f7",
+              "mSurfaceVariant": "#ffffff"
+            }
+          },
+          "file": "data/colorschemes/gokko-yellow.json",
+          "id": "gokko-yellow",
+          "name": "Yellow"
+        }
+      ],
+      "desktopWidgets": [
+        {
+          "description": "MacShell's weather, calendar, clock, player and picture widgets.",
+          "id": "gokko-widgets",
+          "name": "Gokko Widgets",
+          "roster": "qml/components/desktopWidgets/gokko-widgets/roster.json",
+          "rosterRecords": [
+            {
+              "gloss": "天気",
+              "icon": "partly_cloudy_day",
+              "id": "weather",
+              "kind": "face",
+              "label": "Gokko Weather",
+              "prefix": "gokkoWeather",
+              "sizes": [
+                "small",
+                "medium",
+                "large"
+              ]
+            },
+            {
+              "gloss": "暦",
+              "icon": "calendar_month",
+              "id": "calendar",
+              "kind": "face",
+              "label": "Gokko Calendar",
+              "prefix": "gokkoCalendar",
+              "sizes": [
+                "small",
+                "medium",
+                "large"
+              ]
+            },
+            {
+              "gloss": "時計",
+              "icon": "schedule",
+              "id": "clock",
+              "kind": "face",
+              "label": "Gokko Clock",
+              "prefix": "gokkoClock",
+              "sizes": [
+                "small",
+                "medium",
+                "large"
+              ]
+            },
+            {
+              "gloss": "音楽",
+              "icon": "music_note",
+              "id": "player",
+              "kind": "face",
+              "label": "Gokko Player",
+              "prefix": "gokkoPlayer",
+              "sizes": [
+                "small",
+                "medium",
+                "large"
+              ]
+            },
+            {
+              "gloss": "画像",
+              "icon": "image",
+              "id": "image",
+              "kind": "face",
+              "label": "Gokko Image",
+              "prefix": "gokkoImage",
+              "sizes": [
+                "small",
+                "medium",
+                "large"
+              ]
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/gokko-widgets/Widget.qml"
+        }
+      ],
       "dock": [
         {
-          "entry": "qml/dock/Main.qml",
+          "description": "MacShell's Dock with magnification, Liquid Glass and window previews.",
+          "entry": "qml/components/dock/gokko-dock/Main.qml",
           "id": "gokko-dock",
           "name": "Gokko Dock",
           "screenshots": [
@@ -1332,15 +2899,462 @@
       ],
       "launcher": [
         {
-          "entry": "qml/launcher/Main.qml",
+          "description": "MacShell's Spotlight: apps, files, actions, clipboard and emoji.",
+          "entry": "qml/components/launcher/gokko-spotlight/Main.qml",
           "id": "gokko-spotlight",
           "name": "Gokko Spotlight",
-          "preview": "qml/launcher/Preview.qml",
+          "preview": "qml/components/launcher/gokko-spotlight/Preview.qml",
           "screenshots": [
             "screenshots/launcher/home.png",
             "screenshots/launcher/apps.png",
             "screenshots/launcher/emoji.png"
           ]
+        }
+      ],
+      "lockscreen": [
+        {
+          "description": "MacLock's lock screen inside Ryoku's lock.",
+          "entry": "qml/components/lockscreen/gokko-lock/Main.qml",
+          "id": "gokko-lock",
+          "name": "Gokko Lock Screen"
+        }
+      ],
+      "osd": [
+        {
+          "description": "MacShell's volume and brightness popup.",
+          "entry": "qml/components/osd/gokko-osd/Main.qml",
+          "id": "gokko-osd",
+          "name": "Gokko Volume and Brightness"
+        }
+      ],
+      "overview": [
+        {
+          "description": "MacShell's app switcher: each press moves to the next app.",
+          "entry": "qml/components/overview/gokko-switcher/Main.qml",
+          "id": "gokko-switcher",
+          "name": "Gokko Window Switcher"
+        }
+      ],
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-blue",
+              "mode": "dark"
+            }
+          },
+          "description": "The Blue theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/gokko-blue.json",
+          "id": "gokko-blue",
+          "name": "Blue"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-blue",
+              "mode": "light"
+            }
+          },
+          "description": "The Blue theme in light mode: its colours across the desktop.",
+          "file": "data/presets/gokko-blue-light.json",
+          "id": "gokko-blue-light",
+          "name": "Blue Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {}
+          },
+          "description": "Every Gokko part together, as MacShell runs.",
+          "file": "data/presets/gokko-default.json",
+          "id": "gokko-default",
+          "name": "Gokko"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-graphite",
+              "mode": "dark"
+            }
+          },
+          "description": "The Graphite theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/gokko-graphite.json",
+          "id": "gokko-graphite",
+          "name": "Graphite"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-graphite",
+              "mode": "light"
+            }
+          },
+          "description": "The Graphite theme in light mode: its colours across the desktop.",
+          "file": "data/presets/gokko-graphite-light.json",
+          "id": "gokko-graphite-light",
+          "name": "Graphite Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-green",
+              "mode": "dark"
+            }
+          },
+          "description": "The Green theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/gokko-green.json",
+          "id": "gokko-green",
+          "name": "Green"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-green",
+              "mode": "light"
+            }
+          },
+          "description": "The Green theme in light mode: its colours across the desktop.",
+          "file": "data/presets/gokko-green-light.json",
+          "id": "gokko-green-light",
+          "name": "Green Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-orange",
+              "mode": "dark"
+            }
+          },
+          "description": "The Orange theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/gokko-orange.json",
+          "id": "gokko-orange",
+          "name": "Orange"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-orange",
+              "mode": "light"
+            }
+          },
+          "description": "The Orange theme in light mode: its colours across the desktop.",
+          "file": "data/presets/gokko-orange-light.json",
+          "id": "gokko-orange-light",
+          "name": "Orange Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-pink",
+              "mode": "dark"
+            }
+          },
+          "description": "The Pink theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/gokko-pink.json",
+          "id": "gokko-pink",
+          "name": "Pink"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-pink",
+              "mode": "light"
+            }
+          },
+          "description": "The Pink theme in light mode: its colours across the desktop.",
+          "file": "data/presets/gokko-pink-light.json",
+          "id": "gokko-pink-light",
+          "name": "Pink Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-purple",
+              "mode": "dark"
+            }
+          },
+          "description": "The Purple theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/gokko-purple.json",
+          "id": "gokko-purple",
+          "name": "Purple"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-purple",
+              "mode": "light"
+            }
+          },
+          "description": "The Purple theme in light mode: its colours across the desktop.",
+          "file": "data/presets/gokko-purple-light.json",
+          "id": "gokko-purple-light",
+          "name": "Purple Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-red",
+              "mode": "dark"
+            }
+          },
+          "description": "The Red theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/gokko-red.json",
+          "id": "gokko-red",
+          "name": "Red"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-red",
+              "mode": "light"
+            }
+          },
+          "description": "The Red theme in light mode: its colours across the desktop.",
+          "file": "data/presets/gokko-red-light.json",
+          "id": "gokko-red-light",
+          "name": "Red Light"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-yellow",
+              "mode": "dark"
+            }
+          },
+          "description": "The Yellow theme in dark mode: its colours across the desktop.",
+          "file": "data/presets/gokko-yellow.json",
+          "id": "gokko-yellow",
+          "name": "Yellow"
+        },
+        {
+          "data": {
+            "components": {
+              "bar": "gokko",
+              "clipboard": "gokko-clipboard",
+              "dock": "gokko-dock",
+              "launcher": "gokko-spotlight",
+              "lockscreen": "gokko-lock",
+              "osd": "gokko-osd",
+              "overview": "gokko-switcher",
+              "sidebar": "gokko-control-center",
+              "wallpaperPicker": "gokko-wallpapers"
+            },
+            "settings": {},
+            "system": {
+              "colorscheme": "gokko-yellow",
+              "mode": "light"
+            }
+          },
+          "description": "The Yellow theme in light mode: its colours across the desktop.",
+          "file": "data/presets/gokko-yellow-light.json",
+          "id": "gokko-yellow-light",
+          "name": "Yellow Light"
+        }
+      ],
+      "sidebar": [
+        {
+          "description": "MacShell's Control Center with its tiles, sliders and Now Playing.",
+          "entry": "qml/components/sidebar/gokko-control-center/Main.qml",
+          "id": "gokko-control-center",
+          "name": "Gokko Control Center"
+        }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "MacShell's Liquid Glass wallpaper picker; Ryogami applies the choice.",
+          "entry": "qml/components/wallpaperPicker/gokko-wallpapers/Main.qml",
+          "id": "gokko-wallpapers",
+          "name": "Gokko Wallpapers"
         }
       ]
     },
@@ -1351,10 +3365,7 @@
       "hubEditor": "",
       "ipc": "macshell-settings"
     },
-    "standaloneBar": true,
-    "subshellOwns": [
-      "widgets"
-    ]
+    "standaloneBar": true
   },
-  "version": "0.4.2"
+  "version": "0.6.1"
 }

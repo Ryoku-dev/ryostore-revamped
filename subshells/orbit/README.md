@@ -7,15 +7,17 @@ popouts share the same motion language.
 The style uses Ryoku's workspace, media, network, audio, battery, and theme
 services. It does not ship a separate desktop runtime.
 
-The runtime entry is `qml/bar/Main.qml`.
+The runtime entry is `qml/components/bar/orbit/Main.qml`.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the trajectory bar and system popouts. `qml/components/` contains reusable visual primitives and `qml/popouts/` the bar-attached media, network, Bluetooth, audio and battery surfaces. These popouts are not independent desktop components.
+`qml/components/bar/orbit/Main.qml` owns the trajectory bar and system popouts. `qml/components/` contains reusable visual primitives and `qml/popouts/` the bar-attached media, network, Bluetooth, audio and battery surfaces. These popouts are not independent desktop components.
 
 Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
 selected launcher through `ShellState`; this item never creates a sibling dock
-or launcher as a side effect. There is no full-desktop preset or extra Scene.
+or launcher as a side effect. Orbit has no other desktop part, so its
+`orbit-default` preset (`data/presets/orbit-default.json`), applied when the
+whole subshell is chosen, selects this bar alone. There is no extra Scene.
 
 Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
 `shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
@@ -49,11 +51,11 @@ native crops and capture JSON with the wallpaper hash, palette command, state,
 layer snapshots and artifact/log paths. No compositing or retouching is used;
 WebP encoding is lossless. The private bus intentionally has no system services:
 network/Bluetooth/audio can be unavailable, and those pictures do not certify
-hardware integration. Downloads remain paused for fresh resource measurements
-and owner testing. Existing measurements have not been relabelled.
+hardware integration. Downloads are open: the item was measured at its current
+version in the Hyperion lab on 2026-12-01 (`measurements/orbit.json`).
 
 The packed-install check uses the real Store backend with a generated catalogue
-only in scratch. It verifies paused downloads are rejected, inactive source stays
+only in scratch. It verifies inactive source stays
 packed, selected components preserve other choices, payload hashes match, and
 removal preserves unrelated settings:
 
@@ -70,6 +72,6 @@ The dated result and limitations are recorded in
 aethctl (GPL-3.0-only), including the trajectory and popout design.
 
 This item now shares the `subshells/` catalogue with full presets. Its
-`componentsOnly` declaration keeps the bar and any real launcher independently
-selectable. Capture ledgers retain the paths, hashes and timestamps from the
+`orbit-default` preset is the complete subshell: the bar, which stays
+independently selectable. Capture ledgers retain the paths, hashes and timestamps from the
 original native runs before the folder move; the images were not recaptured.

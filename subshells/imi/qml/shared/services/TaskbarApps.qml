@@ -209,25 +209,10 @@ Singleton {
         root.syncPinnedFileOrder()
     }
 
-    // Bumped once after DynamicTheme generation completes. Keep color changes independent
-    // from icon invalidation so a palette update cannot repeatedly recreate icon textures
-    // while the theme is still being built.
+    // Bumped once after the icon loader reports a theme change. Keep color changes
+    // independent from icon invalidation so a palette update cannot repeatedly recreate
+    // icon textures.
     property int iconThemeRevision: 0
-    /// Set by IconThemes while it applies a pack: that sequence redraws once, at its end.
-    property bool iconPackApplying: false
-
-    // The recolor script writes this hash last, after DynamicTheme has been swapped in and the
-    // icon loader told about it. It is watched here rather than in IconThemes: that service
-    // only loads with the settings page, so a wallpaper change redrew nothing and icons that
-    // stay on screen (the dock) kept the old colours until they were recreated.
-    FileView {
-        path: Quickshell.env("HOME") + "/.local/share/icons/DynamicTheme.colhash"
-        watchChanges: true
-        onFileChanged: {
-            if (!root.iconPackApplying)
-                iconRedrawTimer.restart()
-        }
-    }
 
     Process {
         id: iconChangedWatch
@@ -236,7 +221,7 @@ Singleton {
             "type='signal',interface='org.kde.KIconLoader',member='iconChanged'"])
         stdout: SplitParser {
             onRead: data => {
-                if (String(data).includes("member=iconChanged") && !root.iconPackApplying)
+                if (String(data).includes("member=iconChanged"))
                     iconRedrawTimer.restart()
             }
         }

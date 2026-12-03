@@ -18,20 +18,17 @@ Item {
     property real blurStrength: 1.0
     property real tint: 0.0
     property real rim: 0.45
-    property vector2d filletDir: Qt.vector2d(0, 0)
-    property real filletRadius: 0
-    property real filletInset: 0
-    property bool earsOnly: false
-    property rect boxRect: Qt.rect(0, 0, 0, 0)
     property Item maskItem: null
+    property Item field: null
     property real bezelSize: Math.max(5, Math.min(26, Math.min(width, height) * 0.36))
     property bool standalone: false
     property bool surfaceEnabled: true
+    property bool alwaysOn: false
     property var screenOverride: null
     property bool useSnapshot: false
 
     readonly property bool liquid: ThemeBackend.liquidGlass
-    readonly property real blurPad: liquid ? 0 : 64
+    readonly property real blurPad: liquid ? 0 : 64 * Math.max(1, blurStrength)
     readonly property bool isGlassBackdrop: true
     property int consumers: 0
     property int nestLevel: 0
@@ -47,7 +44,7 @@ Item {
     readonly property string wallpaperUrl: wallpaperPath !== ""
         ? "file://" + wallpaperPath + "?rev=" + revision : ""
     readonly property bool active: surfaceEnabled && parentVisible
-        && ThemeBackend.blurBackground && ThemeBackend.elementOpacity < 0.999
+        && (alwaysOn || (ThemeBackend.blurBackground && ThemeBackend.elementOpacity < 0.999))
         && width > 0 && height > 0 && hostScreen !== null
         && wallpaperPath !== "" && (hostWindow ? hostWindow.visible : true)
 
@@ -80,20 +77,15 @@ Item {
     property var geoSig: [NaN, 0, 0, 0, 0, 0, 0, 0]
 
     function refreshGeometry() {
-        const w = root.hostWindow;
         const scr = root.hostScreen;
         if (!scr) return;
+        const w = root.hostWindow;
         let wx = 0;
         let wy = 0;
-        if (w && w.anchors && !root.effectiveScreenOverride) {
-            const a = w.anchors;
-            const m = w.margins;
-            if (a.left) wx = m.left;
-            else if (a.right) wx = scr.width - w.width - m.right;
-            else wx = (scr.width - w.width) / 2;
-            if (a.top) wy = m.top;
-            else if (a.bottom) wy = scr.height - w.height - m.bottom;
-            else wy = (scr.height - w.height) / 2;
+        if (w && !root.effectiveScreenOverride) {
+            const o = SurfaceRegistry.windowOrigin(w, scr);
+            wx = o.x;
+            wy = o.y;
         }
         const p0 = root.mapFromItem(null, -wx, -wy);
         const px = root.mapFromItem(null, 1 - wx, -wy);
@@ -176,84 +168,137 @@ Item {
         id: rendered
         anchors.fill: parent
 
-        MultiEffect {
-            id: blurred
-            x: -root.blurPad
-            y: -root.blurPad
-            width: root.width + 2 * root.blurPad
-            height: root.height + 2 * root.blurPad
-            visible: false
-            source: root.liquid ? null : content
-            autoPaddingEnabled: false
-            blurEnabled: !root.liquid
-            blurMax: 64
-            blur: Math.min(1.0, root.blurStrength)
+        Loader {
+            anchors.fill: parent
+            active: !root.liquid
+            sourceComponent: Component {
+                Item {
+                    anchors.fill: parent
+
+                    MultiEffect {
+                        id: blurred
+                        x: -root.blurPad
+                        y: -root.blurPad
+                        width: root.width + 2 * root.blurPad
+                        height: root.height + 2 * root.blurPad
+                        visible: false
+                        source: content
+                        autoPaddingEnabled: false
+                        blurEnabled: true
+                        blurMax: 64
+                        blur: Math.min(1.0, root.blurStrength)
+                        blurMultiplier: Math.max(0, root.blurStrength - 1.0)
+                    }
+
+                    // The blur runs over a padded copy so its edges sample real wallpaper, then is cropped back.
+                    ShaderEffectSource {
+                        id: blurCrop
+                        anchors.fill: parent
+                        visible: false
+                        sourceItem: blurred
+                        sourceRect: Qt.rect(root.blurPad, root.blurPad, root.width, root.height)
+                        smooth: true
+                    }
+
+                    Loader {
+                        anchors.fill: parent
+                        sourceComponent: root.field !== null ? fieldMaskComp : (root.maskItem !== null ? itemMaskComp : roundedMaskComp)
+                    }
+
+                    Component {
+                        id: itemMaskComp
+                        MultiEffect {
+                            anchors.fill: parent
+                            source: blurCrop
+                            maskEnabled: true
+                            maskSource: root.maskItem
+                        }
+                    }
+
+                    Component {
+                        id: roundedMaskComp
+                        ShaderEffect {
+                            anchors.fill: parent
+                            property variant src: blurCrop
+                            property vector2d itemSize: Qt.vector2d(width, height)
+                            property vector4d radii: Qt.vector4d(root.topLeftRadius, root.topRightRadius, root.bottomRightRadius, root.bottomLeftRadius)
+                            property real fillAlpha: Math.min(0.98, ThemeBackend.elementOpacity)
+                            fragmentShader: "file://" + Caching.assetsPath + "/shaders/ui/rounded_mask.frag.qsb"
+                        }
+                    }
+
+                    Component {
+                        id: fieldMaskComp
+                        ShaderEffect {
+                            anchors.fill: parent
+                            property variant src: blurCrop
+                            property vector2d itemSize: Qt.vector2d(width, height)
+                            property real fillAlpha: Math.min(0.98, ThemeBackend.elementOpacity)
+                            property vector2d origin: root.field ? root.field.origin : Qt.vector2d(0, 0)
+                            property real smoothing: root.field ? root.field.smoothing : 0
+                            property real dpr: root.field ? root.field.dpr : 0
+                            property vector4d s0: root.field ? root.field.s0 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d s1: root.field ? root.field.s1 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d s2: root.field ? root.field.s2 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d s3: root.field ? root.field.s3 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d s4: root.field ? root.field.s4 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d s5: root.field ? root.field.s5 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d r0: root.field ? root.field.r0 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d r1: root.field ? root.field.r1 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d r2: root.field ? root.field.r2 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d r3: root.field ? root.field.r3 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d r4: root.field ? root.field.r4 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d r5: root.field ? root.field.r5 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d k0: root.field ? root.field.k0 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d k1: root.field ? root.field.k1 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d o0: root.field ? root.field.o0 : Qt.vector4d(0, 0, 0, 0)
+                            property vector4d o1: root.field ? root.field.o1 : Qt.vector4d(0, 0, 0, 0)
+                            fragmentShader: "file://" + Caching.assetsPath + "/shaders/ui/surface_field_tex.frag.qsb"
+                        }
+                    }
+                }
+            }
         }
 
-        // The blur runs over a padded copy so its edges sample real wallpaper, then is cropped back.
-        ShaderEffectSource {
-            id: blurCrop
+        Loader {
             anchors.fill: parent
-            visible: false
-            sourceItem: root.liquid ? null : blurred
-            sourceRect: Qt.rect(root.blurPad, root.blurPad, root.width, root.height)
-            smooth: true
-        }
-
-        MultiEffect {
-            anchors.fill: parent
-            visible: !root.liquid && root.maskItem !== null
-            source: visible ? blurCrop : null
-            maskEnabled: true
-            maskSource: root.maskItem
-        }
-
-        ShaderEffect {
-            anchors.fill: parent
-            visible: !root.liquid && root.maskItem === null
-            property variant src: blurCrop
-            property vector2d itemSize: Qt.vector2d(width, height)
-            property vector4d radii: Qt.vector4d(root.topLeftRadius, root.topRightRadius, root.bottomRightRadius, root.bottomLeftRadius)
-            property real fillAlpha: Math.min(0.98, ThemeBackend.elementOpacity)
-            fragmentShader: "file://" + Caching.assetsPath + "/shaders/ui/rounded_mask.frag.qsb"
-        }
-
-        LiquidGlass {
-            anchors.fill: parent
-            visible: root.liquid
-            src: content
-            topLeftRadius: root.topLeftRadius
-            topRightRadius: root.topRightRadius
-            bottomLeftRadius: root.bottomLeftRadius
-            bottomRightRadius: root.bottomRightRadius
-            tintColor: ThemeBackend.base
-            tintAmount: Math.max(root.tint, 0.12) * (1 - 0.5 * root.nest)
-            frost: Math.max(0.5, root.blurStrength * 2.5) * 1.08 * (1 - 0.5 * root.nest)
-            rim: root.rim * (1 - 0.35 * root.nest)
-            nest: root.nest
-            bezel: root.bezelSize
-            filletDir: root.filletDir
-            filletRadius: root.filletRadius
-            filletInset: root.filletInset
-            earsOnly: root.earsOnly
-            boxRect: root.boxRect
-            validRect: root.validRect
-            unpremul: 1
-            clear: root.nestLevel >= 1 ? 1 : 0
-            cursorPos: Qt.point(root.cursorX, root.cursorY)
-            hover: root.hoverAmount
+            active: root.liquid
+            onLoaded: root.refreshTexture()
+            sourceComponent: Component {
+                LiquidGlass {
+                    anchors.fill: parent
+                    src: content
+                    topLeftRadius: root.topLeftRadius
+                    topRightRadius: root.topRightRadius
+                    bottomLeftRadius: root.bottomLeftRadius
+                    bottomRightRadius: root.bottomRightRadius
+                    tintColor: ThemeBackend.base
+                    tintAmount: Math.max(root.tint, 0.12) * (1 - 0.5 * root.nest)
+                    frost: Math.max(0.5, root.blurStrength * 2.5) * 1.08 * (1 - 0.5 * root.nest)
+                    rim: root.rim * (1 - 0.35 * root.nest)
+                    nest: root.nest
+                    bezel: root.bezelSize
+                    field: root.field
+                    validRect: root.validRect
+                    unpremul: 1
+                    clear: root.nestLevel >= 1 ? 1 : 0
+                    cursorPos: Qt.point(root.cursorX, root.cursorY)
+                    hover: root.hoverAmount
+                }
+            }
         }
     }
 
     ShaderEffectSource {
         id: glassTexture
         anchors.fill: parent
-        sourceItem: rendered
+        sourceItem: root.liquid ? rendered : null
         live: false
         mipmap: true
         visible: false
         smooth: true
         format: ShaderEffectSource.RGBA8
+        onSourceItemChanged: if (sourceItem) scheduleUpdate()
     }
 
     HoverHandler {

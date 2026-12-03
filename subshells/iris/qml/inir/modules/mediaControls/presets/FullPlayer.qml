@@ -111,7 +111,7 @@ Item {
                 anchors.fill: source
                 saturation: Appearance.angelEverywhere
                     ? Appearance.angel.blurSaturation
-                    : (Appearance.effectsEnabled ? 0.2 : 0)
+                    : (Appearance.effectsEnabled ? Appearance.aurora.backdropSaturation : 0)
                 blurEnabled: Appearance.effectsEnabled
                 blurMax: 64
                 blur: Appearance.effectsEnabled ? 1 : 0
@@ -258,6 +258,7 @@ Item {
                     implicitHeight: 16
                     position: playerBase.effectivePosition
                     length: playerBase.effectiveLength
+                    live: playerBase.effectiveIsLive
                     canSeek: playerBase.effectiveCanSeek
                     isPlaying: playerBase.effectiveIsPlaying
                     highlightColor: Appearance.zzzEverywhere ? (effectiveColors?.colPrimary ?? Appearance.zzz.accent)
@@ -275,12 +276,15 @@ Item {
                     onSeekRequested: seconds => playerBase.seek(seconds)
                 }
 
-                // Time + controls
+                // Time + controls. The spacers make the gaps: a fixed spacing on top pushed zzz's wider figures past the
+                // plate's inset on a medium widget.
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: 4
+                    spacing: 0
 
                     StyledText {
+                        id: timeStartLabel
+                        Layout.preferredWidth: Math.max(timeStartLabel.implicitWidth, timeEndLabel.implicitWidth)
                         text: StringUtils.friendlyTimeForSeconds(playerBase.effectivePosition)
                         font.pixelSize: Appearance.font.pixelSize.smallest
                         font.family: Appearance.font.family.numbers
@@ -338,7 +342,11 @@ Item {
                     Item { Layout.fillWidth: true }
 
                     StyledText {
-                        text: StringUtils.friendlyTimeForSeconds(playerBase.effectiveLength)
+                        // Both times as wide as the wider: the keys between them sit on the row's centre.
+                        id: timeEndLabel
+                        Layout.preferredWidth: Math.max(timeStartLabel.implicitWidth, timeEndLabel.implicitWidth)
+                        horizontalAlignment: Text.AlignRight
+                        text: playerBase.lengthText
                         font.pixelSize: Appearance.font.pixelSize.smallest
                         font.family: Appearance.font.family.numbers
                         color: Appearance.zzzEverywhere ? Appearance.zzz.ink

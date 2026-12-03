@@ -4,18 +4,18 @@
   "scope": "Store subshells/tansu/** only",
   "components": {
     "subshell": "qml/Scene.qml",
-    "bar": "qml/bar/Main.qml",
+    "bar": "qml/components/bar/tansu/Main.qml",
     "launcher": {
       "id": "tansu-phone",
-      "entry": "qml/launcher/Main.qml",
-      "preview": "qml/launcher/Preview.qml"
+      "entry": "qml/components/launcher/tansu-phone/Main.qml",
+      "preview": "qml/components/launcher/tansu-phone/Preview.qml"
     },
     "dock": null,
     "desktopWidgets": null
   },
   "sourceGroups": [
-    "qml/bar",
-    "qml/launcher",
+    "qml/components/bar/tansu",
+    "qml/components/launcher/tansu-phone",
     "qml/extras",
     "qml/shared",
     "qml/scripts (only used lyrics and Discord bridges)",

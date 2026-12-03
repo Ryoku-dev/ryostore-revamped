@@ -246,7 +246,7 @@ AbstractBackgroundWidget {
     }
 
     property string timeText: Qt.locale().toString(displayClock.date, root._timePattern)
-    property string dateText: Qt.locale().toString(displayClock.date, root._datePattern)
+    property string dateText: Translation.locale.toString(displayClock.date, root._datePattern)
 
     Binding {
         target: root
@@ -372,13 +372,13 @@ AbstractBackgroundWidget {
         screenY: root.y + Math.round(8 * root.scaleFactor)
         screenWidth: root.scaledScreenWidth
         screenHeight: root.scaledScreenHeight
-        shown: !root.irisFaced && root.textClockStyle
+        shown: root.materialShown && root.textClockStyle
             && (root.backgroundOpacity > 0 || root.borderWidth > 0 || root.effectiveBlur)
     }
 
     Column {
         id: contentColumn
-        visible: !root.irisFaced
+        visible: root.materialShown
         anchors.centerIn: parent
         width: root.implicitWidth
         height: root.implicitHeight
@@ -387,7 +387,7 @@ AbstractBackgroundWidget {
         FadeLoader {
             id: cookieClockLoader
             x: Math.round((parent.width - width) / 2)
-            shown: !root.irisFaced && root.clockStyle === "cookie"
+            shown: root.materialShown && root.clockStyle === "cookie"
             width: item?.desiredImplicitWidth ?? 0
             height: item?.desiredImplicitHeight ?? 0
             sourceComponent: Column {
@@ -425,7 +425,7 @@ AbstractBackgroundWidget {
         FadeLoader {
             id: digitalClockLoader
             x: Math.round((parent.width - width) / 2)
-            shown: !root.irisFaced && root.clockStyle === "digital"
+            shown: root.materialShown && root.clockStyle === "digital"
             width: item?.desiredImplicitWidth ?? 0
             height: item?.desiredImplicitHeight ?? 0
             sourceComponent: ColumnLayout {
@@ -487,7 +487,7 @@ AbstractBackgroundWidget {
         FadeLoader {
             id: instrumentClockLoader
             x: Math.round((parent.width - width) / 2)
-            shown: !root.irisFaced && root.clockStyle === "instrument"
+            shown: root.materialShown && root.clockStyle === "instrument"
             // Known before Loader construction: no zero-size frame on entry.
             width: Math.round(230 * root.scaleFactor * root.timeScale / 100)
             height: width
@@ -627,7 +627,7 @@ AbstractBackgroundWidget {
                         Layout.topMargin: Math.round(6 * root.scaleFactor)
                         visible: root.showDate
                         Layout.maximumWidth: dialClock.side * 0.64
-                        text: root.widgetCase(Qt.locale().toString(displayClock.date, "ddd d MMM"))
+                        text: root.widgetCase(Translation.locale.toString(displayClock.date, "ddd d MMM"))
                         elide: Text.ElideRight
                         color: root.widgetInkMuted
                         font {
@@ -645,7 +645,7 @@ AbstractBackgroundWidget {
         FadeLoader {
             id: androidStackedClockLoader
             x: Math.round((parent.width - width) / 2)
-            shown: !root.irisFaced && root.clockStyle === "androidStacked"
+            shown: root.materialShown && root.clockStyle === "androidStacked"
             width: item?.desiredImplicitWidth ?? 0
             height: item?.desiredImplicitHeight ?? 0
             sourceComponent: AndroidStackedClock {
@@ -667,7 +667,7 @@ AbstractBackgroundWidget {
         FadeLoader {
             id: pixelClockLoader
             x: Math.round((parent.width - width) / 2)
-            shown: !root.irisFaced && root.clockStyle === "pixel"
+            shown: root.materialShown && root.clockStyle === "pixel"
             width: item?.desiredImplicitWidth ?? 0
             height: item?.desiredImplicitHeight ?? 0
             sourceComponent: PixelClock {

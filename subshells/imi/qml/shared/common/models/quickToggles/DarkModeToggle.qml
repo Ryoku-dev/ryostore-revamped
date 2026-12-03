@@ -15,28 +15,18 @@ QuickToggleModel {
     hasMenu: true
     
     mainAction: () => {
+        const dark = !Appearance.m3colors.darkmode;
+        // The separate wallpaper goes with the mode; the mode is the theme's.
         if (Config.options?.background?.useSeparateLightModeWallpaper) {
-            if (Appearance.m3colors.darkmode) {
-                // Switching to light mode
-                const lightPath = Config.options.background.lightModeWallpaperPath;
-                if (lightPath && lightPath !== "") {
-                    Wallpapers.applyLightModeWallpaper(lightPath);
-                    return;
-                }
-            } else {
-                // Switching to dark mode
-                const darkPath = Config.options.background.wallpaperPath;
-                if (darkPath && darkPath !== "") {
-                    Wallpapers.apply(darkPath, true);
-                    return;
-                }
+            const path = dark ? Config.options.background.wallpaperPath : Config.options.background.lightModeWallpaperPath;
+            if (path && path !== "") {
+                if (dark)
+                    Wallpapers.apply(path, true);
+                else
+                    Wallpapers.applyLightModeWallpaper(path);
             }
         }
-        if (Appearance.m3colors.darkmode) {
-            Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "light", "--noswitch"]);
-        } else {
-            Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "dark", "--noswitch"]);
-        }
+        MaterialThemeLoader.setDarkMode(dark);
     }
 
     tooltipText: Translation.tr("Dark Mode")

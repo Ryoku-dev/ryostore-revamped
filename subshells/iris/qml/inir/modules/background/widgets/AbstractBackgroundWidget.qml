@@ -2156,6 +2156,9 @@ AbstractWidget {
     property string irisDefaultSize: root.irisSizes[0]
     property var irisOptions: []
     readonly property bool irisFaced: root.widgetIris && root.irisFace !== null
+    // A Ryoku slot renders a widget's irisFace itself and never shows the widget, so neither its own face copy
+    // nor its Material body is built there; outside a slot the Material body loads only while no face is worn.
+    readonly property bool materialShown: !root.irisFaced && !(root.ryokuHosted && root.irisFace !== null)
     readonly property var irisMaterials: ["glass", "clear", "solid", "tinted"]
     readonly property string irisMaterial: {
         const own = String(root._readConfigKey("iris.material") ?? "auto")
@@ -2217,11 +2220,10 @@ AbstractWidget {
         _irisSizeSettle.restart()
     }
 
-    readonly property Item irisFaceView: irisFaceLoader.item
     Loader {
         id: irisFaceLoader
         anchors.fill: parent
-        active: root.irisFaced
+        active: root.irisFaced && !root.ryokuHosted
         opacity: root.widgetOpacity * root.dimOpacity
         sourceComponent: root.irisFace
     }

@@ -14,6 +14,10 @@ Item {
     anchors.fill: parent
     clip: true
 
+    property bool previewMode: false
+
+    readonly property bool christmasRunning: Festive.decorations && root.visible
+
     property real minWidth: 150
     property real minHeight: 150
     property real maxWidth: 1000
@@ -29,35 +33,17 @@ Item {
 
     property bool isVisVisible: visible
 
-    property bool isSubscribed: false
-
-    onIsVisVisibleChanged: updateSubscription()
-
-    function updateSubscription() {
-        if (isVisVisible && !isSubscribed) {
-            isSubscribed = true;
-            Cava.registerConsumer();
-        } else if (!isVisVisible && isSubscribed) {
-            isSubscribed = false;
-            Cava.unregisterConsumer();
-        }
-    }
-
-    Component.onCompleted: {
-        updateSubscription();
-    }
-
-    Component.onDestruction: {
-        if (isSubscribed) {
-            isSubscribed = false;
-            Cava.unregisterConsumer();
-        }
+    SubscriptionGate {
+        id: spectrumGate
+        target: Spectrum
+        acquire: "registerConsumer"
+        release: "unregisterConsumer"
+        wanted: root.isVisVisible
     }
 
     property int barCount: 64
-    property var rawBarLevels: Cava.barLevels
+    property var rawBarLevels: Spectrum.barLevels
 
-    // Sub-bass and kick strength for the glow and the disc bounce
     property var beat: {
         let source = rawBarLevels;
         if (!source || source.length === 0) return { bass: 0.0, kick: 0.0 };
@@ -91,7 +77,7 @@ Item {
             width: (root.artRadius * 2) + (root.maxBarHeight * 2.0)
             height: width
             radius: width / 2
-            color: ThemeBackend.mauve
+            color: Festive.decorations ? Festive.red : ThemeBackend.mauve
             opacity: (root.isMediaActive && MprisController.isPlaying) ? (0.005 + (root.bassLevel * 0.035)) : 0.0
             scale: 0.985 + (root.bassLevel * 0.0375)
 
@@ -116,7 +102,7 @@ Item {
             width: (root.artRadius * 2) + (root.maxBarHeight * 1.35)
             height: width
             radius: width / 2
-            color: ThemeBackend.mauve
+            color: Festive.decorations ? Festive.gold : ThemeBackend.mauve
             opacity: (root.isMediaActive && MprisController.isPlaying) ? (0.01 + (root.kickLevel * 0.055)) : 0.0
             scale: 0.992 + (root.kickLevel * 0.02625)
 
@@ -139,7 +125,7 @@ Item {
             anchors.centerIn: parent
             width: (root.artRadius + root.maxBarHeight) * 2 + 2
             height: width
-            active: root.isSubscribed
+            active: spectrumGate.active
             continuous: root.continuous
             count: root.continuous ? 96 : root.barCount
             mirrored: false
@@ -155,6 +141,7 @@ Item {
             opacityBase: 0.4
             opacityRange: 0.6
             tintStrength: 0.45
+            color: Festive.decorations ? Festive.red : ThemeBackend.mauve
         }
 
         Item {
@@ -202,7 +189,7 @@ Item {
                 radius: width / 2
                 color: ThemeBackend.surface1
                 border.width: discContainer.borderWidth
-                border.color: (root.isMediaActive && MprisController.isPlaying) ? (ThemeBackend.mauve) : (ThemeBackend.overlay0)
+                border.color: (root.isMediaActive && MprisController.isPlaying) ? (Festive.decorations ? Festive.gold : ThemeBackend.mauve) : ThemeBackend.overlay0
                 Behavior on border.color { ColorAnimation { duration: 500 } }
 
                 NumberAnimation on rotation {
@@ -327,6 +314,17 @@ Item {
                             }
                         }
                     }
+                }
+            }
+
+            Loader {
+                active: Festive.decorations
+                anchors.fill: parent
+                z: 10
+                sourceComponent: MusicRoundChristmasDecor {
+                    diameter: discContainer.width
+                    playing: root.isMediaActive && MprisController.isPlaying
+                    running: root.christmasRunning
                 }
             }
         }

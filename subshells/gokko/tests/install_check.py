@@ -34,8 +34,6 @@ retained = [entry for entry in original if (entry["check"], entry["file"], entry
 (catalogue / "tools").mkdir()
 (catalogue / "tools/behaviour-allowlist.json").write_text(json.dumps({"schema":1,"entries":retained}))
 build(catalogue, [label], check=False)
-registry_path = catalogue / "subshells/registry.json"
-registry = json.loads(registry_path.read_text())
 home = base / "home"
 home.mkdir()
 runtime = base / "run"
@@ -66,12 +64,6 @@ def run(*command, success=True):
 
 
 print("Artifacts:", base, flush=True)
-paused = run("install", "subshells", "gokko", success=False)
-assert paused.returncode and "paused" in (paused.stdout + paused.stderr).lower()
-# Unpause only this private catalogue copy so the candidate can be installed.
-registry["subshells"][0]["downloadPaused"] = False
-registry["subshells"][0].pop("downloadPauseReason", None)
-registry_path.write_text(json.dumps(registry))
 run("install", "subshells", "gokko")
 config = home / ".config/ryoku"
 config.mkdir(parents=True, exist_ok=True)
@@ -106,7 +98,7 @@ assert launch["variant"] == "gokko-spotlight" and launch["hiddenApps"] == ["pres
 state["barStyle"] = "orpheus"
 shell.write_text(json.dumps(state))
 run("internal", "shells-sync")
-assert record()["inUse"] and "widgets" in json.loads(index_path.read_text())["activeOwns"]
+assert record()["inUse"] and "dock" in json.loads(index_path.read_text())["activeOwns"]
 run("remove", "subshells", "gokko")
 state, launch = json.loads(shell.read_text()), json.loads(launcher.read_text())
 assert state["subshell"] == "" and state["barStyle"] == "orpheus"
@@ -114,9 +106,9 @@ assert state["dock"]["design"] == "ryoku" and state["unrelated"] == 42
 assert launch["variant"] == "" and launch["hiddenApps"] == ["preserved.desktop"]
 assert not unpacked.exists()
 assert not (home / ".local/state/ryoku/store/qml/gokko").exists()
-result = {"pausedInstallRejected": True, "packedWhileInactive": True,
+result = {"packedWhileInactive": True,
           "launcherOnlyPrepared": True, "fullPresetApplied": True,
-          "mixedBarKeepsWidgets": True, "removalPreservesOtherChoices": True,
+          "mixedBarKeepsParts": True, "removalPreservesOtherChoices": True,
           "payloadRoot": str(payload)}
 (base / "result.json").write_text(json.dumps(result, indent=2) + "\n")
 print("PASS: install, packing, preset, mixing and removal; payload:", payload)

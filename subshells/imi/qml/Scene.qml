@@ -1,24 +1,20 @@
 pragma ComponentBehavior: Bound
 
 import stage.modules.common as PlatformTime
+import stage as Stage
 import QtQuick
 import Quickshell
 import shell.services as HostServices
 import "shared/common"
 import "bar/island/core"
-import "extras/sidebarPolicies"
-import "extras/sidebarDashboard"
-import "extras/sessionScreen"
 import "extras/mediaControls"
 import "extras/bluetoothConnectionPopup"
 import "extras/bluetoothPairing"
 import "extras/modeFlashPopup"
 import "extras/alarmRingingPopup"
 import "extras/timerAlertPopup"
-import "extras/polkit"
 import "extras/screenCorners"
 import "extras/wrappedFrame"
-import "extras/modes"
 import "shared/common/panels/windowSwitcher"
 import "shared/services"
 import "shared"
@@ -36,10 +32,23 @@ Scope {
     }
     Component.onDestruction: Qt.callLater(() => Runtime.subshellUsers--)
 
-    SidebarPolicies {}
-    SidebarDashboard {}
+    // The two sidebars, the modes overlay and the window switcher draw nothing
+    // until asked, and their trees take seconds to compile. They load by URL in
+    // the background once the Scene is up, so the desktop's first frame and
+    // Ryoku's own surfaces never wait for them; their shortcuts and IPC targets
+    // register as soon as each finishes.
+    Loader {
+        asynchronous: true
+        source: "extras/sidebarPolicies/SidebarPolicies.qml"
+    }
+    Loader {
+        asynchronous: true
+        source: "extras/sidebarDashboard/SidebarDashboard.qml"
+    }
 
-    SessionScreen {}
+    // The session screen and the password prompt are separate parts
+    // (components/powerMenu/imi-session, components/polkit/imi-polkit), which
+    // imi-default selects with this bundle.
     MediaControls {}
 
     Loader {
@@ -61,17 +70,46 @@ Scope {
     }
     ScreenCorners {}
 
-    Polkit {}
     Loader {
         active: scene.usingWrappedFrame
         sourceComponent: WrappedFrame {}
     }
     Loader {
         active: Config.options.modes.overlayEnabled
-        sourceComponent: ModesApp {}
+        asynchronous: true
+        source: "extras/modes/ModesApp.qml"
     }
-    WindowSwitcherPanel {}
+    Loader {
+        asynchronous: true
+        source: "shared/common/panels/windowSwitcher/WindowSwitcherPanel.qml"
+    }
     WindowSwitcherPeek {}
+
+    // Edit Mode's chrome (shared/editor), which ii's family mounts beside the
+    // background. Loaded by URL only while the mode is on or on its way out:
+    // `editMode open` (or the editModeToggle shortcut) creates it with its
+    // surface, and it is destroyed once the exit has finished.
+    LazyLoader {
+        active: GlobalStates.editMode || GlobalStates.editProgress > 0
+        source: Qt.resolvedUrl("shared/editor/EditModeChrome.qml")
+    }
+    // Imi's Edit Mode and Ryoku's Stage Editor are two chromes framing the same
+    // desktop: the one asked for last takes the screen and the other closes.
+    Connections {
+        target: GlobalStates
+        function onEditModeChanged() {
+            if (GlobalStates.editMode && Stage.GlobalStates.editMode)
+                Stage.GlobalStates.closeEditMode();
+        }
+    }
+    Connections {
+        target: Stage.GlobalStates
+        function onEditModeChanged() {
+            if (Stage.GlobalStates.editMode && GlobalStates.editMode)
+                GlobalStates.closeEditMode();
+        }
+    }
+
     // background.wallpaperPath follows the host Session wallpaper (used by
     // the sidebar banner and search previews).
     function syncWallpaperPath() {

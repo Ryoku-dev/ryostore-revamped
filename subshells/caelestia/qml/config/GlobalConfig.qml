@@ -598,6 +598,9 @@ Singleton {
         onRoundingChanged: if (root._ready) root.set(["border", "rounding"], rounding)
         property int smoothing: root._v(["border", "smoothing"], 20)
         onSmoothingChanged: if (root._ready) root.set(["border", "smoothing"], smoothing)
+        // upstream BorderConfig's read-only minThickness and clampedThickness
+        readonly property int minThickness: 2
+        readonly property int clampedThickness: Math.max(minThickness, thickness)
     }
     readonly property QtObject dashboard: QtObject {
         property bool enabled: root._v(["dashboard", "enabled"], true)
@@ -850,9 +853,9 @@ Singleton {
         readonly property ConfigList quickToggles: ConfigList { store: root; path: ["utilities", "quickToggles"]; defaults: [{"id": "wifi", "enabled": true}, {"id": "bluetooth", "enabled": true}, {"id": "mic", "enabled": true}, {"id": "settings", "enabled": true}, {"id": "gameMode", "enabled": true}, {"id": "wallpaperPlaying", "enabled": true}, {"id": "dnd", "enabled": true}, {"id": "vpn", "enabled": false}] }
     }
     readonly property QtObject paths: QtObject {
-        property string wallpaperDir: root._v(["paths", "wallpaperDir"], root._std(StandardPaths.writableLocation) + "/Wallpapers")
+        property string wallpaperDir: root._v(["paths", "wallpaperDir"], root._std(StandardPaths.PicturesLocation) + "/Wallpapers")
         onWallpaperDirChanged: if (root._ready) root.set(["paths", "wallpaperDir"], wallpaperDir)
-        property string lyricsDir: root._v(["paths", "lyricsDir"], root._std(StandardPaths.writableLocation) + "/Lyrics/")
+        property string lyricsDir: root._v(["paths", "lyricsDir"], root._std(StandardPaths.MusicLocation) + "/Lyrics/")
         onLyricsDirChanged: if (root._ready) root.set(["paths", "lyricsDir"], lyricsDir)
         property string sessionGif: root._v(["paths", "sessionGif"], "root:/assets/kurukuru.gif")
         onSessionGifChanged: if (root._ready) root.set(["paths", "sessionGif"], sessionGif)

@@ -13,6 +13,8 @@ Item {
 
     property bool isChecking: false
     property string localVersion: root.bare(Ryoku.Updates.installed) || "..."
+    // Upstream's installed package version; on Ryoku the installed release.
+    readonly property string packageVersion: root.localVersion
     property string remoteVersion: root.bare(Ryoku.Updates.latest)
     readonly property bool updateAvailable: Ryoku.Updates.notifyRyoku && Ryoku.Updates.ryokuAvailable
     property string lastNotifiedVersion: ""

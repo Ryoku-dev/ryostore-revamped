@@ -184,7 +184,7 @@ Item {
                     onCheckedChanged: Config.options.osd.indicators.pills = checked
 
                     StyledToolTip {
-                        text: Translation.tr("Show pills sent with: qs -c ii ipc call osd pill <icon> <label> <on|off>")
+                        text: Translation.tr("Show pills sent with: qs -c ii ipc call imi-osd pill <icon> <label> <on|off>")
                     }
                 }
             }

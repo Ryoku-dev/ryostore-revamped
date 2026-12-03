@@ -3,6 +3,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import shell.services as Ryoku
+import Ryoku.Ui.Singletons as Ui
+import "../../"
 
 // Python's settings live in the `python` key of ~/.config/ryoku/shell.json,
 // shared by the subshell and each independent component. The shell
@@ -16,10 +18,14 @@ Item {
 
     readonly property string settingsJsonPath: (Quickshell.env("XDG_CONFIG_HOME")
         || (Quickshell.env("HOME") + "/.config")) + "/ryoku/shell.json"
+    readonly property string homeDir: Quickshell.env("HOME") || ""
+    // Upstream's per-user config dir; Python's settings live in shell.json.
+    readonly property string userConfigDir: Caching.stateDir
 
     readonly property var defaultSettings: ({})
     property bool dataReady: true
     property var rawSettings: ({})
+    readonly property var barMonitors: (rawSettings && rawSettings.bar && Array.isArray(rawSettings.bar.monitors)) ? rawSettings.bar.monitors : null
     property int hostSettingsRevision: 0
     readonly property bool hostNotificationSoundEnabled: {
         const revision = hostSettingsRevision;
@@ -34,10 +40,10 @@ Item {
     signal settingsLoaded()
 
     // Ryoku's single global system font (shell.json top-level fontFamily),
-    // passed through the daemon's settings.patch. The service Config is what
-    // `Config` names inside this file (no module import here); ported
-    // surfaces reach the global font through these two members because in
-    // their scope the style's own singleton shadows the service name.
+    // passed through the daemon's settings.patch. This file reaches the
+    // service as Ryoku.Config; ported surfaces reach the global font through
+    // these two members because in their scope the style's own singleton
+    // shadows the service name.
     property string globalFontFamily: ""
 
     function setGlobalFontFamily(name) {
@@ -153,42 +159,62 @@ Item {
         Quickshell.execDetached(["bash", "-c", cmd]);
     }
 
-    function getSetting(key, fallbackValue) {
+    // A bar shows where Ryoku's Displays page leaves the bar on, and where the
+    // style's own monitor list (upstream bar.monitors) names the screen.
+    function isBarEnabledOnScreen(screen) {
+        let name = (typeof screen === "string") ? screen : (screen && screen.name ? screen.name : "");
+        if (!name) return false;
+        if (!Ui.Tokens.barEnabledFor(name)) return false;
+        let monitors = config.barMonitors;
+        if (!Array.isArray(monitors)) return true;
+        return monitors.indexOf(name) !== -1;
+    }
+
+    // Upstream walks the tree by hand to skip JSON; settings arriving from the
+    // daemon can hold QVariant lists that fail Array.isArray, and only the
+    // JSON round trip turns them back into arrays. Same result otherwise:
+    // undefined and functions drop, undefined array slots become null.
+    function cloneValue(val) {
+        if (val === null || typeof val !== "object") return val;
+        try {
+            return JSON.parse(JSON.stringify(val));
+        } catch (e) {
+            return val;
+        }
+    }
+
+    function _resolveSetting(key, fallbackValue) {
         let raw = rawSettings;
         if (!raw || typeof raw !== "object") {
-            if (fallbackValue !== null && typeof fallbackValue === "object") {
-                try { return JSON.parse(JSON.stringify(fallbackValue)); } catch (e) { return fallbackValue; }
-            }
             return fallbackValue;
         }
-
-        let val = undefined;
-        if (raw.hasOwnProperty(key) && raw[key] !== undefined && raw[key] !== null) {
-            val = raw[key];
-        } else if (typeof key === "string" && key.indexOf(".") !== -1) {
+        if (Object.prototype.hasOwnProperty.call(raw, key) && raw[key] !== undefined && raw[key] !== null) {
+            return raw[key];
+        }
+        if (typeof key === "string" && key.indexOf(".") !== -1) {
             let parts = key.split(".");
             let cur = raw;
             for (let i = 0; i < parts.length; i++) {
-                if (cur && typeof cur === "object" && cur.hasOwnProperty(parts[i])) {
+                if (cur && typeof cur === "object" && Object.prototype.hasOwnProperty.call(cur, parts[i])) {
                     cur = cur[parts[i]];
                 } else {
-                    val = fallbackValue;
-                    break;
+                    return fallbackValue;
                 }
             }
-            if (val === undefined) {
-                val = (cur !== undefined && cur !== null) ? cur : fallbackValue;
-            }
-        } else {
-            val = fallbackValue;
+            return (cur !== undefined && cur !== null) ? cur : fallbackValue;
         }
+        return fallbackValue;
+    }
 
+    // Read without copying: callers must not mutate the result.
+    function peekSetting(key, fallbackValue) {
+        return _resolveSetting(key, fallbackValue);
+    }
+
+    function getSetting(key, fallbackValue) {
+        let val = _resolveSetting(key, fallbackValue);
         if (val !== null && typeof val === "object") {
-            try {
-                return JSON.parse(JSON.stringify(val));
-            } catch (e) {
-                return val;
-            }
+            return cloneValue(val);
         }
         return val;
     }
@@ -200,10 +226,10 @@ Item {
     }
 
     function updateJsonBulk(dataObj) {
-        let next = JSON.parse(JSON.stringify(rawSettings || {}));
+        let next = cloneValue(rawSettings || {});
         for (let key in dataObj) {
             let val = dataObj[key];
-            let clonedVal = (val !== null && typeof val === "object") ? JSON.parse(JSON.stringify(val)) : val;
+            let clonedVal = (val !== null && typeof val === "object") ? cloneValue(val) : val;
             if (typeof key === "string" && key.indexOf(".") !== -1) {
                 setNestedValue(next, key, clonedVal);
             } else {
@@ -213,6 +239,14 @@ Item {
         if (areEqual(rawSettings, next)) return;
         // Optimistic: the in-memory tree updates now so every bound widget
         // retunes immediately, and the daemon echo refreshes it from disk.
+        rawSettings = next;
+        patchQueue("python", next);
+    }
+
+    function replaceSettings(settingsObj) {
+        if (!settingsObj || typeof settingsObj !== "object") return;
+        let next = cloneValue(settingsObj);
+        if (areEqual(rawSettings, next)) return;
         rawSettings = next;
         patchQueue("python", next);
     }

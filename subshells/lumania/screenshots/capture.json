@@ -511,7 +511,7 @@
   "sourceSha256": {
     "qml/FrameConfig.qml": "df37df562213b0e144c7205d54bfcffa41895e0c4f2be5d9d6515ab9325e0133",
     "qml/GlobalState.qml": "90dd0f4423c74c91ae9482ff2382acfe0122f8a3d7c8aeea4a845cb55543b356",
-    "qml/bar/Main.qml": "8f348e6d71ca65e5c8c56401c856dbba55cda80185fb91f9d8b4cdee58d31357",
+    "qml/components/bar/lumania/Main.qml": "8f348e6d71ca65e5c8c56401c856dbba55cda80185fb91f9d8b4cdee58d31357",
     "qml/components/FluidSpring.qml": "47ee7fd7a2d31d6f3c8bca69b1e5ae1593e93cff3e0a0439cda012c38a7fb90f",
     "qml/components/FrameCorner.qml": "1591682751e7f264a5dab99ee59b33f83fe19c080f5430b67c073a7932fdba7d",
     "qml/control/ControlCenter.qml": "346539f7e5dce654b97de6c57d52eaa4c4984f24f9ce50ca5a342c2f8cd1cbf1",

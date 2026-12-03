@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import "../../reusables"
 import "../../"
+import ".."
 import "NotesFormat.js" as NotesFormat
 
 Item {
@@ -13,26 +14,45 @@ Item {
 
     property int requestedLayoutTemplate: 1
     property bool isActiveTab: typeof isCurrentTarget !== "undefined" ? isCurrentTarget : true
+    readonly property bool widgetVisible: parent !== null && parent.visible !== undefined ? parent.visible : true
+    readonly property bool christmasRunning: Festive.decorations && root.widgetVisible && root.isActiveTab
     property string nerdFont: ThemeBackend.iconFont
     property string safeActiveEdge: typeof activeEdge !== "undefined" ? activeEdge : "left"
 
     property bool stateLoaded: false
-    property var interceptedShortcuts: isEditing ? ["Return", "Enter", "Left", "Right", "Up", "Down", "Escape"] : []
-    readonly property bool hasInputFocus: (typeof nameInput !== "undefined" && nameInput.hasFocus) || (typeof contentInput !== "undefined" && contentInput.hasFocus)
+    property var interceptedShortcuts: isEditing ? ["Return", "Enter", "Left", "Right", "Up", "Down"] : []
+    readonly property var contentField: (typeof contentLoader !== "undefined" && contentLoader) ? contentLoader.item : null
+    property string editorSeed: ""
+    readonly property real editorRadius: Math.min(ThemeBackend.borderRadius, s(24))
+    readonly property real editorItemRadius: Math.max(s(8), editorRadius - s(8))
+    readonly property bool hasInputFocus: (typeof nameInput !== "undefined" && nameInput.hasFocus) || (!!root.contentField && root.contentField.hasFocus)
 
     function unfocusInputs() {
         if (typeof nameInput !== "undefined" && typeof nameInput.releaseFocus === "function") {
             nameInput.releaseFocus();
         }
-        if (typeof contentInput !== "undefined" && typeof contentInput.releaseFocus === "function") {
-            contentInput.releaseFocus();
+        if (root.contentField && typeof root.contentField.releaseFocus === "function") {
+            root.contentField.releaseFocus();
         }
     }
 
-    Shortcut {
-        enabled: root.isActiveTab && root.isEditing
-        sequence: "Escape"
-        onActivated: root.saveCurrentNote()
+    function handleEscape() {
+        if (root.isEditing) {
+            root.saveCurrentNote();
+            return true;
+        }
+        if (root.selectedCount > 0) {
+            root.clearSelection();
+            return true;
+        }
+        return false;
+    }
+
+    function setEditorContent(text) {
+        root.editorSeed = text;
+        if (root.contentField) {
+            root.contentField.text = text;
+        }
     }
 
     function s(val) {
@@ -55,7 +75,7 @@ Item {
     function alpha(color, a) { return Qt.rgba(color.r, color.g, color.b, a); }
 
     function getStorageDir() {
-        return (typeof Caching !== "undefined" && Caching.stateDir ? Caching.stateDir : ((Quickshell.env("HOME") || "") + "/.local/state/serpantinum")) + "/quickactions";
+        return Caching.getStateDir("quickactions");
     }
 
     property var notesList: []
@@ -127,6 +147,7 @@ Item {
         if (expandProgress <= 0.001 && isEditing && !isDraggingV) {
             isEditing = false;
             editingNoteId = "";
+            editorSeed = "";
         }
     }
 
@@ -148,23 +169,12 @@ Item {
         return NotesFormat.formatPreciseTime(timestamp);
     }
 
-    Process {
-        id: saveNotesProc
-    }
-
-    Process {
-        id: loadNotesProc
-        command: ["bash", "-c", "FILE='" + root.getStorageDir() + "/notes.json'; if [ -f \"$FILE\" ]; then cat \"$FILE\"; else echo '[]'; fi"]
-        stdout: StdioCollector {
-            id: loadNotesOut
-            onStreamFinished: {
-                root.restoreNotes(loadNotesOut.text);
-            }
-        }
-    }
-
-    Component.onCompleted: {
-        loadNotesProc.running = true;
+    FileView {
+        id: notesStore
+        printErrors: false
+        path: root.getStorageDir() + "/notes.json"
+        onLoaded: root.restoreNotes(text())
+        onLoadFailed: root.restoreNotes("")
     }
 
     function restoreNotes(rawText) {
@@ -182,11 +192,7 @@ Item {
 
     function saveNotes() {
         if (!root.stateLoaded) return;
-        let dir = root.getStorageDir();
-        let jsonStr = JSON.stringify(root.notesList);
-        saveNotesProc.running = false;
-        saveNotesProc.command = ["bash", "-c", "mkdir -p '" + dir + "' && echo '" + jsonStr.replace(/'/g, "'\\''") + "' > '" + dir + "/notes.json'"];
-        saveNotesProc.running = true;
+        notesStore.setText(JSON.stringify(root.notesList));
     }
 
     function isSelected(id) {
@@ -245,7 +251,7 @@ Item {
         root.editingUpdatedAt = Date.now();
         root.editingNotePinned = false;
         nameInput.text = "";
-        contentInput.text = "";
+        root.setEditorContent("");
         root.isMarkdownPreview = false;
         root.isEditing = true;
         root.expandProgress = 1.0;
@@ -260,16 +266,16 @@ Item {
         root.editingUpdatedAt = noteItem.updatedAt || Date.now();
         root.editingNotePinned = Boolean(noteItem.pinned);
         nameInput.text = noteItem.title || "";
-        contentInput.text = noteItem.content || "";
+        root.setEditorContent(noteItem.content || "");
         root.isMarkdownPreview = false;
         root.isEditing = true;
         root.expandProgress = 1.0;
     }
 
     function saveCurrentNote() {
-        if (!root.isEditing) return;
+        if (!root.isEditing || !root.contentField) return;
         let t = nameInput.text.trim();
-        let c = contentInput.text;
+        let c = root.contentField.text;
         let id = root.editingNoteId;
 
         if (t === "" && c.trim() === "") {
@@ -356,20 +362,67 @@ Item {
                         anchors.rightMargin: root.s(10)
                         spacing: root.s(8)
 
-                        ClickButton {
+                        Item {
+                            id: addNoteSlot
                             visible: root.selectedCount === 0
                             Layout.fillWidth: true
-                            buttonText: I18n.t("quickactions.notes.add_note")
-                            buttonIcon: "󰐕"
-                            iconFont: root.nerdFont
-                            iconFontSize: root.s(14)
-                            textFontSize: root.s(12)
-                            accentColor: ThemeBackend.surface0
-                            bgOpacity: ThemeBackend.elementOpacity
-                            textColor: ThemeBackend.text
-                            cornerRadius: root.s(10)
-                            implicitHeight: root.s(32)
-                            onClicked: root.createNewNote()
+                            implicitWidth: addNoteBtn.implicitWidth
+                            implicitHeight: addNoteBtn.implicitHeight
+
+                            Loader {
+                                anchors.centerIn: addNoteBtn
+                                z: 0
+                                active: Festive.decorations
+                                sourceComponent: Component {
+                                    FloatingControlGlow {
+                                        readonly property real cu: Math.max(0.5, addNoteBtn.height / 32)
+                                        targetWidth: addNoteBtn.width
+                                        targetHeight: addNoteBtn.height
+                                        padX: 28 * cu
+                                        padY: 18 * cu
+                                        tintColor: addNoteBtn.isHoveredOrHighlighted
+                                            ? Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.35))
+                                            : Festive.green
+                                        active: addNoteBtn.isHoveredOrHighlighted
+                                        running: root.christmasRunning
+                                        inactiveOpacity: 0.45
+                                        peakAlpha: 0.36
+                                        midAlpha: 0.16
+                                    }
+                                }
+                            }
+
+                            ClickButton {
+                                id: addNoteBtn
+                                anchors.fill: parent
+                                z: 1
+                                buttonText: I18n.t("quickactions.notes.add_note")
+                                buttonIcon: "󰐕"
+                                iconFont: root.nerdFont
+                                iconFontSize: root.s(14)
+                                textFontSize: root.s(12)
+                                accentColor: Festive.decorations
+                                    ? Qt.tint(ThemeBackend.surface0, Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.22))
+                                    : ThemeBackend.surface0
+                                bgOpacity: ThemeBackend.elementOpacity
+                                textColor: ThemeBackend.text
+                                cornerRadius: root.s(10)
+                                implicitHeight: root.s(32)
+                                onClicked: root.createNewNote()
+                            }
+
+                            Loader {
+                                anchors.fill: addNoteBtn
+                                z: 2
+                                active: Festive.decorations
+                                sourceComponent: Component {
+                                    FloatingButtonChristmasDecor {
+                                        anchors.fill: parent
+                                        cornerRadius: addNoteBtn.cornerRadius
+                                        outerOnLeft: I18n.rtl
+                                    }
+                                }
+                            }
                         }
 
                         Text {
@@ -565,10 +618,7 @@ Item {
                                     }
 
                                     Text {
-                                        text: {
-                                            let c = (modelData.content || "").replace(/\n/g, " ").trim();
-                                            return c.length > 0 ? c : "...";
-                                        }
+                                        text: NotesFormat.listSnippet(modelData.content)
                                         color: (noteDelegateWrapper.isSelected && !noteGlass.active) ? ThemeBackend.crust : (noteDelegateWrapper.isSelected ? ThemeBackend.text : ThemeBackend.subtext0)
                                         opacity: noteDelegateWrapper.isSelected ? 0.9 : 0.85
                                         font.family: ThemeBackend.fontFamily
@@ -636,7 +686,7 @@ Item {
                                             root.editingUpdatedAt = modelData.updatedAt || Date.now();
                                             root.editingNotePinned = Boolean(modelData.pinned);
                                             nameInput.text = modelData.title || "";
-                                            contentInput.text = modelData.content || "";
+                                            root.setEditorContent(modelData.content || "");
                                             root.isMarkdownPreview = false;
                                             root.isEditing = true;
                                         }
@@ -736,7 +786,7 @@ Item {
                     anchors.fill: parent
                     anchors.margins: root.s(8)
                     color: editorGlass.active ? "transparent" : Qt.alpha(ThemeBackend.surface1, ThemeBackend.elementOpacity)
-                    radius: ThemeBackend.borderRadius
+                    radius: root.editorRadius
                     clip: true
 
                     GlassFill {
@@ -764,7 +814,7 @@ Item {
                                 CloseButton {
                                     id: closeBtn
                                     size: root.s(32)
-                                    cornerRadius: root.s(8)
+                                    cornerRadius: root.editorItemRadius
                                     iconFont: root.nerdFont
                                     iconFontSize: root.s(15)
                                     textColor: ThemeBackend.text
@@ -865,7 +915,7 @@ Item {
                                 IconButton {
                                     id: pinBtn
                                     size: root.s(32)
-                                    cornerRadius: root.s(8)
+                                    cornerRadius: root.editorItemRadius
                                     iconFont: root.nerdFont
                                     iconFontSize: root.s(15)
                                     buttonIcon: "󰐃"
@@ -879,7 +929,7 @@ Item {
                                 IconButton {
                                     id: markdownPreviewBtn
                                     size: root.s(32)
-                                    cornerRadius: root.s(8)
+                                    cornerRadius: root.editorItemRadius
                                     iconFont: root.nerdFont
                                     iconFontSize: root.s(15)
                                     buttonIcon: root.isMarkdownPreview ? "󰈙" : "󰂺"
@@ -900,7 +950,7 @@ Item {
                                     accentColor: ThemeBackend.mauve
                                     bgOpacity: ThemeBackend.elementOpacity
                                     textColor: ThemeBackend.base
-                                    cornerRadius: root.s(8)
+                                    cornerRadius: root.editorItemRadius
                                     implicitHeight: root.s(32)
                                     Layout.alignment: Qt.AlignVCenter
                                     onClicked: root.saveCurrentNote()
@@ -920,7 +970,7 @@ Item {
                                 bgOpacity: ThemeBackend.elementOpacity
                                 textColor: ThemeBackend.text
                                 placeholderText: I18n.t("quickactions.notes.title_placeholder")
-                                cornerRadius: root.s(8)
+                                cornerRadius: root.editorItemRadius
                                 fontPixelSize: root.s(12)
                                 leadingIcon: ""
                                 showClearButton: true
@@ -930,7 +980,7 @@ Item {
                             Rectangle {
                                 id: previewTitleBar
                                 anchors.fill: parent
-                                radius: root.s(8)
+                                radius: root.editorItemRadius
                                 color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
                                 visible: root.isMarkdownPreview
 
@@ -957,34 +1007,42 @@ Item {
                             TapHandler {
                                 enabled: !root.isMarkdownPreview
                                 onPressedChanged: {
-                                    if (pressed) {
-                                        contentInput.forceInputFocus();
+                                    if (pressed && root.contentField) {
+                                        root.contentField.forceInputFocus();
                                     }
                                 }
                                 onTapped: {
-                                    contentInput.forceInputFocus();
+                                    if (root.contentField) {
+                                        root.contentField.forceInputFocus();
+                                    }
                                 }
                             }
 
-                            Input {
-                                id: contentInput
+                            Loader {
+                                id: contentLoader
                                 anchors.fill: parent
-                                baseColor: ThemeBackend.surface0
-                                bgOpacity: ThemeBackend.elementOpacity
-                                textColor: ThemeBackend.text
-                                placeholderText: I18n.t("quickactions.notes.content_placeholder")
-                                cornerRadius: root.s(8)
-                                fontPixelSize: root.s(12)
-                                multiLine: true
-                                leadingIcon: ""
+                                active: root.isEditing
                                 visible: !root.isMarkdownPreview
+
+                                sourceComponent: Input {
+                                    anchors.fill: parent
+                                    baseColor: ThemeBackend.surface0
+                                    bgOpacity: ThemeBackend.elementOpacity
+                                    textColor: ThemeBackend.text
+                                    placeholderText: I18n.t("quickactions.notes.content_placeholder")
+                                    cornerRadius: root.editorItemRadius
+                                    fontPixelSize: root.s(12)
+                                    multiLine: true
+                                    leadingIcon: ""
+                                    text: root.editorSeed
+                                }
                             }
 
                             HyperionShape.StyleRect {
                                 id: previewContainer
                                 anchors.fill: parent
                                 color: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
-                                radius: root.s(8)
+                                radius: root.editorItemRadius
                                 visible: root.isMarkdownPreview
 
                                 Flickable {
@@ -1012,7 +1070,7 @@ Item {
                                         width: previewFlickable.width
                                         visible: root.isMarkdownPreview
                                         textFormat: Text.RichText
-                                        text: root.markdownToHtml(contentInput.text)
+                                        text: (root.isMarkdownPreview && root.contentField) ? root.markdownToHtml(root.contentField.text) : ""
                                         color: ThemeBackend.text
                                         font.family: ThemeBackend.fontFamily
                                         font.pixelSize: root.s(12)

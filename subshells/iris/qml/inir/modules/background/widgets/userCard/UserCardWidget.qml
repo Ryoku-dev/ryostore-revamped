@@ -70,32 +70,20 @@ AbstractBackgroundWidget {
     readonly property string userDisplay: root.showHostname && root.hostname.length > 0
         ? `${root.username}@${root.hostname}` : root.username
 
+    // Read from the weather code: the description is in the person's language, so matching English words in it never hit.
     readonly property var weatherLine: {
-        const desc = (Weather.data?.description ?? "").toLowerCase();
-        if (desc.includes("rain"))
-            return {
-                text: Translation.tr("Rain today"),
-                icon: "rainy"
-            };
-        if (desc.includes("snow"))
-            return {
-                text: Translation.tr("Snow today"),
-                icon: "ac_unit"
-            };
-        if (desc.includes("clear"))
-            return {
-                text: Translation.tr("Clear skies"),
-                icon: "clear_day"
-            };
-        if (desc.includes("cloud"))
-            return {
-                text: Translation.tr("A bit cloudy"),
-                icon: "cloud"
-            };
-        return {
-            text: Weather.data?.description ?? "",
-            icon: "thermostat"
-        };
+        const code = Number(Weather.data?.wCode ?? NaN)
+        const rain = [176, 200, 263, 266, 281, 284, 293, 296, 299, 302, 305, 308, 311, 314, 353, 356, 359, 386, 389]
+        const snow = [179, 182, 185, 227, 230, 317, 320, 323, 326, 329, 332, 335, 338, 350, 362, 365, 368, 371, 374, 377, 392, 395]
+        if (rain.includes(code))
+            return { text: Translation.tr("Rain today"), icon: "rainy" }
+        if (snow.includes(code))
+            return { text: Translation.tr("Snow today"), icon: "ac_unit" }
+        if (code === 113)
+            return { text: Translation.tr("Clear skies"), icon: Icons.getWeatherIcon(113, Weather.isNightNow()) ?? "clear_day" }
+        if ([116, 119, 122].includes(code))
+            return { text: Translation.tr("A bit cloudy"), icon: "cloud" }
+        return { text: Weather.data?.description ?? "", icon: "thermostat" }
     }
 
     function lockScreen(): void {
@@ -143,29 +131,35 @@ AbstractBackgroundWidget {
         }
     }
 
-    WidgetSurface {
-        irisPresentation: root.widgetIris
-        regionBrightness: root.regionBrightness
+    Loader {
         anchors.fill: parent
-        surfaceRadius: root.cornerRadiusOverride >= 0 ? root.cornerRadiusOverride : root.widgetCardRadius
-        surfaceOpacity: root.backgroundOpacity
-        surfaceBorderWidth: root.borderWidth
-        surfaceBorderOpacity: root.borderOpacity
-        surfaceColor: root.surfaceInk
-        colorMode: root.colorMode
-        surfaceAccent: root.widgetAccent3
-        surfaceFill: root.widgetPlateColor
-        surfaceUseBlur: root.effectiveBlur
-        screenX: root.x
-        screenY: root.y
-        screenWidth: root.scaledScreenWidth
-        screenHeight: root.scaledScreenHeight
-        shown: !root.irisFaced && !root.instrument && (root.backgroundOpacity > 0 || root.borderWidth > 0 || root.effectiveBlur)
+        active: root.materialShown
+        sourceComponent: Item {
+            WidgetSurface {
+                irisPresentation: root.widgetIris
+                regionBrightness: root.regionBrightness
+                anchors.fill: parent
+                surfaceRadius: root.cornerRadiusOverride >= 0 ? root.cornerRadiusOverride : root.widgetCardRadius
+                surfaceOpacity: root.backgroundOpacity
+                surfaceBorderWidth: root.borderWidth
+                surfaceBorderOpacity: root.borderOpacity
+                surfaceColor: root.surfaceInk
+                colorMode: root.colorMode
+                surfaceAccent: root.widgetAccent3
+                surfaceFill: root.widgetPlateColor
+                surfaceUseBlur: root.effectiveBlur
+                screenX: root.x
+                screenY: root.y
+                screenWidth: root.scaledScreenWidth
+                screenHeight: root.scaledScreenHeight
+                shown: root.materialShown && !root.instrument && (root.backgroundOpacity > 0 || root.borderWidth > 0 || root.effectiveBlur)
+            }
+        }
     }
 
     ColumnLayout {
         id: cardColumn
-        visible: !root.irisFaced && opacity > 0
+        visible: root.materialShown && opacity > 0
         opacity: root.instrument ? 0 : 1
         enabled: !root.instrument
         Behavior on opacity {
@@ -275,8 +269,9 @@ AbstractBackgroundWidget {
             Layout.maximumWidth: parent.width
             visible: root.showWeather && root.weatherLine.text !== ""
                 && root.height >= Math.round(170 * root.scaleFactor)
-            implicitWidth: Math.min(parent.width,
-                weatherChip.implicitWidth + Math.round(18 * root.scaleFactor))
+            // From the text's own width: read back from the row that fills this chip, it lagged a word behind.
+            implicitWidth: Math.min(parent.width, Math.round(18 * root.scaleFactor) + weatherChipIcon.implicitWidth
+                + Math.round(6 * root.scaleFactor) + Math.ceil(weatherChipText.implicitWidth))
             implicitHeight: weatherChip.implicitHeight + Math.round(9 * root.scaleFactor)
             radius: root.widgetEditorial ? root.widgetControlRadius : height / 2
             color: root.widgetSemanticContainer(root.widgetTertiaryRole)
@@ -289,6 +284,7 @@ AbstractBackgroundWidget {
                 spacing: Math.round(6 * root.scaleFactor)
 
                 MaterialSymbol {
+                    id: weatherChipIcon
                     text: root.weatherLine.icon
                     fill: 1
                     iconSize: Math.round(Appearance.font.pixelSize.normal * root.scaleFactor)
@@ -296,6 +292,7 @@ AbstractBackgroundWidget {
                 }
 
                 StyledText {
+                    id: weatherChipText
                     Layout.fillWidth: true
                     text: root.weatherLine.text
                     elide: Text.ElideRight
@@ -398,7 +395,7 @@ AbstractBackgroundWidget {
         anchors.fill: parent
         anchors.margins: Math.round(12 * root.scaleFactor)
         spacing: Math.round(12 * root.scaleFactor)
-        visible: !root.irisFaced && opacity > 0
+        visible: root.materialShown && opacity > 0
         opacity: root.instrument ? 1 : 0
         enabled: root.instrument
         Behavior on opacity {

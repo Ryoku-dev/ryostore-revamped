@@ -60,8 +60,12 @@ Singleton {
     property string wallpapersPath: `${root.picturesPath}/Wallpapers`
     property string screenshotsPath: `${root.picturesPath}/Screenshots`
     property string persistentStatesPath: `${root.stateUserPath}/states.json`
+    // A plugin that is not a family keeps its own options here, never in config.json: removing it leaves the person's
+    // settings as they were, and installing it again finds its options where it left them.
+    function pluginFile(id: string): string {
+        return `${root.shellConfig}/plugins/${id}.json`
+    }
     property string eventsPath: `${root.stateUserPath}/events.json`
-    property string weatherCachePath: `${root.stateUserPath}/weather-cache.json`
     property string screenTimePath: `${root.stateUserPath}/screentime`
     property string favicons: `${root.cachePath}/ryoku/inir/media/favicons`
     // User avatar paths
@@ -69,19 +73,43 @@ Singleton {
     property string userAvatarPathRicersAndWeirdSystems: `${root.homePath}/.face`
     property string userAvatarPathRicersAndWeirdSystems2: `${root.homePath}/.face.icon`
     property int userAvatarRevision: 0
-    readonly property var userAvatarPaths: [
-        userAvatarPathAccountsService,
-        userAvatarPathRicersAndWeirdSystems,
-        userAvatarPathRicersAndWeirdSystems2
-    ].filter(path => String(path ?? "").trim().length > 0)
-    readonly property string userAvatarSourcePrimary: avatarSourceAt(0)
 
     FileView {
+        id: avatarAccountsProbe
         path: root.userAvatarPathAccountsService
         watchChanges: true
         // Most accounts never set an avatar; a missing file is the common case.
         printErrors: false
         onFileChanged: root.userAvatarRevision++
+    }
+
+    FileView {
+        id: avatarFaceProbe
+        path: root.userAvatarPathRicersAndWeirdSystems
+        watchChanges: true
+        printErrors: false
+        onFileChanged: root.userAvatarRevision++
+    }
+
+    FileView {
+        id: avatarFaceIconProbe
+        path: root.userAvatarPathRicersAndWeirdSystems2
+        watchChanges: true
+        printErrors: false
+        onFileChanged: root.userAvatarRevision++
+    }
+
+    readonly property var userAvatarPaths: [
+        avatarAccountsProbe.loaded ? userAvatarPathAccountsService : "",
+        avatarFaceProbe.loaded ? userAvatarPathRicersAndWeirdSystems : "",
+        avatarFaceIconProbe.loaded ? userAvatarPathRicersAndWeirdSystems2 : ""
+    ].filter(path => String(path ?? "").trim().length > 0)
+    readonly property string userAvatarSourcePrimary: avatarSourceAt(0)
+
+    onUserAvatarRevisionChanged: {
+        avatarAccountsProbe.reload()
+        avatarFaceProbe.reload()
+        avatarFaceIconProbe.reload()
     }
     property string coverArt: `${root.cachePath}/ryoku/inir/media/coverart`
     // The live wallpaper palette the daemon publishes; the family's theme
@@ -101,6 +129,7 @@ Singleton {
     property string notesPath: `${root.stateUserPath}/notes.txt`
     property string notificationsPath: `${root.stateUserPath}/notifications.json`
     property string calendarSyncCachePath: `${root.stateUserPath}/calendar-sync-cache.json`
+    property string weatherCachePath: `${root.stateUserPath}/weather-cache.json`
     property string screenshotTemp: `${root.cachePath}/ryoku/subshells/iris/media/screenshot`
     // Ryoku-owned surfaces; the family routes through its services, not scripts.
     property string wallpaperSwitchScriptPath: ""
@@ -139,8 +168,10 @@ Singleton {
     Component.onCompleted: {
         Quickshell.execDetached(["mkdir", "-p", `${root.favicons}`])
         Quickshell.execDetached(["mkdir", "-p", `${root.coverArt}`])
-        Quickshell.execDetached(["rm", "-rf", `${root.booruPreviews}`])
-        Quickshell.execDetached(["mkdir", "-p", `${root.booruPreviews}`])
+        // Emptied and made again in one process: as two detached ones the mkdir could run before the rm, which left the
+        // folder gone and every clipboard image after it blank.
+        for (const dir of [root.booruPreviews])
+            Quickshell.execDetached(["bash", "-c", 'rm -rf -- "$1" && mkdir -p -- "$1"', "fresh", dir])
         Quickshell.execDetached(["mkdir", "-p", `${root.latexOutput}`])
         Quickshell.execDetached(["rm", "-rf", `${root.tempImages}`])
         Quickshell.execDetached(["mkdir", "-p", `${root.tempImages}`])

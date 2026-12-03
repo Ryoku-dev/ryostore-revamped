@@ -231,7 +231,7 @@
     "ryoku/ui/Singletons/Tokens.qml": "2882ca17c3ea9d28a55badc904849148821e3e47cc2c495c27ef7ac3dc2a5428"
   },
   "sourceSha256": {
-    "qml/bar/Main.qml": "d2fd1310c74a9b0e3dee53d8ae77ee53ea9c563fdff38d01d58fc2fcdf7cd3d1",
+    "qml/components/bar/sukunabikona/Main.qml": "d2fd1310c74a9b0e3dee53d8ae77ee53ea9c563fdff38d01d58fc2fcdf7cd3d1",
     "qml/components/RyokuRail.qml": "7b9ccda151da2cc1d7182e9e51a9fa4e602c1539270e7beb351897134d86706f"
   },
   "passed": true,

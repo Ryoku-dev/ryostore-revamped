@@ -10,6 +10,7 @@ Unported definitions below are audit findings, not working shortcut claims.
 | SUPER+V | ryoku-shell clipboard | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | SUPER+ESCAPE | ryoku-shell quicksettings | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | SUPER+COMMA | ryoku-shell hub open | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
+| SUPER+PERIOD | ryoku-shell subshell-settings | platform | Ryoku owns this global shortcut; the package must not replace its handler. |
 | SUPER+RETURN | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | SUPER+SHIFT+RETURN | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | SUPER+SHIFT+F | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
@@ -381,51 +382,126 @@ Unported definitions below are audit findings, not working shortcut claims.
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
 | FOR | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
-| dynamic / unnamed | not ported | unported | Legacy definition inventoried, not certified as a working port. Resolve its command/remap or justify an exclusion before accepting an update. |
+| dynamic / unnamed | not ported | excluded | Omarchy&#x27;s dynamic Hyprland global shortcuts (volume, brightness, panel toggles). Ryoku&#x27;s Host does not register them: chords belong to Ryoku Settings &gt; Windows &gt; Keyboard shortcuts, which can call the nomarchy IPC targets. |
+| dynamic / unnamed | not ported | excluded | The IPC registry&#x27;s disabled template handler: it only lends its built-in function names so the socket answers what a handler declares; it never answers IPC itself. |
+| dynamic / unnamed | not ported | excluded | The ShellIpc base type every Nomarchy IPC target derives from; it has no target of its own, and each concrete target (omarchy.bar, omarchy.menu, the panels) carries its own. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | The IPC registry&#x27;s disabled template handler: it only lends its built-in function names so the socket answers what a handler declares; it never answers IPC itself. |
+| dynamic / unnamed | not ported | excluded | The ShellIpc base type every Nomarchy IPC target derives from; it has no target of its own, and each concrete target (omarchy.bar, omarchy.menu, the panels) carries its own. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
+| dynamic / unnamed | not ported | excluded | In-window shortcut or script line; it registers no global chord and ships with its file. |
 
 ## Upstream definitions
+
+### default/hypr/bindings/voxtype.lua
+
+- L2 `o.bind(&quot;SUPER + CTRL + X&quot;, &quot;Toggle dictation&quot;, &quot;voxtype record toggle&quot;)`; keys: SUPER+CTRL+X (cf5558949416f8dc)
+- L3 `o.bind(&quot;F9&quot;, &quot;Start dictation (push-to-talk)&quot;, &quot;voxtype record start&quot;)`; keys: F9 (db68f93861703f8c)
+- L4 `o.bind(&quot;F9&quot;, &quot;Stop dictation (push-to-talk)&quot;, &quot;voxtype record stop&quot;, { release = true })`; keys: F9 (1809022fd965c66c)
+
+### shell/Commons/IpcRegistry.qml
+
+- L21 `IpcHandler {`; keys: dynamic (dfaaabec2eefa90a)
+
+### shell/shell.qml
+
+- L1835 `GlobalShortcut {`; keys: dynamic (794b25910b67a28a)
+
+### bin/omarchy-bar
+
+- L151 `+ (if $section == &quot;&quot; then {} else {section: $section} end)`; keys: dynamic (38cee3b4fefc858f)
+- L152 `+ (if $index == &quot;&quot; then {} else {index: ($index \| tonumber)} end)`; keys: dynamic (21214da69bc4b992)
+- L153 `+ (if $before == &quot;&quot; then {} else {before: $before} end)`; keys: dynamic (7829f0bf247dbc82)
+- L154 `+ (if $after == &quot;&quot; then {} else {after: $after} end)`; keys: dynamic (e6f2d7edfdb86095)
+- L155 `+ (if $fromSection == &quot;&quot; then {} else {fromSection: $fromSection} end)`; keys: dynamic (7eb8fd41683b7132)
+- L156 `+ (if $fromIndex == &quot;&quot; then {} else {fromIndex: ($fromIndex \| tonumber)} end)`; keys: dynamic (c0ce01d9d1d43996)
+- L206 `+ [{id: \$widget.id}]`; keys: dynamic (beb3030f582495ea)
+
+### bin/omarchy-menu-keybindings
+
+- L333 `bind = function(keys, bind_dispatcher, opts)`; keys: FUNCTION(KEYS+BIND_DISPATCHER (0a4bc511991e1c04)
+
+### bin/omarchy-menu-select
+
+- L137 `+ (if ($width \| length) &gt; 0 then { width: ($width \| tonumber? // 0 \| trunc) } else {} end)`; keys: dynamic (68f2c93564a56ca8)
+- L138 `+ (if ($maxHeight \| length) &gt; 0 then { maxHeight: ($maxHeight \| tonumber? // 0 \| trunc) } else {} end)`; keys: dynamic (bf8bf9a23694196e)
+
+### bin/omarchy-plugin-enable
+
+- L79 `+ (if $section == &quot;&quot; then {} else {section: $section} end)`; keys: dynamic (6e235998a6bf1d70)
+- L80 `+ (if $index == &quot;&quot; then {} else {index: ($index \| tonumber)} end)`; keys: dynamic (7c444a524fc52c95)
+- L81 `+ (if $before == &quot;&quot; then {} else {before: $before} end)`; keys: dynamic (356c8d0d19bba0f8)
+- L82 `+ (if $after == &quot;&quot; then {} else {after: $after} end)`; keys: dynamic (baf5b41fcf3cad9f)
 
 ### config/hypr/bindings.lua
 
 
 ### default/hypr/bindings/applications.lua
 
-- L2 `o.bind(&quot;SUPER + RETURN&quot;, &quot;Terminal&quot;, o.launch_terminal())`; keys: SUPER+RETURN (4c0245870c86824d)
-- L3 `o.bind(&quot;SUPER + SHIFT + RETURN&quot;, &quot;Browser&quot;, { omarchy = &quot;browser&quot; })`; keys: SUPER+SHIFT+RETURN (b6efc4b3912dbc56)
-- L4 `o.bind(&quot;SUPER + SHIFT + F&quot;, &quot;File manager&quot;, { omarchy = &quot;nautilus&quot; })`; keys: SUPER+SHIFT+F (e9b66325675902d6)
-- L5 `o.bind(&quot;SUPER + ALT + SHIFT + F&quot;, &quot;File manager (cwd)&quot;, { omarchy = &quot;nautilus-cwd&quot; })`; keys: SUPER+ALT+SHIFT+F (a264d69edbcc571f)
-- L6 `o.bind(&quot;SUPER + SHIFT + B&quot;, &quot;Browser&quot;, { omarchy = &quot;browser&quot; })`; keys: SUPER+SHIFT+B (d5edf650731d4b15)
-- L7 `o.bind(&quot;SUPER + SHIFT + ALT + B&quot;, &quot;Browser (private)&quot;, { omarchy = &quot;browser --private&quot; })`; keys: SUPER+ALT+SHIFT+B (94557fe4acfeb96b)
-- L8 `o.bind(&quot;SUPER + SHIFT + N&quot;, &quot;Editor&quot;, { omarchy = &quot;editor&quot; })`; keys: SUPER+SHIFT+N (04e2d144236c976f)
-- L12 `o.bind(&quot;SUPER + ALT + RETURN&quot;, &quot;Tmux&quot;, { omarchy = &quot;terminal-tmux&quot; })`; keys: SUPER+ALT+RETURN (cb14f7a37aa60d5b)
-- L13 `o.bind(&quot;SUPER + CTRL + RETURN&quot;, &quot;Herdr&quot;, { omarchy = &quot;terminal-herdr&quot; })`; keys: SUPER+CTRL+RETURN (0c13d24504cd226a)
-- L14 `o.bind(&quot;SUPER + SHIFT + M&quot;, &quot;Music&quot;, { omarchy = &quot;spotify&quot; })`; keys: SUPER+SHIFT+M (8f4da9b47559b545)
-- L15 `o.bind(&quot;SUPER + SHIFT + ALT + M&quot;, &quot;Music TUI&quot;, { tui = &quot;cliamp&quot;, focus = true })`; keys: SUPER+ALT+SHIFT+M (1977e9f8eac3002a)
-- L17 `o.bind(&quot;SUPER + SHIFT + D&quot;, &quot;Docker&quot;, { tui = &quot;omarchy-launch-docker-tui&quot; })`; keys: SUPER+SHIFT+D (5cbc8a00dce122f0)
-- L19 `o.bind(&quot;SUPER + SHIFT + G&quot;, &quot;Signal&quot;, { omarchy = &quot;signal&quot; })`; keys: SUPER+SHIFT+G (ab6927d13565d40e)
-- L20 `o.bind(&quot;SUPER + SHIFT + O&quot;, &quot;Obsidian&quot;, { launch = &quot;obsidian&quot;, focus = &quot;^obsidian$&quot; })`; keys: SUPER+SHIFT+O (59f6a31654347bbc)
-- L21 `o.bind(&quot;SUPER + SHIFT + W&quot;, &quot;Omawrite&quot;, { launch = &quot;omawrite&quot; })`; keys: SUPER+SHIFT+W (e7ed0fadb0136265)
-- L22 `o.bind(&quot;SUPER + SHIFT + SLASH&quot;, &quot;Passwords&quot;, { omarchy = &quot;1password&quot; })`; keys: SUPER+SHIFT+SLASH (6b30ec36a5c3f76a)
-- L24 `o.bind(&quot;SUPER + SHIFT + A&quot;, &quot;ChatGPT&quot;, { webapp = &quot;https://chatgpt.com&quot; })`; keys: SUPER+SHIFT+A (35cc148ac0e95710)
-- L25 `o.bind(&quot;SUPER + SHIFT + ALT + A&quot;, &quot;Grok&quot;, { webapp = &quot;https://grok.com&quot; })`; keys: SUPER+ALT+SHIFT+A (3025d1e6c698bdb7)
-- L26 `o.bind(&quot;SUPER + SHIFT + C&quot;, &quot;Calendar&quot;, { webapp = &quot;https://app.hey.com/calendar/weeks/&quot; })`; keys: SUPER+SHIFT+C (4dcd743dfdeb359a)
-- L27 `o.bind(&quot;SUPER + SHIFT + E&quot;, &quot;Email&quot;, { webapp = &quot;https://app.hey.com&quot; })`; keys: SUPER+SHIFT+E (d1f0643ce850df0e)
-- L28 `o.bind(&quot;SUPER + SHIFT + ALT + E&quot;, &quot;New email&quot;, { webapp = &quot;https://app.hey.com/messages/new?display=standalone&amp;new_window=true&quot; })`; keys: SUPER+ALT+SHIFT+E (05b3ecb723c136f7)
-- L29 `o.bind(&quot;SUPER + SHIFT + Y&quot;, &quot;YouTube&quot;, { webapp = &quot;https://youtube.com/&quot; })`; keys: SUPER+SHIFT+Y (7b93fe95bfabfea2)
-- L30 `o.bind(&quot;SUPER + SHIFT + ALT + G&quot;, &quot;WhatsApp&quot;, { webapp = &quot;https://web.whatsapp.com/&quot;, focus = true })`; keys: SUPER+ALT+SHIFT+G (bc85f55262a0452c)
-- L31 `o.bind( &quot;SUPER + SHIFT + CTRL + G&quot;, &quot;Google Messages&quot;, { webapp = &quot;https://messages.google.com/web/conversations&quot;, focus = true })`; keys: SUPER+CTRL+SHIFT+G (181f625638dea897)
-- L32 `o.bind(&quot;SUPER + SHIFT + P&quot;, &quot;Google Photos&quot;, { webapp = &quot;https://photos.google.com/&quot;, focus = true })`; keys: SUPER+SHIFT+P (30053b208660d19c)
-- L33 `o.bind(&quot;SUPER + SHIFT + S&quot;, &quot;Google Maps&quot;, { webapp = &quot;https://maps.google.com/&quot;, focus = true })`; keys: SUPER+SHIFT+S (479bbf3c81496a2b)
-- L34 `o.bind(&quot;SUPER + SHIFT + X&quot;, &quot;X&quot;, { webapp = &quot;https://x.com/&quot; })`; keys: SUPER+SHIFT+X (01ce400237a61c61)
-- L35 `o.bind(&quot;SUPER + SHIFT + ALT + X&quot;, &quot;X Post&quot;, { webapp = &quot;https://x.com/compose/post&quot; })`; keys: SUPER+ALT+SHIFT+X (558bd45771062102)
+- L4 `o.bind(&quot;SUPER + RETURN&quot;, &quot;Terminal&quot;, o.launch_terminal())`; keys: SUPER+RETURN (4c0245870c86824d)
+- L5 `o.bind(&quot;SUPER + SHIFT + RETURN&quot;, &quot;Browser&quot;, { omarchy = &quot;browser&quot; })`; keys: SUPER+SHIFT+RETURN (b6efc4b3912dbc56)
+- L6 `o.bind(&quot;SUPER + SHIFT + F&quot;, &quot;File manager&quot;, { omarchy = &quot;files&quot; })`; keys: SUPER+SHIFT+F (776742ed29e4a985)
+- L7 `o.bind(&quot;SUPER + ALT + SHIFT + F&quot;, &quot;File manager (cwd)&quot;, { omarchy = &quot;files-cwd&quot; })`; keys: SUPER+ALT+SHIFT+F (4fc30a61c2e7cf5a)
+- L8 `o.bind(&quot;SUPER + SHIFT + B&quot;, &quot;Browser&quot;, { omarchy = &quot;browser&quot; })`; keys: SUPER+SHIFT+B (d5edf650731d4b15)
+- L9 `o.bind(&quot;SUPER + SHIFT + ALT + B&quot;, &quot;Browser (private)&quot;, { omarchy = &quot;browser --private&quot; })`; keys: SUPER+ALT+SHIFT+B (94557fe4acfeb96b)
+- L10 `o.bind(&quot;SUPER + SHIFT + N&quot;, &quot;Editor&quot;, { omarchy = &quot;editor&quot; })`; keys: SUPER+SHIFT+N (04e2d144236c976f)
+- L14 `o.bind(&quot;SUPER + ALT + RETURN&quot;, &quot;Tmux&quot;, { omarchy = &quot;terminal-tmux&quot; })`; keys: SUPER+ALT+RETURN (cb14f7a37aa60d5b)
+- L15 `o.bind(&quot;SUPER + CTRL + RETURN&quot;, &quot;Herdr&quot;, { omarchy = &quot;terminal-herdr&quot; })`; keys: SUPER+CTRL+RETURN (0c13d24504cd226a)
+- L16 `o.bind(&quot;SUPER + SHIFT + Q&quot;, &quot;Calculator&quot;, &quot;omacalc&quot;)`; keys: SUPER+SHIFT+Q (39470e7f420fa698)
+- L17 `o.bind(&quot;XF86Calculator&quot;, &quot;Calculator&quot;, &quot;omacalc&quot;)`; keys: XF86CALCULATOR (e61707a30d611cc7)
+- L18 `o.bind(&quot;SUPER + SHIFT + ALT + M&quot;, &quot;Music TUI&quot;, { tui = &quot;cliamp&quot;, focus = true })`; keys: SUPER+ALT+SHIFT+M (1977e9f8eac3002a)
+- L20 `o.bind(&quot;SUPER + SHIFT + D&quot;, &quot;Docker&quot;, { tui = &quot;omarchy-launch-docker-tui&quot; })`; keys: SUPER+SHIFT+D (5cbc8a00dce122f0)
+- L22 `o.bind(&quot;SUPER + SHIFT + O&quot;, &quot;Obsidian&quot;, { launch = &quot;obsidian&quot;, focus = &quot;^obsidian$&quot; })`; keys: SUPER+SHIFT+O (59f6a31654347bbc)
+- L23 `o.bind(&quot;SUPER + SHIFT + W&quot;, &quot;Omawrite&quot;, { launch = &quot;omawrite&quot; })`; keys: SUPER+SHIFT+W (e7ed0fadb0136265)
+- L24 `o.bind(&quot;SUPER + SHIFT + &quot; .. keyboard.key(&quot;SLASH&quot;), &quot;Passwords&quot;, { omarchy = &quot;1password&quot; })`; keys: SUPER+SHIFT (f0bcdc81a0b2c7ab)
 
 ### default/hypr/bindings/clipboard.lua
 
 - L45 `o.bind(&quot;SUPER + A&quot;, &quot;Select all&quot;, send_shortcut_once(&quot;CTRL&quot;, &quot;A&quot;))`; keys: SUPER+A (b51a245f15295267)
 - L46 `o.bind(&quot;SUPER + C&quot;, &quot;Universal copy&quot;, universal_clipboard_shortcut(&quot;CTRL&quot;, &quot;C&quot;, &quot;CTRL SHIFT&quot;, &quot;C&quot;))`; keys: SUPER+C (7faaa45fb07d6d2d)
-- L47 `o.bind(&quot;SUPER + V&quot;, &quot;Universal paste&quot;, universal_clipboard_shortcut(&quot;CTRL&quot;, &quot;V&quot;, &quot;CTRL SHIFT&quot;, &quot;V&quot;))`; keys: SUPER+V (a2502dafe165ca56)
-- L48 `o.bind(&quot;SUPER + X&quot;, &quot;Universal cut&quot;, send_shortcut_once(&quot;CTRL&quot;, &quot;X&quot;))`; keys: SUPER+X (3e227a791c86b0ec)
-- L49 `o.bind(&quot;SUPER + CTRL + V&quot;, &quot;Clipboard manager&quot;, { panel = &quot;omarchy.clipboard&quot; })`; keys: SUPER+CTRL+V (692ac29dcbd30e79)
+- L49 `o.bind(&quot;SUPER + V&quot;, &quot;Universal paste&quot;, o.universal_paste)`; keys: SUPER+V (d4fa4b1b54b49966)
+- L50 `o.bind(&quot;SUPER + X&quot;, &quot;Universal cut&quot;, send_shortcut_once(&quot;CTRL&quot;, &quot;X&quot;))`; keys: SUPER+X (3e227a791c86b0ec)
+- L51 `o.bind(&quot;SUPER + CTRL + V&quot;, &quot;Clipboard manager&quot;, { panel = &quot;omarchy.clipboard&quot; })`; keys: SUPER+CTRL+V (692ac29dcbd30e79)
+
+### default/hypr/bindings/dictation.lua
+
+- L29 `o.bind(&quot;ALT + SPACE&quot;, &quot;Toggle dictation&quot;, &quot;omarchy-dictation toggle&quot;)`; keys: ALT+SPACE (629bcca6ecf37fa1)
+
+### default/hypr/bindings/input-method.lua
+
+- L19 `o.bind(&quot;SUPER + I&quot;, &quot;Switch input language&quot;, &quot;omarchy-input-method cycle&quot;)`; keys: SUPER+I (4ea2f440b694eeb6)
+- L20 `o.bind(&quot;SUPER + SHIFT + I&quot;, &quot;Switch input language back&quot;, &quot;omarchy-input-method cycle back&quot;)`; keys: SUPER+SHIFT+I (0ebf0b1bead815b2)
+- L24 `o.bind(&quot;CTRL + SPACE&quot;, &quot;Direct input for the terminal prefix&quot;, function()`; keys: CTRL+SPACE (18fbdfad9aa4da44)
+
+### default/hypr/bindings/jis.lua
+
+- L32 `o.bind(&quot;CTRL + SHIFT + semicolon&quot;, &quot;Zoom in (JIS + key)&quot;, function()`; keys: CTRL+SHIFT+SEMICOLON (2a703b65b85e25e8)
 
 ### default/hypr/bindings/media.lua
 
@@ -439,443 +515,410 @@ Unported definitions below are audit findings, not working shortcut claims.
 - L9 `o.bind(&quot;SHIFT + XF86MonBrightnessDown&quot;, &quot;Brightness minimum&quot;, &quot;omarchy-brightness-display 1%&quot;, { locked = true, repeating = true })`; keys: SHIFT+XF86MONBRIGHTNESSDOWN (48a8cc3591a4470b)
 - L10 `o.bind(&quot;XF86KbdBrightnessUp&quot;, &quot;Keyboard brightness up&quot;, &quot;omarchy-brightness-keyboard up&quot;, { locked = true, repeating = true })`; keys: XF86KBDBRIGHTNESSUP (9fbba9565070d1e8)
 - L11 `o.bind(&quot;XF86KbdBrightnessDown&quot;, &quot;Keyboard brightness down&quot;, &quot;omarchy-brightness-keyboard down&quot;, { locked = true, repeating = true })`; keys: XF86KBDBRIGHTNESSDOWN (378b50d17b9ce88e)
-- L12 `o.bind(&quot;XF86KbdLightOnOff&quot;, &quot;Keyboard backlight cycle&quot;, &quot;omarchy-brightness-keyboard cycle&quot;, { locked = true })`; keys: XF86KBDLIGHTONOFF (69102c096bcb56e9)
-- L14 `o.bind(&quot;XF86TouchpadOn&quot;, &quot;Enable touchpad&quot;, &quot;omarchy-toggle-touchpad on&quot;, { locked = true })`; keys: XF86TOUCHPADON (9465a1c39b90b171)
-- L15 `o.bind(&quot;XF86TouchpadOff&quot;, &quot;Disable touchpad&quot;, &quot;omarchy-toggle-touchpad off&quot;, { locked = true })`; keys: XF86TOUCHPADOFF (86d8b81f1822595d)
-- L18 `o.bind(&quot;ALT + XF86AudioRaiseVolume&quot;, &quot;Volume up precise&quot;, &quot;omarchy-audio-output-volume +1&quot;, { locked = true, repeating = true })`; keys: ALT+XF86AUDIORAISEVOLUME (db9d8cff1d11dcf4)
-- L19 `o.bind(&quot;ALT + XF86AudioLowerVolume&quot;, &quot;Volume down precise&quot;, &quot;omarchy-audio-output-volume -1&quot;, { locked = true, repeating = true })`; keys: ALT+XF86AUDIOLOWERVOLUME (8bcba0c9231d11a8)
-- L20 `o.bind(&quot;ALT + XF86MonBrightnessUp&quot;, &quot;Brightness up precise&quot;, &quot;omarchy-brightness-display +1%&quot;, { locked = true, repeating = true })`; keys: ALT+XF86MONBRIGHTNESSUP (205ba71f02828deb)
-- L21 `o.bind(&quot;ALT + XF86MonBrightnessDown&quot;, &quot;Brightness down precise&quot;, &quot;omarchy-brightness-display 1%-&quot;, { locked = true, repeating = true })`; keys: ALT+XF86MONBRIGHTNESSDOWN (354215d7b6709e95)
-- L24 `o.bind(&quot;XF86AudioNext&quot;, &quot;Next track&quot;, { ipc = &quot;media.next&quot; }, { locked = true })`; keys: XF86AUDIONEXT (3ea834446b7fc2b8)
-- L25 `o.bind(&quot;ALT + XF86AudioPlay&quot;, &quot;Next track&quot;, { ipc = &quot;media.next&quot; }, { locked = true })`; keys: ALT+XF86AUDIOPLAY (1a8b5e9fba6cfdf6)
-- L26 `o.bind(&quot;XF86AudioPause&quot;, &quot;Pause&quot;, { ipc = &quot;media.playPause&quot; }, { locked = true })`; keys: XF86AUDIOPAUSE (1861f18466cee8bc)
-- L27 `o.bind(&quot;XF86AudioPlay&quot;, &quot;Play&quot;, { ipc = &quot;media.playPause&quot; }, { locked = true })`; keys: XF86AUDIOPLAY (e3359e57005be109)
-- L28 `o.bind(&quot;XF86AudioPrev&quot;, &quot;Previous track&quot;, { ipc = &quot;media.previous&quot; }, { locked = true })`; keys: XF86AUDIOPREV (58bd4d8e92eb8bf6)
-- L29 `o.bind(&quot;ALT + SHIFT + XF86AudioPlay&quot;, &quot;Previous track&quot;, { ipc = &quot;media.previous&quot; }, { locked = true })`; keys: ALT+SHIFT+XF86AUDIOPLAY (267ca56458388d90)
-- L30 `o.bind(&quot;XF86Eject&quot;, &quot;Eject media&quot;, &quot;eject&quot;, { locked = true })`; keys: XF86EJECT (6b867ace146945b0)
-- L32 `o.bind(&quot;SHIFT + XF86AudioMute&quot;, &quot;Switch audio output&quot;, &quot;omarchy-audio-output-switch&quot;, { locked = true })`; keys: SHIFT+XF86AUDIOMUTE (f278220737d8c9c9)
-- L33 `o.bind(&quot;SHIFT + XF86AudioPause&quot;, &quot;Switch media source&quot;, &quot;omarchy-audio-source-switch&quot;, { locked = true })`; keys: SHIFT+XF86AUDIOPAUSE (caf9f196a74a06a5)
-- L34 `o.bind(&quot;SHIFT + XF86AudioPlay&quot;, &quot;Switch media source&quot;, &quot;omarchy-audio-source-switch&quot;, { locked = true })`; keys: SHIFT+XF86AUDIOPLAY (c02910c1ffbdcd05)
+- L15 `o.bind(&quot;CTRL + XF86MonBrightnessDown&quot;, &quot;Keyboard brightness down&quot;, &quot;omarchy-brightness-keyboard down&quot;, { locked = true, repeating = true })`; keys: CTRL+XF86MONBRIGHTNESSDOWN (206c5f63c6c539b7)
+- L16 `o.bind(&quot;CTRL + XF86MonBrightnessUp&quot;, &quot;Keyboard brightness up&quot;, &quot;omarchy-brightness-keyboard up&quot;, { locked = true, repeating = true })`; keys: CTRL+XF86MONBRIGHTNESSUP (eb2b76a5b7125cb8)
+- L17 `o.bind(&quot;XF86KbdLightOnOff&quot;, &quot;Keyboard backlight cycle&quot;, &quot;omarchy-brightness-keyboard cycle&quot;, { locked = true })`; keys: XF86KBDLIGHTONOFF (69102c096bcb56e9)
+- L18 `o.bind(&quot;XF86TouchpadToggle&quot;, &quot;Toggle touchpad&quot;, &quot;omarchy-device-touchpad&quot;, { locked = true })`; keys: XF86TOUCHPADTOGGLE (e8efd592595dcd6e)
+- L19 `o.bind(&quot;XF86TouchpadOn&quot;, &quot;Enable touchpad&quot;, &quot;omarchy-device-touchpad on&quot;, { locked = true })`; keys: XF86TOUCHPADON (61fc7fad64982d01)
+- L20 `o.bind(&quot;XF86TouchpadOff&quot;, &quot;Disable touchpad&quot;, &quot;omarchy-device-touchpad off&quot;, { locked = true })`; keys: XF86TOUCHPADOFF (379e7647b5ade5e0)
+- L23 `o.bind(&quot;ALT + XF86AudioRaiseVolume&quot;, &quot;Volume up precise&quot;, &quot;omarchy-audio-output-volume +1&quot;, { locked = true, repeating = true })`; keys: ALT+XF86AUDIORAISEVOLUME (db9d8cff1d11dcf4)
+- L24 `o.bind(&quot;ALT + XF86AudioLowerVolume&quot;, &quot;Volume down precise&quot;, &quot;omarchy-audio-output-volume -1&quot;, { locked = true, repeating = true })`; keys: ALT+XF86AUDIOLOWERVOLUME (8bcba0c9231d11a8)
+- L25 `o.bind(&quot;ALT + XF86MonBrightnessUp&quot;, &quot;Brightness up precise&quot;, &quot;omarchy-brightness-display +1%&quot;, { locked = true, repeating = true })`; keys: ALT+XF86MONBRIGHTNESSUP (205ba71f02828deb)
+- L26 `o.bind(&quot;ALT + XF86MonBrightnessDown&quot;, &quot;Brightness down precise&quot;, &quot;omarchy-brightness-display 1%-&quot;, { locked = true, repeating = true })`; keys: ALT+XF86MONBRIGHTNESSDOWN (354215d7b6709e95)
+- L29 `o.bind(&quot;XF86AudioNext&quot;, &quot;Next track&quot;, { ipc = &quot;media.next&quot; }, { locked = true })`; keys: XF86AUDIONEXT (3ea834446b7fc2b8)
+- L30 `o.bind(&quot;ALT + XF86AudioPlay&quot;, &quot;Next track&quot;, { ipc = &quot;media.next&quot; }, { locked = true })`; keys: ALT+XF86AUDIOPLAY (1a8b5e9fba6cfdf6)
+- L31 `o.bind(&quot;XF86AudioPause&quot;, &quot;Pause&quot;, { ipc = &quot;media.playPause&quot; }, { locked = true })`; keys: XF86AUDIOPAUSE (1861f18466cee8bc)
+- L32 `o.bind(&quot;XF86AudioPlay&quot;, &quot;Play&quot;, { ipc = &quot;media.playPause&quot; }, { locked = true })`; keys: XF86AUDIOPLAY (e3359e57005be109)
+- L33 `o.bind(&quot;XF86AudioPrev&quot;, &quot;Previous track&quot;, { ipc = &quot;media.previous&quot; }, { locked = true })`; keys: XF86AUDIOPREV (58bd4d8e92eb8bf6)
+- L34 `o.bind(&quot;ALT + SHIFT + XF86AudioPlay&quot;, &quot;Previous track&quot;, { ipc = &quot;media.previous&quot; }, { locked = true })`; keys: ALT+SHIFT+XF86AUDIOPLAY (267ca56458388d90)
+- L35 `o.bind(&quot;XF86Eject&quot;, &quot;Eject media&quot;, &quot;eject&quot;, { locked = true })`; keys: XF86EJECT (6b867ace146945b0)
+- L37 `o.bind(&quot;SHIFT + XF86AudioMute&quot;, &quot;Switch audio output&quot;, &quot;omarchy-audio-output-switch&quot;, { locked = true })`; keys: SHIFT+XF86AUDIOMUTE (f278220737d8c9c9)
+- L38 `o.bind(&quot;SHIFT + XF86AudioPause&quot;, &quot;Switch media source&quot;, &quot;omarchy-audio-source-switch&quot;, { locked = true })`; keys: SHIFT+XF86AUDIOPAUSE (caf9f196a74a06a5)
+- L39 `o.bind(&quot;SHIFT + XF86AudioPlay&quot;, &quot;Switch media source&quot;, &quot;omarchy-audio-source-switch&quot;, { locked = true })`; keys: SHIFT+XF86AUDIOPLAY (c02910c1ffbdcd05)
+
+### default/hypr/bindings/regions/cn.lua
+
+- L3 `o.bind(&quot;SUPER + SHIFT + A&quot;, &quot;DeepSeek&quot;, { webapp = &quot;https://chat.deepseek.com/&quot; })`; keys: SUPER+SHIFT+A (199dbfd04cbf6b88)
+- L4 `o.bind(&quot;SUPER + SHIFT + ALT + A&quot;, &quot;Qwen&quot;, { webapp = &quot;https://www.qianwen.com/&quot; })`; keys: SUPER+ALT+SHIFT+A (f325c6f1df29f135)
+- L5 `o.bind(&quot;SUPER + SHIFT + Y&quot;, &quot;Bilibili&quot;, { webapp = &quot;https://www.bilibili.com/&quot; })`; keys: SUPER+SHIFT+Y (d8bbdec990a5a320)
+- L6 `o.bind(&quot;SUPER + SHIFT + S&quot;, &quot;Amap&quot;, { webapp = &quot;https://www.amap.com/&quot;, focus = true })`; keys: SUPER+SHIFT+S (2428cb5a33db857b)
+- L7 `o.bind(&quot;SUPER + SHIFT + X&quot;, &quot;Weibo&quot;, { webapp = &quot;https://weibo.com/&quot; })`; keys: SUPER+SHIFT+X (501702cb42cab63c)
+
+### default/hypr/bindings/regions/global.lua
+
+- L3 `o.bind(&quot;SUPER + SHIFT + M&quot;, &quot;Music&quot;, { omarchy = &quot;spotify&quot; })`; keys: SUPER+SHIFT+M (0c907f296128b3aa)
+- L4 `o.bind(&quot;SUPER + SHIFT + G&quot;, &quot;Signal&quot;, { omarchy = &quot;signal&quot; })`; keys: SUPER+SHIFT+G (cc63789e8aa26d79)
+- L5 `o.bind(&quot;SUPER + SHIFT + A&quot;, &quot;ChatGPT&quot;, { webapp = &quot;https://chatgpt.com&quot; })`; keys: SUPER+SHIFT+A (44f7f0427c09c7f6)
+- L6 `o.bind(&quot;SUPER + SHIFT + ALT + A&quot;, &quot;Grok&quot;, { webapp = &quot;https://grok.com&quot; })`; keys: SUPER+ALT+SHIFT+A (457059ed5a86b834)
+- L7 `o.bind(&quot;SUPER + SHIFT + C&quot;, &quot;Calendar&quot;, { webapp = &quot;https://app.hey.com/calendar/weeks/&quot; })`; keys: SUPER+SHIFT+C (fe89c7553d1eebfd)
+- L8 `o.bind(&quot;SUPER + SHIFT + E&quot;, &quot;Email&quot;, { webapp = &quot;https://app.hey.com&quot; })`; keys: SUPER+SHIFT+E (c3ab2d6e0b61996f)
+- L9 `o.bind(&quot;SUPER + SHIFT + ALT + E&quot;, &quot;New email&quot;, { webapp = &quot;https://app.hey.com/messages/new?display=standalone&amp;new_window=true&quot; })`; keys: SUPER+ALT+SHIFT+E (0c81c309f3d4c08f)
+- L10 `o.bind(&quot;SUPER + SHIFT + Y&quot;, &quot;YouTube&quot;, { webapp = &quot;https://youtube.com/&quot; })`; keys: SUPER+SHIFT+Y (44eb4768f1adbc5c)
+- L11 `o.bind(&quot;SUPER + SHIFT + ALT + G&quot;, &quot;WhatsApp&quot;, { webapp = &quot;https://web.whatsapp.com/&quot;, focus = true })`; keys: SUPER+ALT+SHIFT+G (9eb1ea5b92693700)
+- L12 `o.bind(&quot;SUPER + SHIFT + CTRL + G&quot;, &quot;Google Messages&quot;, { webapp = &quot;https://messages.google.com/web/conversations&quot;, focus = true })`; keys: SUPER+CTRL+SHIFT+G (1c12c5c160afccea)
+- L13 `o.bind(&quot;SUPER + SHIFT + P&quot;, &quot;Google Photos&quot;, { webapp = &quot;https://photos.google.com/&quot;, focus = true })`; keys: SUPER+SHIFT+P (9ab3915016a1bdd3)
+- L14 `o.bind(&quot;SUPER + SHIFT + S&quot;, &quot;Google Maps&quot;, { webapp = &quot;https://maps.google.com/&quot;, focus = true })`; keys: SUPER+SHIFT+S (b0e94a78f4cb115c)
+- L15 `o.bind(&quot;SUPER + SHIFT + X&quot;, &quot;X&quot;, { webapp = &quot;https://x.com/&quot; })`; keys: SUPER+SHIFT+X (fb695569390ea717)
+- L16 `o.bind(&quot;SUPER + SHIFT + ALT + X&quot;, &quot;X Post&quot;, { webapp = &quot;https://x.com/compose/post&quot; })`; keys: SUPER+ALT+SHIFT+X (0009379a9cbb8c28)
 
 ### default/hypr/bindings/tiling.lua
 
-- L1 `o.bind(&quot;SUPER + W&quot;, &quot;Close window&quot;, hl.dsp.window.close())`; keys: SUPER+W (1a4335278561b398)
-- L2 `o.bind(&quot;SUPER + Q&quot;, &quot;Close window&quot;, hl.dsp.window.close())`; keys: SUPER+Q (0a21d0271c0e839b)
-- L3 `o.bind(&quot;CTRL + ALT + DELETE&quot;, &quot;Close all windows&quot;, &quot;omarchy-hyprland-window-close-all&quot;)`; keys: CTRL+ALT+DELETE (d74df5a43a943a85)
-- L5 `o.bind(&quot;SUPER + J&quot;, &quot;Toggle window split&quot;, hl.dsp.layout(&quot;togglesplit&quot;))`; keys: SUPER+J (c2f3f28ce80dfd20)
-- L6 `o.bind(&quot;SUPER + P&quot;, &quot;Pseudo window&quot;, hl.dsp.window.pseudo())`; keys: SUPER+P (37666cd56f3c0026)
-- L7 `o.bind(&quot;SUPER + T&quot;, &quot;Toggle window floating/tiling&quot;, hl.dsp.window.float({ action = &quot;toggle&quot; }))`; keys: SUPER+T (faa8ab3cdaa82331)
-- L8 `o.bind(&quot;SUPER + F&quot;, &quot;Full screen&quot;, hl.dsp.window.fullscreen({ mode = &quot;fullscreen&quot; }))`; keys: SUPER+F (e2863d2507b736c6)
-- L9 `o.bind(&quot;SUPER + CTRL + F&quot;, &quot;Tiled full screen&quot;, &quot;omarchy-hyprland-window-tiled-fullscreen-toggle&quot;)`; keys: SUPER+CTRL+F (fffe264f3436486c)
-- L10 `o.bind(&quot;SUPER + ALT + F&quot;, &quot;Full width&quot;, hl.dsp.window.fullscreen({ mode = &quot;maximized&quot; }))`; keys: SUPER+ALT+F (9f99c03a8601d229)
-- L11 `o.bind(&quot;SUPER + O&quot;, &quot;Pop window out (float &amp; pin)&quot;, &quot;omarchy-hyprland-window-pop&quot;)`; keys: SUPER+O (80fab1e5e7762edf)
-- L12 `o.bind(&quot;SUPER + ALT + Home&quot;, &quot;Save window width&quot;, &quot;omarchy-hyprland-window-width save&quot;)`; keys: SUPER+ALT+HOME (0634d77f3d40e2f6)
-- L13 `o.bind(&quot;SUPER + Home&quot;, &quot;Restore window width&quot;, &quot;omarchy-hyprland-window-width restore&quot;)`; keys: SUPER+HOME (1ab1530411062e5c)
-- L14 `o.bind(&quot;SUPER + L&quot;, &quot;Toggle workspace layout&quot;, &quot;omarchy-hyprland-workspace-layout-toggle&quot;)`; keys: SUPER+L (0983a3e9be07d4ef)
-- L16 `o.bind(&quot;SUPER + LEFT&quot;, &quot;Focus on left window&quot;, hl.dsp.focus({ direction = &quot;l&quot; }))`; keys: SUPER+LEFT (9c5e63d3d5b6f7af)
-- L17 `o.bind(&quot;SUPER + RIGHT&quot;, &quot;Focus on right window&quot;, hl.dsp.focus({ direction = &quot;r&quot; }))`; keys: SUPER+RIGHT (9b253ab58201ac08)
-- L18 `o.bind(&quot;SUPER + UP&quot;, &quot;Focus on above window&quot;, hl.dsp.focus({ direction = &quot;u&quot; }))`; keys: SUPER+UP (5922744cbb3a91e0)
-- L19 `o.bind(&quot;SUPER + DOWN&quot;, &quot;Focus on below window&quot;, hl.dsp.focus({ direction = &quot;d&quot; }))`; keys: SUPER+DOWN (5a343a163fe21aa9)
-- L23 `o.bind(&quot;SUPER + &quot; .. key, &quot;Switch to workspace &quot; .. workspace, hl.dsp.focus({ workspace = tostring(workspace) }))`; keys: SUPER (b9522cd4ee2ab1a8)
-- L24 `o.bind(&quot;SUPER + SHIFT + &quot; .. key, &quot;Move window to workspace &quot; .. workspace, hl.dsp.window.move({ workspace = tostring(workspace) }))`; keys: SUPER+SHIFT (5a41aa559bb06f84)
-- L25 `o.bind(&quot;SUPER + SHIFT + ALT + &quot; .. key, &quot;Move window silently to workspace &quot; .. workspace, hl.dsp.window.move({ workspace = tostring(workspace), follow = false }))`; keys: SUPER+ALT+SHIFT (56432908b2275d17)
-- L28 `o.bind(&quot;SUPER + S&quot;, &quot;Toggle scratchpad&quot;, hl.dsp.workspace.toggle_special(&quot;scratchpad&quot;))`; keys: SUPER+S (cce2144d4eaa8ade)
-- L29 `o.bind(&quot;SUPER + ALT + S&quot;, &quot;Move window to scratchpad&quot;, hl.dsp.window.move({ workspace = &quot;special:scratchpad&quot;, follow = false }))`; keys: SUPER+ALT+S (246d8699f19080ef)
-- L30 `o.bind(&quot;SUPER + grave&quot;, &quot;Toggle scratchpad&quot;, hl.dsp.workspace.toggle_special(&quot;scratchpad&quot;))`; keys: SUPER+GRAVE (6eb9ba13bbeeea2b)
-- L31 `o.bind(&quot;SUPER + SHIFT + grave&quot;, &quot;Move window to scratchpad&quot;, hl.dsp.window.move({ workspace = &quot;special:scratchpad&quot;, follow = false }))`; keys: SUPER+SHIFT+GRAVE (a8bfa5a65807f10b)
-- L33 `o.bind(&quot;SUPER + TAB&quot;, &quot;Next workspace&quot;, hl.dsp.focus({ workspace = &quot;e+1&quot; }))`; keys: SUPER+TAB (c34ac124ebe3af3f)
-- L34 `o.bind(&quot;SUPER + SHIFT + TAB&quot;, &quot;Previous workspace&quot;, hl.dsp.focus({ workspace = &quot;e-1&quot; }))`; keys: SUPER+SHIFT+TAB (35ec853b0bc6fbd2)
-- L35 `o.bind(&quot;SUPER + CTRL + TAB&quot;, &quot;Former workspace&quot;, hl.dsp.focus({ workspace = &quot;previous&quot; }))`; keys: SUPER+CTRL+TAB (273f20c0236c07c4)
-- L37 `o.bind(&quot;SUPER + SHIFT + ALT + LEFT&quot;, &quot;Move workspace to left monitor&quot;, hl.dsp.workspace.move({ monitor = &quot;l&quot; }))`; keys: SUPER+ALT+SHIFT+LEFT (529e97171759e2f9)
-- L38 `o.bind(&quot;SUPER + SHIFT + ALT + RIGHT&quot;, &quot;Move workspace to right monitor&quot;, hl.dsp.workspace.move({ monitor = &quot;r&quot; }))`; keys: SUPER+ALT+SHIFT+RIGHT (1b527bb54f76a060)
-- L39 `o.bind(&quot;SUPER + SHIFT + ALT + UP&quot;, &quot;Move workspace to up monitor&quot;, hl.dsp.workspace.move({ monitor = &quot;u&quot; }))`; keys: SUPER+ALT+SHIFT+UP (659304fece34f540)
-- L40 `o.bind(&quot;SUPER + SHIFT + ALT + DOWN&quot;, &quot;Move workspace to down monitor&quot;, hl.dsp.workspace.move({ monitor = &quot;d&quot; }))`; keys: SUPER+ALT+SHIFT+DOWN (d16e6e70561d5989)
-- L42 `o.bind(&quot;SUPER + SHIFT + LEFT&quot;, &quot;Swap window to the left&quot;, hl.dsp.window.swap({ direction = &quot;l&quot; }))`; keys: SUPER+SHIFT+LEFT (b3672639ec840af5)
-- L43 `o.bind(&quot;SUPER + SHIFT + RIGHT&quot;, &quot;Swap window to the right&quot;, hl.dsp.window.swap({ direction = &quot;r&quot; }))`; keys: SUPER+SHIFT+RIGHT (476e1d0d86618e7f)
-- L44 `o.bind(&quot;SUPER + SHIFT + UP&quot;, &quot;Swap window up&quot;, hl.dsp.window.swap({ direction = &quot;u&quot; }))`; keys: SUPER+SHIFT+UP (08cbbdec34700a76)
-- L45 `o.bind(&quot;SUPER + SHIFT + DOWN&quot;, &quot;Swap window down&quot;, hl.dsp.window.swap({ direction = &quot;d&quot; }))`; keys: SUPER+SHIFT+DOWN (a1a5e17b698009b8)
-- L47 `o.bind(&quot;ALT + TAB&quot;, &quot;Focus on next window&quot;, hl.dsp.window.cycle_next())`; keys: ALT+TAB (78add6aff185774b)
-- L48 `o.bind(&quot;ALT + SHIFT + TAB&quot;, &quot;Focus on previous window&quot;, hl.dsp.window.cycle_next({ next = false }))`; keys: ALT+SHIFT+TAB (888f3b0d26a19b6f)
-- L49 `o.bind(&quot;ALT + TAB&quot;, &quot;Reveal active window on top&quot;, hl.dsp.window.bring_to_top())`; keys: ALT+TAB (a844dba024756ad1)
-- L50 `o.bind(&quot;ALT + SHIFT + TAB&quot;, &quot;Reveal active window on top&quot;, hl.dsp.window.bring_to_top())`; keys: ALT+SHIFT+TAB (3a4a64f7be96dfb9)
-- L52 `o.bind(&quot;CTRL + ALT + TAB&quot;, &quot;Focus on next monitor&quot;, hl.dsp.focus({ monitor = &quot;+1&quot; }))`; keys: CTRL+ALT+TAB (a3aff6c8016c3c42)
-- L53 `o.bind(&quot;CTRL + ALT + SHIFT + TAB&quot;, &quot;Focus on previous monitor&quot;, hl.dsp.focus({ monitor = &quot;-1&quot; }))`; keys: CTRL+ALT+SHIFT+TAB (4fbeaa418bcedbc1)
-- L55 `o.bind(&quot;SUPER + code:20&quot;, &quot;Expand window left&quot;, hl.dsp.window.resize({ x = -100, y = 0, relative = true }))`; keys: SUPER+CODE:20 (298b62a6b1d670e2)
-- L56 `o.bind(&quot;SUPER + code:21&quot;, &quot;Shrink window left&quot;, hl.dsp.window.resize({ x = 100, y = 0, relative = true }))`; keys: SUPER+CODE:21 (9b1243637661fb18)
-- L57 `o.bind(&quot;SUPER + SHIFT + code:20&quot;, &quot;Shrink window up&quot;, hl.dsp.window.resize({ x = 0, y = -100, relative = true }))`; keys: SUPER+SHIFT+CODE:20 (e5524fc508da39ce)
-- L58 `o.bind(&quot;SUPER + SHIFT + code:21&quot;, &quot;Expand window down&quot;, hl.dsp.window.resize({ x = 0, y = 100, relative = true }))`; keys: SUPER+SHIFT+CODE:21 (314c744093743d95)
-- L60 `o.bind(&quot;SUPER + ALT + code:20&quot;, &quot;Expand window left a little&quot;, hl.dsp.window.resize({ x = -25, y = 0, relative = true }))`; keys: SUPER+ALT+CODE:20 (94af8144fa34200d)
-- L61 `o.bind(&quot;SUPER + ALT + code:21&quot;, &quot;Shrink window left a little&quot;, hl.dsp.window.resize({ x = 25, y = 0, relative = true }))`; keys: SUPER+ALT+CODE:21 (7425f7611f0eaef2)
-- L62 `o.bind(&quot;SUPER + SHIFT + ALT + code:20&quot;, &quot;Shrink window up a little&quot;, hl.dsp.window.resize({ x = 0, y = -25, relative = true }))`; keys: SUPER+ALT+SHIFT+CODE:20 (d0aee7384c473d07)
-- L63 `o.bind(&quot;SUPER + SHIFT + ALT + code:21&quot;, &quot;Expand window down a little&quot;, hl.dsp.window.resize({ x = 0, y = 25, relative = true }))`; keys: SUPER+ALT+SHIFT+CODE:21 (177a5230f2943963)
-- L65 `o.bind(&quot;SUPER + CTRL + code:20&quot;, &quot;Expand window left a lot&quot;, hl.dsp.window.resize({ x = -300, y = 0, relative = true }))`; keys: SUPER+CTRL+CODE:20 (c64fd777a3033f98)
-- L66 `o.bind(&quot;SUPER + CTRL + code:21&quot;, &quot;Shrink window left a lot&quot;, hl.dsp.window.resize({ x = 300, y = 0, relative = true }))`; keys: SUPER+CTRL+CODE:21 (4bfcbd0427fb499f)
-- L67 `o.bind(&quot;SUPER + CTRL + SHIFT + code:20&quot;, &quot;Shrink window up a lot&quot;, hl.dsp.window.resize({ x = 0, y = -300, relative = true }))`; keys: SUPER+CTRL+SHIFT+CODE:20 (3d50de1ade5c281d)
-- L68 `o.bind(&quot;SUPER + CTRL + SHIFT + code:21&quot;, &quot;Expand window down a lot&quot;, hl.dsp.window.resize({ x = 0, y = 300, relative = true }))`; keys: SUPER+CTRL+SHIFT+CODE:21 (bbaee60bf4080edc)
-- L70 `o.bind(&quot;SUPER + mouse_down&quot;, &quot;Scroll active workspace forward&quot;, hl.dsp.focus({ workspace = &quot;e+1&quot; }))`; keys: SUPER+MOUSE_DOWN (c56fac020a5b2b41)
-- L71 `o.bind(&quot;SUPER + mouse_up&quot;, &quot;Scroll active workspace backward&quot;, hl.dsp.focus({ workspace = &quot;e-1&quot; }))`; keys: SUPER+MOUSE_UP (f9cff4916d7e8f43)
-- L73 `o.bind(&quot;SUPER + mouse:272&quot;, &quot;Move window&quot;, hl.dsp.window.drag(), { mouse = true })`; keys: SUPER+MOUSE:272 (af6b62739011f9dc)
-- L74 `o.bind(&quot;SUPER + mouse:273&quot;, &quot;Resize window&quot;, hl.dsp.window.resize(), { mouse = true })`; keys: SUPER+MOUSE:273 (9b6346772da279b9)
-- L76 `o.bind(&quot;SUPER + G&quot;, &quot;Toggle window grouping&quot;, hl.dsp.group.toggle())`; keys: SUPER+G (f370ec5adbc08e6d)
-- L77 `o.bind(&quot;SUPER + ALT + G&quot;, &quot;Move active window out of group&quot;, hl.dsp.window.move({ out_of_group = true }))`; keys: SUPER+ALT+G (f8d5c40879d419f4)
-- L79 `o.bind(&quot;SUPER + ALT + LEFT&quot;, &quot;Move window to group on left&quot;, hl.dsp.window.move({ into_group = &quot;l&quot; }))`; keys: SUPER+ALT+LEFT (bf772c637c30c234)
-- L80 `o.bind(&quot;SUPER + ALT + RIGHT&quot;, &quot;Move window to group on right&quot;, hl.dsp.window.move({ into_group = &quot;r&quot; }))`; keys: SUPER+ALT+RIGHT (e25fe713652ff35d)
-- L81 `o.bind(&quot;SUPER + ALT + UP&quot;, &quot;Move window to group on top&quot;, hl.dsp.window.move({ into_group = &quot;u&quot; }))`; keys: SUPER+ALT+UP (34efa17cd97c35d6)
-- L82 `o.bind(&quot;SUPER + ALT + DOWN&quot;, &quot;Move window to group on bottom&quot;, hl.dsp.window.move({ into_group = &quot;d&quot; }))`; keys: SUPER+ALT+DOWN (21b3e931b8ebabf0)
-- L84 `o.bind(&quot;SUPER + ALT + TAB&quot;, &quot;Next window in group&quot;, hl.dsp.group.next())`; keys: SUPER+ALT+TAB (d7ad3005853d61b9)
-- L85 `o.bind(&quot;SUPER + ALT + SHIFT + TAB&quot;, &quot;Previous window in group&quot;, hl.dsp.group.prev())`; keys: SUPER+ALT+SHIFT+TAB (3804d04ca7f639e6)
-- L87 `o.bind(&quot;SUPER + CTRL + LEFT&quot;, &quot;Move grouped window focus left&quot;, hl.dsp.group.prev())`; keys: SUPER+CTRL+LEFT (25ea7ccff84c58d5)
-- L88 `o.bind(&quot;SUPER + CTRL + RIGHT&quot;, &quot;Move grouped window focus right&quot;, hl.dsp.group.next())`; keys: SUPER+CTRL+RIGHT (5977d27fe5a514e4)
-- L90 `o.bind(&quot;SUPER + ALT + mouse_down&quot;, &quot;Next window in group&quot;, hl.dsp.group.next())`; keys: SUPER+ALT+MOUSE_DOWN (d19113fe1ae8c141)
-- L91 `o.bind(&quot;SUPER + ALT + mouse_up&quot;, &quot;Previous window in group&quot;, hl.dsp.group.prev())`; keys: SUPER+ALT+MOUSE_UP (ae9def5e547a2b54)
-- L94 `o.bind(&quot;SUPER + ALT + code:&quot; .. tostring(index + 9), &quot;Switch to group window &quot; .. index, hl.dsp.group.active({ index = index }))`; keys: SUPER+ALT+CODE: (bb2d1feec09b62fc)
-- L97 `o.bind(&quot;SUPER + SLASH&quot;, &quot;Monitor scaling up&quot;, &quot;omarchy-hyprland-monitor-scaling up&quot;)`; keys: SUPER+SLASH (8541e7a016abe4ad)
-- L98 `o.bind(&quot;SUPER + ALT + SLASH&quot;, &quot;Monitor scaling down&quot;, &quot;omarchy-hyprland-monitor-scaling down&quot;)`; keys: SUPER+ALT+SLASH (405dadedc53bae8b)
+- L3 `o.bind(&quot;SUPER + W&quot;, &quot;Close window&quot;, hl.dsp.window.close())`; keys: SUPER+W (1a4335278561b398)
+- L4 `o.bind(&quot;SUPER + Q&quot;, &quot;Close window&quot;, hl.dsp.window.close())`; keys: SUPER+Q (0a21d0271c0e839b)
+- L5 `o.bind(&quot;CTRL + ALT + DELETE&quot;, &quot;Close all windows&quot;, &quot;omarchy-hyprland-window-close-all&quot;)`; keys: CTRL+ALT+DELETE (d74df5a43a943a85)
+- L7 `o.bind(&quot;SUPER + J&quot;, &quot;Toggle window split&quot;, hl.dsp.layout(&quot;togglesplit&quot;))`; keys: SUPER+J (c2f3f28ce80dfd20)
+- L8 `o.bind(&quot;SUPER + T&quot;, &quot;Toggle window floating/tiling&quot;, hl.dsp.window.float({ action = &quot;toggle&quot; }))`; keys: SUPER+T (faa8ab3cdaa82331)
+- L9 `o.bind(&quot;SUPER + F&quot;, &quot;Full screen&quot;, hl.dsp.window.fullscreen({ mode = &quot;fullscreen&quot; }))`; keys: SUPER+F (e2863d2507b736c6)
+- L10 `o.bind(&quot;SUPER + CTRL + F&quot;, &quot;Tiled full screen&quot;, &quot;omarchy-hyprland-window-tiled-fullscreen-toggle&quot;)`; keys: SUPER+CTRL+F (fffe264f3436486c)
+- L11 `o.bind(&quot;SUPER + ALT + F&quot;, &quot;Full width&quot;, hl.dsp.window.fullscreen({ mode = &quot;maximized&quot; }))`; keys: SUPER+ALT+F (9f99c03a8601d229)
+- L12 `o.bind(&quot;SUPER + O&quot;, &quot;Pop window out (float &amp; pin)&quot;, &quot;omarchy-hyprland-window-pop&quot;)`; keys: SUPER+O (80fab1e5e7762edf)
+- L13 `o.bind(&quot;SUPER + ALT + Home&quot;, &quot;Save window width&quot;, &quot;omarchy-hyprland-window-width save&quot;)`; keys: SUPER+ALT+HOME (0634d77f3d40e2f6)
+- L14 `o.bind(&quot;SUPER + Home&quot;, &quot;Restore window width&quot;, &quot;omarchy-hyprland-window-width restore&quot;)`; keys: SUPER+HOME (1ab1530411062e5c)
+- L15 `o.bind(&quot;SUPER + L&quot;, &quot;Cycle workspace layout&quot;, &quot;omarchy-hyprland-workspace-layout-toggle&quot;)`; keys: SUPER+L (3d6da27a9bf1c5e7)
+- L16 `o.bind(&quot;SUPER + ALT + L&quot;, &quot;Cycle workspace layout back&quot;, &quot;omarchy-hyprland-workspace-layout-toggle back&quot;)`; keys: SUPER+ALT+L (192bca05e31812d4)
+- L17 `o.bind(&quot;XF86Display&quot;, &quot;Cycle workspace layout&quot;, &quot;omarchy-hyprland-workspace-layout-toggle&quot;)`; keys: XF86DISPLAY (7b29781a1d18316b)
+- L19 `o.bind(&quot;SUPER + LEFT&quot;, &quot;Focus on left window&quot;, hl.dsp.focus({ direction = &quot;l&quot; }))`; keys: SUPER+LEFT (9c5e63d3d5b6f7af)
+- L20 `o.bind(&quot;SUPER + RIGHT&quot;, &quot;Focus on right window&quot;, hl.dsp.focus({ direction = &quot;r&quot; }))`; keys: SUPER+RIGHT (9b253ab58201ac08)
+- L21 `o.bind(&quot;SUPER + UP&quot;, &quot;Focus on above window&quot;, hl.dsp.focus({ direction = &quot;u&quot; }))`; keys: SUPER+UP (5922744cbb3a91e0)
+- L22 `o.bind(&quot;SUPER + DOWN&quot;, &quot;Focus on below window&quot;, hl.dsp.focus({ direction = &quot;d&quot; }))`; keys: SUPER+DOWN (5a343a163fe21aa9)
+- L27 `o.bind(&quot;SUPER + &quot; .. key, &quot;Switch to workspace &quot; .. workspace, o.workspaces.focus(workspace))`; keys: SUPER (404bd5eb4a7c14eb)
+- L28 `o.bind(&quot;SUPER + SHIFT + &quot; .. key, &quot;Move window to workspace &quot; .. workspace, o.workspaces.move_window(workspace))`; keys: SUPER+SHIFT (379216df7fb7eedc)
+- L29 `o.bind(&quot;SUPER + SHIFT + ALT + &quot; .. key, &quot;Move window silently to workspace &quot; .. workspace, o.workspaces.move_window(workspace, false))`; keys: SUPER+ALT+SHIFT (2215d064bd70583c)
+- L32 `o.bind(&quot;SUPER + S&quot;, &quot;Toggle scratchpad&quot;, hl.dsp.workspace.toggle_special(&quot;scratchpad&quot;))`; keys: SUPER+S (cce2144d4eaa8ade)
+- L33 `o.bind(&quot;SUPER + ALT + S&quot;, &quot;Move window to scratchpad&quot;, hl.dsp.window.move({ workspace = &quot;special:scratchpad&quot;, follow = false }))`; keys: SUPER+ALT+S (246d8699f19080ef)
+- L34 `o.bind(&quot;SUPER + code:49&quot;, &quot;Toggle Quake console&quot;, hl.dsp.workspace.toggle_special(&quot;qconsole&quot;))`; keys: SUPER+CODE:49 (24060bdfb97cac43)
+- L35 `o.bind(&quot;SUPER + M&quot;, &quot;Minimize window to the dock&quot;, &quot;omarchy-hyprland-window-minimize&quot;)`; keys: SUPER+M (ad10166e89de0461)
+- L36 `o.bind(&quot;SUPER + SHIFT + code:49&quot;, &quot;Move window to Quake console&quot;, hl.dsp.window.move({ workspace = &quot;special:qconsole&quot;, follow = false }))`; keys: SUPER+SHIFT+CODE:49 (0b9b67b8a53c5d20)
+- L38 `o.bind(&quot;SUPER + TAB&quot;, &quot;Next workspace&quot;, hl.dsp.focus({ workspace = &quot;m+1&quot; }))`; keys: SUPER+TAB (ee3354f32e74cdcc)
+- L39 `o.bind(&quot;SUPER + SHIFT + TAB&quot;, &quot;Previous workspace&quot;, hl.dsp.focus({ workspace = &quot;m-1&quot; }))`; keys: SUPER+SHIFT+TAB (ce5b2a496fd53ca9)
+- L40 `o.bind(&quot;SUPER + CTRL + TAB&quot;, &quot;Former workspace&quot;, hl.dsp.focus({ workspace = &quot;previous_per_monitor&quot; }))`; keys: SUPER+CTRL+TAB (51f17f22b1f97afb)
+- L42 `o.bind(&quot;SUPER + SHIFT + ALT + LEFT&quot;, &quot;Move workspace to left monitor&quot;, o.workspaces.move_to_monitor(&quot;l&quot;))`; keys: SUPER+ALT+SHIFT+LEFT (d1dcb853c5bd1ed1)
+- L43 `o.bind(&quot;SUPER + SHIFT + ALT + RIGHT&quot;, &quot;Move workspace to right monitor&quot;, o.workspaces.move_to_monitor(&quot;r&quot;))`; keys: SUPER+ALT+SHIFT+RIGHT (2e3d721133f24cd8)
+- L44 `o.bind(&quot;SUPER + SHIFT + ALT + UP&quot;, &quot;Move workspace to up monitor&quot;, o.workspaces.move_to_monitor(&quot;u&quot;))`; keys: SUPER+ALT+SHIFT+UP (476d3ab94a0d773c)
+- L45 `o.bind(&quot;SUPER + SHIFT + ALT + DOWN&quot;, &quot;Move workspace to down monitor&quot;, o.workspaces.move_to_monitor(&quot;d&quot;))`; keys: SUPER+ALT+SHIFT+DOWN (70cdec5555b4c189)
+- L47 `o.bind(&quot;SUPER + SHIFT + CTRL + LEFT&quot;, &quot;Move window to left monitor&quot;, o.workspaces.move_window_to_monitor(&quot;l&quot;))`; keys: SUPER+CTRL+SHIFT+LEFT (9b1a51dd28c20c83)
+- L48 `o.bind(&quot;SUPER + SHIFT + CTRL + RIGHT&quot;, &quot;Move window to right monitor&quot;, o.workspaces.move_window_to_monitor(&quot;r&quot;))`; keys: SUPER+CTRL+SHIFT+RIGHT (938f77824c61c060)
+- L49 `o.bind(&quot;SUPER + SHIFT + CTRL + UP&quot;, &quot;Move window to up monitor&quot;, o.workspaces.move_window_to_monitor(&quot;u&quot;))`; keys: SUPER+CTRL+SHIFT+UP (33e14a6ffd017337)
+- L50 `o.bind(&quot;SUPER + SHIFT + CTRL + DOWN&quot;, &quot;Move window to down monitor&quot;, o.workspaces.move_window_to_monitor(&quot;d&quot;))`; keys: SUPER+CTRL+SHIFT+DOWN (59d370d3091f3332)
+- L52 `o.bind(&quot;SUPER + SHIFT + LEFT&quot;, &quot;Swap window to the left&quot;, hl.dsp.window.swap({ direction = &quot;l&quot; }))`; keys: SUPER+SHIFT+LEFT (b3672639ec840af5)
+- L53 `o.bind(&quot;SUPER + SHIFT + RIGHT&quot;, &quot;Swap window to the right&quot;, hl.dsp.window.swap({ direction = &quot;r&quot; }))`; keys: SUPER+SHIFT+RIGHT (476e1d0d86618e7f)
+- L54 `o.bind(&quot;SUPER + SHIFT + UP&quot;, &quot;Swap window up&quot;, hl.dsp.window.swap({ direction = &quot;u&quot; }))`; keys: SUPER+SHIFT+UP (08cbbdec34700a76)
+- L55 `o.bind(&quot;SUPER + SHIFT + DOWN&quot;, &quot;Swap window down&quot;, hl.dsp.window.swap({ direction = &quot;d&quot; }))`; keys: SUPER+SHIFT+DOWN (a1a5e17b698009b8)
+- L59 `o.bind(&quot;ALT + SHIFT + TAB&quot;, &quot;Reveal active window on top&quot;, hl.dsp.window.alter_zorder({ mode = &quot;bottom&quot; }))`; keys: ALT+SHIFT+TAB (0619a029e6eb0fb0)
+- L60 `o.bind(&quot;ALT + TAB&quot;, &quot;Focus on next window&quot;, hl.dsp.window.cycle_next())`; keys: ALT+TAB (78add6aff185774b)
+- L61 `o.bind(&quot;ALT + SHIFT + TAB&quot;, &quot;Focus on previous window&quot;, hl.dsp.window.cycle_next({ next = false }))`; keys: ALT+SHIFT+TAB (888f3b0d26a19b6f)
+- L62 `o.bind(&quot;ALT + TAB&quot;, &quot;Reveal active window on top&quot;, hl.dsp.window.bring_to_top())`; keys: ALT+TAB (a844dba024756ad1)
+- L64 `o.bind(&quot;CTRL + ALT + TAB&quot;, &quot;Focus on next monitor&quot;, hl.dsp.focus({ monitor = &quot;+1&quot; }))`; keys: CTRL+ALT+TAB (a3aff6c8016c3c42)
+- L65 `o.bind(&quot;CTRL + ALT + SHIFT + TAB&quot;, &quot;Focus on previous monitor&quot;, hl.dsp.focus({ monitor = &quot;-1&quot; }))`; keys: CTRL+ALT+SHIFT+TAB (4fbeaa418bcedbc1)
+- L67 `o.bind(&quot;SUPER + code:20&quot;, &quot;Expand window left&quot;, hl.dsp.window.resize({ x = -100, y = 0, relative = true }))`; keys: SUPER+CODE:20 (298b62a6b1d670e2)
+- L68 `o.bind(&quot;SUPER + code:21&quot;, &quot;Shrink window left&quot;, hl.dsp.window.resize({ x = 100, y = 0, relative = true }))`; keys: SUPER+CODE:21 (9b1243637661fb18)
+- L69 `o.bind(&quot;SUPER + SHIFT + code:20&quot;, &quot;Shrink window up&quot;, hl.dsp.window.resize({ x = 0, y = -100, relative = true }))`; keys: SUPER+SHIFT+CODE:20 (e5524fc508da39ce)
+- L70 `o.bind(&quot;SUPER + SHIFT + code:21&quot;, &quot;Expand window down&quot;, hl.dsp.window.resize({ x = 0, y = 100, relative = true }))`; keys: SUPER+SHIFT+CODE:21 (314c744093743d95)
+- L72 `o.bind(&quot;SUPER + ALT + code:20&quot;, &quot;Expand window left a little&quot;, hl.dsp.window.resize({ x = -25, y = 0, relative = true }))`; keys: SUPER+ALT+CODE:20 (94af8144fa34200d)
+- L73 `o.bind(&quot;SUPER + ALT + code:21&quot;, &quot;Shrink window left a little&quot;, hl.dsp.window.resize({ x = 25, y = 0, relative = true }))`; keys: SUPER+ALT+CODE:21 (7425f7611f0eaef2)
+- L74 `o.bind(&quot;SUPER + SHIFT + ALT + code:20&quot;, &quot;Shrink window up a little&quot;, hl.dsp.window.resize({ x = 0, y = -25, relative = true }))`; keys: SUPER+ALT+SHIFT+CODE:20 (d0aee7384c473d07)
+- L75 `o.bind(&quot;SUPER + SHIFT + ALT + code:21&quot;, &quot;Expand window down a little&quot;, hl.dsp.window.resize({ x = 0, y = 25, relative = true }))`; keys: SUPER+ALT+SHIFT+CODE:21 (177a5230f2943963)
+- L77 `o.bind(&quot;SUPER + CTRL + code:20&quot;, &quot;Expand window left a lot&quot;, hl.dsp.window.resize({ x = -300, y = 0, relative = true }))`; keys: SUPER+CTRL+CODE:20 (c64fd777a3033f98)
+- L78 `o.bind(&quot;SUPER + CTRL + code:21&quot;, &quot;Shrink window left a lot&quot;, hl.dsp.window.resize({ x = 300, y = 0, relative = true }))`; keys: SUPER+CTRL+CODE:21 (4bfcbd0427fb499f)
+- L79 `o.bind(&quot;SUPER + CTRL + SHIFT + code:20&quot;, &quot;Shrink window up a lot&quot;, hl.dsp.window.resize({ x = 0, y = -300, relative = true }))`; keys: SUPER+CTRL+SHIFT+CODE:20 (3d50de1ade5c281d)
+- L80 `o.bind(&quot;SUPER + CTRL + SHIFT + code:21&quot;, &quot;Expand window down a lot&quot;, hl.dsp.window.resize({ x = 0, y = 300, relative = true }))`; keys: SUPER+CTRL+SHIFT+CODE:21 (bbaee60bf4080edc)
+- L82 `o.bind(&quot;SUPER + mouse_down&quot;, &quot;Scroll active workspace forward&quot;, hl.dsp.focus({ workspace = &quot;m+1&quot; }))`; keys: SUPER+MOUSE_DOWN (f8966ffeacfcfb63)
+- L83 `o.bind(&quot;SUPER + mouse_up&quot;, &quot;Scroll active workspace backward&quot;, hl.dsp.focus({ workspace = &quot;m-1&quot; }))`; keys: SUPER+MOUSE_UP (6622c6a667d7dca1)
+- L85 `o.bind(&quot;SUPER + mouse:272&quot;, &quot;Move window&quot;, hl.dsp.window.drag(), { mouse = true })`; keys: SUPER+MOUSE:272 (af6b62739011f9dc)
+- L86 `o.bind(&quot;SUPER + mouse:273&quot;, &quot;Resize window&quot;, hl.dsp.window.resize(), { mouse = true })`; keys: SUPER+MOUSE:273 (9b6346772da279b9)
+- L88 `o.bind(&quot;SUPER + G&quot;, &quot;Toggle window grouping&quot;, hl.dsp.group.toggle())`; keys: SUPER+G (f370ec5adbc08e6d)
+- L89 `o.bind(&quot;SUPER + ALT + G&quot;, &quot;Move active window out of group&quot;, hl.dsp.window.move({ out_of_group = true }))`; keys: SUPER+ALT+G (f8d5c40879d419f4)
+- L91 `o.bind(&quot;SUPER + ALT + LEFT&quot;, &quot;Move window to group on left&quot;, hl.dsp.window.move({ into_group = &quot;l&quot; }))`; keys: SUPER+ALT+LEFT (bf772c637c30c234)
+- L92 `o.bind(&quot;SUPER + ALT + RIGHT&quot;, &quot;Move window to group on right&quot;, hl.dsp.window.move({ into_group = &quot;r&quot; }))`; keys: SUPER+ALT+RIGHT (e25fe713652ff35d)
+- L93 `o.bind(&quot;SUPER + ALT + UP&quot;, &quot;Move window to group on top&quot;, hl.dsp.window.move({ into_group = &quot;u&quot; }))`; keys: SUPER+ALT+UP (34efa17cd97c35d6)
+- L94 `o.bind(&quot;SUPER + ALT + DOWN&quot;, &quot;Move window to group on bottom&quot;, hl.dsp.window.move({ into_group = &quot;d&quot; }))`; keys: SUPER+ALT+DOWN (21b3e931b8ebabf0)
+- L96 `o.bind(&quot;SUPER + ALT + TAB&quot;, &quot;Next window in group&quot;, hl.dsp.group.next())`; keys: SUPER+ALT+TAB (d7ad3005853d61b9)
+- L97 `o.bind(&quot;SUPER + ALT + SHIFT + TAB&quot;, &quot;Previous window in group&quot;, hl.dsp.group.prev())`; keys: SUPER+ALT+SHIFT+TAB (3804d04ca7f639e6)
+- L99 `o.bind(&quot;SUPER + CTRL + LEFT&quot;, &quot;Move grouped window focus left&quot;, hl.dsp.group.prev())`; keys: SUPER+CTRL+LEFT (25ea7ccff84c58d5)
+- L100 `o.bind(&quot;SUPER + CTRL + RIGHT&quot;, &quot;Move grouped window focus right&quot;, hl.dsp.group.next())`; keys: SUPER+CTRL+RIGHT (5977d27fe5a514e4)
+- L102 `o.bind(&quot;SUPER + ALT + mouse_down&quot;, &quot;Next window in group&quot;, hl.dsp.group.next())`; keys: SUPER+ALT+MOUSE_DOWN (d19113fe1ae8c141)
+- L103 `o.bind(&quot;SUPER + ALT + mouse_up&quot;, &quot;Previous window in group&quot;, hl.dsp.group.prev())`; keys: SUPER+ALT+MOUSE_UP (ae9def5e547a2b54)
+- L106 `o.bind(&quot;SUPER + ALT + code:&quot; .. tostring(index + 9), &quot;Switch to group window &quot; .. index, hl.dsp.group.active({ index = index }))`; keys: SUPER+ALT+CODE: (bb2d1feec09b62fc)
+- L110 `o.bind(&quot;SUPER + &quot; .. slash, &quot;Monitor scaling up&quot;, &quot;omarchy-hyprland-monitor-scaling up&quot;)`; keys: SUPER (7b34854972e50041)
+- L111 `o.bind(&quot;SUPER + ALT + &quot; .. slash, &quot;Monitor scaling down&quot;, &quot;omarchy-hyprland-monitor-scaling down&quot;)`; keys: SUPER+ALT (8f0cafca3a8d4ff3)
 
 ### default/hypr/bindings/utilities.lua
 
-- L1 `o.bind(&quot;SUPER + SPACE&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SPACE (1286dda7dd0eb0c4)
-- L2 `o.bind(&quot;SUPER + ALT + SPACE&quot;, &quot;Apps menu&quot;, { menu = &quot;apps&quot; })`; keys: SUPER+ALT+SPACE (dd469e4a1b83394d)
-- L3 `o.bind(&quot;SUPER + CTRL + E&quot;, &quot;Emojis&quot;, { panel = &quot;omarchy.emojis&quot; })`; keys: SUPER+CTRL+E (ebc999ae46ebd8cd)
-- L4 `o.bind(&quot;SUPER + CTRL + C&quot;, &quot;Capture menu&quot;, { menu = &quot;capture&quot; })`; keys: SUPER+CTRL+C (9c7f6d00039ea7d1)
-- L5 `o.bind(&quot;SUPER + CTRL + O&quot;, &quot;Toggle menu&quot;, { menu = &quot;toggle&quot; })`; keys: SUPER+CTRL+O (4cde61563bbec61c)
-- L6 `o.bind(&quot;SUPER + CTRL + H&quot;, &quot;Hardware menu&quot;, { menu = &quot;hardware&quot; })`; keys: SUPER+CTRL+H (e3bdc6bb95d10c7f)
-- L7 `o.bind(&quot;SUPER + SHIFT + code:201&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SHIFT+CODE:201 (98b850f74b3fce35)
-- L8 `o.bind(&quot;SUPER + ESCAPE&quot;, &quot;System menu&quot;, { menu = &quot;system&quot; })`; keys: SUPER+ESCAPE (0d5092fd2aa2bab7)
-- L9 `o.bind(&quot;XF86PowerOff&quot;, &quot;Power menu&quot;, { menu = &quot;system&quot; }, { locked = true })`; keys: XF86POWEROFF (36dd5f226c3c60eb)
-- L10 `o.bind(&quot;SUPER + K&quot;, &quot;Keybindings&quot;, &quot;omarchy-menu-keybindings&quot;)`; keys: SUPER+K (8bf775a97dfdaae4)
-- L11 `o.bind(&quot;SUPER + ALT + K&quot;, &quot;Tmux keybindings&quot;, &quot;omarchy-menu-tmux-keybindings&quot;)`; keys: SUPER+ALT+K (e8fb76e5852c4c0a)
-- L12 `o.bind(&quot;SUPER + CTRL + K&quot;, &quot;Herdr keybindings&quot;, &quot;omarchy-menu-herdr-keybindings&quot;)`; keys: SUPER+CTRL+K (a5aa0bc68dd8d47f)
-- L13 `o.bind(&quot;SUPER + CTRL + Q&quot;, &quot;Calculator&quot;, &quot;omacalc&quot;)`; keys: SUPER+CTRL+Q (c4fe4a24e27f5e14)
-- L14 `o.bind(&quot;XF86Calculator&quot;, &quot;Calculator&quot;, &quot;omacalc&quot;)`; keys: XF86CALCULATOR (4c35307e823ff1b0)
-- L17 `o.bind(&quot;SUPER + CTRL + SPACE&quot;, &quot;Background switcher&quot;, { menu = &quot;background&quot; })`; keys: SUPER+CTRL+SPACE (801fc6ff455a40ee)
+- L3 `o.bind(&quot;SUPER + SPACE&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SPACE (1286dda7dd0eb0c4)
+- L4 `o.bind(&quot;SUPER + ALT + SPACE&quot;, &quot;Apps&quot;, { ipc = &quot;omarchy.dock.apps&quot; })`; keys: SUPER+ALT+SPACE (e04903e7502d9f92)
+- L5 `o.bind(&quot;SUPER + CTRL + E&quot;, &quot;Emojis&quot;, { panel = &quot;omarchy.emojis&quot; })`; keys: SUPER+CTRL+E (ebc999ae46ebd8cd)
+- L6 `o.bind(&quot;SUPER + CTRL + C&quot;, &quot;Capture menu&quot;, { menu = &quot;capture&quot; })`; keys: SUPER+CTRL+C (9c7f6d00039ea7d1)
+- L7 `o.bind(&quot;SUPER + CTRL + O&quot;, &quot;Toggle menu&quot;, { menu = &quot;toggle&quot; })`; keys: SUPER+CTRL+O (4cde61563bbec61c)
+- L8 `o.bind(&quot;SUPER + CTRL + H&quot;, &quot;Hardware menu&quot;, { menu = &quot;hardware&quot; })`; keys: SUPER+CTRL+H (e3bdc6bb95d10c7f)
+- L9 `o.bind(&quot;SUPER + SHIFT + code:201&quot;, &quot;Omarchy menu&quot;, { menu = &quot;root&quot; })`; keys: SUPER+SHIFT+CODE:201 (98b850f74b3fce35)
+- L10 `o.bind(&quot;SUPER + ESCAPE&quot;, &quot;System menu&quot;, { menu = &quot;system&quot; })`; keys: SUPER+ESCAPE (0d5092fd2aa2bab7)
+- L11 `o.bind(&quot;XF86PowerOff&quot;, &quot;Power menu&quot;, { menu = &quot;system&quot; }, { locked = true })`; keys: XF86POWEROFF (36dd5f226c3c60eb)
+- L12 `o.bind(&quot;SUPER + K&quot;, &quot;Keybindings&quot;, { menu = &quot;learn.keybindings&quot; })`; keys: SUPER+K (13ecde4136de3c24)
+- L13 `o.bind(&quot;SUPER + ALT + K&quot;, &quot;Tmux keybindings&quot;, &quot;omarchy-menu-tmux-keybindings&quot;)`; keys: SUPER+ALT+K (e8fb76e5852c4c0a)
+- L14 `o.bind(&quot;SUPER + CTRL + K&quot;, &quot;Herdr keybindings&quot;, &quot;omarchy-menu-herdr-keybindings&quot;)`; keys: SUPER+CTRL+K (a5aa0bc68dd8d47f)
+- L16 `o.bind(&quot;SUPER + CTRL + SPACE&quot;, &quot;Background switcher&quot;, { menu = &quot;background&quot; })`; keys: SUPER+CTRL+SPACE (801fc6ff455a40ee)
+- L17 `o.bind(&quot;SUPER + CTRL + W&quot;, &quot;Background switcher&quot;, { menu = &quot;background&quot; })`; keys: SUPER+CTRL+W (733ad156c8fabec3)
 - L18 `o.bind(&quot;SUPER + SHIFT + CTRL + SPACE&quot;, &quot;Theme menu&quot;, { menu = &quot;theme&quot; })`; keys: SUPER+CTRL+SHIFT+SPACE (b3aa1399c6ae428b)
-- L19 `o.bind(&quot;SUPER + BACKSPACE&quot;, &quot;Toggle transparency on a window&quot;, &quot;omarchy-hyprland-window-transparency-toggle&quot;)`; keys: SUPER+BACKSPACE (a17da8a0184c7998)
-- L20 `o.bind(&quot;SUPER + SHIFT + BACKSPACE&quot;, &quot;Toggle window gaps&quot;, &quot;omarchy-hyprland-window-gaps-toggle&quot;)`; keys: SUPER+SHIFT+BACKSPACE (534303e6e017beb5)
-- L21 `o.bind(&quot;SUPER + CTRL + BACKSPACE&quot;, &quot;Toggle single-window square aspect&quot;, &quot;omarchy-hyprland-window-single-square-aspect-toggle&quot;)`; keys: SUPER+CTRL+BACKSPACE (9a5fdf973763f43e)
-- L25 `o.bind(&quot;SUPER + comma&quot;, &quot;Dismiss last notification&quot;, { ipc = &quot;notifications.dismissOne&quot; })`; keys: SUPER+COMMA (8af20052971d88cf)
-- L26 `o.bind(&quot;SUPER + SHIFT + comma&quot;, &quot;Dismiss all notifications&quot;, { ipc = &quot;notifications.dismissAll&quot; })`; keys: SUPER+SHIFT+COMMA (3ee39ca827ef6c13)
-- L28 `o.bind(&quot;SUPER + ALT + comma&quot;, &quot;Invoke last notification&quot;, { ipc = &quot;notifications.invokeLast&quot; })`; keys: SUPER+ALT+COMMA (9354ac214ed5a1df)
-- L29 `o.bind(&quot;SUPER + SHIFT + ALT + comma&quot;, &quot;Open notification history&quot;, { ipc = &quot;notifications.showHistory&quot; })`; keys: SUPER+ALT+SHIFT+COMMA (67a31a73b2f1fa05)
-- L33 `o.bind(&quot;SUPER + CTRL + Delete&quot;, &quot;Toggle laptop display&quot;, &quot;omarchy-hyprland-monitor-internal toggle&quot;)`; keys: SUPER+CTRL+DELETE (51b69480612e2048)
-- L34 `o.bind(&quot;SUPER + CTRL + ALT + Delete&quot;, &quot;Toggle laptop display mirroring&quot;, &quot;omarchy-hyprland-monitor-internal-mirror toggle&quot;)`; keys: SUPER+CTRL+ALT+DELETE (8f3e69cb7a2ba6a1)
-- L35 `o.bind(&quot;switch:on:Lid Switch&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:LID SWITCH (709c5de92626b19e)
-- L36 `o.bind(&quot;switch:off:Lid Switch&quot;, nil, &quot;omarchy-hyprland-monitor-clamshell&quot;, { locked = true })`; keys: SWITCH:OFF:LID SWITCH (654f40c78ec4b0b6)
-- L38 `o.bind(&quot;PRINT&quot;, &quot;Screenshot&quot;, &quot;omarchy-capture-screenshot&quot;)`; keys: PRINT (2b33bcf65f4836f6)
-- L39 `o.bind(&quot;ALT + PRINT&quot;, &quot;Screenrecording&quot;, &quot;omarchy-capture-screenrecording --stop-recording \|\| omarchy-menu toggle trigger.capture.screenrecord&quot;)`; keys: ALT+PRINT (9c14d9df972d04b6)
-- L40 `o.bind(&quot;SUPER + ALT + code:34&quot;, &quot;Make webcam overlay smaller&quot;, &quot;omarchy-capture-webcam-resize smaller&quot;)`; keys: SUPER+ALT+CODE:34 (c1bbd187be94171d)
-- L41 `o.bind(&quot;SUPER + ALT + code:35&quot;, &quot;Make webcam overlay larger&quot;, &quot;omarchy-capture-webcam-resize larger&quot;)`; keys: SUPER+ALT+CODE:35 (2f7e90b641c5a04f)
-- L42 `o.bind(&quot;SUPER + PRINT&quot;, &quot;Color picker&quot;, &quot;pkill hyprpicker \|\| hyprpicker -a&quot;)`; keys: SUPER+PRINT (1a4c0f72de42dbd2)
-- L43 `o.bind(&quot;SUPER + CTRL + PRINT&quot;, &quot;Extract text (OCR) from screenshot&quot;, &quot;omarchy-capture-text&quot;)`; keys: SUPER+CTRL+PRINT (363dff0050412e35)
-- L58 `hl.bind(&quot;RETURN&quot;, hl.dsp.exec_cmd(&quot;omarchy-capture-region --take-window&quot;), { description = &quot;Capture highlighted window&quot; }),`; keys: RETURN (325723d8630bf13c)
-- L59 `hl.bind(&quot;CTRL + RETURN&quot;, hl.dsp.exec_cmd(&quot;omarchy-capture-region --take-fullscreen&quot;), { description = &quot;Capture entire screen&quot; }),`; keys: CTRL+RETURN (7a3b8ad4fd1a8d10)
-- L60 `hl.bind(&quot;TAB&quot;, hl.dsp.exec_cmd(&quot;omarchy-capture-region --select-window next&quot;), { description = &quot;Select next window to capture&quot; }),`; keys: TAB (c3bac3cabb018dbc)
-- L61 `hl.bind(&quot;CTRL + TAB&quot;, hl.dsp.exec_cmd(&quot;omarchy-capture-region --select-window prev&quot;), { description = &quot;Select previous window to capture&quot; }),`; keys: CTRL+TAB (fa2f4088e8dc2442)
-- L66 `hl.bind(direction:upper(), hl.dsp.exec_cmd(&quot;omarchy-capture-region --select-window &quot; .. direction), { description = &quot;Select window to capture&quot; })`; keys: OMARCHY-CAPTURE-REGION --SELECT-WINDOW (481d1372748cc7c4)
-- L85 `o.bind(&quot;SUPER + CTRL + S&quot;, &quot;Share&quot;, { menu = &quot;share&quot; })`; keys: SUPER+CTRL+S (19d702a631c2a6a7)
-- L87 `o.bind(&quot;SUPER + CTRL + PERIOD&quot;, &quot;Transcode&quot;, &quot;omarchy-transcode&quot;)`; keys: SUPER+CTRL+PERIOD (513ee23e747d08f1)
-- L89 `o.bind(&quot;SUPER + CTRL + R&quot;, &quot;Set reminder&quot;, { menu = &quot;reminder-set&quot; })`; keys: SUPER+CTRL+R (fd754672dba9cede)
-- L90 `o.bind(&quot;SUPER + CTRL + ALT + R&quot;, &quot;Show reminders&quot;, &quot;omarchy-reminder show&quot;)`; keys: SUPER+CTRL+ALT+R (cd7b50f39a071b6a)
-- L91 `o.bind(&quot;SUPER + SHIFT + CTRL + R&quot;, &quot;Clear reminders&quot;, &quot;omarchy-reminder clear&quot;)`; keys: SUPER+CTRL+SHIFT+R (bb08ef315914f37c)
-- L93 `o.bind(&quot;SUPER + CTRL + ALT + T&quot;, &quot;Show time&quot;, &quot;omarchy-notification-time&quot;)`; keys: SUPER+CTRL+ALT+T (862a3866519d440e)
-- L94 `o.bind(&quot;SUPER + CTRL + ALT + B&quot;, &quot;Show battery remaining&quot;, &quot;omarchy-notification-battery&quot;)`; keys: SUPER+CTRL+ALT+B (19552795d2cdbae7)
-- L95 `o.bind(&quot;SUPER + CTRL + ALT + W&quot;, &quot;Toggle weather&quot;, &quot;omarchy-notification-weather&quot;)`; keys: SUPER+CTRL+ALT+W (72a10bae2d9d296f)
-- L97 `o.bind(&quot;SUPER + SHIFT + CTRL + A&quot;, &quot;Agent&quot;, &quot;omarchy-agent --pick&quot;)`; keys: SUPER+CTRL+SHIFT+A (1726d0e7d5092dcf)
-- L98 `o.bind(&quot;SUPER + CTRL + A&quot;, &quot;Audio&quot;, { panel = &quot;omarchy.audio&quot; })`; keys: SUPER+CTRL+A (6d913c9d5c516909)
-- L99 `o.bind(&quot;SUPER + CTRL + B&quot;, &quot;Bluetooth&quot;, { panel = &quot;omarchy.bluetooth&quot; })`; keys: SUPER+CTRL+B (7166bf18eaa0ce5f)
-- L100 `o.bind(&quot;SUPER + CTRL + D&quot;, &quot;Display&quot;, { panel = &quot;omarchy.monitor&quot; })`; keys: SUPER+CTRL+D (51b8c1af99fdfc40)
-- L101 `o.bind(&quot;SUPER + CTRL + ALT + D&quot;, &quot;Calendar&quot;, { panel = &quot;omarchy.clock&quot; })`; keys: SUPER+CTRL+ALT+D (d11bfc05e6301369)
-- L102 `o.bind(&quot;SUPER + CTRL + ALT + E&quot;, &quot;World clock&quot;, { panel = &quot;omarchy.elsewhen&quot; })`; keys: SUPER+CTRL+ALT+E (a4ee5949b938eb4c)
-- L103 `o.bind(&quot;SUPER + CTRL + W&quot;, &quot;Network&quot;, { panel = &quot;omarchy.network&quot; })`; keys: SUPER+CTRL+W (6c1ff96e7f187ca5)
-- L104 `o.bind(&quot;SUPER + CTRL + P&quot;, &quot;Power&quot;, { panel = &quot;omarchy.power&quot; })`; keys: SUPER+CTRL+P (9210b1a32fb22af0)
-- L105 `o.bind(&quot;SUPER + CTRL + T&quot;, &quot;Activity&quot;, { tui = &quot;btop&quot; })`; keys: SUPER+CTRL+T (f0dd352b6807ec16)
-- L112 `o.bind(`; keys: dynamic (9503f18efaf81ec7)
-- L119 `o.bind(&quot;SUPER + CTRL + Z&quot;, &quot;Zoom in&quot;, function()`; keys: SUPER+CTRL+Z (5b009772d0cd76d9)
-- L124 `o.bind(&quot;SUPER + CTRL + ALT + Z&quot;, &quot;Reset zoom&quot;, function()`; keys: SUPER+CTRL+ALT+Z (2a1c201a241b093b)
-- L128 `o.bind(&quot;SUPER + CTRL + L&quot;, &quot;Lock system&quot;, &quot;omarchy-system-lock&quot;)`; keys: SUPER+CTRL+L (a8061b2ee9ae664a)
-
-### default/hypr/bindings/voxtype.lua
-
-- L2 `o.bind(&quot;SUPER + CTRL + X&quot;, &quot;Toggle dictation&quot;, &quot;voxtype record toggle&quot;)`; keys: SUPER+CTRL+X (cf5558949416f8dc)
-- L3 `o.bind(&quot;F9&quot;, &quot;Start dictation (push-to-talk)&quot;, &quot;voxtype record start&quot;)`; keys: F9 (db68f93861703f8c)
-- L4 `o.bind(&quot;F9&quot;, &quot;Stop dictation (push-to-talk)&quot;, &quot;voxtype record stop&quot;, { release = true })`; keys: F9 (1809022fd965c66c)
+- L19 `o.bind(&quot;SUPER + CTRL + T&quot;, &quot;Theme menu&quot;, { menu = &quot;theme&quot; })`; keys: SUPER+CTRL+T (97169545017ee2a2)
+- L20 `o.bind(&quot;SUPER + BACKSPACE&quot;, &quot;Toggle transparency on a window&quot;, &quot;omarchy-hyprland-window-transparency-toggle&quot;)`; keys: SUPER+BACKSPACE (a17da8a0184c7998)
+- L21 `o.bind(&quot;SUPER + SHIFT + BACKSPACE&quot;, &quot;Toggle window gaps&quot;, &quot;omarchy-hyprland-window-gaps-toggle&quot;)`; keys: SUPER+SHIFT+BACKSPACE (534303e6e017beb5)
+- L22 `o.bind(&quot;SUPER + CTRL + BACKSPACE&quot;, &quot;Toggle single-window square aspect&quot;, &quot;omarchy-hyprland-window-single-square-aspect-toggle&quot;)`; keys: SUPER+CTRL+BACKSPACE (9a5fdf973763f43e)
+- L26 `o.bind(&quot;SUPER + comma&quot;, &quot;Dismiss, invoke, or focus last notification&quot;, { ipc = &quot;notifications.act&quot; })`; keys: SUPER+COMMA (68309b799a740629)
+- L27 `o.bind(&quot;SUPER + SHIFT + comma&quot;, &quot;Dismiss all notifications&quot;, { ipc = &quot;notifications.dismissAll&quot; })`; keys: SUPER+SHIFT+COMMA (3ee39ca827ef6c13)
+- L28 `o.bind(&quot;SUPER + CTRL + comma&quot;, &quot;Control notifications with the keyboard&quot;, { ipc = &quot;notifications.keyboard&quot; })`; keys: SUPER+CTRL+COMMA (020267d53cf59a3c)
+- L29 `o.bind(&quot;SUPER + ALT + comma&quot;, &quot;Dismiss last notification&quot;, { ipc = &quot;notifications.dismissOne&quot; })`; keys: SUPER+ALT+COMMA (0189296187f09859)
+- L30 `o.bind(&quot;SUPER + SHIFT + ALT + comma&quot;, &quot;Open notification history&quot;, { ipc = &quot;notifications.showHistory&quot; })`; keys: SUPER+ALT+SHIFT+COMMA (67a31a73b2f1fa05)
+- L31 `o.bind(&quot;SUPER + CTRL + ALT + comma&quot;, &quot;Toggle silencing notifications&quot;, { ipc = &quot;notifications.toggleDnd&quot; })`; keys: SUPER+CTRL+ALT+COMMA (cdf6ec1ebfec5fd2)
+- L34 `o.bind(&quot;SUPER + CTRL + Delete&quot;, &quot;Toggle laptop display&quot;, &quot;omarchy-hyprland-monitor-internal toggle&quot;)`; keys: SUPER+CTRL+DELETE (51b69480612e2048)
+- L35 `o.bind(&quot;SUPER + CTRL + ALT + Delete&quot;, &quot;Toggle laptop display mirroring&quot;, &quot;omarchy-hyprland-monitor-internal-mirror toggle&quot;)`; keys: SUPER+CTRL+ALT+DELETE (8f3e69cb7a2ba6a1)
+- L36 `o.bind(&quot;switch:on:Lid Switch&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:LID SWITCH (709c5de92626b19e)
+- L37 `o.bind(&quot;switch:off:Lid Switch&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:LID SWITCH (94503e99b3c86a07)
+- L39 `o.bind(&quot;switch:on:Apple SMC power/lid events&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:APPLE SMC POWER/LID EVENTS (6e95f0ac315750b8)
+- L40 `o.bind(&quot;switch:off:Apple SMC power/lid events&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:APPLE SMC POWER/LID EVENTS (605a948b8287b66b)
+- L42 `o.bind(&quot;switch:on:cros_ec_buttons&quot;, nil, &quot;omarchy-system-lid-close&quot;, { locked = true })`; keys: SWITCH:ON:CROS_EC_BUTTONS (4ae30c02540cb0c2)
+- L43 `o.bind(&quot;switch:off:cros_ec_buttons&quot;, nil, &quot;omarchy-system-lid-open&quot;, { locked = true })`; keys: SWITCH:OFF:CROS_EC_BUTTONS (e9abffc1bc1c174b)
+- L45 `o.bind(&quot;PRINT&quot;, &quot;Screenshot&quot;, &quot;omarchy-capture-screenshot&quot;)`; keys: PRINT (2b33bcf65f4836f6)
+- L46 `o.bind(&quot;SUPER + CTRL + ALT + C&quot;, &quot;Screenshot&quot;, &quot;omarchy-capture-screenshot&quot;)`; keys: SUPER+CTRL+ALT+C (5b504739d2c7a25a)
+- L47 `o.bind(&quot;SUPER + SHIFT + CTRL + ALT + C&quot;, &quot;Screenrecording with no audio&quot;, &quot;omarchy-capture-screenrecording&quot;)`; keys: SUPER+CTRL+ALT+SHIFT+C (6d99345643a2b575)
+- L48 `o.bind(&quot;ALT + PRINT&quot;, &quot;Screenrecording&quot;, &quot;omarchy-capture-screenrecording --stop-recording \|\| omarchy-menu toggle trigger.capture.screenrecord&quot;)`; keys: ALT+PRINT (9c14d9df972d04b6)
+- L49 `o.bind(&quot;SUPER + ALT + code:34&quot;, &quot;Make webcam overlay smaller&quot;, &quot;omarchy-capture-webcam-resize smaller&quot;)`; keys: SUPER+ALT+CODE:34 (c1bbd187be94171d)
+- L50 `o.bind(&quot;SUPER + ALT + code:35&quot;, &quot;Make webcam overlay larger&quot;, &quot;omarchy-capture-webcam-resize larger&quot;)`; keys: SUPER+ALT+CODE:35 (2f7e90b641c5a04f)
+- L51 `o.bind(&quot;SUPER + PRINT&quot;, &quot;Color picker&quot;, &quot;pkill hyprpicker \|\| hyprpicker -a&quot;)`; keys: SUPER+PRINT (1a4c0f72de42dbd2)
+- L52 `o.bind(&quot;SUPER + CTRL + PRINT&quot;, &quot;Extract text (OCR) from screenshot&quot;, &quot;omarchy-capture-text&quot;)`; keys: SUPER+CTRL+PRINT (363dff0050412e35)
+- L85 `selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(&quot;omarchy-capture-region &quot; .. mode))`; keys: OMARCHY-CAPTURE-REGION (4485a41bf34401d9)
+- L106 `o.bind(&quot;SUPER + CTRL + S&quot;, &quot;Share&quot;, { menu = &quot;share&quot; })`; keys: SUPER+CTRL+S (19d702a631c2a6a7)
+- L108 `o.bind(&quot;SUPER + CTRL + &quot; .. keyboard.key(&quot;PERIOD&quot;), &quot;Transcode&quot;, &quot;omarchy-transcode&quot;)`; keys: SUPER+CTRL (348633611e7d4cee)
+- L110 `o.bind(&quot;SUPER + CTRL + R&quot;, &quot;Set reminder&quot;, { menu = &quot;reminder-set&quot; })`; keys: SUPER+CTRL+R (fd754672dba9cede)
+- L111 `o.bind(&quot;SUPER + CTRL + ALT + R&quot;, &quot;Show reminders&quot;, &quot;omarchy-reminder show&quot;)`; keys: SUPER+CTRL+ALT+R (cd7b50f39a071b6a)
+- L112 `o.bind(&quot;SUPER + SHIFT + CTRL + R&quot;, &quot;Clear reminders&quot;, &quot;omarchy-reminder clear&quot;)`; keys: SUPER+CTRL+SHIFT+R (bb08ef315914f37c)
+- L114 `o.bind(&quot;SUPER + CTRL + ALT + T&quot;, &quot;Show time&quot;, &quot;omarchy-notification-time&quot;)`; keys: SUPER+CTRL+ALT+T (862a3866519d440e)
+- L115 `o.bind(&quot;SUPER + CTRL + ALT + B&quot;, &quot;Show battery remaining&quot;, &quot;omarchy-notification-battery&quot;)`; keys: SUPER+CTRL+ALT+B (19552795d2cdbae7)
+- L116 `o.bind(&quot;SUPER + CTRL + ALT + W&quot;, &quot;Toggle weather&quot;, &quot;omarchy-notification-weather&quot;)`; keys: SUPER+CTRL+ALT+W (72a10bae2d9d296f)
+- L118 `o.bind(&quot;SUPER + SHIFT + CTRL + A&quot;, &quot;Agent&quot;, &quot;omarchy-agent --pick&quot;)`; keys: SUPER+CTRL+SHIFT+A (1726d0e7d5092dcf)
+- L119 `o.bind(&quot;SUPER + CTRL + A&quot;, &quot;Audio&quot;, { panel = &quot;omarchy.audio&quot; })`; keys: SUPER+CTRL+A (6d913c9d5c516909)
+- L120 `o.bind(&quot;SUPER + CTRL + B&quot;, &quot;Bluetooth&quot;, { panel = &quot;omarchy.bluetooth&quot; })`; keys: SUPER+CTRL+B (7166bf18eaa0ce5f)
+- L121 `o.bind(&quot;SUPER + CTRL + D&quot;, &quot;Display&quot;, { panel = &quot;omarchy.monitor&quot; })`; keys: SUPER+CTRL+D (51b8c1af99fdfc40)
+- L122 `o.bind(&quot;SUPER + CTRL + ALT + D&quot;, &quot;Calendar&quot;, { panel = &quot;omarchy.clock&quot; })`; keys: SUPER+CTRL+ALT+D (d11bfc05e6301369)
+- L123 `o.bind(&quot;SUPER + CTRL + ALT + E&quot;, &quot;World clock&quot;, { panel = &quot;omarchy.elsewhen&quot; })`; keys: SUPER+CTRL+ALT+E (a4ee5949b938eb4c)
+- L124 `o.bind(&quot;SUPER + CTRL + N&quot;, &quot;Network&quot;, { panel = &quot;omarchy.network&quot; })`; keys: SUPER+CTRL+N (e0639a2bc2ba2b48)
+- L125 `o.bind(&quot;SUPER + CTRL + P&quot;, &quot;Power&quot;, { panel = &quot;omarchy.power&quot; })`; keys: SUPER+CTRL+P (9210b1a32fb22af0)
+- L126 `o.bind(&quot;SUPER + CTRL + X&quot;, &quot;Agents&quot;, { panel = &quot;omarchy.agents&quot; })`; keys: SUPER+CTRL+X (282e6d8e8d5905ea)
+- L127 `o.bind(&quot;SUPER + SHIFT + T&quot;, &quot;Activity&quot;, { tui = &quot;btop&quot; })`; keys: SUPER+SHIFT+T (9d97ca3a8c38b743)
+- L134 `o.bind(`; keys: dynamic (9503f18efaf81ec7)
+- L141 `o.bind(&quot;SUPER + CTRL + Z&quot;, &quot;Zoom in&quot;, function()`; keys: SUPER+CTRL+Z (5b009772d0cd76d9)
+- L146 `o.bind(&quot;SUPER + CTRL + ALT + Z&quot;, &quot;Reset zoom&quot;, function()`; keys: SUPER+CTRL+ALT+Z (2a1c201a241b093b)
+- L150 `o.bind(&quot;SUPER + CTRL + L&quot;, &quot;Lock system&quot;, &quot;omarchy-system-lock&quot;)`; keys: SUPER+CTRL+L (a8061b2ee9ae664a)
 
 ### default/omarchy/shortcuts
 
 
 ### shell/Commons/Border.qml
 
-- L30 `for (var i = 0; i &lt; keys.length; i++) {`; keys: FOR (5731b192a1f8dbff)
-- L40 `while (s.match(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/) &amp;&amp; !seen[s]) {`; keys: WHILE (d43065fda52bf31f)
-- L86 `for (var i = 0; i &lt; parts.length; i++) {`; keys: FOR (7498caa6835f6eaf)
-- L132 `if (!gradient.enabled &amp;&amp; String(legacyGradientRaw \|\| &quot;&quot;).replace(/^\s+\|\s+$/g, &quot;&quot;).length &gt; 0) {`; keys: IF (16d69ee455ab5ab0)
 
 ### shell/Commons/Color.qml
 
-- L45 `for (var i = 0; i &lt; parts.length; i++) {`; keys: FOR (68d6cda211f09082)
-- L151 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (218444851fed3382)
-- L152 `var match = lines[i].match(/^\s*([A-Za-z0-9_-]+)\s*=\s*[&quot;&#x27;]?(#[0-9A-Fa-f]{6})/)`; keys: VAR (3d611b9246cb8a4b)
-- L190 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (585a85c945afb0e9)
-- L197 `var widthKv = line.match(/^([A-Za-z0-9_-]+)\s*=\s*(-?\d+(?:\.\d+)?(?:\s+-?\d+(?:\.\d+)?){1,3})\s*(#.*)?$/)`; keys: VAR (dbe50dfb0c7c7813)
 
-### shell/Commons/IpcRegistry.qml
+### shell/Commons/InputDevices.qml
 
-- L44 `for (var i = 0; i &lt; handlers.length; i++) {`; keys: FOR (49b66ffc6d66d095)
+- L46 `+ &quot;pid=${p#/proc/}; &quot;`; keys: dynamic (60bce6ebb581b44c)
+- L49 `+ &quot;[[ ${args[0]##*/} == \&quot;inotifywait\&quot; &amp;&amp; ${args[4]:-} == \&quot;create,delete,delete_self,moved_to\&quot; &amp;&amp; ${args[7]:-} == \&quot;$2\&quot; ]] \|\| continue; &quot;`; keys: dynamic (b9942963a1262189)
+- L51 `+ &quot;rest=${stat##*\\) }; read -r _ ppid _ &lt;&lt;&lt; \&quot;$rest\&quot;; &quot;`; keys: dynamic (a38abf1baa5359cc)
+- L57 `+ &quot;exec inotifywait -m -q -e create,delete,delete_self,moved_to --format &#x27;%w\|%e\|%f&#x27; \&quot;${dirs[@​]}\&quot;&quot;,`; keys: dynamic (9aa8c10cc168963d)
 
 ### shell/Commons/Util.qml
 
-- L144 `for (var i = 0; i &lt; list.length; i++) {`; keys: FOR (873c7d372e2a23e4)
 
 ### shell/Ui/BarWidget.qml
 
-- L32 `for (var i = 0; i &lt; items.length; i++) {`; keys: FOR (25c16e91dfacb4f2)
 
 ### shell/Ui/Dropdown.qml
 
-- L60 `for (var i = 0; i &lt; options.length; i++) {`; keys: FOR (23d560d7609057de)
 
 ### shell/Ui/MultiSelect.qml
 
-- L89 `for (var i = 0; i &lt; src.length; i++) {`; keys: FOR (3cb32629f3e89eaf)
-- L139 `for (var i = 0; i &lt; resolvedOptions.length; i++) {`; keys: FOR (74defe8fcbd2fa5d)
-- L171 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (78b2db8ccf3080a2)
 
 ### shell/Ui/OverlayWindow.qml
 
-- L29 `for (var i = 0; i &lt; Quickshell.screens.length; i++) {`; keys: FOR (8b8344faf52a324a)
 
 ### shell/Ui/SearchableDropdown.qml
 
-- L67 `for (var i = 0; i &lt; options.length; i++) {`; keys: FOR (a790b108c04cf66d)
-- L78 `for (var i = 0; i &lt; options.length; i++) {`; keys: FOR (3b451be5037dc6a6)
 
 ### shell/Ui/SpeedTestOverlay.qml
 
-- L49 `for (var i = 0; i &lt; scaleStops.length; i++) {`; keys: FOR (dfd6f2b06901e3d3)
 
 ### shell/plugins/agents/Main.qml
 
-- L42 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (89edda2631c9f851)
-- L76 `for (var i = 0; i &lt; agentInstantiator.count; i++) {`; keys: FOR (5878d19771fffd69)
-- L107 `for (var i = 0; i &lt; agents.length; i++) {`; keys: FOR (2490bdab486e3d81)
-- L135 `for (var i = 0; i &lt; agents.length; i++) {`; keys: FOR (5eaa67a3ba969438)
-- L218 `for (var i = 0; i &lt; agents.length; i++) {`; keys: FOR (58bfccb30c9f3a51)
-- L563 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (3676a3accdf2898c)
-- L663 `for (var i = 0; i &lt; snapshots.length; i++) {`; keys: FOR (782f5482ae426b9a)
-- L693 `for (var r = 0; r &lt; recent.length; r++) {`; keys: FOR (9cd5f05282e37f25)
-- L713 `for (var di = 0; di &lt; dates.length; di++) recentDays.push({ date: dates[di], messageCount: acc.recentByDay[dates[di]] \|\| 0 })`; keys: FOR (a4fe8161b8a4d789)
-- L770 `for (var i = 0; i &lt; agents.length; i++) {`; keys: FOR (e0692392c37f0174)
-- L815 `for (var i = 0; i &lt; parts.length; i++) {`; keys: FOR (006ee6da9480ac4b)
 
 ### shell/plugins/agents/Panel.qml
 
-- L36 `for (var i = 0; i &lt; providers.length; i++) {`; keys: FOR (0f122bb667a6b596)
-- L39 `for (var j = 0; j &lt; list.length; j++) out.push({ provider: providers[i], account: list[j] })`; keys: FOR (e6f2b87b99a576f7)
-- L60 `for (var k = 0; k &lt; addProviders.length; k++) choices.push({ kind: &quot;choice&quot;, index: k })`; keys: FOR (392b72ba155d4a04)
-- L68 `for (var p = 0; p &lt; providers.length; p++) {`; keys: FOR (8366fd7f9509a15d)
-- L76 `for (var a = 0; a &lt; accounts.length; a++, entry++) {`; keys: FOR (bb0debe8676d5c5f)
-- L88 `for (var j = 0; j &lt; starterPrompts.length; j++) tiles.push({ kind: &quot;starter&quot;, index: j })`; keys: FOR (a74fbc95cc4882cb)
-- L107 `for (var r = 0; r &lt; keyRows.length; r++) {`; keys: FOR (31057d47823e7bff)
-- L108 `for (var c = 0; c &lt; keyRows[r].length; c++) {`; keys: FOR (aa11ba2e1535362d)
-- L171 `for (var i = 0; i &lt; providerSections.count; i++) {`; keys: FOR (c2d34e85ac81b528)
-- L173 `if (item &amp;&amp; y &gt;= item.y &amp;&amp; y &lt; item.y + item.height) {`; keys: IF (af25ed0989459461)
-- L204 `for (var i = 0; i &lt; providers.length; i++) {`; keys: FOR (fdffb8bcf1aa7f36)
-- L519 `for (var i = 0; i &lt; list.length; i++) {`; keys: FOR (37fc0df54da6ada9)
-- L540 `for (var i = 0; i &lt; windows.length; i++) {`; keys: FOR (dabe8407f9aebedb)
-- L546 `for (var j = 0; j &lt; windows.length; j++) {`; keys: FOR (62f4d19c4138542c)
-- L565 `for (var i = 0; i &lt; windows.length; i++) {`; keys: FOR (684afae7890ab2ec)
-- L632 `for (var i = 0; i &lt; providers.length; i++) {`; keys: FOR (0a8c5bbb0a9907df)
-- L635 `for (var d = 0; d &lt; days.length; d++) {`; keys: FOR (f3b971f511e7a860)
-- L693 `for (var i = 0; i &lt; providers.length; i++) {`; keys: FOR (d9fcd015f912d7ce)
 
 ### shell/plugins/bar/Bar.qml
 
-- L189 `for (var i = 0; i &lt; root.clickTargets.length; i++) {`; keys: FOR (eb5a30800caf6d09)
-- L297 `for (var i = 0; i &lt; moduleSlots.length; i++) {`; keys: FOR (121a9c6b3250836c)
-- L306 `for (var i = 0; i &lt; owned.length; i++) {`; keys: FOR (f2d7f1f879fe6e7f)
-- L369 `for (var i = 0; i &lt; moduleSlots.length; i++) {`; keys: FOR (9cc173e697d6973d)
-- L616 `for (var i = 0; i &lt; delta.length; i++) {`; keys: FOR (b862839891e31243)
-- L620 `for (var s = 0; s &lt; moduleSlots.length; s++) {`; keys: FOR (8c83f2dbc8af39c8)
-- L643 `for (var i = 0; i &lt; entries.length; i++) {`; keys: FOR (742537bcfd13287d)
-- L645 `for (var j = 0; j &lt; moduleSlots.length; j++) {`; keys: FOR (46fddb7082202e35)
-- L678 `for (var i = 0; i &lt; moduleSlots.length; i++) {`; keys: FOR (dcdca2f175b4c284)
-- L691 `for (var j = 0; j &lt; slots.length; j++) {`; keys: FOR (daea806a26a3d094)
-- L713 `for (var i = 0; i &lt; moduleSlots.length; i++) {`; keys: FOR (9d3ccaf97b8cfc28)
-- L743 `for (var i = 0; i &lt; moduleSlots.length; i++) {`; keys: FOR (2d41fe5cd473dab0)
-- L881 `for (var i = 0; i &lt; entries.length; i++) {`; keys: FOR (523dadece9e755a5)
-- L936 `for (var i = 0; i &lt; moduleSlots.length; i++) {`; keys: FOR (464c3c9799ca799b)
-- L961 `for (var i = 0; i &lt; moduleSlots.length; i++) {`; keys: FOR (84b72961e8ac0398)
-- L975 `for (var i = 0; i &lt; entries.length; i++) {`; keys: FOR (81a5a08f8e2dca62)
 
 ### shell/plugins/bar/widgets/Indicators.qml
 
-- L49 `for (var i = 0; i &lt; source.length; i++) {`; keys: FOR (a401361e46cd300e)
-- L79 `for (var i = 0; i &lt; indicatorEntries.length; i++) {`; keys: FOR (2df3b59b9a7974fa)
-- L86 `for (var i = 0; i &lt; indicatorEntries.length; i++) {`; keys: FOR (5a39977e6d51d22b)
-- L95 `for (var i = 0; i &lt; activeIndicatorModel.count; i++) {`; keys: FOR (6ecc0cecf0a443a5)
-- L112 `for (var i = 0; i &lt; preferredOrder.length; i++) {`; keys: FOR (9cfc7df71a06bc19)
-- L126 `for (var j = 0; j &lt; activeIndicatorIds.length; j++) {`; keys: FOR (07d3f8fa9e878149)
 
 ### shell/plugins/bar/widgets/Microphone.qml
 
-- L18 `for (var i = 0; i &lt; nodes.length; i++) {`; keys: FOR (d3400a74155b72ed)
 
 ### shell/plugins/bar/widgets/Tray.qml
 
-- L170 `for (var i = 0; i &lt; values.length; i++) {`; keys: FOR (e50647729d13b51c)
 
 ### shell/plugins/bar/widgets/Workspaces.qml
 
-- L13 `for (var i = 0; i &lt; values.length; i++) {`; keys: FOR (5f1cd0cdff5f080b)
-- L24 `for (var i = 0; i &lt; values.length; i++) {`; keys: FOR (3784cf4326c319e9)
 
 ### shell/plugins/emojis/Emojis.qml
 
-- L79 `for (var j = 0; j &lt; out.length; j++) {`; keys: FOR (06959131c94a4ff5)
 
 ### shell/plugins/image-picker/ImagePicker.qml
 
-- L122 `for (var i = 0; i &lt; count; i++) {`; keys: FOR (bd205b913b45958a)
-- L284 `for (var i = 0; i &lt; imageCards.count; i++) {`; keys: FOR (4ff195452adf1f6a)
-- L296 `for (var i = 0; i &lt; images.length; i++) {`; keys: FOR (b7277464db2d0552)
 
 ### shell/plugins/menu/Menu.qml
 
-- L191 `for (var i = 0; i &lt; displayModel.count; i++) {`; keys: FOR (82f3d63b4a282300)
-- L212 `for (var i = 0; i &lt; displayModel.count; i++) {`; keys: FOR (7a0f327754331d83)
-- L298 `for (var j = 0; j &lt; rows.length; j++) {`; keys: FOR (d6f4d5efb65e0bc3)
-- L360 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (790538c90017bffd)
-- L442 `for (var i = 0; i &lt; root.itemOrder.length; i++) {`; keys: FOR (65d482031d618971)
-- L539 `for (var i = 0; i &lt; count; i++) {`; keys: FOR (563162e2c6e6c1e8)
-- L566 `for (var i = 0; i &lt; root.dmenuOptions.length; i++) {`; keys: FOR (fc97ad61df6d0948)
-- L628 `for (var i = 0; i &lt; root.itemOrder.length; i++) {`; keys: FOR (de6773ace4ff71b3)
-- L653 `for (var j = 0; j &lt; root.itemOrder.length; j++) {`; keys: FOR (56d38ca9e7bc1bdc)
-- L1044 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (3664a4305f450db9)
+
+### shell/plugins/menu/MenuModel.js
+
+- L524 `+ &quot; \| awk &#x27;/^[A-Za-z]/ { provides = ($0 ~ /^Provides/); sub(/^[^:]*: /, \&quot;\&quot;) }&quot;`; keys: dynamic (4bbb08cc7bf9af93)
+- L525 `+ &#x27; provides &amp;&amp; $0 != &quot;None&quot; { n = split($0, p, &quot; &quot;);&#x27;`; keys: dynamic (3a781b03a59c9e47)
+- L526 `+ &#x27; for (i = 1; i &lt;= n; i++) { sub(/[&lt;&gt;=].*/, &quot;&quot;, p[i]); print p[i] } }\&#x27; &amp;&amp; echo /; } 2&gt;/dev/null&#x27;`; keys: dynamic (513724df2a00aee7)
+- L530 `+ &#x27;__omarchy_pkg_db=${__omarchy_pkg_db%/}\n&#x27;`; keys: dynamic (494ac04a60845434)
+- L531 `+ &#x27;__omarchy_pkg_cache=${XDG_RUNTIME_DIR:+$XDG_RUNTIME_DIR/omarchy-menu-packages}\n&#x27;`; keys: dynamic (ff35fd92194208c4)
+- L536 `+ &#x27; &amp;&amp; { IFS= read -r __omarchy_pkg_line &amp;&amp; [[ $__omarchy_pkg_line == &quot;$__omarchy_pkg_stamp&quot; ]]&#x27;`; keys: dynamic (48a72bf461c7fd60)
+- L542 `+ &#x27;  if ((${#__omarchy_pkg_names[@​]})) &amp;&amp; [[ ${__omarchy_pkg_names[-1]} == &quot;/&quot; ]]; then unset &quot;__omarchy_pkg_names[-1]&quot;; else __omarchy_pkg_stamp=&quot;&quot;; fi\n&#x27;`; keys: dynamic (518851b4fdd52bcb)
+- L545 `+ &#x27;    { printf &quot;%s\\n&quot; &quot;$__omarchy_pkg_stamp&quot; &quot;${__omarchy_pkg_names[@​]}&quot; &gt;&quot;$__omarchy_pkg_cache.$$&quot;&#x27;`; keys: dynamic (d77be2e1dde0f255)
+- L555 `+ &#x27;for __omarchy_pkg in &quot;${__omarchy_pkg_names[@​]}&quot;; do __omarchy_pkgs[$__omarchy_pkg]=1; done\n&#x27;`; keys: dynamic (6a9786547c4e157b)
+- L556 `+ &#x27;__omarchy_pkg_has() { [[ -n ${__omarchy_pkgs[$1]-} ]] &amp;&amp; return 0; &#x27;`; keys: dynamic (268805152a425816)
+- L557 `+ &#x27;[[ $1 == *[\\&lt;\\&gt;=]* ]] &amp;&amp; { pacman -Q &quot;$1&quot; &amp;&gt;/dev/null; return; }; return 1; }\n&#x27;`; keys: dynamic (b11011b241c16637)
+- L558 `+ &#x27;omarchy-pkg-present() { local p; for p in &quot;$@​&quot;; do __omarchy_pkg_has &quot;$p&quot; \|\| return 1; done; return 0; }\n&#x27;`; keys: dynamic (12c0d1fa72b875cc)
+- L559 `+ &#x27;omarchy-pkg-missing() { local p; for p in &quot;$@​&quot;; do __omarchy_pkg_has &quot;$p&quot; \|\| return 0; done; return 1; }\n&#x27;`; keys: dynamic (ccbce302c72f33fc)
+- L560 `+ &#x27;omarchy-cmd-present() { local c; for c in &quot;$@​&quot;; do command -v &quot;$c&quot; &amp;&gt;/dev/null \|\| return 1; done; return 0; }\n&#x27;`; keys: dynamic (b633dec23616a4bd)
+- L561 `+ &#x27;omarchy-cmd-missing() { local c; for c in &quot;$@​&quot;; do command -v &quot;$c&quot; &amp;&gt;/dev/null \|\| return 0; done; return 1; }\n&#x27;`; keys: dynamic (3c4a5c88c9f71c74)
+- L590 `+ &quot;exec {&quot; + fd + &quot;}&lt;&amp;-\n&quot;`; keys: dynamic (eef6bc1fbf4cf264)
+- L591 `+ value + &quot;=${&quot; + value + &quot;%\&quot;${&quot; + value + &quot;##*[!$&#x27;\\n&#x27;]}\&quot;}\n&quot;`; keys: dynamic (a42f0c6cf16bcab4)
+- L658 `+ &#x27;for __omarchy_group in &quot;${__omarchy_groups[@​]}&quot;; do wait &quot;$__omarchy_group&quot; \|\| __omarchy_failed=1; done\n&#x27;`; keys: dynamic (8bfb51fb1296b898)
 
 ### shell/plugins/notifications/Service.qml
 
-- L251 `for (var i = 0; i &lt; updateSignals.length; i++) {`; keys: FOR (df2afff0a6fc3c39)
-- L271 `for (var i = 0; i &lt; popupModel.count; i++) {`; keys: FOR (c6ca1c6ff7a7ae6f)
-- L413 `for (var i = 0; i &lt; ref.actions.length; i++) {`; keys: FOR (9d0849cba427d029)
-- L692 `for (var i = 0; i &lt; popupModel.count; i++) {`; keys: FOR (7e8aeae440eb740c)
-- L738 `for (var i = 0; i &lt; rows.length; i++) {`; keys: FOR (6e7223d45bcdc3bb)
-- L760 `for (var i = 0; i &lt; entries.length; i++) {`; keys: FOR (800f1bb304c310ea)
-- L786 `for (var j = 0; j &lt; live.length; j++) {`; keys: FOR (32a21f8f5021ffb6)
-- L796 `for (var k = 0; k &lt; popupModel.count; k++) {`; keys: FOR (bfbfd74d4b8f521f)
 
 ### shell/plugins/panels/audio/Panel.qml
 
-- L25 `for (var i = 0; i &lt; nodes.length; i++) {`; keys: FOR (e0e2bdae91464ca9)
-- L34 `for (var i = 0; i &lt; nodes.length; i++) {`; keys: FOR (f1cc7fb884795e11)
-- L47 `for (var i = 0; i &lt; nodes.length; i++) {`; keys: FOR (0445e10abf182727)
-- L132 `for (var i = 0; i &lt; nodes.length; i++) {`; keys: FOR (91eace8ed7c92775)
-- L338 `for (var i = 0; i &lt; nodes.length; i++) {`; keys: FOR (6e9229756a411e16)
 
 ### shell/plugins/panels/bluetooth/Panel.qml
 
-- L166 `for (var i = 0; i &lt; devs.length; i++) {`; keys: FOR (613cc3dc869b8b0d)
-- L191 `for (var i = 0; i &lt; pipewireNodes.length; i++) {`; keys: FOR (7f6e701c562b6b24)
-- L200 `for (var i = 0; i &lt; sinks.length; i++) {`; keys: FOR (27a35af53f96758b)
-- L303 `for (var i = 0; i &lt; devices.length; i++) {`; keys: FOR (c6a277ace5576102)
-- L430 `for (var i = 0; i &lt; items.length; i++) {`; keys: FOR (fbea7edbca761000)
-- L448 `for (var s = 0; s &lt; sections.length; s++) {`; keys: FOR (698c94a34f2a41f6)
-- L452 `for (var i = 0; i &lt; list.length; i++) {`; keys: FOR (b1087b0e36c9c828)
-- L574 `for (var i = 0; i &lt; items.length; i++) {`; keys: FOR (67df629f54439149)
 
 ### shell/plugins/panels/elsewhen/Globe.qml
 
-- L230 `for (var i = 0; i &lt; labels.length; i++) {`; keys: FOR (80ce177a342b751c)
-- L236 `for (var j = 0; j &lt; plotted.length; j++) {`; keys: FOR (1753e41deb314f96)
-- L248 `for (var i = 0; i &lt; allCities.length; i++) {`; keys: FOR (04a5dad177e6fe86)
-- L267 `for (var i = 0; i &lt; plotted.length; i++) {`; keys: FOR (78bc65670ad6b558)
-- L382 `for (var i = 0; i &lt; root.labels.length; i++) {`; keys: FOR (5226d18bcf1043fd)
-- L397 `for (var i = 0; i &lt; segs.length; i++) {`; keys: FOR (4e94f45231bd5545)
-- L423 `for (lon = -180; lon &lt; 180; lon += gStep) {`; keys: FOR (62878d8360247698)
-- L428 `for (lat = -60; lat &lt;= 60; lat += gStep) {`; keys: FOR (d950956a6070ca62)
-- L443 `for (i = 0; i &lt; rings.length; i++) {`; keys: FOR (2fb04ad49e60f412)
-- L463 `for (var pi = 0; pi &lt; root.plotted.length; pi++) {`; keys: FOR (f095c2f02f1b126a)
-- L510 `for (var lp = 0; lp &lt; landPolys.length; lp++) {`; keys: FOR (01d2efd3b0d0e918)
 
 ### shell/plugins/panels/elsewhen/MiniGlobe.qml
 
-- L53 `for (var i = 0; i &lt; segs.length; i++) {`; keys: FOR (0596ece4dead17e8)
-- L81 `for (lon = -90; lon &lt; 90; lon += 90) {`; keys: FOR (50fafac16311be88)
-- L95 `for (i = 0; i &lt; root.land.length; i++) {`; keys: FOR (75edf877e4953b2f)
+
+### shell/plugins/panels/elsewhen/Model.js
+
+- L962 `+ &quot;&amp;latitude=&quot; + points.map(function(p) { return p.lat }).join(&quot;,&quot;)`; keys: dynamic (6cf39c8047e3314e)
+- L963 `+ &quot;&amp;longitude=&quot; + points.map(function(p) { return p.lon }).join(&quot;,&quot;)`; keys: dynamic (06065b26163a82b4)
 
 ### shell/plugins/panels/elsewhen/Panel.qml
 
-- L72 `for (var i = 0; i &lt; citySearch.matches.length; i++) {`; keys: FOR (fc2d7195664cd2db)
-- L256 `for (var i = 0; i &lt; list.length; i++) {`; keys: FOR (dc62483a940ffab1)
-- L769 `else if (root.globeMode &amp;&amp; (key === &quot;+&quot; \|\| key === &quot;j&quot;)) {`; keys: ELSE (b84af4c70d1b2366)
 
 ### shell/plugins/panels/monitor/Panel.qml
 
-- L46 `for (var i = 0; i &lt; displays.length; i++) {`; keys: FOR (fd08a47e395b4ddc)
-- L269 `for (var i = 0; i &lt; displays.length; i++) {`; keys: FOR (c598b77f58d4b099)
-- L278 `for (var i = 0; i &lt; displays.length; i++) {`; keys: FOR (4e14d3f45314d8f0)
-- L322 `for (var i = 0; i &lt; textSizeStops.length; i++) {`; keys: FOR (421849ffbc9781cd)
 
 ### shell/plugins/panels/network/Panel.qml
 
-- L678 `for (var i = 0; i &lt; devices.length; i++) {`; keys: FOR (6de4ad44a94ac879)
-- L689 `for (var i = 0; i &lt; networks.length; i++) {`; keys: FOR (adea445c0c4fcddf)
-- L699 `for (var i = 0; i &lt; networks.length; i++) {`; keys: FOR (b59b82e3539bcba6)
-- L797 `for (var i = 0; i &lt; networks.length; i++) {`; keys: FOR (6c1c6883ff5e79ff)
-- L804 `for (var i = 0; i &lt; wifiNetworks.length; i++) {`; keys: FOR (5de2acfc04f9132e)
 
 ### shell/plugins/panels/tailscale/Panel.qml
 
-- L86 `for (var a = 0; a &lt; tailscale.mullvadRegions.length &amp;&amp; nodes.length &lt; 5; a++) {`; keys: FOR (76138c23d097b4b6)
-- L94 `for (var i = 0; i &lt; recentMullvadRegions.length &amp;&amp; nodes.length &lt; 5; i++) {`; keys: FOR (b3f62cf73f5a300a)
-- L115 `for (var i = 0; i &lt; tailscale.mullvadRegions.length; i++) {`; keys: FOR (6c045c17bd144b56)
-- L126 `for (var i = 0; i &lt; tailscale.mullvadRegions.length; i++) {`; keys: FOR (1c593a0eba0fae12)
-- L151 `for (var i = 0; i &lt; recentMullvadRegions.length &amp;&amp; next.length &lt; 5; i++) {`; keys: FOR (65ee9f080e2db4c6)
 
 ### shell/plugins/services/media/Service.qml
 
-- L22 `for (var i = 0; i &lt; nodes.length; i++) {`; keys: FOR (bf20000b32c845f1)
-- L92 `for (var i = 0; i &lt; players.length; i++) {`; keys: FOR (29bc9798fb93d6c9)
-- L110 `for (var i = 0; i &lt; players.length; i++) {`; keys: FOR (a9ab26d02023a498)
-- L134 `for (var i = 0; i &lt; players.length; i++) {`; keys: FOR (792470a035e7f912)
-- L154 `for (var i = 0; i &lt; players.length; i++) {`; keys: FOR (932adb4077ffdef3)
-- L173 `for (var i = 0; i &lt; players.length; i++) {`; keys: FOR (b676a7a8b7ad231b)
-- L206 `for (var i = 0; i &lt; players.length; i++) {`; keys: FOR (2508cd90723ba8a3)
-- L323 `for (var i = 0; i &lt; list.length; i++) {`; keys: FOR (65f41fddb402dfc8)
-- L364 `for (var i = 0; i &lt; list.length; i++) {`; keys: FOR (a095d91ecaf191c6)
 
 ### shell/services/AppLibrary.qml
 
-- L103 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (38f4103cfcd129dc)
-- L114 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (30fa066c2ef92613)
 
 ### shell/services/PluginRegistry.qml
 
-- L53 `for (var i = 0; i &lt; required.length; i++) {`; keys: FOR (2377a7ff64797419)
-- L97 `for (var i = 0; i &lt; declared.length; i++) {`; keys: FOR (29e12d71a1ef9743)
-- L209 `for (var s = 0; s &lt; sections.length; s++) {`; keys: FOR (8e142d47d39e2522)
-- L213 `for (var i = 0; i &lt; entries.length; i++) {`; keys: FOR (c6fb8855d8c521be)
-- L243 `for (var j = 0; j &lt; config.plugins.length; j++) {`; keys: FOR (f6b1d92fed4357f0)
-- L391 `for (var i = 0; i &lt; sections.length; i++) {`; keys: FOR (e96200f3c1af65a4)
-- L453 `for (var s = 0; s &lt; sections.length; s++) {`; keys: FOR (b0f11de7b93333ce)
-- L604 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (629c77461f79e244)
-- L700 `+ &quot;emit_manifest() { local kind=\&quot;$1\&quot;; local manifest=\&quot;$2\&quot;; local sub; &quot;`; keys: dynamic (040db54b6a6f1812)
-- L701 `+ &quot;  if [[ ${manifest##*/} == \&quot;manifest.json\&quot; ]]; then sub=\&quot;${manifest%/manifest.json}\&quot;; else sub=\&quot;$(dirname -- \&quot;$manifest\&quot;)\&quot;; fi; &quot;`; keys: dynamic (a92ef94be8e598d4)
-- L706 `+ &quot;scan_firstparty() { local dir=\&quot;$1\&quot;; &quot;`; keys: dynamic (27c5cab896dff2d0)
-- L710 `+ &quot;scan_thirdparty() { local dir=\&quot;$1\&quot;; &quot;`; keys: dynamic (f210f01a2611ec86)
+- L784 `+ &quot;emit_manifest() { local kind=\&quot;$1\&quot;; local manifest=\&quot;$2\&quot;; local sub; local -a lines=(); &quot;`; keys: dynamic (6ee3c4368d9d26f0)
+- L786 `+ &quot;  if [[ ${manifest##*/} == \&quot;manifest.json\&quot; ]]; then sub=\&quot;${manifest%/manifest.json}\&quot;; else sub=\&quot;${manifest%/*}\&quot;; fi; &quot;`; keys: dynamic (38c98a4cbac53a50)
+- L787 `+ &quot;  sub=\&quot;${sub%/}\&quot;; &quot;`; keys: dynamic (136bf938443412ef)
+- L790 `+ &quot;  printf &#x27;===%s::%d::%s===\\n&#x27; \&quot;$kind\&quot; \&quot;${#lines[@​]}\&quot; \&quot;$sub\&quot;; &quot;`; keys: dynamic (722736373f6466ab)
+- L791 `+ &quot;  if (( ${#lines[@​]} &gt; 0 )); then printf &#x27;%s\\n&#x27; \&quot;${lines[@​]}\&quot;; fi; &quot;`; keys: dynamic (0a7ac59d6ddfddc8)
+- L794 `+ &quot;scan_firstparty() { local dir=\&quot;$1\&quot;; &quot;`; keys: dynamic (27c5cab896dff2d0)
+- L798 `+ &quot;scan_thirdparty() { local dir=\&quot;$1\&quot;; &quot;`; keys: dynamic (f210f01a2611ec86)
+- L801 `+ &quot;    [[ -f ${sub}manifest.json ]] \|\| continue; &quot;`; keys: dynamic (bea2a74eb2cc7078)
+- L802 `+ &quot;    emit_manifest thirdparty \&quot;${sub}manifest.json\&quot;; &quot;`; keys: dynamic (31e02aa1e8f43937)
 
-### shell/shell.qml
+### test/shell.d/keybindings-menu-test.sh
 
-- L590 `for (var i = 0; i &lt; serviceIds.length; i++) {`; keys: FOR (1444a5d0d69ef09a)
-- L786 `for (var si = 0; si &lt; shellKeys.length; si++) {`; keys: FOR (e8a0b9af0cc1a990)
-- L1002 `for (var ai = 0; ai &lt; authenticationIds.length; ai++) {`; keys: FOR (9ba9e0edbbfae958)
-- L1037 `for (var ai = 0; ai &lt; authenticationIds.length; ai++) {`; keys: FOR (0f0a56f9bff9ad7c)
-- L1080 `for (var s = 0; s &lt; sections.length; s++) {`; keys: FOR (807071c6c62aa782)
-- L1082 `for (var i = 0; i &lt; arr.length; i++) {`; keys: FOR (9dbc5147eab31de4)
-- L1095 `for (var j = 0; j &lt; copy.plugins.length; j++) {`; keys: FOR (0955bbebd523d9cb)
-- L1138 `for (var i = 0; i &lt; loaderKinds.length; i++) {`; keys: FOR (6eaea24be14cc0ad)
-- L1251 `for (var i = 0; i &lt; queue.length; i++) {`; keys: FOR (fcffd8c8d99d66c3)
-- L1301 `for (var i = 0; i &lt; entries.length; i++) {`; keys: FOR (0d8868227b31688c)
-- L1319 `for (var k = 0; k &lt; order.length; k++) {`; keys: FOR (d344f90b5bd8dc62)
-- L1463 `for (var i = 0; i &lt; allIds.length; i++) {`; keys: FOR (7496d0a7140c1138)
-- L1565 `for (var i = 0; i &lt; lines.length; i++) {`; keys: FOR (ede36cd75f9c41f1)
-- L1609 `GlobalShortcut {`; keys: dynamic (794b25910b67a28a)
+- L304 `printf &#x27;\nhl.bind(&quot;SUPER + RETURN&quot;, hl.dsp.exec_cmd(&quot;custom-terminal&quot;), { description = &quot;Terminal&quot; })\n&#x27; &gt;&gt;&quot;$home/.config/hypr/bindings.lua&quot;`; keys: \NHL.BIND( (2eb59d9e03b56981)
+- L578 `hl.bind(&quot;SUPER + K&quot;, hl.dsp.exec_cmd(&quot;omarchy-menu keybindings&quot;), { description = &quot;Keybindings menu&quot; })`; keys: SUPER+K (8bac2d713836d013)
+- L579 `hl.bind(&quot;SUPER + code:20&quot;, hl.dsp.workspace({ name = &quot;special&quot; }), { description = &quot;Lua only bind&quot; })`; keys: SUPER+CODE:20 (d25b5140f844edf7)
+- L593 `hl.bind(&quot;SUPER + K&quot;, hl.dsp.exec_cmd(&quot;omarchy-menu keybindings&quot;), { description = &quot;Keybindings menu&quot; })`; keys: SUPER+K (33a342bd96dc167c)
+- L609 `hl.bind(&quot;SUPER + K&quot;, hl.dsp.exec_cmd(&quot;omarchy-menu keybindings&quot;), { description = &quot;Keybindings menu&quot; })`; keys: SUPER+K (98eb7420f7c97caa)
+- L624 `hl.bind(&quot;SUPER + K&quot;, hl.dsp.exec_cmd(&quot;omarchy-menu keybindings&quot;), { description = &quot;Keybindings menu&quot; })`; keys: SUPER+K (471eb46ffd57f3d6)
+
+### test/shell.d/shell-shortcuts-test.sh
+
+- L37 `bind = function(keys, dispatcher, opts)`; keys: FUNCTION(KEYS+DISPATCHER (4bc8db8a714c9770)
+- L54 `o.bind(&quot;A&quot;, &quot;listed menu&quot;, { menu = &quot;theme&quot; })`; keys: A (e424827d7d7b702c)
+- L55 `o.bind(&quot;B&quot;, &quot;unlisted menu&quot;, { menu = &quot;setup.power&quot; })`; keys: B (6c2ab06eb1970f30)
+- L56 `o.bind(&quot;C&quot;, &quot;listed panel&quot;, { panel = &quot;omarchy.emojis&quot; })`; keys: C (c14a0acb4df3cfe4)
+- L57 `o.bind(&quot;D&quot;, &quot;unlisted panel&quot;, { panel = &quot;omarchy.wifiqr&quot; })`; keys: D (3fe9b3db253d4837)
+- L58 `o.bind(&quot;E&quot;, &quot;listed audio&quot;, { audio = &quot;raise&quot; })`; keys: E (67ff5a4e90c7abb6)
+- L59 `o.bind(&quot;F&quot;, &quot;unlisted audio&quot;, { audio = &quot;+1&quot; })`; keys: F (b0c963c0958dad8b)
+- L60 `o.bind(&quot;I&quot;, &quot;listed brightness&quot;, { brightness = &quot;raise&quot; })`; keys: I (9b8a17ae1512064b)
+- L61 `o.bind(&quot;G&quot;, &quot;listed ipc&quot;, { ipc = &quot;media.next&quot; })`; keys: G (dfc39391e35747fa)
+- L62 `o.bind(&quot;H&quot;, &quot;unlisted ipc&quot;, { ipc = &quot;media.sourceNext&quot; })`; keys: H (973344f90fae18c4)
+- L63 `o.bind(&quot;J&quot;, &quot;listed dotted ipc&quot;, { ipc = &quot;omarchy.dock.apps&quot; })`; keys: J (2835e2448344f9e4)
+- L64 `o.bind(&quot;K&quot;, &quot;unlisted dotted ipc&quot;, { ipc = &quot;omarchy.dock.refresh&quot; })`; keys: K (3cf41ef2b7c27f4c)
+- L65 `o.bind(&quot;L&quot;, &quot;listed panel_at&quot;, { panel_at = &quot;right:1&quot; })`; keys: L (e272eef738ebf3b5)
+- L66 `o.bind(&quot;M&quot;, &quot;unlisted panel_at&quot;, { panel_at = &quot;left:9&quot; })`; keys: M (f8221b55aff5b54c)
+
+### shell/Commons/ShellIpc.qml
+
+- L14 `IpcHandler {`; keys: dynamic (31f69e10ced8efca)
+
+### qml/nomarchy/Commons/InputDevices.qml
+
+- L46 `+ &quot;pid=${p#/proc/}; &quot;`; keys: dynamic (7616cbf6f44c17b7)
+- L49 `+ &quot;[[ ${args[0]##*/} == \&quot;inotifywait\&quot; &amp;&amp; ${args[4]:-} == \&quot;create,delete,delete_self,moved_to\&quot; &amp;&amp; ${args[7]:-} == \&quot;$2\&quot; ]] \|\| continue; &quot;`; keys: dynamic (66273bf5f856bbed)
+- L51 `+ &quot;rest=${stat##*\\) }; read -r _ ppid _ &lt;&lt;&lt; \&quot;$rest\&quot;; &quot;`; keys: dynamic (863bcbe6943bf7a3)
+- L57 `+ &quot;exec inotifywait -m -q -e create,delete,delete_self,moved_to --format &#x27;%w\|%e\|%f&#x27; \&quot;${dirs[@​]}\&quot;&quot;,`; keys: dynamic (19af2d5cd3dfd893)
+
+### qml/nomarchy/Commons/IpcRegistry.qml
+
+- L21 `IpcHandler {`; keys: dynamic (2fb598d7da9303be)
+
+### qml/nomarchy/Commons/ShellIpc.qml
+
+- L14 `IpcHandler {`; keys: dynamic (9538dc242ab26cd6)
+
+### qml/plugins/panels/monitor/Panel.qml
+
+- L528 `+ &#x27; def size: (.transform // 0) as $t \| ((((.mode // &quot;&quot;) \| capture(&quot;^(?&lt;w&gt;[0-9]+)x(?&lt;h&gt;[0-9]+)&quot;))? // {w: .width, h: .height}) as $c&#x27;`; keys: dynamic (63c7ca177392487d)
+- L549 `+ &#x27; \| {m: $m, r: (.r \| tonumber)}] \| max_by(.r) \| .m) // .mode) else . end)&#x27;))`; keys: dynamic (55164b482feeb9e0)
+- L562 `+ &#x27; \| reduce range(0; length) as $k ({o: ., e: $edge}; if (.o[$k].mirror // &quot;&quot;) != &quot;&quot;&#x27;`; keys: dynamic (543a7471d4a98bb7)
+- L729 `+ &#x27; b=$(omarchy-brightness-display --no-osd 2&gt;/dev/null \| head -n 1 \|\| true); jq -r --arg b &quot;${b%\\%}&quot; &quot;$1&quot; &lt;&lt;&lt;&quot;$s&quot;&#x27;,`; keys: dynamic (20d59e819e362986)
+- L739 `+ &#x27; \| {name, make, model, enabled: (.disabled != true), focused: (.name == $f),&#x27;`; keys: dynamic (231ce327f31c8f40)
+
+### qml/services/PluginRegistry.qml
+
+- L848 `+ &quot;emit_manifest() { local kind=\&quot;$1\&quot;; local manifest=\&quot;$2\&quot;; local sub; local -a lines=(); &quot;`; keys: dynamic (a495058567a25cfd)
+- L850 `+ &quot;  if [[ ${manifest##*/} == \&quot;manifest.json\&quot; ]]; then sub=\&quot;${manifest%/manifest.json}\&quot;; else sub=\&quot;${manifest%/*}\&quot;; fi; &quot;`; keys: dynamic (d2957e0d9cba39cb)
+- L851 `+ &quot;  sub=\&quot;${sub%/}\&quot;; &quot;`; keys: dynamic (372793c98ebae2b8)
+- L854 `+ &quot;  printf &#x27;===%s::%d::%s===\\n&#x27; \&quot;$kind\&quot; \&quot;${#lines[@​]}\&quot; \&quot;$sub\&quot;; &quot;`; keys: dynamic (346039669bff666f)
+- L855 `+ &quot;  if (( ${#lines[@​]} &gt; 0 )); then printf &#x27;%s\\n&#x27; \&quot;${lines[@​]}\&quot;; fi; &quot;`; keys: dynamic (566886d27232e4f4)
+- L858 `+ &quot;emit_record() { local kind=\&quot;$1\&quot; sub=\&quot;$2\&quot; body=\&quot;$3\&quot;; local -a lines=(); &quot;`; keys: dynamic (69d2e45edfd138c5)
+- L861 `+ &quot;  printf &#x27;===%s::%d::%s===\\n&#x27; \&quot;$kind\&quot; \&quot;${#lines[@​]}\&quot; \&quot;$sub\&quot;; &quot;`; keys: dynamic (8a4d8b1ed09feb28)
+- L862 `+ &quot;  if (( ${#lines[@​]} &gt; 0 )); then printf &#x27;%s\\n&#x27; \&quot;${lines[@​]}\&quot;; fi; &quot;`; keys: dynamic (0b0fc58859a8ae86)
+- L865 `+ &quot;scan_firstparty() { local dir=\&quot;$1\&quot;; &quot;`; keys: dynamic (1e0bd6c6a4f9078c)
+- L869 `+ &quot;plugin_stamp() { { stat -c &#x27;%Y&#x27; -- \&quot;$1\&quot;; find \&quot;$1\&quot; -type f -printf &#x27;%P:%T@​:%s\\n&#x27; \| sort; } \| sha256sum \| cut -d&#x27; &#x27; -f1; }; &quot;`; keys: dynamic (ff1cdb5de368c767)
+- L870 `+ &quot;compat_result() { local sub=\&quot;$1\&quot; cache=\&quot;$2\&quot; stamp=\&quot;$3\&quot; key cached_stamp result provider; &quot;`; keys: dynamic (c3f3e36af6a02cea)
+- L878 `+ &quot;  else printf &#x27;%s&#x27; &#x27;{\&quot;ok\&quot;:false,\&quot;reason\&quot;:\&quot;compatibility check failed\&quot;}&#x27;; fi; &quot;`; keys: dynamic (788efbd69c58971e)
+- L887 `+ &quot;stage_copy() { local sub=\&quot;$1\&quot; stamp=\&quot;$2\&quot; root=\&quot;$3\&quot; name dest tmp rel old; &quot;`; keys: dynamic (cc7024487bfcc5a3)
+- L888 `+ &quot;  name=\&quot;${sub##*/}\&quot;; dest=\&quot;$root/$name-$(printf &#x27;%s\\n%s&#x27; \&quot;$stamp\&quot; nomarchy-kit \| sha256sum \| cut -c1-16)\&quot;; &quot;`; keys: dynamic (814ff7934ecabf99)
+- L894 `+ &quot;        sed -E -e &#x27;s/^([[:space:]]*)import QtQuick[[:space:]]*;?[[:space:]]*$/\\1import QtQuick 6.11/&#x27; -e &#x27;s/^([[:space:]]*)import[[:space:]]+qs\\.(Commons\|Ui)([[:space:];]\|$)/\\1import nomarchy.\\2\\3/&#x27; \&quot;$sub/$rel\&quot; &gt; \&quot;$tmp/$rel\&quot; \|\| { rm -rf -- \&quot;$tmp\&quot;; return 0; }; &quot;`; keys: dynamic (ce9f61980c84a333)
+- L895 `+ &quot;      else ln -s -- \&quot;$sub/${rel#./}\&quot; \&quot;$tmp/$rel\&quot; \|\| { rm -rf -- \&quot;$tmp\&quot;; return 0; }; fi; &quot;`; keys: dynamic (b8263ee34bfd0d5b)
+- L903 `+ &quot;sweep_stages() { local dir=\&quot;$1\&quot; root=\&quot;$2\&quot; stage name; &quot;`; keys: dynamic (1f24f259b32524ae)
+- L908 `+ &quot;    name=\&quot;${stage##*/}\&quot;; name=\&quot;${name%-*}\&quot;; &quot;`; keys: dynamic (1874542d6f2aa17c)
+- L912 `+ &quot;scan_thirdparty() { local dir=\&quot;$1\&quot; cache=\&quot;${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-compat\&quot; stages=\&quot;${XDG_CACHE_HOME:-$HOME/.cache}/ryoku/nomarchy-plugins\&quot; result stamp; &quot;`; keys: dynamic (2be9b7f6f872495c)
+- L915 `+ &quot;    [[ -f ${sub}manifest.json ]] \|\| continue; sub=\&quot;${sub%/}\&quot;; &quot;`; keys: dynamic (09099f541fa5f131)

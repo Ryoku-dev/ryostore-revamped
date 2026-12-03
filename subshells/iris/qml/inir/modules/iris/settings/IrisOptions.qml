@@ -11,6 +11,7 @@ import inir.modules.iris.control
 import inir.modules.iris.background
 import inir.modules.iris.frame
 import inir.modules.background.widgets
+import shell.services as Ryoku
 
 QtObject {
     id: root
@@ -31,6 +32,7 @@ QtObject {
         if (spec.nightLight === "warmth") return Nightlight.temperature
         if (spec.nightLight === "schedule") return Nightlight.scheduled
         if (spec.widgetDesign) return DesktopWidgetDesign.current
+        if (spec.storePreset) return root.appliedColourTheme
         if (spec.kind === "icon") return IrisPieces.chosenGlyph(String(spec.piece ?? ""))
         // A floating bubble the Island's list carries reads as off: it is on the Island (IrisPieces.listedOnIsland).
         if (/^iris\.bubbles\.extras\.\w+\.enable$/.test(String(spec.path ?? "")) && IrisPieces.listedOnIsland(String(spec.path).split(".")[3]))
@@ -48,6 +50,7 @@ QtObject {
         else if (spec.nightLight === "warmth") Nightlight.setTemperature(Math.round(Number(next)))
         else if (spec.nightLight === "schedule") Nightlight.setScheduled(Boolean(next))
         else if (spec.widgetDesign) DesktopWidgetDesign.apply(String(next))
+        else if (spec.storePreset) Quickshell.execDetached(["ryoku-shell", "shells", "apply", "iris", String(next)])
         else if (spec.kind === "icon") IrisPieces.setGlyph(String(spec.piece ?? ""), String(next ?? ""))
         else if (spec.bundle) {
             const choice = (spec.choices ?? []).find(candidate => candidate.value === next)
@@ -189,7 +192,38 @@ QtObject {
         const pct = name => { const v = Math.round((IrisMood.factor(name) - 1) * 100); return (v < 0 ? "−" : "+") + Math.abs(v) + " %" }
         return Translation.tr("Now: fills %1, lines %2, corners %3, shadows %4, light %5").arg(pct("fill")).arg(pct("lines")).arg(pct("shape")).arg(pct("shadow")).arg(pct("lightReach"))
     }
+    // Ryoku: iNiR's colour themes (ThemePresets) are the item's store presets, one each, as Ryoku's shells index
+    // lists them. The Colour theme row applies one whole with `ryoku-shell shells apply iris <preset>`: the theme's
+    // colours and light or dark across the desktop, keeping the person's own look for Restore my previous look. The
+    // row shows the one Ryoku applied last; upstream's Wallpaper tile is Ryoku's own palette, in Settings > Style.
+    readonly property var colourThemePresets: {
+        const record = Ryoku.Shells.item("iris")
+        const provides = record && record.provides ? record.provides : ({})
+        const palettes = ({})
+        for (const row of Array.from(provides.colorscheme ?? [])) {
+            const data = row && row.data ? row.data : null
+            if (data && typeof row.id === "string") palettes[row.id] = data.dark ?? data.light ?? null
+        }
+        return Array.from(provides.preset ?? []).filter(row => typeof row?.data?.system?.colorscheme === "string")
+            .map(row => ({ id: String(row.id), name: String(row.name ?? row.id), dark: row.data.system.mode !== "light",
+                roles: palettes[row.data.system.colorscheme] ?? ({}) }))
+    }
+    readonly property string appliedColourTheme: {
+        const applied = Ryoku.Shells.index ? Ryoku.Shells.index.lookApplied : null
+        return applied && applied.item === "iris" && root.colourThemePresets.some(theme => theme.id === applied.preset) ? String(applied.preset) : ""
+    }
+    readonly property var colourThemeChoices: root.colourThemePresets.map(theme => {
+        const of = (hex, fallback) => hex ? Qt.color(String(hex)) : fallback
+        return { label: theme.name, value: theme.id,
+            get palette() {
+                const c = theme.roles
+                return { dark: theme.dark, bg: of(c.mSurface, IrisStyle.bodySurface), fg: of(c.mOnSurface, IrisStyle.text),
+                    dots: [c.mPrimary, c.mSecondary, c.mTertiary].map(hex => of(hex, IrisStyle.identity.gray)) }
+            },
+            get swatch() { return of(theme.roles.mPrimary, IrisStyle.identity.gray) } }
+    })
     readonly property var studioRows: [
+        { target: "material", group: "Colour theme", label: "Colour theme", description: "The palette your shell and apps wear: its colours and light or dark across the desktop.", storePreset: true, kind: "choice", tiles: true, choices: root.colourThemeChoices, keywords: ["palette", "catppuccin", "nord", "gruvbox", "dracula", "rose pine", "tokyo night", "everforest", "kanagawa", "theme", "apps", "terminal", "colours", "colors", "tema", "paleta", "ink"] },
         { target: "material", group: "Look", label: "Look", description: "Ryoku's paper-and-ink language, or the original look Shima is based on (iNiR, by snowarch). Colour, material and glass live on the original look only.", path: "iris.appearance.frontend", kind: "choice", fallback: "ryoku", choices: [{label:"Ryoku",value:"ryoku"},{label:"Original",value:"inir"}] },
         { target: "material", group: "Scheme", label: "Scheme", description: "Auto follows the system: dark or light. Ink is a softer mode in between, paper and ink instead of white and black.", path: "iris.appearance.scheme", kind: "choice", fallback: "auto", choices: [{label:"Auto",value:"auto",glyph:"auto_awesome"},{label:"Dark mode",value:"dark",glyph:"dark_mode"},{label:"Ink",value:"ink",glyph:"ink_pen"},{label:"Light mode",value:"light",glyph:"light_mode"}], keywords: ["light", "dark", "ink", "sumi", "washi", "paper", "japanese", "day", "night", "mode", "theme", "bright", "white", "black", "claro", "oscuro", "tinta", "modo"] , note: () => root.schemeNote() },
         { target: "material", group: "Dark look", showIf: () => root.schemeShown("dark"), label: "Tone", description: "Lifts or dims this mode's material.", path: "iris.appearance.tune.dark.tone", kind: "range", fallback: 0, min: -30, max: 30, step: 2, unit: " %", keywords: ["brightness", "dim", "darker", "lighter", "grey", "gray", "eyes", "glare", "tone"] },
@@ -573,10 +607,6 @@ QtObject {
         { section: "player", group: "Bubble", label: "Media bubble opens", description: "A card that floats out of the bubble, or the Island's player page. Cluster composition only.", path: "iris.player.bubbleOpens", kind: "choice", fallback: "card", choices: [{label:"Card",value:"card",glyph:"web_asset"},{label:"Island",value:"island",glyph:"pill"}] },
         { section: "player", group: "Bubble", label: "Keep the card open", description: "The card stays beside the Island while a player is active.", path: "iris.player.cardPinned", kind: "switch", fallback: false },
     ].concat(root.bubbleRows, root.equalizerRows, [
-        { section: "sources", group: "Weather", label: "Fahrenheit", description: "Degrees and distances in US units instead of Celsius and metric.", path: "bar.weather.useUSCS", kind: "switch", fallback: false },
-        { section: "sources", group: "Weather", label: "Place", description: "The city the forecast is for. Leave it empty and Shima works it out from your connection, which is usually close but not always right.", path: "bar.weather.city", kind: "text", placeholder: "Worked out from your connection", fallback: "" },
-        { section: "sources", group: "Weather", label: "Use GPS when there is one", description: "Asks geoclue instead of guessing from your connection. Off unless you want it.", path: "bar.weather.enableGPS", kind: "switch", fallback: false },
-        { section: "sources", group: "Weather", label: "Check every", path: "bar.weather.fetchInterval", kind: "range", fallback: 10, min: 5, max: 60, step: 5, unit: " min" },
         { section: "sources", group: "Calendar", label: "Bring in other calendars", description: "Google and iCal feeds show up beside your own events, in the calendar bubble and in Today. Add the accounts themselves under More Settings, Services.", path: "calendar.externalSync.enable", kind: "switch", fallback: false },
         { section: "sources", group: "Calendar", label: "Refresh every", path: "calendar.externalSync.refreshMinutes", visibleWhen: "calendar.externalSync.enable", kind: "range", fallback: 15, min: 5, max: 120, step: 5, unit: " min" },
         { section: "sources", group: "Updates", label: "Look for updates every", description: "How often the Updates bubble counts what is waiting.", path: "updates.checkInterval", kind: "range", fallback: 120, min: 15, max: 720, step: 15, unit: " min" },

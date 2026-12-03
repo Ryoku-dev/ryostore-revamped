@@ -10,3 +10,9 @@ MusicPlayerState 1.0 MusicPlayerState.qml
 MusicPopup 1.0 MusicPopup.qml
 MusicPresetButton 1.0 MusicPresetButton.qml
 MusicTrackControls 1.0 MusicTrackControls.qml
+MusicChristmasOver 1.0 MusicChristmasOver.qml
+MusicChristmasUnder 1.0 MusicChristmasUnder.qml
+MusicControlGlow 1.0 MusicControlGlow.qml
+MusicCoverChristmasDecor 1.0 MusicCoverChristmasDecor.qml
+MusicPlayChristmasDecor 1.0 MusicPlayChristmasDecor.qml
+MusicSeekChristmasDecor 1.0 MusicSeekChristmasDecor.qml

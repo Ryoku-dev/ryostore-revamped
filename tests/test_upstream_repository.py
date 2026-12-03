@@ -100,9 +100,7 @@ class RepositoryTests(unittest.TestCase):
         base = git(self.root, "rev-parse", "HEAD").stdout.strip()
         (self.root / "base").write_text("updated\n")
         self.commit("Improve desktop")
-        config = Integration.parse({"schema": 1, "enabled": True, "reason": "", "repository": "example/shell", "branch": "main", "revision": base,
-                                    "roots": ["base"], "mappings": {"base": "qml/base"}, "protected": [], "excluded": {}, "bindingSources": []})
-        source = GitSource(Path(self.temp.name) / "cache", config, remote=str(self.root))
+        source = GitSource(Path(self.temp.name) / "cache", "example/shell", "main", [base], remote=str(self.root))
         self.assertTrue(source.ancestor(base, source.head))
         self.assertEqual(source.read(base, "base"), b"base\n")
         self.assertEqual(source.read(source.head, "base"), b"updated\n")
@@ -116,9 +114,7 @@ class RepositoryTests(unittest.TestCase):
         (self.root / "src/shared").mkdir(parents=True)
         (self.root / "base").rename(self.root / "src/shared/Routed.qml")
         self.commit("Move source")
-        config = Integration.parse({"schema": 1, "enabled": True, "reason": "", "repository": "example/shell", "branch": "main", "revision": base,
-                                    "roots": ["src/"], "mappings": {"base": "qml/base"}, "protected": [], "excluded": {}, "bindingSources": []})
-        source = GitSource(Path(self.temp.name) / "cache", config, remote=str(self.root))
+        source = GitSource(Path(self.temp.name) / "cache", "example/shell", "main", [base], remote=str(self.root))
         source.local = False
         archive = source.directory / (source.head + ".tar.gz")
         with tarfile.open(archive, "w:gz") as target:
@@ -136,7 +132,8 @@ class RepositoryTests(unittest.TestCase):
         cfg = Integration.parse({"schema": 1, "enabled": True, "reason": "", "repository": "example/shell", "branch": "main", "revision": "a" * 40,
                                  "roots": ["src/"], "mappings": {"src/Clock.qml": "qml/Clock.qml"}, "protected": [], "excluded": {}, "bindingSources": []})
         before = (item / "item.toml").read_bytes()
-        plan = UpdatePlan("a" * 40, "b" * 40, "b" * 40, writes={"qml/Clock.qml": b"proposed"})
+        plan = UpdatePlan("a" * 40, "b" * 40, "b" * 40, pins={"example/shell": "a" * 40}, revisions={"example/shell": "b" * 40},
+                          heads={"example/shell": "b" * 40}, writes={"qml/Clock.qml": b"proposed"})
         with self.assertRaisesRegex(ValueError, "static failure"):
             apply_plan(self.root, item, cfg, plan, lambda: (_ for _ in ()).throw(ValueError("static failure")))
         self.assertEqual((item / "qml/Clock.qml").read_bytes(), b"original")

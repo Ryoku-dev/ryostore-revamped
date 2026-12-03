@@ -1651,9 +1651,9 @@ Singleton {
     }
 
     // ── IPC ────────────────────────────────────────────────────────────────
-    // For keybinds: `qs -c ii ipc call desktopIcons toggleHidden`.
+    // For keybinds: `qs -c ii ipc call imi-desktopIcons toggleHidden`.
     IpcHandler {
-        target: "desktopIcons"
+        target: "imi-desktopIcons"
         function toggleHidden(): void {
             root.setHidden(!root.hidden);
         }

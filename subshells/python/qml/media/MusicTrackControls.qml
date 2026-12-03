@@ -15,6 +15,8 @@ ColumnLayout {
 
     ColumnLayout {
         z: 1
+        Layout.fillWidth: true
+        Layout.preferredWidth: 0
         spacing: root.s(6)
         opacity: root.introText
         transform: Translate { x: root.s(25) * (1 - root.introText) }
@@ -46,9 +48,13 @@ ColumnLayout {
             Layout.preferredHeight: root.s(18)
         }
         RowLayout {
+            id: pillRow
+            Layout.fillWidth: true
+            Layout.preferredWidth: 0
             spacing: root.s(9)
             ClickButton {
                 id: devicePill
+                maxTextWidth: Math.max(root.s(90), Math.floor((sourceDropdown.visible ? controls.width - pillRow.spacing - sourceDropdown.implicitWidth : controls.width * 0.55) - horizontalPadding * 2))
                 Layout.preferredHeight: root.s(22)
                 cornerRadius: ThemeBackend.borderRadius
                 horizontalPadding: root.s(10)
@@ -69,13 +75,13 @@ ColumnLayout {
                 currentIndex: root.currentPlayerIndex
                 fontPixelSize: root.s(11.5)
                 iconSize: root.s(12)
-                accentColor: ThemeBackend.mauve
+                accentColor: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
                 baseColor: Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
                 hoverColor: ThemeBackend.surface1
                 dropdownColor: ThemeBackend.surface0
                 borderColor: Qt.alpha(ThemeBackend.surface2, 0.6)
                 textColor: ThemeBackend.text
-                activeTextColor: ThemeBackend.crust
+                activeTextColor: Festive.decorations ? Festive.cream : (ThemeBackend.crust)
                 onValueChanged: (index, value) => {
                     root.selectPlayerByIndex(index);
                 }
@@ -83,6 +89,7 @@ ColumnLayout {
             ClickButton {
                 id: sourcePill
                 visible: root.playerList.length < 2
+                maxTextWidth: Math.max(root.s(60), Math.floor(controls.width - pillRow.spacing - devicePill.implicitWidth - horizontalPadding * 2))
                 Layout.preferredHeight: root.s(22)
                 cornerRadius: ThemeBackend.borderRadius
                 horizontalPadding: root.s(10)
@@ -102,43 +109,81 @@ ColumnLayout {
         opacity: root.introControls
         transform: Translate { x: root.s(18) * (1 - root.introControls); y: root.s(9) * (1 - root.introControls) }
 
-        WavySeekBar {
-            id: progBar
+        Item {
+            id: progBarSlot
             Layout.fillWidth: true
             Layout.preferredHeight: root.s(50)
             Layout.topMargin: -root.s(16)
             Layout.bottomMargin: -root.s(2)
             Layout.alignment: Qt.AlignVCenter
-            from: 0.0
-            to: root.targetPlayer ? root.targetPlayer.length : 100.0
-            value: root.currentLivePosition
-            playing: root.targetPlayer ? root.targetPlayer.isPlaying : false
-            waveColor: ThemeBackend.mauve
+            readonly property real su: progBar.handleSize > 0 ? progBar.handleSize / 17 : 1
 
-            property bool seekPending: false
-
-            Timer {
-                id: seekTimer
-                interval: 1000
-                onTriggered: progBar.seekPending = false
-            }
-
-            Connections {
-                target: root.targetPlayer
-                function onPositionChanged() {
-                    if (!root.active) return;
-                    if (!progBar.isDragging && !progBar.seekPending && root.targetPlayer) {
-                        progBar.value = root.targetPlayer.position;
+            Loader {
+                active: Festive.decorations
+                x: progBar.progressX - width / 2
+                y: progBar.cy - height / 2
+                width: 56 * progBarSlot.su
+                height: 44 * progBarSlot.su
+                sourceComponent: Component {
+                    MusicControlGlow {
+                        tint: progBar.playing
+                            ? Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.35))
+                            : Festive.red
+                        activeState: progBar.playing
+                        running: controls.root.active
+                        peakAlpha: 0.44
                     }
                 }
             }
 
-            onMoved: val => {
-                if (root.targetPlayer && root.targetPlayer.canSeek) {
-                    progBar.seekPending = true;
-                    seekTimer.restart();
-                    progBar.value = val;
-                    root.targetPlayer.position = val;
+            WavySeekBar {
+                id: progBar
+                anchors.fill: parent
+                from: 0.0
+                to: root.targetPlayer ? root.targetPlayer.length : 100.0
+                value: root.currentLivePosition
+                playing: root.targetPlayer ? root.targetPlayer.isPlaying : false
+                waveColor: Festive.decorations ? Festive.green : (ThemeBackend.mauve)
+                handleHoverColor: Festive.decorations ? Qt.lighter(Festive.red, 1.15) : Qt.lighter(waveColor, 1.15)
+
+                property bool seekPending: false
+
+                Timer {
+                    id: seekTimer
+                    interval: 1000
+                    onTriggered: progBar.seekPending = false
+                }
+
+                Connections {
+                    target: root.targetPlayer
+                    function onPositionChanged() {
+                        if (!root.active) return;
+                        if (!progBar.isDragging && !progBar.seekPending && root.targetPlayer) {
+                            progBar.value = root.targetPlayer.position;
+                        }
+                    }
+                }
+
+                onMoved: val => {
+                    if (root.targetPlayer && root.targetPlayer.canSeek) {
+                        progBar.seekPending = true;
+                        seekTimer.restart();
+                        progBar.value = val;
+                        root.targetPlayer.position = val;
+                    }
+                }
+            }
+
+            Loader {
+                anchors.fill: progBar
+                active: Festive.decorations
+                sourceComponent: Component {
+                    MusicSeekChristmasDecor {
+                        cy: progBar.cy
+                        progressX: progBar.progressX
+                        handleSize: progBar.handleSize
+                        dragging: progBar.isDragging
+                    }
                 }
             }
         }
@@ -185,18 +230,61 @@ ColumnLayout {
             onClicked: if (root.targetPlayer && root.targetPlayer.canGoPrevious) root.targetPlayer.previous()
         }
 
-        IconButton {
-            id: playPauseBtn
+        Item {
+            id: playPauseSlot
             Layout.preferredWidth: root.s(43)
             Layout.preferredHeight: root.s(43)
-            cornerRadius: ThemeBackend.borderRadius
-            buttonIcon: (root.targetPlayer && root.targetPlayer.isPlaying) ? "󰏤" : "󰐊"
-            iconFontSize: root.s(15)
-            accentColor: ThemeBackend.surface0
-            bgOpacity: ThemeBackend.liquidGlass ? 1.0 : ThemeBackend.elementOpacity
-            textColor: isHoveredOrHighlighted ? (ThemeBackend.mauve) : (ThemeBackend.text)
             Layout.alignment: Qt.AlignVCenter
-            onClicked: if (root.targetPlayer && root.targetPlayer.canTogglePlaying) root.targetPlayer.togglePlaying()
+            readonly property real cu: playPauseBtn.height > 0 ? playPauseBtn.height / 43 : 1
+            readonly property bool isPlaying: Boolean(root.targetPlayer && root.targetPlayer.isPlaying)
+
+            Loader {
+                active: Festive.decorations
+                anchors.centerIn: playPauseBtn
+                width: playPauseBtn.width + 40 * playPauseSlot.cu
+                height: playPauseBtn.height + 40 * playPauseSlot.cu
+                sourceComponent: Component {
+                    MusicControlGlow {
+                        tint: playPauseSlot.isPlaying
+                            ? Qt.tint(Festive.green, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.25))
+                            : Festive.red
+                        activeState: playPauseSlot.isPlaying
+                        running: controls.root.active
+                        peakAlpha: 0.44
+                    }
+                }
+            }
+
+            IconButton {
+                id: playPauseBtn
+                anchors.fill: parent
+                cornerRadius: ThemeBackend.borderRadius
+                buttonIcon: playPauseSlot.isPlaying ? "󰏤" : "󰐊"
+                iconFontSize: root.s(15)
+                accentColor: Festive.decorations
+                    ? (playPauseSlot.isPlaying ? Festive.green : Qt.darker(Festive.red, 1.7))
+                    : (ThemeBackend.surface0)
+                bgOpacity: ThemeBackend.liquidGlass ? 1.0 : ThemeBackend.elementOpacity
+                textColor: Festive.decorations
+                    ? (ThemeBackend.liquidGlass
+                        ? (isHoveredOrHighlighted ? Festive.gold : ThemeBackend.text)
+                        : (isHoveredOrHighlighted ? Festive.gold : Festive.cream))
+                    : (isHoveredOrHighlighted ? (ThemeBackend.mauve) : (ThemeBackend.text))
+                onClicked: if (root.targetPlayer && root.targetPlayer.canTogglePlaying) root.targetPlayer.togglePlaying()
+            }
+
+            Loader {
+                anchors.fill: playPauseBtn
+                active: Festive.decorations
+                sourceComponent: Component {
+                    MusicPlayChristmasDecor {
+                        cornerRadius: playPauseBtn.cornerRadius
+                        playing: playPauseSlot.isPlaying
+                        running: controls.root.active
+                        mirrored: I18n.rtl
+                    }
+                }
+            }
         }
 
         IconButton {

@@ -38,8 +38,8 @@ AbstractBackgroundWidget {
     readonly property real cardHeight: Math.round((root.instrument ? 132 : 120) * root.scaleFactor)
     readonly property real cardSpacing: Math.round(12 * root.scaleFactor)
 
-    implicitWidth: root.irisFaced ? root.irisFaceWidth : timerGrid.implicitWidth
-    implicitHeight: root.irisFaced ? root.irisFaceHeight : timerGrid.implicitHeight
+    implicitWidth: root.irisFaced ? root.irisFaceWidth : timerGrid.item?.implicitWidth ?? 0
+    implicitHeight: root.irisFaced ? root.irisFaceHeight : timerGrid.item?.implicitHeight ?? 0
     irisFace: Component { IrisTimerFace { widget: root } }
     irisSizes: ["small", "medium"]
     irisDefaultSize: "medium"
@@ -366,94 +366,97 @@ AbstractBackgroundWidget {
         }
     }
 
-    Grid {
+    // The Material cards, built only while they show: hidden under a face they held ~700 objects.
+    Loader {
         id: timerGrid
-        opacity: 1
-        visible: !root.irisFaced
-        enabled: !GlobalStates.widgetEditMode
-        move: Transition {
-            enabled: root.animateGeometry
-            NumberAnimation { properties: "x,y"; duration: Appearance.animation.elementMove.duration; easing.type: Easing.OutCubic }
-        }
-        columns: root.vertical ? 1 : 3
-        spacing: root.cardSpacing
+        active: root.materialShown
+        sourceComponent: Grid {
+            opacity: 1
+            enabled: !GlobalStates.widgetEditMode
+            move: Transition {
+                enabled: root.animateGeometry
+                NumberAnimation { properties: "x,y"; duration: Appearance.animation.elementMove.duration; easing.type: Easing.OutCubic }
+            }
+            columns: root.vertical ? 1 : 3
+            spacing: root.cardSpacing
 
-        TimerCard {
-            icon: TimerService.pomodoroBreak ? "coffee" : "target"
-            value: root.formatSeconds(TimerService.pomodoroSecondsLeft)
-            label: TimerService.pomodoroLongBreak ? Translation.tr("Long break")
-                : TimerService.pomodoroBreak ? Translation.tr("Break") : Translation.tr("Focus")
-            running: TimerService.pomodoroRunning
-            paused: TimerService.pomodoroPaused
-            shape: MaterialShape.Shape.Flower
-            semanticRole: root.widgetTertiaryRole
-            toggleAction: () => TimerService.togglePomodoro()
-            resetAction: () => TimerService.resetPomodoro()
-            progressMeaningful: true
-            progress: 1 - TimerService.pomodoroSecondsLeft / Math.max(1, TimerService.pomodoroLapDuration)
-        }
+            TimerCard {
+                icon: TimerService.pomodoroBreak ? "coffee" : "target"
+                value: root.formatSeconds(TimerService.pomodoroSecondsLeft)
+                label: TimerService.pomodoroLongBreak ? Translation.tr("Long break")
+                    : TimerService.pomodoroBreak ? Translation.tr("Break") : Translation.tr("Focus")
+                running: TimerService.pomodoroRunning
+                paused: TimerService.pomodoroPaused
+                shape: MaterialShape.Shape.Flower
+                semanticRole: root.widgetTertiaryRole
+                toggleAction: () => TimerService.togglePomodoro()
+                resetAction: () => TimerService.resetPomodoro()
+                progressMeaningful: true
+                progress: 1 - TimerService.pomodoroSecondsLeft / Math.max(1, TimerService.pomodoroLapDuration)
+            }
 
-        TimerCard {
-            icon: "timer"
-            value: root.instrument ? root.formatStopwatch(TimerService.stopwatchTime)
-                : root.formatSeconds(TimerService.stopwatchTime / 100)
-            label: Translation.tr("Stopwatch")
-            running: TimerService.stopwatchRunning
-            paused: TimerService.stopwatchPaused
-            shape: MaterialShape.Shape.Sunny
-            semanticRole: root.widgetSecondaryRole
-            toggleAction: () => TimerService.toggleStopwatch()
-            resetAction: () => TimerService.stopwatchReset()
-            secondaryAction: TimerService.stopwatchRunning ? (() => TimerService.stopwatchRecordLap()) : null
-            secondaryIcon: "flag"
-            secondaryTip: Translation.tr("Record lap")
-        }
+            TimerCard {
+                icon: "timer"
+                value: root.instrument ? root.formatStopwatch(TimerService.stopwatchTime)
+                    : root.formatSeconds(TimerService.stopwatchTime / 100)
+                label: Translation.tr("Stopwatch")
+                running: TimerService.stopwatchRunning
+                paused: TimerService.stopwatchPaused
+                shape: MaterialShape.Shape.Sunny
+                semanticRole: root.widgetSecondaryRole
+                toggleAction: () => TimerService.toggleStopwatch()
+                resetAction: () => TimerService.stopwatchReset()
+                secondaryAction: TimerService.stopwatchRunning ? (() => TimerService.stopwatchRecordLap()) : null
+                secondaryIcon: "flag"
+                secondaryTip: Translation.tr("Record lap")
+            }
 
-        TimerCard {
-            icon: "hourglass_top"
-            value: root.formatSeconds(TimerService.countdownSecondsLeft)
-            label: Translation.tr("Countdown")
-            running: TimerService.countdownRunning
-            paused: TimerService.countdownPaused
-            shape: MaterialShape.Shape.Bun
-            semanticRole: root.widgetPrimaryRole
-            toggleAction: () => TimerService.toggleCountdown()
-            resetAction: () => TimerService.resetCountdown()
-            progressMeaningful: true
-            progress: 1 - TimerService.countdownSecondsLeft / Math.max(1, TimerService.countdownDuration)
+            TimerCard {
+                icon: "hourglass_top"
+                value: root.formatSeconds(TimerService.countdownSecondsLeft)
+                label: Translation.tr("Countdown")
+                running: TimerService.countdownRunning
+                paused: TimerService.countdownPaused
+                shape: MaterialShape.Shape.Bun
+                semanticRole: root.widgetPrimaryRole
+                toggleAction: () => TimerService.toggleCountdown()
+                resetAction: () => TimerService.resetCountdown()
+                progressMeaningful: true
+                progress: 1 - TimerService.countdownSecondsLeft / Math.max(1, TimerService.countdownDuration)
 
-            RowLayout {
-                anchors.fill: parent
-                spacing: Math.round(4 * root.scaleFactor)
+                RowLayout {
+                    anchors.fill: parent
+                    spacing: Math.round(4 * root.scaleFactor)
 
-                Repeater {
-                    model: [1, 5]
-                    RippleButton {
-                        id: minuteButton
-                        required property int modelData
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: Math.round(32 * root.scaleFactor)
-                        Layout.fillHeight: true
-                        buttonRadius: root.instrument || root.widgetEditorial
-                            ? root.widgetControlRadius : Appearance.rounding.full
-                        colBackground: root.instrument
-                            ? "transparent" : ColorUtils.applyAlpha(root.primaryInk, 0.10)
-                        colBackgroundHover: ColorUtils.applyAlpha(
-                            root.instrument ? root.widgetAccentVisible : root.primaryInk, 0.16)
-                        colRipple: ColorUtils.applyAlpha(
-                            root.instrument ? root.widgetAccentVisible : root.primaryInk, 0.24)
-                        onClicked: root.addCountdownMinutes(minuteButton.modelData)
+                    Repeater {
+                        model: [1, 5]
+                        RippleButton {
+                            id: minuteButton
+                            required property int modelData
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: Math.round(32 * root.scaleFactor)
+                            Layout.fillHeight: true
+                            buttonRadius: root.instrument || root.widgetEditorial
+                                ? root.widgetControlRadius : Appearance.rounding.full
+                            colBackground: root.instrument
+                                ? "transparent" : ColorUtils.applyAlpha(root.primaryInk, 0.10)
+                            colBackgroundHover: ColorUtils.applyAlpha(
+                                root.instrument ? root.widgetAccentVisible : root.primaryInk, 0.16)
+                            colRipple: ColorUtils.applyAlpha(
+                                root.instrument ? root.widgetAccentVisible : root.primaryInk, 0.24)
+                            onClicked: root.addCountdownMinutes(minuteButton.modelData)
 
-                        contentItem: StyledText {
-                            anchors.centerIn: parent
-                            text: "+" + modelData + "m"
-                            color: root.instrument ? root.widgetInkMuted : root.primaryInk
-                            font.family: root.widgetNumbersFamily
-                            font.pixelSize: Math.max(10, Math.round(11 * root.scaleFactor))
-                            font.weight: root.instrument || root.widgetEditorial
-                                ? root.widgetLabelWeight : Font.DemiBold
+                            contentItem: StyledText {
+                                anchors.centerIn: parent
+                                text: "+" + modelData + "m"
+                                color: root.instrument ? root.widgetInkMuted : root.primaryInk
+                                font.family: root.widgetNumbersFamily
+                                font.pixelSize: Math.max(10, Math.round(11 * root.scaleFactor))
+                                font.weight: root.instrument || root.widgetEditorial
+                                    ? root.widgetLabelWeight : Font.DemiBold
+                            }
+
                         }
-
                     }
                 }
             }

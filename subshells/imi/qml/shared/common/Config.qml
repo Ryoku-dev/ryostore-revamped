@@ -458,7 +458,7 @@ Singleton {
     // shell for up to a second on a preset switch. Instead the new file is
     // diffed against the adapter, only values that differ are assigned, and
     // the top-level sections are spread over consecutive frames (all at once
-    // while a preset holds motion — see PresetTransition).
+    // while GlobalStates.presetHoldMotion is raised).
     property var _incomingRaw: null
     property var _incomingSections: []
     property bool _incomingNeedsSave: false
@@ -6592,7 +6592,7 @@ Singleton {
                     property bool microphone: true
                     property bool capsLock: true
                     property bool numLock: true
-                    // Pills sent by scripts: `qs -c ii ipc call osd pill <icon> <label> <on|off|"">`
+                    // Pills sent by scripts: `qs -c ii ipc call imi-osd pill <icon> <label> <on|off|"">`
                     property bool pills: true
                 }
 
@@ -7199,16 +7199,20 @@ Singleton {
 
             property JsonObject lyricsService: JsonObject {
                 property bool enable: true
+                // Kept so saved configs don't report them as unrecognized: Genius
+                // (node's genius-lyrics-api) and YouTube Music (ytmusicapi in the
+                // reference installer's venv) have no helper on Ryoku, and the lyrics
+                // service no longer asks them.
                 property bool enableGenius: true
                 property bool enableLrclib: true
                 property bool enableBetterlyrics: true
-                property bool enableYtmusic: true // requires ytmusicapi in venv
+                property bool enableYtmusic: true
                 // Free word-synced sources, asked only when BetterLyrics has no word timing.
                 property bool enableLrcmux: true
                 property bool enableNetease: true
-                // "auto" | "betterlyrics" | "lrcmux" | "netease" | "lrclib" | "ytmusic" | "genius"
+                // "auto" | "betterlyrics" | "lrcmux" | "netease" | "lrclib"
                 // auto = word sync (betterlyrics → lrcmux → netease) → betterlyrics lines → lrclib synced
-                //        → lrclib plain → ytmusic → genius
+                //        → lrclib plain
                 property string lyricsProvider: "auto"
             }
 

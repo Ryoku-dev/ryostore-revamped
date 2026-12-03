@@ -6,7 +6,8 @@ Item {
     id: root
 
     property string agentId: ""
-    readonly property url source: AgentsFormat.markSource(agentId)
+    // A string, so the empty check below holds: a url never equals "" strictly.
+    readonly property string source: AgentsFormat.markSource(agentId)
     readonly property bool tinted: AgentsFormat.markTinted(agentId)
 
     Image {

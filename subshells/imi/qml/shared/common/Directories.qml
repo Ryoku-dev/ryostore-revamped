@@ -7,6 +7,7 @@ import QtCore
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import stage.modules.common as StageDirs
 
 Singleton {
     id: root
@@ -34,6 +35,11 @@ Singleton {
         return FileUtils.trimFileProtocol(base + "/" + name);
     }
 
+    // The item's own payload: shipped assets and helper scripts.
+    property string assetsPath: Directories.shellPath("assets")
+    property string scriptPath: Directories.shellPath("scripts")
+    readonly property string losslessCutDesktopPath: FileUtils.trimFileProtocol(`${Directories.home}/.local/share/applications/losslesscut.desktop`)
+
     // Config: one folder beside the rest of Ryoku's per-product state.
     property string shellConfig: FileUtils.trimFileProtocol(`${Directories.config}/ryoku/subshells/imi`)
     property string shellConfigName: "config.json"
@@ -48,6 +54,7 @@ Singleton {
     property string tempImages: `/tmp/imi-${SystemInfo.username}/media/images`
     property string booruPreviews: FileUtils.trimFileProtocol(`${Directories.cache}/imi/media/boorus`)
     property string booruDownloads: FileUtils.trimFileProtocol(Directories.pictures + "/imi")
+    property string booruDownloadsNsfw: FileUtils.trimFileProtocol(Directories.booruDownloads + "/🌶️")
     property string cliphistDecode: FileUtils.trimFileProtocol(`/tmp/imi-${SystemInfo.username}/media/cliphist`)
     property string screenshotTemp: `/tmp/imi-${SystemInfo.username}/media/screenshot`
 
@@ -62,6 +69,14 @@ Singleton {
     property string todoDoneHistoryPath: FileUtils.trimFileProtocol(`${Directories.state}/imi/todo_done.json`)
     property string notesPath: FileUtils.trimFileProtocol(`${Directories.state}/imi/notes.json`)
     property string commandsPath: FileUtils.trimFileProtocol(`${Directories.state}/imi/commands.json`)
+    property string noteSketchesDir: FileUtils.trimFileProtocol(`${Directories.state}/imi/note_sketches`)
+    property string notesDir: FileUtils.trimFileProtocol(`${Directories.state}/imi/notes`)
+    property string notesIndexPath: `${Directories.notesDir}/index.json`
+    property string notesDocsDir: `${Directories.notesDir}/docs`
+    property string notesAssetsDir: `${Directories.notesDir}/assets`
+    property string notesLegacyBackupPath: `${Directories.notesPath}.migrated`
+    property string notesLinkPreviewsCacheDir: FileUtils.trimFileProtocol(`${Directories.cache}/imi/media/link_previews`)
+    property string userActions: FileUtils.trimFileProtocol(`${Directories.shellConfig}/actions`)
     property string localSendDownloadPath: FileUtils.trimFileProtocol(`${Directories.home}/Downloads/localsend`)
     property string userProfileImagePath: FileUtils.trimFileProtocol(`${Directories.shellConfig}/profile.png`)
     property string userAvatarPathAccountsService: FileUtils.trimFileProtocol(`/var/lib/AccountsService/icons/${SystemInfo.username}`)
@@ -71,6 +86,21 @@ Singleton {
     // Theme palettes: shipped defaults plus user-added overrides.
     property string defaultThemes: Directories.shellPath("assets/themes")
     property string customThemes: `${Directories.shellConfig}/themes`
+
+    // Jobs Ryoku owns: the palette file, the wallpaper (ryogami behind the
+    // Stage seam, which ignores the reference helper's colour-only flags), the
+    // scheme previews (matugen behind ryoku-stage-colors) and the screen
+    // recorder: scripts/videos/record.sh keeps the reference's record.sh command
+    // line and calls `ryoku-shell record`.
+    readonly property string generatedMaterialThemePath: StageDirs.Directories.generatedMaterialThemePath
+    readonly property string wallpaperSwitchScriptPath: StageDirs.Directories.wallpaperSwitchScriptPath
+    readonly property string extractColorsScriptPath: StageDirs.Directories.extractColorsScriptPath
+    readonly property string recordScriptPath: `${Directories.scriptPath}/videos/record.sh`
+
+    // The screen-share producer (scripts/screenShare/screensharestate.sh) and
+    // the file it writes, a fixed path inside the script.
+    property string screenshareStateScript: Directories.shellPath("scripts/screenShare/screensharestate.sh")
+    property string screenshareStatePath: FileUtils.trimFileProtocol(`${Directories.home}/.local/state/quickshell/user/generated/screenshare/apps.txt`)
 
     Process {
         command: ["python3", Directories.shellPath("../bin/migrate-settings")]
@@ -90,6 +120,7 @@ Singleton {
         Quickshell.execDetached(["mkdir", "-p", `${FileUtils.parentDirectory(lyricsPath)}`]);
         Quickshell.execDetached(["rm", "-rf", `${tempImages}`]);
         Quickshell.execDetached(["mkdir", "-p", `${screenshotTemp}`]);
+        Quickshell.execDetached(["mkdir", "-p", `${userActions}`]);
     }
 
     onCliphistDecodeChanged: Quickshell.execDetached(["bash", "-c", `rm -rf '${cliphistDecode}'; mkdir -p '${cliphistDecode}'`])

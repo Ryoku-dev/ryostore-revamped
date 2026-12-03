@@ -102,7 +102,7 @@ Item {
     }
 
     IpcHandler {
-        target: "theme"
+        target: "qsbar-theme"
         function apply(payload: string): void { router.applyTheme(payload) }
         function applyLauncher(payload: string): void { router.applyLauncher(payload) }
         function reload(): void { router.reloadTheme() }

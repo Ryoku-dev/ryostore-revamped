@@ -23,7 +23,9 @@ Scope {
         return null;
     }
     function create(part) {
-        const path = Quickshell.env("BAR_NATIVE_ITEM") + "/qml/" + part + "/Main.qml";
+        // Each part entry lives at qml/components/<kind>/<rowId>/; these items name their rows after themselves.
+        const item = Quickshell.env("BAR_NATIVE_ITEM");
+        const path = item + "/qml/components/" + part + "/" + item.split("/").filter(s => s !== "").pop() + "/Main.qml";
         const component = Qt.createComponent("file://" + path);
         if (component.status !== Component.Ready) throw new Error(component.errorString());
         const object = component.createObject(test, part === "bar" ? {modelData:Quickshell.screens[0]} : {});

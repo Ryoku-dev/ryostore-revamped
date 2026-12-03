@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import shell.services as ShellServices
 import "../../../../shared/services"
 import "../../../../shared/common"
 import "../../../../shared/common/functions"
@@ -165,7 +166,7 @@ Item {
             colBackgroundHover: root.pauseSurfaceHover
             colBackgroundActive: root.pauseSurfaceActive
             colRipple: root.pauseSurfaceActive
-            onClicked: Quickshell.execDetached([Directories.recordScriptPath, "--pause"])
+            onClicked: ShellServices.Recorder.togglePause()
 
             HoverHandler {
                 id: pauseHover

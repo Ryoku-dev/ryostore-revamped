@@ -3,39 +3,37 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Ryoku.Ui.Singletons
+import shell.services as Shell
 
 /**
- * Screen-recorder backend, shared by the 録 RECORD surface, the pill's hover
- * cluster record indicator and the record OSD. gpu-screen-recorder is the
- * encoder (cross-vendor nvenc/vaapi/cpu); this singleton owns the capture
- * settings, builds the argv from them, starts and stops the recorder and keeps
- * a live `recording` flag polled from the real process so an externally started
- * or stopped recorder is reflected too.
+ * Screen-recorder front end, shared by the 録 RECORD surface, the pill's hover
+ * cluster record indicator and the record OSD. The capture itself is Ryoku's:
+ * `start(token)` hands the picked target and audio choice to Ryoku's Recorder
+ * (`ryoku-shell record start`), `stop()` asks it to stop, and `recording` is the
+ * Recorder's live state, so a capture started anywhere else (the capture card,
+ * ryoshot, the CLI) shows here too and nothing here runs or polls a recorder.
  *
  * The capture target is chosen at leisure BEFORE any countdown, so the user
  * picks WHAT to record with no recording running yet. The surface calls one of
  * two resolvers, each emitting `targetReady(token)` on a valid pick or
  * `targetAborted()` on cancel: `prepareScreen(name)` resolves synchronously to a
- * monitor connector name (`-w DP-1`, falling back to `-w screen`);
+ * monitor connector name (falling back to the whole screen);
  * `prepareWindow()` feeds each live window's rectangle to `slurp` for one
  * combined Window / Region pick: clicking a window snaps to it, dragging draws
  * a freeform region, and resolves to that `WxH+X+Y` geometry. A compositor that
  * reports no window geometry has nothing to snap to, so the pick degrades to the
  * freeform region. Only after
  * `targetReady` does the surface run its countdown and call `start(token)`, so
- * the order is pick → countdown → record. Audio uses gsr's device aliases (`default_output` for desktop,
- * `default_input` for the mic) so no device id is ever hardcoded; the surface's
- * faders set the captured level by driving the default sink/source through
- * Pipewire. Stop sends SIGINT, which makes gsr finalise and save the file, then
- * notify-send announces the saved file; a recorder that exits non-zero before it
- * ever started reports its stderr and resets. The on-pill record OSD shows the
- * started/stopped state, so the start is not also pushed as a notification.
+ * the order is pick → countdown → record. Desktop audio and the microphone are
+ * Ricelin's own choice per capture; the surface's faders set the captured level
+ * by driving the default sink/source through Pipewire. Ryoku announces the saved
+ * file or the failure; the on-pill record OSD shows the started/stopped state.
  *
- * The output directory is the Flags-persisted `recordDir`, falling back to
- * `$HOME/Videos/Recordings`; `pickDir()` runs a native folder picker (kdialog
- * or zenity) and writes the chosen path back to Flags so the displayed path,
- * Open action and recent list all follow it. A `recording` poll reconciles an
- * externally started or stopped recorder so the state is never stale.
+ * Frame rate, quality, cursor and the save folder are Ryoku's recording
+ * settings (recording.json, written only by the daemon): the surface reads them
+ * from the Recorder and Paths and changes them through `setFps()`,
+ * `setQuality()`, `setCaptureCursor()` and `pickDir()`, so Ricelin and Ryoku's
+ * own capture page always agree.
  *
  * The recent list carries a cover thumbnail per clip: `refreshRecent()` first
  * extracts a cover frame per clip with ffmpeg into a cache dir under
@@ -48,13 +46,14 @@ Singleton {
     id: root
 
     readonly property string home: Quickshell.env("HOME")
-    readonly property string defaultDir: home + "/Videos/Recordings"
     readonly property string thumbDir: (Quickshell.env("XDG_CACHE_HOME") || (home + "/.cache")) + "/ricelin/rec-thumbs/"
     /**
      * Inline replacement for the previous helper script: ffmpeg lifts one poster
      * frame per recording into the cache dir, skipping clips already cached and
      * falling back to the first frame for a very short clip. The save dir and
      * cache dir arrive as positional args, never interpolated into the script.
+     * Ryoku names its clips recording_<time>.<container>; the Discord copies it
+     * can write next to them are left out.
      */
     readonly property string thumbCmd:
         "src=\"$1\"; d=\"${2%/}\"\n" +
@@ -62,35 +61,62 @@ Singleton {
         "[ -n \"$d\" ] || exit 0\n" +
         "mkdir -p \"$d\" 2>/dev/null || exit 0\n" +
         "command -v ffmpeg >/dev/null 2>&1 || exit 0\n" +
-        "for f in \"$src\"/recording_*.mp4; do\n" +
+        "for f in \"$src\"/recording_*.mp4 \"$src\"/recording_*.mkv \"$src\"/recording_*.webm; do\n" +
         "  [ -e \"$f\" ] || continue\n" +
-        "  b=${f##*/}; out=\"$d/${b%.mp4}.jpg\"\n" +
+        "  case \"$f\" in *.discord.*) continue ;; esac\n" +
+        "  b=${f##*/}; out=\"$d/${b%.*}.jpg\"\n" +
         "  [ -s \"$out\" ] && continue\n" +
         "  ffmpeg -nostdin -loglevel error -ss 1 -i \"$f\" -frames:v 1 -vf scale=480:-2 -y \"$out\" >/dev/null 2>&1\n" +
         "  [ -s \"$out\" ] || ffmpeg -nostdin -loglevel error -i \"$f\" -frames:v 1 -vf scale=480:-2 -y \"$out\" >/dev/null 2>&1\n" +
         "  [ -s \"$out\" ] || rm -f \"$out\"\n" +
         "done\n"
-    readonly property string outDir: {
-        var d = Flags.recordDir;
-        return d && d.length > 0 ? d : defaultDir;
-    }
+    // the folder Ryoku's recorder writes to
+    readonly property string outDir: Paths.recordingsDir
 
     onOutDirChanged: refreshRecent()
 
-    property int fps: Flags.recordFps
-    onFpsChanged: Flags.recordFps = fps
-    property string quality: Flags.recordQuality
-    onQualityChanged: Flags.recordQuality = quality
-    property bool captureCursor: Flags.recordCursor
-    onCaptureCursorChanged: Flags.recordCursor = captureCursor
+    /**
+     * Ryoku quality for each of the surface's quality values. The UI labels Ultra
+     * and Lossless above GSR's named presets, so Ultra maps to `very_high` and
+     * Lossless to `ultra` (its highest QP quality); GSR has no literal lossless
+     * preset.
+     */
+    readonly property var qualityPreset: ({
+        medium: "medium",
+        high: "high",
+        ultra: "very_high",
+        lossless: "ultra"
+    })
+
+    readonly property int fps: Shell.Recorder.recFps
+    readonly property string quality: {
+        for (var k in qualityPreset) {
+            if (qualityPreset[k] === Shell.Recorder.recQuality)
+                return k;
+        }
+        return "high";
+    }
+    readonly property bool captureCursor: Shell.Recorder.recCursor
+    function setFps(v) {
+        Shell.Recorder.setSetting("fps", v);
+    }
+    function setQuality(v) {
+        Shell.Recorder.setSetting("quality", qualityPreset[v] || "high");
+    }
+    function setCaptureCursor(v) {
+        Shell.Recorder.setSetting("cursor", v ? "true" : "false");
+    }
+
     property bool micOn: Flags.recordMic
     onMicOnChanged: Flags.recordMic = micOn
     property bool desktopOn: Flags.recordDesktop
     onDesktopOnChanged: Flags.recordDesktop = desktopOn
 
-    property bool recording: false
+    // seconds recorded so far, pauses left out
+    readonly property int elapsedSec: Shell.Recorder.elapsedSec
+
+    readonly property bool recording: Shell.Recorder.active
     property bool recorderOpen: false
-    property string currentFile: ""
     property var recent: []
     readonly property int recentCount: recent.length
 
@@ -121,9 +147,10 @@ Singleton {
 
     /**
      * Run the pre-roll for a freshly resolved capture token. Zero countdown starts
-     * gsr at once; otherwise the token is parked and the timer ticks it down to the
-     * start. Fired from this singleton's own `targetReady`, so every caller, the
-     * recorder surface or the quick-record keybind, counts down the same way.
+     * the capture at once; otherwise the token is parked and the timer ticks it
+     * down to the start. Fired from this singleton's own `targetReady`, so every
+     * caller, the recorder surface or the quick-record keybind, counts down the
+     * same way.
      */
     function beginCountdown(token) {
         pendingTarget = token;
@@ -174,15 +201,20 @@ Singleton {
         }
     }
 
-    onRecordingChanged: if (recording) {
-        cancel();
-        quickChoosing = false;
-        quickScreenChoosing = false;
+    // a finished capture lands in the folder, so the recent list re-reads
+    onRecordingChanged: {
+        if (recording) {
+            cancel();
+            quickChoosing = false;
+            quickScreenChoosing = false;
+        } else {
+            Qt.callLater(refreshRecent);
+        }
     }
 
     /**
      * Connected monitors as `{ name, w, h, label }` for the Screen sub-chooser.
-     * gsr's `-w <name>` records a monitor by its connector name, so the chooser
+     * The recorder records a monitor by its connector name, so the chooser
      * passes the chosen `name` straight into `prepareScreen()`. A single screen
      * needs no chooser; the surface uses the lone entry directly.
      */
@@ -196,19 +228,6 @@ Singleton {
         return out;
     }
 
-    /**
-     * gsr quality preset for the surface's quality value. The UI labels Ultra and
-     * Lossless above gsr's named presets, so Ultra maps to gsr `very_high` and
-     * Lossless to gsr `ultra` (its highest QP quality); gsr has no literal
-     * lossless preset.
-     */
-    readonly property var qualityPreset: ({
-        medium: "medium",
-        high: "high",
-        ultra: "very_high",
-        lossless: "ultra"
-    })
-
     readonly property string hintPath: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/ricelin-slurp-hints"
 
     FileView {
@@ -219,25 +238,12 @@ Singleton {
         atomicWrites: true
     }
 
-    function timestamp() {
-        return Qt.formatDateTime(new Date(), "yyyy-MM-dd_HH-mm-ss");
-    }
-
-    function audioArg() {
-        var sources = [];
-        if (desktopOn)
-            sources.push("default_output");
-        if (micOn)
-            sources.push("default_input");
-        return sources.join("|");
-    }
-
     /**
      * True while a recording is live or a region/window picker is still up, so
      * the surface and the resolvers never stack a second pick on a busy backend.
      */
     readonly property bool picking: windowProc.running
-    readonly property bool busy: recording || recProc.running || picking
+    readonly property bool busy: recording || picking
 
     /**
      * Resolve a whole-screen target synchronously to a monitor connector name
@@ -265,37 +271,34 @@ Singleton {
         windowProc.running = true;
     }
 
-    function buildArgs(captureToken, file) {
-        var args = ["gpu-screen-recorder", "-w", captureToken,
-                    "-f", String(fps), "-q", qualityPreset[quality] || "high",
-                    "-cursor", captureCursor ? "yes" : "no"];
-        var a = audioArg();
-        if (a.length > 0)
-            args = args.concat(["-a", a]);
-        args = args.concat(["-o", file]);
+    /**
+     * Ryoku record arguments for a resolved capture token: a `WxH+X+Y` box is a
+     * region, `screen` the whole desktop, anything else a monitor name.
+     */
+    function startArgs(captureToken) {
+        var args;
+        if (/^\d+x\d+\+-?\d+\+-?\d+$/.test(captureToken))
+            args = ["--region", "--geometry", captureToken];
+        else if (!captureToken || captureToken === "screen")
+            args = ["--fullscreen"];
+        else
+            args = ["--monitor", captureToken];
+        if (desktopOn)
+            args.push("--with-desktop-audio");
+        if (micOn)
+            args.push("--with-microphone-audio");
         return args;
     }
 
-    /**
-     * Begin recording the already-resolved capture token (a monitor name,
-     * `screen` or a WxH+X+Y geometry). Builds the output path, ensures the
-     * directory exists, then launches gsr.
-     */
+    // Begin recording the already-resolved capture token through Ryoku's recorder.
     function start(captureToken) {
-        if (recording || recProc.running)
+        if (recording)
             return;
-        var file = outDir + "/recording_" + timestamp() + ".mp4";
-        mkdirProc.command = ["mkdir", "-p", outDir];
-        mkdirProc.pendingToken = captureToken;
-        mkdirProc.pendingFile = file;
-        mkdirProc.running = true;
+        Shell.Recorder.start(startArgs(captureToken));
     }
 
     function stop() {
-        if (!recording)
-            return;
-        stopProc.command = ["pkill", "-SIGINT", "-f", "(^|/)gpu-screen-recorder"];
-        stopProc.running = true;
+        Shell.Recorder.stop();
     }
 
     /**
@@ -337,9 +340,10 @@ Singleton {
 
     /**
      * Run a native folder picker (kdialog, else zenity) seeded at the current
-     * directory and write the chosen path to Flags so the surface, Open action
-     * and recent list all follow it. A cancelled pick prints nothing and leaves
-     * the directory unchanged.
+     * directory and hand the chosen path to Ryoku's recording settings, so the
+     * recorder, the displayed path, the Open action and the recent list all
+     * follow it. A cancelled pick prints nothing and leaves the directory
+     * unchanged.
      */
     function pickDir() {
         pickProc.command = ["sh", "-c",
@@ -358,7 +362,7 @@ Singleton {
             onStreamFinished: {
                 var dir = this.text.trim();
                 if (dir.length > 0)
-                    Flags.recordDir = dir;
+                    Bus.call("record.settings", { settings: { directory: dir } });
             }
         }
     }
@@ -389,59 +393,6 @@ Singleton {
     }
 
     Process {
-        id: mkdirProc
-        property string pendingToken: ""
-        property string pendingFile: ""
-        onExited: {
-            root.currentFile = pendingFile;
-            recProc.command = root.buildArgs(pendingToken, pendingFile);
-            recProc.running = true;
-        }
-    }
-
-    /**
-     * The live recorder. Its own lifecycle drives `recording` so start/stop UI is
-     * immediate instead of waiting up to a poll cycle: onStarted marks running,
-     * onExited marks stopped. The poll stays an external reconciler. A clean stop
-     * (SIGINT) finalises and exits zero and the saved file is announced; a
-     * non-zero exit before it ever reached the recording state means gsr failed to
-     * start, so its stderr is surfaced and no save is announced.
-     */
-    Process {
-        id: recProc
-        stderr: StdioCollector { id: recErr }
-        onStarted: {
-            root.recording = true;
-        }
-        onExited: function(exitCode) {
-            root.recording = false;
-            if (exitCode !== 0) {
-                var msg = recErr.text.trim();
-                failProc.command = ["notify-send", "-a", "Ricelin", "-u", "critical",
-                    "Recording failed", msg.length > 0 ? msg : "gpu-screen-recorder exited " + exitCode];
-                failProc.running = true;
-            } else {
-                savedProc.running = true;
-                Qt.callLater(root.refreshRecent);
-            }
-        }
-    }
-
-    Process {
-        id: failProc
-    }
-
-    Process {
-        id: stopProc
-    }
-
-    Process {
-        id: savedProc
-        command: ["notify-send", "-a", "Ricelin", "Recording saved",
-            root.currentFile.substring(root.currentFile.lastIndexOf("/") + 1)]
-    }
-
-    Process {
         id: thumbProc
         command: ["sh", "-c", root.thumbCmd, "ricelin", root.outDir, root.thumbDir]
         onExited: listProc.running = true
@@ -450,7 +401,7 @@ Singleton {
     Process {
         id: listProc
         command: ["sh", "-c",
-            "d=\"$1\"; [ -d \"$d\" ] || exit 0; find \"$d\" -maxdepth 1 -type f -name 'recording_*.mp4' -printf '%T@\\t%s\\t%p\\n' | sort -rn | head -n 40",
+            "d=\"$1\"; [ -d \"$d\" ] || exit 0; find \"$d\" -maxdepth 1 -type f \\( -name 'recording_*.mp4' -o -name 'recording_*.mkv' -o -name 'recording_*.webm' \\) ! -name '*.discord.*' -printf '%T@\\t%s\\t%p\\n' | sort -rn | head -n 40",
             "_", root.outDir]
         stdout: StdioCollector {
             onStreamFinished: {
@@ -470,7 +421,7 @@ Singleton {
                         name: name,
                         mtime: mtime,
                         sizeLabel: root.humanSize(parseFloat(cols[1])),
-                        thumb: root.thumbDir + name.replace(/\.mp4$/, "") + ".jpg"
+                        thumb: root.thumbDir + name.replace(/\.[^.]+$/, "") + ".jpg"
                     });
                 }
                 root.recent = out;
@@ -486,33 +437,6 @@ Singleton {
         if (bytes >= 1024)
             return Math.round(bytes / 1024) + " KB";
         return bytes + " B";
-    }
-
-    /**
-     * Poll the real recorder process so the flag tracks gsr started or stopped
-     * from anywhere, not just this surface. On a save the recent list re-reads so
-     * the new file appears.
-     */
-    Process {
-        id: pollProc
-        command: ["pgrep", "-f", "(^|/)gpu-screen-recorder"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                var running = this.text.trim().length > 0;
-                if (running !== root.recording) {
-                    root.recording = running;
-                    if (!running)
-                        Qt.callLater(root.refreshRecent);
-                }
-            }
-        }
-    }
-
-    Timer {
-        interval: 1000
-        running: Runtime.barUsers > 0 && (root.recording || root.recorderOpen)
-        repeat: true
-        onTriggered: if (!pollProc.running) pollProc.running = true
     }
 
     Component.onCompleted: refreshRecent()

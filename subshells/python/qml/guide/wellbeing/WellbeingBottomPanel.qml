@@ -106,13 +106,18 @@ Item {
                         clipContent: true
 
                         Image {
+                            id: appRowIcon
                             anchors.fill: parent
                             anchors.margins: rootObj.s(4)
                             fillMode: Image.PreserveAspectFit
                             asynchronous: true
                             smooth: true
                             mipmap: true
-                            visible: model.icon !== "" && status === Image.Ready
+                            sourceSize: {
+                                let s = Math.max(1, Math.ceil(rootObj.s(32) * (Screen.devicePixelRatio || 1)));
+                                return Qt.size(s, s);
+                            }
+                            visible: model.icon !== "" && status === Image.Ready && !AppMatcher.iconMissing(source)
                             source: {
                                 let ic = model.icon || "";
                                 if (!ic) return "";
@@ -123,7 +128,7 @@ Item {
 
                         Text {
                             anchors.centerIn: parent
-                            visible: !model.icon || model.icon === ""
+                            visible: !appRowIcon.visible && appRowIcon.status !== Image.Loading
                             text: model.name ? model.name.charAt(0).toUpperCase() : "?"
                             font.family: ThemeBackend.fontFamily
                             font.pixelSize: rootObj.s(13)

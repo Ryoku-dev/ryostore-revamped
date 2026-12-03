@@ -14,7 +14,9 @@ Item {
     readonly property var config: cfg
     readonly property var style: cfg.raw
     readonly property string configRoot: Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")
-    readonly property string stylePath: configRoot + "/karuma/style.json"
+    readonly property string stylePath: configRoot + "/ryoku/subshells/karuma/settings.json"
+    // where Karuma kept it before; KarumaConfig copies it over once
+    readonly property string legacyStylePath: configRoot + "/karuma/style.json"
     readonly property string bgHex: Platform.Theme.surface.toString()
     readonly property string fgHex: Platform.Theme.onSurface.toString()
     readonly property string sealHex: Platform.Theme.primary.toString()
@@ -87,7 +89,7 @@ Item {
     }
 
     // ------------------------------------------------------------ style (optional)
-    // ~/.config/karuma/style.json is normalised by KarumaSchema. It includes
+    // Karuma's settings.json is normalised by KarumaSchema. It includes
     // four-edge geometry, Strip/Islands, surface curvature/borders, three lanes,
     // per-module treatment/scale/padding/opacity, typography overrides, progress
     // presentation, fullscreen/reserve behaviour, clock/date and quick controls.
@@ -201,5 +203,5 @@ Item {
     }
     readonly property var valueAxes: ({ "wght": 500 })
 
-    KarumaConfig { id: cfg; path: root.stylePath }
+    KarumaConfig { id: cfg; path: root.stylePath; legacyPath: root.legacyStylePath }
 }

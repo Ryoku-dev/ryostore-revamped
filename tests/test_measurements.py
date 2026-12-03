@@ -18,6 +18,7 @@ from ryostore_tools import measurements
 from ryostore_tools.catalogue import CatalogueError, build, generate_category
 from ryostore_tools.measurements import MeasurementError, tier_for
 from measurement_fixture import BASELINE, MACHINE, sample, write_measurement
+from scaffold_fixture import scaffold
 
 
 def load_measure():
@@ -191,10 +192,14 @@ class RegistryTests(unittest.TestCase):
         shutil.copytree(REPO_ROOT / "schema", self.root / "schema")
         for category in ("subshells",):
             (self.root / category).mkdir()
-        self.item = self.root / "subshells/thin-bar"
-        shutil.copytree(REPO_ROOT / "templates/subshell", self.item)
+        self.item = scaffold(self.root, "thin-bar")
         toml = self.item / "item.toml"
-        toml.write_text(toml.read_text().replace('listed = false\n', '').replace('standaloneBar = true\n', '').replace('id = "example-subshell"', 'id = "thin-bar"'))
+        # Not an independent bar, so its registry metadata carries only the measurement.
+        toml.write_text(toml.read_text().replace('listed = false\n', '').replace('standaloneBar = true\n', ''))
+        preset = self.item / "data/presets/thin-bar-default.json"
+        value = json.loads(preset.read_text())
+        del value["components"]["bar"]
+        preset.write_text(json.dumps(value))
 
     def tearDown(self) -> None:
         self.temp.cleanup()

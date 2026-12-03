@@ -5,6 +5,7 @@ import stage.services as PlatformSounds
 import "../common"
 import "../.."
 import "."
+import ".." as Lifecycle
 import QtQuick
 import Quickshell
 import Quickshell.Services.Notifications
@@ -228,8 +229,10 @@ Singleton {
                 wrapper.popup = false;
         }
 
-        // The host banner window draws from this list.
-        if (!root._releasingHostPopups) {
+        // The bar's banner window draws from this list. While the bar is not
+        // drawing them (not loaded, or another item's notification design is
+        // selected), the toasts stay in the host's queue for its column.
+        if (!root._releasingHostPopups && Lifecycle.Runtime.barDraws("notification")) {
             root._releasingHostPopups = true;
             for (let k = 0; k < popups.length; k++) {
                 if (popups[k])

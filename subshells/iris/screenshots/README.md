@@ -5,7 +5,7 @@ These are real captures of the modular 2.34.0 candidate on 2026-11-29. The UI wa
 | Gallery | Actual scene |
 |---|---|
 | `subshell/` | Separate full extras, bar, dock and launcher composed; desktop, open Spotlight, Shima settings and real desktop widgets. |
-| `bar/` | Only `qml/bar/Main.qml`: island/frame, Today sidebar and expanded tools island, captured as direct regions. |
+| `bar/` | Only `qml/components/bar/iris/Main.qml`: island/frame, Today sidebar and expanded tools island, captured as direct regions. |
 | `dock/` | Only the Shima dock: default, real Firefox app menu and compact size. The default size is 44; compact uses the actual size setting at 32. |
 | `launcher/` | Only Spotlight: suggestions, actual keyboard search for `fire`, and the actual result of `2+3*4`. |
 | `widgets/` | Actual roster entries: clock/calendar/world clocks/date; tasks/notes/timers/vitals; Japanese type/uptime/battery/profile. No sibling bar is loaded. |

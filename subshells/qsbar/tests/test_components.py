@@ -11,12 +11,12 @@ class ComponentContract(unittest.TestCase):
     def test_focused_bar_entry(self):
         metadata = tomllib.loads((ITEM / "item.toml").read_text())
         shell = metadata["shell"]
-        self.assertEqual(shell["entry"], "qml/bar/Main.qml")
+        self.assertEqual(shell["entry"], "qml/components/bar/qsbar/Main.qml")
         self.assertTrue(shell["standaloneBar"])
         self.assertNotIn("barEntry", shell)
         self.assertNotIn("preset", shell)
         self.assertNotIn("dock", metadata.get("provides", {}))
-        self.assertTrue(metadata["downloadPaused"])
+        self.assertNotIn("downloadPaused", metadata)
 
     def test_native_unload_evidence(self):
         evidence = json.loads((ITEM / "screenshots/capture.json").read_text())
@@ -38,6 +38,20 @@ class ComponentContract(unittest.TestCase):
             self.assertEqual(evidence["states"]["launcher-search"]["report"]["launcher"]["query"], "term")
         for path in paths:
             self.assertTrue((ITEM / path).is_file(), path)
+
+    def test_default_preset_selects_every_part(self):
+        metadata = tomllib.loads((ITEM / "item.toml").read_text())
+        self.assertNotIn("componentsOnly", metadata["shell"])
+        preset = json.loads((ITEM / "data/presets/qsbar-default.json").read_text())
+        self.assertEqual(preset["components"], {"bar": "qsbar", "wallpaperPicker": "qsbar-picker"})
+        entry = (ITEM / "qml/components/wallpaperPicker/qsbar-picker/Main.qml").read_text()
+        for member in ("readonly property bool shown", "function show(mon)", "function hide()",
+                       "function toggle(mon)", "function stateDump()"):
+            self.assertIn(member, entry)
+        bar = (ITEM / "qml/VariantRoot.qml").read_text()
+        for panel in ("ImageCarouselPanel", "ImageCarouselHearthstone", "ImageCarouselCarousel"):
+            self.assertIn(panel + " ", entry)
+            self.assertNotIn(panel + " ", bar)
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ Region {
     required property var win
 
     readonly property real borderThickness: win.Config.border.thickness
-    readonly property real clampedThickness: Math.max(2, win.Config.border.thickness)
+    readonly property real clampedThickness: win.Config.border.clampedThickness
 
     x: bar.clampedWidth + win.dragMaskPadding
     y: clampedThickness + win.dragMaskPadding

@@ -7,36 +7,48 @@ import subprocess
 import tarfile
 import urllib.request
 
-from .model import Integration, UpstreamError, safe_path
+from .model import UpstreamError, safe_path
 
 
 MAX_ARCHIVE = 160 * 1024 * 1024
 MAX_BLOB = 4 * 1024 * 1024
 
 
+def blob_id(data: bytes) -> str:
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
 class GitSource:
-    def __init__(self, cache: Path, integration: Integration, *, remote: str | None = None):
-        self.integration = integration
-        self.remote = remote or f"https://github.com/{integration.repository}.git"
+    """Read-only view of one upstream repository: trees from a blob-less fetch, file bytes from the
+    codeload archive verified against git blob ids. Nothing is checked out or executed."""
+
+    def __init__(self, cache: Path, repo: str, branch: str, pins=(), *, remote: str | None = None, fetch: bool = True):
+        self.repo, self.branch = repo, branch
+        self.remote = remote or f"https://github.com/{repo}.git"
         self.local = remote is not None
-        self.directory = cache / integration.repository.replace("/", "--")
+        self.directory = cache / repo.replace("/", "--")
         self.directory.mkdir(parents=True, exist_ok=True)
         self.gitdir = self.directory / "source.git"
         self.snapshots: dict[str, dict[str, bytes]] = {}
+        self.wanted: dict[str, set[str]] = {}
         self.trees: dict[str, dict[str, tuple[str, str]]] = {}
-        self.extra_paths: set[str] = set()
         if not self.gitdir.exists():
+            if not fetch:
+                raise UpstreamError(f"No cached copy of {repo}; run with network access first")
             self.run("init", "--bare", str(self.gitdir), outside=True)
-        self.run("fetch", "--quiet", "--no-tags", "--filter=blob:none", self.remote, f"+refs/heads/{integration.branch}:refs/remotes/upstream/tracked")
-        if self.run("cat-file", "-e", integration.revision + "^{commit}", check=False).returncode:
-            self.run("fetch", "--quiet", "--no-tags", "--filter=blob:none", self.remote, integration.revision)
+        if fetch:
+            self.run("fetch", "--quiet", "--no-tags", "--filter=blob:none", self.remote, f"+refs/heads/{branch}:refs/remotes/upstream/tracked")
+            for pin in pins:
+                if self.run("cat-file", "-e", pin + "^{commit}", check=False).returncode:
+                    self.run("fetch", "--quiet", "--no-tags", "--filter=blob:none", self.remote, pin)
         self.head = self.run("rev-parse", "refs/remotes/upstream/tracked").stdout.decode().strip()
 
-    def run(self, *args: str, check: bool = True, outside: bool = False):
+    def run(self, *args: str, check: bool = True, outside: bool = False, data: bytes | None = None):
         command = ["git"] + ([] if outside else ["--git-dir", str(self.gitdir)]) + list(args)
         env = os.environ.copy()
         env["GIT_TERMINAL_PROMPT"] = "0"
-        result = subprocess.run(command, capture_output=True, env=env, timeout=180)
+        env["GIT_NO_LAZY_FETCH"] = "1"
+        result = subprocess.run(command, capture_output=True, env=env, timeout=600, input=data)
         if check and result.returncode:
             raise UpstreamError(f"Upstream git {args[0]} failed: {result.stderr.decode(errors='replace')[-1200:]}")
         return result
@@ -75,8 +87,6 @@ class GitSource:
             if not safe_path(before) or not safe_path(after):
                 raise UpstreamError("Unsafe upstream changed path")
             result.append({"status": status, "old": before, "new": after})
-            if before in self.integration.mappings or before in self.integration.raw["bindingSources"] or any(term in after.lower() for term in ("keybind", "shortcuts", "/bindings/")):
-                self.extra_paths.update((before, after))
         return result
 
     def commits(self, old: str, new: str) -> list[dict]:
@@ -85,13 +95,52 @@ class GitSource:
         for line in output.splitlines():
             sha, author, subject = line.split("\0", 2)
             commits.append({"sha": sha, "author": author, "subject": subject,
-                            "url": f"https://github.com/{self.integration.repository}/commit/{sha}"})
+                            "url": f"https://github.com/{self.repo}/commit/{sha}"})
         return commits
 
-    def load_snapshot(self, revision: str) -> None:
+    def history(self, paths: list[str]) -> list[tuple[str, dict[str, str | None]]]:
+        """Oldest-first commits touching `paths`, each with the new blob id per touched path (None = deleted)."""
+        if not paths:
+            return []
+        output = self.run("log", "--reverse", "--raw", "--no-abbrev", "--no-renames", "-z", "--format=%x01%H", "refs/remotes/upstream/tracked", "--", *paths).stdout.decode(errors="replace")
+        result = []
+        for block in output.split("\x01")[1:]:
+            tokens = block.split("\0")
+            sha = tokens[0].strip()
+            touched, index = {}, 1
+            while index + 1 < len(tokens):
+                meta, path = tokens[index].strip(), tokens[index + 1]
+                index += 2
+                if not meta.startswith(":"):
+                    continue
+                parts = meta.split()
+                touched[path] = None if parts[4].startswith("D") else parts[3]
+            result.append((sha, touched))
+        return result
+
+    def blobs(self, oids: set[str]) -> dict[str, bytes]:
+        """Blob contents by id; missing blobs are fetched by id first. Unavailable blobs are omitted."""
+        missing = [oid for oid in oids if self.run("cat-file", "-e", oid, check=False).returncode]
+        if missing and not self.local:
+            self.run("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", self.remote, *missing, check=False)
+        result = {}
+        for oid in oids:
+            done = self.run("cat-file", "blob", oid, check=False)
+            if done.returncode == 0 and len(done.stdout) <= MAX_BLOB:
+                result[oid] = done.stdout
+        return result
+
+    def prefetch(self, revision: str, paths) -> None:
+        wanted = self.wanted.setdefault(revision, set())
+        new = set(paths) - wanted
+        wanted.update(new)
+        if new and revision in self.snapshots and not new <= self.snapshots[revision].keys():
+            del self.snapshots[revision]
+
+    def archive(self, revision: str) -> Path:
         archive = self.directory / f"{revision}.tar.gz"
         if not archive.exists():
-            request = urllib.request.Request(f"https://codeload.github.com/{self.integration.repository}/tar.gz/{revision}", headers={"User-Agent": "Ryoku-upstream-maintenance"})
+            request = urllib.request.Request(f"https://codeload.github.com/{self.repo}/tar.gz/{revision}", headers={"User-Agent": "Ryoku-upstream-maintenance"})
             temporary = archive.with_suffix(".part")
             try:
                 total = 0
@@ -104,10 +153,12 @@ class GitSource:
                 temporary.replace(archive)
             finally:
                 temporary.unlink(missing_ok=True)
-        wanted = set(self.integration.mappings) | set(self.integration.raw["bindingSources"]) | self.extra_paths
-        wanted.update(path for path in self.files(revision) if any(term in path.lower() for term in ("keybind", "shortcuts", "/bindings/")) and not path.endswith(".md"))
+        return archive
+
+    def load_snapshot(self, revision: str) -> None:
+        wanted = self.wanted.get(revision, set())
         snapshot = {}
-        with tarfile.open(archive) as source:
+        with tarfile.open(self.archive(revision)) as source:
             for member in source:
                 parts = member.name.split("/", 1)
                 if len(parts) != 2 or parts[1] not in wanted:
@@ -122,8 +173,7 @@ class GitSource:
                 with source.extractfile(member) as stream:
                     data = stream.read(MAX_BLOB + 1)
                 mode, oid = self.files(revision).get(path, ("", ""))
-                blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
-                if mode not in ("100644", "100755") or blob != oid:
+                if mode not in ("100644", "100755") or blob_id(data) != oid:
                     raise UpstreamError(f"Upstream archive does not match pinned git blob: {path}")
                 snapshot[path] = data
         self.snapshots[revision] = snapshot
@@ -139,12 +189,27 @@ class GitSource:
             if len(data) > MAX_BLOB:
                 raise UpstreamError("Mapped blob exceeds the review limit")
             return data
-        if revision in self.snapshots and path not in self.snapshots[revision]:
-            self.extra_paths.add(path)
-            del self.snapshots[revision]
+        self.prefetch(revision, [path])
         if revision not in self.snapshots:
-            self.extra_paths.add(path)
             self.load_snapshot(revision)
         if path not in self.snapshots[revision]:
             raise UpstreamError(f"Mapped file missing from verified archive: {path}")
         return self.snapshots[revision][path]
+
+    def extract(self, revision: str, destination: Path, wanted=None) -> Path:
+        """Write verified regular files of `revision` (optionally only `wanted`) under `destination` for static readers.
+        Oversized or unverifiable files are left out."""
+        files = self.files(revision)
+        paths = [p for p, (mode, _) in files.items() if mode in ("100644", "100755") and (wanted is None or p in wanted)]
+        self.prefetch(revision, paths)
+        for path in paths:
+            try:
+                data = self.read(revision, path)
+            except UpstreamError:
+                continue
+            if data is None:
+                continue
+            target = destination / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        return destination

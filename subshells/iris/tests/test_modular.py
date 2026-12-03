@@ -9,14 +9,14 @@ class ModularContract(unittest.TestCase):
     def test_distinct_bar_and_full_entries(self):
         shell = tomllib.loads((ITEM / 'item.toml').read_text())['shell']
         self.assertTrue(shell.get('standaloneBar'))
-        self.assertEqual(shell.get('barEntry'), 'qml/bar/Main.qml')
+        self.assertEqual(shell.get('barEntry'), 'qml/components/bar/iris/Main.qml')
         self.assertNotEqual(shell['entry'], shell['barEntry'])
         self.assertEqual(shell['preset'], {'dock': 'shima', 'launcher': 'spotlight'})
         self.assertIn('polkit', shell['subshellOwns'])
         self.assertNotIn('polkit', shell['owns'])
 
     def test_launcher_does_not_delegate_rendering_to_bar(self):
-        source = (ITEM / 'qml/launcher/Main.qml').read_text()
+        source = (ITEM / 'qml/components/launcher/spotlight/Main.qml').read_text()
         self.assertNotIn('barStyle', source)
         self.assertNotIn('frameHosts', source)
         self.assertIn('StandaloneSurface', source)

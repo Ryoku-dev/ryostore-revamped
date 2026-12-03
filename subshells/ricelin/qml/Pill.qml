@@ -32,6 +32,9 @@ Item {
     property bool hovered: false
     property bool pinned: false
     property bool forcePinned: false
+    // A pill built for one part on its own (PillPart): it only ever shows that
+    // surface, never the clock pill, toasts, flashes or the game bar.
+    property bool solo: false
 
     readonly property bool held: pinned || forcePinned
     readonly property bool mixerOpen: surface === "mixer"
@@ -118,8 +121,8 @@ Item {
         }
         return "";
     }
-    readonly property bool toastActive: Notifs.popups.length > 0
-    readonly property bool osdActive: osd.flashing
+    readonly property bool toastActive: !solo && Runtime.ownsToasts && Notifs.popups.length > 0
+    readonly property bool osdActive: !solo && osd.flashing
 
     /**
      * Quick-record overlays belong only to the focused monitor the keybind
@@ -128,7 +131,7 @@ Item {
      * pill; the countdown toast yields to the surface too (the surface shows its
      * own in-bar countdown there).
      */
-    readonly property bool quickHere: ScreenRec.quickMon === screenName
+    readonly property bool quickHere: !solo && ScreenRec.quickMon === screenName
     readonly property bool quickChoosing: quickHere && ScreenRec.quickChoosing && !surfaceOpen
     readonly property bool quickCounting: quickHere && ScreenRec.counting && !recorderOpen
 
@@ -212,7 +215,8 @@ Item {
         fontpicker: { size: () => Qt.size(fontpickerW, surfaceItem(ldFontpicker).implicitHeight + 29 * s), ame: () => surfaceItem(ldFontpicker) }
     })
 
-    readonly property string mode: dragActive ? "dragOver"
+    readonly property string mode: solo ? (surfaceOpen && surfaces[surface] !== undefined ? surface : "rest")
+        : dragActive ? "dragOver"
         : (surfaceOpen && surfaces[surface] !== undefined ? surface
         : (Flags.gameMode ? "game"
         : (quickChoosing ? "quickChoose"

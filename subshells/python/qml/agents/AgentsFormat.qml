@@ -8,16 +8,17 @@ import shell.services as Ryoku
 QtObject {
     id: root
 
-    // The marks are the QS Bar's assets; only Claude keeps its brand colour.
+    // The marks are copies of the QS Bar's (qml/assets/agents/, see NOTICE); a tool
+    // without one shows its initial (AgentMark). Only Claude keeps its brand colour.
     readonly property var marks: ({
-        claude: { file: "claude.svg", tint: false },
-        codex: { file: "codex.svg", tint: true },
-        opencode: { file: "opencode-mark.svg", tint: true }
+        claude: { source: Qt.resolvedUrl("../assets/agents/claude.svg"), tint: false },
+        codex: { source: Qt.resolvedUrl("../assets/agents/codex.svg"), tint: true },
+        opencode: { source: Qt.resolvedUrl("../assets/agents/opencode-mark.svg"), tint: true }
     })
 
     function markSource(id) {
         const mark = marks[id];
-        return mark ? Qt.resolvedUrl("../../qsbar/assets/" + mark.file) : "";
+        return mark ? String(mark.source) : "";
     }
 
     function markTinted(id) {

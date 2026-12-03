@@ -80,8 +80,6 @@ Item {
         }
 
         pageFile.start(files, ids, subPages);
-        listPresetsSearchProc.running = false;
-        listPresetsSearchProc.running = true;
 
         if (files.length === 0) {
             root.indexing = false;
@@ -113,7 +111,6 @@ Item {
         root._memoQuery = "";
         root.currentSearch = "";
         pageFile.cancel();
-        listPresetsSearchProc.running = false;
     }
 
     Connections {
@@ -189,40 +186,6 @@ Item {
                 finishIndexing();
             } else {
                 Qt.callLater(() => loadNext());
-            }
-        }
-    }
-
-    Process {
-        id: listPresetsSearchProc
-        command: ["bash", "-c", Directories.scriptPath + "/presets.sh list"]
-        stdout: SplitParser {
-            onRead: data => {
-                if (!root.settingsActive || (!root.indexing && !root.indexed))
-                    return;
-                let str = data.trim();
-                if (!str)
-                    return;
-                try {
-                    let obj = JSON.parse(str);
-                    if (obj && obj.name) {
-                        root.addDynamicPresetName(obj.name);
-                    }
-                } catch (e) {
-                    // Ignore parse errors
-                }
-            }
-        }
-    }
-
-    function addDynamicPresetName(name) {
-        root._memoResults = null;
-        for (let i = 0; i < sections.length; i++) {
-            let section = sections[i];
-            if (section.pageId === "presets") {
-                if (section.searchStrings.indexOf(name) === -1) {
-                    section.searchStrings.push(name);
-                }
             }
         }
     }

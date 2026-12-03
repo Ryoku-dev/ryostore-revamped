@@ -1,6 +1,7 @@
 import QtQuick
 import inir.services
 import inir.modules.common
+import inir.services
 import inir.modules.common.widgets
 
 Item {

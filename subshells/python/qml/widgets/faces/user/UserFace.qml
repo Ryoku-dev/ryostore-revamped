@@ -1,15 +1,18 @@
 import QtQuick
-import shell.services as AuditTheme
 import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
 import "../../../reusables"
 import "../../../"
+import "../christmas"
+import "../../../bar/faces/christmas"
 
 Item {
     id: root
     anchors.fill: parent
     clip: true
+
+    property bool previewMode: false
 
     property real minWidth: 220
     property real minHeight: 130
@@ -20,9 +23,10 @@ Item {
     property bool isRound: false
     // The Stage slot can own the backing without covering this face.
     property bool ryokuBare: false
-
+    readonly property bool christmasRunning: Festive.decorations && root.visible
 
     HyperionShape.StyleRect {
+        id: cardBg
         anchors.fill: parent
         color: root.ryokuBare ? "transparent" : Qt.alpha(ThemeBackend.surface0, ThemeBackend.elementOpacity)
         radius: ThemeBackend.clampedBorderRadius
@@ -35,6 +39,20 @@ Item {
             visible: !root.ryokuBare
         }
 
+        Loader {
+            active: Festive.decorations
+            anchors.fill: parent
+            z: 0
+            sourceComponent: Rectangle {
+                radius: cardBg.radius
+                enabled: false
+                gradient: Gradient {
+                    GradientStop { position: 0.0; color: Qt.rgba(Festive.red.r, Festive.red.g, Festive.red.b, 0.07) }
+                    GradientStop { position: 1.0; color: Qt.rgba(Festive.green.r, Festive.green.g, Festive.green.b, 0.06) }
+                }
+            }
+        }
+
         ColumnLayout {
             anchors.fill: parent
             anchors.margins: Scaler.s(10)
@@ -45,23 +63,44 @@ Item {
                 Layout.fillHeight: true
                 spacing: Scaler.s(10)
 
-                ImageBox {
-                    id: avatarBox
+                Item {
                     Layout.preferredWidth: Scaler.s(70)
                     Layout.preferredHeight: Scaler.s(70)
-                    size: Scaler.s(70)
-                    cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(12)) : Scaler.s(12)
-                    imageRadius: cornerRadius
-                    source: SystemInfo.avatarPath !== "" ? "file://" + SystemInfo.avatarPath : ""
-                    backgroundColor: SystemInfo.avatarPath === "" ? ThemeBackend.surface1 : "transparent"
 
-                    Text {
-                        anchors.centerIn: parent
-                        text: ""
-                        font.family: ThemeBackend.iconFont
-                        font.pixelSize: Scaler.s(30)
-                        color: ThemeBackend.text
-                        visible: SystemInfo.avatarPath === ""
+                    ImageBox {
+                        id: avatarBox
+                        anchors.fill: parent
+                        size: Scaler.s(70)
+                        cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(12)) : Scaler.s(12)
+                        imageRadius: cornerRadius
+                        source: SystemInfo.avatarPath !== "" ? "file://" + SystemInfo.avatarPath : ""
+                        backgroundColor: SystemInfo.avatarPath === "" ? ThemeBackend.surface1 : "transparent"
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: ""
+                            font.family: ThemeBackend.iconFont
+                            font.pixelSize: Scaler.s(30)
+                            color: ThemeBackend.text
+                            visible: SystemInfo.avatarPath === ""
+                        }
+                    }
+
+                    Loader {
+                        active: Festive.decorations
+                        anchors.fill: parent
+                        z: 10
+                        sourceComponent: Item {
+                            enabled: false
+                            SantaHat {
+                                u: Math.max(0.7, Math.min(parent.width, parent.height) / 64)
+                                swaying: root.christmasRunning
+                                baseRotation: I18n.rtl ? 16 : -16
+                                felt: Festive.red
+                                x: I18n.rtl ? parent.width - width * 0.82 - parent.width * 0.12 : -width * 0.18 + parent.width * 0.12
+                                y: -height * 0.45
+                            }
+                        }
                     }
                 }
 
@@ -86,21 +125,49 @@ Item {
                         onClicked: Quickshell.execDetached(["ryoku-shell", "hub", "open"])
                     }
 
-                    ClickButton {
+                    Item {
                         Layout.fillWidth: true
                         Layout.preferredHeight: Scaler.s(32)
-                        cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(8)) : Scaler.s(8)
-                        horizontalPadding: Scaler.s(10)
-                        contentAlignment: Qt.AlignLeft
-                        buttonIcon: ""
-                        iconFontSize: Scaler.s(15)
-                        buttonText: "Lock"
-                        textFontSize: Scaler.s(12)
-                        accentColor: ThemeBackend.surface1
-                        bgOpacity: ThemeBackend.elementOpacity
-                        textColor: ThemeBackend.mauve
 
-                        onClicked: Quickshell.execDetached(["ryoku-shell", "lock"])
+                        Loader {
+                            active: Festive.decorations
+                            anchors.fill: parent
+                            z: -1
+                            sourceComponent: WidgetControlGlow {
+                                glowColor: Festive.gold
+                                activeGlow: false
+                                running: root.christmasRunning
+                            }
+                        }
+
+                        ClickButton {
+                            anchors.fill: parent
+                            cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(8)) : Scaler.s(8)
+                            horizontalPadding: Scaler.s(10)
+                            contentAlignment: Qt.AlignLeft
+                            buttonIcon: ""
+                            iconFontSize: Scaler.s(15)
+                            buttonText: "Lock"
+                            textFontSize: Scaler.s(12)
+                            accentColor: Festive.decorations ? Qt.tint(ThemeBackend.surface1, Qt.rgba(Festive.gold.r, Festive.gold.g, Festive.gold.b, 0.22)) : ThemeBackend.surface1
+                            bgOpacity: ThemeBackend.elementOpacity
+                            textColor: Festive.decorations ? Festive.gold : ThemeBackend.mauve
+
+                            onClicked: Quickshell.execDetached(["ryoku-shell", "lock"])
+                        }
+
+                        Loader {
+                            active: Festive.decorations
+                            anchors.fill: parent
+                            z: 10
+                            sourceComponent: WidgetControlOver {
+                                detailKind: "holly"
+                                mirrored: I18n.rtl
+                                seed: 617
+                                running: root.christmasRunning
+                                accentColor: Festive.red
+                            }
+                        }
                     }
                 }
             }
@@ -117,175 +184,37 @@ Item {
                         { cmd: "poweroff", icon: "", weight: 3.0, color: ThemeBackend.red }
                     ]
 
-                    delegate: HyperionShape.StyleRect {
+                    delegate: FillButton {
                         id: actionCapsule
+                        required property var modelData
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        radius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(8)) : Scaler.s(8)
-                        clipContent: true
+                        vertical: true
+                        horizontalPadding: 0
+                        cornerRadius: ThemeBackend.borderRadius > 0 ? Math.min(ThemeBackend.borderRadius, Scaler.s(8)) : Scaler.s(8)
+                        buttonIcon: modelData.icon
+                        buttonText: ""
+                        iconFontSize: Scaler.s(16)
+                        accentColor: Festive.decorations
+                            ? (modelData.cmd === "sleep" ? Festive.blue : (modelData.cmd === "reboot" ? Festive.gold : Festive.red))
+                            : modelData.color
+                        baseColor: ThemeBackend.surface1
+                        hoverColor: ThemeBackend.surface2 !== undefined ? ThemeBackend.surface2 : Qt.lighter(ThemeBackend.surface1, 1.12)
+                        bgOpacity: ThemeBackend.elementOpacity
+                        textColor: ThemeBackend.text
+                        restTextColor: ThemeBackend.subtext0
+                        filledTextColor: ThemeBackend.crust
+                        fillDuration: modelData.cmd === "poweroff" ? 2000 : (modelData.cmd === "sleep" ? 1100 : Math.round(550 * modelData.weight))
+                        autoResetTimeout: 450
 
-                        property real fillLevel: 0.0
-                        property bool triggered: false
-                        property real flashOpacity: 0.0
-                        property int chargingSoundHandle: -1
-                        property color fillColor: modelData.color
-                        property real weight: modelData.weight
-                        property string cmd: modelData.cmd
-                        property string icon: modelData.icon
-
-                        color: Qt.alpha(actionMa.containsMouse ? (ThemeBackend.surface2 !== undefined ? ThemeBackend.surface2 : Qt.lighter(ThemeBackend.surface1, 1.12)) : ThemeBackend.surface1, ThemeBackend.elementOpacity)
-                        Behavior on color {
-                            ColorAnimation { duration: 250 }
-                        }
-
-                        scale: actionMa.pressed ? (0.98 - (0.01 * weight)) : (actionMa.containsMouse ? 1.02 : 1.0)
-                        Behavior on scale {
-                            NumberAnimation { duration: 400; easing.type: Easing.OutQuart }
-                        }
-
-                        WaveSurface {
-                            anchors.fill: parent
-                            visible: actionCapsule.fillLevel > 0.001
-                            fill: actionCapsule.fillLevel
-                            amp: actionCapsule.fillLevel < 0.99
-                                ? Scaler.s(8) * Math.sin(actionCapsule.fillLevel * Math.PI) : 0
-                            phase: waveClock.phase
-                            radius: actionCapsule.radius
-                            alpha: 1
-                            colorTop: actionCapsule.fillColor
-                            colorBottom: actionCapsule.fillColor
-
-                            WaveClock {
-                                id: waveClock
-                                duration: 800
-                                running: actionCapsule.fillLevel > 0.0 && actionCapsule.fillLevel < 1.0
-                            }
-                        }
-
-                        HyperionShape.StyleRect {
-                            anchors.fill: parent
-                            radius: actionCapsule.radius
-                            color: AuditTheme.Theme.onSurface
-                            opacity: actionCapsule.flashOpacity
-                            PropertyAnimation on opacity {
-                                id: cardFlashAnim
-                                to: 0
-                                duration: 500
-                                easing.type: Easing.OutExpo
-                            }
-                        }
-
-                        Text {
-                            anchors.centerIn: parent
-                            font.family: ThemeBackend.iconFont
-                            font.pixelSize: Scaler.s(16)
-                            color: actionMa.containsMouse ? ThemeBackend.text : ThemeBackend.subtext0
-                            text: actionCapsule.icon
-                            Behavior on color {
-                                ColorAnimation { duration: 150 }
-                            }
-                        }
-
-                        Item {
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.bottom: parent.bottom
-                            height: actionCapsule.height * actionCapsule.fillLevel
-                            clip: true
-
-                            Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                y: (actionCapsule.height / 2) - (height / 2) - (actionCapsule.height - parent.height)
-                                font.family: ThemeBackend.iconFont
-                                font.pixelSize: Scaler.s(16)
-                                color: ThemeBackend.crust
-                                text: actionCapsule.icon
-                            }
-                        }
-
-                        MouseArea {
-                            id: actionMa
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: actionCapsule.triggered ? Qt.ArrowCursor : Qt.PointingHandCursor
-
-                            onPressed: {
-                                if (!actionCapsule.triggered) {
-                                    if (actionCapsule.chargingSoundHandle !== -1 && typeof Sounds !== "undefined") {
-                                        Sounds.stopSfx(actionCapsule.chargingSoundHandle);
-                                        actionCapsule.chargingSoundHandle = -1;
-                                    }
-                                    if (typeof Sounds !== "undefined") {
-                                        actionCapsule.chargingSoundHandle = Sounds.playUntilStopped("reusables/fillbutton/charge_loop.wav", 0.6, false);
-                                    }
-                                    drainAnim.stop();
-                                    fillAnim.start();
-                                }
-                            }
-
-                            onReleased: {
-                                if (!actionCapsule.triggered && actionCapsule.fillLevel < 1.0) {
-                                    if (actionCapsule.chargingSoundHandle !== -1 && typeof Sounds !== "undefined") {
-                                        Sounds.stopSfx(actionCapsule.chargingSoundHandle);
-                                        actionCapsule.chargingSoundHandle = -1;
-                                    }
-                                    fillAnim.stop();
-                                    drainAnim.start();
-                                }
-                            }
-
-                            onCanceled: {
-                                if (!actionCapsule.triggered) {
-                                    if (actionCapsule.chargingSoundHandle !== -1 && typeof Sounds !== "undefined") {
-                                        Sounds.stopSfx(actionCapsule.chargingSoundHandle);
-                                        actionCapsule.chargingSoundHandle = -1;
-                                    }
-                                    fillAnim.stop();
-                                    drainAnim.start();
-                                }
-                            }
-                        }
-
-                        NumberAnimation {
-                            id: fillAnim
-                            target: actionCapsule
-                            property: "fillLevel"
-                            to: 1.0
-                            duration: (550 * weight) * (1.0 - actionCapsule.fillLevel)
-                            easing.type: Easing.InSine
-                            onFinished: {
-                                actionCapsule.triggered = true;
-                                actionCapsule.flashOpacity = 0.6;
-                                if (actionCapsule.chargingSoundHandle !== -1 && typeof Sounds !== "undefined") {
-                                    Sounds.stopSfx(actionCapsule.chargingSoundHandle);
-                                    actionCapsule.chargingSoundHandle = -1;
-                                }
-                                if (typeof Sounds !== "undefined") {
-                                    Sounds.playSfx("reusables/fillbutton/button.wav");
-                                }
-                                cardFlashAnim.start();
-                                drainAnim.start();
-                                exitTimer.start();
-                            }
-                        }
-
-                        NumberAnimation {
-                            id: drainAnim
-                            target: actionCapsule
-                            property: "fillLevel"
-                            to: 0.0
-                            duration: 1500 * actionCapsule.fillLevel
-                            easing.type: Easing.OutQuad
-                        }
+                        onTriggered: exitTimer.restart()
 
                         Timer {
                             id: exitTimer
                             interval: 450
+                            repeat: false
                             onTriggered: {
-                                if (actionCapsule.chargingSoundHandle !== -1 && typeof Sounds !== "undefined") {
-                                    Sounds.stopSfx(actionCapsule.chargingSoundHandle);
-                                    actionCapsule.chargingSoundHandle = -1;
-                                }
+                                let cmd = actionCapsule.modelData.cmd;
                                 if (cmd === "sleep") {
                                     Quickshell.execDetached(["ryoku-host", "power", "suspend"]);
                                 } else if (cmd === "reboot") {
@@ -293,19 +222,20 @@ Item {
                                 } else if (cmd === "poweroff") {
                                     Quickshell.execDetached(["ryoku-host", "power", "poweroff"]);
                                 }
-                                actionCapsule.fillLevel = 0.0;
-                                actionCapsule.triggered = false;
-                            }
-                        }
-
-                        Component.onDestruction: {
-                            if (actionCapsule.chargingSoundHandle !== -1 && typeof Sounds !== "undefined") {
-                                Sounds.stopSfx(actionCapsule.chargingSoundHandle);
-                                actionCapsule.chargingSoundHandle = -1;
                             }
                         }
                     }
                 }
+            }
+        }
+
+        Loader {
+            active: Festive.decorations
+            anchors.fill: parent
+            z: 20
+            sourceComponent: UserChristmasDecor {
+                running: root.christmasRunning
+                cardRadius: cardBg.radius
             }
         }
     }

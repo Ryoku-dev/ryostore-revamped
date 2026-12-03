@@ -120,13 +120,9 @@ StyledImage {
         }
     }
 
-    onSourcePathChanged: {
-        root.reloadThumbnail()
-    }
-
-    onThumbnailSizeNameChanged: {
-        root.reloadThumbnail()
-    }
+    // Resolved off thumbnailPath itself: a handler on sourcePath runs before that binding follows, and a reused tile
+    // showed the thumbnail of the picture it held before.
+    onThumbnailPathChanged: root.reloadThumbnail()
 
     onSourceSizeChanged: {
         if (root.status === Image.Ready) return

@@ -14,24 +14,32 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "5063b0bce54d293fd4865ab9594c068dd9bf2c4926d428d092bfcb6311b5088c",
-      "size": 1135,
+      "sha256": "80079633b20f11ac39f644b4da554745226811fc88c4b3b9cd57f6fec92f35ed",
+      "size": 1244,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "0e41ca2d441c8fbbeda8ac1d3d8061253ff02ba098b668d6941f61192b821d2e",
-      "size": 3779,
+      "sha256": "fd98d708d797c23f557498a343ccadc20dae7ec8190708cc73880a942b08be49",
+      "size": 3936,
       "source": "README.md"
+    },
+    {
+      "destination": "data/presets/orbit-default.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "18e5102f1b892c6dfc2599bea02d9fc0bc5d8ab2f96308f9f2c8347b38b095e0",
+      "size": 63,
+      "source": "data/presets/orbit-default.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "ad8f4ec0e750b0691c03f826b1469d585ae966a4e7c2ab50ca321e7b6a5f5b65",
-      "size": 979,
+      "sha256": "5b5bb0681da9e4e064435625d719892ebf95dd0d54d654f365efeb4eedbceb87",
+      "size": 975,
       "source": "item.toml"
     },
     {
@@ -41,14 +49,6 @@
       "sha256": "8a537808abefb1d211ce5db75fa36a9b70011b2d2dad702abce8af3a5973872d",
       "size": 1439748,
       "source": "preview.webp"
-    },
-    {
-      "destination": "qml/bar/Main.qml",
-      "install": true,
-      "mode": "0644",
-      "sha256": "6c4249b3c5a60f9b1658d8f5c300afca0a6f99436a88267c77f109dea7a80608",
-      "size": 23576,
-      "source": "qml/bar/Main.qml"
     },
     {
       "destination": "qml/components/OrbitEqualizer.qml",
@@ -115,6 +115,14 @@
       "source": "qml/components/TrayStrip.qml"
     },
     {
+      "destination": "qml/components/bar/orbit/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "9f66b58c26f9746d2f957075d53abaf4ba5bbff550d5839058f41a71b2b60632",
+      "size": 23574,
+      "source": "qml/components/bar/orbit/Main.qml"
+    },
+    {
       "destination": "qml/popouts/AudioPopout.qml",
       "install": true,
       "mode": "0644",
@@ -174,8 +182,8 @@
       "destination": "screenshots/capture.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a1330b22fb88782d4c42e90e8faa457ec8e253945f16c4dc9621ab8daa9ae824",
-      "size": 9663,
+      "sha256": "44728ebf9c071ce092ab2bc5b5eafbc224c2939c9dfe38bba40a930347eed4e3",
+      "size": 9680,
       "source": "screenshots/capture.json"
     },
     {
@@ -206,20 +214,85 @@
       "destination": "tests/native.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "172ac2c17ddf7c16f2a677aac12f6b2b7b6adc8f97d1b7393dc77ab45cbbb769",
-      "size": 4312,
+      "sha256": "1c1fbac521b26a3e5fa209b99e0c80a6be3a5424327e5c5e52d36780abd25d87",
+      "size": 4516,
       "source": "tests/native.qml"
     },
     {
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "a1d4da0a5313ee6d6362dbdf1270208688010370994c6d9dcb39ecb054683aaf",
-      "size": 2038,
+      "sha256": "d40b0fa68ca9a45eadc40be1503a8bb83b3e4383a367cb25b8c8d13a06daa406",
+      "size": 3187,
       "source": "tests/test_components.py"
     }
   ],
   "id": "orbit",
+  "parts": {
+    "bar": {
+      "bytes": 151783,
+      "files": [
+        "qml/components/OrbitEqualizer.qml",
+        "qml/components/OrbitIconButton.qml",
+        "qml/components/OrbitMetric.qml",
+        "qml/components/OrbitNode.qml",
+        "qml/components/OrbitPopup.qml",
+        "qml/components/OrbitStage.qml",
+        "qml/components/OrbitTrajectory.qml",
+        "qml/components/TrayStrip.qml",
+        "qml/components/bar/orbit/Main.qml",
+        "qml/popouts/AudioPopout.qml",
+        "qml/popouts/BatteryPopout.qml",
+        "qml/popouts/BluetoothPopout.qml",
+        "qml/popouts/MediaPopout.qml",
+        "qml/popouts/NetworkPopout.qml"
+      ]
+    },
+    "core": {
+      "bytes": 41304,
+      "files": [
+        "LICENSE",
+        "PROVENANCE.txt",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 3178562,
+      "files": [
+        "data/presets/orbit-default.json",
+        "preview.webp",
+        "qml/components/OrbitEqualizer.qml",
+        "qml/components/OrbitIconButton.qml",
+        "qml/components/OrbitMetric.qml",
+        "qml/components/OrbitNode.qml",
+        "qml/components/OrbitPopup.qml",
+        "qml/components/OrbitStage.qml",
+        "qml/components/OrbitTrajectory.qml",
+        "qml/components/TrayStrip.qml",
+        "qml/components/bar/orbit/Main.qml",
+        "qml/popouts/AudioPopout.qml",
+        "qml/popouts/BatteryPopout.qml",
+        "qml/popouts/BluetoothPopout.qml",
+        "qml/popouts/MediaPopout.qml",
+        "qml/popouts/NetworkPopout.qml",
+        "screenshots/audio.webp",
+        "screenshots/bar.webp",
+        "screenshots/capture.json",
+        "screenshots/desktop.webp",
+        "screenshots/network.webp",
+        "tests/native.json",
+        "tests/native.qml",
+        "tests/test_components.py"
+      ]
+    },
+    "preset/orbit-default": {
+      "bytes": 41367,
+      "files": [
+        "data/presets/orbit-default.json"
+      ]
+    }
+  },
   "schema": 1,
   "shell": {
     "barScreenshots": [
@@ -227,8 +300,7 @@
       "screenshots/network.webp",
       "screenshots/audio.webp"
     ],
-    "componentsOnly": true,
-    "entry": "qml/bar/Main.qml",
+    "entry": "qml/components/bar/orbit/Main.qml",
     "env": {},
     "frameHost": "each",
     "lifecycle": {},
@@ -236,9 +308,19 @@
     "owns": [],
     "ownsSetting": {},
     "provides": {
-      "desktopWidgets": [],
-      "dock": [],
-      "launcher": []
+      "preset": [
+        {
+          "data": {
+            "components": {
+              "bar": "orbit"
+            },
+            "settings": {}
+          },
+          "file": "data/presets/orbit-default.json",
+          "id": "orbit-default",
+          "name": "Orbit"
+        }
+      ]
     },
     "runtime": {},
     "settings": {
@@ -249,5 +331,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.1.1"
+  "version": "1.2.0"
 }

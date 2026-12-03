@@ -4,7 +4,8 @@
 // shares it with the hub (through KarumaConfig).
 //
 // All settings live in the bar style's one configuration file,
-// ~/.config/karuma/style.json. Existing keys (hours, height, typeSize, indicators,
+// ~/.config/ryoku/subshells/karuma/settings.json (once ~/.config/karuma/style.json).
+// Existing keys (hours, height, typeSize, indicators,
 // motion, sealGlyph and monoFont) keep their meaning; Karuma adds opacity, floating,
 // shape, gap, modules, scale, showClock, showDate, dateFormat, indicator,
 // workspaceStyle and quick. The hub edits `hours` (12/24-hour) and `motion`

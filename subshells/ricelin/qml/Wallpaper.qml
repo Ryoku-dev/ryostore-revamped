@@ -211,9 +211,11 @@ PillSurface {
         requestClose();
     }
 
+    // `builtin` reaches Ryogami's own picker even while this strip is the
+    // chosen wallpaper picker (plain `ui` would toggle the strip again)
     Process {
         id: pickerProc
-        command: ["ryogami", "wallpaper", "ui"]
+        command: ["ryogami", "wallpaper", "ui", "builtin"]
     }
 
     onActiveChanged: if (active) {
@@ -402,7 +404,7 @@ PillSurface {
 
     /**
      * Current wallpaper folder as a quiet header caption. A click swaps the
-     * label for an inline path edit seeded from flags.json: Return commits the
+     * label for an inline path edit seeded from Ricelin's settings: Return commits the
      * override (empty restores autodetect), Escape cancels. The field holds
      * focus while editing, so its keys never reach the strip's browse shortcut.
      */

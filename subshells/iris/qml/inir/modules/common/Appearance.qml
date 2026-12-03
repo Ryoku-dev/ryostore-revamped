@@ -781,6 +781,9 @@ Singleton {
             property var numbers: ({
                 "wght": 400,
             })
+            // iNiR 3 rounds Google Sans Flex figures by size (ROND, opsz); Ryoku's figure face has neither axis, so
+            // numbers keep the font's own defaults, as StyledText drew them before.
+            function numbersAt(px: real): var { return ({}) }
             property var title: ({
                 "wght": root.editorialEverywhere ? root.editorial.titleWeight : root.regaliaEverywhere ? 650 : 900,
             })
@@ -993,6 +996,15 @@ Singleton {
         readonly property real popupTransparentize: (_cfg?.popup ?? 0.32) * _lightFactor
         readonly property real tooltipTransparentize: (_cfg?.tooltip ?? 0.28) * _lightFactor
         readonly property real layerTransparentize: (_cfg?.layer ?? 0.32) * _lightFactor
+        // iNiR 3: the blurred wallpaper under the glass is pressed toward the glass's own tone and its colour given back
+        // by saturation, so light glass stays light over a dark wallpaper and a vivid wallpaper does not dye a panel.
+        readonly property bool _tonedBackdrop: root.auroraEverywhere && root.effectsEnabled
+        readonly property real backdropContrast: _tonedBackdrop ? (root._auroraLightMode ? -0.45 : -0.4) : 0
+        readonly property real backdropBrightness: _tonedBackdrop ? (root._auroraLightMode ? 0.2 : -0.15) : 0
+        readonly property real wallpaperColor: { Config.revision; return Math.max(0, Math.min(1, Config.options?.appearance?.aurora?.wallpaperColor ?? 0.55)) }
+        readonly property real backdropSaturation: wallpaperColor / (1 + backdropContrast) - 1
+        // The darkest the pressed backdrop gets (black under it).
+        readonly property real backdropFloor: Math.max(0, -0.5 * backdropContrast + backdropBrightness)
 
         readonly property color colInactiveControlSurface: ColorUtils.transparentize(
             root.colors.colLayer0Base, Math.max(0.12, subSurfaceTransparentize - 0.14))

@@ -50,10 +50,18 @@ Item {
             return;
 
         if (base === "launcher") {
+            // the plain id is Ryoku's launcher route: it opens the selected
+            // launcher part, which is this drawer with caelestia-launcher
+            if (id === "launcher")
+                return;
             const opening = !state.launcher;
             closeState(state);
             state.launcher = opening;
         } else if (base === "settings") {
+            // the plain id is Ryoku's Settings; Super+. opens Nexus through
+            // the item's settingsWindow (qml/settings/Main.qml)
+            if (id === "settings")
+                return;
             const panels = componentsFor(monitor)?.panels;
             if (!panels)
                 return;

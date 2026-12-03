@@ -6,6 +6,7 @@ import QtQuick
 import shell.barkit as HyperionShape
 import QtQuick.Layouts
 import Quickshell
+import shell.services as ShellServices
 import Quickshell.Io
 import Quickshell.Services.Pipewire
 import Quickshell.Services.UPower
@@ -230,14 +231,14 @@ Item {
                 UtilButton {
                     vertical: root.vertical
                     iconText: Persistent.states.screenRecord.paused ? "play_arrow" : "pause"
-                    onClicked: Quickshell.execDetached([Directories.recordScriptPath, "--pause"])
+                    onClicked: ShellServices.Recorder.togglePause()
                 }
             }
 
             Component {
                 id: legacyPause
                 CircleUtilButton {
-                    onClicked: Quickshell.execDetached([Directories.recordScriptPath, "--pause"])
+                    onClicked: ShellServices.Recorder.togglePause()
                     MaterialSymbol {
                         horizontalAlignment: Qt.AlignHCenter
                         fill: 1; text: Persistent.states.screenRecord.paused ? "play_arrow" : "pause"
@@ -337,10 +338,7 @@ Item {
                     vertical: root.vertical
                     iconText: Appearance.m3colors.darkmode ? "light_mode" : "dark_mode"
                     onClicked: (e) => {
-                        if (Appearance.m3colors.darkmode)
-                            HyprlandData.dispatch(`exec ${Directories.wallpaperSwitchScriptPath} --mode light --noswitch`);
-                        else
-                            HyprlandData.dispatch(`exec ${Directories.wallpaperSwitchScriptPath} --mode dark --noswitch`);
+                        MaterialThemeLoader.toggleDarkMode();
                     }
                 }
             }
@@ -348,10 +346,7 @@ Item {
                 id: legacyDarkMode
                 CircleUtilButton {
                     onClicked: (e) => {
-                        if (Appearance.m3colors.darkmode)
-                            HyprlandData.dispatch(`exec ${Directories.wallpaperSwitchScriptPath} --mode light --noswitch`);
-                        else
-                            HyprlandData.dispatch(`exec ${Directories.wallpaperSwitchScriptPath} --mode dark --noswitch`);
+                        MaterialThemeLoader.toggleDarkMode();
                     }
                     MaterialSymbol {
                         horizontalAlignment: Qt.AlignHCenter

@@ -29,9 +29,14 @@ Scope {
             GuidePopup {
                 id: guide
                 anchors.fill: parent
-                standalone: true
                 visible: true
-                onExitRequested: root.hide()
+                onDismissRequested: root.hide()
+                Component.onCompleted: guide.activate(Runtime.settingsTab)
+
+                Connections {
+                    target: Runtime
+                    function onSettingsTabChanged() { guide.activate(Runtime.settingsTab); }
+                }
             }
         }
     }

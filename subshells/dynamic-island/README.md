@@ -1,5 +1,7 @@
 # Dynamic Island
 
+Based on quickshell-DynamicIsland by Alan-Betty (https://github.com/Alan-Betty/quickshell-DynamicIsland).
+
 The [quickshell-DynamicIsland](https://github.com/Alan-Betty/quickshell-DynamicIsland)
 shell by Alan-Betty, ported to Ryoku. A liquid-glass dynamic island at the top
 of the screen that grows when something happens: a song starts, a timer runs,
@@ -97,17 +99,35 @@ See `PROVENANCE.txt` for what was carried and what was rewritten.
 
 ## Hyperion v2 components
 
-`qml/bar/Main.qml` owns the per-screen island, banners and settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/launcher/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
+`qml/components/bar/dynamic-island/Main.qml` owns the per-screen island, its stacked banners, the Notification Center and the settings host. Root components contain its popouts; `Runtime.qml` gates bar-only work. `qml/components/launcher/dynamic-island/Main.qml` hosts the independent Spotlight search in `Content.qml`; it does not load Hub, the island, notifications or the settings window.
 
-Selecting this bar changes only `barStyle`. Launcher buttons request Ryoku's
-selected launcher through `ShellState`; this item never creates a sibling dock
-or launcher as a side effect. There is no full-desktop preset or extra Scene.
+Each part is selectable on its own:
 
-The package also supplies the independent `dynamic-island` launcher, selected under
-Appearance > App launcher. It implements `shown`, `show(mon)`, `hide()`,
-`toggle(mon)` and `stateDump()` without loading the bar. Application launching
-uses the platform `AppLaunch`/`Spawn` path, retaining terminal-entry behavior
-and cleaning Quickshell's recovery environment.
+| Kind | Id | Entry |
+|---|---|---|
+| bar | `dynamic-island` | `qml/components/bar/dynamic-island/Main.qml` |
+| launcher | `dynamic-island` (Island Search) | `qml/components/launcher/dynamic-island/Main.qml` |
+| notification | `dynamic-island-banner` (Island Banner) | `qml/components/notification/dynamic-island-banner/Main.qml` |
+| preset | `dynamic-island-default` | `data/presets/dynamic-island-default.json` |
+
+Desktop > Subshells > Dynamic Island applies `dynamic-island-default`: the bar,
+the banner card and Island Search together. Selecting only the bar changes only
+`barStyle`. Launcher buttons request Ryoku's selected launcher through
+`ShellState`; the bar never creates a sibling launcher as a side effect.
+
+The banner card is the upstream `banner` variant of `NotifCard`, drawn as one
+card in Ryoku's notification column, which keeps the server, the queue and the
+timeouts. Swiping it away removes the toast and keeps the notification in the
+history; clearing it dismisses it. While this item's own bar is loaded and either
+nothing or its own card is selected, the island lifts each toast into its
+stacked banners as upstream draws them, and the card stays empty. When another
+notification design is selected, the island leaves the toast to it.
+
+The `dynamic-island` launcher is selected under Appearance > App launcher. It
+implements `shown`, `show(mon)`, `hide()`, `toggle(mon)` and `stateDump()`
+without loading the bar. Application launching uses the platform
+`AppLaunch`/`Spawn` path, retaining terminal-entry behavior and cleaning
+Quickshell's recovery environment.
 
 Colours follow the shared `shell.services.Theme` roles. Styled backgrounds use
 `shell.barkit.StyleRect`, whose logical cuts follow Lithic, Material, Adwaita or
@@ -143,11 +163,11 @@ native crops and capture JSON with the wallpaper hash, palette command, state,
 layer snapshots and artifact/log paths. No compositing or retouching is used;
 WebP encoding is lossless. The private bus intentionally has no system services:
 network/Bluetooth/audio can be unavailable, and those pictures do not certify
-hardware integration. Downloads remain paused for fresh resource measurements
-and owner testing. Existing measurements have not been relabelled.
+hardware integration. Downloads are open: the item was measured at its current
+version in the Hyperion lab on 2026-12-01 (`measurements/dynamic-island.json`).
 
 The packed-install check uses the real Store backend with a generated catalogue
-only in scratch. It verifies paused downloads are rejected, inactive source stays
+only in scratch. It verifies inactive source stays
 packed, selected components preserve other choices, payload hashes match, and
 removal preserves unrelated settings:
 
@@ -163,7 +183,7 @@ The dated result and limitations are recorded in
 
 Alan-Betty / Alan Betty, quickshell-DynamicIsland (MIT), with the original submission by eduardoaugustolb. See LICENSE and PROVENANCE.txt.
 
-This item now shares the `subshells/` catalogue with full presets. Its
-`componentsOnly` declaration keeps the bar and any real launcher independently
-selectable. Capture ledgers retain the paths, hashes and timestamps from the
+This item shares the `subshells/` catalogue with full presets: its bar, banner
+card and launcher are each selectable, and `dynamic-island-default` applies them
+together. Capture ledgers retain the paths, hashes and timestamps from the
 original native runs before the folder move; the images were not recaptured.
