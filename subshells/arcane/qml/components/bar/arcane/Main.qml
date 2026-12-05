@@ -1,0 +1,106 @@
+pragma ComponentBehavior: Bound
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
+import shell.services as R
+import stage as Stage
+
+Item {
+    id: root
+    required property var modelData
+    width: 0
+    height: 0
+    readonly property string output: modelData ? modelData.name : ""
+    property bool opened: false
+    property string selection: ""
+    readonly property bool motion: settings.motion && !R.Perf.reduceMotion
+
+    function draw(id) {
+        if (opened && id === "") { close(); return; }
+        if (opened && reading.item && id !== "") {
+            reading.item.choose(id);
+            return;
+        }
+        selection = id;
+        opened = true;
+    }
+    function close() { opened = false; selection = ""; }
+
+    ArcanePalette { id: scheme; night: settings.darkPaper }
+    FileView {
+        path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME")+"/.config")+"/ryoku/subshells/arcane/settings.json"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        adapter: JsonAdapter {
+            id: settings
+            property bool motion: true
+            property bool darkPaper: false
+            property bool showMedia: true
+            property bool showWeather: true
+        }
+    }
+    PanelWindow {
+        id: barWindow
+        screen: root.modelData
+        anchors { top: true; left: true; right: true }
+        color: "transparent"
+        implicitHeight: 54
+        exclusiveZone: 54
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.namespace: "ryoku-bar"
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        Bar {
+            anchors.fill: parent
+            anchors.margins: 3
+            colors: scheme
+            output: root.output
+            motion: root.motion
+            opened: root.opened
+            showMedia: settings.showMedia
+            showWeather: settings.showWeather
+            onDraw: card => root.draw(card)
+        }
+        Component.onCompleted: {
+            R.Shells.activeBarEdge = "top";
+            Stage.GlobalStates.setBarInset(root.output, "arcane", "top", exclusiveZone);
+        }
+        Component.onDestruction: Stage.GlobalStates.setBarInset(root.output, "arcane", "", 0)
+    }
+    PanelWindow {
+        id: readingWindow
+        screen: root.modelData
+        visible: root.opened
+        anchors { top: true; bottom: true; left: true; right: true }
+        color: "transparent"
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.namespace: "ryoku-arcane-reading"
+        WlrLayershell.keyboardFocus: root.opened ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+        Item {
+            anchors.fill: parent
+            focus: root.opened
+            Keys.onEscapePressed: root.close()
+            Rectangle { anchors.fill: parent; color: "#6b17150f" }
+            MouseArea { anchors.fill: parent; onClicked: root.close() }
+            Loader {
+                id: reading
+                active: root.opened
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: Math.min(72, parent.height*0.08)
+                width: Math.min(1060,parent.width-32)
+                height: Math.min(465,parent.height-y-20)
+                sourceComponent: Component {
+                    Reading {
+                        colors: scheme
+                        output: root.output
+                        motion: root.motion
+                        onCloseRequested: root.close()
+                        Component.onCompleted: if (root.selection !== "") choose(root.selection)
+                    }
+                }
+            }
+        }
+    }
+}

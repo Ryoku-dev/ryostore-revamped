@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+import { test } from "node:test";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../qml/components/bar/arcane");
+const ctx = vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(root, "Cards.js"), "utf8").replace(/^\.pragma library\s*/, ""), ctx);
+
+test("all nine arcana have distinct IDs and matching artwork", () => {
+    assert.equal(ctx.cards.length, 9);
+    assert.equal(new Set(ctx.cards.map(c => c.id)).size, 9);
+    for (const card of ctx.cards) {
+        assert.ok(fs.existsSync(path.join(root, "art", card.id + ".svg")));
+        assert.ok(card.name && card.role && card.number);
+    }
+});
+
+test("Roman numerals preserve invalid values", () => {
+    assert.equal(ctx.roman(4), "IV");
+    assert.equal(ctx.roman(19), "XIX");
+    assert.equal(ctx.roman(49), "XLIX");
+    assert.equal(ctx.roman(0), "0");
+});
+
+test("workspaces respect monitor ownership and exclude special workspaces", () => {
+    const rows = [{id:1,output:"DP-1"},{id:2,output:"DP-2"},{id:3,output:"DP-1",special:true}];
+    assert.equal(ctx.workspaces(rows,"DP-1").length,1);
+    assert.equal(ctx.workspaces(rows,"DP-2")[0].id,2);
+    assert.equal(ctx.workspaces([{id:1},{id:2,special:true}],"DP-1").length,1);
+    assert.equal(ctx.key({id:0,name:"zero"}),0);
+});

@@ -1,0 +1,211 @@
+pragma ComponentBehavior: Bound
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import Quickshell
+import shell.services as R
+import Ryoku.Ui.Singletons
+import "Cards.js" as C
+
+Item {
+    id: root
+    required property var colors
+    required property string cardId
+    required property string output
+    property bool motion: true
+    property bool preview: false
+    signal closeRequested()
+    readonly property var audio: R.Audio.sink ? R.Audio.sink.audio : null
+    readonly property bool monitoring: cardId === "wheel"
+    readonly property bool musicOpen: cardId === "moon"
+    function ownStats() { R.Sysinfo.setActive(root, monitoring && !preview); }
+    function ownMusic() { R.Music.holdClock(root, musicOpen && !preview); }
+    onMonitoringChanged: ownStats()
+    onMusicOpenChanged: ownMusic()
+    Component.onCompleted: { ownStats(); ownMusic(); }
+    Component.onDestruction: { R.Sysinfo.setActive(root, false); R.Music.holdClock(root, false); }
+    function route(name) { if (!preview) { R.ShellState.requestSurface(name, output); closeRequested(); } }
+    function settings(page) { if (!preview) { Quickshell.execDetached(["ryoku-shell","hub","open",page]); closeRequested(); } }
+    SystemClock { id: time; precision: SystemClock.Minutes }
+    component Line: Text {
+        color: root.colors.ink
+        font.family: root.colors.serif
+        font.pixelSize: 13
+        Layout.fillWidth: true
+        elide: Text.ElideRight
+    }
+    component Seal: InkButton {
+        colors: root.colors
+        animate: root.motion
+        enabled: !root.preview
+    }
+    ScrollView {
+        anchors.fill: parent
+        clip: true
+        contentWidth: availableWidth
+        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+        ColumnLayout {
+            width: parent.width
+            spacing: 7
+            Loader {
+                Layout.fillWidth: true
+                sourceComponent: ({
+                    magician: magician, priestess: priestess, hermit: hermit,
+                    wheel: wheel, temperance: temperance, star: star,
+                    moon: moon, sun: sun, world: world
+                })[root.cardId] || magician
+            }
+        }
+    }
+    Component {
+        id: magician
+        Flow {
+            width: root.width
+            spacing: 6
+            Seal { text: "Applications"; onClicked: root.route("launcher") }
+            Seal { text: "Settings"; onClicked: root.settings("desktop") }
+            Seal { text: "Clipboard"; onClicked: root.route("clipboard") }
+            Seal { text: "Quick settings"; onClicked: root.route("sidebar-left") }
+        }
+    }
+    Component {
+        id: priestess
+        ColumnLayout {
+            Line { text: R.Notifs.history.length + " letters in the archive" }
+            Flow {
+                Layout.fillWidth: true; spacing: 6
+                Seal { text: R.Notifs.hasUnread ? "Mark as read" : "All read"; onClicked: R.Notifs.markSeen(Date.now()) }
+                Seal { text: "Open archive"; onClicked: root.route("sidebar-left") }
+            }
+            Repeater {
+                model: R.Notifs.history.slice(0,4)
+                delegate: Line {
+                    required property var modelData
+                    text: String(modelData.summary || modelData.appName || "Notification")
+                }
+            }
+        }
+    }
+    Component {
+        id: hermit
+        ColumnLayout {
+            Line { text: R.Flags.dnd ? "The world is quiet." : "The world is listening." }
+            Flow {
+                Layout.fillWidth: true; spacing: 6
+                Seal { text: "Do not disturb"; marked: R.Flags.dnd; onClicked: R.Toggles.toggleDnd() }
+                Seal { text: "Keep awake"; marked: R.Flags.keepAwake; onClicked: R.Toggles.toggleCaffeine() }
+                Seal { text: "Night light"; marked: R.Toggles.nightOn; onClicked: R.Toggles.toggleNight() }
+            }
+        }
+    }
+    Component {
+        id: wheel
+        ColumnLayout {
+            Line { text: "Processor  ·  "+Math.round(R.Sysinfo.cpu*100)+"%" }
+            Meter { Layout.fillWidth: true; value: R.Sysinfo.cpu; colors: root.colors }
+            Line { text: "Memory  ·  "+Math.round(R.Sysinfo.mem*100)+"%" }
+            Meter { Layout.fillWidth: true; value: R.Sysinfo.mem; colors: root.colors }
+            Line { text: R.Battery.present ? "Battery  ·  "+R.Battery.pct+"%" : "Mains powered" }
+        }
+    }
+    Component {
+        id: temperance
+        ColumnLayout {
+            Line { text: root.audio ? (root.audio.muted ? "Muted" : Math.round(root.audio.volume*100)+"% volume") : "No output available" }
+            Slider {
+                id: volume
+                Layout.fillWidth: true
+                from: 0; to: root.audio ? Math.max(1, root.audio.volume, R.Config.audio.boost ? 1.5 : 1) : 1
+                value: root.audio ? root.audio.volume : 0
+                enabled: !!root.audio && !root.preview
+                onMoved: if (root.audio) root.audio.volume = value
+                background: Rectangle {
+                    x: volume.leftPadding
+                    y: volume.topPadding + (volume.availableHeight-height)/2
+                    width: volume.availableWidth
+                    height: 8
+                    color: root.colors.shadow
+                    border.color: root.colors.rule
+                    Rectangle {
+                        width: parent.width * Math.min(1,Math.max(0,volume.visualPosition))
+                        height: parent.height
+                        color: root.colors.red
+                    }
+                }
+                handle: Rectangle {
+                    x: volume.leftPadding + volume.visualPosition * (volume.availableWidth-width)
+                    y: volume.topPadding + (volume.availableHeight-height)/2
+                    width: 17; height: 21
+                    color: root.colors.pale
+                    border.color: root.colors.red
+                }
+            }
+            Seal { text: root.audio && root.audio.muted ? "Unmute" : "Mute"; enabled: !!root.audio && !root.preview; onClicked: root.audio.muted = !root.audio.muted }
+        }
+    }
+    Component {
+        id: star
+        ColumnLayout {
+            Line { text: R.Network.connection.online ? "Connected  ·  "+(R.Network.activeSsid || R.Network.kind) : "No active connection" }
+            Flow {
+                Layout.fillWidth: true; spacing: 6
+                Seal { text: "Wi-Fi"; marked: R.Toggles.wifiOn; onClicked: R.Toggles.toggleWifi() }
+                Seal { text: "Bluetooth"; marked: R.Toggles.btOn; onClicked: R.Toggles.toggleBt() }
+                Seal { text: "Connections"; onClicked: root.route("sidebar-left") }
+            }
+        }
+    }
+    Component {
+        id: moon
+        ColumnLayout {
+            RowLayout {
+                Layout.fillWidth: true
+                Image {
+                    visible: R.Media.present && source.toString() !== ""
+                    Layout.preferredWidth: visible ? 62 : 0
+                    Layout.preferredHeight: 62
+                    source: R.Music.coverFor(R.Media.player)
+                    fillMode: Image.PreserveAspectFit
+                    asynchronous: true
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Line { text: R.Media.present ? R.Music.title : "No music is playing"; font.pixelSize: 16 }
+                    Line { text: R.Media.present ? R.Music.artist : "Start a player to reveal the music."; color: root.colors.muted }
+                    Meter { visible: R.Media.present; Layout.fillWidth: true; colors: root.colors; value: R.Music.duration > 0 ? R.Music.position/R.Music.duration : 0 }
+                }
+            }
+            Flow {
+                Layout.fillWidth: true; spacing: 6
+                Seal { text: "Previous"; enabled: !!R.Media.player && !root.preview; onClicked: if (R.Media.player) R.Media.player.previous() }
+                Seal { text: R.Media.playing ? "Pause" : "Play"; enabled: !!R.Media.player && !root.preview; onClicked: R.Media.toggle() }
+                Seal { text: "Next"; enabled: !!R.Media.player && !root.preview; onClicked: if (R.Media.player) R.Media.player.next() }
+            }
+        }
+    }
+    Component {
+        id: sun
+        ColumnLayout {
+            Line { text: Qt.formatDate(time.date,"dddd, d MMMM yyyy") + "  ·  " + Qt.formatTime(time.date,"hh:mm") }
+            Line { text: R.Weather.available ? R.Weather.city+"  ·  "+R.Weather.temp+"  ·  "+R.Weather.condition : "Weather has not been configured." }
+            Seal { text: "Quick settings"; onClicked: root.route("sidebar-left") }
+        }
+    }
+    Component {
+        id: world
+        Flow {
+            width: root.width
+            spacing: 6
+            Repeater {
+                model: C.workspaces(Wm.workspaces || [], root.output)
+                delegate: Seal {
+                    required property var modelData
+                    required property int index
+                    text: C.label(modelData,index)
+                    marked: modelData.active === true
+                    onClicked: Wm.focusWorkspace(C.key(modelData))
+                }
+            }
+        }
+    }
+}

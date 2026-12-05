@@ -1,0 +1,28 @@
+#:schema ../../schema/item.schema.json
+id = "arcane"
+name = "Arcane"
+version = "0.1.0"
+summary = "An antique tarot deck brought to life as a desktop bar."
+description = "A parchment instrument rail and an animated reading of illustrated Major Arcana cards. Draw a card to reveal live desktop controls, media, system readings, weather and workspaces."
+license = "GPL-3.0-or-later"
+authors = ["aethctl"]
+tags = ["tarot", "antique", "parchment", "bar", "animated"]
+origin = "ryoku-original"
+accent = "#783f43"
+surface = "#e3d4b4"
+preview = "preview.webp"
+listed = false
+
+[shell]
+entry = "qml/components/bar/arcane/Main.qml"
+standaloneBar = true
+componentsOnly = true
+frameHost = "each"
+owns = []
+modules = []
+barInclude = ["qml/components/bar/arcane/art"]
+
+[[provides.settings]]
+id = "arcane-settings"
+name = "Arcane"
+file = "data/settings/arcane-settings.json"
