@@ -11677,6 +11677,636 @@
       "sha": "12955d194b6634b047d2e776c6a0ed6cf231d158",
       "subject": "Enable s2idle deep sleep and USB power management on HP OmniBook Ultra 14 (#21408)",
       "url": "https://github.com/basecamp/omarchy/commit/12955d194b6634b047d2e776c6a0ed6cf231d158"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "a454c84ce6b8f7e960ca76503888d6d504927631",
+      "subject": "Stub omarchy-theme-set-splash in platform-setup-test (#21450)",
+      "url": "https://github.com/basecamp/omarchy/commit/a454c84ce6b8f7e960ca76503888d6d504927631"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "de46768fbcee21d3dbe97088f15242f126a3fa15",
+      "subject": "Harden Greptile review config (#21453)",
+      "url": "https://github.com/basecamp/omarchy/commit/de46768fbcee21d3dbe97088f15242f126a3fa15"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "dcdb27440dd9f86917729a4b453e7144debc59df",
+      "subject": "Migrate existing IPU7 installs to the signed kernel modules (#21357)",
+      "url": "https://github.com/basecamp/omarchy/commit/dcdb27440dd9f86917729a4b453e7144debc59df"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "951a765f644d298b4eaa294eb4750b68764980c5",
+      "subject": "Add o alias for omarchy (#21462)",
+      "url": "https://github.com/basecamp/omarchy/commit/951a765f644d298b4eaa294eb4750b68764980c5"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "9a1ed02c9aaf65b25e0e7ec268739600458f187f",
+      "subject": "Lock GitHub Actions dependencies with actions.lock (#21465)",
+      "url": "https://github.com/basecamp/omarchy/commit/9a1ed02c9aaf65b25e0e7ec268739600458f187f"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "48de021e50e36855fabacb17d66a84b39dc955ca",
+      "subject": "Wait for WirePlumber to persist speaker tuning as default sink (#21392)",
+      "url": "https://github.com/basecamp/omarchy/commit/48de021e50e36855fabacb17d66a84b39dc955ca"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "861c2cf1cafc901d18f5b2bc5358736ec913a17f",
+      "subject": "Add Dependabot config for GitHub Actions with 7-day cooldown (#21467)",
+      "url": "https://github.com/basecamp/omarchy/commit/861c2cf1cafc901d18f5b2bc5358736ec913a17f"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "b4619be0d86675e76629b26179d8c00794e67f9b",
+      "subject": "Add CODEOWNERS for workflow and CI paths (#21468)",
+      "url": "https://github.com/basecamp/omarchy/commit/b4619be0d86675e76629b26179d8c00794e67f9b"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "66392e2e34ef25010491709b512ed9faa649aa7b",
+      "subject": "Ship omarchy-boot-secure by default on x86_64 (#21472)",
+      "url": "https://github.com/basecamp/omarchy/commit/66392e2e34ef25010491709b512ed9faa649aa7b"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b1641276aee9a277741a852c0f401af96169ffa7",
+      "subject": "Install xpadneo prebuilt and signed on linux-omarchy (#21448)",
+      "url": "https://github.com/basecamp/omarchy/commit/b1641276aee9a277741a852c0f401af96169ffa7"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "1bdef8e0501a8cb6d6fa93167b3f76be61bc33fe",
+      "subject": "Enable intel-lpmd on Arrow Lake-H Intel laptops (#21457)",
+      "url": "https://github.com/basecamp/omarchy/commit/1bdef8e0501a8cb6d6fa93167b3f76be61bc33fe"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "eeffd6df51ebec6fe95c72c7f876ed7eb63de039",
+      "subject": "Stub _package_dir_modes_repair in passwordless grant lifecycle test (#21484)",
+      "url": "https://github.com/basecamp/omarchy/commit/eeffd6df51ebec6fe95c72c7f876ed7eb63de039"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "676214259f999387261897e981833b2a465c2065",
+      "subject": "Keep Intel i915 on DRM in kmscon (#21460)",
+      "url": "https://github.com/basecamp/omarchy/commit/676214259f999387261897e981833b2a465c2065"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "28d0d073d1ec12e2c3080222c3677108de0ad225",
+      "subject": "Discover packaged commands in dev-linked omarchy CLI (#21478)",
+      "url": "https://github.com/basecamp/omarchy/commit/28d0d073d1ec12e2c3080222c3677108de0ad225"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e169d6e77e38089b9b770f92148b5904e9fa2381",
+      "subject": "Stream thinking, activity, and network models in Game Vibes Studio (#21489)",
+      "url": "https://github.com/basecamp/omarchy/commit/e169d6e77e38089b9b770f92148b5904e9fa2381"
+    },
+    {
+      "author": "Chris",
+      "sha": "cdded80de5203a62793cb7dfa08aaa6c2b65805a",
+      "subject": "Keep wired Xbox controllers working with xpadneo (#8489)",
+      "url": "https://github.com/basecamp/omarchy/commit/cdded80de5203a62793cb7dfa08aaa6c2b65805a"
+    },
+    {
+      "author": "Tim auf der Landwehr",
+      "sha": "4c13dc3e0709dde5eaf3244b34441f8b3e774d76",
+      "subject": "Don't add controller users to the input group (#12895)",
+      "url": "https://github.com/basecamp/omarchy/commit/4c13dc3e0709dde5eaf3244b34441f8b3e774d76"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "76efc8148cc015824c7d150c23542407cee8c4af",
+      "subject": "Enable battery-only Wi-Fi power save for verified low-latency radios (#21495)",
+      "url": "https://github.com/basecamp/omarchy/commit/76efc8148cc015824c7d150c23542407cee8c4af"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "dfe16c262730173e07173e5a20068534e35476b7",
+      "subject": "Ask pacman whether the kernel is pinned before moving xpadneo off DKMS (#21486)",
+      "url": "https://github.com/basecamp/omarchy/commit/dfe16c262730173e07173e5a20068534e35476b7"
+    },
+    {
+      "author": "Torgny Bjers",
+      "sha": "6d856199265924f9a44b2e4c711ea56d46bba2e5",
+      "subject": "Enable Bluetooth privacy so BLE Xbox controllers keep their pairing (#21258)",
+      "url": "https://github.com/basecamp/omarchy/commit/6d856199265924f9a44b2e4c711ea56d46bba2e5"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "6c4485ae1634cdf1e4f956a2a81f99df38c10454",
+      "subject": "Make Bluetooth Xbox controllers work out of the box on linux-omarchy (#21477)",
+      "url": "https://github.com/basecamp/omarchy/commit/6c4485ae1634cdf1e4f956a2a81f99df38c10454"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "13c9bbf45ead91a1659575a8f8f1549231eca785",
+      "subject": "Run zoxide add and herdr tab rename asynchronously on cd (#21510)",
+      "url": "https://github.com/basecamp/omarchy/commit/13c9bbf45ead91a1659575a8f8f1549231eca785"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "15a2294c645f4726d03354e2a4add8f4f7c5915a",
+      "subject": "Tab-complete theme, font, and icon names (#21511)",
+      "url": "https://github.com/basecamp/omarchy/commit/15a2294c645f4726d03354e2a4add8f4f7c5915a"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "b05efe0395d8f60e8c335b8519b3fa3918736f99",
+      "subject": "Show a tiny status bar in Tiny (#21517)",
+      "url": "https://github.com/basecamp/omarchy/commit/b05efe0395d8f60e8c335b8519b3fa3918736f99"
+    },
+    {
+      "author": "Jaša Šonc",
+      "sha": "48daa9bd84cea85b19757a349646e5d87fa7fa04",
+      "subject": "Recognize the boot splash's processes beside a cgroup v1 hierarchy (#20609)",
+      "url": "https://github.com/basecamp/omarchy/commit/48daa9bd84cea85b19757a349646e5d87fa7fa04"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "7e4aeb1df27c5c55c142d50f37548b6339f398d4",
+      "subject": "Don't start the shell when restarting it in Tiny (#21526)",
+      "url": "https://github.com/basecamp/omarchy/commit/7e4aeb1df27c5c55c142d50f37548b6339f398d4"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "85c690eb623ecea8c8402e57b60a8879015c81a6",
+      "subject": "Show Tiny's background in the theme's colors (#21521)",
+      "url": "https://github.com/basecamp/omarchy/commit/85c690eb623ecea8c8402e57b60a8879015c81a6"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "b230c1667128774c4ead8db4f90b0d5e04d5e627",
+      "subject": "Add omarchy bluetooth start and stop (#21522)",
+      "url": "https://github.com/basecamp/omarchy/commit/b230c1667128774c4ead8db4f90b0d5e04d5e627"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "2d89c7b355accd7819f9ad292b903cf76c420dc8",
+      "subject": "Park audio on sockets and stop Bluetooth and shell units in Tiny (#21523)",
+      "url": "https://github.com/basecamp/omarchy/commit/2d89c7b355accd7819f9ad292b903cf76c420dc8"
+    },
+    {
+      "author": "Oscar Madera",
+      "sha": "cb2febca749b1d5d73f1186b7c44c18696c69893",
+      "subject": "fix(chromium): exclude runtime singleton directories from tmpfiles cleanup (#20811)",
+      "url": "https://github.com/basecamp/omarchy/commit/cb2febca749b1d5d73f1186b7c44c18696c69893"
+    },
+    {
+      "author": "Jaša Šonc",
+      "sha": "a170818a2d08f6141d714e24f5ddfd44ccaad8ba",
+      "subject": "Stop asking for a volume another unlock agent opened (#20638)",
+      "url": "https://github.com/basecamp/omarchy/commit/a170818a2d08f6141d714e24f5ddfd44ccaad8ba"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "82d87a99d18f8862860c5ca1544626cf66cbd807",
+      "subject": "Drop notifications quietly in Tiny instead of failing their caller (#21534)",
+      "url": "https://github.com/basecamp/omarchy/commit/82d87a99d18f8862860c5ca1544626cf66cbd807"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "65affab8454e80d0b148ee9fdcfdffdc63683b96",
+      "subject": "Keep uwsm app-daemon, gvfs/dconf, and drive automount off in Tiny (#21525)",
+      "url": "https://github.com/basecamp/omarchy/commit/65affab8454e80d0b148ee9fdcfdffdc63683b96"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "d5ef00596b7f42bf7c181a5b8b3f69aaf260c2d3",
+      "subject": "Add omarchy drive mount and unmount (#21530)",
+      "url": "https://github.com/basecamp/omarchy/commit/d5ef00596b7f42bf7c181a5b8b3f69aaf260c2d3"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "39809aa71199042ece06dfa439ca83d73c332cda",
+      "subject": "Open apps and run commands in Tiny with a tiny launcher on Super+Space (#21536)",
+      "url": "https://github.com/basecamp/omarchy/commit/39809aa71199042ece06dfa439ca83d73c332cda"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "ee7dfbc1c15f95ccabe7767d0bb13074ddb1a9e5",
+      "subject": "Don't launch a terminal by default in Tiny (#21542)",
+      "url": "https://github.com/basecamp/omarchy/commit/ee7dfbc1c15f95ccabe7767d0bb13074ddb1a9e5"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "c2cbb5f06d446dc9a85449a0bfc2404d7391e1da",
+      "subject": "Rename omarchy system reboot tiny to omarchy system tiny (#21545)",
+      "url": "https://github.com/basecamp/omarchy/commit/c2cbb5f06d446dc9a85449a0bfc2404d7391e1da"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "e52b69d3b3b6991ccdd434e1ef6e6f02ed62bb1a",
+      "subject": "Update translations (#21548)",
+      "url": "https://github.com/basecamp/omarchy/commit/e52b69d3b3b6991ccdd434e1ef6e6f02ed62bb1a"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "cb15b75c4fa5bd18455b0d95198c510543cedc37",
+      "subject": "Add Microsoft Surface Pro 12th Edition hardware setup (#21559)",
+      "url": "https://github.com/basecamp/omarchy/commit/cb15b75c4fa5bd18455b0d95198c510543cedc37"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "577bb369a6edc91f371afb827f02ebbb89863fee",
+      "subject": "Swap stock Mesa/vulkan-asahi to mesa-aurora/vulkan-aurora on linux-aurora 7.3+ updates (#21454)",
+      "url": "https://github.com/basecamp/omarchy/commit/577bb369a6edc91f371afb827f02ebbb89863fee"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "75c3a62bf896e627594651584759400a3e814a6f",
+      "subject": "Migrate legacy Apple Silicon voxtype and share-picker AUR builds to Omarchy packages (#21456)",
+      "url": "https://github.com/basecamp/omarchy/commit/75c3a62bf896e627594651584759400a3e814a6f"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "932f3e138621e4359f39cce245d224e04a3712d0",
+      "subject": "Update translations (#21564)",
+      "url": "https://github.com/basecamp/omarchy/commit/932f3e138621e4359f39cce245d224e04a3712d0"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "30796ff2ab1c1eb20c98287c2f4244e0c07466de",
+      "subject": "Warn during omarchy update when legacy Omarchy Mac repos are configured (#21455)",
+      "url": "https://github.com/basecamp/omarchy/commit/30796ff2ab1c1eb20c98287c2f4244e0c07466de"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c82aef5ea06b0bb53757085c5d377517be7c702b",
+      "subject": "Update translations (#21565)",
+      "url": "https://github.com/basecamp/omarchy/commit/c82aef5ea06b0bb53757085c5d377517be7c702b"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "c7e50702995442e6e9da86185e90d774eaef5972",
+      "subject": "Open a terminal for launcher commands only on output or failure (#21552)",
+      "url": "https://github.com/basecamp/omarchy/commit/c7e50702995442e6e9da86185e90d774eaef5972"
+    },
+    {
+      "author": "Ben",
+      "sha": "6d8bbe64c48b604d5c947c2e0c1a362aaf10fdf6",
+      "subject": "Treat app word prefixes as label prefixes in menu search (#10457)",
+      "url": "https://github.com/basecamp/omarchy/commit/6d8bbe64c48b604d5c947c2e0c1a362aaf10fdf6"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "4f6d4a855f9b77dfe2250885f9cfdc3ee45af8f5",
+      "subject": "Grant local seat access to DRM accelerator devices (Intel NPU) (#21605)",
+      "url": "https://github.com/basecamp/omarchy/commit/4f6d4a855f9b77dfe2250885f9cfdc3ee45af8f5"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "9d08b1bcc840e6c36653bd7b99cf3d2ad8ab0df0",
+      "subject": "Sign out before suspend in Tiny (#21601)",
+      "url": "https://github.com/basecamp/omarchy/commit/9d08b1bcc840e6c36653bd7b99cf3d2ad8ab0df0"
+    },
+    {
+      "author": "Jaša Šonc",
+      "sha": "04b97e984e5d16b8bb238c7d95583a5e1a601c27",
+      "subject": "Complete a command's arguments beside its subcommands, and alias routes (#17714)",
+      "url": "https://github.com/basecamp/omarchy/commit/04b97e984e5d16b8bb238c7d95583a5e1a601c27"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "a81b43d6adb5b36cd769997eff96457e5e6e91fb",
+      "subject": "Keep Bluetooth selection stable and group repeated discovery names (#21603)",
+      "url": "https://github.com/basecamp/omarchy/commit/a81b43d6adb5b36cd769997eff96457e5e6e91fb"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "2dbce6685ce945bc87a90e1a20012c64d1cd7ad4",
+      "subject": "Add system suspend/hibernate, capture color, and fill remaining CLI completion gaps (#21617)",
+      "url": "https://github.com/basecamp/omarchy/commit/2dbce6685ce945bc87a90e1a20012c64d1cd7ad4"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "d756cd8dcf6e9f839e4587483de325792b345ddd",
+      "subject": "Share clipboard history entries over Taildrop (#21602)",
+      "url": "https://github.com/basecamp/omarchy/commit/d756cd8dcf6e9f839e4587483de325792b345ddd"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "a55a4e5db5117986fb9aa479b55e49cf930f2bc8",
+      "subject": "Keep all CPU cores available across sleep/wake on intel-lpmd laptops (#21606)",
+      "url": "https://github.com/basecamp/omarchy/commit/a55a4e5db5117986fb9aa479b55e49cf930f2bc8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "7f322c455b8e33de533f24e99df58cb7fba9dbf1",
+      "subject": "Update translations (#21618)",
+      "url": "https://github.com/basecamp/omarchy/commit/7f322c455b8e33de533f24e99df58cb7fba9dbf1"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "03326da510832d78357f678c7162dcdeccf86ba0",
+      "subject": "Let important menu entries win search ties (#21612)",
+      "url": "https://github.com/basecamp/omarchy/commit/03326da510832d78357f678c7162dcdeccf86ba0"
+    },
+    {
+      "author": "Mikhail Turov",
+      "sha": "a0ccccd532391511ac035d6dc9fff273d43127f5",
+      "subject": "Wire GNOME Keyring into omarchy-login PAM stack (#20542)",
+      "url": "https://github.com/basecamp/omarchy/commit/a0ccccd532391511ac035d6dc9fff273d43127f5"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "037b883be41abcecc018a212297643da2ef8c305",
+      "subject": "Give Snapper cleanup time to finish Limine sync (#21599)",
+      "url": "https://github.com/basecamp/omarchy/commit/037b883be41abcecc018a212297643da2ef8c305"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "8831519fd7d91ecdf7d4984915930c195d63ac33",
+      "subject": "Let Hyprland default to unblurred special workspaces (#21505)",
+      "url": "https://github.com/basecamp/omarchy/commit/8831519fd7d91ecdf7d4984915930c195d63ac33"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "088544af585406f4454e1589341411c6b21b1561",
+      "subject": "Let dock slots receive clicks at the screen edge (#21346)",
+      "url": "https://github.com/basecamp/omarchy/commit/088544af585406f4454e1589341411c6b21b1561"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "2dea86d1dc51befb78164e60cd18289f9a75e29a",
+      "subject": "Fix layout switching for dash-prefixed keyboards (#21384)",
+      "url": "https://github.com/basecamp/omarchy/commit/2dea86d1dc51befb78164e60cd18289f9a75e29a"
+    },
+    {
+      "author": "triton_dm",
+      "sha": "a60bd2719b1880c00accf17fef07a10f7420b66d",
+      "subject": "Ask the hidden browser to quit before its service stops (#20977)",
+      "url": "https://github.com/basecamp/omarchy/commit/a60bd2719b1880c00accf17fef07a10f7420b66d"
+    },
+    {
+      "author": "Cynthia Toporowski",
+      "sha": "62016a139079ea3edb21d690a75f944fca618053",
+      "subject": "Report when the running kernel disables hibernation (#21266)",
+      "url": "https://github.com/basecamp/omarchy/commit/62016a139079ea3edb21d690a75f944fca618053"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "690a5f8806e6cb9140a3b9f666c99418d6462501",
+      "subject": "Skip sof-firmware on legacy Intel HD Audio controllers (#21554)",
+      "url": "https://github.com/basecamp/omarchy/commit/690a5f8806e6cb9140a3b9f666c99418d6462501"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "f16e924a0acdd5f7336802b8de30b5aad06ec328",
+      "subject": "Hide an idle cursor while a game has focus (#21619)",
+      "url": "https://github.com/basecamp/omarchy/commit/f16e924a0acdd5f7336802b8de30b5aad06ec328"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "e1edeec64ca12b0506788dda29ce928660f4f2c7",
+      "subject": "Give RetroArch a Sunset Grid menu that follows the theme (#21620)",
+      "url": "https://github.com/basecamp/omarchy/commit/e1edeec64ca12b0506788dda29ce928660f4f2c7"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "d38eeb767730ae2126f8b712172f1dcc0ee11db7",
+      "subject": "Update translations (#21627)",
+      "url": "https://github.com/basecamp/omarchy/commit/d38eeb767730ae2126f8b712172f1dcc0ee11db7"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "5dbc2cd3e9e132215727f65939c9f449956785c4",
+      "subject": "Sync 90-omarchy-mac.conf test fixture and cover Asahi ALARM hooks (#21576)",
+      "url": "https://github.com/basecamp/omarchy/commit/5dbc2cd3e9e132215727f65939c9f449956785c4"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "60669abc74372a59638076e1c11a7523e2eabaf8",
+      "subject": "Ignore OSC 3008 metadata in omarchy-cmd-run output detection (#21624)",
+      "url": "https://github.com/basecamp/omarchy/commit/60669abc74372a59638076e1c11a7523e2eabaf8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3c69e460be3915af3033fdf017047fea3423122f",
+      "subject": "Update translations (#21628)",
+      "url": "https://github.com/basecamp/omarchy/commit/3c69e460be3915af3033fdf017047fea3423122f"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "fefec46ce9b9d341918d5ac4ec8874de6ae1d1d8",
+      "subject": "Update translations (#21629)",
+      "url": "https://github.com/basecamp/omarchy/commit/fefec46ce9b9d341918d5ac4ec8874de6ae1d1d8"
+    },
+    {
+      "author": "Joep van der Ploeg",
+      "sha": "c212b3c9586a724baef4d2395d6879f4a2472e34",
+      "subject": "Count an Apple Silicon Mac as a Limine machine only once it activated Limine (#20896)",
+      "url": "https://github.com/basecamp/omarchy/commit/c212b3c9586a724baef4d2395d6879f4a2472e34"
+    },
+    {
+      "author": "Marcelo Alcantara",
+      "sha": "7bd5bb5fab2168476bf4a86dc45ee1ceae4cd207",
+      "subject": "Gate Apple-reachable Limine migrations on omarchy-boot-backend (#21575)",
+      "url": "https://github.com/basecamp/omarchy/commit/7bd5bb5fab2168476bf4a86dc45ee1ceae4cd207"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "3a0c6c2b0f9fe6907650aa48f70ed99d92e76089",
+      "subject": "Install AMD's GPU tools by default, so btop shows AMD GPUs (#21622)",
+      "url": "https://github.com/basecamp/omarchy/commit/3a0c6c2b0f9fe6907650aa48f70ed99d92e76089"
+    },
+    {
+      "author": "Yinan Zhou",
+      "sha": "917d859e94ebefe9f7b810bdd9ee0d0d415aeb01",
+      "subject": "Preserve the fallback bar when editing dock pins (#21203)",
+      "url": "https://github.com/basecamp/omarchy/commit/917d859e94ebefe9f7b810bdd9ee0d0d415aeb01"
+    },
+    {
+      "author": "Sanjay",
+      "sha": "9d4db7841d0ebae9a4986bbeacd664140c5d00b7",
+      "subject": "Preserve speaker balance when adjusting output volume (#21172)",
+      "url": "https://github.com/basecamp/omarchy/commit/9d4db7841d0ebae9a4986bbeacd664140c5d00b7"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "2b1eb23c3f14e26e50753d7257861baf1f1bd7a1",
+      "subject": "Add Setup > Security > Secure Boot guided flow (#21479)",
+      "url": "https://github.com/basecamp/omarchy/commit/2b1eb23c3f14e26e50753d7257861baf1f1bd7a1"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "e7e4c3d7edcb770e3aec7418ab5a87ec747f5a5b",
+      "subject": "Update translations (#21643)",
+      "url": "https://github.com/basecamp/omarchy/commit/e7e4c3d7edcb770e3aec7418ab5a87ec747f5a5b"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "5c97558439703cc4a54a8a7c7757f66b2fef1e87",
+      "subject": "Skip vulkan-intel on pre-Gen7 Intel GPUs (#21555)",
+      "url": "https://github.com/basecamp/omarchy/commit/5c97558439703cc4a54a8a7c7757f66b2fef1e87"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "d788fd3ee81551af99f69c9fdf7903422dd6c3e4",
+      "subject": "Carry browser profile locks over a hostname change (#21634)",
+      "url": "https://github.com/basecamp/omarchy/commit/d788fd3ee81551af99f69c9fdf7903422dd6c3e4"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "f536b2c260a06094629eb35941eb890edda849e8",
+      "subject": "Update Secure Boot, Fortnite, and bootloader docs (#21471)",
+      "url": "https://github.com/basecamp/omarchy/commit/f536b2c260a06094629eb35941eb890edda849e8"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "05e0f55672fe9657cb84647db04e19467142a6e9",
+      "subject": "Migrate multi-kernel NVIDIA installs to prebuilt modules (#21394)",
+      "url": "https://github.com/basecamp/omarchy/commit/05e0f55672fe9657cb84647db04e19467142a6e9"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "aad0bdf316e83c23a4060d76d9652cf70a851b96",
+      "subject": "Update translations (#21646)",
+      "url": "https://github.com/basecamp/omarchy/commit/aad0bdf316e83c23a4060d76d9652cf70a851b96"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "df5acf711376433c38ca93331e39f1409bf53943",
+      "subject": "Fold the boot loader switch into Setup > Security > Secure Boot (#21645)",
+      "url": "https://github.com/basecamp/omarchy/commit/df5acf711376433c38ca93331e39f1409bf53943"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "554da1c92e50a89367a37baafa69eb29fe4f4844",
+      "subject": "Update translations (#21651)",
+      "url": "https://github.com/basecamp/omarchy/commit/554da1c92e50a89367a37baafa69eb29fe4f4844"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "5ca317c2c66b61656ea606caf749b10fdf1d2bfa",
+      "subject": "Stop the boot loader switch from looping on reboots (#21663)",
+      "url": "https://github.com/basecamp/omarchy/commit/5ca317c2c66b61656ea606caf749b10fdf1d2bfa"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "8b52200efbf126755fba5319f49b6a378bff4085",
+      "subject": "Update translations (#21666)",
+      "url": "https://github.com/basecamp/omarchy/commit/8b52200efbf126755fba5319f49b6a378bff4085"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "ad3a0a241e26d1ece43e20a163e3c0c37ea06ada",
+      "subject": "Switch the power profile between AC and battery in Tiny (#21664)",
+      "url": "https://github.com/basecamp/omarchy/commit/ad3a0a241e26d1ece43e20a163e3c0c37ea06ada"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "9c08e99ed6bb8b8670d35798a996dada61d92118",
+      "subject": "Bring the manual in line with Omarchy 4.6 (#21695)",
+      "url": "https://github.com/basecamp/omarchy/commit/9c08e99ed6bb8b8670d35798a996dada61d92118"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "1c7bfcc439e880ccad1879388d4dfaa17929e7a4",
+      "subject": "Update translations (#21699)",
+      "url": "https://github.com/basecamp/omarchy/commit/1c7bfcc439e880ccad1879388d4dfaa17929e7a4"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "214239acbd9e4c21f1605ad6d2f09c4408e90b68",
+      "subject": "Add aarch64 UEFI Secure Boot support to omarchy-boot-sync (#21412)",
+      "url": "https://github.com/basecamp/omarchy/commit/214239acbd9e4c21f1605ad6d2f09c4408e90b68"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "851c554427591c96bc6e113f9712c473aaf59e63",
+      "subject": "Update translations (#21704)",
+      "url": "https://github.com/basecamp/omarchy/commit/851c554427591c96bc6e113f9712c473aaf59e63"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "9ea58b85a5f77c8ac2472a32324026b5df0f068c",
+      "subject": "Hold the state lock when reading lazy thumbnail counters in tests (#21711)",
+      "url": "https://github.com/basecamp/omarchy/commit/9ea58b85a5f77c8ac2472a32324026b5df0f068c"
+    },
+    {
+      "author": "Sergio Herreros",
+      "sha": "2898423976d596c49128a8038b9e8131fa60964e",
+      "subject": "Resync the clock when a network connection comes up (#15019)",
+      "url": "https://github.com/basecamp/omarchy/commit/2898423976d596c49128a8038b9e8131fa60964e"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "e4d74ab5fc785fd4cc45b2b0cc7db7336428409c",
+      "subject": "Update translations (#21757)",
+      "url": "https://github.com/basecamp/omarchy/commit/e4d74ab5fc785fd4cc45b2b0cc7db7336428409c"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "b2b38a2b2afe6641240b5baef336bb8d37be023a",
+      "subject": "Let plugin add take a placement (#21783)",
+      "url": "https://github.com/basecamp/omarchy/commit/b2b38a2b2afe6641240b5baef336bb8d37be023a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "45d2137c3a54cfcc798a1a783224bccecd9ac1e3",
+      "subject": "Update translations (#21784)",
+      "url": "https://github.com/basecamp/omarchy/commit/45d2137c3a54cfcc798a1a783224bccecd9ac1e3"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "cdc02fb78dc26711e0fb50d06f219a77d597fa1e",
+      "subject": "Keep locally patched nvidia-open-dkms when lockdown is off (#21751)",
+      "url": "https://github.com/basecamp/omarchy/commit/cdc02fb78dc26711e0fb50d06f219a77d597fa1e"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c0019dd90e87288d03c06e165ed56c061c698fa7",
+      "subject": "Migrate GTK bookmarks into Folio's app-owned bookmarks.json (#21781)",
+      "url": "https://github.com/basecamp/omarchy/commit/c0019dd90e87288d03c06e165ed56c061c698fa7"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "3fe46209e7acc8d9af747a268a7903ce535b3a01",
+      "subject": "Rewrite the manual for readers, fill its gaps, and put installing first (#21698)",
+      "url": "https://github.com/basecamp/omarchy/commit/3fe46209e7acc8d9af747a268a7903ce535b3a01"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "2a8d4812be0ab8525f0b4049ac28eb70c6258a14",
+      "subject": "Wait for the skipped player to play again before showing the media skip OSD (#21832)",
+      "url": "https://github.com/basecamp/omarchy/commit/2a8d4812be0ab8525f0b4049ac28eb70c6258a14"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "e4c0a9536c9b36026910a252c11484223716238c",
+      "subject": "Update translations (#21844)",
+      "url": "https://github.com/basecamp/omarchy/commit/e4c0a9536c9b36026910a252c11484223716238c"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "36b5608db9b8008045a9689d2b54f4bb272733d6",
+      "subject": "Update translations (#21845)",
+      "url": "https://github.com/basecamp/omarchy/commit/36b5608db9b8008045a9689d2b54f4bb272733d6"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "82159a3e3d0dabbdeb89f54c57522517b2bc8cb8",
+      "subject": "Follow the player through quick skips in a row for the media skip OSD (#21837)",
+      "url": "https://github.com/basecamp/omarchy/commit/82159a3e3d0dabbdeb89f54c57522517b2bc8cb8"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "b45887858e53191ad4d5e7e6f7f2595318a6500d",
+      "subject": "Make the Dropbox and Tailscale removal commands executable (#21859)",
+      "url": "https://github.com/basecamp/omarchy/commit/b45887858e53191ad4d5e7e6f7f2595318a6500d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "39224b74bdf535467b6231dd701949877d67758f",
+      "subject": "Update translations (#21863)",
+      "url": "https://github.com/basecamp/omarchy/commit/39224b74bdf535467b6231dd701949877d67758f"
     }
   ]
 }
