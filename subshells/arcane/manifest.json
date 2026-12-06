@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "e1d2b45b28c440cfe74cbc4a20d4c75244029d7fea8c54f96607b2d7eef50d46",
-      "size": 1401,
+      "sha256": "b792b5aeeb8dfc436f9f3ad9422c9efd7768fa2bf73e282d3042805ff805fe01",
+      "size": 1276,
       "source": "item.toml"
     },
     {
@@ -718,7 +718,7 @@
   "id": "arcane",
   "parts": {
     "bar": {
-      "bytes": 11748150,
+      "bytes": 11748025,
       "files": [
         "qml/components/bar/arcane/Bar.qml",
         "qml/components/bar/arcane/CardControls.qml",
@@ -788,7 +788,7 @@
       ]
     },
     "core": {
-      "bytes": 43932,
+      "bytes": 43807,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -797,7 +797,7 @@
       ]
     },
     "desktop": {
-      "bytes": 13871988,
+      "bytes": 13871863,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -887,7 +887,7 @@
       ]
     },
     "desktopWidgets/arcane-widgets": {
-      "bytes": 11689643,
+      "bytes": 11689518,
       "files": [
         "qml/components/bar/arcane/Cards.js",
         "qml/components/bar/arcane/art/back.svg",
@@ -947,7 +947,7 @@
       ]
     },
     "launcher/arcane-grimoire": {
-      "bytes": 54600,
+      "bytes": 54475,
       "files": [
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
@@ -957,7 +957,7 @@
       ]
     },
     "notification/arcane-letters": {
-      "bytes": 87665,
+      "bytes": 87540,
       "files": [
         "qml/components/notification/arcane-letters/Main.qml",
         "qml/shared/ArcanePalette.qml",
@@ -968,13 +968,13 @@
       ]
     },
     "settings/arcane-settings": {
-      "bytes": 45105,
+      "bytes": 44980,
       "files": [
         "data/settings/arcane-settings.json"
       ]
     },
     "wallpaperPicker/arcane-wallpapers": {
-      "bytes": 63073,
+      "bytes": 62948,
       "files": [
         "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
         "qml/shared/ArcanePalette.qml",
@@ -1271,5 +1271,5 @@
     },
     "standaloneBar": true
   },
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
