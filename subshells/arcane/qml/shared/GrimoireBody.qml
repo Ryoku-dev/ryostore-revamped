@@ -4,156 +4,139 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
 
-Rectangle {
+Item {
     id: root
     required property var colors
     property bool preview: false
+    property bool motion: true
     property string query: ""
-    property string chapter: "All"
     property var pinned: []
     property var recent: []
     signal closeRequested()
     signal pinRequested(string id)
     signal launchRequested(var app)
     readonly property var apps: DesktopEntries.applications.values.filter(a => !a.noDisplay)
-    readonly property var chapters: ["All","Pinned","Recent","Internet","Development","Games","Multimedia","Graphics","Office","System"]
-    readonly property var entries: {
-        const q = query.trim().toLowerCase()
-        let rows = apps.filter(a => {
-            const id = String(a.id)
-            const cats = Array.from(a.categories || [])
-            const match = !q || (String(a.name)+" "+String(a.genericName || "")+" "+id).toLowerCase().includes(q)
-            return match && (chapter === "All" || (chapter === "Pinned" ? pinned.includes(id) :
-                chapter === "Recent" ? recent.includes(id) : cats.includes(chapter) || (chapter === "Games" && cats.includes("Game")) || (chapter === "Multimedia" && cats.includes("AudioVideo"))))
-        })
-        return rows.sort((a,b) => chapter === "Recent" ? recent.indexOf(String(a.id))-recent.indexOf(String(b.id)) : String(a.name).localeCompare(String(b.name)))
-    }
+    readonly property string term: query.trim().toLowerCase()
+    readonly property var entries: term === "" ? [] : apps.filter(a =>
+        (String(a.name)+" "+String(a.genericName || "")+" "+String(a.id)).toLowerCase().includes(term)
+    ).sort((a,b) => {
+        const score = app => String(app.name).toLowerCase() === term ? 0 : String(app.name).toLowerCase().startsWith(term) ? 1 : 2
+        return score(a)-score(b) || String(a.name).localeCompare(String(b.name))
+    })
+    readonly property real resultsHeight: term === "" ? 0 : Math.min(Math.max(0,height-72), Math.max(54,Math.min(7,entries.length)*48+12))
     function focusSearch() { search.forceActiveFocus() }
     function launch(app) { if (app && !preview) launchRequested(app) }
     onEntriesChanged: if (list) list.currentIndex = entries.length ? 0 : -1
-    color: colors.paper
-    border.color: colors.rule
-    border.width: 1
-    Rectangle { anchors.fill: parent; anchors.margins: 5; color: "transparent"; border.color: root.colors.rule; opacity: 0.6 }
-    MouseArea { anchors.fill: parent }
-    ColumnLayout {
-        anchors.fill: parent
-        anchors.margins: 20
-        spacing: 10
+
+    Rectangle {
+        x: 4; y: 5; width: parent.width-8; height: 66+results.height
+        color: "#49000000"
+        radius: 4
+    }
+    Rectangle {
+        id: frame
+        width: parent.width
+        height: 66
+        color: root.colors.paper
+        border.color: root.colors.rule
+        border.width: 1
+        Rectangle { anchors.fill: parent; anchors.margins: 4; color: "transparent"; border.color: root.colors.rule; opacity: 0.6 }
+        MouseArea { anchors.fill: parent }
         RowLayout {
-            Layout.fillWidth: true
-            ColumnLayout {
-                spacing: 2
-                Text { text: "A R C A N E   ·   I"; color: root.colors.red; font.family: root.colors.serif; font.pixelSize: 10; font.bold: true }
-                Text { text: "The Grimoire"; color: root.colors.ink; font.family: root.colors.serif; font.pixelSize: 27 }
+            anchors.fill: parent
+            anchors.margins: 12
+            spacing: 12
+            Text {
+                text: "✷"
+                color: root.colors.red
+                font.pixelSize: 25
+                font.family: root.colors.serif
             }
-            Item { Layout.fillWidth: true }
-            Button {
-                text: "×"
-                onClicked: root.closeRequested()
-                contentItem: Text { text: "×"; color: root.colors.ink; font.pixelSize: 20; horizontalAlignment: Text.AlignHCenter }
-                background: Rectangle { color: "transparent"; border.color: root.colors.rule }
-            }
-        }
-        TextField {
-            id: search
-            Layout.fillWidth: true
-            implicitHeight: 43
-            text: root.query
-            placeholderText: "Seek an application…"
-            placeholderTextColor: root.colors.muted
-            color: root.colors.ink
-            font.family: root.colors.serif
-            font.pixelSize: 15
-            selectByMouse: true
-            background: Rectangle { color: root.colors.pale; border.color: root.colors.rule }
-            onTextEdited: root.query = text
-            Keys.onDownPressed: if (list.count) list.currentIndex = Math.min(list.count-1,list.currentIndex+1)
-            Keys.onUpPressed: if (list.count) list.currentIndex = Math.max(0,list.currentIndex-1)
-            Keys.onReturnPressed: root.launch(root.entries[list.currentIndex])
-            Keys.onEscapePressed: root.closeRequested()
-        }
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            ListView {
-                id: chapters
-                Layout.preferredWidth: Math.min(130,root.width*0.25)
-                Layout.fillHeight: true
-                clip: true
-                model: root.chapters
-                spacing: 3
-                delegate: Rectangle {
-                    required property string modelData
-                    width: chapters.width
-                    height: 31
-                    color: root.chapter === modelData ? root.colors.red : "transparent"
-                    Text {
-                        anchors.fill: parent; anchors.leftMargin: 7
-                        verticalAlignment: Text.AlignVCenter
-                        text: modelData
-                        font.family: root.colors.serif
-                        color: root.chapter === modelData ? root.colors.onAccent : root.colors.ink
-                        elide: Text.ElideRight
-                        font.pixelSize: 12
-                    }
-                    TapHandler { onTapped: { root.chapter = modelData; root.focusSearch() } }
-                }
-            }
-            Rectangle { Layout.fillHeight: true; width: 1; color: root.colors.rule }
-            ListView {
-                id: list
+            TextField {
+                id: search
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                model: root.entries
-                clip: true
-                spacing: 2
-                onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex,ListView.Contain)
-                ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
-                delegate: Rectangle {
-                    id: row
-                    required property var modelData
-                    required property int index
-                    width: list.width-10
-                    height: 43
-                    color: list.currentIndex === index ? root.colors.shadow : "transparent"
-                    border.color: list.currentIndex === index ? root.colors.rule : "transparent"
-                    RowLayout {
-                        anchors.fill: parent; anchors.margins: 6
-                        Image {
-                            Layout.preferredWidth: 26; Layout.preferredHeight: 26
-                            source: Quickshell.iconPath(row.modelData.icon || "application-x-executable", true)
-                            fillMode: Image.PreserveAspectFit
-                        }
-                        Text {
-                            Layout.fillWidth: true
-                            text: row.modelData.name
-                            font.family: root.colors.serif
-                            font.pixelSize: 13
-                            elide: Text.ElideRight
-                            color: root.colors.ink
-                        }
-                        Button {
-                            text: root.pinned.includes(String(row.modelData.id)) ? "★" : "☆"
-                            enabled: !root.preview
-                            implicitWidth: 30; implicitHeight: 28
-                            contentItem: Text { text: parent.text; color: root.colors.red; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; font.pixelSize: 16 }
-                            background: Rectangle { color: "transparent" }
-                            onClicked: root.pinRequested(String(row.modelData.id))
-                        }
-                    }
-                    TapHandler { onTapped: { list.currentIndex = row.index; root.launch(row.modelData) } }
-                }
-                Text {
-                    anchors.centerIn: parent
-                    visible: list.count === 0
-                    text: "No entries in this chapter."
-                    color: root.colors.muted
-                    font.family: root.colors.serif
-                }
+                text: root.query
+                placeholderText: "Seek an application…"
+                placeholderTextColor: root.colors.muted
+                color: root.colors.ink
+                font.family: root.colors.serif
+                font.pixelSize: 20
+                selectByMouse: true
+                leftPadding: 4
+                background: Item {}
+                onTextEdited: root.query = text
+                Keys.onDownPressed: if (list.count) list.currentIndex = Math.min(list.count-1,list.currentIndex+1)
+                Keys.onUpPressed: if (list.count) list.currentIndex = Math.max(0,list.currentIndex-1)
+                Keys.onReturnPressed: root.launch(root.entries[list.currentIndex])
+                Keys.onEscapePressed: root.closeRequested()
+            }
+            Text {
+                text: "ESC"
+                font.family: root.colors.serif
+                font.pixelSize: 10
+                color: root.colors.muted
+                TapHandler { onTapped: root.closeRequested() }
             }
         }
-        Rectangle { Layout.fillWidth: true; height: 1; color: root.colors.rule }
-        Text { Layout.fillWidth: true; text: root.entries.length + " entries   ·   ↑ ↓ select   ·   Enter opens"; color: root.colors.muted; font.family: root.colors.serif; font.pixelSize: 11 }
+    }
+    Rectangle {
+        id: results
+        y: frame.height-1
+        width: parent.width
+        height: root.resultsHeight
+        visible: height > 0
+        clip: true
+        color: root.colors.paper
+        border.color: root.colors.rule
+        Behavior on height { enabled: root.motion; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+        MouseArea { anchors.fill: parent }
+        ListView {
+            id: list
+            anchors.fill: parent
+            anchors.margins: 6
+            model: root.entries
+            clip: true
+            spacing: 1
+            onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex,ListView.Contain)
+            ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
+            delegate: Rectangle {
+                id: row
+                required property var modelData
+                required property int index
+                width: list.width-9
+                height: 47
+                color: list.currentIndex === index || hover.hovered ? root.colors.shadow : "transparent"
+                border.color: list.currentIndex === index ? root.colors.rule : "transparent"
+                Behavior on color { enabled: root.motion; ColorAnimation { duration: 140 } }
+                RowLayout {
+                    anchors.fill: parent; anchors.margins: 8
+                    spacing: 12
+                    Image {
+                        Layout.preferredWidth: 29; Layout.preferredHeight: 29
+                        source: Quickshell.iconPath(row.modelData.icon || "application-x-executable", true)
+                        fillMode: Image.PreserveAspectFit
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: row.modelData.name
+                        font.family: root.colors.serif
+                        font.pixelSize: 15
+                        elide: Text.ElideRight
+                        color: root.colors.ink
+                    }
+                    Text { visible: list.currentIndex === row.index; text: "↵"; color: root.colors.muted; font.pixelSize: 15 }
+                }
+                HoverHandler { id: hover }
+                TapHandler { onTapped: { list.currentIndex = row.index; root.launch(row.modelData) } }
+            }
+            Text {
+                anchors.centerIn: parent
+                visible: list.count === 0 && root.term !== ""
+                text: "No matching applications"
+                color: root.colors.muted
+                font.family: root.colors.serif
+            }
+        }
     }
 }

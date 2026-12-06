@@ -4,13 +4,19 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import "Cards.js" as C
 
-Paper {
+Item {
     id: root
+    required property var colors
     required property string output
     property bool motion: true
     property bool active: true
     property bool preview: false
     property int index: 0
+    property real reveal: 0
+    readonly property bool browsing: mode === "deck"
+    onVisibleChanged: if (visible) { reveal = 0; reveal = 1 }
+    Component.onCompleted: reveal = 1
+    Behavior on reveal { enabled: root.motion; NumberAnimation { duration: 520; easing.type: Easing.OutCubic } }
     property string mode: "deck"
     readonly property string selection: C.cards[index].id
     readonly property var chosen: C.cards[index]
@@ -49,37 +55,28 @@ Paper {
         Keys.onReturnPressed: if (root.mode === "deck") root.activate()
         Keys.onSpacePressed: if (root.mode === "deck") root.activate()
         Component.onCompleted: forceActiveFocus()
-        MouseArea { anchors.fill: parent }
+        Paper {
+            anchors.centerIn: parent
+            width: Math.min(parent.width, 410)
+            height: Math.min(parent.height, 390)
+            colors: root.colors
+            visible: !root.browsing
+            MouseArea { anchors.fill: parent }
+        }
         ColumnLayout {
-            anchors.fill: parent
-            anchors.margins: 16
-            spacing: 8
-            RowLayout {
-                Layout.fillWidth: true
-                Text {
-                    text: root.mode === "task" ? "THE INSTRUMENT" : "THE DECK"
-                    font.family: root.colors.serif
-                    font.pixelSize: 11
-                    font.letterSpacing: 2
-                    color: root.colors.muted
-                }
-                Item { Layout.fillWidth: true }
-                InkButton {
-                    colors: root.colors
-                    text: root.colors.night ? "☉" : "☾"
-                    Accessible.name: root.colors.night ? "Light mode" : "Dark mode"
-                    onClicked: root.themeRequested()
-                }
-                InkButton { colors: root.colors; text: "×"; Accessible.name: "Close"; onClicked: root.closeRequested() }
-            }
-            Rectangle { Layout.fillWidth: true; height: 1; color: root.colors.rule }
+            anchors.centerIn: parent
+            width: Math.max(0,Math.min(parent.width-32,root.browsing ? 850 : 378))
+            height: Math.max(0,Math.min(parent.height-32,root.browsing ? 650 : 358))
+            spacing: 12
+            opacity: root.reveal
+            Rectangle { visible: !root.browsing; Layout.fillWidth: true; height: 1; color: root.colors.rule }
             Item {
                 id: pile
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.minimumHeight: 0
-                visible: root.mode === "deck"
-                readonly property real cardH: Math.max(24, Math.min(height-12, 280, (width-80)*1.58))
+                visible: root.browsing
+                readonly property real cardH: Math.max(24, Math.min(height-28, 480, width*0.75))
                 readonly property real cardW: cardH/1.59
                 WheelHandler {
                     id: wheel
@@ -106,16 +103,17 @@ Paper {
                         visible: Math.abs(offset) <= 2
                         width: pile.cardW
                         height: pile.cardH
-                        x: (pile.width-width)/2 + offset*Math.min(32,pile.width*0.075)
-                        y: (pile.height-height)/2 + Math.abs(offset)*3
-                        rotation: offset*8
-                        scale: offset === 0 ? 1 : 0.91-Math.abs(offset)*0.035
-                        opacity: offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.85 : 0.55
+                        x: (pile.width-width)/2 + offset*Math.min(105,pile.width*0.13)*root.reveal
+                        y: (pile.height-height)/2 + Math.abs(offset)*24 + (1-root.reveal)*80 - (offset === 0 && hover.hovered ? 10 : 0)
+                        rotation: offset*12*root.reveal
+                        scale: (offset === 0 ? (hover.hovered ? 1.025 : 1) : 0.90-Math.abs(offset)*0.055)*(0.82+0.18*root.reveal)
+                        opacity: offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.96 : 0.78
                         z: 10-Math.abs(offset)
-                        Behavior on x { enabled: root.motion; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-                        Behavior on rotation { enabled: root.motion; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-                        Behavior on scale { enabled: root.motion; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
-                        Behavior on opacity { enabled: root.motion; NumberAnimation { duration: 180 } }
+                        Behavior on x { enabled: root.motion; NumberAnimation { duration: 480; easing.type: Easing.OutBack } }
+                        Behavior on y { enabled: root.motion; NumberAnimation { duration: 480; easing.type: Easing.OutCubic } }
+                        Behavior on rotation { enabled: root.motion; NumberAnimation { duration: 480; easing.type: Easing.OutBack } }
+                        Behavior on scale { enabled: root.motion; NumberAnimation { duration: 480; easing.type: Easing.OutBack } }
+                        Behavior on opacity { enabled: root.motion; NumberAnimation { duration: 300 } }
                         TarotFace {
                             id: face
                             anchors.fill: parent
@@ -136,8 +134,10 @@ Paper {
                 text: root.chosen.name
                 horizontalAlignment: Text.AlignHCenter
                 font.family: root.colors.serif
-                font.pixelSize: 21
-                color: root.colors.ink
+                font.pixelSize: root.browsing ? 30 : 21
+                color: root.browsing ? "#f3e5c5" : root.colors.ink
+                style: root.browsing ? Text.Outline : Text.Normal
+                styleColor: "#aa171310"
                 elide: Text.ElideRight
             }
             Text {
@@ -146,7 +146,9 @@ Paper {
                 horizontalAlignment: Text.AlignHCenter
                 font.family: root.colors.serif
                 font.pixelSize: 11
-                color: root.colors.muted
+                color: root.browsing ? "#dfcbaa" : root.colors.muted
+                style: root.browsing ? Text.Outline : Text.Normal
+                styleColor: "#aa171310"
             }
             Loader {
                 id: details
@@ -165,8 +167,11 @@ Paper {
                 }
             }
             RowLayout {
-                Layout.fillWidth: true
-                spacing: 6
+                Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: false
+                Layout.preferredWidth: Math.min(340,parent.width)
+                Layout.maximumWidth: Math.min(340,parent.width)
+                spacing: 12
                 InkButton { visible: root.mode === "deck"; colors: root.colors; text: "‹"; Accessible.name: "Previous card"; onClicked: root.cycle(-1) }
                 InkButton {
                     Layout.fillWidth: true
@@ -177,14 +182,27 @@ Paper {
                 }
                 InkButton { visible: root.mode === "deck"; colors: root.colors; text: "›"; Accessible.name: "Next card"; onClicked: root.cycle(1) }
             }
-            Text {
-                Layout.fillWidth: true
-                visible: root.mode === "deck"
-                text: (root.index+1) + " / " + C.cards.length + "   ·   Scroll or use arrow keys"
-                horizontalAlignment: Text.AlignHCenter
-                font.family: root.colors.serif
-                font.pixelSize: 10
-                color: root.colors.muted
+            RowLayout {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: false
+                spacing: 14
+                InkButton {
+                    colors: root.colors
+                    text: root.colors.night ? "☉" : "☾"
+                    Accessible.name: root.colors.night ? "Light mode" : "Dark mode"
+                    onClicked: root.themeRequested()
+                }
+                Text {
+                    visible: root.browsing
+                    text: (root.index+1) + " / " + C.cards.length + "   ·   Scroll or use arrow keys"
+                    horizontalAlignment: Text.AlignHCenter
+                    font.family: root.colors.serif
+                    font.pixelSize: 10
+                    color: "#dfcbaa"
+                    style: Text.Outline
+                    styleColor: "#aa171310"
+                }
+                InkButton { colors: root.colors; text: "×"; Accessible.name: "Close"; onClicked: root.closeRequested() }
             }
         }
     }

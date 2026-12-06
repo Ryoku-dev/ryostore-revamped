@@ -22,7 +22,7 @@ ShellRoot {
         Timer {
             property int i: 0
             property int failures: 0
-            property var sizes: [[360,470],[340,400],[300,300]]
+            property var sizes: [[920,720],[600,470],[340,400]]
             interval: 350
             running: deck.visible
             repeat: true

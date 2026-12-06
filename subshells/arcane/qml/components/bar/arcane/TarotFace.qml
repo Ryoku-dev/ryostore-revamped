@@ -10,12 +10,17 @@ Item {
     readonly property bool faceReady: front.status === Image.Ready
     property bool hovered: false
     property bool motion: true
-    Rectangle {
-        anchors.fill: parent
-        anchors.topMargin: 4
-        anchors.leftMargin: 3
-        color: "#27000000"
-        radius: 3
+    Repeater {
+        model: 7
+        delegate: Rectangle {
+            required property int index
+            x: -4-index*2
+            y: 8+index*2
+            width: root.width+index*4
+            height: root.height+index*3
+            color: "#13000000"
+            radius: 6+index*3
+        }
     }
     Rectangle {
         anchors.fill: parent

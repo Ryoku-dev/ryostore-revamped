@@ -43,6 +43,7 @@ Item {
         anchors.fill: parent
         colors: palette
         preview: root.preview
+        motion: settings.motion && !R.Perf.reduceMotion
         pinned: history.grimoirePins
         recent: history.grimoireRecent
         onCloseRequested: root.closeRequested()

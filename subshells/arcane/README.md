@@ -1,13 +1,13 @@
 # Arcane
 
-An antique desktop bar with a compact interactive tarot deck and an illuminated
+An antique desktop bar with a floating interactive tarot deck and an illuminated
 manuscript application launcher. Reliquary uses warm parchment; Nocturne uses
 charcoal, ivory and muted rose. Click the sun or moon in the deck to switch
 themes, or change the setting in Hub.
 
 ## The Deck
 
-Click Arcane to open a stack of cards. Use the mouse wheel, arrow buttons or
+Click Arcane to open a floating stack of cards in the centre of the screen. Use the mouse wheel, arrow buttons or
 keyboard arrows to browse. Click the front card or press Enter to draw it.
 Escape returns to the deck or closes it. Each card opens a focused instrument.
 
@@ -23,8 +23,8 @@ Escape returns to the deck or closes it. Each card opens a focused instrument.
 | The Sun | Date, time and weather |
 | The Chariot | Workspaces on the current output |
 
-The Grimoire searches desktop entries, filters them by chapter, and tracks
-local pinned and recently launched applications. It is also an independent
+The Grimoire opens as a framed search field and reveals matching desktop
+entries beneath it as the user types. It is also an independent
 launcher contribution. Arcane's bar does not replace the user's other desktop
 surfaces. Existing Ryoku shortcuts and recovery routes are preserved.
 

@@ -25,12 +25,13 @@ Item {
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.namespace: "ryoku-arcane-grimoire"
             WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-            Rectangle { anchors.fill: parent; color: "#72130f0b" }
+
             MouseArea { anchors.fill: parent; onClicked: root.hide() }
             Loader {
-                anchors.centerIn: parent
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: Math.max(16,parent.height*0.19)
                 width: Math.min(620,parent.width-24)
-                height: Math.min(530,parent.height-24)
+                height: Math.max(0,Math.min(430,parent.height-y-16))
                 active: window.visible
                 sourceComponent: S.GrimoireController { onCloseRequested: root.hide() }
             }

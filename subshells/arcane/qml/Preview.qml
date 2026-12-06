@@ -7,8 +7,8 @@ ShellRoot {
     FloatingWindow {
         id: win
         title: "Arcane · Nocturne"
-        implicitWidth: 1160
-        implicitHeight: 780
+        implicitWidth: 1280
+        implicitHeight: 800
         color: "#302e26"
         S.ArcanePalette { id: scheme; night: true }
         Item {
@@ -42,22 +42,22 @@ ShellRoot {
             }
             A.Reading {
                 id: deck
-                x: 12; y: 68; width: Math.min(parent.width-24,360); height: Math.max(0,Math.min(470,parent.height-y-16))
+                anchors.centerIn: parent; width: Math.min(parent.width-24,920); height: Math.min(parent.height-65,650)
                 colors: scheme
                 output: bar.output
                 preview: true
                 active: visible
                 onCloseRequested: visible = false
                 onThemeRequested: scheme.night = !scheme.night
-                onGrimoireRequested: { grimoire.visible = true; grimoire.focusSearch() }
+                onGrimoireRequested: { visible = false; grimoire.visible = true; grimoire.focusSearch() }
             }
             S.GrimoireController {
                 id: grimoire
-                x: Math.min(390,parent.width-width-12); y: 68; width: Math.min(parent.width-24,620); height: Math.min(530,parent.height-y-16)
-                visible: true
+                anchors.horizontalCenter: parent.horizontalCenter; y: parent.height*0.19; width: Math.min(parent.width-24,620); height: Math.min(430,parent.height-y-16)
+                visible: false
                 preview: true
                 night: scheme.night
-                onCloseRequested: visible = false
+                onCloseRequested: { visible = false; deck.visible = true }
             }
             Timer {
                 interval: 1400; running: true

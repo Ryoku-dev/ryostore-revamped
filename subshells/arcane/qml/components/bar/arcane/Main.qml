@@ -88,15 +88,15 @@ Item {
             anchors.fill: parent
             focus: root.opened
             Keys.onEscapePressed: root.close()
-            Rectangle { anchors.fill: parent; color: "#6b17150f" }
+
             MouseArea { anchors.fill: parent; onClicked: root.close() }
             Loader {
                 id: reading
                 active: root.opened
-                x: 12
-                y: Math.min(72, parent.height*0.08)
-                width: Math.max(0, Math.min(root.grimoireOpen ? 620 : 360,parent.width-24))
-                height: Math.max(0,Math.min(root.grimoireOpen ? 530 : 470,parent.height-y-12))
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: root.grimoireOpen ? Math.max(16,parent.height*0.19) : (parent.height-height)/2
+                width: Math.max(0,Math.min(root.grimoireOpen ? 620 : 920,parent.width-24))
+                height: Math.max(0,Math.min(root.grimoireOpen ? 430 : 720,parent.height-(root.grimoireOpen ? parent.height*0.19+24 : 24)))
                 sourceComponent: root.grimoireOpen ? book : deck
                 Component {
                     id: deck
