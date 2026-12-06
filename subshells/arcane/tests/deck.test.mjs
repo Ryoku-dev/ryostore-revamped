@@ -15,6 +15,8 @@ test("all nine arcana have distinct IDs and matching artwork", () => {
     for (const card of ctx.cards) {
         assert.ok(fs.existsSync(path.join(root, "art", card.id + ".svg")));
         assert.ok(fs.existsSync(path.join(root, "art", card.id + ".png")));
+        assert.ok(fs.existsSync(path.join(root, "art", card.id + "-night.png")));
+        assert.ok(fs.existsSync(path.join(root, "art", "sigil-" + card.id + ".svg")));
         assert.ok(card.name && card.role && card.number);
     }
 });
@@ -55,4 +57,22 @@ test("spread layout centers music and clock together without changing order", ()
     const parts = ctx.splitModules(ids);
     assert.equal(Array.from(parts.middle).join(","),"media,clock");
     assert.equal([...parts.left,...parts.middle,...parts.right].join(","),ids.join(","));
+});
+
+test("explicit placement is independent of module ordering", () => {
+    const order = ["audio","clock","media","arcane","settings"];
+    let positions = ctx.positionModule({},"audio","center");
+    positions = ctx.positionModule(positions,"clock","left");
+    const groups = ctx.groupModules(order,positions);
+    assert.equal(Array.from(groups.left).join(","),"clock,arcane");
+    assert.equal(Array.from(groups.middle).join(","),"audio,media");
+    assert.equal(Array.from(groups.right).join(","),"settings");
+    assert.equal(ctx.modulePosition("media",{media:"invalid"}),"center");
+});
+
+test("native widget roster uses unique Arcane prefixes", () => {
+    const roster = JSON.parse(fs.readFileSync(path.resolve(root,"../../desktopWidgets/arcane-widgets/roster.json"),"utf8"));
+    assert.equal(roster.length,3);
+    assert.equal(new Set(roster.map(x=>x.prefix)).size,3);
+    assert.ok(roster.every(x=>x.prefix.startsWith("arcane") && x.style==="original"));
 });

@@ -58,3 +58,14 @@ The bar includes compact settings and a wallpaper gallery. The gallery reads Ryo
 Bar preferences support framed or pill styling, spread or fit arrangement, left/centre/right fit alignment and independent module order and visibility. The deck has a settings shortcut. The wallpaper picker is independently selectable and integrates the usual Ryogami wallpaper shortcut.
 
 Settings has separate scrollable Appearance and Modules views, with persistent deck depth, style, alignment, visibility and ordering. The wallpaper gallery uses the target monitor aspect ratio, a full-size preview and a two-column landscape thumbnail list.
+
+Nocturne switches the tarot illustrations as well as the interface palette.
+Each reversed card has an original engraved sigil. Module positions are saved
+independently of their order and applied in Spread mode; Fit groups the enabled
+modules at the chosen screen alignment. At least one access route to settings
+is retained if both the Arcane and Settings modules are hidden.
+
+Arcane Instruments is a separately installable desktop widget contribution:
+Astrarium (analogue clock), Muse (media controls), and Wheel (CPU and memory
+dials). Widgets use Ryoku's existing placement, scale and editor infrastructure.
+They are not enabled automatically.

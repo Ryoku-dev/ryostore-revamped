@@ -26,15 +26,15 @@ Item {
         anchors.fill: parent
         anchors.bottomMargin: 4
         anchors.rightMargin: 3
-        color: "#eadbb9"
+        color: root.colors.night ? "#28251e" : "#eadbb9"
         radius: 3
-        border.color: root.selected ? "#783f43" : "#94764b"
+        border.color: root.selected ? root.colors.red : root.colors.rule
         border.width: root.selected ? 2 : 1
         Image {
             id: front
             anchors.fill: parent
             anchors.margins: 4
-            source: Qt.resolvedUrl("art/" + root.artId + ".png")
+            source: Qt.resolvedUrl("art/" + root.artId + (root.colors.night ? "-night.png" : ".png"))
             visible: !root.faceDown && status === Image.Ready
             fillMode: Image.PreserveAspectFit
             sourceSize.width: 330
@@ -51,8 +51,8 @@ Item {
         }
         Rectangle {
             anchors.fill: parent
-            color: "#fff1cd"
-            opacity: root.hovered ? 0.13 : 0
+            color: root.colors.night ? "#c2a26a" : "#fff1cd"
+            opacity: root.hovered ? (root.colors.night ? 0.07 : 0.13) : 0
             Behavior on opacity { enabled: root.motion; NumberAnimation { duration: 180 } }
         }
     }

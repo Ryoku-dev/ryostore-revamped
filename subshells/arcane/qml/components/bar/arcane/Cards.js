@@ -67,3 +67,19 @@ function splitModules(ids) {
     if (first < 0) first = last = Math.floor(ids.length/2)
     return {left:ids.slice(0,first),middle:ids.slice(first,last+1),right:ids.slice(last+1)}
 }
+
+var defaultPositions = {arcane:"left",workspaces:"left",media:"center",clock:"center",weather:"right",network:"right",audio:"right",notifications:"right",battery:"right",wallpapers:"right",settings:"right"}
+function modulePosition(id, positions) {
+    var value = positions && positions[id]
+    return ["left","center","right"].includes(value) ? value : defaultPositions[id] || "right"
+}
+function positionModule(positions,id,position) {
+    var result = Object.assign({},positions || {})
+    if (moduleIds.includes(id) && ["left","center","right"].includes(position)) result[id]=position
+    return result
+}
+function groupModules(ids,positions) {
+    return {left:ids.filter(id=>modulePosition(id,positions)==="left"),
+        middle:ids.filter(id=>modulePosition(id,positions)==="center"),
+        right:ids.filter(id=>modulePosition(id,positions)==="right")}
+}

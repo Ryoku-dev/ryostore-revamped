@@ -9,7 +9,7 @@ ShellRoot {
         implicitWidth: 1100
         implicitHeight: 650
         title: "Arcane layout validation"
-        S.ArcanePalette { id: scheme }
+        S.ArcanePalette { id: scheme; night: true }
         A.Reading {
             id: deck
             colors: scheme

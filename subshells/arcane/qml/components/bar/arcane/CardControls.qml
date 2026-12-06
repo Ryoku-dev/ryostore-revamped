@@ -105,9 +105,9 @@ Item {
         id: hermit
         ColumnLayout {
             spacing: 15
-            Seal { Layout.fillWidth: true; implicitHeight: 44; text: "Do not disturb"; marked: R.Flags.dnd; onClicked: R.Toggles.toggleDnd() }
-            Seal { Layout.fillWidth: true; implicitHeight: 44; text: "Keep awake"; marked: R.Flags.keepAwake; onClicked: R.Toggles.toggleCaffeine() }
-            Seal { Layout.fillWidth: true; implicitHeight: 44; text: "Night light"; marked: R.Toggles.nightOn; onClicked: R.Toggles.toggleNight() }
+            Seal { Layout.fillWidth: true; implicitHeight: 44; ornamental: true; text: "Do not disturb"; marked: R.Flags.dnd; onClicked: R.Toggles.toggleDnd() }
+            Seal { Layout.fillWidth: true; implicitHeight: 44; ornamental: true; text: "Keep awake"; marked: R.Flags.keepAwake; onClicked: R.Toggles.toggleCaffeine() }
+            Seal { Layout.fillWidth: true; implicitHeight: 44; ornamental: true; text: "Night light"; marked: R.Toggles.nightOn; onClicked: R.Toggles.toggleNight() }
         }
     }
     Component {
@@ -124,7 +124,9 @@ Item {
     Component {
         id: temperance
         ColumnLayout {
-            Line { text: root.audio ? (root.audio.muted ? "Muted" : Math.round(root.audio.volume*100)+"% volume") : "No output available" }
+            spacing: 14
+            Line { text: root.audio ? (root.audio.muted ? "Muted" : Math.round(root.audio.volume*100)+"%") : "No output"; font.pixelSize: 35; horizontalAlignment: Text.AlignHCenter }
+            Line { text: "OUTPUT VOLUME"; color: root.colors.muted; font.pixelSize: 10; horizontalAlignment: Text.AlignHCenter }
             Slider {
                 id: volume
                 Layout.fillWidth: true
@@ -155,19 +157,17 @@ Item {
                     border.color: root.colors.red
                 }
             }
-            Seal { text: root.audio && root.audio.muted ? "Unmute" : "Mute"; enabled: !!root.audio && !root.preview; onClicked: root.audio.muted = !root.audio.muted }
+            Seal { Layout.fillWidth: true; ornamental: true; text: root.audio && root.audio.muted ? "Unmute" : "Mute"; enabled: !!root.audio && !root.preview; onClicked: root.audio.muted = !root.audio.muted }
         }
     }
     Component {
         id: star
         ColumnLayout {
-            Line { text: R.Network.connection.online ? "Connected  ·  "+(R.Network.activeSsid || R.Network.kind) : "No active connection" }
-            Flow {
-                Layout.fillWidth: true; spacing: 6
-                Seal { text: "Wi-Fi"; marked: R.Toggles.wifiOn; onClicked: R.Toggles.toggleWifi() }
-                Seal { text: "Bluetooth"; marked: R.Toggles.btOn; onClicked: R.Toggles.toggleBt() }
-                Seal { text: "Connections"; onClicked: root.route("sidebar-left") }
-            }
+            spacing: 12
+            Line { text: R.Network.connection.online ? (R.Network.activeSsid || R.Network.kind) : "Offline"; font.pixelSize: 17; horizontalAlignment: Text.AlignHCenter }
+            Seal { Layout.fillWidth: true; ornamental: true; text: "Wi-Fi"; marked: R.Toggles.wifiOn; onClicked: R.Toggles.toggleWifi() }
+            Seal { Layout.fillWidth: true; ornamental: true; text: "Bluetooth"; marked: R.Toggles.btOn; onClicked: R.Toggles.toggleBt() }
+            Seal { Layout.fillWidth: true; ornamental: true; text: "Connections"; onClicked: root.route("sidebar-left") }
         }
     }
     Component {
@@ -176,14 +176,14 @@ Item {
             spacing: 12
             Image {
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: Math.min(210,root.width-24,Math.max(64,root.height*0.44))
+                Layout.preferredWidth: Math.min(210,root.width-24,Math.max(48,root.height*0.39))
                 Layout.preferredHeight: Layout.preferredWidth
                 source: R.Music.coverFor(R.Media.player)
                 visible: R.Media.present && source.toString() !== ""
                 fillMode: Image.PreserveAspectFit
                 asynchronous: true
             }
-            Line { text: R.Media.present ? R.Music.title : "No music playing"; font.pixelSize: 19; horizontalAlignment: Text.AlignHCenter }
+            Line { text: R.Media.present ? R.Music.title : "No music playing"; font.pixelSize: 17; horizontalAlignment: Text.AlignHCenter }
             Line { visible: R.Media.present; text: R.Music.artist; color: root.colors.muted; horizontalAlignment: Text.AlignHCenter }
             Meter { visible: R.Media.present; Layout.fillWidth: true; colors: root.colors; value: R.Music.duration > 0 ? R.Music.position/R.Music.duration : 0 }
             RowLayout {
@@ -197,7 +197,9 @@ Item {
     Component {
         id: sun
         ColumnLayout {
-            Line { text: Qt.formatDate(time.date,"dddd, d MMMM yyyy") + "  ·  " + Qt.formatTime(time.date,"hh:mm") }
+            spacing: 12
+            Line { text: Qt.formatTime(time.date,"hh:mm"); font.pixelSize: 40; horizontalAlignment: Text.AlignHCenter }
+            Line { text: Qt.formatDate(time.date,"dddd, d MMMM"); horizontalAlignment: Text.AlignHCenter; font.pixelSize: 15 }
             Line { text: R.Weather.available ? R.Weather.city+"  ·  "+R.Weather.temp+"  ·  "+R.Weather.condition : "Weather has not been configured." }
             Seal { text: "Quick settings"; onClicked: root.route("sidebar-left") }
         }

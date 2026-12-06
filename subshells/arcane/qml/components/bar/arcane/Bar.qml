@@ -19,6 +19,7 @@ Item {
     property string fitAlignment: "center"
     property var moduleOrder: C.moduleIds
     property var hiddenModules: []
+    property var modulePositions: ({})
     signal draw(string card)
     signal settingsRequested()
     signal wallpapersRequested()
@@ -29,14 +30,15 @@ Item {
             && (id !== "media" || (showMedia && R.Media.present))
             && (id !== "weather" || (showWeather && R.Weather.available))
             && (id !== "battery" || R.Battery.present))
-        return items.length ? items : ["settings"]
+        return items.includes("arcane") || items.includes("settings") ? items : items.concat("settings")
     }
-    readonly property var groups: C.splitModules(modules)
+    readonly property var groups: C.groupModules(modules,modulePositions)
     readonly property bool fitted: barLayout === "fit"
     readonly property bool pills: barStyle === "pills"
     readonly property real fitX: fit.x
     readonly property real fitWidth: fit.width
     readonly property real centreX: middle.x+middle.width/2
+    readonly property var placedGroups: groups
     SystemClock { id: clock; precision: SystemClock.Minutes }
     implicitHeight: 48
 
@@ -157,7 +159,7 @@ Item {
         id: middle
         visible: !root.fitted
         ids: visible ? root.groups.middle : []
-        width: Math.max(0,Math.min(implicitWidth,root.width-32))
+        width: Math.max(0,Math.min(implicitWidth,root.width-32-2*Math.max(root.groups.left.length ? Math.min(120,root.width*0.15) : 0,root.groups.right.length ? Math.min(120,root.width*0.15) : 0)))
         anchors.centerIn: parent
         alignment: "center"
     }

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "astrarium",
+    "prefix": "arcaneAstrarium",
+    "label": "Arcane Astrarium",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "schedule"
+  },
+  {
+    "id": "muse",
+    "prefix": "arcaneMuse",
+    "label": "Arcane Muse",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "music_note"
+  },
+  {
+    "id": "wheel",
+    "prefix": "arcaneWheel",
+    "label": "Arcane Wheel",
+    "kind": "canvas",
+    "sizes": [
+      "default"
+    ],
+    "style": "original",
+    "icon": "memory"
+  }
+]

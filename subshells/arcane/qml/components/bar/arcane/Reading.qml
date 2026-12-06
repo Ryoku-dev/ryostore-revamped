@@ -156,15 +156,19 @@ Item {
                                     radius: 5+index*3
                                 }
                             }
-                            Paper {
+                            ReverseFrame {
                                 anchors.fill: parent
+                                card: slot.modelData
                                 anchors.rightMargin: 3
                                 anchors.bottomMargin: 4
                                 colors: root.colors
                                 MouseArea { anchors.fill: parent }
                                 ColumnLayout {
                                     anchors.fill: parent
-                                    anchors.margins: Math.min(19,parent.width*0.07)
+                                    anchors.leftMargin: Math.min(22,parent.width*0.09)
+                                    anchors.rightMargin: Math.min(22,parent.width*0.09)
+                                    anchors.topMargin: Math.min(116,parent.height*0.27)
+                                    anchors.bottomMargin: Math.min(46,parent.height*0.11)
                                     spacing: 10
                                     Loader {
                                         id: details

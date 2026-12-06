@@ -30,10 +30,12 @@ Item {
             set("hiddenModules",hidden.includes(id) ? hidden.filter(x=>x!==id) : hidden.concat(id))
         }
     }
+    function place(id,position) { set("modulePositions",C.positionModule(prefs.modulePositions,id,position)) }
     function move(index,delta) { set("moduleOrder",C.moveModule(order,index,delta)) }
     function resetModules() {
         prefs.moduleOrder=C.moduleIds.slice()
         prefs.hiddenModules=[]
+        prefs.modulePositions=({})
         prefs.showMedia=true
         prefs.showWeather=true
         changed()
@@ -198,16 +200,49 @@ Item {
         ColumnLayout {
             spacing: 3
             readonly property int rowCount: rows.count
+            Text {
+                Layout.fillWidth: true
+                visible: root.prefs.barLayout==="fit"
+                text: "Positions are used in Spread mode. Fit uses the selected alignment."
+                wrapMode: Text.WordWrap
+                color: root.colors.muted
+                font.family: root.colors.serif
+                font.pixelSize: 11
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                Label { text: "Module"; color: root.colors.muted; font.pixelSize: 11 }
+                Text { Layout.preferredWidth: 132; horizontalAlignment: Text.AlignHCenter; text: "LEFT  ·  CENTRE  ·  RIGHT"; color: root.colors.muted; font.pixelSize: 10; font.family: root.colors.serif }
+                Text { Layout.preferredWidth: 76; horizontalAlignment: Text.AlignHCenter; text: "ORDER"; color: root.colors.muted; font.pixelSize: 10 }
+                Text { Layout.preferredWidth: 50; horizontalAlignment: Text.AlignHCenter; text: "ON"; color: root.colors.muted; font.pixelSize: 10 }
+            }
             Repeater {
                 id: rows
                 model: root.order
                 delegate: RowLayout {
+                    id: moduleRow
                     required property string modelData
                     required property int index
                     Layout.fillWidth: true
                     Layout.preferredHeight: 34
                     spacing: 6
                     Label { text: C.moduleNames[modelData] }
+                    Row {
+                        spacing: 3
+                        Repeater {
+                            model: ["left","center","right"]
+                            delegate: InkButton {
+                                required property string modelData
+                                colors: root.colors
+                                pill: true
+                                width: 42; height: 30
+                                text: modelData === "left" ? "L" : modelData === "center" ? "C" : "R"
+                                marked: C.modulePosition(moduleRow.modelData,root.prefs.modulePositions)===modelData
+                                Accessible.name: "Place "+C.moduleNames[moduleRow.modelData]+" "+modelData
+                                onClicked: root.place(moduleRow.modelData,modelData)
+                            }
+                        }
+                    }
                     InkButton { colors: root.colors; text: "↑"; implicitWidth: 32; enabled: index>0; Accessible.name: "Move up"; onClicked: root.move(index,-1) }
                     InkButton { colors: root.colors; text: "↓"; implicitWidth: 32; enabled: index<rows.count-1; Accessible.name: "Move down"; onClicked: root.move(index,1) }
                     Toggle { checked: root.enabledModule(modelData); Accessible.name: C.moduleNames[modelData]; onToggled: root.toggleModule(modelData) }
