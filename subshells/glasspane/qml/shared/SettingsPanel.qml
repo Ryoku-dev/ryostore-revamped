@@ -21,7 +21,7 @@ Rectangle {
     property string confirmAction: ""
     readonly property var pages: [
         {id:"appearance",name:"Personalisation",icon:"palette",terms:"theme light dark system tint frost transparency accent animation"},
-        {id:"taskbar",name:"Taskbar",icon:"dock_to_bottom",terms:"alignment icons workspace keyboard clock tray connectivity preview"},
+        {id:"taskbar",name:"Taskbar",icon:"dock_to_bottom",terms:"floating alignment icons workspace keyboard clock tray connectivity preview"},
         {id:"start",name:"Start menu",icon:"apps",terms:"pins pinned apps recommended reorder"},
         {id:"learn",name:"Learn Ryoku",icon:"school",terms:"tiling window manager workspaces shortcuts getting started"},
         {id:"terminal",name:"Terminal basics",icon:"terminal",terms:"commands navigation files sudo grep"},
@@ -234,6 +234,7 @@ Rectangle {
         id: taskbar
         ColumnLayout {
             spacing: 9
+            ToggleRow { title: "Floating taskbar"; description: "Leave a small gap around the taskbar"; glyph: "dock_to_bottom"; setting: "floating" }
             SettingRow {
                 title: "Taskbar alignment"; glyph: "align_horizontal_center"
                 Choice { text: "Left"; selected: !root.prefs.value.centered; onClicked: root.prefs.set("centered",false) }

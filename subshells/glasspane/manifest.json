@@ -14,15 +14,15 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "9f7680b0320e0cdf1b0106d92284860d9acdf694c7fe5012fb9af42e244b1259",
-      "size": 3747,
+      "sha256": "d7dfa2a3316af06d8679378bf0e0a0f7980b61b2ab9237aac723347c446d1033",
+      "size": 3979,
       "source": "README.md"
     },
     {
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "a1750bb7f7e2b1eaab550d28a229bd3ba5d03bee80001c688985a1e6dc5d94a1",
+      "sha256": "35c37fd88c9bd3595f30691eefc69083b07e0968bd1babc66c490bdf642e6b64",
       "size": 1257,
       "source": "data/KEYBINDINGS.md"
     },
@@ -30,7 +30,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "eb402dc98d31c8e691a94995d74a1ea75080155de5a27353ec2dcbad45ea83ad",
+      "sha256": "3537284dcda8bc88c117b506393f0e392c911a6385f16a3cf7722bb767476347",
       "size": 2167,
       "source": "data/keybindings.json"
     },
@@ -38,15 +38,15 @@
       "destination": "data/settings/glasspane-settings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a588d0dcd991f306f6c3b7de75b9c9356ff77d7e4e02f87385b15bb620217fb2",
-      "size": 4841,
+      "sha256": "6779f0ec6330ef31e430ef96b75ea3aef8e788a6a486a55ff9c457c585b5913e",
+      "size": 5047,
       "source": "data/settings/glasspane-settings.json"
     },
     {
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "806908bdd882ffbc987c70c077f82f7731190c1b362662c0f16c4b0b00fa8fc6",
+      "sha256": "4426b3b884d18392077fe8e05acede7e5f9d210a78965228d6d9c70b734f853a",
       "size": 757,
       "source": "item.toml"
     },
@@ -62,16 +62,16 @@
       "destination": "qml/components/bar/glasspane/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1890b39f984bc9b49224a6604246e96eb91f1128b597322c658944111f198f9a",
-      "size": 33021,
+      "sha256": "5f1203a92e3430443bfa5b39fa3c87217629a5a7bb02adad89e2c490cf880915",
+      "size": 33955,
       "source": "qml/components/bar/glasspane/Main.qml"
     },
     {
       "destination": "qml/components/launcher/glasspane-start/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3903380ec410a9af23c4fe61a0488b53cc625200dc86cd224d65551d723a63a0",
-      "size": 2539,
+      "sha256": "917b1825f29ebefca824ecb0b7893e7b248607088fe29b656417e4e3080a28a5",
+      "size": 2635,
       "source": "qml/components/launcher/glasspane-start/Main.qml"
     },
     {
@@ -126,8 +126,8 @@
       "destination": "qml/shared/BarMaterial.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "ea73e45eb32db2a089cc3cfa6b537f6f7494976788212c84a7e2d67cd28f3a1a",
-      "size": 452,
+      "sha256": "83c28021fa5ca8d70240afc35d1cae56bfc9e035fa76f376f978b41f0038c50d",
+      "size": 636,
       "source": "qml/shared/BarMaterial.qml"
     },
     {
@@ -206,8 +206,8 @@
       "destination": "qml/shared/Preferences.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f789e5ac6a66ca46893908ffb81873487f3a3bdcca93e6c8bc9da65f628127a4",
-      "size": 4788,
+      "sha256": "38aafb8f184f1c739a9b0c9df87466753698415cdb0e9b498e0414cddfb776b3",
+      "size": 4843,
       "source": "qml/shared/Preferences.qml"
     },
     {
@@ -230,8 +230,8 @@
       "destination": "qml/shared/SettingsPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5c3b6bb066d263dedc6beedccf97fe85ebf9f0d1327437e813001879981324e9",
-      "size": 23773,
+      "sha256": "029fdb3d8088053a9f4e8164725a520cbb294a3e3e7a71f054a4f13b215e6038",
+      "size": 23933,
       "source": "qml/shared/SettingsPanel.qml"
     },
     {
@@ -286,8 +286,8 @@
       "destination": "qml/shared/TaskbarModel.js",
       "install": true,
       "mode": "0644",
-      "sha256": "066ded776d772c7885c55842c2e126f0e3fcc4e9fb460f3a5115735befd9cb5c",
-      "size": 1092,
+      "sha256": "e62bf0dd396ddf7c3e6eebda691355502ad8fd460cb492f02c882e944d1f840b",
+      "size": 1294,
       "source": "qml/shared/TaskbarModel.js"
     },
     {
@@ -798,8 +798,8 @@
       "destination": "tests/HANDOFF.md",
       "install": true,
       "mode": "0644",
-      "sha256": "74bcb010308085da27a163673d2e84efe891ab189772ac01fa083921aa596c73",
-      "size": 5600,
+      "sha256": "dd63cb8f038e2fbb73024fb91aea72d26f4c07c90c012a032d858379ff4e585a",
+      "size": 6375,
       "source": "tests/HANDOFF.md"
     },
     {
@@ -822,8 +822,8 @@
       "destination": "tests/taskbar.test.mjs",
       "install": true,
       "mode": "0644",
-      "sha256": "acd4d96de9147189ca73facb284800eb1d81995483398a7e53b6be5f127e04fd",
-      "size": 1383,
+      "sha256": "76badd2a5a71f6ae23f2e99cf26188c7d090c2158bb56ae99344d5a81e75f06c",
+      "size": 1793,
       "source": "tests/taskbar.test.mjs"
     },
     {
@@ -846,7 +846,7 @@
   "id": "glasspane",
   "parts": {
     "bar": {
-      "bytes": 240157,
+      "bytes": 241924,
       "files": [
         "qml/components/bar/glasspane/Main.qml",
         "qml/shared/AppModel.js",
@@ -876,7 +876,7 @@
       ]
     },
     "core": {
-      "bytes": 100436,
+      "bytes": 100668,
       "files": [
         "LICENSE",
         "README.md",
@@ -945,7 +945,7 @@
       ]
     },
     "desktop": {
-      "bytes": 367785,
+      "bytes": 371039,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -991,7 +991,7 @@
       ]
     },
     "launcher/glasspane-start": {
-      "bytes": 183642,
+      "bytes": 184387,
       "files": [
         "qml/components/launcher/glasspane-start/Main.qml",
         "qml/components/launcher/glasspane-start/Preview.qml",
@@ -1013,7 +1013,7 @@
       ]
     },
     "notification/glasspane-toast": {
-      "bytes": 108822,
+      "bytes": 109054,
       "files": [
         "qml/components/notification/glasspane-toast/Main.qml",
         "qml/components/notification/glasspane-toast/Preview.qml",
@@ -1024,7 +1024,7 @@
       ]
     },
     "settings/glasspane-settings": {
-      "bytes": 105277,
+      "bytes": 105715,
       "files": [
         "data/settings/glasspane-settings.json"
       ]
@@ -1243,6 +1243,14 @@
                     "min": 0,
                     "section": "look",
                     "step": 0.05
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "floating",
+                    "key": "floating",
+                    "label": "Floating taskbar",
+                    "section": "buttons"
                   }
                 ],
                 "sections": [
@@ -1276,5 +1284,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.4.1"
+  "version": "0.4.2"
 }

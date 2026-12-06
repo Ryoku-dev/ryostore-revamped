@@ -74,12 +74,12 @@
   "sources": [
     {
       "path": "qml/components/bar/glasspane/Main.qml",
-      "sha256": "1890b39f984bc9b49224a6604246e96eb91f1128b597322c658944111f198f9a",
+      "sha256": "5f1203a92e3430443bfa5b39fa3c87217629a5a7bb02adad89e2c490cf880915",
       "inventory": [
         {
           "id": "edf94f04c9c0bd7c",
           "source": "qml/components/bar/glasspane/Main.qml",
-          "line": 96,
+          "line": 99,
           "chord": "",
           "definition": "IpcHandler {",
           "target": "glasspane-"

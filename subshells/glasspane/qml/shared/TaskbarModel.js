@@ -20,4 +20,9 @@ function reorder(pins,id,delta) {
 function workspaceWindows(windows,id,output) {
     return windows.filter(w=>String(w.workspace)===String(id) && (!w.output || w.output===output))
 }
-if(typeof module!=="undefined") module.exports={layout,reorder,workspaceWindows}
+function frame(height,floating) {
+    const barHeight=Math.max(40,Math.min(64,height))
+    const margin=floating ? 8 : 0
+    return {height:barHeight,margin,zone:barHeight+margin,radius:margin}
+}
+if(typeof module!=="undefined") module.exports={layout,reorder,workspaceWindows,frame}

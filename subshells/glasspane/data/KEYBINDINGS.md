@@ -17,4 +17,4 @@ Unported definitions below are audit findings, not working shortcut claims.
 
 ### qml/components/bar/glasspane/Main.qml
 
-- L96 `IpcHandler {`; keys: dynamic (edf94f04c9c0bd7c)
+- L99 `IpcHandler {`; keys: dynamic (edf94f04c9c0bd7c)

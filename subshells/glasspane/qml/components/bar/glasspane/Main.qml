@@ -15,13 +15,16 @@ Item {
     id: root
     required property var modelData
     readonly property string output: modelData?.name || ""
-    readonly property int barHeight: Math.max(40,Math.min(64,settingsStore.value.taskbarHeight))
+    readonly property var frame: LayoutModel.frame(settingsStore.value.taskbarHeight,settingsStore.value.floating)
+    readonly property int barHeight: frame.height
+    readonly property int edgeMargin: frame.margin
+    readonly property int barInset: frame.zone
     readonly property bool motion: settingsStore.value.animations && !R.Perf.reduceMotion
     readonly property int slotWidth: Math.max(36,barHeight-4)
     readonly property int slotHeight: barHeight-8
-    readonly property int systemHeight: Math.min(32,slotHeight)
+    readonly property int systemHeight: slotHeight
     readonly property int appSize: Math.min(barHeight-16,settingsStore.value.iconSize)
-    readonly property var barLayout: LayoutModel.layout(taskbar.width,left.x+left.width,right.width+8,slotWidth,settingsStore.value.showSearch,settingsStore.value.showWorkspaces,appRow.width,settingsStore.value.centered)
+    readonly property var barLayout: LayoutModel.layout(barBody.width,left.x+left.width,right.width+8,slotWidth,settingsStore.value.showSearch,settingsStore.value.showWorkspaces,appRow.width,settingsStore.value.centered)
     component BarButton: S.TaskButton {
         colors: scheme
         motion: root.motion
@@ -37,7 +40,7 @@ Item {
     property string settingsTopic: ""
     property string targetApp: ""
     property real targetX: 0
-    readonly property real trayX: right.x+trayButton.x+trayButton.width/2
+    readonly property real trayX: root.edgeMargin+right.x+trayButton.x+trayButton.width/2
     property string hoverApp: ""
     property real hoverX: 0
     property string previewApp: ""
@@ -100,7 +103,7 @@ Item {
             else if (["start","search","settings","shortcuts","quick","calendar","workspaces","taskview","tray","barContext"].includes(name)) { root.settingsTopic=""; root.panel=name }
         }
         function closePanel(): void { root.close() }
-        function stateDump(): string { return JSON.stringify({panel:root.panel,visible:overlay.visible,loaded:!!content.item,box:[content.x,content.y,content.width,content.height],workspaces:root.usedWorkspaces.length,appearance:settingsStore.value.appearance,taskApps:root.taskApps,preview:root.previewApp,query:content.item?.query || "",rows:content.item?.rows?.length || 0,settingsPage:content.item?.page ?? -1,distro:content.item?.distro || "",geometry:root.barLayout,center:[controls.x,controls.width],left:[left.x,left.width],right:[right.x,right.width],height:root.barHeight}) }
+        function stateDump(): string { return JSON.stringify({panel:root.panel,visible:overlay.visible,loaded:!!content.item,box:[content.x,content.y,content.width,content.height],workspaces:root.usedWorkspaces.length,appearance:settingsStore.value.appearance,taskApps:root.taskApps,preview:root.previewApp,query:content.item?.query || "",rows:content.item?.rows?.length || 0,settingsPage:content.item?.page ?? -1,distro:content.item?.distro || "",geometry:root.barLayout,center:[root.edgeMargin+controls.x,controls.width],left:[root.edgeMargin+left.x,left.width],right:[root.edgeMargin+right.x,right.width],height:root.barHeight,floating:settingsStore.value.floating,inset:root.barInset,margin:root.edgeMargin,systemCenters:right.children.filter(c=>c.visible && c.height>0 && c.width>0).map(c=>right.y+c.y+c.height/2)}) }
     }
     S.Preferences { id: settingsStore }
     S.Palette { id: scheme; appearance: settingsStore.value.appearance; accentChoice: settingsStore.value.accentChoice; translucent: settingsStore.value.translucent; frosted: settingsStore.value.frosted; tintStrength: settingsStore.value.tintStrength }
@@ -109,20 +112,30 @@ Item {
         screen: root.modelData
         anchors { bottom: true; left: true; right: true }
         color: "transparent"
-        implicitHeight: root.barHeight
-        exclusiveZone: root.barHeight
+        implicitHeight: root.barInset
+        exclusiveZone: root.barInset
+        mask: Region { item: barBody }
         WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.namespace: "ryoku-bar"
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         Rectangle {
-            anchors.fill: parent
-            color: "transparent"
-            S.BarMaterial { anchors.fill: parent; colors: scheme }
+            visible: root.edgeMargin>0
+            x: root.edgeMargin+1; y: 2
+            width: Math.max(0,parent.width-2*root.edgeMargin-2); height: root.barHeight
+            radius: 8
+            color: "#25000000"
+        }
+        Item {
+            id: barBody
+            x: root.edgeMargin
+            width: Math.max(0,parent.width-2*root.edgeMargin)
+            height: root.barHeight
+            S.BarMaterial { anchors.fill: parent; colors: scheme; floating: root.edgeMargin>0 }
             SystemClock { id: clock; precision: SystemClock.Minutes }
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.RightButton
-                onClicked: mouse=> { root.targetX=mouse.x; root.open("barContext") }
+                onClicked: mouse=> { root.targetX=root.edgeMargin+mouse.x; root.open("barContext") }
             }
             Row {
                 id: left
@@ -156,6 +169,7 @@ Item {
             }
             Row {
                 id: right
+                height: root.slotHeight
                 anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
                 spacing: 4
                 BarButton {
@@ -183,7 +197,7 @@ Item {
                         onClicked: R.Tray.activate(modelData.service,0,0)
                         TapHandler {
                             acceptedButtons: Qt.RightButton
-                            onTapped: { root.targetX=right.x+trayItem.x+trayItem.width/2; root.openTray(trayItem.modelData.service) }
+                            onTapped: { root.targetX=root.edgeMargin+right.x+trayItem.x+trayItem.width/2; root.openTray(trayItem.modelData.service) }
                         }
                     }
                 }
@@ -286,7 +300,7 @@ Item {
                                 required property string modelData
                                 readonly property int count: R.Dock.countFor(modelData)
                                 readonly property bool pinned: settingsStore.taskPins.includes(modelData)
-                                readonly property real centerX: controls.x+apps.x+appRow.x+x-apps.contentX+width/2
+                                readonly property real centerX: root.edgeMargin+controls.x+apps.x+appRow.x+x-apps.contentX+width/2
                                 width: root.slotWidth; height: root.slotHeight
                                 selected: R.Dock.sameApp(R.Dock.activeClass,modelData)
                                 hint: R.Dock.entryFor(modelData)?.name || modelData
@@ -353,9 +367,9 @@ Item {
                 id: content
                 active: overlay.visible
                 width: Math.min(parent.width-20,root.presentedPanel==="start" ? 640 : root.presentedPanel==="search" ? 580 : root.presentedPanel==="settings" ? 1040 : root.presentedPanel==="shortcuts" ? 620 : root.presentedPanel==="workspaces" ? 350 : root.presentedPanel==="taskview" ? Math.min(940,Math.max(360,root.localWorkspaces.length*216+24)) : root.presentedPanel==="barContext" ? 220 : root.presentedPanel==="tray" ? (item ? item.implicitWidth : 196) : root.presentedPanel==="context" || root.presentedPanel==="windows" ? 280 : 360)
-                height: Math.min(parent.height-root.barHeight-24,item ? item.implicitHeight : 0)
-                x: root.presentedPanel==="settings" ? (parent.width-width)/2 : root.presentedPanel==="start" || root.presentedPanel==="search" ? Math.max(10,Math.min(parent.width-width-10,settingsStore.value.centered ? (parent.width-width)/2 : left.width+10)) : root.presentedPanel==="workspaces" ? 10 : root.presentedPanel==="taskview" ? (parent.width-width)/2 : root.presentedPanel==="barContext" ? Math.max(10,Math.min(parent.width-width-10,root.targetX-width/2)) : root.presentedPanel==="tray" ? Math.max(10,Math.min(parent.width-width-10,(root.trayService ? root.targetX : root.trayX)-width/2)) : root.presentedPanel==="context" || root.presentedPanel==="windows" ? Math.max(10,Math.min(parent.width-width-10,root.targetX-width/2)) : parent.width-width-12
-                y: root.presentedPanel==="settings" ? Math.max(10,(parent.height-root.barHeight-height)/2) : parent.height-root.barHeight-height-8
+                height: Math.min(parent.height-root.barInset-24,item ? item.implicitHeight : 0)
+                x: root.presentedPanel==="settings" ? (parent.width-width)/2 : root.presentedPanel==="start" || root.presentedPanel==="search" ? Math.max(10,Math.min(parent.width-width-10,settingsStore.value.centered ? (parent.width-width)/2 : root.edgeMargin+left.width+10)) : root.presentedPanel==="workspaces" ? root.edgeMargin+10 : root.presentedPanel==="taskview" ? (parent.width-width)/2 : root.presentedPanel==="barContext" ? Math.max(10,Math.min(parent.width-width-10,root.targetX-width/2)) : root.presentedPanel==="tray" ? Math.max(10,Math.min(parent.width-width-10,(root.trayService ? root.targetX : root.trayX)-width/2)) : root.presentedPanel==="context" || root.presentedPanel==="windows" ? Math.max(10,Math.min(parent.width-width-10,root.targetX-width/2)) : parent.width-width-12-root.edgeMargin
+                y: root.presentedPanel==="settings" ? Math.max(10,(parent.height-root.barInset-height)/2) : parent.height-root.barInset-height-8
                 sourceComponent: ({start:startMenu,search:searchMenu,settings:settingsPanel,shortcuts:shortcutsPanel,quick:quick,calendar:calendar,context:context,windows:windows,workspaces:workspaces,taskview:taskView,barContext:barContext,tray:tray})[root.presentedPanel] || null
                 onLoaded: if(root.presentedPanel==="start" || root.presentedPanel==="search") item.focusSearch()
                 onStatusChanged: {
@@ -436,7 +450,7 @@ Item {
         visible: root.previewApp!=="" && root.previewWindows.length>0 && root.panel===""
         color: "transparent"
         anchors { bottom: true; left: true }
-        margins.bottom: root.barHeight+6
+        margins.bottom: root.barInset+6
         margins.left: Math.max(5,Math.min((root.modelData?.width || 1920)-implicitWidth-5,root.hoverX-implicitWidth/2))
         implicitWidth: Math.min((root.modelData?.width || 1920)-10,root.previewWindows.length*212+12)
         implicitHeight: 166

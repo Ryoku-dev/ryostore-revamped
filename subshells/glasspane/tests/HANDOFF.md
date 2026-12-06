@@ -96,3 +96,15 @@ exactly, 48px taskbar and 188px search; both appearance palettes captured
 on DP-1 and appearance propagation checked on HDMI-A-1. Original live
 preferences restored byte-for-byte. All primary flyouts loaded and the
 Task View close transition completed. Settings and learning QML unchanged.
+
+## 0.4.2 floating taskbar
+Default floating frame: 8px side and bottom margins, 8px radius, subtle border
+and shadow, input mask excludes gaps. The exclusive zone includes the bottom
+margin. Settings toggle preserves the edge-to-edge layout. Shared vertical
+slot height corrects the system-row misalignment caused by its taller clock.
+Verified both outputs in both modes, exact centre alignment, all visible
+right-side control centres at 24px for a 48px bar, and eight main flyouts
+bounded above the reserved area. Actual floating screenshot reviewed.
+The existing preferences lacked the new field; live reload does not reset
+absent JSON fields, so floating=true was explicitly saved after the test.
+All other preference values preserved. No real compositor blur introduced.

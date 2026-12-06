@@ -3,7 +3,7 @@
 A familiar Windows 11-inspired taskbar and Start menu for Ryoku Hyperion.
 Glasspane is a subshell, not a desktop environment or window manager.
 
-Development version 0.4.1 is unlisted. The bar and launcher use native Ryoku
+Development version 0.4.2 is unlisted. The bar and launcher use native Ryoku
 application, window, workspace, tray, notification, audio and power services.
 Pins and recent applications are stored in Glasspane's own settings file.
 No proprietary Microsoft assets are included.
@@ -73,3 +73,5 @@ manager changes.
 System icons adapted from Microsoft Fluent UI System Icons, MIT licensed.
 The bundled qml/shared/icons/FLUENT-LICENSE.txt and FLUENT-SOURCES.txt retain
 the licence and exact upstream revision. The Start mark is drawn in QML.
+
+The taskbar floats by default with 8px side and bottom gaps. Disable Floating taskbar under Taskbar settings for the original edge-to-edge layout. Both layouts reserve their full vertical extent and reposition flyouts accordingly.

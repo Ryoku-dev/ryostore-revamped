@@ -20,7 +20,7 @@ Item {
     ])
     readonly property var taskPins: data.taskConfigured ? R.Dock.normalizedPins(data.taskPins) : R.Dock.normalizedPins(starter.slice(0,5))
     readonly property var startPins: data.startConfigured ? R.Dock.normalizedPins(data.startPins) : R.Dock.normalizedPins(starter)
-    readonly property var defaults: ({appearance:"light",accentChoice:"blue",translucent:true,frosted:true,tintStrength:0.65,centered:true,taskbarHeight:48,showSearch:true,showWorkspaces:true,showRecommended:true,animations:true,showTray:true,showCounter:true,showKeyboard:true,showConnectivity:true,showClock:true,hoverPreviews:true,iconSize:26,taskConfigured:false,startConfigured:false,taskPins:[],startPins:[],recent:[],visibleTray:[]})
+    readonly property var defaults: ({appearance:"light",accentChoice:"blue",translucent:true,frosted:true,tintStrength:0.65,centered:true,floating:true,taskbarHeight:48,showSearch:true,showWorkspaces:true,showRecommended:true,animations:true,showTray:true,showCounter:true,showKeyboard:true,showConnectivity:true,showClock:true,hoverPreviews:true,iconSize:26,taskConfigured:false,startConfigured:false,taskPins:[],startPins:[],recent:[],visibleTray:[]})
     function reset() {
         const snapshot={}
         for(const key of Object.keys(root.defaults)) snapshot[key]=data[key]
@@ -88,6 +88,7 @@ Item {
             property bool showClock: true
             property var resetBackup: ({})
             property bool centered: true
+            property bool floating: true
             property int taskbarHeight: 48
             property bool showSearch: true
             property bool showWorkspaces: true

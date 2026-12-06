@@ -3,6 +3,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import "../../../shared" as S
+import "../../../shared/TaskbarModel.js" as LayoutModel
 Item {
     id: root
     property bool shown: false
@@ -31,7 +32,7 @@ Item {
             Loader {
                 active: win.visible
                 anchors.horizontalCenter: parent.horizontalCenter
-                anchors.bottom: parent.bottom; anchors.bottomMargin: Math.max(40,settingsStore.value.taskbarHeight)+10
+                anchors.bottom: parent.bottom; anchors.bottomMargin: LayoutModel.frame(settingsStore.value.taskbarHeight,settingsStore.value.floating).zone+10
                 width: Math.min(root.page==="settings" ? 1040 : 640,parent.width-20)
                 height: Math.min(item ? item.implicitHeight : 650,parent.height-80)
                 sourceComponent: root.page==="settings" ? settingsView : root.page==="shortcuts" ? shortcutsView : startView
