@@ -1,0 +1,430 @@
+{
+  "category": "subshells",
+  "destination": "ryoku/subshells/glasspane",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "source": "LICENSE"
+    },
+    {
+      "destination": "README.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "4c833cd8f880036fac5de7cca441a6d5a5094a099f26290fac22ff069ad755e1",
+      "size": 491,
+      "source": "README.md"
+    },
+    {
+      "destination": "data/KEYBINDINGS.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2fb691c7ce00c42577d477d2a1b7d19f7d60609077437d44bca44be7c26f8860",
+      "size": 1257,
+      "source": "data/KEYBINDINGS.md"
+    },
+    {
+      "destination": "data/keybindings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "87866e680a67f6e3017ffbdbbdb198bf4402f924173129079fb946e556d2432a",
+      "size": 2167,
+      "source": "data/keybindings.json"
+    },
+    {
+      "destination": "data/settings/glasspane-settings.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0c7c09ef141c94cd03c252d3b5b03d0dced7d25b1a6db8554fc67acb26115302",
+      "size": 3037,
+      "source": "data/settings/glasspane-settings.json"
+    },
+    {
+      "destination": "item.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8a4e5d55188b170a45b330bd8e165c8d030e813034869be43ba31ddb4776fefd",
+      "size": 727,
+      "source": "item.toml"
+    },
+    {
+      "destination": "preview.webp",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a2e90cd62ca23c1b2a846711e30677df0aea6547bb2a4e086b5d44f45f42414f",
+      "size": 99256,
+      "source": "preview.webp"
+    },
+    {
+      "destination": "qml/components/bar/glasspane/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d171c07a2a4095579b866100c8c0d7321bfaa3ded057558adc8426f3b7e6ebcb",
+      "size": 14661,
+      "source": "qml/components/bar/glasspane/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/glasspane-start/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3a6dfd52d41f22c0802b537eae31d6759b0c70cc500700a2fcdd04cabc323054",
+      "size": 1907,
+      "source": "qml/components/launcher/glasspane-start/Main.qml"
+    },
+    {
+      "destination": "qml/components/launcher/glasspane-start/Preview.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af19f5b0ef7bb00625be2da7239fab3f42f125d411db7a678a529df6aa991944",
+      "size": 264,
+      "source": "qml/components/launcher/glasspane-start/Preview.qml"
+    },
+    {
+      "destination": "qml/components/launcher/glasspane-start/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "74df83961dd6149b459e5477ecfafb4e589f628ae6dabe41f5b3b9e1bc6f2435",
+      "size": 188,
+      "source": "qml/components/launcher/glasspane-start/component.toml"
+    },
+    {
+      "destination": "qml/shared/AppModel.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1d1b75ca507d21337693ebd8cb592b3cad9ecad22a3294a5d47b5abe2b9c5ab5",
+      "size": 1195,
+      "source": "qml/shared/AppModel.js"
+    },
+    {
+      "destination": "qml/shared/CalendarPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "89f340fd3351c96f5e681596a3f8adc730f3725c4cc7c991dc802119056e2a2b",
+      "size": 4198,
+      "source": "qml/shared/CalendarPanel.qml"
+    },
+    {
+      "destination": "qml/shared/Glyph.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e0c86a89d5cd8f428bc36d2bb82033dfff78d0133a2bba24a91c15fbdc2792e2",
+      "size": 173,
+      "source": "qml/shared/Glyph.qml"
+    },
+    {
+      "destination": "qml/shared/Icon.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6eb292703e89ffdf9a86829297474c34384b862ea889e78cca196edec4df9d5e",
+      "size": 547,
+      "source": "qml/shared/Icon.qml"
+    },
+    {
+      "destination": "qml/shared/Palette.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d8e4ebdb16963958fda4e4998764ed633347819a393fca4764b97cad65178d29",
+      "size": 1136,
+      "source": "qml/shared/Palette.qml"
+    },
+    {
+      "destination": "qml/shared/Preferences.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "af5d369f38ae6aa0032fd255b9559458c0f3453a2504842e24a33617633f435b",
+      "size": 2945,
+      "source": "qml/shared/Preferences.qml"
+    },
+    {
+      "destination": "qml/shared/QuickPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d01e03d1aff463caf9e9f8d01818e938b2b87089a72603aeb238f864afe4a96a",
+      "size": 4054,
+      "source": "qml/shared/QuickPanel.qml"
+    },
+    {
+      "destination": "qml/shared/StartMark.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a3d3168e6d004349405827b544f190993866931b76a2c28030bbd139adeb45f2",
+      "size": 549,
+      "source": "qml/shared/StartMark.qml"
+    },
+    {
+      "destination": "qml/shared/StartMenu.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c49846ed0bef14cbd8a8b7ccce944f2c38534311da1bebe5151ae99a5281faee",
+      "size": 11853,
+      "source": "qml/shared/StartMenu.qml"
+    },
+    {
+      "destination": "qml/shared/Tile.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "64c25d6477e3f9529e10367213d166527171bac5af8fec50eb8828bc620c6754",
+      "size": 1066,
+      "source": "qml/shared/Tile.qml"
+    },
+    {
+      "destination": "tests/HANDOFF.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b80b3add248fbb1890e357a588fa944bfd41e9637c4a1bc6c29001a2e6b8306e",
+      "size": 1170,
+      "source": "tests/HANDOFF.md"
+    },
+    {
+      "destination": "tests/apps.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "883d94da32c8681a86067c2439029e1f238f3afe67cafece2d02b33dc3bda3a5",
+      "size": 1305,
+      "source": "tests/apps.test.mjs"
+    }
+  ],
+  "id": "glasspane",
+  "parts": {
+    "bar": {
+      "bytes": 78744,
+      "files": [
+        "qml/components/bar/glasspane/Main.qml",
+        "qml/shared/AppModel.js",
+        "qml/shared/CalendarPanel.qml",
+        "qml/shared/Glyph.qml",
+        "qml/shared/Icon.qml",
+        "qml/shared/Palette.qml",
+        "qml/shared/Preferences.qml",
+        "qml/shared/QuickPanel.qml",
+        "qml/shared/StartMark.qml",
+        "qml/shared/StartMenu.qml",
+        "qml/shared/Tile.qml"
+      ]
+    },
+    "core": {
+      "bytes": 36367,
+      "files": [
+        "LICENSE",
+        "README.md",
+        "item.toml"
+      ]
+    },
+    "desktop": {
+      "bytes": 189295,
+      "files": [
+        "data/KEYBINDINGS.md",
+        "data/keybindings.json",
+        "data/settings/glasspane-settings.json",
+        "preview.webp",
+        "qml/components/bar/glasspane/Main.qml",
+        "qml/components/launcher/glasspane-start/Main.qml",
+        "qml/components/launcher/glasspane-start/Preview.qml",
+        "qml/components/launcher/glasspane-start/component.toml",
+        "qml/shared/AppModel.js",
+        "qml/shared/CalendarPanel.qml",
+        "qml/shared/Glyph.qml",
+        "qml/shared/Icon.qml",
+        "qml/shared/Palette.qml",
+        "qml/shared/Preferences.qml",
+        "qml/shared/QuickPanel.qml",
+        "qml/shared/StartMark.qml",
+        "qml/shared/StartMenu.qml",
+        "qml/shared/Tile.qml",
+        "tests/HANDOFF.md",
+        "tests/apps.test.mjs"
+      ]
+    },
+    "launcher/glasspane-start": {
+      "bytes": 57453,
+      "files": [
+        "qml/components/launcher/glasspane-start/Main.qml",
+        "qml/components/launcher/glasspane-start/Preview.qml",
+        "qml/shared/AppModel.js",
+        "qml/shared/Glyph.qml",
+        "qml/shared/Icon.qml",
+        "qml/shared/Palette.qml",
+        "qml/shared/Preferences.qml",
+        "qml/shared/StartMenu.qml",
+        "qml/shared/Tile.qml"
+      ]
+    },
+    "settings/glasspane-settings": {
+      "bytes": 39404,
+      "files": [
+        "data/settings/glasspane-settings.json"
+      ]
+    }
+  },
+  "schema": 1,
+  "shell": {
+    "componentsOnly": true,
+    "entry": "qml/components/bar/glasspane/Main.qml",
+    "env": {},
+    "frameHost": "each",
+    "lifecycle": {},
+    "modules": [],
+    "owns": [],
+    "ownsSetting": {},
+    "provides": {
+      "launcher": [
+        {
+          "description": "A familiar app grid, searchable application list and recent apps.",
+          "entry": "qml/components/launcher/glasspane-start/Main.qml",
+          "id": "glasspane-start",
+          "name": "Glasspane Start",
+          "preview": "qml/components/launcher/glasspane-start/Preview.qml",
+          "screenshots": []
+        }
+      ],
+      "settings": [
+        {
+          "data": {
+            "pages": [
+              {
+                "icon": "dock_to_bottom",
+                "id": "bar",
+                "rows": [
+                  {
+                    "control": "segmented",
+                    "default": "light",
+                    "id": "appearance",
+                    "key": "appearance",
+                    "label": "Appearance",
+                    "options": [
+                      {
+                        "label": "Light",
+                        "value": "light"
+                      },
+                      {
+                        "label": "Dark",
+                        "value": "dark"
+                      },
+                      {
+                        "label": "System",
+                        "value": "system"
+                      }
+                    ],
+                    "section": "look"
+                  },
+                  {
+                    "control": "segmented",
+                    "default": "blue",
+                    "id": "accentChoice",
+                    "key": "accentChoice",
+                    "label": "Accent colour",
+                    "options": [
+                      {
+                        "label": "Blue",
+                        "value": "blue"
+                      },
+                      {
+                        "label": "System",
+                        "value": "system"
+                      }
+                    ],
+                    "section": "look"
+                  },
+                  {
+                    "control": "slider",
+                    "default": 48,
+                    "id": "taskbarHeight",
+                    "key": "taskbarHeight",
+                    "label": "Taskbar height",
+                    "max": 64,
+                    "min": 40,
+                    "section": "look"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "translucent",
+                    "key": "translucent",
+                    "label": "Translucent taskbar",
+                    "section": "look"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "centered",
+                    "key": "centered",
+                    "label": "Centre taskbar icons",
+                    "section": "buttons"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "showSearch",
+                    "key": "showSearch",
+                    "label": "Search button",
+                    "section": "buttons"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "showWorkspaces",
+                    "key": "showWorkspaces",
+                    "label": "Workspace button",
+                    "section": "buttons"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "showRecommended",
+                    "key": "showRecommended",
+                    "label": "Recommended apps",
+                    "section": "buttons"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "animations",
+                    "key": "animations",
+                    "label": "Animations",
+                    "section": "look"
+                  },
+                  {
+                    "control": "toggle",
+                    "default": true,
+                    "id": "showTray",
+                    "key": "showTray",
+                    "label": "Hidden tray icons",
+                    "section": "buttons"
+                  }
+                ],
+                "sections": [
+                  {
+                    "id": "look",
+                    "title": "Appearance"
+                  },
+                  {
+                    "id": "buttons",
+                    "title": "Taskbar and Start"
+                  }
+                ],
+                "title": "Glasspane"
+              }
+            ],
+            "schema": 1,
+            "store": "item"
+          },
+          "file": "data/settings/glasspane-settings.json",
+          "id": "glasspane-settings",
+          "name": "Glasspane"
+        }
+      ]
+    },
+    "runtime": {},
+    "settings": {
+      "args": [],
+      "call": "",
+      "hubEditor": "",
+      "ipc": ""
+    },
+    "standaloneBar": true
+  },
+  "version": "0.1.3"
+}
