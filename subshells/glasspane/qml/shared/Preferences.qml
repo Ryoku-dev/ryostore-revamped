@@ -19,6 +19,11 @@ Item {
     ])
     readonly property var taskPins: data.taskConfigured ? R.Dock.normalizedPins(data.taskPins) : R.Dock.normalizedPins(starter.slice(0,5))
     readonly property var startPins: data.startConfigured ? R.Dock.normalizedPins(data.startPins) : R.Dock.normalizedPins(starter)
+    function set(key,value) {
+        if (data[key]===value) return
+        data[key]=value
+        file.writeAdapter()
+    }
     function togglePin(id, task) {
         const current = task ? taskPins : startPins
         const next = current.includes(R.Dock.canonicalId(id)) ? R.Dock.unpin(current,id) : R.Dock.pin(current,id)
@@ -60,6 +65,9 @@ Item {
             property bool showRecommended: true
             property bool animations: true
             property bool showTray: true
+            property bool showCounter: true
+            property bool hoverPreviews: true
+            property int iconSize: 26
             property bool taskConfigured: false
             property bool startConfigured: false
             property var taskPins: []

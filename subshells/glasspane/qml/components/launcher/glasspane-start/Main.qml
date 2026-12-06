@@ -7,7 +7,8 @@ Item {
     id: root
     property bool shown: false
     property string monitor: ""
-    function show(mon) { monitor=mon || Quickshell.screens[0]?.name || ""; shown=true }
+    property string page: "start"
+    function show(mon) { monitor=mon || Quickshell.screens[0]?.name || ""; page="start"; shown=true }
     function hide() { shown=false }
     function toggle(mon) { if(shown) hide(); else show(mon) }
     function stateDump() { return JSON.stringify({shown:shown,monitor:monitor}) }
@@ -31,10 +32,13 @@ Item {
                 active: win.visible
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom; anchors.bottomMargin: Math.max(40,settingsStore.value.taskbarHeight)+10
-                width: Math.min(640,parent.width-20)
-                height: Math.min(690,parent.height-80)
-                sourceComponent: S.StartMenu { prefs: settingsStore; colors: scheme; output: root.monitor; onCloseRequested: root.hide() }
-                onLoaded: item.focusSearch()
+                width: Math.min(root.page==="settings" ? 900 : 640,parent.width-20)
+                height: Math.min(root.page==="settings" ? 610 : root.page==="shortcuts" ? 620 : 650,parent.height-80)
+                sourceComponent: root.page==="settings" ? settingsView : root.page==="shortcuts" ? shortcutsView : startView
+                onLoaded: if(root.page==="start") item.focusSearch()
+                Component { id: startView; S.StartMenu { prefs: settingsStore; colors: scheme; output: root.monitor; onCloseRequested: root.hide(); onSettingsRequested: root.page="settings" } }
+                Component { id: settingsView; S.SettingsPanel { prefs: settingsStore; colors: scheme; onCloseRequested: root.hide(); onShortcutsRequested: root.page="shortcuts" } }
+                Component { id: shortcutsView; S.ShortcutsPanel { colors: scheme; output: root.monitor; onCloseRequested: root.hide() } }
             }
         }
     }

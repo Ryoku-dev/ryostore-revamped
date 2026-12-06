@@ -122,6 +122,32 @@
           "control": "toggle",
           "key": "showTray",
           "default": true
+        },
+        {
+          "id": "showCounter",
+          "section": "buttons",
+          "label": "Workspace counter",
+          "control": "toggle",
+          "key": "showCounter",
+          "default": true
+        },
+        {
+          "id": "hoverPreviews",
+          "section": "buttons",
+          "label": "Window hover previews",
+          "control": "toggle",
+          "key": "hoverPreviews",
+          "default": true
+        },
+        {
+          "id": "iconSize",
+          "section": "look",
+          "label": "Application icon size",
+          "control": "slider",
+          "key": "iconSize",
+          "default": 26,
+          "min": 20,
+          "max": 32
         }
       ]
     }

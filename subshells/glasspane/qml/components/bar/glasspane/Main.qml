@@ -18,6 +18,24 @@ Item {
     property string panel: ""
     property string targetApp: ""
     property real targetX: 0
+    readonly property real trayX: right.x+trayButton.x+trayButton.width/2
+    property string hoverApp: ""
+    property real hoverX: 0
+    property string previewApp: ""
+    readonly property var localWorkspaces: Wm.workspaces.filter(w=>!w.special && w.output===root.output)
+    readonly property var usedWorkspaces: localWorkspaces.filter(w=>w.occupied || w.active)
+    readonly property var currentWorkspace: localWorkspaces.find(w=>w.active)
+    readonly property var previewWindows: Wm.windows.filter(w=>previewApp && R.Dock.sameApp(R.Dock.classOf(w),previewApp)).slice(0,6)
+    function startHover(id,x) {
+        if (!settingsStore.value.hoverPreviews || panel || !R.Dock.countFor(id)) return
+        hoverApp=id; hoverX=x; hidePreview.stop(); showPreview.restart()
+    }
+    function stopHover(id) {
+        if (hoverApp===id) { hoverApp=""; showPreview.stop(); hidePreview.restart() }
+    }
+    Timer { id: showPreview; interval: 480; onTriggered: if(root.hoverApp && !root.panel) root.previewApp=root.hoverApp }
+    Timer { id: hidePreview; interval: 360; onTriggered: if(!root.hoverApp && !previewHover.hovered) root.previewApp="" }
+    onPanelChanged: { previewApp=""; hoverApp=""; showPreview.stop(); hidePreview.stop() }
     readonly property var taskApps: R.Dock.resolve(settingsStore.taskPins,R.Dock.clients)
     function open(name) { panel=panel===name ? "" : name }
     function close() { panel=""; targetApp="" }
@@ -30,9 +48,10 @@ Item {
     IpcHandler {
         target: "glasspane-"+root.output
         function openPanel(name: string): void {
-            if (["start","quick","calendar","workspaces","tray"].includes(name)) root.panel=name
+            if (["start","search","settings","shortcuts","quick","calendar","workspaces","tray"].includes(name)) root.panel=name
         }
         function closePanel(): void { root.close() }
+        function stateDump(): string { return JSON.stringify({panel:root.panel,visible:overlay.visible,loaded:!!content.item,box:[content.x,content.y,content.width,content.height],workspaces:root.usedWorkspaces.length,appearance:settingsStore.value.appearance,taskApps:root.taskApps,preview:root.previewApp,query:content.item?.query || "",rows:content.item?.rows?.length || 0}) }
     }
     S.Preferences { id: settingsStore }
     S.Palette { id: scheme; appearance: settingsStore.value.appearance; accentChoice: settingsStore.value.accentChoice; translucent: settingsStore.value.translucent }
@@ -52,49 +71,104 @@ Item {
             Rectangle { width: parent.width; height: 1; color: scheme.border }
             SystemClock { id: clock; precision: SystemClock.Minutes }
             Row {
+                id: left
+                anchors.left: parent.left; anchors.leftMargin: 10; anchors.verticalCenter: parent.verticalCenter
+                spacing: 4
+                S.Tile {
+                    colors: scheme; compact: true; visible: settingsStore.value.showCounter
+                    width: 112; height: root.barHeight-10; hint: "Active and occupied workspaces"
+                    selected: root.panel==="workspaces"
+                    contentItem: Row {
+                        anchors.centerIn: parent; spacing: 7
+                        S.SystemIcon { name: "workspaces"; dark: scheme.dark; width: 17; height: 17; anchors.verticalCenter: parent.verticalCenter }
+                        Text { text: "Desktop "+(root.currentWorkspace?.index || root.currentWorkspace?.name || "1")+" · "+Math.max(1,root.usedWorkspaces.length); font.family: scheme.font; font.pixelSize: 11; color: scheme.ink; anchors.verticalCenter: parent.verticalCenter }
+                    }
+                    onClicked: root.open("workspaces")
+                }
+                S.Tile {
+                    colors: scheme; compact: true; width: 36; height: root.barHeight-10; hint: "Glasspane Settings"
+                    selected: root.panel==="settings"
+                    contentItem: Item { S.SystemIcon { anchors.centerIn: parent; name: "settings"; dark: scheme.dark; width: 19; height: 19 } }
+                    onClicked: root.open("settings")
+                }
+            }
+            Row {
                 id: right
                 anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
-                spacing: 3
-                S.Tile { colors: scheme; glyph: "expand_less"; hint: "Hidden icons"; visible: settingsStore.value.showTray && R.Tray.items.length>0; selected: root.panel==="tray"; onClicked: root.open("tray") }
-                S.Tile { colors: scheme; glyph: "notifications"; hint: "Notifications"; visible: R.Notifs.hasUnread; onClicked: root.open("calendar") }
+                spacing: 2
                 S.Tile {
-                    colors: scheme
-                    implicitWidth: R.Battery.present ? 84 : 66
+                    id: trayButton
+                    colors: scheme; compact: true; width: 27; height: root.barHeight-10
+                    hint: "Show hidden icons"; visible: settingsStore.value.showTray && R.Tray.items.length>0; selected: root.panel==="tray"
+                    contentItem: Item { S.SystemIcon { anchors.centerIn: parent; name: "chevron"; dark: scheme.dark; width: 14; height: 14; rotation: root.panel==="tray" ? 180 : 0 } }
+                    onClicked: { root.targetX=root.trayX; root.open("tray") }
+                }
+                S.Tile {
+                    colors: scheme; compact: true; width: 32; height: root.barHeight-10; hint: "Keyboard shortcuts"; selected: root.panel==="shortcuts"
+                    contentItem: Item { S.SystemIcon { anchors.centerIn: parent; name: "keyboard"; dark: scheme.dark; width: 18; height: 18 } }
+                    onClicked: root.open("shortcuts")
+                }
+                S.Tile {
+                    id: connectionButton
+                    colors: scheme; compact: true; width: R.Battery.present ? 76 : 56; height: root.barHeight-10
                     hint: "Quick settings"; selected: root.panel==="quick"
                     contentItem: Row {
-                        anchors.centerIn: parent; spacing: 6
-                        S.Glyph { text: R.Network.kind==="wired" ? "lan" : R.Network.wifiRadio ? "wifi" : "wifi_off"; color: scheme.ink; font.pixelSize: 16 }
-                        S.Glyph { text: R.Audio.sink?.audio?.muted ? "volume_off" : "volume_up"; color: scheme.ink; font.pixelSize: 17 }
-                        S.Glyph { visible: R.Battery.present; text: R.Battery.charging ? "battery_charging_full" : "battery_full"; color: scheme.ink; font.pixelSize: 18 }
+                        anchors.centerIn: parent; spacing: 5
+                        S.SystemIcon { name: R.Network.kind==="ethernet" || R.Network.kind==="wired" ? "ethernet" : R.Network.kind==="wifi" ? "wifi" : "offline"; dark: scheme.dark; width: 17; height: 17 }
+                        S.SystemIcon { name: R.Audio.sink?.audio?.muted ? "muted" : "volume"; dark: scheme.dark; width: 17; height: 17 }
+                        S.SystemIcon { visible: R.Battery.present; name: R.Battery.charging ? "charging" : "battery"; dark: scheme.dark; width: 17; height: 17 }
                     }
                     onClicked: root.open("quick")
                 }
                 S.Tile {
-                    colors: scheme; implicitWidth: 82; implicitHeight: root.barHeight-8; hint: "Calendar and notifications"; selected: root.panel==="calendar"
+                    colors: scheme; compact: true; width: 78; height: root.barHeight-10; hint: "Calendar and notifications"; selected: root.panel==="calendar"
                     contentItem: Column {
                         anchors.centerIn: parent; spacing: 1
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: Qt.formatTime(clock.date,"HH:mm"); color: scheme.ink; font.family: scheme.font; font.pixelSize: 11 }
-                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: Qt.formatDate(clock.date,"dd/MM/yyyy"); color: scheme.ink; font.family: scheme.font; font.pixelSize: 11 }
+                        Text { anchors.right: parent.right; text: Qt.formatTime(clock.date,"HH:mm"); color: scheme.ink; font.family: scheme.font; font.pixelSize: 11 }
+                        Text { anchors.right: parent.right; text: Qt.formatDate(clock.date,"dd/MM/yyyy"); color: scheme.ink; font.family: scheme.font; font.pixelSize: 11 }
                     }
+                    onClicked: root.open("calendar")
+                }
+                S.Tile {
+                    colors: scheme; compact: true; width: 24; height: root.barHeight-10; hint: "Notifications"; visible: R.Notifs.hasUnread
+                    contentItem: Item { S.SystemIcon { anchors.centerIn: parent; name: "bell"; dark: scheme.dark; width: 15; height: 15 } }
                     onClicked: root.open("calendar")
                 }
             }
             Row {
                 id: controls
-                x: settingsStore.value.centered ? Math.max(5,Math.min((parent.width-width)/2,right.x-width-8)) : 6
+                x: settingsStore.value.centered ? Math.max(left.x+left.width+10,Math.min((parent.width-width)/2,right.x-width-8)) : left.x+left.width+10
                 anchors.verticalCenter: parent.verticalCenter
-                height: root.barHeight-8; spacing: 3
+                height: root.barHeight-8; spacing: 2
                 S.Tile {
-                    colors: scheme; implicitWidth: root.barHeight-5; implicitHeight: controls.height
+                    id: startButton
+                    colors: scheme; implicitWidth: root.barHeight-4; implicitHeight: controls.height
                     hint: "Start"; selected: root.panel==="start"
-                    contentItem: S.StartMark { anchors.centerIn: parent; width: 24; height: 24; color: scheme.accent }
+                    contentItem: Item { S.StartMark { anchors.centerIn: parent; width: 24; height: 24; color: scheme.accent } }
                     onClicked: root.open("start")
                 }
-                S.Tile { colors: scheme; visible: settingsStore.value.showSearch; glyph: "search"; hint: "Search"; implicitWidth: 42; implicitHeight: controls.height; onClicked: root.open("start") }
-                S.Tile { colors: scheme; visible: settingsStore.value.showWorkspaces; glyph: "space_dashboard"; hint: "Workspaces"; implicitWidth: 42; implicitHeight: controls.height; onClicked: root.open("workspaces") }
+                S.Tile {
+                    id: searchButton
+                    colors: scheme; visible: settingsStore.value.showSearch; hint: "Search"; implicitWidth: 104; implicitHeight: controls.height
+                    selected: root.panel==="search"
+                    background: Rectangle { anchors.centerIn: parent; width: parent.width-6; height: 32; radius: 16; color: searchButton.hovered || searchButton.selected ? scheme.hover : Qt.alpha(scheme.field,0.65); border.color: scheme.border }
+                    contentItem: Item {
+                        Row {
+                            anchors.centerIn: parent; spacing: 7
+                            S.SystemIcon { name: "search"; dark: scheme.dark; width: 16; height: 16; anchors.verticalCenter: parent.verticalCenter }
+                            Text { text: "Search"; font.pixelSize: 12; font.family: scheme.font; color: scheme.muted; anchors.verticalCenter: parent.verticalCenter }
+                        }
+                    }
+                    onClicked: root.open("search")
+                }
+                S.Tile {
+                    colors: scheme; visible: settingsStore.value.showWorkspaces; hint: "Task view"; implicitWidth: 46; implicitHeight: controls.height
+                    contentItem: Item { S.SystemIcon { anchors.centerIn: parent; name: "workspaces"; dark: scheme.dark; width: 21; height: 21 } }
+                    onClicked: root.open("workspaces")
+                }
                 Flickable {
                     id: apps
-                    width: Math.max(0,Math.min(appRow.width,right.x-3*(root.barHeight+4)-24))
+                    width: Math.max(0,Math.min(appRow.width,right.x-left.width-startButton.width-(searchButton.visible ? searchButton.width : 0)-(settingsStore.value.showWorkspaces ? 46 : 0)-32))
                     height: controls.height
                     contentWidth: appRow.width; contentHeight: height
                     clip: true; boundsBehavior: Flickable.StopAtBounds
@@ -112,11 +186,15 @@ Item {
                                 selected: R.Dock.activeClass===modelData
                                 hint: R.Dock.entryFor(modelData)?.name || modelData
                                 contentItem: Item {
-                                    S.Icon { anchors.centerIn: parent; appId: app.modelData; width: Math.round(root.barHeight*0.52); height: width; ink: scheme.muted }
+                                    S.Icon { anchors.centerIn: parent; appId: app.modelData; width: Math.min(root.barHeight-14,settingsStore.value.iconSize); height: width; ink: scheme.muted }
                                 }
-                                Rectangle { anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 2; width: app.selected ? 17 : app.count>1 ? 11 : 6; height: 3; radius: 2; color: app.selected ? scheme.accent : scheme.muted; visible: app.count>0 }
-                                onClicked: root.activate(modelData,mapToItem(taskbar.contentItem,width/2,0).x)
-                                TapHandler { acceptedButtons: Qt.RightButton; onTapped: { root.targetApp=app.modelData; root.targetX=app.mapToItem(taskbar.contentItem,app.width/2,0).x; root.open("context") } }
+                                Rectangle { anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 2; width: app.selected ? 16 : app.count>1 ? 10 : 6; height: 3; radius: 2; color: app.selected ? scheme.accent : scheme.muted; visible: app.count>0; Behavior on width { enabled: settingsStore.value.animations; NumberAnimation { duration: 130 } } }
+                                onHoveredChanged: {
+                                    if(hovered) root.startHover(modelData,controls.x+apps.x+appRow.x+x-apps.contentX+width/2)
+                                    else root.stopHover(modelData)
+                                }
+                                onClicked: { root.previewApp=""; root.activate(modelData,controls.x+apps.x+appRow.x+x-apps.contentX+width/2) }
+                                TapHandler { acceptedButtons: Qt.RightButton; onTapped: { root.targetApp=app.modelData; root.targetX=controls.x+apps.x+appRow.x+app.x-apps.contentX+app.width/2; root.open("context") } }
                             }
                         }
                     }
@@ -144,17 +222,23 @@ Item {
             Loader {
                 id: content
                 active: overlay.visible
-                width: Math.min(parent.width-20,root.panel==="start" ? 640 : root.panel==="workspaces" ? 420 : root.panel==="context" || root.panel==="windows" ? 280 : 360)
+                width: Math.min(parent.width-20,root.panel==="start" ? 640 : root.panel==="search" ? 580 : root.panel==="settings" ? 900 : root.panel==="shortcuts" ? 620 : root.panel==="workspaces" ? 350 : root.panel==="tray" ? (item ? item.implicitWidth : 196) : root.panel==="context" || root.panel==="windows" ? 280 : 360)
                 height: Math.min(parent.height-root.barHeight-24,item ? item.implicitHeight : 0)
-                x: root.panel==="start" ? (settingsStore.value.centered ? (parent.width-width)/2 : 10) : root.panel==="workspaces" ? (parent.width-width)/2 : root.panel==="context" || root.panel==="windows" ? Math.max(10,Math.min(parent.width-width-10,root.targetX-width/2)) : parent.width-width-12
-                y: parent.height-root.barHeight-height-10
-                sourceComponent: ({start:startMenu,quick:quick,calendar:calendar,context:context,windows:windows,workspaces:workspaces,tray:tray})[root.panel] || null
-                onLoaded: if(root.panel==="start") item.focusSearch()
-                onSourceComponentChanged: if(active && settingsStore.value.animations && !R.Perf.reduceMotion) appear.restart()
-                NumberAnimation { id: appear; target: content; property: "opacity"; from: 0.3; to: 1; duration: 130 }
+                x: root.panel==="settings" ? (parent.width-width)/2 : root.panel==="start" || root.panel==="search" ? Math.max(10,Math.min(parent.width-width-10,settingsStore.value.centered ? (parent.width-width)/2 : left.width+10)) : root.panel==="workspaces" ? 10 : root.panel==="tray" ? Math.max(10,Math.min(parent.width-width-10,root.trayX-width/2)) : root.panel==="context" || root.panel==="windows" ? Math.max(10,Math.min(parent.width-width-10,root.targetX-width/2)) : parent.width-width-12
+                y: root.panel==="settings" ? Math.max(10,(parent.height-root.barHeight-height)/2) : parent.height-root.barHeight-height-8
+                sourceComponent: ({start:startMenu,search:searchMenu,settings:settingsPanel,shortcuts:shortcutsPanel,quick:quick,calendar:calendar,context:context,windows:windows,workspaces:workspaces,tray:tray})[root.panel] || null
+                onLoaded: if(root.panel==="start" || root.panel==="search") item.focusSearch()
+                onStatusChanged: {
+                    if(status===Loader.Ready && settingsStore.value.animations && !R.Perf.reduceMotion) appear.restart()
+                    else opacity=1
+                }
+                NumberAnimation { id: appear; target: content; property: "opacity"; from: 0.8; to: 1; duration: 120; easing.type: Easing.OutCubic }
             }
-            Component { id: startMenu; S.StartMenu { prefs: settingsStore; colors: scheme; output: root.output; onCloseRequested: root.close() } }
-            Component { id: quick; S.QuickPanel { colors: scheme; output: root.output; onCloseRequested: root.close() } }
+            Component { id: startMenu; S.StartMenu { prefs: settingsStore; colors: scheme; output: root.output; onCloseRequested: root.close(); onSettingsRequested: root.panel="settings" } }
+            Component { id: searchMenu; S.SearchPanel { prefs: settingsStore; colors: scheme; onCloseRequested: root.close(); onSettingsRequested: root.panel="settings" } }
+            Component { id: settingsPanel; S.SettingsPanel { prefs: settingsStore; colors: scheme; onCloseRequested: root.close(); onShortcutsRequested: root.panel="shortcuts" } }
+            Component { id: shortcutsPanel; S.ShortcutsPanel { colors: scheme; output: root.output; onCloseRequested: root.close() } }
+            Component { id: quick; S.QuickPanel { colors: scheme; prefs: settingsStore; output: root.output; onCloseRequested: root.close(); onSettingsRequested: root.panel="settings" } }
             Component { id: calendar; S.CalendarPanel { colors: scheme } }
             Component {
                 id: context
@@ -191,29 +275,52 @@ Item {
                     Text { x: 16; y: 12; text: "Desktops"; color: scheme.ink; font.pixelSize: 15; font.weight: Font.DemiBold }
                     ListView {
                         id: wsList; anchors.fill: parent; anchors.margins: 8; anchors.topMargin: 40; clip: true
-                        model: Wm.workspaces.filter(w=>!w.special && w.output===root.output)
-                        delegate: S.Tile { required property var modelData; colors: scheme; width: wsList.width; height: 43; text: "Desktop "+modelData.name; glyph: "desktop_windows"; selected: Wm.focusedWorkspace?.name===modelData.name; onClicked: { Wm.focusWorkspace(String(modelData.name)); root.close() } }
+                        model: root.localWorkspaces
+                        delegate: S.Tile { required property var modelData; colors: scheme; width: wsList.width; height: 43; text: "Desktop "+modelData.name; glyph: "desktop_windows"; selected: modelData.active; onClicked: { Wm.focusWorkspace(String(modelData.id)); root.close() } }
                     }
                 }
             }
-            Component {
-                id: tray
-                Rectangle {
-                    implicitHeight: Math.max(56,Math.ceil(R.Tray.items.length/6)*46+16); color: scheme.panel; radius: 8; border.color: scheme.border
-                    MouseArea { anchors.fill: parent }
-                    Grid {
-                        anchors.centerIn: parent; columns: 6; spacing: 5
-                        Repeater {
-                            model: R.Tray.items
-                            delegate: S.Tile {
-                                id: t; required property var modelData
-                                colors: scheme; width: 42; height: 42; hint: modelData.title || modelData.id || "Tray item"
-                                contentItem: S.Icon { anchors.centerIn: parent; width: 23; height: 23; path: t.modelData.iconPath ? "file://"+t.modelData.iconPath : R.Icons.path(t.modelData.iconName,true) }
-                                onClicked: { R.Tray.activate(modelData.service,0,0); root.close() }
-                                TapHandler { acceptedButtons: Qt.RightButton; onTapped: R.Tray.contextMenu(t.modelData.service,0,0) }
-                            }
+            Component { id: tray; S.TrayPanel { colors: scheme; onCloseRequested: root.close() } }
+        }
+    }
+    PanelWindow {
+        id: previewWindow
+        screen: root.modelData
+        visible: root.previewApp!=="" && root.previewWindows.length>0 && root.panel===""
+        color: "transparent"
+        anchors { bottom: true; left: true }
+        margins.bottom: root.barHeight+6
+        margins.left: Math.max(5,Math.min((root.modelData?.width || 1920)-implicitWidth-5,root.hoverX-implicitWidth/2))
+        implicitWidth: Math.min((root.modelData?.width || 1920)-10,root.previewWindows.length*184+12)
+        implicitHeight: 150
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.namespace: "glasspane-preview"
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        Rectangle {
+            anchors.fill: parent; radius: 7; color: scheme.panel; border.color: scheme.border
+            HoverHandler { id: previewHover; onHoveredChanged: if(hovered) hidePreview.stop(); else if(!root.hoverApp) hidePreview.restart() }
+            ListView {
+                id: previews
+                anchors.fill: parent; anchors.margins: 6; orientation: ListView.Horizontal; clip: true; spacing: 4
+                model: previewWindow.visible ? root.previewWindows : []
+                delegate: Button {
+                    id: win
+                    required property var modelData
+                    width: 180; height: previews.height; hoverEnabled: true
+                    background: Rectangle { radius: 4; color: win.hovered ? scheme.hover : scheme.field }
+                    contentItem: Item {
+                        S.Icon { x: 5; y: 3; width: 16; height: 16; appId: root.previewApp }
+                        Text { x: 26; y: 4; width: parent.width-55; text: win.modelData.title || root.previewApp; color: scheme.ink; font.pixelSize: 11; elide: Text.ElideRight }
+                        Rectangle {
+                            anchors.left: parent.left; anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.top: parent.top; anchors.topMargin: 25
+                            color: scheme.panel; radius: 3; clip: true
+                            S.Icon { anchors.centerIn: parent; width: 38; height: 38; appId: root.previewApp }
+                            ScreencopyView { anchors.fill: parent; captureSource: win.modelData.toplevel || null; live: false; visible: captureSource!==null }
                         }
+                        S.Tile { anchors.right: parent.right; anchors.top: parent.top; width: 23; height: 23; colors: scheme; compact: true; glyph: "close"; hint: "Close window"; onClicked: Wm.closeWindow(win.modelData.id) }
                     }
+                    onClicked: { Wm.focusWindow(modelData.id); root.previewApp=""; root.hoverApp="" }
                 }
             }
         }

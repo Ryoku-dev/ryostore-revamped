@@ -17,6 +17,7 @@ Rectangle {
     property string selectedApp: ""
     property string query: ""
     signal closeRequested()
+    signal settingsRequested()
     readonly property string term: query.trim().toLowerCase()
     readonly property var pins: prefs.startPins.map(id=>R.Dock.entryFor(id)).filter(a=>a && !a.noDisplay)
     readonly property var recents: Array.from(prefs.value.recent).map(id=>R.Dock.entryFor(id)).filter(a=>a && !a.noDisplay).slice(0,6)
@@ -27,7 +28,7 @@ Rectangle {
     border.color: colors.border
     clip: true
     implicitWidth: 640
-    implicitHeight: 690
+    implicitHeight: 650
     function focusSearch() { search.forceActiveFocus() }
     function run(app) { if (app && !preview) { prefs.launch(app); closeRequested() } }
     function power(action) {
@@ -87,7 +88,7 @@ Rectangle {
             visible: !root.listing
             model: root.pins
             cellWidth: width/6
-            cellHeight: 86
+            cellHeight: 82
             clip: true
             keyNavigationEnabled: true
             currentIndex: 0
@@ -146,7 +147,7 @@ Rectangle {
         }
         Item {
             Layout.fillWidth: true
-            Layout.preferredHeight: root.height < 500 ? 0 : 166
+            Layout.preferredHeight: root.height < 500 ? 0 : 168
             visible: !root.listing && root.prefs.value.showRecommended && root.height>=500
             ColumnLayout {
                 anchors.fill: parent; anchors.leftMargin: 34; anchors.rightMargin: 34; anchors.topMargin: 4; anchors.bottomMargin: 8
@@ -181,7 +182,7 @@ Rectangle {
                 anchors.fill: parent; anchors.leftMargin: 32; anchors.rightMargin: 32
                 Rectangle { width: 30; height: 30; radius: 15; color: root.colors.hover; Glyph { anchors.centerIn: parent; text: "person"; font.pixelSize: 21; color: root.colors.muted } }
                 Text { Layout.fillWidth: true; text: R.Session.user; color: root.colors.ink; font.family: root.colors.font; font.pixelSize: 13 }
-                Tile { colors: root.colors; glyph: "settings"; hint: "Ryoku Settings"; onClicked: { if (!root.preview) { root.closeRequested(); Quickshell.execDetached(["ryoku-shell","hub","open"]) } } }
+                Tile { colors: root.colors; glyph: "settings"; hint: "Glasspane Settings"; onClicked: { if (!root.preview) root.settingsRequested() } }
                 Tile { colors: root.colors; glyph: "power_settings_new"; hint: "Power"; selected: root.powerOpen; onClicked: root.powerOpen=!root.powerOpen }
             }
         }
