@@ -1,6 +1,6 @@
 id = "glasspane"
 name = "Glasspane"
-version = "0.1.6"
+version = "0.2.2"
 summary = "A familiar taskbar and Start menu for newcomers to Ryoku."
 description = "A Windows 11-inspired bottom taskbar and application launcher using genuine Linux applications and Ryoku services."
 license = "GPL-3.0-or-later"

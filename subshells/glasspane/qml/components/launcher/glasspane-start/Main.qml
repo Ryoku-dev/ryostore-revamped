@@ -32,8 +32,8 @@ Item {
                 active: win.visible
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom; anchors.bottomMargin: Math.max(40,settingsStore.value.taskbarHeight)+10
-                width: Math.min(root.page==="settings" ? 900 : 640,parent.width-20)
-                height: Math.min(root.page==="settings" ? 610 : root.page==="shortcuts" ? 620 : 650,parent.height-80)
+                width: Math.min(root.page==="settings" ? 1040 : 640,parent.width-20)
+                height: Math.min(item ? item.implicitHeight : 650,parent.height-80)
                 sourceComponent: root.page==="settings" ? settingsView : root.page==="shortcuts" ? shortcutsView : startView
                 onLoaded: if(root.page==="start") item.focusSearch()
                 Component { id: startView; S.StartMenu { prefs: settingsStore; colors: scheme; output: root.monitor; onCloseRequested: root.hide(); onSettingsRequested: root.page="settings" } }

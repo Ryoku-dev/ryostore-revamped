@@ -28,7 +28,7 @@ Rectangle {
     border.color: colors.border
     clip: true
     implicitWidth: 640
-    implicitHeight: 650
+    implicitHeight: Math.max(460,Math.min(650,350+Math.ceil(pins.length/6)*82))
     function focusSearch() { search.forceActiveFocus() }
     function run(app) { if (app && !preview) { prefs.launch(app); closeRequested() } }
     function power(action) {

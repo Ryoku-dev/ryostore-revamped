@@ -37,19 +37,6 @@ Rectangle {
             Text { width: parent.width; text: btn.title; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; color: btn.enabled ? root.colors.ink : root.colors.muted; font.pixelSize: 11; font.family: root.colors.font }
         }
     }
-    component FluentSlider: Slider {
-        id: slider
-        background: Rectangle {
-            x: slider.leftPadding; y: slider.topPadding + (slider.availableHeight-height)/2
-            width: slider.availableWidth; height: 4; radius: 2; color: root.colors.border
-            Rectangle { width: slider.visualPosition*parent.width; height: parent.height; radius: 2; color: root.colors.accent }
-        }
-        handle: Rectangle {
-            x: slider.leftPadding+slider.visualPosition*(slider.availableWidth-width); y: slider.topPadding+(slider.availableHeight-height)/2
-            width: 20; height: 20; radius: 10; color: root.colors.field; border.color: root.colors.border
-            Rectangle { anchors.centerIn: parent; width: slider.pressed ? 10 : 12; height: width; radius: width/2; color: root.colors.accent }
-        }
-    }
     ColumnLayout {
         id: body
         anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 18
@@ -66,13 +53,13 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Tile { colors: root.colors; glyph: root.audio?.muted ? "volume_off" : "volume_up"; enabled: !!root.audio; hint: "Mute"; onClicked: if(root.audio) root.audio.muted=!root.audio.muted }
-            FluentSlider { Layout.fillWidth: true; from: 0; to: 1.5; value: Math.min(1.5,root.audio?.volume || 0); enabled: !!root.audio; onMoved: if(root.audio) root.audio.volume=value }
+            FluentSlider { colors: root.colors; Layout.fillWidth: true; from: 0; to: 1.5; value: Math.min(1.5,root.audio?.volume || 0); enabled: !!root.audio; onMoved: if(root.audio) root.audio.volume=value }
             Text { text: Math.round((root.audio?.volume || 0)*100)+"%"; color: root.colors.ink; font.pixelSize: 11 }
         }
         RowLayout {
             Layout.fillWidth: true; visible: R.Devices.backlightAvailable
             Glyph { text: "brightness_6"; color: root.colors.ink; font.pixelSize: 23 }
-            FluentSlider { Layout.fillWidth: true; from: 1; to: 100; value: Math.max(1,R.Devices.backlightPct); onMoved: R.Devices.setBacklight(value) }
+            FluentSlider { colors: root.colors; Layout.fillWidth: true; from: 1; to: 100; value: Math.max(1,R.Devices.backlightPct); onMoved: R.Devices.setBacklight(value) }
         }
         Rectangle { Layout.fillWidth: true; height: 1; color: root.colors.border }
         RowLayout {

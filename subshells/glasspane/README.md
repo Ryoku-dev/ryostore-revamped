@@ -3,7 +3,7 @@
 A familiar Windows 11-inspired taskbar and Start menu for Ryoku Hyperion.
 Glasspane is a subshell, not a desktop environment or window manager.
 
-Development version 0.1.6 is unlisted. The bar and launcher use native Ryoku
+Development version 0.2.2 is unlisted. The bar and launcher use native Ryoku
 application, window, workspace, tray, notification, audio and power services.
 Pins and recent applications are stored in Glasspane's own settings file.
 No proprietary Microsoft assets are included.
@@ -31,3 +31,18 @@ no registered icon use a neutral, original application illustration.
 Local development install uses source glasspane-development and the bar,
 launcher/glasspane-start, notification/glasspane-toast and
 settings/glasspane-settings parts. This candidate is not listed or published.
+
+
+## Learn and personalise
+
+Open the taskbar gear to find eight settings and learning pages. The search
+field matches settings pages and educational topics. Learn Ryoku, Terminal
+basics, Installing applications and FAQ use a shared local content index.
+Package guidance detects the distribution from /etc/os-release and prioritises
+matching guidance. Example commands are copied, never executed by the guide.
+
+The taskbar's frosted appearance uses a blue-tinted acrylic approximation
+with subtle edge highlights. It does not capture the desktop or supply a
+native blur hook on this Niri session. Transparency and tint are configurable.
+Reset and restore are scoped to Glasspane's own preferences, with confirmation
+and a previous-preferences backup in the same settings file.

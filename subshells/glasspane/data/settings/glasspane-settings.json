@@ -148,6 +148,49 @@
           "default": 26,
           "min": 20,
           "max": 32
+        },
+        {
+          "id": "frosted",
+          "section": "look",
+          "label": "Frosted appearance",
+          "control": "toggle",
+          "key": "frosted",
+          "default": true
+        },
+        {
+          "id": "showKeyboard",
+          "section": "buttons",
+          "label": "Keyboard guide",
+          "control": "toggle",
+          "key": "showKeyboard",
+          "default": true
+        },
+        {
+          "id": "showConnectivity",
+          "section": "buttons",
+          "label": "Connectivity and sound",
+          "control": "toggle",
+          "key": "showConnectivity",
+          "default": true
+        },
+        {
+          "id": "showClock",
+          "section": "buttons",
+          "label": "Clock and date",
+          "control": "toggle",
+          "key": "showClock",
+          "default": true
+        },
+        {
+          "id": "tintStrength",
+          "section": "look",
+          "label": "Tint intensity",
+          "control": "slider",
+          "key": "tintStrength",
+          "default": 0.65,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
         }
       ]
     }

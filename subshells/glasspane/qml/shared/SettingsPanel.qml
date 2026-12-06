@@ -3,6 +3,8 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
+import "Learn.js" as Learn
 import shell.services as R
 
 Rectangle {
@@ -11,9 +13,45 @@ Rectangle {
     required property var prefs
     signal closeRequested()
     signal shortcutsRequested()
+    readonly property bool compact: width < 760
     property int page: 0
-    readonly property var pages: [{name:"Personalisation",icon:"palette"},{name:"Taskbar",icon:"dock_to_bottom"},{name:"Start menu",icon:"apps"},{name:"Help",icon:"help_outline"}]
-    implicitWidth: 900; implicitHeight: 610
+    property string query: ""
+    property string initialTopic: ""
+    property string distro: ""
+    property string confirmAction: ""
+    readonly property var pages: [
+        {id:"appearance",name:"Personalisation",icon:"palette",terms:"theme light dark system tint frost transparency accent animation"},
+        {id:"taskbar",name:"Taskbar",icon:"dock_to_bottom",terms:"alignment icons workspace keyboard clock tray connectivity preview"},
+        {id:"start",name:"Start menu",icon:"apps",terms:"pins pinned apps recommended reorder"},
+        {id:"learn",name:"Learn Ryoku",icon:"school",terms:"tiling window manager workspaces shortcuts getting started"},
+        {id:"terminal",name:"Terminal basics",icon:"terminal",terms:"commands navigation files sudo grep"},
+        {id:"packages",name:"Installing applications",icon:"download",terms:"pacman nixos arch flatpak packages"},
+        {id:"faq",name:"Frequently asked questions",icon:"quiz",terms:"FAQ questions help"},
+        {id:"recovery",name:"Help and recovery",icon:"help_outline",terms:"reset restore restart logs terminal troubleshooting"}
+    ]
+    readonly property var matchingPages: pages.filter(p=>(p.name+" "+p.terms).toLowerCase().includes(query.trim().toLowerCase()))
+    function navigate(id) {
+        const index=pages.findIndex(p=>p.id===id)
+        if(index<0) return
+        page=index; query=""; searchField.text=""; compactSearch.text=""; scroll.contentY=0
+    }
+    function openTopic(id) {
+        const topic=Learn.entries.find(t=>t.id===id)
+        if(topic) { navigate(topic.page); query=topic.title; searchField.text=topic.title; compactSearch.text=topic.title }
+        else if(id) navigate(id)
+    }
+    property bool ready: false
+    onInitialTopicChanged: if(ready && initialTopic) openTopic(initialTopic)
+    Component.onCompleted: { ready=true; if(initialTopic) openTopic(initialTopic) }
+    FileView {
+        id: osInfo
+        path: "/etc/os-release"
+        blockLoading: true
+        printErrors: false
+        onLoaded: root.distro=Learn.distroId(text())
+        Component.onCompleted: root.distro=Learn.distroId(text())
+    }
+    implicitWidth: 1040; implicitHeight: 720
     color: colors.panel; radius: 9; border.color: colors.border; clip: true
     MouseArea { anchors.fill: parent }
     component Heading: Text {
@@ -34,7 +72,7 @@ Rectangle {
         radius: 6; color: root.colors.field; border.color: root.colors.border
         RowLayout {
             anchors.fill: parent; anchors.margins: 14; spacing: 12
-            Glyph { text: card.glyph; font.pixelSize: 23; color: root.colors.ink }
+            Glyph { visible: !root.compact && !!card.glyph; text: card.glyph; font.pixelSize: 23; color: root.colors.ink }
             ColumnLayout {
                 Layout.fillWidth: true; spacing: 3
                 Text { Layout.fillWidth: true; text: card.title; font.pixelSize: 13; color: root.colors.ink; elide: Text.ElideRight }
@@ -74,11 +112,11 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true; Layout.fillHeight: true; spacing: 0
             Rectangle {
-                Layout.preferredWidth: Math.min(224,root.width*0.27); Layout.fillHeight: true; color: root.colors.panel
+                Layout.preferredWidth: root.compact ? 58 : Math.min(250,root.width*0.27); Layout.fillHeight: true; color: root.colors.panel
                 ColumnLayout {
-                    anchors.fill: parent; anchors.margins: 12; spacing: 7
+                    anchors.fill: parent; anchors.margins: root.compact ? 6 : 12; spacing: 7
                     RowLayout {
-                        Layout.fillWidth: true; Layout.bottomMargin: 20
+                        Layout.fillWidth: true; Layout.bottomMargin: 8; visible: !root.compact
                         Rectangle { width: 42; height: 42; radius: 21; color: root.colors.hover; Glyph { anchors.centerIn: parent; text: "person"; font.pixelSize: 26; color: root.colors.muted } }
                         ColumnLayout {
                             Layout.fillWidth: true
@@ -86,27 +124,41 @@ Rectangle {
                             Text { text: "Local account"; color: root.colors.muted; font.pixelSize: 11 }
                         }
                     }
+                    TextField {
+                        id: searchField
+                        visible: !root.compact
+                        Layout.fillWidth: true; Layout.preferredHeight: 36; Layout.bottomMargin: 10
+                        placeholderText: "Find a setting or topic"; placeholderTextColor: root.colors.muted
+                        color: root.colors.ink; font.pixelSize: 12
+                        background: Rectangle { radius: 5; color: root.colors.field; border.color: searchField.activeFocus ? root.colors.accent : root.colors.border }
+                        onTextEdited: { root.query=text; compactSearch.text=text; scroll.contentY=0 }
+                        Keys.onEscapePressed: { if(text) { text=""; compactSearch.text=""; root.query="" } else root.closeRequested() }
+                    }
                     Repeater {
                         model: root.pages
                         delegate: Button {
                             id: nav
                             required property var modelData
                             required property int index
-                            Layout.fillWidth: true; Layout.preferredHeight: 42; hoverEnabled: true
+                            Layout.fillWidth: true; Layout.preferredHeight: 38; hoverEnabled: true
+                            Accessible.name: nav.modelData.name
+                            ToolTip.visible: root.compact && nav.hovered
+                            ToolTip.text: nav.modelData.name
                             background: Rectangle {
                                 radius: 5; color: root.page===nav.index || nav.hovered ? root.colors.hover : "transparent"
                                 Rectangle { anchors.left: parent.left; anchors.verticalCenter: parent.verticalCenter; height: 19; width: 3; radius: 2; color: root.colors.accent; visible: root.page===nav.index }
                             }
                             contentItem: Row {
+                                anchors.centerIn: root.compact ? parent : undefined
                                 spacing: 10
                                 Glyph { text: nav.modelData.icon; color: root.colors.ink; font.pixelSize: 19; anchors.verticalCenter: parent.verticalCenter }
-                                Text { text: nav.modelData.name; color: root.colors.ink; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
+                                Text { visible: !root.compact; text: nav.modelData.name; color: root.colors.ink; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
                             }
-                            onClicked: { root.page=index; scroll.contentY=0 }
+                            onClicked: root.navigate(modelData.id)
                         }
                     }
                     Item { Layout.fillHeight: true }
-                    Text { text: "Glasspane · Ryoku"; color: root.colors.muted; font.pixelSize: 11 }
+                    Text { visible: !root.compact; text: "Glasspane · Ryoku"; color: root.colors.muted; font.pixelSize: 11 }
                 }
             }
             Flickable {
@@ -116,11 +168,21 @@ Rectangle {
                 ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
                 ColumnLayout {
                     id: body
-                    x: 18; y: 12; width: scroll.width-38; spacing: 9
-                    Text { Layout.fillWidth: true; text: root.pages[root.page].name; font.pixelSize: 29; font.weight: Font.DemiBold; color: root.colors.ink; Layout.bottomMargin: 12 }
+                    x: root.compact ? 10 : 18; y: 12; width: scroll.width-(root.compact ? 20 : 38); spacing: 9
+                    TextField {
+                        id: compactSearch
+                        visible: root.compact
+                        Layout.fillWidth: true; Layout.preferredHeight: 36
+                        placeholderText: "Find a setting or topic"; placeholderTextColor: root.colors.muted
+                        color: root.colors.ink; font.pixelSize: 12
+                        background: Rectangle { radius: 5; color: root.colors.field; border.color: compactSearch.activeFocus ? root.colors.accent : root.colors.border }
+                        onTextEdited: { root.query=text; searchField.text=text; scroll.contentY=0 }
+                        Keys.onEscapePressed: { if(text) { text=""; searchField.text=""; root.query="" } else root.closeRequested() }
+                    }
+                    Text { Layout.fillWidth: true; text: root.query.trim() ? "Search results" : root.pages[root.page].name; font.pixelSize: root.compact ? 22 : 28; wrapMode: Text.WordWrap; font.weight: Font.DemiBold; color: root.colors.ink; Layout.bottomMargin: 12 }
                     Loader {
                         Layout.fillWidth: true
-                        sourceComponent: [appearance,taskbar,start,help][root.page]
+                        sourceComponent: root.query.trim() ? results : [appearance,taskbar,start,learn,terminal,packages,faq,help][root.page]
                     }
                 }
             }
@@ -153,6 +215,12 @@ Rectangle {
                     }
                 }
             }
+            ToggleRow { title: "Frosted appearance"; description: "Cool acrylic tint and edge highlights (no live blur)"; glyph: "blur_on"; setting: "frosted" }
+            SettingRow {
+                title: "Tint intensity"; description: "Adjust the blue undertone"; glyph: "water_drop"
+                FluentSlider { colors: root.colors; Layout.preferredWidth: 110; from: 0; to: 1; stepSize: 0.05; value: root.prefs.value.tintStrength; onMoved: root.prefs.set("tintStrength",value) }
+                Text { text: Math.round(root.prefs.value.tintStrength*100)+"%"; color: root.colors.muted; font.pixelSize: 11 }
+            }
             ToggleRow { title: "Transparency effects"; description: "Let the desktop show through the taskbar"; glyph: "opacity"; setting: "translucent" }
             SettingRow {
                 title: "Accent colour"; description: "Choose Glasspane blue or follow Ryoku"; glyph: "palette"
@@ -173,17 +241,20 @@ Rectangle {
             }
             SettingRow {
                 title: "Taskbar size"; glyph: "height"
-                Slider { Layout.preferredWidth: 100; from: 40; to: 64; stepSize: 2; value: root.prefs.value.taskbarHeight; onMoved: root.prefs.set("taskbarHeight",Math.round(value)) }
+                FluentSlider { colors: root.colors; Layout.preferredWidth: 100; from: 40; to: 64; stepSize: 2; value: root.prefs.value.taskbarHeight; onMoved: root.prefs.set("taskbarHeight",Math.round(value)) }
                 Text { text: root.prefs.value.taskbarHeight+" px"; color: root.colors.muted; font.pixelSize: 11 }
             }
             SettingRow {
                 title: "Application icon size"; glyph: "photo_size_select_small"
-                Slider { Layout.preferredWidth: 100; from: 20; to: 32; stepSize: 2; value: root.prefs.value.iconSize; onMoved: root.prefs.set("iconSize",Math.round(value)) }
+                FluentSlider { colors: root.colors; Layout.preferredWidth: 100; from: 20; to: 32; stepSize: 2; value: root.prefs.value.iconSize; onMoved: root.prefs.set("iconSize",Math.round(value)) }
                 Text { text: root.prefs.value.iconSize+" px"; color: root.colors.muted; font.pixelSize: 11 }
             }
             ToggleRow { title: "Workspace counter"; description: "See occupied and active desktops"; glyph: "desktop_windows"; setting: "showCounter" }
             ToggleRow { title: "Search"; glyph: "search"; setting: "showSearch" }
             ToggleRow { title: "Task view"; glyph: "space_dashboard"; setting: "showWorkspaces" }
+            ToggleRow { title: "Keyboard guide"; glyph: "keyboard"; setting: "showKeyboard" }
+            ToggleRow { title: "Connectivity and sound"; glyph: "wifi"; setting: "showConnectivity" }
+            ToggleRow { title: "Clock and date"; glyph: "schedule"; setting: "showClock" }
             ToggleRow { title: "Hidden tray icons"; glyph: "expand_less"; setting: "showTray" }
             ToggleRow { title: "Window hover previews"; glyph: "web_asset"; setting: "hoverPreviews" }
         }
@@ -204,20 +275,75 @@ Rectangle {
                     Icon { appId: pin.modelData.id; Layout.preferredWidth: 25; Layout.preferredHeight: 25 }
                     Choice { text: "Start"; selected: root.prefs.startPins.includes(R.Dock.canonicalId(pin.modelData.id)); onClicked: root.prefs.togglePin(pin.modelData.id,false) }
                     Choice { text: "Taskbar"; selected: root.prefs.taskPins.includes(R.Dock.canonicalId(pin.modelData.id)); onClicked: root.prefs.togglePin(pin.modelData.id,true) }
+                    Choice { glyph: "arrow_back"; hint: "Move taskbar pin left"; visible: root.prefs.taskPins.includes(R.Dock.canonicalId(pin.modelData.id)); onClicked: root.prefs.movePin(R.Dock.canonicalId(pin.modelData.id),-1) }
+                    Choice { glyph: "arrow_forward"; hint: "Move taskbar pin right"; visible: root.prefs.taskPins.includes(R.Dock.canonicalId(pin.modelData.id)); onClicked: root.prefs.movePin(R.Dock.canonicalId(pin.modelData.id),1) }
                 }
             }
         }
     }
     Component {
+        id: results
+        ColumnLayout {
+            spacing: 8
+            Repeater {
+                model: root.matchingPages
+                delegate: SettingRow {
+                    required property var modelData
+                    title: modelData.name; description: "Settings page"; glyph: modelData.icon
+                    Choice { text: "Open"; onClicked: root.navigate(modelData.id) }
+                }
+            }
+            LearningPage { Layout.fillWidth: true; colors: root.colors; query: root.query; distro: root.distro; onNavigate: id=>root.navigate(id) }
+        }
+    }
+    Component {
+        id: learn
+        ColumnLayout {
+            spacing: 9
+            SettingRow { title: "Your configured keyboard shortcuts"; description: "Search the live Ryoku shortcut inventory"; glyph: "keyboard"; Choice { text: "Open"; onClicked: root.shortcutsRequested() } }
+            LearningPage { Layout.fillWidth: true; colors: root.colors; page: "learn" }
+        }
+    }
+    Component { id: terminal; LearningPage { colors: root.colors; page: "terminal" } }
+    Component { id: packages; LearningPage { colors: root.colors; page: "packages"; distro: root.distro } }
+    Component { id: faq; LearningPage { colors: root.colors; page: "faq"; onNavigate: id=>root.navigate(id) } }
+    Component {
         id: help
         ColumnLayout {
             spacing: 9
-            SettingRow { title: "Keyboard shortcuts"; description: "Learn the shortcuts actually configured on this system"; glyph: "keyboard"; Choice { text: "Open"; onClicked: root.shortcutsRequested() } }
-            Heading { text: "Getting around" }
-            Text { Layout.fillWidth: true; text: "Ryoku still uses a tiling window manager. New windows are arranged automatically. Use the workspace counter to switch desktops, and click an application on the taskbar to focus it. Right-click a taskbar icon to pin, rearrange or close its windows."; wrapMode: Text.WordWrap; color: root.colors.ink; font.pixelSize: 13 }
-            SettingRow { title: "Ryoku Settings"; description: "Configure the rest of your Linux desktop"; glyph: "settings"; Choice { text: "Open"; onClicked: { root.closeRequested(); Quickshell.execDetached(["ryoku-shell","hub","open"]) } } }
+            SettingRow { title: "Ryoku Settings"; description: "Configure the rest of your desktop"; glyph: "settings"; Choice { text: "Open"; onClicked: { root.closeRequested(); Quickshell.execDetached(["ryoku-shell","hub","open"]) } } }
+            SettingRow {
+                id: terminalRow
+                title: "Open a terminal"; description: "Use an installed terminal application"; glyph: "terminal"
+                readonly property var terminalApp: root.prefs.apps.find(a=>["kitty","foot","alacritty","ghostty","org.gnome.console","org.gnome.terminal","konsole","org.kde.konsole","xterm"].includes(String(a.id).toLowerCase().replace(/\.desktop$/,"")))
+                Choice { text: "Open"; enabled: !!terminalRow.terminalApp; onClicked: { const app=root.prefs.apps.find(a=>["kitty","foot","alacritty","ghostty","org.gnome.console","org.gnome.terminal","konsole","org.kde.konsole","xterm"].includes(String(a.id).toLowerCase().replace(/\.desktop$/,""))); if(app) { root.prefs.launch(app); root.closeRequested() } } }
+            }
+            SettingRow { title: "Reload the Ryoku shell"; description: "Temporarily removes desktop controls"; glyph: "refresh"; Choice { text: "Reload"; onClicked: root.confirmAction="reload" } }
+            SettingRow { title: "Reset Glasspane preferences"; description: "Only Glasspane is reset. A backup is kept."; glyph: "restart_alt"; Choice { text: "Reset"; onClicked: root.confirmAction="reset" } }
+            SettingRow { title: "Restore previous preferences"; description: "Recover the last Glasspane reset backup"; glyph: "history"; Choice { text: "Restore"; enabled: Object.keys(root.prefs.value.resetBackup || {}).length>0; onClicked: root.confirmAction="restore" } }
+            LearningPage { Layout.fillWidth: true; colors: root.colors; page: "recovery" }
             Heading { text: "About Glasspane" }
             Text { Layout.fillWidth: true; text: "Designed and maintained by aethctl. A familiar interface for Ryoku, not a replacement for your window manager."; wrapMode: Text.WordWrap; color: root.colors.muted; font.pixelSize: 12 }
+        }
+    }
+    Rectangle {
+        anchors.fill: parent; visible: !!root.confirmAction; color: "#66000000"; z: 100
+        MouseArea { anchors.fill: parent }
+        Rectangle {
+            anchors.centerIn: parent; width: Math.min(parent.width-32,410); height: confirmation.implicitHeight+40
+            color: root.colors.panel; border.color: root.colors.border; radius: 8
+            ColumnLayout {
+                id: confirmation
+                x: 20; y: 20; width: parent.width-40; spacing: 14
+                Text { Layout.fillWidth: true; text: root.confirmAction==="reload" ? "Reload Ryoku?" : root.confirmAction==="reset" ? "Reset Glasspane?" : "Restore preferences?"; color: root.colors.ink; font.pixelSize: 20; font.weight: Font.DemiBold }
+                Text { Layout.fillWidth: true; text: root.confirmAction==="reload" ? "Save your work first. Desktop controls will briefly disappear." : root.confirmAction==="reset" ? "Your current Glasspane preferences, pins and recent apps will be backed up. Other Ryoku settings will not change." : "Replace current Glasspane preferences with the last reset backup."; wrapMode: Text.WordWrap; color: root.colors.muted; font.pixelSize: 13 }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Item { Layout.fillWidth: true }
+                    Choice { text: "Cancel"; onClicked: root.confirmAction="" }
+                    Choice { text: "Confirm"; selected: true; onClicked: { const action=root.confirmAction; root.confirmAction=""; if(action==="reset") root.prefs.reset(); else if(action==="restore") root.prefs.restore(); else { root.closeRequested(); Quickshell.execDetached(["ryoku-shell","reload"]) } } }
+                }
+            }
         }
     }
 }

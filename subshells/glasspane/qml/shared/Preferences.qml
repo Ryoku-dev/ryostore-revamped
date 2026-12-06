@@ -19,6 +19,21 @@ Item {
     ])
     readonly property var taskPins: data.taskConfigured ? R.Dock.normalizedPins(data.taskPins) : R.Dock.normalizedPins(starter.slice(0,5))
     readonly property var startPins: data.startConfigured ? R.Dock.normalizedPins(data.startPins) : R.Dock.normalizedPins(starter)
+    readonly property var defaults: ({appearance:"light",accentChoice:"blue",translucent:true,frosted:true,tintStrength:0.65,centered:true,taskbarHeight:48,showSearch:true,showWorkspaces:true,showRecommended:true,animations:true,showTray:true,showCounter:true,showKeyboard:true,showConnectivity:true,showClock:true,hoverPreviews:true,iconSize:26,taskConfigured:false,startConfigured:false,taskPins:[],startPins:[],recent:[]})
+    function reset() {
+        const snapshot={}
+        for(const key of Object.keys(root.defaults)) snapshot[key]=data[key]
+        data.resetBackup=snapshot
+        for(const key of Object.keys(root.defaults)) data[key]=root.defaults[key]
+        file.writeAdapter()
+    }
+    function restore() {
+        const backup=data.resetBackup
+        if(!backup || !Object.keys(backup).length) return
+        for(const key of Object.keys(root.defaults)) if(key in backup) data[key]=backup[key]
+        data.resetBackup={}
+        file.writeAdapter()
+    }
     function set(key,value) {
         if (data[key]===value) return
         data[key]=value
@@ -58,6 +73,12 @@ Item {
             property string appearance: "light"
             property string accentChoice: "blue"
             property bool translucent: true
+            property bool frosted: true
+            property real tintStrength: 0.65
+            property bool showKeyboard: true
+            property bool showConnectivity: true
+            property bool showClock: true
+            property var resetBackup: ({})
             property bool centered: true
             property int taskbarHeight: 48
             property bool showSearch: true

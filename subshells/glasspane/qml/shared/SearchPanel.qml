@@ -5,12 +5,15 @@ import QtQuick.Layouts
 import Quickshell
 import shell.services as R
 import "AppModel.js" as Apps
+import "Learn.js" as Learn
 Rectangle {
     id: root
     required property var colors
     required property var prefs
     signal closeRequested()
     signal settingsRequested()
+    signal topicRequested(string id)
+    readonly property var topics: query.trim() ? Learn.search(query,"","").slice(0,3) : []
     property string query: ""
     readonly property var results: Apps.search(prefs.apps,query).slice(0,60)
     readonly property bool settingsMatch: !query.trim() || "glasspane settings personalisation appearance dark light taskbar".includes(query.trim().toLowerCase())
@@ -33,7 +36,7 @@ Rectangle {
                 font.family: root.colors.font; font.pixelSize: 14; background: Item {}
                 onTextEdited: { root.query=text; list.currentIndex=0 }
                 Keys.onDownPressed: { list.forceActiveFocus(); list.currentIndex=0 }
-                Keys.onReturnPressed: { if(root.results.length) root.launch(root.results[0]); else if(root.settingsMatch) root.settingsRequested() }
+                Keys.onReturnPressed: { if(root.results.length) root.launch(root.results[0]); else if(root.topics.length) root.topicRequested(root.topics[0].id); else if(root.settingsMatch) root.settingsRequested() }
                 Keys.onEscapePressed: root.closeRequested()
             }
         }
@@ -54,6 +57,14 @@ Rectangle {
             }
         }
         Tile { Layout.fillWidth: true; visible: root.settingsMatch; colors: root.colors; glyph: "settings"; text: "Glasspane Settings"; onClicked: root.settingsRequested() }
+        Repeater {
+            model: root.topics
+            delegate: Tile {
+                required property var modelData
+                Layout.fillWidth: true; colors: root.colors; glyph: "school"; text: modelData.title
+                onClicked: root.topicRequested(modelData.id)
+            }
+        }
         Text { text: "Apps"; font.pixelSize: 14; font.weight: Font.DemiBold; color: root.colors.ink }
         ListView {
             id: list

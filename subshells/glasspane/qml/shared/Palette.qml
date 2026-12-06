@@ -4,17 +4,25 @@ QtObject {
     property string appearance: "light"
     property string accentChoice: "blue"
     property bool translucent: true
+    property bool frosted: true
+    property real tintStrength: 0.65
     readonly property bool dark: appearance === "dark" || (appearance === "system" && R.Theme.dark)
-    readonly property color panel: dark ? "#242424" : "#f3f3f3"
-    readonly property color bar: dark ? (translucent ? "#ed202020" : "#202020") : (translucent ? "#f2edf3fa" : "#edf3fa")
-    readonly property color footer: dark ? "#202020" : "#e8e8e8"
-    readonly property color ink: dark ? "#f5f5f5" : "#202020"
-    readonly property color muted: dark ? "#b7b7b7" : "#606060"
-    readonly property color border: dark ? "#414141" : "#d3d3d3"
-    readonly property color hover: dark ? "#383838" : "#e5e5e5"
-    readonly property color selected: dark ? "#424242" : "#dce7f3"
-    readonly property color field: dark ? "#303030" : "#ffffff"
-    readonly property color accent: accentChoice === "system" ? R.Theme.primary : dark ? "#60cdff" : "#0067c0"
+    readonly property real tint: Math.max(0,Math.min(1,tintStrength))
+    readonly property color panel: dark ? "#20262f" : "#f3f6fa"
+    readonly property color bar: {
+        const neutral=dark ? Qt.rgba(0.12,0.13,0.15,1) : Qt.rgba(0.94,0.95,0.96,1)
+        const blue=dark ? Qt.rgba(0.10,0.16,0.24,1) : Qt.rgba(0.80,0.89,0.97,1)
+        const amount=frosted ? tint : 0
+        return Qt.rgba(neutral.r+(blue.r-neutral.r)*amount,neutral.g+(blue.g-neutral.g)*amount,neutral.b+(blue.b-neutral.b)*amount,translucent ? (dark ? 0.90 : 0.91) : 1)
+    }
+    readonly property color footer: dark ? "#1b222d" : "#e7edf5"
+    readonly property color ink: dark ? "#f1f5fa" : "#202a36"
+    readonly property color muted: dark ? "#b5c2d2" : "#556475"
+    readonly property color border: dark ? "#3b495b" : "#d4dee9"
+    readonly property color hover: dark ? "#354354" : "#e0e9f3"
+    readonly property color selected: dark ? "#3e5066" : "#d4e5f7"
+    readonly property color field: dark ? "#293340" : "#ffffff"
+    readonly property color accent: accentChoice === "system" ? R.Theme.primary : dark ? "#75c5ff" : "#0067c0"
     readonly property color accentText: dark ? "#102030" : "#ffffff"
     readonly property string font: "Noto Sans"
 }

@@ -12,8 +12,8 @@ Rectangle {
     readonly property var item: R.Tray.items.find(t=>t.service===service)
     readonly property var entries: flatten(item?.menu,0)
     readonly property int columns: Math.min(5,Math.max(1,R.Tray.items.length))
-    implicitWidth: service ? 250 : columns*36+16
-    implicitHeight: service ? Math.min(340,menuList.count*32+42) : Math.ceil(R.Tray.items.length/columns)*36+16
+    implicitWidth: service ? 250 : columns*34+12
+    implicitHeight: service ? Math.min(340,menuList.count*32+42) : Math.ceil(R.Tray.items.length/columns)*34+12
     radius: 7
     color: colors.panel
     border.color: colors.border
@@ -47,14 +47,14 @@ Rectangle {
                 id: cell
                 required property var modelData
                 colors: root.colors
-                width: 36; height: 36
+                width: 34; height: 34
                 hint: modelData.title || modelData.id || "Tray application"
                 contentItem: Item {
                     Icon {
                         anchors.centerIn: parent
-                        width: 18; height: 18
+                        width: 16; height: 16
                         tray: true
-                        themeName: cell.modelData.iconName || ""
+                        themeName: cell.modelData.status==="NeedsAttention" && cell.modelData.iconPath ? "" : cell.modelData.iconName || ""
                         path: cell.modelData.iconPath ? (cell.modelData.iconPath.startsWith("/") ? "file://"+cell.modelData.iconPath : cell.modelData.iconPath) : ""
                     }
                 }

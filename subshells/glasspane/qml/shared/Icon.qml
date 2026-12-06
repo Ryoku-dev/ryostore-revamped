@@ -13,7 +13,10 @@ Item {
     readonly property var entry: R.Dock.entryFor(appId)
     readonly property string preferred: R.Icons.path(themeName || entry?.icon || "",true)
     readonly property string fallback: R.Icons.appIcon(appId)
-    readonly property string resolved: preferred || path || fallback || R.Dock.iconFor(appId) || ""
+    readonly property var candidates: [preferred,path,fallback].filter((v,i,a)=>!!v && a.indexOf(v)===i)
+    property int attempt: 0
+    onCandidatesChanged: attempt=0
+    readonly property string resolved: candidates[attempt] || ""
     Image {
         id: art
         anchors.fill: parent
@@ -24,6 +27,7 @@ Item {
         smooth: true
         mipmap: !root.tray
         visible: status===Image.Ready
+        onStatusChanged: if(status===Image.Error && root.attempt<root.candidates.length-1) root.attempt++
     }
     Image {
         anchors.fill: parent

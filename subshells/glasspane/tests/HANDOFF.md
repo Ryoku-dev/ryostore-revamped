@@ -38,3 +38,22 @@ returned 119 rows including category headings. Unknown local app IDs retain
 the original generic application icon rather than using a dot grid. The
 notification component was installed but the existing notification design was
 not replaced.
+
+## 0.2.1 Fluent and learning refinement
+
+Cool-tinted BarMaterial, consistent 16px status artwork, symmetric gear,
+signal strength and battery buckets, shared slider, distinct Search with
+learning results, eight settings pages, FAQ, safe terminal examples, Arch,
+NixOS and Flatpak guidance. Current distro comes from /etc/os-release.
+Reset/restore with a scoped backup tested in temporary XDG configuration.
+All eight Settings pages instantiated on the installed QML runtime.
+
+No compositor-wide blur configuration or global theme changes. Current Niri
+session uses the tinted fallback. Native hardware actions, exhaustive tray
+menu interactions, hover screenshots, clipboard integration and mixed-DPI
+testing require manual verification. Notification design remains independent.
+
+0.2.2: stable lesson ordering, FAQ title activation and compact settings navigation
+for small logical widths. Both palettes rendered in an isolated Niri session
+over bright and dark colour samples. Native full-size settings checked on both
+connected monitors; both are currently at scale 1.

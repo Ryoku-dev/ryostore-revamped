@@ -15,11 +15,12 @@ Rectangle {
     property string query: ""
     property bool loaded: false
     property bool failed: false
+    property bool essentials: false
     readonly property var rows: {
         const result=[]
         const term=query.trim().toLowerCase()
         for (const category of categories) {
-            const matches=(category.binds || []).filter(b=>!b.disabled && (category.name+" "+b.desc+" "+(b.keys || []).join(" ")).toLowerCase().includes(term))
+            const matches=(category.binds || []).filter(b=>!b.disabled && (!root.essentials || /terminal|launcher|close window|full screen|float or tile|focus window|workspace|settings|screenshot|clipboard/i.test(b.desc || "")) && (category.name+" "+b.desc+" "+(b.keys || []).join(" ")).toLowerCase().includes(term))
             if(matches.length) {
                 result.push({heading:true,title:category.name})
                 for(const b of matches) result.push({heading:false,title:b.desc || "",keys:b.keys || [],hint:b.unhonored || b.hint || ""})
@@ -50,13 +51,20 @@ Rectangle {
             Text { Layout.fillWidth: true; text: "Keyboard shortcuts"; font.pixelSize: 22; font.weight: Font.DemiBold; color: root.colors.ink }
             Tile { colors: root.colors; glyph: "close"; hint: "Close"; onClicked: root.closeRequested() }
         }
-        Text { Layout.fillWidth: true; text: "Learn your current Ryoku shortcuts. These are read from your actual configuration."; wrapMode: Text.WordWrap; font.pixelSize: 12; color: root.colors.muted }
+        Text { Layout.fillWidth: true; text: "Learn your actual Ryoku shortcuts. Super is usually the Windows-logo key."; wrapMode: Text.WordWrap; font.pixelSize: 12; color: root.colors.muted }
         TextField {
             Layout.fillWidth: true; Layout.preferredHeight: 38
             placeholderText: "Find a shortcut"; placeholderTextColor: root.colors.muted; color: root.colors.ink
             background: Rectangle { radius: 5; color: root.colors.field; border.color: root.colors.border }
             onTextEdited: root.query=text
             Keys.onEscapePressed: root.closeRequested()
+        }
+        RowLayout {
+            Layout.fillWidth: true
+            Tile { colors: root.colors; text: "All shortcuts"; selected: !root.essentials; onClicked: root.essentials=false }
+            Tile { colors: root.colors; text: "Essentials"; selected: root.essentials; onClicked: root.essentials=true }
+            Item { Layout.fillWidth: true }
+            Tile { colors: root.colors; glyph: "refresh"; hint: "Refresh shortcuts"; enabled: !legend.running; onClicked: { root.failed=false; legend.running=true } }
         }
         ListView {
             id: list
