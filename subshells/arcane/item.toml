@@ -1,7 +1,7 @@
 #:schema ../../schema/item.schema.json
 id = "arcane"
 name = "Arcane"
-version = "0.5.2"
+version = "1.0.0"
 summary = "An antique tarot deck brought to life as a desktop bar."
 description = "An antique instrument rail, a compact rotating tarot deck and the Grimoire application launcher. Reliquary and Nocturne palettes."
 license = "GPL-3.0-or-later"
@@ -11,7 +11,9 @@ origin = "ryoku-original"
 accent = "#783f43"
 surface = "#e3d4b4"
 preview = "preview.webp"
-listed = false
+listed = true
+downloadPaused = true
+downloadPauseReason = "Awaiting current resource measurement and independent Hyperion release review."
 
 [shell]
 entry = "qml/components/bar/arcane/Main.qml"

@@ -22,24 +22,24 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "30d75f24268c9ebc07659bd8e3ad4fd0dd3aef419e0d725bcd9a8f6f0b81508f",
-      "size": 5612,
+      "sha256": "79747afc5d59c73dcbdfdd2e321a0cecbd20387c14a1be05a57c86a4bf7765d8",
+      "size": 5708,
       "source": "README.md"
     },
     {
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "059c383e8568a6fa9f3ead692c0e059e3bf14c633e2c72ff29e46495619db075",
-      "size": 973,
+      "sha256": "78b784fd2b1883fcd56a4c9657f987c4cde73c2b02f10dabfa65187bca425985",
+      "size": 1257,
       "source": "data/KEYBINDINGS.md"
     },
     {
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "9a9ba5b112d59bdf124a76c320baf04aebe2be2548bf257b02342bf6e1d4ab09",
-      "size": 1351,
+      "sha256": "92e60c591b9dfa5e52168928334d9785636c29da393749bbca3e145350a6fc82",
+      "size": 2164,
       "source": "data/keybindings.json"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "eb006043cd491eb11b303d89a93b8bd66aa1bb50bed03204cb30ca20aa1b5402",
-      "size": 1277,
+      "sha256": "e1d2b45b28c440cfe74cbc4a20d4c75244029d7fea8c54f96607b2d7eef50d46",
+      "size": 1401,
       "source": "item.toml"
     },
     {
@@ -126,8 +126,8 @@
       "destination": "qml/components/bar/arcane/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "89228949160f5781e8fcf69f2e9465d1d9fa0d620c78d6d805819e0bdb1fe858",
-      "size": 6634,
+      "sha256": "4cf025e2c11a0442db0f4bc191d87b9f0fb8d928e6d076c7907f33eaca41093c",
+      "size": 6680,
       "source": "qml/components/bar/arcane/Main.qml"
     },
     {
@@ -174,8 +174,8 @@
       "destination": "qml/components/bar/arcane/SettingsPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "0e83d23b898831a3d2830860071459cf26696ca847c34cd8008253615594fb8b",
-      "size": 17950,
+      "sha256": "09b9397de6fcdabe18f7d94873ddff02971544d61c5b8ef50b1e8c4271acb76e",
+      "size": 19623,
       "source": "qml/components/bar/arcane/SettingsPanel.qml"
     },
     {
@@ -718,7 +718,7 @@
   "id": "arcane",
   "parts": {
     "bar": {
-      "bytes": 11746211,
+      "bytes": 11748150,
       "files": [
         "qml/components/bar/arcane/Bar.qml",
         "qml/components/bar/arcane/CardControls.qml",
@@ -788,7 +788,7 @@
       ]
     },
     "core": {
-      "bytes": 43712,
+      "bytes": 43932,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -797,7 +797,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11965910,
+      "bytes": 11968946,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -887,7 +887,7 @@
       ]
     },
     "desktopWidgets/arcane-widgets": {
-      "bytes": 11689423,
+      "bytes": 11689643,
       "files": [
         "qml/components/bar/arcane/Cards.js",
         "qml/components/bar/arcane/art/back.svg",
@@ -947,7 +947,7 @@
       ]
     },
     "launcher/arcane-grimoire": {
-      "bytes": 54380,
+      "bytes": 54600,
       "files": [
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
@@ -957,7 +957,7 @@
       ]
     },
     "notification/arcane-letters": {
-      "bytes": 87445,
+      "bytes": 87665,
       "files": [
         "qml/components/notification/arcane-letters/Main.qml",
         "qml/shared/ArcanePalette.qml",
@@ -968,13 +968,13 @@
       ]
     },
     "settings/arcane-settings": {
-      "bytes": 44885,
+      "bytes": 45105,
       "files": [
         "data/settings/arcane-settings.json"
       ]
     },
     "wallpaperPicker/arcane-wallpapers": {
-      "bytes": 62853,
+      "bytes": 63073,
       "files": [
         "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
         "qml/shared/ArcanePalette.qml",
@@ -1271,5 +1271,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.5.2"
+  "version": "1.0.0"
 }

@@ -66,6 +66,7 @@ Item {
             property var hiddenModules: []
             property var modulePositions: ({})
             property string deckDepth: "balanced"
+            property var previousChimes: ({})
         }
     }
     PanelWindow {

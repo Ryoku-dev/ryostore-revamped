@@ -1,98 +1,120 @@
 # Arcane
 
-An antique desktop bar with a floating interactive tarot deck and an illuminated
-manuscript application launcher. Reliquary uses warm parchment; Nocturne uses
-charcoal, ivory and muted rose. Choose the theme in Hub settings.
+An antique tarot-inspired desktop for Ryoku Hyperion, designed and maintained by
+[aethctl](https://github.com/aethctl). Arcane combines an interactive tarot deck,
+a configurable bar, an application launcher and optional desktop instruments.
+Reliquary uses warm parchment; Nocturne uses dark vellum and restrained pigments.
 
-## The Deck
+![Arcane desktop preview](preview.webp)
 
-Click Arcane to open a floating stack of cards in the centre of the screen. Use the mouse wheel, arrow buttons or
-keyboard arrows to browse. Click the front card or press Enter to turn it over and reveal its controls.
-The Magician opens the Grimoire directly. Click the caption below the card,
-click outside, or press Escape to return to the deck. Escape or an outside
-click closes the deck when browsing.
+## Installation
+
+Requires a current Ryoku v2 Hyperion installation with the contributed component
+and desktop widget APIs. Arcane is a standalone bar and component collection,
+not an operating system or compositor.
+
+The first release candidate is visible in RyoStore but downloads remain paused
+until current resource measurements and independent machine review are complete.
+
+Once downloads are enabled, select Arcane in RyoStore. Choose only the parts
+you want, or install them together:
+
+```sh
+ryostore install subshells arcane --part bar --part launcher/arcane-grimoire --part wallpaperPicker/arcane-wallpapers --part notification/arcane-letters --part settings/arcane-settings --part desktopWidgets/arcane-widgets
+ryoku-shell shells commit
+ryoku-shell shells sync
+```
+
+Select Arcane as your bar in Ryoku settings, then select the optional designs
+in their respective settings. Desktop widgets are enabled separately through
+the native desktop editor. Installation does not enable widgets or replace
+your notification sounds automatically.
+
+## The deck
+
+Click Arcane to open the deck. Scroll, use the arrow controls or press the
+left and right arrow keys to browse. Click the centre card or press Enter to
+open its controls. Escape returns or closes the deck.
 
 | Card | Instrument |
 | --- | --- |
-| The Magician | The Grimoire application launcher |
-| The High Priestess | Notification archive |
+| The Magician | Grimoire application launcher |
+| The High Priestess | Notifications |
 | The Hermit | Focus, keep awake and night light |
-| Wheel of Fortune | CPU, memory, battery and power menu |
+| Wheel of Fortune | System and power |
 | Temperance | Volume and mute |
-| The Star | Wi-Fi and Bluetooth |
+| The Star | Connectivity |
 | The Moon | Media playback |
 | The Sun | Date, time and weather |
-| The Chariot | Workspaces on the current output |
+| The Chariot | Workspaces |
 
-The Grimoire opens as a framed search field and reveals matching desktop
-entries beneath it as the user types. It is also an independent
-launcher contribution. Arcane's bar does not replace the user's other desktop
-surfaces. Existing Ryoku shortcuts and recovery routes are preserved.
+The bar supports framed and pill styles, spread and fit arrangements, per-module
+visibility, ordering and placement. In fit mode, alignment applies to the whole
+group. The deck cog opens Arcane Settings, including theme and animation options.
 
-## Development
+## Optional components
 
-- `qml/components/bar/arcane/`: bar, deck, controls and card artwork.
-- `qml/shared/`: shared palette and Grimoire implementation.
-- `qml/components/launcher/arcane-grimoire/`: independent launcher entry.
-- `data/settings/arcane-settings.json`: Hub preferences.
-- `qml/Preview.qml`: non-destructive interactive preview.
-- `qml/LayoutCheck.qml`: native layout regression fixture.
+- Grimoire: searchable desktop entries, pins and recent applications.
+- Wallpapers: landscape preview and scrollable collection from Ryogami's
+  configured wallpaper directory. Applies the selected image through Ryogami.
+- Letters: tarot-inspired notification banners with native actions and dismissal.
+- Instruments: Astrarium clock, Muse media player, Wheel system gauges,
+  Deck Quick Access, Weather Almanac, nine decorative tarot faces and the
+  Celestial Visualiser. The rail can be placed at a monitor edge in the native
+  editor. Right-click the visualiser in edit mode to select one of nine faces.
 
-Version 0.3 is unlisted. Original tarot artwork and source attribution are in
-PROVENANCE.txt. The resized and recolored PNG faces have SVG fallbacks.
-Inspired by diinki's Linux Antiquity, with no code or assets copied from it.
+The visualiser renders only the selected tarot artwork and mirrored spectrum
+on a transparent background. It follows the default playback sink monitor and
+shares AudioBars when that service targets the same sink. A scoped CavaFeed
+otherwise supplies the spectrum. Audio analysis respects performance policy.
 
-Native preview and layout tests are development checks, not release evidence.
-Full installed integration, cross-compositor testing and release measurement
-remain required before listing.
+## Settings, dependencies and recovery
+
+Arcane uses Hyperion's Quickshell, Qt Quick, native audio, media, weather,
+workspace, notification and desktop widget services, plus Ryogami. It needs
+no separate weather API key, notification server or external download at
+runtime. Network-backed weather is handled by Ryoku's existing service.
+
+Arcane stores its own preferences in
+`~/.config/ryoku/subshells/arcane/settings.json`, and launcher history in
+`~/.config/ryoku/arcane-grimoire.json`. Placement and per-monitor tarot selection
+are stored by Ryoku's widget editor. XDG directory overrides are respected.
+
+Notification chimes are opt-in through Arcane Settings. This copies two bundled
+WAV files into the XDG data directory under `ryoku/arcane/sounds` and changes
+only the normal and critical notification sound file paths through Ryoku's
+settings API. Restore returns the recorded prior paths when the current value
+still belongs to Arcane, leaving later user edits alone. Volume, enabled flags
+and Do Not Disturb remain under Ryoku's control. Restore sounds before removing
+Arcane, or select your preferred sounds in Ryoku settings afterwards.
+
+To switch away, choose your previous bar and component designs, and disable
+Arcane widgets through the editor. Remove Arcane through RyoStore after
+switching. Personal settings are not deleted automatically.
+
+## Development and review
 
 From the catalogue root:
 
 ```sh
 python3 tools/test.py subshells/arcane
 python3 tools/build.py subshells/arcane
+python3 tools/build.py --check
 ```
 
-The bar includes compact settings and a wallpaper gallery. The gallery reads Ryogami’s configured static wallpaper directory and applies selected images on the current output through Ryogami. Advanced wallpaper options remain in Ryogami.
+The implementation lives under `qml/components/`, shared palette and controls
+under `qml/shared/`, and Hub settings descriptors under `data/settings/`.
+`qml/LayoutCheck.qml` exercises the card control layouts at several sizes.
 
-Bar preferences support framed or pill styling, spread or fit arrangement, left/centre/right fit alignment and independent module order and visibility. The deck has a settings shortcut. The wallpaper picker is independently selectable and integrates the usual Ryogami wallpaper shortcut.
+Development has been performed on NixOS with Niri and Hyperion. Unit and native
+component checks are not a substitute for an independent review, clean installed
+session, removal/restore testing and the store's resource measurement run.
+Download activation remains gated on these checks.
 
-Settings has separate scrollable Appearance and Modules views, with persistent deck depth, style, alignment, visibility and ordering. The wallpaper gallery uses the target monitor aspect ratio, a full-size preview and a two-column landscape thumbnail list.
+See [PROVENANCE.txt](PROVENANCE.txt) for the original Rider–Waite–Smith artwork
+and scan sources. The original tarot artwork is by Pamela Colman Smith.
+The weather dial takes visual inspiration from diinki's Linux Antiquity;
+Arcane's implementation is independent. Original code and assets are covered
+by [LICENSE](LICENSE), with historical artwork attribution retained separately.
 
-Nocturne switches the tarot illustrations as well as the interface palette.
-Each reversed card has an original engraved sigil. Module positions are saved
-independently of their order and applied in Spread mode; Fit groups the enabled
-modules at the chosen screen alignment. At least one access route to settings
-is retained if both the Arcane and Settings modules are hidden.
-
-Arcane Instruments is a separately installable desktop widget contribution:
-Astrarium (analogue clock), Muse (media controls), and Wheel (CPU and memory
-dials). Widgets use Ryoku's existing placement, scale and editor infrastructure.
-They are not enabled automatically.
-
-Nocturne retains the original card pigments and ink while reducing the luminance of the printed artwork. Settings includes illustrated theme swatches and a linked creator credit. The wallpaper gallery has a monitor-proportioned showcase and a horizontally scrollable collection.
-
-Designer, Creator and Maintainer: [aethctl](https://github.com/aethctl).
-
-Arcane Letters is a native notification design. Ryoku retains notification
-timing, actions, dismissal, sound policy and Do Not Disturb. Settings offers
-two original synthesized bell cues (normal and critical), copied to a stable
-user data directory before selecting them through Ryoku's sound settings.
-
-Arcane Instruments additionally includes a circular audio spectrum using the
-shared AudioBars service, a horizontal or vertical Deck Quick Access rail,
-nine individually placeable decorative cards, and a Weather Almanac using
-Ryoku's weather service. Place the rail at a monitor edge using the native
-desktop editor; its size selector changes its orientation. It opens individual
-card controls directly while the widget itself stays below application windows.
-The weather dial is independently implemented, inspired by the elemental
-geometry of diinki's Linux Antiquity WeatherWidget.qml.
-
-The Celestial Visualiser is one square widget with a selectable tarot face.
-Right-click the widget in the desktop editor and open its custom options to
-choose any of the nine cards. The choice is stored in the monitor's widget
-options, not in global Arcane settings. The default face is The Star.
-The visualiser follows the default playback sink monitor, sharing AudioBars
-when it already targets that sink and using a scoped CavaFeed otherwise.
-It respects Ryoku's performance and visibility lifecycle.
-The visualiser has no backing plate or ornamental frame; only the selected tarot artwork and mirrored spectrum are drawn.
+**Designer, Creator and Maintainer:** [aethctl](https://github.com/aethctl)

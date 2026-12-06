@@ -5,6 +5,7 @@ import QtQuick.Controls
 import Ryoku.Ui.Singletons
 import Quickshell
 import Quickshell.Io
+import shell.services as R
 import "Cards.js" as C
 
 Item {
@@ -14,12 +15,46 @@ Item {
     property bool preview: false
     property string page: "appearance"
     property string soundStatus: ""
+    property bool soundBusy: false
+    readonly property var cueNames: ["notification","notification-critical"]
+    function currentCue(name) { return String(R.Config.sounds?.events?.[name]?.file || "") }
+    function arcaneCue(name) { return soundDir+(name==="notification" ? "/chime.wav" : "/chime-critical.wav") }
+    function applyCues(restore,index,backup) {
+        if (index>=cueNames.length) {
+            if (restore) set("previousChimes",backup)
+            soundStatus=restore ? "Previous sounds restored" : "Arcane chimes selected"
+            soundBusy=false
+            return
+        }
+        const name=cueNames[index]
+        if (restore && (!(name in backup) || currentCue(name)!==arcaneCue(name))) {
+            if (name in backup) delete backup[name]
+            applyCues(restore,index+1,backup)
+            return
+        }
+        Bus.call("settings.patch",{path:"sounds.events."+name+".file",value:restore ? backup[name] : arcaneCue(name)},function(ok,result,error) {
+            if (!ok) {
+                soundStatus="Sound change failed; retry to finish"
+                if (restore) set("previousChimes",backup)
+                soundBusy=false
+                return
+            }
+            if (restore) delete backup[name]
+            applyCues(restore,index+1,backup)
+        })
+    }
+    function restoreChimes() {
+        if (preview || soundBusy) return
+        soundBusy=true
+        applyCues(true,0,Object.assign({},prefs.previousChimes || {}))
+    }
     readonly property string soundDir: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME")+"/.local/share")+"/ryoku/arcane/sounds"
     function localAsset(name) {
         return decodeURIComponent(Qt.resolvedUrl("art/"+name).toString().replace(/^file:\/\//,""))
     }
     function installChimes() {
-        if (preview || prepareSounds.running || copySounds.running) return
+        if (preview || soundBusy || prepareSounds.running || copySounds.running) return
+        soundBusy=true
         soundStatus="Preparing Arcane chimes…"
         prepareSounds.running=true
     }
@@ -28,20 +63,22 @@ Item {
         command: ["mkdir","-p",root.soundDir]
         onExited: code => {
             if(code===0) copySounds.running=true
-            else root.soundStatus="Could not create sound directory"
+            else { root.soundStatus="Could not create sound directory"; root.soundBusy=false }
         }
     }
     Process {
         id: copySounds
         command: ["cp","--",root.localAsset("chime.wav"),root.localAsset("chime-critical.wav"),root.soundDir]
         onExited: code => {
-            if(code!==0) { root.soundStatus="Could not copy Arcane chimes"; return }
-            Bus.call("settings.patch",{path:"sounds.events.notification.file",value:root.soundDir+"/chime.wav"},function(ok,result,error) {
-                if (!ok) { root.soundStatus="Could not set notification sound"; return }
-                Bus.call("settings.patch",{path:"sounds.events.notification-critical.file",value:root.soundDir+"/chime-critical.wav"},function(ok,result,error) {
-                    root.soundStatus=ok ? "Arcane chimes selected" : "Normal chime selected; critical failed"
-                })
-            })
+            if(code!==0) { root.soundStatus="Could not copy Arcane chimes"; root.soundBusy=false; return }
+            const backup=Object.assign({},root.prefs.previousChimes || {})
+            for (const name of root.cueNames) {
+                const current=root.currentCue(name)
+                if (current!==root.arcaneCue(name)) backup[name]=current
+                else if (!(name in backup)) backup[name]=""
+            }
+            root.set("previousChimes",backup)
+            root.applyCues(false,0,backup)
         }
     }
     readonly property var order: C.normalizeOrder(prefs.moduleOrder)
@@ -327,7 +364,8 @@ Item {
             RowLayout {
                 Layout.fillWidth: true
                 Label { text: "Notification sounds" }
-                Segment { text: "Arcane"; enabled: !root.preview; onClicked: root.installChimes() }
+                Segment { text: "Arcane"; enabled: !root.preview && !root.soundBusy; onClicked: root.installChimes() }
+                Segment { text: "Restore"; enabled: !root.preview && !root.soundBusy && Object.keys(root.prefs.previousChimes || {}).length>0; onClicked: root.restoreChimes() }
                 Segment { text: "Preview"; enabled: !root.preview; onClicked: Quickshell.execDetached(["ryoku-shell","sound","notification"]) }
             }
             Text { Layout.fillWidth: true; visible: !!root.soundStatus; text: root.soundStatus; color: root.colors.muted; font.family: root.colors.serif; font.pixelSize: 11 }
