@@ -69,3 +69,7 @@ Arcane Instruments is a separately installable desktop widget contribution:
 Astrarium (analogue clock), Muse (media controls), and Wheel (CPU and memory
 dials). Widgets use Ryoku's existing placement, scale and editor infrastructure.
 They are not enabled automatically.
+
+Nocturne retains the original card pigments and ink while reducing the luminance of the printed artwork. Settings includes illustrated theme swatches and a linked creator credit. The wallpaper gallery has a monitor-proportioned showcase and a horizontally scrollable collection.
+
+Designer, Creator and Maintainer: [aethctl](https://github.com/aethctl).

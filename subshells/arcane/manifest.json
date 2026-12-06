@@ -14,16 +14,16 @@
       "destination": "PROVENANCE.txt",
       "install": true,
       "mode": "0644",
-      "sha256": "1991509a2a7995226bc4f3334b95615d809e8cfe6d3324b76484ed6a1b6585a3",
-      "size": 1578,
+      "sha256": "cb136a1b1b21bc0aa00905d1af80524231a52ca84600e81c0f8b7055295e92fe",
+      "size": 1674,
       "source": "PROVENANCE.txt"
     },
     {
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "1636cd78c598e23264cc27805f6a075eab968d4e1c177999667afe539bffa342",
-      "size": 3737,
+      "sha256": "a9367029150d57dc26d9c2504781f3679e4ed1100b57f8b5b693ad414d168f0b",
+      "size": 4091,
       "source": "README.md"
     },
     {
@@ -54,7 +54,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "a0c5a2ecd390415bbd855ceae330f3a966563ddf0a3140f32befe45d5e5a3eea",
+      "sha256": "f94724dca81f423413acc4f4534b8b88ecdf10dddff372859e4a595d9ab3f5ce",
       "size": 1137,
       "source": "item.toml"
     },
@@ -126,7 +126,7 @@
       "destination": "qml/components/bar/arcane/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3c6f8f9d4c946a3b67677edb67f16fc1e0823f17a6a53187f408f2e552ce5472",
+      "sha256": "5b36e2c46dfd59246e9ba67c8311a1fff8163cb8c206ece54c4eccdac41c7305",
       "size": 6271,
       "source": "qml/components/bar/arcane/Main.qml"
     },
@@ -166,16 +166,16 @@
       "destination": "qml/components/bar/arcane/SettingsFrame.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "16d39780d0095b4a1d4374a5e42e383398a3ef1089a6b688b0daf4e2f3946b59",
-      "size": 1972,
+      "sha256": "acdc9e26c733c80c4ec50222e45f4d15e84340e68648e827b987544b8a4b26c2",
+      "size": 1975,
       "source": "qml/components/bar/arcane/SettingsFrame.qml"
     },
     {
       "destination": "qml/components/bar/arcane/SettingsPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "1929d62af763504ec77bfe76764916a86a89e676ca9e69b2a0dafb72e3924c5c",
-      "size": 10993,
+      "sha256": "2ac18ca83c2f8bf892a3348b0f8afdb2bb37010ec60fa7f50782ba93e0668100",
+      "size": 15768,
       "source": "qml/components/bar/arcane/SettingsPanel.qml"
     },
     {
@@ -206,8 +206,8 @@
       "destination": "qml/components/bar/arcane/art/chariot-night.png",
       "install": true,
       "mode": "0644",
-      "sha256": "499cee0772af4c9b487abb9d4bd07b4e67fd067557945916079970c586377477",
-      "size": 502527,
+      "sha256": "1230b9fee24a16f69bd906475fda640f9858579bdb9aa3c0790e28a56a57b079",
+      "size": 608598,
       "source": "qml/components/bar/arcane/art/chariot-night.png"
     },
     {
@@ -238,8 +238,8 @@
       "destination": "qml/components/bar/arcane/art/hermit-night.png",
       "install": true,
       "mode": "0644",
-      "sha256": "8e5d841775cfa92b97d26da9578633ba84c4e082c3a5db39bbb2c97d2c9f47a9",
-      "size": 302458,
+      "sha256": "2e46e3a6affa6aa1970b25d61e97fb4dd25e1ce9fb3547dd3a57a5a02f03c60f",
+      "size": 359196,
       "source": "qml/components/bar/arcane/art/hermit-night.png"
     },
     {
@@ -262,8 +262,8 @@
       "destination": "qml/components/bar/arcane/art/magician-night.png",
       "install": true,
       "mode": "0644",
-      "sha256": "b2b8b59db079570611d9e0f19c25bef06174b28d4a15fc0c218cdc2fde32463b",
-      "size": 486338,
+      "sha256": "57947ab765098bc7eb2f2894b87790ace57d0454df198d85255c1059cf85182b",
+      "size": 623843,
       "source": "qml/components/bar/arcane/art/magician-night.png"
     },
     {
@@ -286,8 +286,8 @@
       "destination": "qml/components/bar/arcane/art/moon-night.png",
       "install": true,
       "mode": "0644",
-      "sha256": "0bb9a0590c2b4d002464f7afb86da2b17836a104cf30087f1ea5170f7c8ceba3",
-      "size": 484831,
+      "sha256": "8fb19b43905a1b693b42eba37588b789e9e79d57982d8e6184fcc8f6d9d14ad4",
+      "size": 596491,
       "source": "qml/components/bar/arcane/art/moon-night.png"
     },
     {
@@ -318,8 +318,8 @@
       "destination": "qml/components/bar/arcane/art/priestess-night.png",
       "install": true,
       "mode": "0644",
-      "sha256": "c3bfeb680bd735d122c12f493ab1b626282765c5a0044a1b4ae9444a13127b96",
-      "size": 500863,
+      "sha256": "cee31b38c22413a745255381869b3e333c9675e24c47733ea4ebcf492a1421be",
+      "size": 589609,
       "source": "qml/components/bar/arcane/art/priestess-night.png"
     },
     {
@@ -422,8 +422,8 @@
       "destination": "qml/components/bar/arcane/art/star-night.png",
       "install": true,
       "mode": "0644",
-      "sha256": "93f816c3f00defd3a2f02dfa45cb83a9b66c8dbb677a5d26d7c891b7691233a1",
-      "size": 497762,
+      "sha256": "b803f45979159d78f3e16e2a28e1472dfb3ae835177f57bdf9c64f19c91189cd",
+      "size": 609650,
       "source": "qml/components/bar/arcane/art/star-night.png"
     },
     {
@@ -446,8 +446,8 @@
       "destination": "qml/components/bar/arcane/art/sun-night.png",
       "install": true,
       "mode": "0644",
-      "sha256": "3e76ca65627d5f0134a787eb45b8a6bbaaeba217db8d6e4b855e94037d1436e0",
-      "size": 525913,
+      "sha256": "2e9d35c662f72c96d9217addafcb6ee6378037ea4fce07590f0ba19617f113f7",
+      "size": 620356,
       "source": "qml/components/bar/arcane/art/sun-night.png"
     },
     {
@@ -470,8 +470,8 @@
       "destination": "qml/components/bar/arcane/art/temperance-night.png",
       "install": true,
       "mode": "0644",
-      "sha256": "c4593c2d9fef9dc1449859e632bef7f4df1f75ec740ff9d8dc66826e9370b1dd",
-      "size": 584587,
+      "sha256": "a3c2350bc930ec1da2b4c47c0c322b3af8763c1137807ba1988269dd806042ed",
+      "size": 663828,
       "source": "qml/components/bar/arcane/art/temperance-night.png"
     },
     {
@@ -494,8 +494,8 @@
       "destination": "qml/components/bar/arcane/art/wheel-night.png",
       "install": true,
       "mode": "0644",
-      "sha256": "6fcaa44ac5a6e5129ac2e4aaa74b835f88eda6a00629e5c2fcaa55032332048a",
-      "size": 508516,
+      "sha256": "ff718dec8106cdd1136fdb86c1d68ee7503854eff78d598a0d30cf2a4513e4b5",
+      "size": 634663,
       "source": "qml/components/bar/arcane/art/wheel-night.png"
     },
     {
@@ -622,8 +622,8 @@
       "destination": "qml/shared/WallpaperPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "436bc63d7cf29b2386d923210df19bec0c3046adf0c5bd8e3ee53d114650a390",
-      "size": 10203,
+      "sha256": "12d1f3aea045f31f6675b7aa0fe3a2b24aa1bc38e5d631c31bfb0c85aa80bbec",
+      "size": 13627,
       "source": "qml/shared/WallpaperPanel.qml"
     },
     {
@@ -633,6 +633,14 @@
       "sha256": "09a7bef37c29cb21faf824068015b576f9ae51ac05098a0d7334e5aa19fa3e1a",
       "size": 498,
       "source": "qml/shared/art/corner.svg"
+    },
+    {
+      "destination": "qml/shared/art/gallery-star.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "8001449a5af2f276980334210a7870c2f68d7670ba0bcf0eb5bc098e9bb063fb",
+      "size": 396,
+      "source": "qml/shared/art/gallery-star.svg"
     },
     {
       "destination": "qml/shared/art/paper.svg",
@@ -654,7 +662,7 @@
   "id": "arcane",
   "parts": {
     "bar": {
-      "bytes": 10542467,
+      "bytes": 11463954,
       "files": [
         "qml/components/bar/arcane/Bar.qml",
         "qml/components/bar/arcane/CardControls.qml",
@@ -717,11 +725,12 @@
         "qml/shared/Paper.qml",
         "qml/shared/WallpaperPanel.qml",
         "qml/shared/art/corner.svg",
+        "qml/shared/art/gallery-star.svg",
         "qml/shared/art/paper.svg"
       ]
     },
     "core": {
-      "bytes": 41601,
+      "bytes": 42051,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -730,7 +739,7 @@
       ]
     },
     "desktop": {
-      "bytes": 10740048,
+      "bytes": 11661535,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -807,12 +816,13 @@
         "qml/shared/Paper.qml",
         "qml/shared/WallpaperPanel.qml",
         "qml/shared/art/corner.svg",
+        "qml/shared/art/gallery-star.svg",
         "qml/shared/art/paper.svg",
         "tests/deck.test.mjs"
       ]
     },
     "desktopWidgets/arcane-widgets": {
-      "bytes": 90591,
+      "bytes": 91437,
       "files": [
         "qml/components/desktopWidgets/arcane-widgets/Widget.qml",
         "qml/components/desktopWidgets/arcane-widgets/roster.json",
@@ -820,11 +830,12 @@
         "qml/shared/InkButton.qml",
         "qml/shared/Paper.qml",
         "qml/shared/art/corner.svg",
+        "qml/shared/art/gallery-star.svg",
         "qml/shared/art/paper.svg"
       ]
     },
     "launcher/arcane-grimoire": {
-      "bytes": 52269,
+      "bytes": 52719,
       "files": [
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
@@ -834,18 +845,19 @@
       ]
     },
     "settings/arcane-settings": {
-      "bytes": 42774,
+      "bytes": 43224,
       "files": [
         "data/settings/arcane-settings.json"
       ]
     },
     "wallpaperPicker/arcane-wallpapers": {
-      "bytes": 56922,
+      "bytes": 61192,
       "files": [
         "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
         "qml/shared/ArcanePalette.qml",
         "qml/shared/InkButton.qml",
-        "qml/shared/WallpaperPanel.qml"
+        "qml/shared/WallpaperPanel.qml",
+        "qml/shared/art/gallery-star.svg"
       ]
     }
   },
@@ -994,5 +1006,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.4.0"
+  "version": "0.4.1"
 }

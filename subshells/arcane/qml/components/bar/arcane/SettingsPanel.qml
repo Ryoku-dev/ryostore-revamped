@@ -54,8 +54,37 @@ Item {
     }
     component Segment: InkButton {
         colors: root.colors
-        pill: true
         property bool tab: false
+        background: Rectangle {
+            color: "transparent"
+            border.color: parent.marked ? root.colors.rule : "transparent"
+            radius: 3
+            Rectangle {
+                anchors.fill: parent
+                anchors.margins: 2
+                radius: 2
+                color: parent.parent.marked ? root.colors.shadow : parent.parent.hovered ? root.colors.pale : "transparent"
+                border.color: parent.parent.marked ? root.colors.rule : "transparent"
+                opacity: 0.9
+            }
+            Rectangle {
+                visible: parent.parent.marked
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: Math.min(26,parent.width*0.4)
+                height: 2
+                color: root.colors.red
+            }
+        }
+        contentItem: Text {
+            text: parent.text
+            color: parent.marked ? root.colors.ink : root.colors.muted
+            font.family: root.colors.serif
+            font.pixelSize: 13
+            font.bold: parent.marked
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+        }
         implicitHeight: 31
         Layout.fillWidth: tab
         Layout.minimumWidth: tab ? 60 : 76
@@ -76,7 +105,7 @@ Item {
                 x: control.checked ? parent.width-width-3 : 3
                 anchors.verticalCenter: parent.verticalCenter
                 width: 17; height: 17; radius: 9
-                color: control.checked ? root.colors.onAccent : root.colors.muted
+                color: control.checked ? root.colors.ink : root.colors.muted
                 Behavior on x { enabled: root.prefs.motion; NumberAnimation { duration: 140 } }
             }
         }
@@ -94,10 +123,15 @@ Item {
         anchors.rightMargin: 34
         anchors.topMargin: 44
         anchors.bottomMargin: 40
-        spacing: 10
+        spacing: 9
         RowLayout {
             Layout.fillWidth: true
-            Label { text: "Arcane Settings"; font.pixelSize: 25 }
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 2
+                Text { text: "A R C A N E"; color: root.colors.rule; font.family: root.colors.serif; font.pixelSize: 10; font.letterSpacing: 2 }
+                Label { text: "Settings"; font.pixelSize: 29 }
+            }
             InkButton { colors: root.colors; ornamental: true; text: "×"; Accessible.name: "Close settings"; onClicked: root.closeRequested() }
         }
         RowLayout {
@@ -132,16 +166,80 @@ Item {
             text: "Reset modules"
             onClicked: root.resetModules()
         }
+        ColumnLayout {
+            Layout.fillWidth: true
+            spacing: 3
+            Text {
+                Layout.alignment: Qt.AlignHCenter
+                text: "Credits:"
+                color: root.colors.muted
+                font.family: root.colors.serif
+                font.pixelSize: 11
+            }
+            Text {
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                textFormat: Text.RichText
+                text: "Designer, Creator and Maintainer: <a style='color:"+root.colors.ink+"; text-decoration: underline' href='https://github.com/aethctl'>aethctl</a>"
+                color: root.colors.muted
+                font.family: root.colors.serif
+                font.pixelSize: 12
+                onLinkActivated: link => Qt.openUrlExternally(link)
+                HoverHandler { cursorShape: Qt.PointingHandCursor }
+            }
+        }
     }
     Component {
         id: appearancePage
         ColumnLayout {
-            spacing: 12
+            spacing: 9
             RowLayout {
                 Layout.fillWidth: true
-                Label { text: "Theme" }
-                Segment { text: "Light"; marked: !root.prefs.darkPaper; onClicked: root.set("darkPaper",false) }
-                Segment { text: "Dark"; marked: root.prefs.darkPaper; onClicked: root.set("darkPaper",true) }
+                spacing: 12
+                Repeater {
+                    model: [{name:"Reliquary",detail:"Light parchment",night:false},{name:"Nocturne",detail:"Dark vellum",night:true}]
+                    delegate: Rectangle {
+                        id: swatch
+                        required property var modelData
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 86
+                        radius: 3
+                        color: modelData.night ? "#26221d" : "#d9c9a7"
+                        border.color: root.prefs.darkPaper===modelData.night ? root.colors.red : root.colors.rule
+                        border.width: root.prefs.darkPaper===modelData.night ? 2 : 1
+                        clip: true
+                        Image {
+                            x: 8; y: 7
+                            width: 52; height: 72
+                            sourceSize.width: 130
+                            source: "art/star"+(swatch.modelData.night ? "-night.png" : ".png")
+                            fillMode: Image.PreserveAspectFit
+                        }
+                        Column {
+                            anchors.left: parent.left
+                            anchors.leftMargin: 70
+                            anchors.right: parent.right
+                            anchors.rightMargin: 8
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 5
+                            Text { text: swatch.modelData.name; font.family: root.colors.serif; font.pixelSize: 17; color: swatch.modelData.night ? "#e9d9b8" : "#392d23" }
+                            Text { text: swatch.modelData.detail; font.family: root.colors.serif; font.pixelSize: 11; color: swatch.modelData.night ? "#b6a384" : "#756044" }
+                        }
+                        Text {
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            anchors.margins: 7
+                            text: "◆"
+                            color: swatch.modelData.night ? "#c39c76" : "#76513c"
+                            visible: root.prefs.darkPaper===swatch.modelData.night
+                            font.pixelSize: 10
+                        }
+                        TapHandler { onTapped: root.set("darkPaper",swatch.modelData.night) }
+                        Accessible.role: Accessible.Button
+                        Accessible.name: swatch.modelData.name+" theme"
+                        Accessible.onPressAction: root.set("darkPaper",swatch.modelData.night)
+                    }
+                }
             }
             Rule {}
             RowLayout {
@@ -192,7 +290,7 @@ Item {
                 Toggle { checked: root.prefs.motion; Accessible.name: "Card animations"; onToggled: root.set("motion",checked) }
             }
             Rule {}
-            InkButton { Layout.fillWidth: true; colors: root.colors; ornamental: true; text: "Wallpapers  ·  Ryogami"; onClicked: root.wallpapersRequested() }
+            InkButton { Layout.fillWidth: true; colors: root.colors; ornamental: true; text: "✧    Wallpaper gallery    ›"; onClicked: root.wallpapersRequested() }
         }
     }
     Component {

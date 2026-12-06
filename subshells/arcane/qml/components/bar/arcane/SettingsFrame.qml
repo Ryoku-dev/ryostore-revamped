@@ -8,7 +8,7 @@ Item {
         anchors.fill: parent
         ShapePath {
             strokeColor: root.colors.rule
-            strokeWidth: 2
+            strokeWidth: 2.5
             fillColor: root.colors.paper
             PathSvg {
                 path: {
@@ -23,7 +23,7 @@ Item {
         anchors.margins: 5
         ShapePath {
             strokeColor: root.colors.rule
-            strokeWidth: 0.8
+            strokeWidth: 1.15
             fillColor: "transparent"
             PathSvg {
                 path: {
@@ -36,7 +36,7 @@ Item {
     Image {
         anchors.horizontalCenter: parent.horizontalCenter
         y: 7
-        width: 136; height: 32
+        width: 182; height: 36
         source: "art/settings-crest.svg"
         fillMode: Image.PreserveAspectFit
     }
