@@ -59,11 +59,19 @@
       "source": "preview.webp"
     },
     {
+      "destination": "qml/LayoutCheck.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c53d9d138030eb3787d23cc21cd415e55a9ac2db9b72da983f005568948ffaa8",
+      "size": 1642,
+      "source": "qml/LayoutCheck.qml"
+    },
+    {
       "destination": "qml/Preview.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "35b4a4a12268b219c9150c83a018adb5c476c5146d660d24f34234df1f917214",
-      "size": 2364,
+      "sha256": "f9f71bffb907f32c3a22c83ca451656ebaf46a8abbd66827a46af05459f84dd7",
+      "size": 2376,
       "source": "qml/Preview.qml"
     },
     {
@@ -86,8 +94,8 @@
       "destination": "qml/components/bar/arcane/CardControls.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3da9bdd7c975e0c575b6b5355398eda65ee521561df3c09cd5d8fa495f5557d0",
-      "size": 9256,
+      "sha256": "66a239b0b69b0e525ff1b2b0b0c29aa3deb328034baa90e84ba035402fbadf52",
+      "size": 9807,
       "source": "qml/components/bar/arcane/CardControls.qml"
     },
     {
@@ -110,8 +118,8 @@
       "destination": "qml/components/bar/arcane/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "f3dd4f85c8b7ed2327e772e4b5069a44c2adda9b609358c33c3e41c70bb9e21c",
-      "size": 3718,
+      "sha256": "54c04be3361d2253c4187764aea05ebd7b1ac6ca081bcea37317005718abe9f5",
+      "size": 3730,
       "source": "qml/components/bar/arcane/Main.qml"
     },
     {
@@ -134,8 +142,8 @@
       "destination": "qml/components/bar/arcane/Reading.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8ec4290c0db0fef90fe08bbd685aa5c7cb4cefeb23095174b7444f09f57b61f4",
-      "size": 7619,
+      "sha256": "ee9ae9ad546ac21ac0870629a27aab07d5ec5c5d75d28223bf24eec95cb95306",
+      "size": 8167,
       "source": "qml/components/bar/arcane/Reading.qml"
     },
     {
@@ -254,7 +262,7 @@
   "id": "arcane",
   "parts": {
     "bar": {
-      "bytes": 245025,
+      "bytes": 246136,
       "files": [
         "qml/components/bar/arcane/ArcanePalette.qml",
         "qml/components/bar/arcane/Bar.qml",
@@ -289,12 +297,13 @@
       ]
     },
     "desktop": {
-      "bytes": 371609,
+      "bytes": 374374,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
         "data/settings/arcane-settings.json",
         "preview.webp",
+        "qml/LayoutCheck.qml",
         "qml/Preview.qml",
         "qml/components/bar/arcane/ArcanePalette.qml",
         "qml/components/bar/arcane/Bar.qml",

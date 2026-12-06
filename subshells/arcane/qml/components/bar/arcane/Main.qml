@@ -90,7 +90,7 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: Math.min(72, parent.height*0.08)
                 width: Math.min(1060,parent.width-32)
-                height: Math.min(465,parent.height-y-20)
+                height: Math.max(0,Math.min(590,parent.height-y-20))
                 sourceComponent: Component {
                     Reading {
                         colors: scheme

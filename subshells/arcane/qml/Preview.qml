@@ -8,7 +8,7 @@ ShellRoot {
         id: win
         title: "Arcane · The Reading"
         implicitWidth: 1160
-        implicitHeight: 680
+        implicitHeight: 780
         color: "#302e26"
         A.ArcanePalette { id: scheme }
         Item {
@@ -42,7 +42,7 @@ ShellRoot {
             }
             A.Reading {
                 id: deck
-                x: (parent.width-width)/2; y: 68; width: Math.min(parent.width-32,1060); height: Math.min(465,parent.height-y-16)
+                x: (parent.width-width)/2; y: 68; width: Math.min(parent.width-32,1060); height: Math.max(0,Math.min(590,parent.height-y-16))
                 colors: scheme
                 output: bar.output
                 preview: true

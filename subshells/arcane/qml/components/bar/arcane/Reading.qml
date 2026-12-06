@@ -17,7 +17,9 @@ Paper {
     property bool preview: false
     signal closeRequested()
     readonly property var chosen: C.cards.find(c => c.id === selection) || C.cards[0]
-    readonly property real cardWidth: Math.min(132, Math.max(45, (width-76)/8.5), Math.max(45, (height-205)/1.64))
+    readonly property real cardWidth: Math.min(132, Math.max(30, (width-76)/8.5), Math.max(30, (height-375)/1.64))
+    readonly property real controlsViewportHeight: controls.height
+    readonly property real controlsContentHeight: controls.item ? controls.item.contentHeight : 0
     readonly property real cardHeight: cardWidth*1.64
     function choose(id) {
         if (selection === id) return;
@@ -75,7 +77,9 @@ Paper {
         Item {
             id: fan
             Layout.fillWidth: true
-            Layout.preferredHeight: root.cardHeight + 33
+            Layout.minimumHeight: root.cardHeight + 40
+            Layout.preferredHeight: root.cardHeight + 40
+            Layout.maximumHeight: root.cardHeight + 40
             readonly property real step: Math.max(0, Math.min(root.cardWidth * 0.92, (width-root.cardWidth-28)/8))
             Repeater {
                 model: C.cards
@@ -117,12 +121,13 @@ Paper {
         Rectangle { Layout.fillWidth: true; height: 1; color: root.colors.rule }
         RowLayout {
             Layout.fillWidth: true
-            Layout.preferredHeight: 142
+            Layout.minimumHeight: 0
+            Layout.preferredHeight: 245
             Layout.fillHeight: true
             spacing: 18
             Item {
                 id: drawn
-                Layout.preferredWidth: 110
+                Layout.preferredWidth: Math.min(110,root.width*0.17)
                 Layout.fillHeight: true
                 Layout.alignment: Qt.AlignVCenter
                 Image {
@@ -146,6 +151,8 @@ Paper {
                 Layout.fillHeight: true
                 spacing: 7
                 Text {
+                    Layout.fillWidth: true
+                    elide: Text.ElideRight
                     text: root.selection === "" ? "Draw a card" : root.chosen.name
                     font.family: root.colors.serif
                     font.pixelSize: 21
@@ -166,7 +173,10 @@ Paper {
                     opacity: 0.6
                 }
                 Loader {
+                    id: controls
                     Layout.fillWidth: true
+                    Layout.minimumHeight: 0
+                    Layout.preferredHeight: 170
                     Layout.fillHeight: true
                     active: root.active && root.selection !== ""
                     sourceComponent: control

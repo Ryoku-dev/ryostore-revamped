@@ -15,6 +15,8 @@ Item {
     property bool motion: true
     property bool preview: false
     signal closeRequested()
+    readonly property real contentHeight: body.implicitHeight + 8
+    readonly property real viewportHeight: scroll.height
     readonly property var audio: R.Audio.sink ? R.Audio.sink.audio : null
     readonly property bool monitoring: cardId === "wheel"
     readonly property bool musicOpen: cardId === "moon"
@@ -32,6 +34,7 @@ Item {
         font.family: root.colors.serif
         font.pixelSize: 13
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
         elide: Text.ElideRight
     }
     component Seal: InkButton {
@@ -39,28 +42,39 @@ Item {
         animate: root.motion
         enabled: !root.preview
     }
-    ScrollView {
+    Flickable {
+        id: scroll
         anchors.fill: parent
         clip: true
-        contentWidth: availableWidth
-        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-        ColumnLayout {
-            width: parent.width
-            spacing: 7
-            Loader {
-                Layout.fillWidth: true
-                sourceComponent: ({
-                    magician: magician, priestess: priestess, hermit: hermit,
-                    wheel: wheel, temperance: temperance, star: star,
-                    moon: moon, sun: sun, world: world
-                })[root.cardId] || magician
+        contentWidth: width
+        contentHeight: root.contentHeight
+        boundsBehavior: Flickable.StopAtBounds
+        flickableDirection: Flickable.VerticalFlick
+        ScrollBar.vertical: ScrollBar {
+            id: scrollBar
+            policy: ScrollBar.AsNeeded
+            width: 9
+            contentItem: Rectangle {
+                implicitWidth: 5
+                color: root.colors.rule
+                opacity: scrollBar.pressed ? 1 : 0.7
             }
+        }
+        Loader {
+            id: body
+            width: Math.max(0, scroll.width - 14)
+            y: 4
+            sourceComponent: ({
+                magician: magician, priestess: priestess, hermit: hermit,
+                wheel: wheel, temperance: temperance, star: star,
+                moon: moon, sun: sun, world: world
+            })[root.cardId] || magician
+            onLoaded: scroll.contentY = 0
         }
     }
     Component {
         id: magician
         Flow {
-            width: root.width
             spacing: 6
             Seal { text: "Applications"; onClicked: root.route("launcher") }
             Seal { text: "Settings"; onClicked: root.settings("desktop") }
@@ -115,6 +129,8 @@ Item {
             Slider {
                 id: volume
                 Layout.fillWidth: true
+                implicitHeight: 30
+                Layout.minimumHeight: 30
                 from: 0; to: root.audio ? Math.max(1, root.audio.volume, R.Config.audio.boost ? 1.5 : 1) : 1
                 value: root.audio ? root.audio.volume : 0
                 enabled: !!root.audio && !root.preview
@@ -194,7 +210,6 @@ Item {
     Component {
         id: world
         Flow {
-            width: root.width
             spacing: 6
             Repeater {
                 model: C.workspaces(Wm.workspaces || [], root.output)
