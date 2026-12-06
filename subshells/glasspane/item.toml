@@ -10,7 +10,7 @@ origin = "ryoku-original"
 accent = "#0067c0"
 surface = "#edf3fa"
 preview = "preview.webp"
-listed = false
+listed = true
 
 [shell]
 entry = "qml/components/bar/glasspane/Main.qml"
