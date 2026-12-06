@@ -5,11 +5,9 @@
       "accent": "#783f43",
       "author": "aethctl",
       "description": "An antique instrument rail, a compact rotating tarot deck and the Grimoire application launcher. Reliquary and Nocturne palettes.",
-      "downloadPauseReason": "Awaiting current resource measurement and independent Hyperion release review.",
-      "downloadPaused": true,
       "id": "arcane",
       "manifest": "manifest.json",
-      "manifestSha256": "db996c9a7346df1a042ad8177d56f2707b344a4a0be43eb7c6dc1d268671993e",
+      "manifestSha256": "e3c675c33739724969f35f44a8aa0773e6bec1583f3be694757b9ea717c0d803",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
@@ -19,37 +17,37 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 11748150,
+          "bytes": 11748025,
           "files": 69,
           "name": "Arcane"
         },
         "desktop": {
-          "bytes": 13871988,
+          "bytes": 13871863,
           "files": 89,
           "name": "Arcane"
         },
         "desktopWidgets/arcane-widgets": {
-          "bytes": 11689643,
+          "bytes": 11689518,
           "files": 59,
           "name": "Arcane Instruments"
         },
         "launcher/arcane-grimoire": {
-          "bytes": 54600,
+          "bytes": 54475,
           "files": 9,
           "name": "The Grimoire"
         },
         "notification/arcane-letters": {
-          "bytes": 87665,
+          "bytes": 87540,
           "files": 10,
           "name": "Arcane Letters"
         },
         "settings/arcane-settings": {
-          "bytes": 45105,
+          "bytes": 44980,
           "files": 5,
           "name": "Arcane"
         },
         "wallpaperPicker/arcane-wallpapers": {
-          "bytes": 63073,
+          "bytes": 62948,
           "files": 9,
           "name": "Arcane Wallpapers"
         }
@@ -84,7 +82,7 @@
         "animated"
       ],
       "upstream": "",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "widgets": {
         "arcane-widgets": [
           {
