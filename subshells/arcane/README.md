@@ -73,3 +73,17 @@ They are not enabled automatically.
 Nocturne retains the original card pigments and ink while reducing the luminance of the printed artwork. Settings includes illustrated theme swatches and a linked creator credit. The wallpaper gallery has a monitor-proportioned showcase and a horizontally scrollable collection.
 
 Designer, Creator and Maintainer: [aethctl](https://github.com/aethctl).
+
+Arcane Letters is a native notification design. Ryoku retains notification
+timing, actions, dismissal, sound policy and Do Not Disturb. Settings offers
+two original synthesized bell cues (normal and critical), copied to a stable
+user data directory before selecting them through Ryoku's sound settings.
+
+Arcane Instruments additionally includes a circular audio spectrum using the
+shared AudioBars service, a horizontal or vertical Deck Quick Access rail,
+nine individually placeable decorative cards, and a Weather Almanac using
+Ryoku's weather service. Place the rail at a monitor edge using the native
+desktop editor; its size selector changes its orientation. It opens individual
+card controls directly while the widget itself stays below application windows.
+The weather dial is independently implemented, inspired by the elemental
+geometry of diinki's Linux Antiquity WeatherWidget.qml.

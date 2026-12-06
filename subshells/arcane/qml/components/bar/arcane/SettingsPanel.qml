@@ -2,6 +2,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import Ryoku.Ui.Singletons
+import Quickshell
+import Quickshell.Io
 import "Cards.js" as C
 
 Item {
@@ -10,6 +13,37 @@ Item {
     required property var prefs
     property bool preview: false
     property string page: "appearance"
+    property string soundStatus: ""
+    readonly property string soundDir: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME")+"/.local/share")+"/ryoku/arcane/sounds"
+    function localAsset(name) {
+        return decodeURIComponent(Qt.resolvedUrl("art/"+name).toString().replace(/^file:\/\//,""))
+    }
+    function installChimes() {
+        if (preview || prepareSounds.running || copySounds.running) return
+        soundStatus="Preparing Arcane chimes…"
+        prepareSounds.running=true
+    }
+    Process {
+        id: prepareSounds
+        command: ["mkdir","-p",root.soundDir]
+        onExited: code => {
+            if(code===0) copySounds.running=true
+            else root.soundStatus="Could not create sound directory"
+        }
+    }
+    Process {
+        id: copySounds
+        command: ["cp","--",root.localAsset("chime.wav"),root.localAsset("chime-critical.wav"),root.soundDir]
+        onExited: code => {
+            if(code!==0) { root.soundStatus="Could not copy Arcane chimes"; return }
+            Bus.call("settings.patch",{path:"sounds.events.notification.file",value:root.soundDir+"/chime.wav"},function(ok,result,error) {
+                if (!ok) { root.soundStatus="Could not set notification sound"; return }
+                Bus.call("settings.patch",{path:"sounds.events.notification-critical.file",value:root.soundDir+"/chime-critical.wav"},function(ok,result,error) {
+                    root.soundStatus=ok ? "Arcane chimes selected" : "Normal chime selected; critical failed"
+                })
+            })
+        }
+    }
     readonly property var order: C.normalizeOrder(prefs.moduleOrder)
     readonly property int moduleRows: page === "modules" && body.item ? body.item.rowCount : 0
     readonly property real bodyHeight: scroll.height
@@ -290,6 +324,13 @@ Item {
                 Toggle { checked: root.prefs.motion; Accessible.name: "Card animations"; onToggled: root.set("motion",checked) }
             }
             Rule {}
+            RowLayout {
+                Layout.fillWidth: true
+                Label { text: "Notification sounds" }
+                Segment { text: "Arcane"; enabled: !root.preview; onClicked: root.installChimes() }
+                Segment { text: "Preview"; enabled: !root.preview; onClicked: Quickshell.execDetached(["ryoku-shell","sound","notification"]) }
+            }
+            Text { Layout.fillWidth: true; visible: !!root.soundStatus; text: root.soundStatus; color: root.colors.muted; font.family: root.colors.serif; font.pixelSize: 11 }
             InkButton { Layout.fillWidth: true; colors: root.colors; ornamental: true; text: "✧    Wallpaper gallery    ›"; onClicked: root.wallpapersRequested() }
         }
     }

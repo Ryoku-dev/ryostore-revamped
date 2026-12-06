@@ -21,8 +21,8 @@ Item {
     property bool ryokuStyle: false
     property var optionOverrides: ({})
     readonly property real factor: Math.max(0.2,scaleCfg)
-    readonly property real faceWidth: faceId==="astrarium" ? 240 : faceId==="muse" ? 340 : 300
-    readonly property real faceHeight: faceId==="astrarium" ? 240 : faceId==="muse" ? 152 : 174
+    readonly property real faceWidth: faceId==="quickdeck" ? (sizeCfg==="horizontal" ? 500 : 56) : faceId.startsWith("decor-") ? 150 : faceId==="visualiser" ? 210 : faceId==="weather" ? 310 : faceId==="astrarium" ? 240 : faceId==="muse" ? 340 : 300
+    readonly property real faceHeight: faceId==="quickdeck" ? (sizeCfg==="horizontal" ? 52 : 472) : faceId.startsWith("decor-") ? 239 : faceId==="visualiser" ? 210 : faceId==="weather" ? 342 : faceId==="astrarium" ? 240 : faceId==="muse" ? 152 : 174
     implicitWidth: faceWidth*factor
     implicitHeight: faceHeight*factor
     width: implicitWidth
@@ -44,8 +44,12 @@ Item {
         Loader {
             anchors.fill: parent
             active: root.faceId !== ""
-            sourceComponent: root.faceId==="astrarium" ? astrarium : root.faceId==="muse" ? muse : wheel
+            sourceComponent: root.faceId==="astrarium" ? astrarium : root.faceId==="muse" ? muse : root.faceId==="wheel" ? wheel : instruments
         }
+    }
+    Component {
+        id: instruments
+        Instruments { colors: scheme; faceId: root.faceId; screen: root.screen; sizeCfg: root.sizeCfg }
     }
     Component {
         id: astrarium

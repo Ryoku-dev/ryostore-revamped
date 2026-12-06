@@ -72,7 +72,7 @@ test("explicit placement is independent of module ordering", () => {
 
 test("native widget roster uses unique Arcane prefixes", () => {
     const roster = JSON.parse(fs.readFileSync(path.resolve(root,"../../desktopWidgets/arcane-widgets/roster.json"),"utf8"));
-    assert.equal(roster.length,3);
-    assert.equal(new Set(roster.map(x=>x.prefix)).size,3);
+    assert.equal(roster.length,15);
+    assert.equal(new Set(roster.map(x=>x.prefix)).size,15);
     assert.ok(roster.every(x=>x.prefix.startsWith("arcane") && x.style==="original"));
 });

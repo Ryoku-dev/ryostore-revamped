@@ -15,12 +15,14 @@ Item {
     height: 0
     readonly property string output: modelData ? modelData.name : ""
     property bool opened: false
+    property bool quickOnly: false
     property string selection: ""
     property bool grimoireOpen: false
     property string panel: ""
     readonly property bool motion: settings.motion && !R.Perf.reduceMotion
 
     function draw(id) {
+        quickOnly = false;
         if (opened && id === "") { close(); return; }
         if (opened && !grimoireOpen && panel === "" && reading.item && id !== "") {
             reading.item.choose(id);
@@ -32,9 +34,17 @@ Item {
         grimoireOpen = false;
         opened = true;
     }
-    function close() { opened = false; selection = ""; grimoireOpen = false; panel = ""; }
+    function close() { quickOnly = false; opened = false; selection = ""; grimoireOpen = false; panel = ""; }
     function openPanel(name) { selection = ""; grimoireOpen = false; panel = name; opened = true; }
 
+    IpcHandler {
+        target: "arcane-"+root.output
+        function openCard(id: string): void {
+            if (!C.cards.some(c=>c.id===id)) return;
+            root.draw(id);
+            root.quickOnly = true;
+        }
+    }
     S.ArcanePalette { id: scheme; night: settings.darkPaper }
     FileView {
         id: settingsFile
@@ -124,6 +134,7 @@ Item {
                         output: root.output
                         motion: root.motion
                         depth: settings.deckDepth
+                        quickOnly: root.quickOnly
                         onCloseRequested: root.close()
                         onGrimoireRequested: root.grimoireOpen = true
                         onSettingsRequested: root.openPanel("settings")

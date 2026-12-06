@@ -15,6 +15,7 @@ Item {
     property int index: 0
     property real reveal: 0
     property bool reversed: false
+    property bool quickOnly: false
     readonly property string mode: reversed ? "task" : "deck"
     readonly property string selection: C.cards[index].id
     readonly property var chosen: C.cards[index]
@@ -46,6 +47,7 @@ Item {
         deckFocus.forceActiveFocus()
     }
     function back() {
+        if (quickOnly) { closeRequested(); return; }
         if (reversed) { reversed = false; deckFocus.forceActiveFocus() }
         else closeRequested()
     }
@@ -105,7 +107,7 @@ Item {
                     property real angle: turned ? 180 : 0
                     width: root.cardWidth
                     height: root.cardHeight
-                    visible: Math.abs(offset) <= 2 && opacity > 0.001
+                    visible: (root.quickOnly ? selected : Math.abs(offset)<=2) && opacity>0.001
                     x: (pile.width-width)/2 + offset*root.spread*root.reveal
                     y: (pile.height-height)/2-34 + Math.abs(offset)*19 + (1-root.reveal)*70 - (selected && !turned && hover.hovered ? 10 : 0)
                     rotation: offset*(root.depth === "shallow" ? 8 : root.depth === "deep" ? 16 : 12)*root.reveal
@@ -242,7 +244,7 @@ Item {
             delegate: InkButton {
                 ornamental: true
                 required property int modelData
-                visible: !root.reversed
+                visible: !root.reversed && !root.quickOnly
                 enabled: visible
                 colors: root.colors
                 animate: root.motion
