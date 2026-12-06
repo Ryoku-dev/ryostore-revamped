@@ -34,9 +34,9 @@ test("workspace previews use opaque IDs rather than ambiguous display labels",()
 
 test("floating frame reserves its margin and keeps the app group centred",()=>{
     const f=M.frame(48,true)
-    assert.deepEqual(f,{height:48,margin:8,zone:56,radius:8})
+    assert.deepEqual(f,{height:48,margin:8,clearance:8,zone:64,radius:8})
     const a=M.layout(1920-2*f.margin,150,240,44,true,true,236,true)
     assert.equal(f.margin+a.x+a.total/2,960)
-    assert.deepEqual(M.frame(48,false),{height:48,margin:0,zone:48,radius:0})
-    assert.equal(M.frame(100,true).zone,72)
+    assert.deepEqual(M.frame(48,false),{height:48,margin:0,clearance:0,zone:48,radius:0})
+    assert.equal(M.frame(100,true).zone,80)
 })

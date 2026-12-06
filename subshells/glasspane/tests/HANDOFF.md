@@ -108,3 +108,26 @@ bounded above the reserved area. Actual floating screenshot reviewed.
 The existing preferences lacked the new field; live reload does not reset
 absent JSON fields, so floating=true was explicitly saved after the test.
 All other preference values preserved. No real compositor blur introduced.
+
+## 0.5.0 floating clearance and desktop widgets
+
+Floating frame: 8px upper clearance + 48px bar + 8px bottom margin at
+default height, 64px exclusive zone. Actual bar body is offset by the upper
+clearance, retaining its original visible screen position. Existing
+edge-to-edge layout remains 48px. Both monitors verified and floating
+screenshot inspected with tiled windows. Original user preference restored.
+
+Four contributed native widgets (Weather, Media, Quick Actions and System),
+medium and compact sizes, native per-monitor layout. Shared appearance and
+accent, original neutral Mica-inspired surface. Weather and playback live
+data verified in QML fixture, CPU/memory/storage read from shared monitor.
+Media respects native cached artwork policy; no direct HTTP image loading.
+No automatic layout changes or publication.
+
+Final verification: dark medium widgets rendered with live weather, playback
+and system readings; light compact cards visually reviewed in the native QML
+runtime. A temporary alternate XDG config fixture timed out; replaced by a
+direct light-palette fixture without modifying user preferences. Artwork
+was not supplied for the current media session in the fixture, so the safe
+music icon fallback was displayed. Actual native picker placement, individual
+hardware toggles and media seek gestures remain manual checks.

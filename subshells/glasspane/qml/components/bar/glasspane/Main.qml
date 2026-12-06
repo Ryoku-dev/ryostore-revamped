@@ -103,7 +103,7 @@ Item {
             else if (["start","search","settings","shortcuts","quick","calendar","workspaces","taskview","tray","barContext"].includes(name)) { root.settingsTopic=""; root.panel=name }
         }
         function closePanel(): void { root.close() }
-        function stateDump(): string { return JSON.stringify({panel:root.panel,visible:overlay.visible,loaded:!!content.item,box:[content.x,content.y,content.width,content.height],workspaces:root.usedWorkspaces.length,appearance:settingsStore.value.appearance,taskApps:root.taskApps,preview:root.previewApp,query:content.item?.query || "",rows:content.item?.rows?.length || 0,settingsPage:content.item?.page ?? -1,distro:content.item?.distro || "",geometry:root.barLayout,center:[root.edgeMargin+controls.x,controls.width],left:[root.edgeMargin+left.x,left.width],right:[root.edgeMargin+right.x,right.width],height:root.barHeight,floating:settingsStore.value.floating,inset:root.barInset,margin:root.edgeMargin,systemCenters:right.children.filter(c=>c.visible && c.height>0 && c.width>0).map(c=>right.y+c.y+c.height/2)}) }
+        function stateDump(): string { return JSON.stringify({panel:root.panel,visible:overlay.visible,loaded:!!content.item,box:[content.x,content.y,content.width,content.height],workspaces:root.usedWorkspaces.length,appearance:settingsStore.value.appearance,taskApps:root.taskApps,preview:root.previewApp,query:content.item?.query || "",rows:content.item?.rows?.length || 0,settingsPage:content.item?.page ?? -1,distro:content.item?.distro || "",geometry:root.barLayout,center:[root.edgeMargin+controls.x,controls.width],left:[root.edgeMargin+left.x,left.width],right:[root.edgeMargin+right.x,right.width],height:root.barHeight,floating:settingsStore.value.floating,inset:root.barInset,margin:root.edgeMargin,clearance:root.frame.clearance,bodyY:barBody.y,systemCenters:right.children.filter(c=>c.visible && c.height>0 && c.width>0).map(c=>right.y+c.y+c.height/2)}) }
     }
     S.Preferences { id: settingsStore }
     S.Palette { id: scheme; appearance: settingsStore.value.appearance; accentChoice: settingsStore.value.accentChoice; translucent: settingsStore.value.translucent; frosted: settingsStore.value.frosted; tintStrength: settingsStore.value.tintStrength }
@@ -120,13 +120,14 @@ Item {
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
         Rectangle {
             visible: root.edgeMargin>0
-            x: root.edgeMargin+1; y: 2
+            x: root.edgeMargin+1; y: root.frame.clearance+2
             width: Math.max(0,parent.width-2*root.edgeMargin-2); height: root.barHeight
             radius: 8
             color: "#25000000"
         }
         Item {
             id: barBody
+            y: root.frame.clearance
             x: root.edgeMargin
             width: Math.max(0,parent.width-2*root.edgeMargin)
             height: root.barHeight

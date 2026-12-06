@@ -3,7 +3,7 @@
 A familiar Windows 11-inspired taskbar and Start menu for Ryoku Hyperion.
 Glasspane is a subshell, not a desktop environment or window manager.
 
-Development version 0.4.2 is unlisted. The bar and launcher use native Ryoku
+Development version 0.5.0 is unlisted. The bar and launcher use native Ryoku
 application, window, workspace, tray, notification, audio and power services.
 Pins and recent applications are stored in Glasspane's own settings file.
 No proprietary Microsoft assets are included.
@@ -74,4 +74,16 @@ System icons adapted from Microsoft Fluent UI System Icons, MIT licensed.
 The bundled qml/shared/icons/FLUENT-LICENSE.txt and FLUENT-SOURCES.txt retain
 the licence and exact upstream revision. The Start mark is drawn in QML.
 
-The taskbar floats by default with 8px side and bottom gaps. Disable Floating taskbar under Taskbar settings for the original edge-to-edge layout. Both layouts reserve their full vertical extent and reposition flyouts accordingly.
+The taskbar floats by default with 8px side and bottom gaps. Disable Floating taskbar under Taskbar settings for the original edge-to-edge layout. Both layouts reserve their full vertical extent and reposition flyouts accordingly. Floating mode also reserves 8px above the bar so tiled windows clear its frame.
+
+
+## Desktop widgets
+
+Install the optional `desktopWidgets/glasspane-widgets` part and add individual
+widgets using Ryoku's native Edit widgets menu. Weather, Media, Quick Actions
+and System each offer medium and compact sizes, native positioning and scaling,
+and follow Glasspane's appearance and accent. No widgets are enabled automatically.
+Weather uses the existing Ryoku location and units; Media uses native MPRIS
+and cached artwork; Quick Actions uses the system services; System uses the
+shared monitor only while the widget is visible. Unsupported controls are
+disabled. No separate weather fetcher, audio service or monitoring daemon.

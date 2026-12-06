@@ -74,7 +74,7 @@
   "sources": [
     {
       "path": "qml/components/bar/glasspane/Main.qml",
-      "sha256": "5f1203a92e3430443bfa5b39fa3c87217629a5a7bb02adad89e2c490cf880915",
+      "sha256": "11cbb2a46d572503c3c8a1ac90b9f312f8888910e8c977729e0b933f6215fde7",
       "inventory": [
         {
           "id": "edf94f04c9c0bd7c",

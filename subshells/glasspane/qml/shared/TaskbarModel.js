@@ -23,6 +23,7 @@ function workspaceWindows(windows,id,output) {
 function frame(height,floating) {
     const barHeight=Math.max(40,Math.min(64,height))
     const margin=floating ? 8 : 0
-    return {height:barHeight,margin,zone:barHeight+margin,radius:margin}
+    const clearance=floating ? 8 : 0
+    return {height:barHeight,margin,clearance,zone:barHeight+margin+clearance,radius:margin}
 }
 if(typeof module!=="undefined") module.exports={layout,reorder,workspaceWindows,frame}

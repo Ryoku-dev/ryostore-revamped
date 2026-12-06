@@ -14,8 +14,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "d7dfa2a3316af06d8679378bf0e0a0f7980b61b2ab9237aac723347c446d1033",
-      "size": 3979,
+      "sha256": "233b84e8d323b0b7d33c261d777ff1012295b4a05dc307038c1bf424b05900f7",
+      "size": 4704,
       "source": "README.md"
     },
     {
@@ -30,7 +30,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "3537284dcda8bc88c117b506393f0e392c911a6385f16a3cf7722bb767476347",
+      "sha256": "5410f3ac9478be5f5daeffaac98c232f9fbc2aa3e31fe4c3897cf84812798452",
       "size": 2167,
       "source": "data/keybindings.json"
     },
@@ -46,8 +46,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "4426b3b884d18392077fe8e05acede7e5f9d210a78965228d6d9c70b734f853a",
-      "size": 757,
+      "sha256": "ffbef4d16b35739561fb7c171528e08e9162e397ae738454489ebee54a63e6e8",
+      "size": 1108,
       "source": "item.toml"
     },
     {
@@ -62,9 +62,65 @@
       "destination": "qml/components/bar/glasspane/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "5f1203a92e3430443bfa5b39fa3c87217629a5a7bb02adad89e2c490cf880915",
-      "size": 33955,
+      "sha256": "11cbb2a46d572503c3c8a1ac90b9f312f8888910e8c977729e0b933f6215fde7",
+      "size": 34059,
       "source": "qml/components/bar/glasspane/Main.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/glasspane-widgets/Card.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "393def1c3da2ab8af3dcffdcd662340a1ffe2e74457e48c3595f650b5b41d0cd",
+      "size": 616,
+      "source": "qml/components/desktopWidgets/glasspane-widgets/Card.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/glasspane-widgets/Media.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d19fd3f44fc13c374797cb49849c407054b4a2952a60bf812e0b340f8d054c07",
+      "size": 3421,
+      "source": "qml/components/desktopWidgets/glasspane-widgets/Media.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/glasspane-widgets/QuickActions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "17b5a4fe6670321c903050c77962887a17333905bc3db3d3b97cf32968fb7797",
+      "size": 3861,
+      "source": "qml/components/desktopWidgets/glasspane-widgets/QuickActions.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/glasspane-widgets/SystemStats.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "22e6b1c87d75a61da79926ebe5e870f034183c52e8f88cd7bc3ba0c33f3f5045",
+      "size": 3062,
+      "source": "qml/components/desktopWidgets/glasspane-widgets/SystemStats.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/glasspane-widgets/Weather.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "28f996d4b4dd9edad7609ace33e9f0679d9c5522899bb9b56730d0f6cf70f2ed",
+      "size": 3552,
+      "source": "qml/components/desktopWidgets/glasspane-widgets/Weather.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/glasspane-widgets/Widget.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "f905ca8a88ab126aef405a7f269751b8e5731ad3395c4cc3591d3cc06dd45178",
+      "size": 2858,
+      "source": "qml/components/desktopWidgets/glasspane-widgets/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/glasspane-widgets/roster.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d61c2d22df9745c01e7143d5b2989b7d0ba44818f60f6784b80470d141e44ee7",
+      "size": 884,
+      "source": "qml/components/desktopWidgets/glasspane-widgets/roster.json"
     },
     {
       "destination": "qml/components/launcher/glasspane-start/Main.qml",
@@ -286,8 +342,8 @@
       "destination": "qml/shared/TaskbarModel.js",
       "install": true,
       "mode": "0644",
-      "sha256": "e62bf0dd396ddf7c3e6eebda691355502ad8fd460cb492f02c882e944d1f840b",
-      "size": 1294,
+      "sha256": "2b0e5f547b28c2b878853f0ad6452a5e1994b99334aadacd4dd1c1b399eac88d",
+      "size": 1351,
       "source": "qml/shared/TaskbarModel.js"
     },
     {
@@ -798,8 +854,8 @@
       "destination": "tests/HANDOFF.md",
       "install": true,
       "mode": "0644",
-      "sha256": "dd63cb8f038e2fbb73024fb91aea72d26f4c07c90c012a032d858379ff4e585a",
-      "size": 6375,
+      "sha256": "278282b8dfad6a3f9a8f806aabee55566d717ea59f13f7abc9e0a3289f63030d",
+      "size": 7724,
       "source": "tests/HANDOFF.md"
     },
     {
@@ -822,8 +878,8 @@
       "destination": "tests/taskbar.test.mjs",
       "install": true,
       "mode": "0644",
-      "sha256": "76badd2a5a71f6ae23f2e99cf26188c7d090c2158bb56ae99344d5a81e75f06c",
-      "size": 1793,
+      "sha256": "cdccecba6506600fa423b9bde5c391b24f66a6ca8d0cfa2a31da1a1dee16502a",
+      "size": 1817,
       "source": "tests/taskbar.test.mjs"
     },
     {
@@ -841,12 +897,20 @@
       "sha256": "1ed94d93f454dc529f4f7e322ef3fc068044d5ba22bfcfbae2d6609eac00a3f4",
       "size": 1176,
       "source": "tests/tst_taskbar.qml"
+    },
+    {
+      "destination": "tests/widgets.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2717bbccf6576d8c327cb000e0c8ef7e252946df4242d8bbc66d065ea61fac5e",
+      "size": 687,
+      "source": "tests/widgets.test.mjs"
     }
   ],
   "id": "glasspane",
   "parts": {
     "bar": {
-      "bytes": 241924,
+      "bytes": 243161,
       "files": [
         "qml/components/bar/glasspane/Main.qml",
         "qml/shared/AppModel.js",
@@ -876,7 +940,7 @@
       ]
     },
     "core": {
-      "bytes": 100668,
+      "bytes": 101744,
       "files": [
         "LICENSE",
         "README.md",
@@ -945,13 +1009,20 @@
       ]
     },
     "desktop": {
-      "bytes": 371039,
+      "bytes": 392590,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
         "data/settings/glasspane-settings.json",
         "preview.webp",
         "qml/components/bar/glasspane/Main.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/Card.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/Media.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/QuickActions.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/SystemStats.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/Weather.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/Widget.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/roster.json",
         "qml/components/launcher/glasspane-start/Main.qml",
         "qml/components/launcher/glasspane-start/Preview.qml",
         "qml/components/launcher/glasspane-start/component.toml",
@@ -987,11 +1058,29 @@
         "tests/learn.test.mjs",
         "tests/taskbar.test.mjs",
         "tests/tst_slider.qml",
-        "tests/tst_taskbar.qml"
+        "tests/tst_taskbar.qml",
+        "tests/widgets.test.mjs"
+      ]
+    },
+    "desktopWidgets/glasspane-widgets": {
+      "bytes": 124410,
+      "files": [
+        "qml/components/desktopWidgets/glasspane-widgets/Card.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/Media.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/QuickActions.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/SystemStats.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/Weather.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/Widget.qml",
+        "qml/components/desktopWidgets/glasspane-widgets/roster.json",
+        "qml/shared/FluentSlider.qml",
+        "qml/shared/Glyph.qml",
+        "qml/shared/Palette.qml",
+        "qml/shared/SystemIcon.qml",
+        "qml/shared/Tile.qml"
       ]
     },
     "launcher/glasspane-start": {
-      "bytes": 184387,
+      "bytes": 185520,
       "files": [
         "qml/components/launcher/glasspane-start/Main.qml",
         "qml/components/launcher/glasspane-start/Preview.qml",
@@ -1013,7 +1102,7 @@
       ]
     },
     "notification/glasspane-toast": {
-      "bytes": 109054,
+      "bytes": 110130,
       "files": [
         "qml/components/notification/glasspane-toast/Main.qml",
         "qml/components/notification/glasspane-toast/Preview.qml",
@@ -1024,7 +1113,7 @@
       ]
     },
     "settings/glasspane-settings": {
-      "bytes": 105715,
+      "bytes": 106791,
       "files": [
         "data/settings/glasspane-settings.json"
       ]
@@ -1041,6 +1130,65 @@
     "owns": [],
     "ownsSetting": {},
     "provides": {
+      "desktopWidgets": [
+        {
+          "description": "A cohesive Fluent-inspired weather, media, quick actions and system widget suite.",
+          "id": "glasspane-widgets",
+          "name": "Glasspane Widgets",
+          "roster": "qml/components/desktopWidgets/glasspane-widgets/roster.json",
+          "rosterRecords": [
+            {
+              "icon": "cloud",
+              "id": "weather",
+              "kind": "canvas",
+              "label": "Glasspane Weather",
+              "prefix": "glasspaneWeather",
+              "sizes": [
+                "medium",
+                "compact"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "music_note",
+              "id": "media",
+              "kind": "canvas",
+              "label": "Glasspane Media",
+              "prefix": "glasspaneMedia",
+              "sizes": [
+                "medium",
+                "compact"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "tune",
+              "id": "quick",
+              "kind": "canvas",
+              "label": "Glasspane Quick Actions",
+              "prefix": "glasspaneQuickActions",
+              "sizes": [
+                "medium",
+                "compact"
+              ],
+              "style": "original"
+            },
+            {
+              "icon": "memory",
+              "id": "system",
+              "kind": "canvas",
+              "label": "Glasspane System",
+              "prefix": "glasspaneSystem",
+              "sizes": [
+                "medium",
+                "compact"
+              ],
+              "style": "original"
+            }
+          ],
+          "widget": "qml/components/desktopWidgets/glasspane-widgets/Widget.qml"
+        }
+      ],
       "launcher": [
         {
           "description": "A familiar app grid, searchable application list and recent apps.",
@@ -1284,5 +1432,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.4.2"
+  "version": "0.5.0"
 }
