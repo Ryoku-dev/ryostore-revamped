@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "3d35f06a7859b72233b46347b898b8ef9a40edd9a9886c4c4bcd60353e64ce5c",
-      "size": 4985,
+      "sha256": "75da0855632d057c176a67e1e6858e199bf5b1432f1a77efe4181ab464cc8d27",
+      "size": 5490,
       "source": "README.md"
     },
     {
@@ -54,8 +54,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "64d89e4f5c2a3d32fad4b557d4a3393eb0cef3e8e05e2954386fe765de17f85e",
-      "size": 1212,
+      "sha256": "c12434fb2d6de62b6a478aa86474d3545ccbcc2989bbb43e2128479a09e093e7",
+      "size": 1277,
       "source": "item.toml"
     },
     {
@@ -542,17 +542,33 @@
       "destination": "qml/components/desktopWidgets/arcane-widgets/Instruments.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8a8e998028596f23a965cc95b9c430cc3b1e926c9fd10a03f6f53dc7494d38b5",
-      "size": 8157,
+      "sha256": "c7dca5c9093e010c16f62b3f11ce8d9f9a358fcfdd66387ec97ed98c833cd135",
+      "size": 6809,
       "source": "qml/components/desktopWidgets/arcane-widgets/Instruments.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b450f240057c36978e620f736bfc6a721d81ab03e762b81839d173fc5f222b9e",
+      "size": 6186,
+      "source": "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml"
     },
     {
       "destination": "qml/components/desktopWidgets/arcane-widgets/Widget.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "cf972ba4d577b391cfd7e0d1dc6afe16b8431e9d9de2b5029de9884a48dc3f61",
-      "size": 10069,
+      "sha256": "c5ce1c3d27d33193311eb456006c2311175d2fcedd2cb2f1dfd01bd5850b953e",
+      "size": 10108,
       "source": "qml/components/desktopWidgets/arcane-widgets/Widget.qml"
+    },
+    {
+      "destination": "qml/components/desktopWidgets/arcane-widgets/options/ArcaneVisualiserOptions.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1c79de6025a779fc8df3b3a5a6247484fe7a8fc88660d6fde3dc40ddfd1259f2",
+      "size": 3549,
+      "source": "qml/components/desktopWidgets/arcane-widgets/options/ArcaneVisualiserOptions.qml"
     },
     {
       "destination": "qml/components/desktopWidgets/arcane-widgets/roster.json",
@@ -694,15 +710,15 @@
       "destination": "tests/deck.test.mjs",
       "install": true,
       "mode": "0644",
-      "sha256": "42867777c137f14f1a9b4ac824058adc3e193f7c264cf8132a411124219fd858",
-      "size": 3608,
+      "sha256": "4c15344ad547a47beb36452d40bd795a03ffde6fe7b08873a1f90fef1d0decca",
+      "size": 4098,
       "source": "tests/deck.test.mjs"
     }
   ],
   "id": "arcane",
   "parts": {
     "bar": {
-      "bytes": 11745519,
+      "bytes": 11746089,
       "files": [
         "qml/components/bar/arcane/Bar.qml",
         "qml/components/bar/arcane/CardControls.qml",
@@ -772,7 +788,7 @@
       ]
     },
     "core": {
-      "bytes": 43020,
+      "bytes": 43590,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -781,7 +797,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11959421,
+      "bytes": 11968907,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -847,7 +863,9 @@
         "qml/components/bar/arcane/art/wheel.svg",
         "qml/components/bar/arcane/art/world.svg",
         "qml/components/desktopWidgets/arcane-widgets/Instruments.qml",
+        "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml",
         "qml/components/desktopWidgets/arcane-widgets/Widget.qml",
+        "qml/components/desktopWidgets/arcane-widgets/options/ArcaneVisualiserOptions.qml",
         "qml/components/desktopWidgets/arcane-widgets/roster.json",
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
@@ -869,7 +887,7 @@
       ]
     },
     "desktopWidgets/arcane-widgets": {
-      "bytes": 11683424,
+      "bytes": 11692420,
       "files": [
         "qml/components/bar/arcane/Cards.js",
         "qml/components/bar/arcane/art/back.svg",
@@ -916,7 +934,9 @@
         "qml/components/bar/arcane/art/wheel.svg",
         "qml/components/bar/arcane/art/world.svg",
         "qml/components/desktopWidgets/arcane-widgets/Instruments.qml",
+        "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml",
         "qml/components/desktopWidgets/arcane-widgets/Widget.qml",
+        "qml/components/desktopWidgets/arcane-widgets/options/ArcaneVisualiserOptions.qml",
         "qml/components/desktopWidgets/arcane-widgets/roster.json",
         "qml/shared/ArcanePalette.qml",
         "qml/shared/InkButton.qml",
@@ -927,7 +947,7 @@
       ]
     },
     "launcher/arcane-grimoire": {
-      "bytes": 53688,
+      "bytes": 54258,
       "files": [
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
@@ -937,7 +957,7 @@
       ]
     },
     "notification/arcane-letters": {
-      "bytes": 86753,
+      "bytes": 87323,
       "files": [
         "qml/components/notification/arcane-letters/Main.qml",
         "qml/shared/ArcanePalette.qml",
@@ -948,13 +968,13 @@
       ]
     },
     "settings/arcane-settings": {
-      "bytes": 44193,
+      "bytes": 44763,
       "files": [
         "data/settings/arcane-settings.json"
       ]
     },
     "wallpaperPicker/arcane-wallpapers": {
-      "bytes": 62161,
+      "bytes": 62731,
       "files": [
         "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
         "qml/shared/ArcanePalette.qml",
@@ -980,6 +1000,7 @@
           "description": "Celestial instruments, a quick tarot rail, decorative cards and weather.",
           "id": "arcane-widgets",
           "name": "Arcane Instruments",
+          "options": "qml/components/desktopWidgets/arcane-widgets/options",
           "roster": "qml/components/desktopWidgets/arcane-widgets/roster.json",
           "rosterRecords": [
             {
@@ -1250,5 +1271,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.5.0"
+  "version": "0.5.1"
 }

@@ -12,6 +12,7 @@ Item {
     required property string faceId
     property var screen
     property string sizeCfg: ""
+    property var optionOverrides: ({})
     readonly property bool horizontal: sizeCfg==="horizontal"
     readonly property bool decorative: faceId.startsWith("decor-")
     readonly property string artBase: "../../bar/arcane/art/"
@@ -66,38 +67,7 @@ Item {
     }
     Component {
         id: visualiser
-        Item {
-            id: spectrum
-            Component.onCompleted: R.AudioBars.setActive(spectrum,visible)
-            onVisibleChanged: R.AudioBars.setActive(spectrum,visible)
-            Component.onDestruction: R.AudioBars.setActive(spectrum,false)
-            Repeater {
-                model: [84,112,144]
-                delegate: Rectangle {
-                    required property int modelData
-                    anchors.centerIn: parent
-                    width: modelData; height: width; radius: width/2
-                    color: "transparent"; border.color: root.colors.rule; opacity: 0.65
-                }
-            }
-            Repeater {
-                model: R.AudioBars.bars
-                delegate: Item {
-                    required property int index
-                    anchors.fill: parent
-                    rotation: index*360/R.AudioBars.bars
-                    Rectangle {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        y: 28-height
-                        width: 3
-                        height: 2+Math.max(0,Math.min(1,R.AudioBars.levels[index] || 0))*32
-                        color: index%5===0 ? root.colors.red : root.colors.rule
-                        radius: 1
-                    }
-                }
-            }
-            Text { anchors.centerIn: parent; text: "☾"; font.pixelSize: 46; color: root.colors.ink; font.family: root.colors.serif }
-        }
+        TarotVisualiser { colors: root.colors; options: root.optionOverrides }
     }
     Component {
         id: weather

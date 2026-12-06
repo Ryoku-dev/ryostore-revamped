@@ -76,3 +76,11 @@ test("native widget roster uses unique Arcane prefixes", () => {
     assert.equal(new Set(roster.map(x=>x.prefix)).size,15);
     assert.ok(roster.every(x=>x.prefix.startsWith("arcane") && x.style==="original"));
 });
+
+test("visualiser has one roster entry and a native tarot chooser", () => {
+    const dir = path.resolve(root,"../../desktopWidgets/arcane-widgets");
+    const roster = JSON.parse(fs.readFileSync(path.join(dir,"roster.json"),"utf8"));
+    assert.equal(roster.filter(x=>x.id==="visualiser" || x.prefix==="arcaneVisualiser").length,1);
+    assert.ok(fs.existsSync(path.join(dir,"options/ArcaneVisualiserOptions.qml")));
+    assert.ok(fs.existsSync(path.join(dir,"TarotVisualiser.qml")));
+});

@@ -87,3 +87,11 @@ desktop editor; its size selector changes its orientation. It opens individual
 card controls directly while the widget itself stays below application windows.
 The weather dial is independently implemented, inspired by the elemental
 geometry of diinki's Linux Antiquity WeatherWidget.qml.
+
+The Celestial Visualiser is one square widget with a selectable tarot face.
+Right-click the widget in the desktop editor and open its custom options to
+choose any of the nine cards. The choice is stored in the monitor's widget
+options, not in global Arcane settings. The default face is The Star.
+The visualiser follows the default playback sink monitor, sharing AudioBars
+when it already targets that sink and using a scoped CavaFeed otherwise.
+It respects Ryoku's performance and visibility lifecycle.
