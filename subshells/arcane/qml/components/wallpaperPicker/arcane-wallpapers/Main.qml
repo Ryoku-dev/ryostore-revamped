@@ -42,8 +42,8 @@ Item {
                 MouseArea { anchors.fill: parent; onClicked: root.hide() }
                 Loader {
                     anchors.centerIn: parent
-                    width: Math.min(680,parent.width-24)
-                    height: Math.min(460,parent.height-24)
+                    width: Math.min(1120,parent.width-24)
+                    height: Math.min(650,parent.height-24)
                     active: window.visible
                     sourceComponent: S.WallpaperPanel {
                         colors: scheme

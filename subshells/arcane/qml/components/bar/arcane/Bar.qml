@@ -34,6 +34,9 @@ Item {
     readonly property var groups: C.splitModules(modules)
     readonly property bool fitted: barLayout === "fit"
     readonly property bool pills: barStyle === "pills"
+    readonly property real fitX: fit.x
+    readonly property real fitWidth: fit.width
+    readonly property real centreX: middle.x+middle.width/2
     SystemClock { id: clock; precision: SystemClock.Minutes }
     implicitHeight: 48
 

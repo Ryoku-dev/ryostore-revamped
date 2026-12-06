@@ -54,6 +54,7 @@ Item {
             property string fitAlignment: "center"
             property var moduleOrder: C.moduleIds.slice()
             property var hiddenModules: []
+            property string deckDepth: "balanced"
         }
     }
     PanelWindow {
@@ -111,8 +112,8 @@ Item {
                 active: root.opened
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: root.grimoireOpen ? Math.max(16,parent.height*0.19) : (parent.height-height)/2
-                width: Math.max(0,Math.min(root.panel === "settings" ? 480 : root.panel === "wallpapers" ? 680 : root.grimoireOpen ? 620 : 920,parent.width-24))
-                height: Math.max(0,Math.min(root.panel === "settings" ? 540 : root.panel === "wallpapers" ? 460 : root.grimoireOpen ? 430 : 720,parent.height-(root.grimoireOpen ? parent.height*0.19+24 : 24)))
+                width: Math.max(0,Math.min(root.panel === "settings" ? 570 : root.panel === "wallpapers" ? 1120 : root.grimoireOpen ? 620 : 920,parent.width-24))
+                height: Math.max(0,Math.min(root.panel === "settings" ? 670 : root.panel === "wallpapers" ? 650 : root.grimoireOpen ? 430 : 720,parent.height-(root.grimoireOpen ? parent.height*0.19+24 : 24)))
                 sourceComponent: root.panel === "settings" ? settingsPanel : root.panel === "wallpapers" ? wallpaperPanel : root.grimoireOpen ? book : deck
                 Component {
                     id: deck
@@ -120,6 +121,7 @@ Item {
                         colors: scheme
                         output: root.output
                         motion: root.motion
+                        depth: settings.deckDepth
                         onCloseRequested: root.close()
                         onGrimoireRequested: root.grimoireOpen = true
                         onSettingsRequested: root.openPanel("settings")

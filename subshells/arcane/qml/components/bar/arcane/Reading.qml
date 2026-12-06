@@ -9,6 +9,7 @@ Item {
     required property var colors
     required property string output
     property bool motion: true
+    property string depth: "balanced"
     property bool active: true
     property bool preview: false
     property int index: 0
@@ -19,7 +20,7 @@ Item {
     readonly property var chosen: C.cards[index]
     readonly property real cardHeight: Math.max(0, Math.min(480, height-116, (width-92)*1.18))
     readonly property real cardWidth: cardHeight/1.59
-    readonly property real spread: Math.min(105, Math.max(0,(width-cardWidth-132)/5.3))
+    readonly property real spread: Math.min(depth === "shallow" ? 70 : depth === "deep" ? 135 : 105, Math.max(0,(width-cardWidth-132)/5.3))
     readonly property var selectedSlot: cardRepeater.itemAt(index)
     readonly property real controlsViewportHeight: selectedSlot ? selectedSlot.controlsViewportHeight : 0
     readonly property real controlsContentHeight: selectedSlot ? selectedSlot.controlsContentHeight : 0
@@ -107,7 +108,7 @@ Item {
                     visible: Math.abs(offset) <= 2 && opacity > 0.001
                     x: (pile.width-width)/2 + offset*root.spread*root.reveal
                     y: (pile.height-height)/2-34 + Math.abs(offset)*19 + (1-root.reveal)*70 - (selected && !turned && hover.hovered ? 10 : 0)
-                    rotation: offset*12*root.reveal
+                    rotation: offset*(root.depth === "shallow" ? 8 : root.depth === "deep" ? 16 : 12)*root.reveal
                     scale: (selected ? (!turned && hover.hovered ? 1.025 : 1) : 0.90-Math.abs(offset)*0.055)*(0.82+0.18*root.reveal)
                     opacity: selected ? 1 : root.reversed ? 0.16 : Math.abs(offset) === 1 ? 0.96 : 0.78
                     z: 10-Math.abs(offset)

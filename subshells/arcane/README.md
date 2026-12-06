@@ -56,3 +56,5 @@ python3 tools/build.py subshells/arcane
 The bar includes compact settings and a wallpaper gallery. The gallery reads Ryogami’s configured static wallpaper directory and applies selected images on the current output through Ryogami. Advanced wallpaper options remain in Ryogami.
 
 Bar preferences support framed or pill styling, spread or fit arrangement, left/centre/right fit alignment and independent module order and visibility. The deck has a settings shortcut. The wallpaper picker is independently selectable and integrates the usual Ryogami wallpaper shortcut.
+
+Settings has separate scrollable Appearance and Modules views, with persistent deck depth, style, alignment, visibility and ordering. The wallpaper gallery uses the target monitor aspect ratio, a full-size preview and a two-column landscape thumbnail list.
