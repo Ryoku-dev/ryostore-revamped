@@ -80,11 +80,11 @@ Item {
                     colors: scheme; compact: true; visible: settingsStore.value.showCounter
                     width: 116; height: root.barHeight-8; hint: "Active and occupied workspaces"
                     selected: root.panel==="workspaces"
-                    contentItem: Row {
+                    contentItem: Item { Row {
                         anchors.centerIn: parent; spacing: 7
                         S.SystemIcon { name: "workspaces"; dark: scheme.dark; width: 16; height: 16; anchors.verticalCenter: parent.verticalCenter }
                         Text { text: "Desktop "+(root.currentWorkspace?.index || root.currentWorkspace?.name || "1")+" · "+Math.max(1,root.usedWorkspaces.length); font.family: scheme.font; font.pixelSize: 11; color: scheme.ink; anchors.verticalCenter: parent.verticalCenter }
-                    }
+                    } }
                     onClicked: root.open("workspaces")
                 }
                 S.Tile {
@@ -114,21 +114,21 @@ Item {
                     id: connectionButton
                     colors: scheme; compact: true; width: R.Battery.present ? 78 : 56; height: root.barHeight-8; visible: settingsStore.value.showConnectivity
                     hint: "Quick settings"; selected: root.panel==="quick"
-                    contentItem: Row {
+                    contentItem: Item { Row {
                         anchors.centerIn: parent; spacing: 6
-                        S.SystemIcon { name: R.Network.kind==="ethernet" || R.Network.kind==="wired" ? "ethernet" : R.Network.kind==="wifi" ? "wifi-"+Math.ceil(Math.max(0,Math.min(1,R.Network.level))*3) : "offline"; dark: scheme.dark; width: 16; height: 16 }
-                        S.SystemIcon { name: R.Audio.sink?.audio?.muted ? "muted" : "volume"; dark: scheme.dark; width: 16; height: 16 }
+                        S.SystemIcon { name: R.Network.kind==="ethernet" || R.Network.kind==="wired" ? "ethernet" : R.Network.kind==="wifi" ? "wifi-"+Math.ceil(Math.max(0,Math.min(1,R.Network.level))*3) : "offline"; dark: scheme.dark; width: 16; height: 16; anchors.verticalCenter: parent.verticalCenter }
+                        S.SystemIcon { name: R.Audio.sink?.audio?.muted ? "muted" : "volume"; dark: scheme.dark; width: 16; height: 16; anchors.verticalCenter: parent.verticalCenter }
                         S.SystemIcon { visible: R.Battery.present; name: R.Battery.charging ? "charging" : "battery-"+Math.max(0,Math.min(4,Math.ceil(R.Battery.pct/25))); dark: scheme.dark; width: 16; height: 16 }
-                    }
+                    } }
                     onClicked: root.open("quick")
                 }
                 S.Tile {
                     colors: scheme; compact: true; width: 80; height: root.barHeight-8; visible: settingsStore.value.showClock; hint: "Calendar and notifications"; selected: root.panel==="calendar"
-                    contentItem: Column {
+                    contentItem: Item { Column {
                         anchors.centerIn: parent; spacing: 1
-                        Text { anchors.right: parent.right; text: Qt.formatTime(clock.date,"HH:mm"); color: scheme.ink; font.family: scheme.font; font.pixelSize: 11 }
-                        Text { anchors.right: parent.right; text: Qt.formatDate(clock.date,"dd/MM/yyyy"); color: scheme.ink; font.family: scheme.font; font.pixelSize: 11 }
-                    }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: Qt.formatTime(clock.date,"HH:mm"); color: scheme.ink; font.family: scheme.font; font.pixelSize: 11 }
+                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: Qt.formatDate(clock.date,"dd/MM/yyyy"); color: scheme.ink; font.family: scheme.font; font.pixelSize: 11 }
+                    } }
                     onClicked: root.open("calendar")
                 }
                 S.Tile {
@@ -188,7 +188,7 @@ Item {
                                 selected: R.Dock.activeClass===modelData
                                 hint: R.Dock.entryFor(modelData)?.name || modelData
                                 contentItem: Item {
-                                    S.Icon { anchors.centerIn: parent; appId: app.modelData; width: Math.min(root.barHeight-14,settingsStore.value.iconSize); height: width; ink: scheme.muted }
+                                    S.Icon { anchors.centerIn: parent; appId: app.modelData; width: Math.min(root.barHeight-16,settingsStore.value.iconSize); height: width; ink: scheme.muted }
                                 }
                                 Rectangle { anchors.bottom: parent.bottom; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottomMargin: 2; width: app.selected ? 16 : app.count>1 ? 10 : 6; height: 3; radius: 2; color: app.selected ? scheme.accent : scheme.muted; visible: app.count>0; Behavior on width { enabled: settingsStore.value.animations && !R.Perf.reduceMotion; NumberAnimation { duration: 130 } } }
                                 onHoveredChanged: {

@@ -337,6 +337,84 @@ var entries = [
     "id": "change",
     "title": "Switch subshells",
     "body": "Open Ryoku Settings, find the subshell selection and choose another installed bar. Glasspane does not modify the compositor configuration."
+  },
+  {
+    "page": "packages",
+    "ecosystem": "fedora",
+    "id": "fedora",
+    "title": "Fedora: DNF",
+    "body": "On conventional Fedora installations, DNF manages RPM packages. Fedora Atomic editions such as Silverblue and Kinoite use a different system update model. Do not use these DNF commands to manage the immutable host."
+  },
+  {
+    "page": "packages",
+    "ecosystem": "fedora",
+    "id": "fedora-search",
+    "title": "Search the repositories",
+    "body": "Find available packages without installing them.",
+    "command": "dnf search firefox"
+  },
+  {
+    "page": "packages",
+    "ecosystem": "fedora",
+    "id": "fedora-install",
+    "title": "Install Firefox",
+    "body": "Install from configured repositories. Review the transaction before confirming.",
+    "command": "sudo dnf install firefox"
+  },
+  {
+    "page": "packages",
+    "ecosystem": "fedora",
+    "id": "fedora-upgrade",
+    "title": "Update installed packages",
+    "body": "Upgrade the installed packages together. Save your work first.",
+    "command": "sudo dnf upgrade"
+  },
+  {
+    "page": "packages",
+    "ecosystem": "fedora",
+    "id": "fedora-remove",
+    "title": "Remove Firefox",
+    "body": "Remove the package and review any dependencies proposed for removal.",
+    "command": "sudo dnf remove firefox"
+  },
+  {
+    "page": "packages",
+    "ecosystem": "void",
+    "id": "void",
+    "title": "Void Linux: XBPS",
+    "body": "Void's native package manager is XBPS. Keep the rolling-release system updated, and use its official repositories first."
+  },
+  {
+    "page": "packages",
+    "ecosystem": "void",
+    "id": "void-search",
+    "title": "Search the repositories",
+    "body": "Search available repository packages. -R searches remote repositories rather than only installed packages.",
+    "command": "xbps-query -Rs firefox"
+  },
+  {
+    "page": "packages",
+    "ecosystem": "void",
+    "id": "void-install",
+    "title": "Install Firefox",
+    "body": "Install from configured repositories. Review the transaction first.",
+    "command": "sudo xbps-install firefox"
+  },
+  {
+    "page": "packages",
+    "ecosystem": "void",
+    "id": "void-upgrade",
+    "title": "Update installed packages",
+    "body": "Synchronise repositories and upgrade installed software. If XBPS updates itself, repeat the command to finish remaining updates.",
+    "command": "sudo xbps-install -Su"
+  },
+  {
+    "page": "packages",
+    "ecosystem": "void",
+    "id": "void-remove",
+    "title": "Remove Firefox",
+    "body": "Remove the installed Firefox package. Read the proposed transaction before accepting.",
+    "command": "sudo xbps-remove firefox"
   }
 ]
 
@@ -350,4 +428,10 @@ function distroId(text) {
     const match=String(text || "").match(/^ID=["']?([a-z0-9_-]+)/mi)
     return match ? match[1].toLowerCase() : ""
 }
-if(typeof module !== "undefined") module.exports={entries,search,distroId}
+function defaultEcosystem(distro) {
+    return ["nixos","arch","fedora","void"].includes(distro) ? distro : "flatpak"
+}
+function packageTopics(ecosystem) {
+    return entries.filter(e=>e.page==="packages" && e.ecosystem===ecosystem)
+}
+if(typeof module !== "undefined") module.exports={entries,search,distroId,defaultEcosystem,packageTopics}

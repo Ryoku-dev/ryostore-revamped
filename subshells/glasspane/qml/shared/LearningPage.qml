@@ -11,15 +11,16 @@ ColumnLayout {
     property string page: ""
     property string query: ""
     property string distro: ""
+    property string ecosystem: ""
     property string expandedId: ""
     property string copiedId: ""
     signal navigate(string page)
-    readonly property var topics: Learn.search(query,page,distro)
+    readonly property var topics: ecosystem ? Learn.packageTopics(ecosystem) : Learn.search(query,page,distro)
     spacing: 8
     Timer { id: copied; interval: 1400; onTriggered: root.copiedId="" }
     Text {
         Layout.fillWidth: true
-        visible: root.page==="packages"
+        visible: root.page==="packages" && !root.ecosystem
         text: root.distro ? "Detected system: "+(root.distro==="nixos" ? "NixOS" : root.distro==="arch" ? "Arch Linux" : root.distro)+". Matching guidance appears first." : "Choose guidance for your own Linux distribution."
         color: root.colors.muted; font.pixelSize: 12; wrapMode: Text.WordWrap
     }
@@ -51,6 +52,11 @@ ColumnLayout {
                         implicitWidth: 32; implicitHeight: 26
                         onClicked: root.expandedId=card.expanded ? "" : card.modelData.id
                     }
+                }
+                Text {
+                    Layout.fillWidth: true; visible: card.expanded && !root.ecosystem && card.modelData.page==="packages" && !!card.modelData.ecosystem
+                    text: "Guide: "+({nixos:"NixOS",arch:"Arch Linux",fedora:"Fedora",void:"Void Linux",flatpak:"Flatpak"})[card.modelData.ecosystem]+(root.distro && card.modelData.ecosystem!=="flatpak" && card.modelData.ecosystem!==root.distro ? " · Different distribution" : "")
+                    color: root.colors.accent; font.pixelSize: 11
                 }
                 Text {
                     Layout.fillWidth: true; visible: card.expanded

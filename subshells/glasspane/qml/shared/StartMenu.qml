@@ -28,7 +28,7 @@ Rectangle {
     border.color: colors.border
     clip: true
     implicitWidth: 640
-    implicitHeight: Math.max(460,Math.min(650,350+Math.ceil(pins.length/6)*82))
+    implicitHeight: listing ? 650 : Math.max(300,Math.min(650,188+Math.ceil(pins.length/6)*82+(prefs.value.showRecommended ? 168 : 0)))
     function focusSearch() { search.forceActiveFocus() }
     function run(app) { if (app && !preview) { prefs.launch(app); closeRequested() } }
     function power(action) {
@@ -46,13 +46,13 @@ Rectangle {
             Layout.preferredHeight: 76
             Rectangle {
                 anchors.fill: parent
-                anchors.margins: 24
+                anchors.margins: 32
                 anchors.topMargin: 22
                 anchors.bottomMargin: 16
-                radius: 5
+                radius: 18
                 color: root.colors.field
                 border.color: root.colors.border
-                Rectangle { anchors.bottom: parent.bottom; anchors.left: parent.left; anchors.right: parent.right; height: 2; radius: 1; color: search.activeFocus ? root.colors.accent : root.colors.border }
+                Rectangle { anchors.bottom: parent.bottom; anchors.bottomMargin: 1; anchors.horizontalCenter: parent.horizontalCenter; width: parent.width-26; height: 2; radius: 1; color: search.activeFocus ? root.colors.accent : "transparent" }
                 Glyph { id: searchIcon; text: "search"; color: root.colors.muted; font.pixelSize: 19; anchors.left: parent.left; anchors.leftMargin: 12; anchors.verticalCenter: parent.verticalCenter }
                 TextField {
                     id: search
@@ -77,7 +77,7 @@ Rectangle {
             Layout.rightMargin: 34
             Layout.preferredHeight: 38
             Text { Layout.fillWidth: true; text: root.term ? "Search results" : root.allApps ? "All apps" : "Pinned"; color: root.colors.ink; font.family: root.colors.font; font.pixelSize: 15; font.weight: Font.DemiBold }
-            Tile { colors: root.colors; text: root.allApps ? "Back" : "All apps"; glyph: root.allApps ? "chevron_left" : "chevron_right"; visible: !root.term; implicitWidth: 88; onClicked: root.allApps=!root.allApps }
+            Tile { colors: root.colors; text: root.allApps ? "Back" : "All apps"; glyph: root.allApps ? "chevron_left" : "chevron_right"; visible: !root.term; implicitWidth: 88; implicitHeight: 30; background: Rectangle { radius: 4; color: parent.hovered ? root.colors.hover : root.colors.field; border.color: root.colors.border } onClicked: root.allApps=!root.allApps }
         }
         GridView {
             id: grid
@@ -97,17 +97,20 @@ Rectangle {
                 id: app
                 required property var modelData
                 required property int index
-                width: grid.cellWidth-4
-                height: grid.cellHeight-4
+                width: grid.cellWidth
+                height: grid.cellHeight
+                padding: 0
                 hoverEnabled: true
                 Accessible.name: modelData.name
-                background: Rectangle { radius: 5; color: app.hovered || app.activeFocus || (grid.activeFocus && grid.currentIndex===app.index) ? root.colors.hover : "transparent" }
-                contentItem: Column {
-                    spacing: 7
-                    anchors.centerIn: parent
-                    width: parent.width-6
-                    Icon { anchors.horizontalCenter: parent.horizontalCenter; appId: app.modelData.id; width: 38; height: 38; ink: root.colors.muted }
-                    Text { width: parent.width; text: app.modelData.name; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; color: root.colors.ink; font.family: root.colors.font; font.pixelSize: 11 }
+                background: Item { Rectangle { anchors.fill: parent; anchors.margins: 4; radius: 5; color: app.hovered || app.visualFocus || (grid.activeFocus && grid.currentIndex===app.index) ? root.colors.hover : "transparent" } }
+                contentItem: Item {
+                    Column {
+                        spacing: 7
+                        anchors.centerIn: parent
+                        width: parent.width-12
+                        Icon { anchors.horizontalCenter: parent.horizontalCenter; appId: app.modelData.id; width: 32; height: 32; ink: root.colors.muted }
+                        Text { width: parent.width; text: app.modelData.name; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; color: root.colors.ink; font.family: root.colors.font; font.pixelSize: 11 }
+                    }
                 }
                 onClicked: root.run(modelData)
                 TapHandler { acceptedButtons: Qt.RightButton; onTapped: root.selectedApp=app.modelData.id }
@@ -147,8 +150,8 @@ Rectangle {
         }
         Item {
             Layout.fillWidth: true
-            Layout.preferredHeight: root.height < 500 ? 0 : 168
-            visible: !root.listing && root.prefs.value.showRecommended && root.height>=500
+            Layout.preferredHeight: 168
+            visible: !root.listing && root.prefs.value.showRecommended
             ColumnLayout {
                 anchors.fill: parent; anchors.leftMargin: 34; anchors.rightMargin: 34; anchors.topMargin: 4; anchors.bottomMargin: 8
                 Text { text: "Recommended"; color: root.colors.ink; font.family: root.colors.font; font.pixelSize: 15; font.weight: Font.DemiBold }
@@ -176,14 +179,14 @@ Rectangle {
         }
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: 63
+            Layout.preferredHeight: 64
             color: root.colors.footer
             RowLayout {
                 anchors.fill: parent; anchors.leftMargin: 32; anchors.rightMargin: 32
                 Rectangle { width: 30; height: 30; radius: 15; color: root.colors.hover; Glyph { anchors.centerIn: parent; text: "person"; font.pixelSize: 21; color: root.colors.muted } }
                 Text { Layout.fillWidth: true; text: R.Session.user; color: root.colors.ink; font.family: root.colors.font; font.pixelSize: 13 }
-                Tile { colors: root.colors; glyph: "settings"; hint: "Glasspane Settings"; onClicked: { if (!root.preview) root.settingsRequested() } }
-                Tile { colors: root.colors; glyph: "power_settings_new"; hint: "Power"; selected: root.powerOpen; onClicked: root.powerOpen=!root.powerOpen }
+                Tile { colors: root.colors; width: 36; height: 36; hint: "Glasspane Settings"; contentItem: Item { SystemIcon { anchors.centerIn: parent; name: "settings"; dark: root.colors.dark; width: 18; height: 18 } } onClicked: { if (!root.preview) root.settingsRequested() } }
+                Tile { colors: root.colors; width: 36; height: 36; hint: "Power"; contentItem: Item { SystemIcon { anchors.centerIn: parent; name: "power"; dark: root.colors.dark; width: 18; height: 18 } } selected: root.powerOpen; onClicked: root.powerOpen=!root.powerOpen }
             }
         }
     }

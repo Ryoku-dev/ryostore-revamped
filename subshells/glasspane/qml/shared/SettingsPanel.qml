@@ -25,7 +25,7 @@ Rectangle {
         {id:"start",name:"Start menu",icon:"apps",terms:"pins pinned apps recommended reorder"},
         {id:"learn",name:"Learn Ryoku",icon:"school",terms:"tiling window manager workspaces shortcuts getting started"},
         {id:"terminal",name:"Terminal basics",icon:"terminal",terms:"commands navigation files sudo grep"},
-        {id:"packages",name:"Installing applications",icon:"download",terms:"pacman nixos arch flatpak packages"},
+        {id:"packages",name:"Installing applications",icon:"download",terms:"pacman nixos arch fedora dnf void xbps flatpak packages"},
         {id:"faq",name:"Frequently asked questions",icon:"quiz",terms:"FAQ questions help"},
         {id:"recovery",name:"Help and recovery",icon:"help_outline",terms:"reset restore restart logs terminal troubleshooting"}
     ]
@@ -179,7 +179,7 @@ Rectangle {
                         onTextEdited: { root.query=text; searchField.text=text; scroll.contentY=0 }
                         Keys.onEscapePressed: { if(text) { text=""; searchField.text=""; root.query="" } else root.closeRequested() }
                     }
-                    Text { Layout.fillWidth: true; text: root.query.trim() ? "Search results" : root.pages[root.page].name; font.pixelSize: root.compact ? 22 : 28; wrapMode: Text.WordWrap; font.weight: Font.DemiBold; color: root.colors.ink; Layout.bottomMargin: 12 }
+                    Text { Layout.fillWidth: true; text: root.query.trim() ? "Search results" : root.pages[root.page].name; font.pixelSize: root.compact ? 22 : 27; wrapMode: Text.WordWrap; font.weight: Font.Medium; color: root.colors.ink; Layout.bottomMargin: 12 }
                     Loader {
                         Layout.fillWidth: true
                         sourceComponent: root.query.trim() ? results : [appearance,taskbar,start,learn,terminal,packages,faq,help][root.page]
@@ -215,11 +215,11 @@ Rectangle {
                     }
                 }
             }
-            ToggleRow { title: "Frosted appearance"; description: "Cool acrylic tint and edge highlights (no live blur)"; glyph: "blur_on"; setting: "frosted" }
+            ToggleRow { title: "Frosted appearance"; description: "Subtle neutral tint (no compositor blur)"; glyph: "blur_on"; setting: "frosted" }
             SettingRow {
-                title: "Tint intensity"; description: "Adjust the blue undertone"; glyph: "water_drop"
-                FluentSlider { colors: root.colors; Layout.preferredWidth: 110; from: 0; to: 1; stepSize: 0.05; value: root.prefs.value.tintStrength; onMoved: root.prefs.set("tintStrength",value) }
-                Text { text: Math.round(root.prefs.value.tintStrength*100)+"%"; color: root.colors.muted; font.pixelSize: 11 }
+                title: "Tint intensity"; description: "Adjust the subtle cool undertone"; glyph: "water_drop"
+                FluentSlider { id: tintSlider; objectName: "tintSlider"; colors: root.colors; Layout.preferredWidth: 140; from: 0; to: 1; stepSize: 0.05; value: root.prefs.value.tintStrength; onMoved: if(!pressed) root.prefs.set("tintStrength",value); onPressedChanged: if(!pressed) root.prefs.set("tintStrength",value) }
+                Text { text: Math.round(tintSlider.value*100)+"%"; color: root.colors.muted; font.pixelSize: 11 }
             }
             ToggleRow { title: "Transparency effects"; description: "Let the desktop show through the taskbar"; glyph: "opacity"; setting: "translucent" }
             SettingRow {
@@ -241,13 +241,13 @@ Rectangle {
             }
             SettingRow {
                 title: "Taskbar size"; glyph: "height"
-                FluentSlider { colors: root.colors; Layout.preferredWidth: 100; from: 40; to: 64; stepSize: 2; value: root.prefs.value.taskbarHeight; onMoved: root.prefs.set("taskbarHeight",Math.round(value)) }
-                Text { text: root.prefs.value.taskbarHeight+" px"; color: root.colors.muted; font.pixelSize: 11 }
+                FluentSlider { id: heightSlider; objectName: "heightSlider"; colors: root.colors; Layout.preferredWidth: 140; from: 40; to: 64; stepSize: 2; value: root.prefs.value.taskbarHeight; onMoved: if(!pressed) root.prefs.set("taskbarHeight",Math.round(value)); onPressedChanged: if(!pressed) root.prefs.set("taskbarHeight",Math.round(value)) }
+                Text { text: Math.round(heightSlider.value)+" px"; color: root.colors.muted; font.pixelSize: 11 }
             }
             SettingRow {
                 title: "Application icon size"; glyph: "photo_size_select_small"
-                FluentSlider { colors: root.colors; Layout.preferredWidth: 100; from: 20; to: 32; stepSize: 2; value: root.prefs.value.iconSize; onMoved: root.prefs.set("iconSize",Math.round(value)) }
-                Text { text: root.prefs.value.iconSize+" px"; color: root.colors.muted; font.pixelSize: 11 }
+                FluentSlider { id: iconSlider; objectName: "iconSlider"; colors: root.colors; Layout.preferredWidth: 140; from: 20; to: 32; stepSize: 2; value: root.prefs.value.iconSize; onMoved: if(!pressed) root.prefs.set("iconSize",Math.round(value)); onPressedChanged: if(!pressed) root.prefs.set("iconSize",Math.round(value)) }
+                Text { text: Math.round(iconSlider.value)+" px"; color: root.colors.muted; font.pixelSize: 11 }
             }
             ToggleRow { title: "Workspace counter"; description: "See occupied and active desktops"; glyph: "desktop_windows"; setting: "showCounter" }
             ToggleRow { title: "Search"; glyph: "search"; setting: "showSearch" }
@@ -305,7 +305,7 @@ Rectangle {
         }
     }
     Component { id: terminal; LearningPage { colors: root.colors; page: "terminal" } }
-    Component { id: packages; LearningPage { colors: root.colors; page: "packages"; distro: root.distro } }
+    Component { id: packages; PackagePage { colors: root.colors; distro: root.distro } }
     Component { id: faq; LearningPage { colors: root.colors; page: "faq"; onNavigate: id=>root.navigate(id) } }
     Component {
         id: help

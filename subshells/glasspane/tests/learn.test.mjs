@@ -23,3 +23,15 @@ test("educational destructive examples are explicit",()=>{
     assert.ok(M.entries.find(e=>e.id==="arch-upgrade").body.includes("changes your system"))
     assert.ok(!M.entries.some(e=>/rm\s+-rf|pacman\s+-Sy\s/.test(e.command || "")))
 })
+
+test("package guides are isolated across all supported systems",()=>{
+    for(const id of ["nixos","arch","fedora","void","flatpak"]) {
+        const rows=M.packageTopics(id)
+        assert.ok(rows.length>=3)
+        assert.ok(rows.every(e=>e.ecosystem===id))
+        assert.equal(M.defaultEcosystem(id),id)
+    }
+    assert.equal(M.defaultEcosystem("unknown"),"flatpak")
+    assert.ok(M.packageTopics("fedora").some(e=>e.command==="sudo dnf upgrade"))
+    assert.ok(M.packageTopics("void").some(e=>e.command==="sudo xbps-install -Su"))
+})

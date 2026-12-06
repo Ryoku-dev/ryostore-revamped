@@ -57,3 +57,19 @@ testing require manual verification. Notification design remains independent.
 for small logical widths. Both palettes rendered in an isolated Niri session
 over bright and dark colour samples. Native full-size settings checked on both
 connected monitors; both are currently at scale 1.
+
+## 0.3.1 surgical visual pass
+
+Neutral Windows-inspired material instead of the saturated blue gradient;
+one separator, no bright lower edge. Fixed content-item geometry in system
+clusters and Start tiles. Shared slider has a 32px interactive height and
+explicit handle metrics; settings commit on release, keyboard moves commit
+immediately. Three ranges covered by native QtTest pointer and keyboard
+regressions. Package selector isolates all five ecosystems. Fedora DNF and
+Void XBPS guidance checked against official documentation:
+https://docs.fedoraproject.org/ and https://docs.voidlinux.org/xbps/.
+Windows material reference: https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/materials
+
+Full SettingsPanel QtTest could not import Quickshell in standalone
+qmltestrunner; the shared control tests use real Qt pointer events and
+the live shell is checked separately. User preferences are retained.
