@@ -62,8 +62,8 @@
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "b91feae16dd38ce602c212f79f829490203926519a10c2a4dc1e8c1ecf58b920",
-      "size": 170692,
+      "sha256": "6ecee288405b99e32a506f7a585d30c692183cb7f8688003f3b50f4bf71579c2",
+      "size": 2073734,
       "source": "preview.webp"
     },
     {
@@ -797,7 +797,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11968946,
+      "bytes": 13871988,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",

@@ -9,7 +9,7 @@
       "downloadPaused": true,
       "id": "arcane",
       "manifest": "manifest.json",
-      "manifestSha256": "8249bd0efed1962e51ac1943a946136176d39ff80a2dfb9e14ac59514bb4abf5",
+      "manifestSha256": "db996c9a7346df1a042ad8177d56f2707b344a4a0be43eb7c6dc1d268671993e",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
@@ -24,7 +24,7 @@
           "name": "Arcane"
         },
         "desktop": {
-          "bytes": 11968946,
+          "bytes": 13871988,
           "files": 89,
           "name": "Arcane"
         },
