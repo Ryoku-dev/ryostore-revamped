@@ -1453,11 +1453,9 @@
       "accent": "#0067c0",
       "author": "aethctl",
       "description": "A Windows 11-inspired bottom taskbar and application launcher using genuine Linux applications and Ryoku services.",
-      "downloadPauseReason": "Preview listing pending certified resource measurements and independent machine review.",
-      "downloadPaused": true,
       "id": "glasspane",
       "manifest": "manifest.json",
-      "manifestSha256": "fb6147ba0d481fc421b78403faf7b2ad39fdb5fced6b6cbd112733ad3b3ef3c5",
+      "manifestSha256": "053d76ea2582956111ac0bb46b9a4afeaa0cebeb0306c7117f61bcefad13736a",
       "metadata": {
         "componentsOnly": true,
         "standaloneBar": true
@@ -1467,32 +1465,32 @@
       "origin": "ryoku-original",
       "parts": {
         "bar": {
-          "bytes": 243294,
+          "bytes": 243160,
           "files": 89,
           "name": "Glasspane"
         },
         "desktop": {
-          "bytes": 392723,
+          "bytes": 392589,
           "files": 113,
           "name": "Glasspane"
         },
         "desktopWidgets/glasspane-widgets": {
-          "bytes": 124543,
+          "bytes": 124409,
           "files": 76,
           "name": "Glasspane Widgets"
         },
         "launcher/glasspane-start": {
-          "bytes": 185653,
+          "bytes": 185519,
           "files": 81,
           "name": "Glasspane Start"
         },
         "notification/glasspane-toast": {
-          "bytes": 110263,
+          "bytes": 110129,
           "files": 70,
           "name": "Glasspane notifications"
         },
         "settings/glasspane-settings": {
-          "bytes": 106924,
+          "bytes": 106790,
           "files": 65,
           "name": "Glasspane"
         }

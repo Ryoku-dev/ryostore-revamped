@@ -11,8 +11,6 @@ accent = "#0067c0"
 surface = "#edf3fa"
 preview = "preview.webp"
 listed = true
-downloadPaused = true
-downloadPauseReason = "Preview listing pending certified resource measurements and independent machine review."
 
 [shell]
 entry = "qml/components/bar/glasspane/Main.qml"
