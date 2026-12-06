@@ -110,8 +110,8 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "c842ffd255545174a5ca51089e23a2ee8dc3e0ff752bdbb7f2563478915717d4",
-      "size": 4171,
+      "sha256": "7dcf12d9e4adc25286a69ab4f442ae28cde14cd6f354ed57b501d32ff717b26f",
+      "size": 4282,
       "source": "item.toml"
     },
     {
@@ -17822,8 +17822,8 @@
       "destination": "tests/test_components.py",
       "install": true,
       "mode": "0644",
-      "sha256": "4761ff97ac62c2d917a0979c588eb6f31107955e42e4a5b5fc0e862e9debd2e5",
-      "size": 4737,
+      "sha256": "a25a4686a80731a80caa6814950e1ef45e39da5f83b9d2b750be761d7a9b6035",
+      "size": 4830,
       "source": "tests/test_components.py"
     },
     {
@@ -17838,7 +17838,7 @@
   "id": "tansu",
   "parts": {
     "bar": {
-      "bytes": 4268599,
+      "bytes": 4268710,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -19688,7 +19688,7 @@
       ]
     },
     "cheatsheet/tansu-cheatsheet": {
-      "bytes": 3667709,
+      "bytes": 3667820,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -21462,13 +21462,13 @@
       ]
     },
     "colorscheme/tansu-monochrome": {
-      "bytes": 142813,
+      "bytes": 142924,
       "files": [
         "data/colorschemes/tansu-monochrome.json"
       ]
     },
     "core": {
-      "bytes": 141967,
+      "bytes": 142078,
       "files": [
         "LICENSE",
         "NOTICE",
@@ -21508,7 +21508,7 @@
       ]
     },
     "desktop": {
-      "bytes": 47209823,
+      "bytes": 47210027,
       "files": [
         "bin/migrate-settings",
         "data/KEYBINDINGS.md",
@@ -23707,7 +23707,7 @@
       ]
     },
     "desktopWidgets/tansu-widgets": {
-      "bytes": 4586763,
+      "bytes": 4586874,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -25540,7 +25540,7 @@
       ]
     },
     "dock/tansu-dock": {
-      "bytes": 3969219,
+      "bytes": 3969330,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -27345,7 +27345,7 @@
       ]
     },
     "launcher/tansu-phone": {
-      "bytes": 3985975,
+      "bytes": 3986086,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -29145,7 +29145,7 @@
       ]
     },
     "lockscreen/tansu-lock": {
-      "bytes": 3692556,
+      "bytes": 3692667,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -30923,7 +30923,7 @@
       ]
     },
     "notification/tansu-notification": {
-      "bytes": 3601894,
+      "bytes": 3602005,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -32696,7 +32696,7 @@
       ]
     },
     "osd/tansu-osd": {
-      "bytes": 3596983,
+      "bytes": 3597094,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -34469,7 +34469,7 @@
       ]
     },
     "overview/tansu-overview": {
-      "bytes": 957778,
+      "bytes": 957889,
       "files": [
         "bin/migrate-settings",
         "qml/compat/wm/Hyprland.qml",
@@ -34570,7 +34570,7 @@
       ]
     },
     "polkit/tansu-polkit": {
-      "bytes": 3582718,
+      "bytes": 3582829,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -36339,7 +36339,7 @@
       ]
     },
     "powerMenu/tansu-power": {
-      "bytes": 3607139,
+      "bytes": 3607250,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -38109,19 +38109,19 @@
       ]
     },
     "preset/tansu-default": {
-      "bytes": 142398,
+      "bytes": 142509,
       "files": [
         "data/presets/tansu-default.json"
       ]
     },
     "preset/tansu-monochrome": {
-      "bytes": 142553,
+      "bytes": 142664,
       "files": [
         "data/presets/tansu-monochrome.json"
       ]
     },
     "recording/tansu-recording": {
-      "bytes": 3566949,
+      "bytes": 3567060,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",
@@ -39889,13 +39889,13 @@
       ]
     },
     "settings/tansu-settings": {
-      "bytes": 150563,
+      "bytes": 150674,
       "files": [
         "data/settings/tansu-settings.json"
       ]
     },
     "wallpaperPicker/tansu-wallpapers": {
-      "bytes": 4218984,
+      "bytes": 4219095,
       "files": [
         "bin/migrate-settings",
         "qml/assets/icons/bold-duotone/4k.svg",

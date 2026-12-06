@@ -71,9 +71,11 @@ class ComponentContract(unittest.TestCase):
         self.assertEqual(preset["settings"], {})
 
     def test_downloads_open_on_a_current_measurement(self):
-        self.assertNotIn("downloadPaused", self.item)
         record = json.loads((ITEM.parents[1] / "measurements/tansu.json").read_text())
-        self.assertEqual(record["version"], self.item["version"])
+        if self.item.get("downloadPaused", False):
+            self.assertTrue(self.item.get("downloadPauseReason", "").strip())
+        else:
+            self.assertEqual(record["version"], self.item["version"])
         self.assertTrue(self.item.get("official"))
         self.assertNotIn("requires", self.item)
 
