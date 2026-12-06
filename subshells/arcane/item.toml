@@ -1,7 +1,7 @@
 #:schema ../../schema/item.schema.json
 id = "arcane"
 name = "Arcane"
-version = "0.5.1"
+version = "0.5.2"
 summary = "An antique tarot deck brought to life as a desktop bar."
 description = "An antique instrument rail, a compact rotating tarot deck and the Grimoire application launcher. Reliquary and Nocturne palettes."
 license = "GPL-3.0-or-later"

@@ -95,3 +95,4 @@ options, not in global Arcane settings. The default face is The Star.
 The visualiser follows the default playback sink monitor, sharing AudioBars
 when it already targets that sink and using a scoped CavaFeed otherwise.
 It respects Ryoku's performance and visibility lifecycle.
+The visualiser has no backing plate or ornamental frame; only the selected tarot artwork and mirrored spectrum are drawn.

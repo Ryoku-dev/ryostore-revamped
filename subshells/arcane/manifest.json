@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "75da0855632d057c176a67e1e6858e199bf5b1432f1a77efe4181ab464cc8d27",
-      "size": 5490,
+      "sha256": "30d75f24268c9ebc07659bd8e3ad4fd0dd3aef419e0d725bcd9a8f6f0b81508f",
+      "size": 5612,
       "source": "README.md"
     },
     {
@@ -54,7 +54,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "c12434fb2d6de62b6a478aa86474d3545ccbcc2989bbb43e2128479a09e093e7",
+      "sha256": "eb006043cd491eb11b303d89a93b8bd66aa1bb50bed03204cb30ca20aa1b5402",
       "size": 1277,
       "source": "item.toml"
     },
@@ -550,8 +550,8 @@
       "destination": "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b450f240057c36978e620f736bfc6a721d81ab03e762b81839d173fc5f222b9e",
-      "size": 6186,
+      "sha256": "bfb40646dfd7b1adf0f6e1b199c6edee5c27be2ab147907432fc7bdb2c949dcf",
+      "size": 3067,
       "source": "qml/components/desktopWidgets/arcane-widgets/TarotVisualiser.qml"
     },
     {
@@ -718,7 +718,7 @@
   "id": "arcane",
   "parts": {
     "bar": {
-      "bytes": 11746089,
+      "bytes": 11746211,
       "files": [
         "qml/components/bar/arcane/Bar.qml",
         "qml/components/bar/arcane/CardControls.qml",
@@ -788,7 +788,7 @@
       ]
     },
     "core": {
-      "bytes": 43590,
+      "bytes": 43712,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -797,7 +797,7 @@
       ]
     },
     "desktop": {
-      "bytes": 11968907,
+      "bytes": 11965910,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -887,7 +887,7 @@
       ]
     },
     "desktopWidgets/arcane-widgets": {
-      "bytes": 11692420,
+      "bytes": 11689423,
       "files": [
         "qml/components/bar/arcane/Cards.js",
         "qml/components/bar/arcane/art/back.svg",
@@ -947,7 +947,7 @@
       ]
     },
     "launcher/arcane-grimoire": {
-      "bytes": 54258,
+      "bytes": 54380,
       "files": [
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
@@ -957,7 +957,7 @@
       ]
     },
     "notification/arcane-letters": {
-      "bytes": 87323,
+      "bytes": 87445,
       "files": [
         "qml/components/notification/arcane-letters/Main.qml",
         "qml/shared/ArcanePalette.qml",
@@ -968,13 +968,13 @@
       ]
     },
     "settings/arcane-settings": {
-      "bytes": 44763,
+      "bytes": 44885,
       "files": [
         "data/settings/arcane-settings.json"
       ]
     },
     "wallpaperPicker/arcane-wallpapers": {
-      "bytes": 62731,
+      "bytes": 62853,
       "files": [
         "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
         "qml/shared/ArcanePalette.qml",
@@ -1271,5 +1271,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.5.1"
+  "version": "0.5.2"
 }
