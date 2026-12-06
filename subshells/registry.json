@@ -2,6 +2,168 @@
   "schema": 1,
   "subshells": [
     {
+      "accent": "#783f43",
+      "author": "aethctl",
+      "description": "An antique instrument rail, a compact rotating tarot deck and the Grimoire application launcher. Reliquary and Nocturne palettes.",
+      "id": "arcane",
+      "manifest": "manifest.json",
+      "manifestSha256": "e3c675c33739724969f35f44a8aa0773e6bec1583f3be694757b9ea717c0d803",
+      "metadata": {
+        "componentsOnly": true,
+        "standaloneBar": true
+      },
+      "name": "Arcane",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 11748025,
+          "files": 69,
+          "name": "Arcane"
+        },
+        "desktop": {
+          "bytes": 13871863,
+          "files": 89,
+          "name": "Arcane"
+        },
+        "desktopWidgets/arcane-widgets": {
+          "bytes": 11689518,
+          "files": 59,
+          "name": "Arcane Instruments"
+        },
+        "launcher/arcane-grimoire": {
+          "bytes": 54475,
+          "files": 9,
+          "name": "The Grimoire"
+        },
+        "notification/arcane-letters": {
+          "bytes": 87540,
+          "files": 10,
+          "name": "Arcane Letters"
+        },
+        "settings/arcane-settings": {
+          "bytes": 44980,
+          "files": 5,
+          "name": "Arcane"
+        },
+        "wallpaperPicker/arcane-wallpapers": {
+          "bytes": 62948,
+          "files": 9,
+          "name": "Arcane Wallpapers"
+        }
+      },
+      "path": "subshells/arcane",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "arcane-widgets"
+        ],
+        "launcher": [
+          "arcane-grimoire"
+        ],
+        "notification": [
+          "arcane-letters"
+        ],
+        "settings": [
+          "arcane-settings"
+        ],
+        "wallpaperPicker": [
+          "arcane-wallpapers"
+        ]
+      },
+      "screenshots": [],
+      "summary": "An antique tarot deck brought to life as a desktop bar.",
+      "surface": "#e3d4b4",
+      "tags": [
+        "tarot",
+        "antique",
+        "parchment",
+        "bar",
+        "animated"
+      ],
+      "upstream": "",
+      "version": "1.0.1",
+      "widgets": {
+        "arcane-widgets": [
+          {
+            "icon": "schedule",
+            "id": "astrarium",
+            "label": "Arcane Astrarium"
+          },
+          {
+            "icon": "music_note",
+            "id": "muse",
+            "label": "Arcane Muse"
+          },
+          {
+            "icon": "memory",
+            "id": "wheel",
+            "label": "Arcane Wheel"
+          },
+          {
+            "icon": "style",
+            "id": "quickdeck",
+            "label": "Arcane Deck Quick Access"
+          },
+          {
+            "icon": "graphic_eq",
+            "id": "visualiser",
+            "label": "Arcane Celestial Visualiser"
+          },
+          {
+            "icon": "cloud",
+            "id": "weather",
+            "label": "Arcane Weather Almanac"
+          },
+          {
+            "icon": "style",
+            "id": "decor-magician",
+            "label": "Arcane The Magician (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-priestess",
+            "label": "Arcane The High Priestess (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-hermit",
+            "label": "Arcane The Hermit (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-wheel",
+            "label": "Arcane Wheel of Fortune (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-temperance",
+            "label": "Arcane Temperance (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-star",
+            "label": "Arcane The Star (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-moon",
+            "label": "Arcane The Moon (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-sun",
+            "label": "Arcane The Sun (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-chariot",
+            "label": "Arcane The Chariot (Decorative)"
+          }
+        ]
+      }
+    },
+    {
       "accent": "#b4befe",
       "author": "lhen",
       "description": "The Caelestia shell's framed bar, dock, dashboard, session menu, sidebar and OSD, in plain QML, with its own settings panel.",
@@ -1283,6 +1445,104 @@
             "icon": "text_fields",
             "id": "customText",
             "label": "Custom text"
+          }
+        ]
+      }
+    },
+    {
+      "accent": "#0067c0",
+      "author": "aethctl",
+      "description": "A Windows 11-inspired bottom taskbar and application launcher using genuine Linux applications and Ryoku services.",
+      "id": "glasspane",
+      "manifest": "manifest.json",
+      "manifestSha256": "053d76ea2582956111ac0bb46b9a4afeaa0cebeb0306c7117f61bcefad13736a",
+      "metadata": {
+        "componentsOnly": true,
+        "standaloneBar": true
+      },
+      "name": "Glasspane",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 243160,
+          "files": 89,
+          "name": "Glasspane"
+        },
+        "desktop": {
+          "bytes": 392589,
+          "files": 113,
+          "name": "Glasspane"
+        },
+        "desktopWidgets/glasspane-widgets": {
+          "bytes": 124409,
+          "files": 76,
+          "name": "Glasspane Widgets"
+        },
+        "launcher/glasspane-start": {
+          "bytes": 185519,
+          "files": 81,
+          "name": "Glasspane Start"
+        },
+        "notification/glasspane-toast": {
+          "bytes": 110129,
+          "files": 70,
+          "name": "Glasspane notifications"
+        },
+        "settings/glasspane-settings": {
+          "bytes": 106790,
+          "files": 65,
+          "name": "Glasspane"
+        }
+      },
+      "path": "subshells/glasspane",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "glasspane-widgets"
+        ],
+        "launcher": [
+          "glasspane-start"
+        ],
+        "notification": [
+          "glasspane-toast"
+        ],
+        "settings": [
+          "glasspane-settings"
+        ]
+      },
+      "screenshots": [],
+      "summary": "A familiar taskbar and Start menu for newcomers to Ryoku.",
+      "surface": "#edf3fa",
+      "tags": [
+        "bar",
+        "launcher",
+        "familiar",
+        "windows-inspired"
+      ],
+      "upstream": "",
+      "version": "0.5.0",
+      "widgets": {
+        "glasspane-widgets": [
+          {
+            "icon": "cloud",
+            "id": "weather",
+            "label": "Glasspane Weather"
+          },
+          {
+            "icon": "music_note",
+            "id": "media",
+            "label": "Glasspane Media"
+          },
+          {
+            "icon": "tune",
+            "id": "quick",
+            "label": "Glasspane Quick Actions"
+          },
+          {
+            "icon": "memory",
+            "id": "system",
+            "label": "Glasspane System"
           }
         ]
       }
