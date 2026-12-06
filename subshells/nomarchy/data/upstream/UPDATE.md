@@ -1,6 +1,6 @@
 ## Upstream update: nomarchy
 
-- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → 39224b74bdf5](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...39224b74bdf535467b6231dd701949877d67758f) (pin kept)
+- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → 6f1671a05215](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...6f1671a0521509f920f430aa5b7f0871b174cd84) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -8,13 +8,18 @@ Upstream is merged per file after the item's import transforms. A conflicting fi
 
 Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 
+- [ ] qml/nomarchy/Commons/Util.qml (shell/Commons/Util.qml): overlapping upstream and local edits
+- [ ] qml/plugins/README.md (shell/plugins/README.md): overlapping upstream and local edits
 - [ ] qml/plugins/bar/widgets/KeyboardLayout.qml (shell/plugins/bar/widgets/KeyboardLayout.qml): overlapping upstream and local edits
 - [ ] qml/plugins/panels/bluetooth/Panel.qml (shell/plugins/panels/bluetooth/Panel.qml): overlapping upstream and local edits
+- [ ] qml/plugins/panels/dropbox/Service.qml (shell/plugins/panels/dropbox/Service.qml): overlapping upstream and local edits
+- [ ] qml/plugins/panels/network/Panel.qml (shell/plugins/panels/network/Panel.qml): overlapping upstream and local edits
+- [ ] qml/plugins/panels/tailscale/Service.qml (shell/plugins/panels/tailscale/Service.qml): overlapping upstream and local edits
 - [ ] qml/plugins/panels/weather/Panel.qml (shell/plugins/panels/weather/Panel.qml): overlapping upstream and local edits
 
 ### Blockers
 
-- Candidate static validation failed: subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/bar/widgets/KeyboardLayout.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/bar/widgets/KeyboardLayout.qml) subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/bluetooth/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve noma...
+- Candidate static validation failed: subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/nomarchy/Commons/Util.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/nomarchy/Commons/Util.qml) subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/README.md: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/README.md) subshells/nomar...
 
 ### Warnings
 
@@ -26,6 +31,7 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 - Upstream changed the source of Ryoku adapter bin/omarchy-audio-output-volume: bin/omarchy-audio-output-volume (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-bar: bin/omarchy-bar (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-brightness-display: bin/omarchy-brightness-display (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter bin/omarchy-default-agent: bin/omarchy-default-agent (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-default-editor: bin/omarchy-default-editor (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-font-set: bin/omarchy-font-set (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-launch-floating-terminal-with-presentation: bin/omarchy-launch-floating-terminal-with-presentation (Ryoku adapter (protected in schema 1).)
@@ -35,13 +41,20 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 - Upstream changed the source of Ryoku adapter bin/omarchy-plugin-disable: bin/omarchy-plugin-disable (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-plugin-enable: bin/omarchy-plugin-enable (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-restart-shell: bin/omarchy-restart-shell (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter bin/omarchy-shell: bin/omarchy-shell (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter bin/omarchy-sudo-passwordless: bin/omarchy-sudo-passwordless (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-system-lock: bin/omarchy-system-lock (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-system-sleep-lock: bin/omarchy-system-sleep-lock (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-theme-set: bin/omarchy-theme-set (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-update: bin/omarchy-update (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-weather-location: bin/omarchy-weather-location (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter data/config/omarchy/shell.json: config/omarchy/shell.json (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter data/default/hypr/looknfeel.lua: default/hypr/looknfeel.lua (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter data/default/omarchy/omarchy-menu.jsonc: default/omarchy/omarchy-menu.jsonc (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter qml/services/AppLibrary.qml: shell/services/AppLibrary.qml (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter qml/services/BarWidgetRegistry.qml: shell/services/BarWidgetRegistry.qml (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter qml/services/PluginRegistry.qml: shell/services/PluginRegistry.qml (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter qml/services/scan-plugins: shell/services/scan-plugins (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter qml/Host.qml: shell/shell.qml (Ryoku adapter (protected in schema 1).)
 - Derive on upstream head failed: default/hypr/looknfeel.lua: unrecognised Lua
 - 227 keybinding ledger finding(s) still need a decision; see data/KEYBINDINGS.md
@@ -89,6 +102,7 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | README.md | outside port | shared | outside port |
 | agents/skills/command-metadata.md | outside port | shared | outside port |
 | agents/skills/mise-tools.md | outside port | shared | outside port |
+| agents/skills/shell-dev.md | outside port | shared | outside port |
 | agents/skills/snapdragon-power-tuning.md | outside port | shared | outside port |
 | bin/omarchy | bin/omarchy | shared | Ryoku adapter |
 | bin/omarchy-agent-account-add | bin/omarchy-agent-account-add | shared | Ryoku adapter |
@@ -96,11 +110,13 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-agent-account-exec | bin/omarchy-agent-account-exec | shared | Ryoku adapter |
 | bin/omarchy-agent-account-state | bin/omarchy-agent-account-state | shared | Ryoku adapter |
 | bin/omarchy-agent-account-use | bin/omarchy-agent-account-use | shared | Ryoku adapter |
+| bin/omarchy-agent-make | outside port | shared | outside port |
 | bin/omarchy-agent-resume | outside port | shared | outside port |
 | bin/omarchy-agent-usage-agy | outside port | shared | outside port |
 | bin/omarchy-agent-usage-cursor | outside port | shared | outside port |
 | bin/omarchy-agent-usage-grokbot | outside port | shared | outside port |
 | bin/omarchy-apply-bluetooth-privacy | outside port | shared | outside port |
+| bin/omarchy-apply-gpu-memory | outside port | shared | outside port |
 | bin/omarchy-audio-output-volume | bin/omarchy-audio-output-volume | shared | Ryoku adapter |
 | bin/omarchy-audio-tuning | outside port | shared | outside port |
 | bin/omarchy-bar | bin/omarchy-bar | bar | Ryoku adapter |
@@ -118,23 +134,26 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-cmd-browser-prewarm-stop | outside port | shared | outside port |
 | bin/omarchy-cmd-complete | outside port | shared | outside port |
 | bin/omarchy-cmd-run | outside port | shared | outside port |
-| bin/omarchy-crash-watch | outside port | shared | outside port |
-| bin/omarchy-default-editor | bin/omarchy-default-editor | shared | Ryoku adapter |
-| bin/omarchy-dev-font | outside port | shared | outside port |
 
-All 5452 file changes are retained in `data/upstream/report.json`.
+All 5552 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 
 - bin/omarchy-bar: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - bin/omarchy-plugin-enable: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - default/hypr/bindings/dictation.lua: 1 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
-- default/hypr/bindings/utilities.lua: 64 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- default/hypr/bindings/utilities.lua: 66 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- shell/Commons/Util.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/agents/Panel.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- shell/plugins/bar/widgets/Indicators.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/menu/Menu.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/menu/MenuModel.js: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- shell/plugins/notifications/Service.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/panels/bluetooth/Panel.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- shell/plugins/panels/network/Panel.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/services/media/Service.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- shell/services/AppLibrary.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- shell/services/PluginRegistry.qml: 0 added/changed, 9 removed/changed definitions. Full old/new inventories are in the report.
 - shell/shell.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 
 ### Contributor credit

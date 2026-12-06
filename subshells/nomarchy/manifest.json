@@ -2806,8 +2806,8 @@
       "destination": "data/upstream/UPDATE.md",
       "install": true,
       "mode": "0644",
-      "sha256": "5ab1b4513f37fc2ce28dc4e56a9abdad0cd75105cd071a934befe91f7938ca17",
-      "size": 30184,
+      "sha256": "9a12901a4a51eaa415ce971b1f0011f8c7e5a4cc4baa70f2ef015439adf7a0fd",
+      "size": 32691,
       "source": "data/upstream/UPDATE.md"
     },
     {
@@ -2822,8 +2822,8 @@
       "destination": "data/upstream/credits.json",
       "install": true,
       "mode": "0644",
-      "sha256": "682a19e3e2eeeec65280468ea83e32a586f2472a0972821c9c60cbb10df77153",
-      "size": 587553,
+      "sha256": "1e15dc2220701e3e1c963bb9a1b9930b4732a09565b1da4a0b46f903128a6985",
+      "size": 594006,
       "source": "data/upstream/credits.json"
     },
     {
@@ -2854,8 +2854,8 @@
       "destination": "data/upstream/report.json",
       "install": true,
       "mode": "0644",
-      "sha256": "13656bfd6ededba27be96964a4f41e0154f55e07890f598f3dca16d889050975",
-      "size": 1384291,
+      "sha256": "fcc3414ca01d8d4fbcc80f3120f041d26974727610963be9705efec6d49e883c",
+      "size": 1427143,
       "source": "data/upstream/report.json"
     },
     {
@@ -5941,7 +5941,7 @@
       ]
     },
     "desktop": {
-      "bytes": 27030675,
+      "bytes": 27082487,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",

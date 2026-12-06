@@ -12307,6 +12307,144 @@
       "sha": "39224b74bdf535467b6231dd701949877d67758f",
       "subject": "Update translations (#21863)",
       "url": "https://github.com/basecamp/omarchy/commit/39224b74bdf535467b6231dd701949877d67758f"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "697b9518da7754908b24b5f7d26b4111fa1e5640",
+      "subject": "Delete 1Password's local data when removing it (#21860)",
+      "url": "https://github.com/basecamp/omarchy/commit/697b9518da7754908b24b5f7d26b4111fa1e5640"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "07a39ecda999278b0f2d561be83e8cc9aac8a966",
+      "subject": "Turn a laptop's display off after ten idle minutes in Tiny (#21848)",
+      "url": "https://github.com/basecamp/omarchy/commit/07a39ecda999278b0f2d561be83e8cc9aac8a966"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "d46c3743cdebca62634974493bb469de4a70ffa8",
+      "subject": "Update translations (#21884)",
+      "url": "https://github.com/basecamp/omarchy/commit/d46c3743cdebca62634974493bb469de4a70ffa8"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "40fcf0ff5053329f4055ec46fe2986936f1f5ab7",
+      "subject": "Ship omarchy-boot-secure by default on non-Apple aarch64 (#21760)",
+      "url": "https://github.com/basecamp/omarchy/commit/40fcf0ff5053329f4055ec46fe2986936f1f5ab7"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b4694bafb635763e7facf1a276d62f5cc1b1d154",
+      "subject": "Update translations (#21904)",
+      "url": "https://github.com/basecamp/omarchy/commit/b4694bafb635763e7facf1a276d62f5cc1b1d154"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "0bf2df860eea9c5f87a257795ee09c64c62fa1b7",
+      "subject": "Carry over all SDDM autologin configs to greetd (#21746)",
+      "url": "https://github.com/basecamp/omarchy/commit/0bf2df860eea9c5f87a257795ee09c64c62fa1b7"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ac7ea1ea12feaaa77a281d6e1aa79fe29b60b258",
+      "subject": "Update translations (#21939)",
+      "url": "https://github.com/basecamp/omarchy/commit/ac7ea1ea12feaaa77a281d6e1aa79fe29b60b258"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "b0365a626c283aa0c5d32333de205538142ec902",
+      "subject": "Re-authenticate sudo when update authorization expires (#21879)",
+      "url": "https://github.com/basecamp/omarchy/commit/b0365a626c283aa0c5d32333de205538142ec902"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "0828a87ece05caea259416c29f4fdba92c0f0a71",
+      "subject": "Update translations (#21949)",
+      "url": "https://github.com/basecamp/omarchy/commit/0828a87ece05caea259416c29f4fdba92c0f0a71"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "79174f40fe7e78a8195bde0bed1f21c549d0f499",
+      "subject": "Silence jq when theme set runs without a Hyprland instance signature (#21965)",
+      "url": "https://github.com/basecamp/omarchy/commit/79174f40fe7e78a8195bde0bed1f21c549d0f499"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "1fd6f3dced80c0e916107361417219770f9b231a",
+      "subject": "docs: update boot and Secure Boot docs for verified ARM64 support (#21975)",
+      "url": "https://github.com/basecamp/omarchy/commit/1fd6f3dced80c0e916107361417219770f9b231a"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "35f3e12f2eed36c56cb41d041ca7d61e4b413ac8",
+      "subject": "Pause wkd-sync during updates and repair stray pubring.kbx (#21719)",
+      "url": "https://github.com/basecamp/omarchy/commit/35f3e12f2eed36c56cb41d041ca7d61e4b413ac8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "54c7ab75fbc6865d4c6cfc5ca9302654bc725012",
+      "subject": "Update translations (#21983)",
+      "url": "https://github.com/basecamp/omarchy/commit/54c7ab75fbc6865d4c6cfc5ca9302654bc725012"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "bcf1ec892e62c52974d7db613dfac6996c87e9e6",
+      "subject": "Flag TOCTOU races in review rules and testing docs (#21986)",
+      "url": "https://github.com/basecamp/omarchy/commit/bcf1ec892e62c52974d7db613dfac6996c87e9e6"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "0cd95031ac150326732677862d760eb00cbc98b1",
+      "subject": "Stop mock sudo -n from recreating the dropped cache (#21985)",
+      "url": "https://github.com/basecamp/omarchy/commit/0cd95031ac150326732677862d760eb00cbc98b1"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "d45829224cfe13e33287e1fdc403fd00cabb54db",
+      "subject": "Isolate boot backend in snapshot and factory-reset tests (#21992)",
+      "url": "https://github.com/basecamp/omarchy/commit/d45829224cfe13e33287e1fdc403fd00cabb54db"
+    },
+    {
+      "author": "AnPod",
+      "sha": "c517c7cd555de1ae104c7b245356b6f9cc1cd5fa",
+      "subject": "Bind lid close/open on device-tree laptops' gpio-keys switch (#19313)",
+      "url": "https://github.com/basecamp/omarchy/commit/c517c7cd555de1ae104c7b245356b6f9cc1cd5fa"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "55c726481e4ca05a8244d0f2fb34ce382e4d8724",
+      "subject": "Name Qwen4 35B-A3B where the manual and examples named Qwen3.8 27B (#21922)",
+      "url": "https://github.com/basecamp/omarchy/commit/55c726481e4ca05a8244d0f2fb34ce382e4d8724"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ab4e27f7364566fd322ad363b43bcc7e1ae08e00",
+      "subject": "Update translations (#22038)",
+      "url": "https://github.com/basecamp/omarchy/commit/ab4e27f7364566fd322ad363b43bcc7e1ae08e00"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "8351a1450706e34b63ed70e0e21b2e004aac9573",
+      "subject": "Strip symbol table from omarchy-splash ICU stub (#22042)",
+      "url": "https://github.com/basecamp/omarchy/commit/8351a1450706e34b63ed70e0e21b2e004aac9573"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "1b8b9018f1e6548152ef5d8648d8862ecd29a472",
+      "subject": "Raise the GPU memory cap only where no discrete AMD card shares it (#22049)",
+      "url": "https://github.com/basecamp/omarchy/commit/1b8b9018f1e6548152ef5d8648d8862ecd29a472"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "cbc96b066e53d114b553b8f3ad2157828832bd04",
+      "subject": "Fast boot: native DRM splash, slim initramfs hwdb, parallel shell startup, and pure-black logo reveal (#21888)",
+      "url": "https://github.com/basecamp/omarchy/commit/cbc96b066e53d114b553b8f3ad2157828832bd04"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "6f1671a0521509f920f430aa5b7f0871b174cd84",
+      "subject": "Gather the security commands under omarchy security (#21459)",
+      "url": "https://github.com/basecamp/omarchy/commit/6f1671a0521509f920f430aa5b7f0871b174cd84"
     }
   ]
 }

@@ -8,9 +8,9 @@
   "adopted": [],
   "automaticMerge": false,
   "blockers": [
-    "Candidate static validation failed: subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/bar/widgets/KeyboardLayout.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/bar/widgets/KeyboardLayout.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/bluetooth/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/bluetooth/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/weather/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/weather/Panel.qml)"
+    "Candidate static validation failed: subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/nomarchy/Commons/Util.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/nomarchy/Commons/Util.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/README.md: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/README.md)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/bar/widgets/KeyboardLayout.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/bar/widgets/KeyboardLayout.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/bluetooth/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/bluetooth/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/dropbox/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/dropbox/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/network/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/network/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/tailscale/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/tailscale/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/weather/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/weather/Panel.qml)"
   ],
-  "candidate": "39224b74bdf535467b6231dd701949877d67758f",
+  "candidate": "6f1671a0521509f920f430aa5b7f0871b174cd84",
   "changes": [
     {
       "components": [
@@ -148,6 +148,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "agents/skills/shell-dev.md",
+      "old": "agents/skills/shell-dev.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "agents/skills/snapdragon-power-tuning.md",
       "old": "agents/skills/snapdragon-power-tuning.md",
       "status": "M"
@@ -218,6 +228,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-agent-make",
+      "old": "bin/omarchy-agent-make",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-agent-resume",
       "old": "bin/omarchy-agent-resume",
       "status": "M"
@@ -261,6 +281,16 @@
       "new": "bin/omarchy-apply-bluetooth-privacy",
       "old": "bin/omarchy-apply-bluetooth-privacy",
       "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-apply-gpu-memory",
+      "old": "bin/omarchy-apply-gpu-memory",
+      "status": "M"
     },
     {
       "components": [
@@ -549,6 +579,16 @@
         "shared"
       ],
       "disposition": "Ryoku adapter",
+      "local": "bin/omarchy-default-agent",
+      "new": "bin/omarchy-default-agent",
+      "old": "bin/omarchy-default-agent",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "Ryoku adapter",
       "local": "bin/omarchy-default-editor",
       "new": "bin/omarchy-default-editor",
       "old": "bin/omarchy-default-editor",
@@ -660,6 +700,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-hyprland-software-rendering",
+      "old": "bin/omarchy-hyprland-software-rendering",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-hyprland-window-tile",
       "old": "bin/omarchy-hyprland-window-tile",
       "status": "M"
@@ -756,6 +806,16 @@
     },
     {
       "components": [
+        "dock"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-launch-docker-tui",
+      "old": "bin/omarchy-launch-docker-tui",
+      "status": "M"
+    },
+    {
+      "components": [
         "shared"
       ],
       "disposition": "Ryoku adapter",
@@ -768,10 +828,40 @@
       "components": [
         "shared"
       ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-launch-shell",
+      "old": "bin/omarchy-launch-shell",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "Ryoku adapter",
       "local": "bin/omarchy-launch-terminal",
       "new": "bin/omarchy-launch-terminal",
       "old": "bin/omarchy-launch-terminal",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-migrate",
+      "old": "bin/omarchy-migrate",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-models",
+      "old": "bin/omarchy-models",
       "status": "M"
     },
     {
@@ -812,6 +902,16 @@
       "local": "bin/omarchy-notification-send",
       "new": "bin/omarchy-notification-send",
       "old": "bin/omarchy-notification-send",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-pkg-defaults",
+      "old": "bin/omarchy-pkg-defaults",
       "status": "M"
     },
     {
@@ -950,9 +1050,69 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-remove-security-fido2",
+      "old": "bin/omarchy-remove-security-fido2",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-remove-security-fingerprint",
+      "old": "bin/omarchy-remove-security-fingerprint",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-remove-security-sshd",
+      "old": "bin/omarchy-remove-security-sshd",
+      "status": "D"
+    },
+    {
+      "components": [
+        "dock"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-remove-security-sudoless-docker",
+      "old": "bin/omarchy-remove-security-sudoless-docker",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-remove-service-1password",
+      "old": "bin/omarchy-remove-service-1password",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-remove-service-dropbox",
       "old": "bin/omarchy-remove-service-dropbox",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-remove-service-ssh-agent",
+      "old": "bin/omarchy-remove-service-ssh-agent",
+      "status": "D"
     },
     {
       "components": [
@@ -980,8 +1140,128 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-security-fido2",
+      "old": "bin/omarchy-security-fido2",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-fingerprint",
+      "old": "bin/omarchy-security-fingerprint",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-password",
+      "old": "bin/omarchy-security-password",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-passwordless-login",
+      "old": "bin/omarchy-security-passwordless-login",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-passwordless-sudo",
+      "old": "bin/omarchy-security-passwordless-sudo",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-secure-boot",
+      "old": "bin/omarchy-security-secure-boot",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-ssh-agent",
+      "old": "bin/omarchy-security-ssh-agent",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-sshd",
+      "old": "bin/omarchy-security-sshd",
+      "status": "A"
+    },
+    {
+      "components": [
+        "dock"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-sudoless-docker",
+      "old": "bin/omarchy-security-sudoless-docker",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-setup-hostname",
       "old": "bin/omarchy-setup-hostname",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-setup-security-fido2",
+      "old": "bin/omarchy-setup-security-fido2",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-setup-security-fingerprint",
+      "old": "bin/omarchy-setup-security-fingerprint",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-setup-security-fingerprint-enroll",
+      "old": "bin/omarchy-setup-security-fingerprint-enroll",
       "status": "M"
     },
     {
@@ -1000,8 +1280,8 @@
       ],
       "disposition": "outside port",
       "local": null,
-      "new": "bin/omarchy-setup-security-secure-boot",
-      "old": "bin/omarchy-setup-security-secure-boot",
+      "new": "bin/omarchy-setup-security-secure-boot-resume",
+      "old": "bin/omarchy-setup-security-secure-boot-resume",
       "status": "A"
     },
     {
@@ -1010,9 +1290,39 @@
       ],
       "disposition": "outside port",
       "local": null,
-      "new": "bin/omarchy-setup-security-secure-boot-resume",
-      "old": "bin/omarchy-setup-security-secure-boot-resume",
-      "status": "A"
+      "new": "bin/omarchy-setup-security-ssh-agent",
+      "old": "bin/omarchy-setup-security-ssh-agent",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-setup-security-sshd",
+      "old": "bin/omarchy-setup-security-sshd",
+      "status": "D"
+    },
+    {
+      "components": [
+        "dock"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-setup-security-sudoless-docker",
+      "old": "bin/omarchy-setup-security-sudoless-docker",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "bin/omarchy-shell",
+      "new": "bin/omarchy-shell",
+      "old": "bin/omarchy-shell",
+      "status": "M"
     },
     {
       "components": [
@@ -1032,6 +1342,16 @@
       "local": null,
       "new": "bin/omarchy-snapshot",
       "old": "bin/omarchy-snapshot",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "bin/omarchy-sudo-passwordless",
+      "new": "bin/omarchy-sudo-passwordless",
+      "old": "bin/omarchy-sudo-passwordless",
       "status": "M"
     },
     {
@@ -1058,10 +1378,30 @@
       "components": [
         "shared"
       ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-system-lid-close",
+      "old": "bin/omarchy-system-lid-close",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "Ryoku adapter",
       "local": "bin/omarchy-system-lock",
       "new": "bin/omarchy-system-lock",
       "old": "bin/omarchy-system-lock",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-system-login",
+      "old": "bin/omarchy-system-login",
       "status": "M"
     },
     {
@@ -1110,8 +1450,28 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-system-wait-drm",
+      "old": "bin/omarchy-system-wait-drm",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-tailscale-receive",
       "old": "bin/omarchy-tailscale-receive",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-theme-bg-boot-intro",
+      "old": "bin/omarchy-theme-bg-boot-intro",
       "status": "M"
     },
     {
@@ -1210,6 +1570,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-update-keyring",
+      "old": "bin/omarchy-update-keyring",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-update-legacy-mac-check",
       "old": "bin/omarchy-update-legacy-mac-check",
       "status": "A"
@@ -1242,6 +1612,16 @@
       "local": "bin/omarchy-weather-location",
       "new": "bin/omarchy-weather-location",
       "old": "bin/omarchy-weather-location",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-windows-vm",
+      "old": "bin/omarchy-windows-vm",
       "status": "M"
     },
     {
@@ -1382,6 +1762,16 @@
       "local": null,
       "new": "default/hypr/apps/steam.lua",
       "old": "default/hypr/apps/steam.lua",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/hypr/autostart.lua",
+      "old": "default/hypr/autostart.lua",
       "status": "M"
     },
     {
@@ -1642,220 +2032,234 @@
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
+          "chord": "SWITCH:ON:GPIO-KEYS",
+          "definition": "o.bind(\"switch:on:gpio-keys\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "080fe49afb8e3074",
+          "line": 45,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:GPIO-KEYS",
+          "definition": "o.bind(\"switch:off:gpio-keys\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "27fbd0525e6db478",
+          "line": 46,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
           "chord": "PRINT",
           "definition": "o.bind(\"PRINT\", \"Screenshot\", \"omarchy-capture-screenshot\")",
           "id": "2b33bcf65f4836f6",
-          "line": 45,
+          "line": 48,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+C",
           "definition": "o.bind(\"SUPER + CTRL + ALT + C\", \"Screenshot\", \"omarchy-capture-screenshot\")",
           "id": "5b504739d2c7a25a",
-          "line": 46,
+          "line": 49,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+SHIFT+C",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + ALT + C\", \"Screenrecording with no audio\", \"omarchy-capture-screenrecording\")",
           "id": "6d99345643a2b575",
-          "line": 47,
+          "line": 50,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "ALT+PRINT",
           "definition": "o.bind(\"ALT + PRINT\", \"Screenrecording\", \"omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord\")",
           "id": "9c14d9df972d04b6",
-          "line": 48,
+          "line": 51,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ALT+CODE:34",
           "definition": "o.bind(\"SUPER + ALT + code:34\", \"Make webcam overlay smaller\", \"omarchy-capture-webcam-resize smaller\")",
           "id": "c1bbd187be94171d",
-          "line": 49,
+          "line": 52,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ALT+CODE:35",
           "definition": "o.bind(\"SUPER + ALT + code:35\", \"Make webcam overlay larger\", \"omarchy-capture-webcam-resize larger\")",
           "id": "2f7e90b641c5a04f",
-          "line": 50,
+          "line": 53,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+PRINT",
           "definition": "o.bind(\"SUPER + PRINT\", \"Color picker\", \"omarchy-capture-color\")",
           "id": "7760851899b42187",
-          "line": 51,
+          "line": 54,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+PRINT",
           "definition": "o.bind(\"SUPER + CTRL + PRINT\", \"Extract text (OCR) from screenshot\", \"omarchy-capture-text\")",
           "id": "363dff0050412e35",
-          "line": 52,
+          "line": 55,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "OMARCHY-CAPTURE-REGION",
           "definition": "selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(\"omarchy-capture-region \" .. mode))",
           "id": "4485a41bf34401d9",
-          "line": 85,
+          "line": 88,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+S",
           "definition": "o.bind(\"SUPER + CTRL + S\", \"Share\", { menu = \"share\" })",
           "id": "19d702a631c2a6a7",
-          "line": 106,
+          "line": 109,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL",
           "definition": "o.bind(\"SUPER + CTRL + \" .. keyboard.key(\"PERIOD\"), \"Transcode\", \"omarchy-transcode\")",
           "id": "348633611e7d4cee",
-          "line": 108,
+          "line": 111,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+R",
           "definition": "o.bind(\"SUPER + CTRL + R\", \"Set reminder\", { menu = \"reminder-set\" })",
           "id": "fd754672dba9cede",
-          "line": 110,
+          "line": 113,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+R",
           "definition": "o.bind(\"SUPER + CTRL + ALT + R\", \"Show reminders\", \"omarchy-reminder show\")",
           "id": "cd7b50f39a071b6a",
-          "line": 111,
+          "line": 114,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+R",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + R\", \"Clear reminders\", \"omarchy-reminder clear\")",
           "id": "bb08ef315914f37c",
-          "line": 112,
+          "line": 115,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+T",
           "definition": "o.bind(\"SUPER + CTRL + ALT + T\", \"Show time\", \"omarchy-notification-time\")",
           "id": "862a3866519d440e",
-          "line": 114,
+          "line": 117,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+B",
           "definition": "o.bind(\"SUPER + CTRL + ALT + B\", \"Show battery remaining\", \"omarchy-notification-battery\")",
           "id": "19552795d2cdbae7",
-          "line": 115,
+          "line": 118,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+W",
           "definition": "o.bind(\"SUPER + CTRL + ALT + W\", \"Toggle weather\", \"omarchy-notification-weather\")",
           "id": "72a10bae2d9d296f",
-          "line": 116,
+          "line": 119,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+A",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + A\", \"Agent\", \"omarchy-agent --pick\")",
           "id": "1726d0e7d5092dcf",
-          "line": 118,
+          "line": 121,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+A",
           "definition": "o.bind(\"SUPER + CTRL + A\", \"Audio\", { panel = \"omarchy.audio\" })",
           "id": "6d913c9d5c516909",
-          "line": 119,
+          "line": 122,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+B",
           "definition": "o.bind(\"SUPER + CTRL + B\", \"Bluetooth\", { panel = \"omarchy.bluetooth\" })",
           "id": "7166bf18eaa0ce5f",
-          "line": 120,
+          "line": 123,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+D",
           "definition": "o.bind(\"SUPER + CTRL + D\", \"Display\", { panel = \"omarchy.monitor\" })",
           "id": "51b8c1af99fdfc40",
-          "line": 121,
+          "line": 124,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+D",
           "definition": "o.bind(\"SUPER + CTRL + ALT + D\", \"Calendar\", { panel = \"omarchy.clock\" })",
           "id": "d11bfc05e6301369",
-          "line": 122,
+          "line": 125,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+E",
           "definition": "o.bind(\"SUPER + CTRL + ALT + E\", \"World clock\", { panel = \"omarchy.elsewhen\" })",
           "id": "a4ee5949b938eb4c",
-          "line": 123,
+          "line": 126,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+N",
           "definition": "o.bind(\"SUPER + CTRL + N\", \"Network\", { panel = \"omarchy.network\" })",
           "id": "e0639a2bc2ba2b48",
-          "line": 124,
+          "line": 127,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+P",
           "definition": "o.bind(\"SUPER + CTRL + P\", \"Power\", { panel = \"omarchy.power\" })",
           "id": "9210b1a32fb22af0",
-          "line": 125,
+          "line": 128,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+X",
           "definition": "o.bind(\"SUPER + CTRL + X\", \"Agents\", { panel = \"omarchy.agents\" })",
           "id": "282e6d8e8d5905ea",
-          "line": 126,
+          "line": 129,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+SHIFT+T",
           "definition": "o.bind(\"SUPER + SHIFT + T\", \"Activity\", { tui = \"btop\" })",
           "id": "9d97ca3a8c38b743",
-          "line": 127,
+          "line": 130,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "",
           "definition": "o.bind(",
           "id": "9503f18efaf81ec7",
-          "line": 134,
+          "line": 137,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+Z",
           "definition": "o.bind(\"SUPER + CTRL + Z\", \"Zoom in\", function()",
           "id": "5b009772d0cd76d9",
-          "line": 141,
+          "line": 144,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+Z",
           "definition": "o.bind(\"SUPER + CTRL + ALT + Z\", \"Reset zoom\", function()",
           "id": "2a1c201a241b093b",
-          "line": 146,
+          "line": 149,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+L",
           "definition": "o.bind(\"SUPER + CTRL + L\", \"Lock system\", \"omarchy-system-lock\")",
           "id": "a8061b2ee9ae664a",
-          "line": 150,
+          "line": 153,
           "source": "default/hypr/bindings/utilities.lua"
         }
       ],
@@ -1893,6 +2297,16 @@
       "local": null,
       "new": "default/hypr/helpers.lua",
       "old": "default/hypr/helpers.lua",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "data/default/hypr/looknfeel.lua",
+      "new": "default/hypr/looknfeel.lua",
+      "old": "default/hypr/looknfeel.lua",
       "status": "M"
     },
     {
@@ -3449,6 +3863,16 @@
       "components": [
         "shared"
       ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/libalpm/hooks/90-omarchy-boot-splash.hook",
+      "old": "default/libalpm/hooks/90-omarchy-boot-splash.hook",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "Ryoku adapter",
       "local": "data/default/omarchy/omarchy-menu.jsonc",
       "new": "default/omarchy/omarchy-menu.jsonc",
@@ -3551,6 +3975,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "default/systemd/system/omarchy-high-memory.service",
+      "old": "default/systemd/system/omarchy-high-memory.service",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "default/systemd/user/omarchy-browser-prewarm.service",
       "old": "default/systemd/user/omarchy-browser-prewarm.service",
       "status": "M"
@@ -3631,6 +4065,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "docs/lifecycle-dispatch.md",
+      "old": "docs/lifecycle-dispatch.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "docs/local-models.md",
       "old": "docs/local-models.md",
       "status": "M"
@@ -3671,6 +4115,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "docs/passwordless-sudo.md",
+      "old": "docs/passwordless-sudo.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "docs/regions.md",
       "old": "docs/regions.md",
       "status": "M"
@@ -3683,6 +4137,16 @@
       "local": null,
       "new": "docs/secure-boot.md",
       "old": "docs/secure-boot.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "docs/testing.md",
+      "old": "docs/testing.md",
       "status": "M"
     },
     {
@@ -3741,6 +4205,46 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "etc/initcpio/hooks/omarchy-splash",
+      "old": "etc/initcpio/hooks/omarchy-splash",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "etc/initcpio/install/omarchy-slim-hwdb",
+      "old": "etc/initcpio/install/omarchy-slim-hwdb",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "etc/initcpio/install/omarchy-splash",
+      "old": "etc/initcpio/install/omarchy-splash",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "etc/mkinitcpio.conf.d/00-omarchy-hooks.conf",
+      "old": "etc/mkinitcpio.conf.d/00-omarchy-hooks.conf",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "etc/pam.d/omarchy-login",
       "old": "etc/pam.d/omarchy-login",
       "status": "M"
@@ -3754,6 +4258,16 @@
       "new": "etc/sudoers.d/omarchy-bluetooth",
       "old": "etc/sudoers.d/omarchy-bluetooth",
       "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "etc/systemd/system/omarchy-splash-hold.service",
+      "old": "etc/systemd/system/omarchy-splash-hold.service",
+      "status": "M"
     },
     {
       "components": [
@@ -3823,6 +4337,16 @@
       "local": null,
       "new": "icons/papercraft/co.anysphere.cursor.svg.tpl",
       "old": "icons/papercraft/co.anysphere.cursor.svg.tpl",
+      "status": "M"
+    },
+    {
+      "components": [
+        "dock"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/config/docker.sh",
+      "old": "install/config/docker.sh",
       "status": "M"
     },
     {
@@ -4021,8 +4545,8 @@
       ],
       "disposition": "outside port",
       "local": null,
-      "new": "install/omarchy-x86_64-only.packages",
-      "old": "install/omarchy-x86_64-only.packages",
+      "new": "install/provisioning/kmscon.sh",
+      "old": "install/provisioning/kmscon.sh",
       "status": "M"
     },
     {
@@ -4031,8 +4555,8 @@
       ],
       "disposition": "outside port",
       "local": null,
-      "new": "install/provisioning/kmscon.sh",
-      "old": "install/provisioning/kmscon.sh",
+      "new": "install/user/first-run/setup-fingerprint.hook",
+      "old": "install/user/first-run/setup-fingerprint.hook",
       "status": "M"
     },
     {
@@ -53821,6 +54345,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "migrations/1784818437.sh",
+      "old": "migrations/1784818437.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "migrations/1784917531.sh",
       "old": "migrations/1784917531.sh",
       "status": "M"
@@ -53841,9 +54375,29 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "migrations/1787580187.sh",
+      "old": "migrations/1787580187.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "migrations/1787689809.sh",
       "old": "migrations/1787689809.sh",
       "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1788124236.sh",
+      "old": "migrations/1788124236.sh",
+      "status": "M"
     },
     {
       "components": [
@@ -54191,8 +54745,28 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "migrations/1796442414.sh",
+      "old": "migrations/1796442414.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "migrations/1796457399.sh",
       "old": "migrations/1796457399.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796559010.sh",
+      "old": "migrations/1796559010.sh",
       "status": "A"
     },
     {
@@ -54219,10 +54793,42 @@
       "components": [
         "shared"
       ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "plans/server.md",
+      "old": "plans/server.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "incomingInventory": [],
+      "local": "qml/nomarchy/Commons/Util.qml",
+      "new": "shell/Commons/Util.qml",
+      "old": "shell/Commons/Util.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "excluded: Not vendored in this baseline; see the reported diff before deciding to port it.",
       "local": null,
       "new": "shell/README.md",
       "old": "shell/README.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/plugins/README.md",
+      "new": "shell/plugins/README.md",
+      "old": "shell/plugins/README.md",
       "status": "M"
     },
     {
@@ -54234,6 +54840,48 @@
       "local": "qml/plugins/agents/Panel.qml",
       "new": "shell/plugins/agents/Panel.qml",
       "old": "shell/plugins/agents/Panel.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryogami owns the wallpaper surface.",
+      "local": null,
+      "new": "shell/plugins/background/Background.qml",
+      "old": "shell/plugins/background/Background.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "excluded: Toggles Omarchy's passwordless login (omarchy-setup-security-passwordless-login), which Ryoku does not ship.",
+      "local": null,
+      "new": "shell/plugins/bar/indicators/PasswordlessLogin.qml",
+      "old": "shell/plugins/bar/indicators/PasswordlessLogin.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/plugins/bar/indicators/Reminder.qml",
+      "new": "shell/plugins/bar/indicators/Reminder.qml",
+      "old": "shell/plugins/bar/indicators/Reminder.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "incomingInventory": [],
+      "local": "qml/plugins/bar/widgets/Indicators.qml",
+      "new": "shell/plugins/bar/widgets/Indicators.qml",
+      "old": "shell/plugins/bar/widgets/Indicators.qml",
       "previousInventory": [],
       "status": "M"
     },
@@ -54560,6 +55208,18 @@
         "shared"
       ],
       "disposition": "merged; local changes preserved",
+      "incomingInventory": [],
+      "local": "qml/plugins/notifications/Service.qml",
+      "new": "shell/plugins/notifications/Service.qml",
+      "old": "shell/plugins/notifications/Service.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
       "local": "qml/plugins/notifications/Store.js",
       "new": "shell/plugins/notifications/Store.js",
       "old": "shell/plugins/notifications/Store.js",
@@ -54585,6 +55245,58 @@
       "new": "shell/plugins/panels/bluetooth/Panel.qml",
       "old": "shell/plugins/panels/bluetooth/Panel.qml",
       "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/plugins/panels/dropbox/Service.qml",
+      "new": "shell/plugins/panels/dropbox/Service.qml",
+      "old": "shell/plugins/panels/dropbox/Service.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Runs Omarchy's fingerprint setup scripts (omarchy-setup-security-fingerprint*), which Ryoku does not ship.",
+      "local": null,
+      "new": "shell/plugins/panels/fingerprint/Panel.qml",
+      "old": "shell/plugins/panels/fingerprint/Panel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "incomingInventory": [],
+      "local": "qml/plugins/panels/network/Panel.qml",
+      "new": "shell/plugins/panels/network/Panel.qml",
+      "old": "shell/plugins/panels/network/Panel.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/plugins/panels/power/Panel.qml",
+      "new": "shell/plugins/panels/power/Panel.qml",
+      "old": "shell/plugins/panels/power/Panel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "local": "qml/plugins/panels/tailscale/Service.qml",
+      "new": "shell/plugins/panels/tailscale/Service.qml",
+      "old": "shell/plugins/panels/tailscale/Service.qml",
       "status": "M"
     },
     {
@@ -54631,6 +55343,125 @@
     },
     {
       "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "incomingInventory": [],
+      "local": "qml/services/AppLibrary.qml",
+      "new": "shell/services/AppLibrary.qml",
+      "old": "shell/services/AppLibrary.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "excluded: Ryogami owns the wallpaper and its transitions.",
+      "local": null,
+      "new": "shell/services/BackgroundIntro.qml",
+      "old": "shell/services/BackgroundIntro.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar",
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/services/BarWidgetRegistry.qml",
+      "new": "shell/services/BarWidgetRegistry.qml",
+      "old": "shell/services/BarWidgetRegistry.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "incomingInventory": [],
+      "local": "qml/services/PluginRegistry.qml",
+      "new": "shell/services/PluginRegistry.qml",
+      "old": "shell/services/PluginRegistry.qml",
+      "previousInventory": [
+        {
+          "chord": "",
+          "definition": "+ \"emit_manifest() { local kind=\\\"$1\\\"; local manifest=\\\"$2\\\"; local sub; local -a lines=(); \"",
+          "id": "6ee3c4368d9d26f0",
+          "line": 784,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  if [[ ${manifest##*/} == \\\"manifest.json\\\" ]]; then sub=\\\"${manifest%/manifest.json}\\\"; else sub=\\\"${manifest%/*}\\\"; fi; \"",
+          "id": "38c98a4cbac53a50",
+          "line": 786,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  sub=\\\"${sub%/}\\\"; \"",
+          "id": "136bf938443412ef",
+          "line": 787,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  printf '===%s::%d::%s===\\\\n' \\\"$kind\\\" \\\"${#lines[@]}\\\" \\\"$sub\\\"; \"",
+          "id": "722736373f6466ab",
+          "line": 790,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  if (( ${#lines[@]} > 0 )); then printf '%s\\\\n' \\\"${lines[@]}\\\"; fi; \"",
+          "id": "0a7ac59d6ddfddc8",
+          "line": 791,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"scan_firstparty() { local dir=\\\"$1\\\"; \"",
+          "id": "27c5cab896dff2d0",
+          "line": 794,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"scan_thirdparty() { local dir=\\\"$1\\\"; \"",
+          "id": "f210f01a2611ec86",
+          "line": 798,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"    [[ -f ${sub}manifest.json ]] || continue; \"",
+          "id": "bea2a74eb2cc7078",
+          "line": 801,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"    emit_manifest thirdparty \\\"${sub}manifest.json\\\"; \"",
+          "id": "31e02aa1e8f43937",
+          "line": 802,
+          "source": "shell/services/PluginRegistry.qml"
+        }
+      ],
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/services/scan-plugins",
+      "new": "shell/services/scan-plugins",
+      "old": "shell/services/scan-plugins",
+      "status": "A"
+    },
+    {
+      "components": [
         "shared"
       ],
       "disposition": "Ryoku adapter",
@@ -54639,7 +55470,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "794b25910b67a28a",
-          "line": 1842,
+          "line": 1913,
           "name": "modelData.name",
           "source": "shell/shell.qml"
         }
@@ -54657,6 +55488,26 @@
           "source": "shell/shell.qml"
         }
       ],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku's own boot and reload covers own the session start.",
+      "local": null,
+      "new": "shell/startup-cover.qml",
+      "old": "shell/startup-cover.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/acceptance.d/security-test.sh",
+      "old": "test/acceptance.d/security-test.sh",
       "status": "M"
     },
     {
@@ -54725,6 +55576,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/apply-gpu-memory-test.sh",
+      "old": "test/shell.d/apply-gpu-memory-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/asus-zenbook-14-ux3480qa-power-test.sh",
       "old": "test/shell.d/asus-zenbook-14-ux3480qa-power-test.sh",
       "status": "M"
@@ -54737,6 +55598,16 @@
       "local": null,
       "new": "test/shell.d/audio-pactl-test.sh",
       "old": "test/shell.d/audio-pactl-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/background-intro-test.sh",
+      "old": "test/shell.d/background-intro-test.sh",
       "status": "M"
     },
     {
@@ -54807,6 +55678,16 @@
       "local": null,
       "new": "test/shell.d/boot-splash-hold-test.sh",
       "old": "test/shell.d/boot-splash-hold-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/boot-splash-hook-test.sh",
+      "old": "test/shell.d/boot-splash-hook-test.sh",
       "status": "M"
     },
     {
@@ -54915,6 +55796,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/drive-password-test.sh",
+      "old": "test/shell.d/drive-password-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/drive-unlock-test.sh",
       "old": "test/shell.d/drive-unlock-test.sh",
       "status": "M"
@@ -54937,6 +55828,16 @@
       "local": null,
       "new": "test/shell.d/factory-reset-systemd-boot-test.sh",
       "old": "test/shell.d/factory-reset-systemd-boot-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/fingerprint-package-test.sh",
+      "old": "test/shell.d/fingerprint-package-test.sh",
       "status": "M"
     },
     {
@@ -55065,6 +55966,36 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/launch-shell-test.sh",
+      "old": "test/shell.d/launch-shell-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/lid-close-test.sh",
+      "old": "test/shell.d/lid-close-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/local-models-test.sh",
+      "old": "test/shell.d/local-models-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/media-test.sh",
       "old": "test/shell.d/media-test.sh",
       "status": "A"
@@ -55087,6 +56018,16 @@
       "local": null,
       "new": "test/shell.d/menu-test.sh",
       "old": "test/shell.d/menu-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/migrate-scope-test.sh",
+      "old": "test/shell.d/migrate-scope-test.sh",
       "status": "M"
     },
     {
@@ -55205,6 +56146,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/plugin-manifest-scan-test.sh",
+      "old": "test/shell.d/plugin-manifest-scan-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/powerprofiles-set-test.sh",
       "old": "test/shell.d/powerprofiles-set-test.sh",
       "status": "M"
@@ -55218,6 +56169,16 @@
       "new": "test/shell.d/provision-owner-keyboard-test.sh",
       "old": "test/shell.d/provision-owner-keyboard-test.sh",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/remove-security-sshd-firewall-test.sh",
+      "old": "test/shell.d/remove-security-sshd-firewall-test.sh",
+      "status": "D"
     },
     {
       "components": [
@@ -55245,9 +56206,79 @@
       ],
       "disposition": "outside port",
       "local": null,
-      "new": "test/shell.d/setup-security-secure-boot-test.sh",
-      "old": "test/shell.d/setup-security-secure-boot-test.sh",
+      "new": "test/shell.d/security-fido2-remove-test.sh",
+      "old": "test/shell.d/security-fido2-remove-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/security-fido2-test.sh",
+      "old": "test/shell.d/security-fido2-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/security-fingerprint-remove-test.sh",
+      "old": "test/shell.d/security-fingerprint-remove-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/security-polkit-faillock-test.sh",
+      "old": "test/shell.d/security-polkit-faillock-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/security-secure-boot-test.sh",
+      "old": "test/shell.d/security-secure-boot-test.sh",
       "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/security-sshd-remove-test.sh",
+      "old": "test/shell.d/security-sshd-remove-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/security-sshd-test.sh",
+      "old": "test/shell.d/security-sshd-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/setup-security-sshd-test.sh",
+      "old": "test/shell.d/setup-security-sshd-test.sh",
+      "status": "D"
     },
     {
       "components": [
@@ -55275,8 +56306,48 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/snapshot-create-test.sh",
+      "old": "test/shell.d/snapshot-create-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/sudoers-test.sh",
       "old": "test/shell.d/sudoers-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "dock"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/sudoless-docker-posture-test.sh",
+      "old": "test/shell.d/sudoless-docker-posture-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "dock"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/sudoless-docker-toggle-test.sh",
+      "old": "test/shell.d/sudoless-docker-toggle-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/system-login-test.sh",
+      "old": "test/shell.d/system-login-test.sh",
       "status": "M"
     },
     {
@@ -55385,6 +56456,26 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/update-hook-security-test.sh",
+      "old": "test/shell.d/update-hook-security-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/update-keyring-test.sh",
+      "old": "test/shell.d/update-keyring-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/update-legacy-mac-check-test.sh",
       "old": "test/shell.d/update-legacy-mac-check-test.sh",
       "status": "A"
@@ -55442,6 +56533,16 @@
   ],
   "conflicts": [
     {
+      "path": "shell/Commons/Util.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/nomarchy/Commons/Util.qml"
+    },
+    {
+      "path": "shell/plugins/README.md",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/README.md"
+    },
+    {
       "path": "shell/plugins/bar/widgets/KeyboardLayout.qml",
       "reason": "overlapping upstream and local edits",
       "target": "qml/plugins/bar/widgets/KeyboardLayout.qml"
@@ -55450,6 +56551,21 @@
       "path": "shell/plugins/panels/bluetooth/Panel.qml",
       "reason": "overlapping upstream and local edits",
       "target": "qml/plugins/panels/bluetooth/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/panels/dropbox/Service.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/dropbox/Service.qml"
+    },
+    {
+      "path": "shell/plugins/panels/network/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/network/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/panels/tailscale/Service.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/tailscale/Service.qml"
     },
     {
       "path": "shell/plugins/panels/weather/Panel.qml",
@@ -55899,220 +57015,234 @@
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
+          "chord": "SWITCH:ON:GPIO-KEYS",
+          "definition": "o.bind(\"switch:on:gpio-keys\", nil, \"omarchy-system-lid-close\", { locked = true })",
+          "id": "080fe49afb8e3074",
+          "line": 45,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
+          "chord": "SWITCH:OFF:GPIO-KEYS",
+          "definition": "o.bind(\"switch:off:gpio-keys\", nil, \"omarchy-system-lid-open\", { locked = true })",
+          "id": "27fbd0525e6db478",
+          "line": 46,
+          "source": "default/hypr/bindings/utilities.lua"
+        },
+        {
           "chord": "PRINT",
           "definition": "o.bind(\"PRINT\", \"Screenshot\", \"omarchy-capture-screenshot\")",
           "id": "2b33bcf65f4836f6",
-          "line": 45,
+          "line": 48,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+C",
           "definition": "o.bind(\"SUPER + CTRL + ALT + C\", \"Screenshot\", \"omarchy-capture-screenshot\")",
           "id": "5b504739d2c7a25a",
-          "line": 46,
+          "line": 49,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+SHIFT+C",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + ALT + C\", \"Screenrecording with no audio\", \"omarchy-capture-screenrecording\")",
           "id": "6d99345643a2b575",
-          "line": 47,
+          "line": 50,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "ALT+PRINT",
           "definition": "o.bind(\"ALT + PRINT\", \"Screenrecording\", \"omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord\")",
           "id": "9c14d9df972d04b6",
-          "line": 48,
+          "line": 51,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ALT+CODE:34",
           "definition": "o.bind(\"SUPER + ALT + code:34\", \"Make webcam overlay smaller\", \"omarchy-capture-webcam-resize smaller\")",
           "id": "c1bbd187be94171d",
-          "line": 49,
+          "line": 52,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+ALT+CODE:35",
           "definition": "o.bind(\"SUPER + ALT + code:35\", \"Make webcam overlay larger\", \"omarchy-capture-webcam-resize larger\")",
           "id": "2f7e90b641c5a04f",
-          "line": 50,
+          "line": 53,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+PRINT",
           "definition": "o.bind(\"SUPER + PRINT\", \"Color picker\", \"omarchy-capture-color\")",
           "id": "7760851899b42187",
-          "line": 51,
+          "line": 54,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+PRINT",
           "definition": "o.bind(\"SUPER + CTRL + PRINT\", \"Extract text (OCR) from screenshot\", \"omarchy-capture-text\")",
           "id": "363dff0050412e35",
-          "line": 52,
+          "line": 55,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "OMARCHY-CAPTURE-REGION",
           "definition": "selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd(\"omarchy-capture-region \" .. mode))",
           "id": "4485a41bf34401d9",
-          "line": 85,
+          "line": 88,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+S",
           "definition": "o.bind(\"SUPER + CTRL + S\", \"Share\", { menu = \"share\" })",
           "id": "19d702a631c2a6a7",
-          "line": 106,
+          "line": 109,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL",
           "definition": "o.bind(\"SUPER + CTRL + \" .. keyboard.key(\"PERIOD\"), \"Transcode\", \"omarchy-transcode\")",
           "id": "348633611e7d4cee",
-          "line": 108,
+          "line": 111,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+R",
           "definition": "o.bind(\"SUPER + CTRL + R\", \"Set reminder\", { menu = \"reminder-set\" })",
           "id": "fd754672dba9cede",
-          "line": 110,
+          "line": 113,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+R",
           "definition": "o.bind(\"SUPER + CTRL + ALT + R\", \"Show reminders\", \"omarchy-reminder show\")",
           "id": "cd7b50f39a071b6a",
-          "line": 111,
+          "line": 114,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+R",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + R\", \"Clear reminders\", \"omarchy-reminder clear\")",
           "id": "bb08ef315914f37c",
-          "line": 112,
+          "line": 115,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+T",
           "definition": "o.bind(\"SUPER + CTRL + ALT + T\", \"Show time\", \"omarchy-notification-time\")",
           "id": "862a3866519d440e",
-          "line": 114,
+          "line": 117,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+B",
           "definition": "o.bind(\"SUPER + CTRL + ALT + B\", \"Show battery remaining\", \"omarchy-notification-battery\")",
           "id": "19552795d2cdbae7",
-          "line": 115,
+          "line": 118,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+W",
           "definition": "o.bind(\"SUPER + CTRL + ALT + W\", \"Toggle weather\", \"omarchy-notification-weather\")",
           "id": "72a10bae2d9d296f",
-          "line": 116,
+          "line": 119,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+SHIFT+A",
           "definition": "o.bind(\"SUPER + SHIFT + CTRL + A\", \"Agent\", \"omarchy-agent --pick\")",
           "id": "1726d0e7d5092dcf",
-          "line": 118,
+          "line": 121,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+A",
           "definition": "o.bind(\"SUPER + CTRL + A\", \"Audio\", { panel = \"omarchy.audio\" })",
           "id": "6d913c9d5c516909",
-          "line": 119,
+          "line": 122,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+B",
           "definition": "o.bind(\"SUPER + CTRL + B\", \"Bluetooth\", { panel = \"omarchy.bluetooth\" })",
           "id": "7166bf18eaa0ce5f",
-          "line": 120,
+          "line": 123,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+D",
           "definition": "o.bind(\"SUPER + CTRL + D\", \"Display\", { panel = \"omarchy.monitor\" })",
           "id": "51b8c1af99fdfc40",
-          "line": 121,
+          "line": 124,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+D",
           "definition": "o.bind(\"SUPER + CTRL + ALT + D\", \"Calendar\", { panel = \"omarchy.clock\" })",
           "id": "d11bfc05e6301369",
-          "line": 122,
+          "line": 125,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+E",
           "definition": "o.bind(\"SUPER + CTRL + ALT + E\", \"World clock\", { panel = \"omarchy.elsewhen\" })",
           "id": "a4ee5949b938eb4c",
-          "line": 123,
+          "line": 126,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+N",
           "definition": "o.bind(\"SUPER + CTRL + N\", \"Network\", { panel = \"omarchy.network\" })",
           "id": "e0639a2bc2ba2b48",
-          "line": 124,
+          "line": 127,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+P",
           "definition": "o.bind(\"SUPER + CTRL + P\", \"Power\", { panel = \"omarchy.power\" })",
           "id": "9210b1a32fb22af0",
-          "line": 125,
+          "line": 128,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+X",
           "definition": "o.bind(\"SUPER + CTRL + X\", \"Agents\", { panel = \"omarchy.agents\" })",
           "id": "282e6d8e8d5905ea",
-          "line": 126,
+          "line": 129,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+SHIFT+T",
           "definition": "o.bind(\"SUPER + SHIFT + T\", \"Activity\", { tui = \"btop\" })",
           "id": "9d97ca3a8c38b743",
-          "line": 127,
+          "line": 130,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "",
           "definition": "o.bind(",
           "id": "9503f18efaf81ec7",
-          "line": 134,
+          "line": 137,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+Z",
           "definition": "o.bind(\"SUPER + CTRL + Z\", \"Zoom in\", function()",
           "id": "5b009772d0cd76d9",
-          "line": 141,
+          "line": 144,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+ALT+Z",
           "definition": "o.bind(\"SUPER + CTRL + ALT + Z\", \"Reset zoom\", function()",
           "id": "2a1c201a241b093b",
-          "line": 146,
+          "line": 149,
           "source": "default/hypr/bindings/utilities.lua"
         },
         {
           "chord": "SUPER+CTRL+L",
           "definition": "o.bind(\"SUPER + CTRL + L\", \"Lock system\", \"omarchy-system-lock\")",
           "id": "a8061b2ee9ae664a",
-          "line": 150,
+          "line": 153,
           "source": "default/hypr/bindings/utilities.lua"
         }
       ],
@@ -56126,11 +57256,35 @@
       "components": [
         "shared"
       ],
+      "disposition": "conflict",
+      "incomingInventory": [],
+      "local": "qml/nomarchy/Commons/Util.qml",
+      "new": "shell/Commons/Util.qml",
+      "old": "shell/Commons/Util.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "merged; local changes preserved",
       "incomingInventory": [],
       "local": "qml/plugins/agents/Panel.qml",
       "new": "shell/plugins/agents/Panel.qml",
       "old": "shell/plugins/agents/Panel.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "incomingInventory": [],
+      "local": "qml/plugins/bar/widgets/Indicators.qml",
+      "new": "shell/plugins/bar/widgets/Indicators.qml",
+      "old": "shell/plugins/bar/widgets/Indicators.qml",
       "previousInventory": [],
       "status": "M"
     },
@@ -56416,11 +57570,35 @@
       "components": [
         "shared"
       ],
+      "disposition": "merged; local changes preserved",
+      "incomingInventory": [],
+      "local": "qml/plugins/notifications/Service.qml",
+      "new": "shell/plugins/notifications/Service.qml",
+      "old": "shell/plugins/notifications/Service.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "conflict",
       "incomingInventory": [],
       "local": "qml/plugins/panels/bluetooth/Panel.qml",
       "new": "shell/plugins/panels/bluetooth/Panel.qml",
       "old": "shell/plugins/panels/bluetooth/Panel.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
+      "incomingInventory": [],
+      "local": "qml/plugins/panels/network/Panel.qml",
+      "new": "shell/plugins/panels/network/Panel.qml",
+      "old": "shell/plugins/panels/network/Panel.qml",
       "previousInventory": [],
       "status": "M"
     },
@@ -56438,6 +57616,94 @@
     },
     {
       "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "incomingInventory": [],
+      "local": "qml/services/AppLibrary.qml",
+      "new": "shell/services/AppLibrary.qml",
+      "old": "shell/services/AppLibrary.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "Ryoku adapter",
+      "incomingInventory": [],
+      "local": "qml/services/PluginRegistry.qml",
+      "new": "shell/services/PluginRegistry.qml",
+      "old": "shell/services/PluginRegistry.qml",
+      "previousInventory": [
+        {
+          "chord": "",
+          "definition": "+ \"emit_manifest() { local kind=\\\"$1\\\"; local manifest=\\\"$2\\\"; local sub; local -a lines=(); \"",
+          "id": "6ee3c4368d9d26f0",
+          "line": 784,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  if [[ ${manifest##*/} == \\\"manifest.json\\\" ]]; then sub=\\\"${manifest%/manifest.json}\\\"; else sub=\\\"${manifest%/*}\\\"; fi; \"",
+          "id": "38c98a4cbac53a50",
+          "line": 786,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  sub=\\\"${sub%/}\\\"; \"",
+          "id": "136bf938443412ef",
+          "line": 787,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  printf '===%s::%d::%s===\\\\n' \\\"$kind\\\" \\\"${#lines[@]}\\\" \\\"$sub\\\"; \"",
+          "id": "722736373f6466ab",
+          "line": 790,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"  if (( ${#lines[@]} > 0 )); then printf '%s\\\\n' \\\"${lines[@]}\\\"; fi; \"",
+          "id": "0a7ac59d6ddfddc8",
+          "line": 791,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"scan_firstparty() { local dir=\\\"$1\\\"; \"",
+          "id": "27c5cab896dff2d0",
+          "line": 794,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"scan_thirdparty() { local dir=\\\"$1\\\"; \"",
+          "id": "f210f01a2611ec86",
+          "line": 798,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"    [[ -f ${sub}manifest.json ]] || continue; \"",
+          "id": "bea2a74eb2cc7078",
+          "line": 801,
+          "source": "shell/services/PluginRegistry.qml"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"    emit_manifest thirdparty \\\"${sub}manifest.json\\\"; \"",
+          "id": "31e02aa1e8f43937",
+          "line": 802,
+          "source": "shell/services/PluginRegistry.qml"
+        }
+      ],
+      "status": "M"
+    },
+    {
+      "components": [
         "shared"
       ],
       "disposition": "Ryoku adapter",
@@ -56446,7 +57712,7 @@
           "chord": "",
           "definition": "GlobalShortcut {",
           "id": "794b25910b67a28a",
-          "line": 1842,
+          "line": 1913,
           "name": "modelData.name",
           "source": "shell/shell.qml"
         }
@@ -57426,12 +58692,150 @@
       "sha": "39224b74bdf535467b6231dd701949877d67758f",
       "subject": "Update translations (#21863)",
       "url": "https://github.com/basecamp/omarchy/commit/39224b74bdf535467b6231dd701949877d67758f"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "697b9518da7754908b24b5f7d26b4111fa1e5640",
+      "subject": "Delete 1Password's local data when removing it (#21860)",
+      "url": "https://github.com/basecamp/omarchy/commit/697b9518da7754908b24b5f7d26b4111fa1e5640"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "07a39ecda999278b0f2d561be83e8cc9aac8a966",
+      "subject": "Turn a laptop's display off after ten idle minutes in Tiny (#21848)",
+      "url": "https://github.com/basecamp/omarchy/commit/07a39ecda999278b0f2d561be83e8cc9aac8a966"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "d46c3743cdebca62634974493bb469de4a70ffa8",
+      "subject": "Update translations (#21884)",
+      "url": "https://github.com/basecamp/omarchy/commit/d46c3743cdebca62634974493bb469de4a70ffa8"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "40fcf0ff5053329f4055ec46fe2986936f1f5ab7",
+      "subject": "Ship omarchy-boot-secure by default on non-Apple aarch64 (#21760)",
+      "url": "https://github.com/basecamp/omarchy/commit/40fcf0ff5053329f4055ec46fe2986936f1f5ab7"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "b4694bafb635763e7facf1a276d62f5cc1b1d154",
+      "subject": "Update translations (#21904)",
+      "url": "https://github.com/basecamp/omarchy/commit/b4694bafb635763e7facf1a276d62f5cc1b1d154"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "0bf2df860eea9c5f87a257795ee09c64c62fa1b7",
+      "subject": "Carry over all SDDM autologin configs to greetd (#21746)",
+      "url": "https://github.com/basecamp/omarchy/commit/0bf2df860eea9c5f87a257795ee09c64c62fa1b7"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ac7ea1ea12feaaa77a281d6e1aa79fe29b60b258",
+      "subject": "Update translations (#21939)",
+      "url": "https://github.com/basecamp/omarchy/commit/ac7ea1ea12feaaa77a281d6e1aa79fe29b60b258"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "b0365a626c283aa0c5d32333de205538142ec902",
+      "subject": "Re-authenticate sudo when update authorization expires (#21879)",
+      "url": "https://github.com/basecamp/omarchy/commit/b0365a626c283aa0c5d32333de205538142ec902"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "0828a87ece05caea259416c29f4fdba92c0f0a71",
+      "subject": "Update translations (#21949)",
+      "url": "https://github.com/basecamp/omarchy/commit/0828a87ece05caea259416c29f4fdba92c0f0a71"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "79174f40fe7e78a8195bde0bed1f21c549d0f499",
+      "subject": "Silence jq when theme set runs without a Hyprland instance signature (#21965)",
+      "url": "https://github.com/basecamp/omarchy/commit/79174f40fe7e78a8195bde0bed1f21c549d0f499"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "1fd6f3dced80c0e916107361417219770f9b231a",
+      "subject": "docs: update boot and Secure Boot docs for verified ARM64 support (#21975)",
+      "url": "https://github.com/basecamp/omarchy/commit/1fd6f3dced80c0e916107361417219770f9b231a"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "35f3e12f2eed36c56cb41d041ca7d61e4b413ac8",
+      "subject": "Pause wkd-sync during updates and repair stray pubring.kbx (#21719)",
+      "url": "https://github.com/basecamp/omarchy/commit/35f3e12f2eed36c56cb41d041ca7d61e4b413ac8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "54c7ab75fbc6865d4c6cfc5ca9302654bc725012",
+      "subject": "Update translations (#21983)",
+      "url": "https://github.com/basecamp/omarchy/commit/54c7ab75fbc6865d4c6cfc5ca9302654bc725012"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "bcf1ec892e62c52974d7db613dfac6996c87e9e6",
+      "subject": "Flag TOCTOU races in review rules and testing docs (#21986)",
+      "url": "https://github.com/basecamp/omarchy/commit/bcf1ec892e62c52974d7db613dfac6996c87e9e6"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "0cd95031ac150326732677862d760eb00cbc98b1",
+      "subject": "Stop mock sudo -n from recreating the dropped cache (#21985)",
+      "url": "https://github.com/basecamp/omarchy/commit/0cd95031ac150326732677862d760eb00cbc98b1"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "d45829224cfe13e33287e1fdc403fd00cabb54db",
+      "subject": "Isolate boot backend in snapshot and factory-reset tests (#21992)",
+      "url": "https://github.com/basecamp/omarchy/commit/d45829224cfe13e33287e1fdc403fd00cabb54db"
+    },
+    {
+      "author": "AnPod",
+      "sha": "c517c7cd555de1ae104c7b245356b6f9cc1cd5fa",
+      "subject": "Bind lid close/open on device-tree laptops' gpio-keys switch (#19313)",
+      "url": "https://github.com/basecamp/omarchy/commit/c517c7cd555de1ae104c7b245356b6f9cc1cd5fa"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "55c726481e4ca05a8244d0f2fb34ce382e4d8724",
+      "subject": "Name Qwen4 35B-A3B where the manual and examples named Qwen3.8 27B (#21922)",
+      "url": "https://github.com/basecamp/omarchy/commit/55c726481e4ca05a8244d0f2fb34ce382e4d8724"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ab4e27f7364566fd322ad363b43bcc7e1ae08e00",
+      "subject": "Update translations (#22038)",
+      "url": "https://github.com/basecamp/omarchy/commit/ab4e27f7364566fd322ad363b43bcc7e1ae08e00"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "8351a1450706e34b63ed70e0e21b2e004aac9573",
+      "subject": "Strip symbol table from omarchy-splash ICU stub (#22042)",
+      "url": "https://github.com/basecamp/omarchy/commit/8351a1450706e34b63ed70e0e21b2e004aac9573"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "1b8b9018f1e6548152ef5d8648d8862ecd29a472",
+      "subject": "Raise the GPU memory cap only where no discrete AMD card shares it (#22049)",
+      "url": "https://github.com/basecamp/omarchy/commit/1b8b9018f1e6548152ef5d8648d8862ecd29a472"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "cbc96b066e53d114b553b8f3ad2157828832bd04",
+      "subject": "Fast boot: native DRM splash, slim initramfs hwdb, parallel shell startup, and pure-black logo reveal (#21888)",
+      "url": "https://github.com/basecamp/omarchy/commit/cbc96b066e53d114b553b8f3ad2157828832bd04"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "6f1671a0521509f920f430aa5b7f0871b174cd84",
+      "subject": "Gather the security commands under omarchy security (#21459)",
+      "url": "https://github.com/basecamp/omarchy/commit/6f1671a0521509f920f430aa5b7f0871b174cd84"
     }
   ],
   "upstreams": [
     {
       "accepted": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "candidate": "39224b74bdf535467b6231dd701949877d67758f",
+      "candidate": "6f1671a0521509f920f430aa5b7f0871b174cd84",
       "previous": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "repo": "basecamp/omarchy"
     }
@@ -57445,6 +58849,7 @@
     "Upstream changed the source of Ryoku adapter bin/omarchy-audio-output-volume: bin/omarchy-audio-output-volume (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-bar: bin/omarchy-bar (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-brightness-display: bin/omarchy-brightness-display (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter bin/omarchy-default-agent: bin/omarchy-default-agent (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-default-editor: bin/omarchy-default-editor (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-font-set: bin/omarchy-font-set (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-launch-floating-terminal-with-presentation: bin/omarchy-launch-floating-terminal-with-presentation (Ryoku adapter (protected in schema 1).)",
@@ -57454,13 +58859,20 @@
     "Upstream changed the source of Ryoku adapter bin/omarchy-plugin-disable: bin/omarchy-plugin-disable (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-plugin-enable: bin/omarchy-plugin-enable (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-restart-shell: bin/omarchy-restart-shell (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter bin/omarchy-shell: bin/omarchy-shell (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter bin/omarchy-sudo-passwordless: bin/omarchy-sudo-passwordless (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-system-lock: bin/omarchy-system-lock (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-system-sleep-lock: bin/omarchy-system-sleep-lock (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-theme-set: bin/omarchy-theme-set (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-update: bin/omarchy-update (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-weather-location: bin/omarchy-weather-location (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter data/config/omarchy/shell.json: config/omarchy/shell.json (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter data/default/hypr/looknfeel.lua: default/hypr/looknfeel.lua (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter data/default/omarchy/omarchy-menu.jsonc: default/omarchy/omarchy-menu.jsonc (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter qml/services/AppLibrary.qml: shell/services/AppLibrary.qml (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter qml/services/BarWidgetRegistry.qml: shell/services/BarWidgetRegistry.qml (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter qml/services/PluginRegistry.qml: shell/services/PluginRegistry.qml (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter qml/services/scan-plugins: shell/services/scan-plugins (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter qml/Host.qml: shell/shell.qml (Ryoku adapter (protected in schema 1).)",
     "Derive on upstream head failed: default/hypr/looknfeel.lua: unrecognised Lua",
     "227 keybinding ledger finding(s) still need a decision; see data/KEYBINDINGS.md"
