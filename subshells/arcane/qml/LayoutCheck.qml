@@ -23,10 +23,11 @@ ShellRoot {
             property int i: 0
             property int failures: 0
             property var sizes: [[360,470],[340,400],[300,300]]
-            interval: 140
+            interval: 350
             running: deck.visible
             repeat: true
             onTriggered: {
+                if (i > 0 && !deck.currentFaceReady()) { failures++; console.error("CARD_ART_FAIL",deck.selection); }
                 if (i > 0 && deck.selection !== "magician") {
                     console.log("LAYOUT",deck.width,deck.height,deck.selection,"view",deck.controlsViewportHeight,"content",deck.controlsContentHeight);
                     if (deck.controlsViewportHeight < 42 || deck.controlsContentHeight <= 8

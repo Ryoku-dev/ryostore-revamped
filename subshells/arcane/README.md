@@ -38,7 +38,7 @@ surfaces. Existing Ryoku shortcuts and recovery routes are preserved.
 - `qml/LayoutCheck.qml`: native layout regression fixture.
 
 Version 0.2 is unlisted. Original tarot artwork and source attribution are in
-PROVENANCE.txt. The resized and recolored WebP faces have SVG fallbacks.
+PROVENANCE.txt. The resized and recolored PNG faces have SVG fallbacks.
 Inspired by diinki's Linux Antiquity, with no code or assets copied from it.
 
 Native preview and layout tests are development checks, not release evidence.

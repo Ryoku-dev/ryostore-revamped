@@ -14,7 +14,7 @@ test("all nine arcana have distinct IDs and matching artwork", () => {
     assert.equal(new Set(ctx.cards.map(c => c.id)).size, 9);
     for (const card of ctx.cards) {
         assert.ok(fs.existsSync(path.join(root, "art", card.id + ".svg")));
-        assert.ok(fs.existsSync(path.join(root, "art", card.id + ".webp")));
+        assert.ok(fs.existsSync(path.join(root, "art", card.id + ".png")));
         assert.ok(card.name && card.role && card.number);
     }
 });

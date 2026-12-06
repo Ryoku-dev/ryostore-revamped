@@ -49,15 +49,15 @@ ShellRoot {
                 active: visible
                 onCloseRequested: visible = false
                 onThemeRequested: scheme.night = !scheme.night
-                onGrimoireRequested: { visible = false; grimoire.visible = true; grimoire.focusSearch() }
+                onGrimoireRequested: { grimoire.visible = true; grimoire.focusSearch() }
             }
             S.GrimoireController {
                 id: grimoire
-                x: 12; y: 68; width: Math.min(parent.width-24,620); height: Math.min(530,parent.height-y-16)
-                visible: false
+                x: Math.min(390,parent.width-width-12); y: 68; width: Math.min(parent.width-24,620); height: Math.min(530,parent.height-y-16)
+                visible: true
                 preview: true
                 night: scheme.night
-                onCloseRequested: { visible = false; deck.visible = true }
+                onCloseRequested: visible = false
             }
             Timer {
                 interval: 1400; running: true

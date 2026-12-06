@@ -14,6 +14,7 @@ Paper {
     property string mode: "deck"
     readonly property string selection: C.cards[index].id
     readonly property var chosen: C.cards[index]
+    function currentFaceReady() { const item = cardRepeater.itemAt(index); return item ? item.faceReady : false }
     readonly property real controlsViewportHeight: details.item ? details.item.height : 0
     readonly property real controlsContentHeight: details.item ? details.item.contentHeight : 0
     signal closeRequested()
@@ -94,11 +95,13 @@ Paper {
                     }
                 }
                 Repeater {
+                    id: cardRepeater
                     model: C.cards
                     delegate: Item {
                         id: slot
                         required property var modelData
                         required property int index
+                        readonly property bool faceReady: face.faceReady
                         readonly property int offset: C.relativeIndex(index, root.index, C.cards.length)
                         visible: Math.abs(offset) <= 2
                         width: pile.cardW
@@ -114,13 +117,14 @@ Paper {
                         Behavior on scale { enabled: root.motion; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
                         Behavior on opacity { enabled: root.motion; NumberAnimation { duration: 180 } }
                         TarotFace {
+                            id: face
                             anchors.fill: parent
                             card: slot.modelData
                             colors: root.colors
                             selected: slot.offset === 0
                             hovered: hover.hovered
                             motion: root.motion
-                            faceDown: slot.offset !== 0
+                            faceDown: false
                         }
                         HoverHandler { id: hover }
                         TapHandler { onTapped: slot.offset === 0 ? root.activate() : root.cycle(slot.offset) }

@@ -6,8 +6,8 @@ Item {
     required property var colors
     property bool selected: false
     property bool faceDown: false
-    readonly property string artId: faceDown ? "back" : card.id
-    readonly property url fallbackArt: Qt.resolvedUrl("art/" + artId + ".svg")
+    readonly property string artId: card.id
+    readonly property bool faceReady: front.status === Image.Ready
     property bool hovered: false
     property bool motion: true
     Rectangle {
@@ -26,10 +26,20 @@ Item {
         border.color: root.selected ? "#783f43" : "#94764b"
         border.width: root.selected ? 2 : 1
         Image {
+            id: front
             anchors.fill: parent
             anchors.margins: 4
-            source: root.faceDown ? root.fallbackArt : Qt.resolvedUrl("art/" + root.artId + ".webp")
-            onStatusChanged: if (status === Image.Error && source !== root.fallbackArt) source = root.fallbackArt
+            source: Qt.resolvedUrl("art/" + root.artId + ".png")
+            visible: !root.faceDown && status === Image.Ready
+            fillMode: Image.PreserveAspectFit
+            sourceSize.width: 330
+            sourceSize.height: 540
+        }
+        Image {
+            anchors.fill: parent
+            anchors.margins: 4
+            source: Qt.resolvedUrl("art/" + (root.faceDown ? "back" : root.artId) + ".svg")
+            visible: root.faceDown || !root.faceReady
             fillMode: Image.PreserveAspectFit
             sourceSize.width: 330
             sourceSize.height: 540
