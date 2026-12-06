@@ -105,7 +105,6 @@ Item {
                         output: root.output
                         motion: root.motion
                         onCloseRequested: root.close()
-                        onThemeRequested: { settings.darkPaper = !settings.darkPaper; prefs.writeAdapter(); }
                         onGrimoireRequested: root.grimoireOpen = true
                         Component.onCompleted: if (root.selection !== "") { choose(root.selection); activate(); }
                     }

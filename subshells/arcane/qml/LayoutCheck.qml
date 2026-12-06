@@ -31,7 +31,7 @@ ShellRoot {
                 if (i > 0 && deck.selection !== "magician") {
                     console.log("LAYOUT",deck.width,deck.height,deck.selection,"view",deck.controlsViewportHeight,"content",deck.controlsContentHeight);
                     if (deck.controlsViewportHeight < 42 || deck.controlsContentHeight <= 8
-                        || (deck.height >= 400 && deck.controlsViewportHeight < deck.controlsContentHeight)) {
+                        || (deck.width >= 600 && deck.controlsViewportHeight < deck.controlsContentHeight)) {
                         failures++;
                         console.error("ARCANE_LAYOUT_FAIL");
                     }

@@ -2,14 +2,15 @@
 
 An antique desktop bar with a floating interactive tarot deck and an illuminated
 manuscript application launcher. Reliquary uses warm parchment; Nocturne uses
-charcoal, ivory and muted rose. Click the sun or moon in the deck to switch
-themes, or change the setting in Hub.
+charcoal, ivory and muted rose. Choose the theme in Hub settings.
 
 ## The Deck
 
 Click Arcane to open a floating stack of cards in the centre of the screen. Use the mouse wheel, arrow buttons or
-keyboard arrows to browse. Click the front card or press Enter to draw it.
-Escape returns to the deck or closes it. Each card opens a focused instrument.
+keyboard arrows to browse. Click the front card or press Enter to turn it over and reveal its controls.
+The Magician opens the Grimoire directly. Click the reverse-side title or seal,
+click outside, or press Escape to return to the deck. Escape or an outside
+click closes the deck when browsing.
 
 | Card | Instrument |
 | --- | --- |

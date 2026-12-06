@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "5bd9b6e1e08f9f830766b1ac0e7b959f3b75b45ec61613d2c4f5749877a8f62f",
-      "size": 2211,
+      "sha256": "674cfbd828dd09815b1287c3576680642f86f7a6864309d150eaff3f5f814813",
+      "size": 2305,
       "source": "README.md"
     },
     {
@@ -62,8 +62,8 @@
       "destination": "preview.webp",
       "install": true,
       "mode": "0644",
-      "sha256": "0f21bdc1fa1609106164f175bfcd9c3a50e25c6efc49827f6bf02ef1b4af1852",
-      "size": 183480,
+      "sha256": "b91feae16dd38ce602c212f79f829490203926519a10c2a4dc1e8c1ecf58b920",
+      "size": 170692,
       "source": "preview.webp"
     },
     {
@@ -78,16 +78,16 @@
       "destination": "qml/LayoutCheck.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "32420b66826de839d6e6612851f730c4fb01dc9ae3b7fb0067312d1cf7fdd246",
-      "size": 1881,
+      "sha256": "e422d6368d8b6fbb52bd50ff0829656b5667cbeb0d9f302961fad000e3499611",
+      "size": 1880,
       "source": "qml/LayoutCheck.qml"
     },
     {
       "destination": "qml/Preview.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "6855156f526f91b0edc8116e90baa7556e09c75a0f33dfd51860439f5717a4e2",
-      "size": 3061,
+      "sha256": "b221ca27f8abc92df7f7902690285dd9802c0e4cee66ce85657b053e4e343a0e",
+      "size": 2998,
       "source": "qml/Preview.qml"
     },
     {
@@ -102,8 +102,8 @@
       "destination": "qml/components/bar/arcane/CardControls.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "42cf6d460407f5534254344e0d7dd290200bcd525ddfbf8c5498c70566269311",
-      "size": 9881,
+      "sha256": "d39579ab7526591e91c3757aeb97ef47191811d038c29c7ff2ed26fd3ff693d4",
+      "size": 9939,
       "source": "qml/components/bar/arcane/CardControls.qml"
     },
     {
@@ -126,8 +126,8 @@
       "destination": "qml/components/bar/arcane/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d0ae83397eb70fbdcebc81334ef90cb6e68cb59675da6096031d33f627d810bb",
-      "size": 4464,
+      "sha256": "dca8b291d8b885f9d79e7b77d79c6ec0bc608f218e5de9a1348e432c60763081",
+      "size": 4354,
       "source": "qml/components/bar/arcane/Main.qml"
     },
     {
@@ -150,8 +150,8 @@
       "destination": "qml/components/bar/arcane/Reading.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "91c7e899e98f3c83b72a1b6c5fe02ac044e67f066a2e9fc2d6f9d7e8deb0db11",
-      "size": 9757,
+      "sha256": "8504c48a026fb8952226037cbdaf4f38fe6baf496998c616f5df7cc0411bf665",
+      "size": 13191,
       "source": "qml/components/bar/arcane/Reading.qml"
     },
     {
@@ -398,7 +398,7 @@
   "id": "arcane",
   "parts": {
     "bar": {
-      "bytes": 6069019,
+      "bytes": 6072495,
       "files": [
         "qml/components/bar/arcane/Bar.qml",
         "qml/components/bar/arcane/CardControls.qml",
@@ -437,7 +437,7 @@
       ]
     },
     "core": {
-      "bytes": 39612,
+      "bytes": 39706,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -446,7 +446,7 @@
       ]
     },
     "desktop": {
-      "bytes": 6265100,
+      "bytes": 6255724,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -496,7 +496,7 @@
       ]
     },
     "launcher/arcane-grimoire": {
-      "bytes": 50280,
+      "bytes": 50374,
       "files": [
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
@@ -506,7 +506,7 @@
       ]
     },
     "settings/arcane-settings": {
-      "bytes": 40785,
+      "bytes": 40879,
       "files": [
         "data/settings/arcane-settings.json"
       ]

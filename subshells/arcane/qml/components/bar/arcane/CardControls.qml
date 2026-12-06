@@ -53,6 +53,7 @@ Item {
         ScrollBar.vertical: ScrollBar {
             id: scrollBar
             policy: ScrollBar.AsNeeded
+            visible: scroll.contentHeight > scroll.height
             width: 9
             contentItem: Rectangle {
                 implicitWidth: 5

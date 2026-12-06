@@ -48,7 +48,6 @@ ShellRoot {
                 preview: true
                 active: visible
                 onCloseRequested: visible = false
-                onThemeRequested: scheme.night = !scheme.night
                 onGrimoireRequested: { visible = false; grimoire.visible = true; grimoire.focusSearch() }
             }
             S.GrimoireController {
