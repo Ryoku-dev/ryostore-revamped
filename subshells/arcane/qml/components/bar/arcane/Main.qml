@@ -5,6 +5,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import shell.services as R
 import stage as Stage
+import "../../../shared" as S
 
 Item {
     id: root
@@ -14,21 +15,26 @@ Item {
     readonly property string output: modelData ? modelData.name : ""
     property bool opened: false
     property string selection: ""
+    property bool grimoireOpen: false
     readonly property bool motion: settings.motion && !R.Perf.reduceMotion
 
     function draw(id) {
         if (opened && id === "") { close(); return; }
-        if (opened && reading.item && id !== "") {
+        if (opened && !grimoireOpen && reading.item && id !== "") {
             reading.item.choose(id);
+            reading.item.activate();
             return;
         }
         selection = id;
+        grimoireOpen = false;
         opened = true;
     }
-    function close() { opened = false; selection = ""; }
+    function close() { opened = false; selection = ""; grimoireOpen = false; }
 
-    ArcanePalette { id: scheme; night: settings.darkPaper }
+    S.ArcanePalette { id: scheme; night: settings.darkPaper }
     FileView {
+        id: prefs
+        blockLoading: true
         path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME")+"/.config")+"/ryoku/subshells/arcane/settings.json"
         watchChanges: true
         printErrors: false
@@ -77,7 +83,7 @@ Item {
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.namespace: "ryoku-arcane-reading"
-        WlrLayershell.keyboardFocus: root.opened ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+        WlrLayershell.keyboardFocus: root.opened ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         Item {
             anchors.fill: parent
             focus: root.opened
@@ -87,18 +93,26 @@ Item {
             Loader {
                 id: reading
                 active: root.opened
-                anchors.horizontalCenter: parent.horizontalCenter
+                x: 12
                 y: Math.min(72, parent.height*0.08)
-                width: Math.min(1060,parent.width-32)
-                height: Math.max(0,Math.min(590,parent.height-y-20))
-                sourceComponent: Component {
+                width: Math.max(0, Math.min(root.grimoireOpen ? 620 : 360,parent.width-24))
+                height: Math.max(0,Math.min(root.grimoireOpen ? 530 : 470,parent.height-y-12))
+                sourceComponent: root.grimoireOpen ? book : deck
+                Component {
+                    id: deck
                     Reading {
                         colors: scheme
                         output: root.output
                         motion: root.motion
                         onCloseRequested: root.close()
-                        Component.onCompleted: if (root.selection !== "") choose(root.selection)
+                        onThemeRequested: { settings.darkPaper = !settings.darkPaper; prefs.writeAdapter(); }
+                        onGrimoireRequested: root.grimoireOpen = true
+                        Component.onCompleted: if (root.selection !== "") { choose(root.selection); activate(); }
                     }
+                }
+                Component {
+                    id: book
+                    S.GrimoireController { onCloseRequested: root.close() }
                 }
             }
         }

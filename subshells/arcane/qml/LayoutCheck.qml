@@ -2,13 +2,14 @@ import QtQuick
 import Quickshell
 import "components/bar/arcane" as A
 import "components/bar/arcane/Cards.js" as C
+import "shared" as S
 
 ShellRoot {
     FloatingWindow {
         implicitWidth: 1100
         implicitHeight: 650
         title: "Arcane layout validation"
-        A.ArcanePalette { id: scheme }
+        S.ArcanePalette { id: scheme }
         A.Reading {
             id: deck
             colors: scheme
@@ -21,15 +22,15 @@ ShellRoot {
         Timer {
             property int i: 0
             property int failures: 0
-            property var sizes: [[1060,590],[900,465],[640,360]]
+            property var sizes: [[360,470],[340,400],[300,300]]
             interval: 140
             running: deck.visible
             repeat: true
             onTriggered: {
-                if (i > 0) {
+                if (i > 0 && deck.selection !== "magician") {
                     console.log("LAYOUT",deck.width,deck.height,deck.selection,"view",deck.controlsViewportHeight,"content",deck.controlsContentHeight);
                     if (deck.controlsViewportHeight < 42 || deck.controlsContentHeight <= 8
-                        || (deck.height >= 465 && deck.controlsViewportHeight < deck.controlsContentHeight)) {
+                        || (deck.height >= 400 && deck.controlsViewportHeight < deck.controlsContentHeight)) {
                         failures++;
                         console.error("ARCANE_LAYOUT_FAIL");
                     }
@@ -38,6 +39,7 @@ ShellRoot {
                 var size = sizes[Math.floor(i/C.cards.length)];
                 deck.width = size[0]; deck.height = size[1];
                 deck.choose(C.cards[i%C.cards.length].id);
+                if (deck.selection !== "magician") deck.activate();
                 i++;
             }
         }

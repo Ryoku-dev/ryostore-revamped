@@ -16,7 +16,7 @@ Button {
         font.family: root.colors.serif
         font.pixelSize: 12
         font.weight: root.marked ? Font.DemiBold : Font.Normal
-        color: root.marked || root.down ? root.colors.pale : root.colors.ink
+        color: root.marked || root.down ? root.colors.onAccent : root.colors.ink
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight

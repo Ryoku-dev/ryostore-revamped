@@ -5,6 +5,9 @@ Item {
     required property var card
     required property var colors
     property bool selected: false
+    property bool faceDown: false
+    readonly property string artId: faceDown ? "back" : card.id
+    readonly property url fallbackArt: Qt.resolvedUrl("art/" + artId + ".svg")
     property bool hovered: false
     property bool motion: true
     Rectangle {
@@ -25,7 +28,8 @@ Item {
         Image {
             anchors.fill: parent
             anchors.margins: 4
-            source: "art/" + root.card.id + ".svg"
+            source: root.faceDown ? root.fallbackArt : Qt.resolvedUrl("art/" + root.artId + ".webp")
+            onStatusChanged: if (status === Image.Error && source !== root.fallbackArt) source = root.fallbackArt
             fillMode: Image.PreserveAspectFit
             sourceSize.width: 330
             sourceSize.height: 540

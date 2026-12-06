@@ -1,197 +1,186 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Controls
-import Quickshell
-import shell.services as R
+import QtQuick.Layouts
 import "Cards.js" as C
 
 Paper {
     id: root
     required property string output
     property bool motion: true
-    property string selection: ""
-    property string drawnId: ""
-    property real flipScale: 1
     property bool active: true
     property bool preview: false
+    property int index: 0
+    property string mode: "deck"
+    readonly property string selection: C.cards[index].id
+    readonly property var chosen: C.cards[index]
+    readonly property real controlsViewportHeight: details.item ? details.item.height : 0
+    readonly property real controlsContentHeight: details.item ? details.item.contentHeight : 0
     signal closeRequested()
-    readonly property var chosen: C.cards.find(c => c.id === selection) || C.cards[0]
-    readonly property real cardWidth: Math.min(132, Math.max(30, (width-76)/8.5), Math.max(30, (height-375)/1.64))
-    readonly property real controlsViewportHeight: controls.height
-    readonly property real controlsContentHeight: controls.item ? controls.item.contentHeight : 0
-    readonly property real cardHeight: cardWidth*1.64
+    signal themeRequested()
+    signal grimoireRequested()
     function choose(id) {
-        if (selection === id) return;
-        selection = id;
-        turn.stop();
-        if (motion) turn.start();
-        else { drawnId = id; flipScale = 1; }
+        var i = C.cards.findIndex(c => c.id === id)
+        if (i >= 0) index = i
+        mode = "deck"
     }
-    onActiveChanged: if (!active) turn.stop()
-    SequentialAnimation {
-        id: turn
-        NumberAnimation { target: root; property: "flipScale"; to: 0; duration: 150; easing.type: Easing.InQuad }
-        ScriptAction { script: root.drawnId = root.selection }
-        NumberAnimation { target: root; property: "flipScale"; to: 1; duration: 220; easing.type: Easing.OutBack }
+    function cycle(delta) {
+        mode = "deck"
+        index = C.wrapIndex(index + delta, C.cards.length)
+        deckFocus.forceActiveFocus()
     }
-    MouseArea { anchors.fill: parent }
-    ColumnLayout {
+    function activate() {
+        if (chosen.id === "magician") { grimoireRequested(); return }
+        mode = "task"
+        deckFocus.forceActiveFocus()
+    }
+    function back() {
+        if (mode === "task") { mode = "deck"; deckFocus.forceActiveFocus() }
+        else closeRequested()
+    }
+    FocusScope {
+        id: deckFocus
         anchors.fill: parent
-        anchors.margins: 24
-        spacing: 7
-        RowLayout {
-            Layout.fillWidth: true
-            ColumnLayout {
-                spacing: 1
+        focus: true
+        Keys.onLeftPressed: if (root.mode === "deck") root.cycle(-1)
+        Keys.onRightPressed: if (root.mode === "deck") root.cycle(1)
+        Keys.onEscapePressed: root.back()
+        Keys.onReturnPressed: if (root.mode === "deck") root.activate()
+        Keys.onSpacePressed: if (root.mode === "deck") root.activate()
+        Component.onCompleted: forceActiveFocus()
+        MouseArea { anchors.fill: parent }
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 16
+            spacing: 8
+            RowLayout {
+                Layout.fillWidth: true
                 Text {
-                    text: "A R C A N E"
+                    text: root.mode === "task" ? "THE INSTRUMENT" : "THE DECK"
                     font.family: root.colors.serif
-                    font.pixelSize: 12
-                    color: root.colors.red
-                    font.bold: true
+                    font.pixelSize: 11
+                    font.letterSpacing: 2
+                    color: root.colors.muted
                 }
-                Text {
-                    text: "The Reading"
-                    font.family: root.colors.serif
-                    font.pixelSize: 30
-                    color: root.colors.ink
+                Item { Layout.fillWidth: true }
+                InkButton {
+                    colors: root.colors
+                    text: root.colors.night ? "☉" : "☾"
+                    Accessible.name: root.colors.night ? "Light mode" : "Dark mode"
+                    onClicked: root.themeRequested()
+                }
+                InkButton { colors: root.colors; text: "×"; Accessible.name: "Close"; onClicked: root.closeRequested() }
+            }
+            Rectangle { Layout.fillWidth: true; height: 1; color: root.colors.rule }
+            Item {
+                id: pile
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Layout.minimumHeight: 0
+                visible: root.mode === "deck"
+                readonly property real cardH: Math.max(24, Math.min(height-12, 280, (width-80)*1.58))
+                readonly property real cardW: cardH/1.59
+                WheelHandler {
+                    id: wheel
+                    target: null
+                    property real accumulated: 0
+                    onWheel: event => {
+                        accumulated += event.angleDelta.y || event.angleDelta.x
+                        if (Math.abs(accumulated) >= 120) {
+                            root.cycle(accumulated > 0 ? -1 : 1)
+                            accumulated = 0
+                        }
+                        event.accepted = true
+                    }
+                }
+                Repeater {
+                    model: C.cards
+                    delegate: Item {
+                        id: slot
+                        required property var modelData
+                        required property int index
+                        readonly property int offset: C.relativeIndex(index, root.index, C.cards.length)
+                        visible: Math.abs(offset) <= 2
+                        width: pile.cardW
+                        height: pile.cardH
+                        x: (pile.width-width)/2 + offset*Math.min(32,pile.width*0.075)
+                        y: (pile.height-height)/2 + Math.abs(offset)*3
+                        rotation: offset*8
+                        scale: offset === 0 ? 1 : 0.91-Math.abs(offset)*0.035
+                        opacity: offset === 0 ? 1 : Math.abs(offset) === 1 ? 0.85 : 0.55
+                        z: 10-Math.abs(offset)
+                        Behavior on x { enabled: root.motion; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                        Behavior on rotation { enabled: root.motion; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                        Behavior on scale { enabled: root.motion; NumberAnimation { duration: 250; easing.type: Easing.OutCubic } }
+                        Behavior on opacity { enabled: root.motion; NumberAnimation { duration: 180 } }
+                        TarotFace {
+                            anchors.fill: parent
+                            card: slot.modelData
+                            colors: root.colors
+                            selected: slot.offset === 0
+                            hovered: hover.hovered
+                            motion: root.motion
+                            faceDown: slot.offset !== 0
+                        }
+                        HoverHandler { id: hover }
+                        TapHandler { onTapped: slot.offset === 0 ? root.activate() : root.cycle(slot.offset) }
+                    }
                 }
             }
-            Item { Layout.fillWidth: true }
             Text {
-                text: "MAJOR ARCANA  ·  IX CARDS"
+                Layout.fillWidth: true
+                text: root.chosen.name
+                horizontalAlignment: Text.AlignHCenter
+                font.family: root.colors.serif
+                font.pixelSize: 21
+                color: root.colors.ink
+                elide: Text.ElideRight
+            }
+            Text {
+                Layout.fillWidth: true
+                text: root.chosen.number + "  ·  " + root.chosen.role.toUpperCase()
+                horizontalAlignment: Text.AlignHCenter
                 font.family: root.colors.serif
                 font.pixelSize: 11
                 color: root.colors.muted
-                visible: root.width > 600
             }
-            InkButton {
-                colors: root.colors
-                animate: root.motion
-                text: "Close"
-                onClicked: root.closeRequested()
-            }
-        }
-        Rectangle { Layout.fillWidth: true; height: 1; color: root.colors.rule }
-        Item {
-            id: fan
-            Layout.fillWidth: true
-            Layout.minimumHeight: root.cardHeight + 40
-            Layout.preferredHeight: root.cardHeight + 40
-            Layout.maximumHeight: root.cardHeight + 40
-            readonly property real step: Math.max(0, Math.min(root.cardWidth * 0.92, (width-root.cardWidth-28)/8))
-            Repeater {
-                model: C.cards
-                delegate: Item {
-                    id: slot
-                    required property var modelData
-                    required property int index
-                    readonly property real offset: index-4
-                    readonly property bool selected: root.selection === modelData.id
-                    width: root.cardWidth
-                    height: root.cardHeight
-                    x: (fan.width-width)/2 + offset*fan.step
-                    y: 14 + Math.abs(offset)*4 - (selected ? 8 : hover.hovered ? 5 : 0)
-                    rotation: selected || hover.hovered ? 0 : offset*3
-                    z: selected ? 20 : hover.hovered ? 19 : 9-Math.abs(offset)
-                    scale: selected ? 1.05 : hover.hovered ? 1.025 : 1
-                    Behavior on rotation { enabled: root.motion; NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
-                    Behavior on y { enabled: root.motion; NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
-                    Behavior on scale { enabled: root.motion; NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
-                    TarotFace {
-                        anchors.fill: parent
-                        colors: root.colors
-                        card: slot.modelData
-                        selected: slot.selected
-                        hovered: hover.hovered
-                        motion: root.motion
-                    }
-                    HoverHandler { id: hover }
-                    TapHandler { onTapped: root.choose(slot.modelData.id) }
-                    Accessible.role: Accessible.Button
-                    Accessible.name: modelData.name + ", " + modelData.role
-                    Accessible.onPressAction: root.choose(slot.modelData.id)
-                    activeFocusOnTab: true
-                    Keys.onReturnPressed: root.choose(slot.modelData.id)
-                    Keys.onSpacePressed: root.choose(slot.modelData.id)
-                }
-            }
-        }
-        Rectangle { Layout.fillWidth: true; height: 1; color: root.colors.rule }
-        RowLayout {
-            Layout.fillWidth: true
-            Layout.minimumHeight: 0
-            Layout.preferredHeight: 245
-            Layout.fillHeight: true
-            spacing: 18
-            Item {
-                id: drawn
-                Layout.preferredWidth: Math.min(110,root.width*0.17)
-                Layout.fillHeight: true
-                Layout.alignment: Qt.AlignVCenter
-                Image {
-                    anchors.fill: parent
-                    anchors.margins: 3
-                    source: "art/" + (root.drawnId || "back") + ".svg"
-                    fillMode: Image.PreserveAspectFit
-                    transform: Scale {
-                        origin.x: drawn.width/2
-                        xScale: root.flipScale
-                    }
-                }
-            }
-            Rectangle {
-                Layout.preferredWidth: 1
-                Layout.fillHeight: true
-                color: root.colors.rule
-            }
-            ColumnLayout {
+            Loader {
+                id: details
+                visible: active
+                active: root.active && root.mode === "task"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 7
-                Text {
+                Layout.minimumHeight: 0
+                sourceComponent: CardControls {
+                    colors: root.colors
+                    cardId: root.chosen.id
+                    output: root.output
+                    motion: root.motion
+                    preview: root.preview
+                    onCloseRequested: root.closeRequested()
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 6
+                InkButton { visible: root.mode === "deck"; colors: root.colors; text: "‹"; Accessible.name: "Previous card"; onClicked: root.cycle(-1) }
+                InkButton {
                     Layout.fillWidth: true
-                    elide: Text.ElideRight
-                    text: root.selection === "" ? "Draw a card" : root.chosen.name
-                    font.family: root.colors.serif
-                    font.pixelSize: 21
-                    color: root.colors.ink
+                    colors: root.colors
+                    marked: true
+                    text: root.mode === "task" ? "Return to deck" : root.chosen.id === "magician" ? "Open Grimoire" : "Draw card"
+                    onClicked: root.mode === "task" ? root.back() : root.activate()
                 }
-                Text {
-                    text: root.selection === "" ? "Choose an arcana above to uncover its instrument." : root.chosen.number + "  ·  " + root.chosen.role.toUpperCase()
-                    font.family: root.colors.serif
-                    color: root.colors.muted
-                    font.pixelSize: 11
-                    Layout.fillWidth: true
-                    wrapMode: Text.WordWrap
-                }
-                Rectangle {
-                    Layout.fillWidth: true
-                    height: 1
-                    color: root.colors.rule
-                    opacity: 0.6
-                }
-                Loader {
-                    id: controls
-                    Layout.fillWidth: true
-                    Layout.minimumHeight: 0
-                    Layout.preferredHeight: 170
-                    Layout.fillHeight: true
-                    active: root.active && root.selection !== ""
-                    sourceComponent: control
-                }
-                Component {
-                    id: control
-                    CardControls {
-                        colors: root.colors
-                        cardId: root.drawnId || root.chosen.id
-                        output: root.output
-                        motion: root.motion
-                        preview: root.preview
-                        onCloseRequested: root.closeRequested()
-                    }
-                }
+                InkButton { visible: root.mode === "deck"; colors: root.colors; text: "›"; Accessible.name: "Next card"; onClicked: root.cycle(1) }
+            }
+            Text {
+                Layout.fillWidth: true
+                visible: root.mode === "deck"
+                text: (root.index+1) + " / " + C.cards.length + "   ·   Scroll or use arrow keys"
+                horizontalAlignment: Text.AlignHCenter
+                font.family: root.colors.serif
+                font.pixelSize: 10
+                color: root.colors.muted
             }
         }
     }

@@ -28,7 +28,7 @@
         {
           "id": "darkPaper",
           "section": "appearance",
-          "label": "Night parchment",
+          "label": "Nocturne dark mode",
           "control": "toggle",
           "key": "darkPaper",
           "default": false

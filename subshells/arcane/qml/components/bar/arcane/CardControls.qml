@@ -67,7 +67,7 @@ Item {
             sourceComponent: ({
                 magician: magician, priestess: priestess, hermit: hermit,
                 wheel: wheel, temperance: temperance, star: star,
-                moon: moon, sun: sun, world: world
+                moon: moon, sun: sun, chariot: world
             })[root.cardId] || magician
             onLoaded: scroll.contentY = 0
         }
@@ -120,6 +120,7 @@ Item {
             Line { text: "Memory  ·  "+Math.round(R.Sysinfo.mem*100)+"%" }
             Meter { Layout.fillWidth: true; value: R.Sysinfo.mem; colors: root.colors }
             Line { text: R.Battery.present ? "Battery  ·  "+R.Battery.pct+"%" : "Mains powered" }
+            Seal { text: "Power menu"; onClicked: root.route("power") }
         }
     }
     Component {

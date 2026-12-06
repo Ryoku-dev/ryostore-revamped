@@ -14,6 +14,7 @@ test("all nine arcana have distinct IDs and matching artwork", () => {
     assert.equal(new Set(ctx.cards.map(c => c.id)).size, 9);
     for (const card of ctx.cards) {
         assert.ok(fs.existsSync(path.join(root, "art", card.id + ".svg")));
+        assert.ok(fs.existsSync(path.join(root, "art", card.id + ".webp")));
         assert.ok(card.name && card.role && card.number);
     }
 });
@@ -31,4 +32,12 @@ test("workspaces respect monitor ownership and exclude special workspaces", () =
     assert.equal(ctx.workspaces(rows,"DP-2")[0].id,2);
     assert.equal(ctx.workspaces([{id:1},{id:2,special:true}],"DP-1").length,1);
     assert.equal(ctx.key({id:0,name:"zero"}),0);
+});
+
+
+test("deck navigation wraps in either direction", () => {
+    assert.equal(ctx.wrapIndex(-1,9),8);
+    assert.equal(ctx.wrapIndex(9,9),0);
+    assert.equal(ctx.relativeIndex(8,0,9),-1);
+    assert.equal(ctx.relativeIndex(0,8,9),1);
 });

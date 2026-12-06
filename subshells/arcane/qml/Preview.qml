@@ -1,16 +1,16 @@
 import QtQuick
 import Quickshell
 import "components/bar/arcane" as A
-import "components/bar/arcane/Cards.js" as C
+import "shared" as S
 
 ShellRoot {
     FloatingWindow {
         id: win
-        title: "Arcane · The Reading"
+        title: "Arcane · Nocturne"
         implicitWidth: 1160
         implicitHeight: 780
         color: "#302e26"
-        A.ArcanePalette { id: scheme }
+        S.ArcanePalette { id: scheme; night: true }
         Item {
             id: canvas
             anchors.centerIn: parent
@@ -34,20 +34,30 @@ ShellRoot {
                 x: 5; y: 5; width: parent.width-10; height: 48
                 colors: scheme
                 output: Quickshell.screens.length ? Quickshell.screens[0].name : ""
-                opened: deck.visible
+                opened: deck.visible || grimoire.visible
                 preview: true
                 showMedia: false
                 showWeather: false
-                onDraw: card => { deck.visible = true; if (card !== "") deck.choose(card) }
+                onDraw: card => { grimoire.visible = false; deck.visible = !deck.visible || card !== ""; if (card !== "") { deck.choose(card); deck.activate() }; if (deck.visible) deck.forceActiveFocus() }
             }
             A.Reading {
                 id: deck
-                x: (parent.width-width)/2; y: 68; width: Math.min(parent.width-32,1060); height: Math.max(0,Math.min(590,parent.height-y-16))
+                x: 12; y: 68; width: Math.min(parent.width-24,360); height: Math.max(0,Math.min(470,parent.height-y-16))
                 colors: scheme
                 output: bar.output
                 preview: true
                 active: visible
                 onCloseRequested: visible = false
+                onThemeRequested: scheme.night = !scheme.night
+                onGrimoireRequested: { visible = false; grimoire.visible = true; grimoire.focusSearch() }
+            }
+            S.GrimoireController {
+                id: grimoire
+                x: 12; y: 68; width: Math.min(parent.width-24,620); height: Math.min(530,parent.height-y-16)
+                visible: false
+                preview: true
+                night: scheme.night
+                onCloseRequested: { visible = false; deck.visible = true }
             }
             Timer {
                 interval: 1400; running: true
