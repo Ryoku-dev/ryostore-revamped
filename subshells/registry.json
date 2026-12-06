@@ -1450,6 +1450,106 @@
       }
     },
     {
+      "accent": "#0067c0",
+      "author": "aethctl",
+      "description": "A Windows 11-inspired bottom taskbar and application launcher using genuine Linux applications and Ryoku services.",
+      "downloadPauseReason": "Preview listing pending certified resource measurements and independent machine review.",
+      "downloadPaused": true,
+      "id": "glasspane",
+      "manifest": "manifest.json",
+      "manifestSha256": "fb6147ba0d481fc421b78403faf7b2ad39fdb5fced6b6cbd112733ad3b3ef3c5",
+      "metadata": {
+        "componentsOnly": true,
+        "standaloneBar": true
+      },
+      "name": "Glasspane",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 243294,
+          "files": 89,
+          "name": "Glasspane"
+        },
+        "desktop": {
+          "bytes": 392723,
+          "files": 113,
+          "name": "Glasspane"
+        },
+        "desktopWidgets/glasspane-widgets": {
+          "bytes": 124543,
+          "files": 76,
+          "name": "Glasspane Widgets"
+        },
+        "launcher/glasspane-start": {
+          "bytes": 185653,
+          "files": 81,
+          "name": "Glasspane Start"
+        },
+        "notification/glasspane-toast": {
+          "bytes": 110263,
+          "files": 70,
+          "name": "Glasspane notifications"
+        },
+        "settings/glasspane-settings": {
+          "bytes": 106924,
+          "files": 65,
+          "name": "Glasspane"
+        }
+      },
+      "path": "subshells/glasspane",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "glasspane-widgets"
+        ],
+        "launcher": [
+          "glasspane-start"
+        ],
+        "notification": [
+          "glasspane-toast"
+        ],
+        "settings": [
+          "glasspane-settings"
+        ]
+      },
+      "screenshots": [],
+      "summary": "A familiar taskbar and Start menu for newcomers to Ryoku.",
+      "surface": "#edf3fa",
+      "tags": [
+        "bar",
+        "launcher",
+        "familiar",
+        "windows-inspired"
+      ],
+      "upstream": "",
+      "version": "0.5.0",
+      "widgets": {
+        "glasspane-widgets": [
+          {
+            "icon": "cloud",
+            "id": "weather",
+            "label": "Glasspane Weather"
+          },
+          {
+            "icon": "music_note",
+            "id": "media",
+            "label": "Glasspane Media"
+          },
+          {
+            "icon": "tune",
+            "id": "quick",
+            "label": "Glasspane Quick Actions"
+          },
+          {
+            "icon": "memory",
+            "id": "system",
+            "label": "Glasspane System"
+          }
+        ]
+      }
+    },
+    {
       "accent": "#9db4fd",
       "author": "Rickky (0-ss), aethctl, Ryoku Team",
       "description": "Based on MacShell by Rickky (0-ss). Menu bar, Control Center, Dock, Spotlight, clipboard, window switcher, wallpaper picker, volume popup, lock screen and desktop widgets, each selectable on its own.",
