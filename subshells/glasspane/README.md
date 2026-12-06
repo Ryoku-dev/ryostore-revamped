@@ -3,7 +3,7 @@
 A familiar Windows 11-inspired taskbar and Start menu for Ryoku Hyperion.
 Glasspane is a subshell, not a desktop environment or window manager.
 
-Development version 0.3.1 is unlisted. The bar and launcher use native Ryoku
+Development version 0.4.1 is unlisted. The bar and launcher use native Ryoku
 application, window, workspace, tray, notification, audio and power services.
 Pins and recent applications are stored in Glasspane's own settings file.
 No proprietary Microsoft assets are included.
@@ -56,3 +56,20 @@ Native control regression: run qmltestrunner against tests/tst_slider.qml
 with the Qt Quick Controls import path from the installed runtime and
 QT_QPA_PLATFORM=offscreen. It exercises click, drag and keyboard changes
 at all three settings ranges.
+
+
+## Taskbar
+
+Uniform 44 × 40 application slots at the default 48px bar height, a 188px
+Search field, neutral nearly opaque material and a centred group independent
+of the side clusters. Right-click the blank taskbar for Taskbar settings.
+Drag pinned applications horizontally to reorder them. Right-click a hidden
+tray icon to show it on the taskbar (up to six visible), or right-click a
+visible icon to return it to the overflow. Task View uses native workspace
+IDs and window snapshots where the compositor supplies frames; an application
+icon is shown otherwise. No simulated desktop minimisation or global window
+manager changes.
+
+System icons adapted from Microsoft Fluent UI System Icons, MIT licensed.
+The bundled qml/shared/icons/FLUENT-LICENSE.txt and FLUENT-SOURCES.txt retain
+the licence and exact upstream revision. The Start mark is drawn in QML.

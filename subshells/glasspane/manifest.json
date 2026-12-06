@@ -14,15 +14,15 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "0bd936628758b118f15a6e4deefc5027567b7d64b9ece8bfb5522781d6e4372b",
-      "size": 2885,
+      "sha256": "9f7680b0320e0cdf1b0106d92284860d9acdf694c7fe5012fb9af42e244b1259",
+      "size": 3747,
       "source": "README.md"
     },
     {
       "destination": "data/KEYBINDINGS.md",
       "install": true,
       "mode": "0644",
-      "sha256": "5a0db8e7ec95ff0f071117292ed90c5bc530d8b982828e9a36df2c50bd951d03",
+      "sha256": "a1750bb7f7e2b1eaab550d28a229bd3ba5d03bee80001c688985a1e6dc5d94a1",
       "size": 1257,
       "source": "data/KEYBINDINGS.md"
     },
@@ -30,7 +30,7 @@
       "destination": "data/keybindings.json",
       "install": true,
       "mode": "0644",
-      "sha256": "e41a06f40d4b7a4cf7df8f7d536245fe1a8f7772722254c73c9c2adad615543e",
+      "sha256": "eb402dc98d31c8e691a94995d74a1ea75080155de5a27353ec2dcbad45ea83ad",
       "size": 2167,
       "source": "data/keybindings.json"
     },
@@ -46,7 +46,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "b0daa200efeb031874ab2049573d9fae6650f6fde8215362b267cd13de66a007",
+      "sha256": "806908bdd882ffbc987c70c077f82f7731190c1b362662c0f16c4b0b00fa8fc6",
       "size": 757,
       "source": "item.toml"
     },
@@ -62,8 +62,8 @@
       "destination": "qml/components/bar/glasspane/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "88a6a30ae6878a6f890deee8e9da95c12bcd24b4a86aba84c252014eb43611d2",
-      "size": 24174,
+      "sha256": "1890b39f984bc9b49224a6604246e96eb91f1128b597322c658944111f198f9a",
+      "size": 33021,
       "source": "qml/components/bar/glasspane/Main.qml"
     },
     {
@@ -126,8 +126,8 @@
       "destination": "qml/shared/BarMaterial.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a922d1d84bc7da5ae229f4416e2202dcae58e11c0edc06365afe0a884c75f6bc",
-      "size": 202,
+      "sha256": "ea73e45eb32db2a089cc3cfa6b537f6f7494976788212c84a7e2d67cd28f3a1a",
+      "size": 452,
       "source": "qml/shared/BarMaterial.qml"
     },
     {
@@ -195,11 +195,19 @@
       "source": "qml/shared/Palette.qml"
     },
     {
+      "destination": "qml/shared/PinDragHandler.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b052a95997e2763683bb9b6489bf612a28ae0da062d97f20485f19cf26f72632",
+      "size": 597,
+      "source": "qml/shared/PinDragHandler.qml"
+    },
+    {
       "destination": "qml/shared/Preferences.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "67493fce8a7a1c8d42774b1512b5a96c5e864cadf7686d6e756cd36fd88a3d68",
-      "size": 4441,
+      "sha256": "f789e5ac6a66ca46893908ffb81873487f3a3bdcca93e6c8bc9da65f628127a4",
+      "size": 4788,
       "source": "qml/shared/Preferences.qml"
     },
     {
@@ -238,8 +246,8 @@
       "destination": "qml/shared/StartMark.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a3d3168e6d004349405827b544f190993866931b76a2c28030bbd139adeb45f2",
-      "size": 549,
+      "sha256": "493b88c2b0b22ac587f2ae2601d4fb1fd0b7802a8a5afc8b2611005045d43bcf",
+      "size": 629,
       "source": "qml/shared/StartMark.qml"
     },
     {
@@ -259,6 +267,30 @@
       "source": "qml/shared/SystemIcon.qml"
     },
     {
+      "destination": "qml/shared/TaskButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "5a0c0d9bdbb4fa4328dbd736c0933a70a622982cb33e416fad9352a2bcc77ff5",
+      "size": 1236,
+      "source": "qml/shared/TaskButton.qml"
+    },
+    {
+      "destination": "qml/shared/TaskView.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "37acf248c02fa462149b828399c151c6f4564ecf41f05ff464c2d1169b56567c",
+      "size": 4203,
+      "source": "qml/shared/TaskView.qml"
+    },
+    {
+      "destination": "qml/shared/TaskbarModel.js",
+      "install": true,
+      "mode": "0644",
+      "sha256": "066ded776d772c7885c55842c2e126f0e3fcc4e9fb460f3a5115735befd9cb5c",
+      "size": 1092,
+      "source": "qml/shared/TaskbarModel.js"
+    },
+    {
       "destination": "qml/shared/Tile.qml",
       "install": true,
       "mode": "0644",
@@ -270,9 +302,25 @@
       "destination": "qml/shared/TrayPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "55ab4b48cefb74be49c18321a98874e6d6e8f3fda83427b29193b1ccd3c48c8b",
-      "size": 3659,
+      "sha256": "a4b701c2a8fb3fed68fe35f07603c21161f283c705c71cc292d2ff2e16ad025d",
+      "size": 4888,
       "source": "qml/shared/TrayPanel.qml"
+    },
+    {
+      "destination": "qml/shared/icons/FLUENT-LICENSE.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "69bc45dc42b9acb96a69823adbc6ae538374e3c0bde169b855b32c48eaaef52f",
+      "size": 1078,
+      "source": "qml/shared/icons/FLUENT-LICENSE.txt"
+    },
+    {
+      "destination": "qml/shared/icons/FLUENT-SOURCES.txt",
+      "install": true,
+      "mode": "0644",
+      "sha256": "df2d227b52371aa914a339efa57209e240459b188654aa0f702d5c3274c1ddd2",
+      "size": 1911,
+      "source": "qml/shared/icons/FLUENT-SOURCES.txt"
     },
     {
       "destination": "qml/shared/icons/application.svg",
@@ -286,80 +334,80 @@
       "destination": "qml/shared/icons/battery-0-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "508ee6b3fc4e354f5fc468d302c48865beda620b405fc72c9f4f595b08591c08",
-      "size": 237,
+      "sha256": "96196eebc254c0470478ed71ac27d6f3c425641e8b0b9caa0209ebde6454b4fb",
+      "size": 444,
       "source": "qml/shared/icons/battery-0-dark.svg"
     },
     {
       "destination": "qml/shared/icons/battery-0.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "9cd4a97f584f78c3ce4cb51b60331c9c6ece1ad36a42a6ed33a75e8abebbac6d",
-      "size": 237,
+      "sha256": "4f709fe98f9fbe6054d242168418da86029bd5804ac938df159a29f7e7102eeb",
+      "size": 444,
       "source": "qml/shared/icons/battery-0.svg"
     },
     {
       "destination": "qml/shared/icons/battery-1-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "59f679b7c503deadb777723871eba1f88001175408cdf60e04174dd819fa0cd6",
-      "size": 322,
+      "sha256": "9fa816643fcea22d67a7dfbe5199116edcbe610bcef32274ffd5d3e8914b5c88",
+      "size": 558,
       "source": "qml/shared/icons/battery-1-dark.svg"
     },
     {
       "destination": "qml/shared/icons/battery-1.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "597e9f1d34abfe6a40892c2aafa57bddcdc00b5678526b40e48500fa719e4603",
-      "size": 322,
+      "sha256": "39594c43f7b496303c03878662de665c98435e85e762fe1ae997750f7fde3269",
+      "size": 558,
       "source": "qml/shared/icons/battery-1.svg"
     },
     {
       "destination": "qml/shared/icons/battery-2-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "958593b65e2899d861d1df872575695e37268fb4f4eed3f72bb7aac047cd6762",
-      "size": 322,
+      "sha256": "d7ce9961de6e38b0404d2ec5120bdfe0936f1a0825a2112ae85a3f508e7fbc33",
+      "size": 570,
       "source": "qml/shared/icons/battery-2-dark.svg"
     },
     {
       "destination": "qml/shared/icons/battery-2.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "446a1fe523b7bd63c02a68309340c0361467a14cb0231cd132904a6c4384b46c",
-      "size": 322,
+      "sha256": "ca99b1ec4aa5278265a553724a7ffb677d942711e763862f30e7baed7fbc8c1f",
+      "size": 570,
       "source": "qml/shared/icons/battery-2.svg"
     },
     {
       "destination": "qml/shared/icons/battery-3-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "9d5fd93ebe6e0082dc62cf827bb99819d4bd713cfd857448f1dd61d72e3e2993",
-      "size": 337,
+      "sha256": "677c5f547ddabe8ddc3959e983e92d105493c5ce924d89abc7ab95149b5fe257",
+      "size": 564,
       "source": "qml/shared/icons/battery-3-dark.svg"
     },
     {
       "destination": "qml/shared/icons/battery-3.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "8c7e8546034c8859e75520f93f136da48e90cccda88148e9ee1b519df45a8d52",
-      "size": 337,
+      "sha256": "91c3437516df8d622b915d3659f6c99f49d2140471661cb8afc339586c6f838b",
+      "size": 564,
       "source": "qml/shared/icons/battery-3.svg"
     },
     {
       "destination": "qml/shared/icons/battery-4-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "3b7c899ba29cd3ac6b10209bf124d918deee458d77b30f74cc8beeddbf79cbc3",
-      "size": 322,
+      "sha256": "90f0acfaa3d81c9554193744a84e79d61ef2dc9b8333296cc1314e4c09b8b532",
+      "size": 463,
       "source": "qml/shared/icons/battery-4-dark.svg"
     },
     {
       "destination": "qml/shared/icons/battery-4.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "be57b5bb9e6424681b86ac70b4785aef4c92d354acbef5d1cfece4583791a5d1",
-      "size": 322,
+      "sha256": "5b1c04101be0cc010f0a7eb187dfb985a5d50d6193daf59f8f29590daadd7dbe",
+      "size": 463,
       "source": "qml/shared/icons/battery-4.svg"
     },
     {
@@ -382,240 +430,320 @@
       "destination": "qml/shared/icons/bell-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "564c6716acf2ecdaade4fa0c7bae5068959543194d62798650be5354f1d85cd6",
-      "size": 279,
+      "sha256": "84683728c98d46ef9135af4fe820e77e5ba90073e2234d1db81c592c87767b6e",
+      "size": 749,
       "source": "qml/shared/icons/bell-dark.svg"
     },
     {
       "destination": "qml/shared/icons/bell.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "eebe684ec574d98aa821343e773827ec0c5972af134b8905a30ecfb6828d6de9",
-      "size": 279,
+      "sha256": "0c1526a4c7c675a7afcab55f18094e839b0705e6cf9c48fb336e34e7133bf086",
+      "size": 749,
       "source": "qml/shared/icons/bell.svg"
     },
     {
       "destination": "qml/shared/icons/charging-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "1763538dfa7378afdbb2c258b80a1b5c9664f105eac3700592b8e067c1e2e830",
-      "size": 300,
+      "sha256": "e47ddd251a87754a23abad407fa77b211b7821f95149fa8e0b35e27ae14b574b",
+      "size": 795,
       "source": "qml/shared/icons/charging-dark.svg"
     },
     {
       "destination": "qml/shared/icons/charging.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "7f60cb46bf5e38612a889a3040cf16366b565ef6dfbafae2b648c9a554fd0aa5",
-      "size": 300,
+      "sha256": "c83f2ec9e843c99390fd380f914853cdf77cb5c46a837603958ef46c12f9ce31",
+      "size": 795,
       "source": "qml/shared/icons/charging.svg"
     },
     {
       "destination": "qml/shared/icons/chevron-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "c99c99d49ee0396979af172f89293dd6199fc5a7ad2c14a911bfd002ec7c10c6",
-      "size": 237,
+      "sha256": "fe57f039e7a19d023552792e542b159b07037c589380e2f3287befed070877d3",
+      "size": 446,
       "source": "qml/shared/icons/chevron-dark.svg"
     },
     {
       "destination": "qml/shared/icons/chevron.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "d4ad1e92fb92773d65652b5972b2fcb83b9e0a63db5370a0784c1ad7f4fdf396",
-      "size": 237,
+      "sha256": "7e3e5be96aee7c92e827b5de14f49a4c6015415178e774ab58b4c65c649be1e4",
+      "size": 446,
       "source": "qml/shared/icons/chevron.svg"
+    },
+    {
+      "destination": "qml/shared/icons/close-dark.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6803a2c17da8c0351861d5548193a0d27f41f5d7c778a988518aaafb6923f086",
+      "size": 718,
+      "source": "qml/shared/icons/close-dark.svg"
+    },
+    {
+      "destination": "qml/shared/icons/close.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3130c4b2134c64eef78e3de608774d0835e2430bdcf2ecad70ed43040af873b7",
+      "size": 718,
+      "source": "qml/shared/icons/close.svg"
     },
     {
       "destination": "qml/shared/icons/ethernet-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "2cd37bef2c289c6cedf6490fda206ed35d3375325ba34c65488700c618ddcf12",
-      "size": 266,
+      "sha256": "69896a2751e474466afe504e4c4d5a95f0907cb53c855bf5cbee581b46617c06",
+      "size": 728,
       "source": "qml/shared/icons/ethernet-dark.svg"
     },
     {
       "destination": "qml/shared/icons/ethernet.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "7aebf80b04670fd79b905cef4bac1c4adc2c7b0656ff1431766257a65654dd6b",
-      "size": 266,
+      "sha256": "6b67d291d02b9fca7a65b876a42558398f5488d5fbbfd7fcd71d8c86dbf6f540",
+      "size": 728,
       "source": "qml/shared/icons/ethernet.svg"
     },
     {
       "destination": "qml/shared/icons/keyboard-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "4d2f491c49b4212efca571f07c762d7a496e2dbb850eb266c51a7aa8f6c1ab0f",
-      "size": 335,
+      "sha256": "a483655e06f717b2d6bb2e43c5e372575af2d2e5f191dc2e29f244407fed4b1c",
+      "size": 1470,
       "source": "qml/shared/icons/keyboard-dark.svg"
     },
     {
       "destination": "qml/shared/icons/keyboard.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "f73a74b4c0f62deea1fde0f4d61a56f4c671ee4b8423481c997ba97f419ec3c7",
-      "size": 335,
+      "sha256": "c6880cf0f3a302cc77c8414166612971344e8ae6bb4b4085e2e8c633110c294e",
+      "size": 1470,
       "source": "qml/shared/icons/keyboard.svg"
     },
     {
       "destination": "qml/shared/icons/muted-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "90867133ccafb5d352eac423c88f28a2c37d2cffae0ca9329c5b1bb2ffb0f69f",
-      "size": 252,
+      "sha256": "a59ae5fa84433425e20e8f1c9aabf63e8a13539d962cd4f000ba931aaae3b5ca",
+      "size": 1234,
       "source": "qml/shared/icons/muted-dark.svg"
     },
     {
       "destination": "qml/shared/icons/muted.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "ebfc7785f6abf61e29b68a677c401f8dc9bd5b0fdff79da0c4876bebd722151d",
-      "size": 252,
+      "sha256": "243cf7f828c1b667bce2cd74188428003204827fb2428b4a2283d9ea9e9594d4",
+      "size": 1234,
       "source": "qml/shared/icons/muted.svg"
     },
     {
       "destination": "qml/shared/icons/offline-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "35e7b2f6ac0070f22965ef2a7f30a968bded0a2b48a70837e314f578ec2ab0ed",
-      "size": 285,
+      "sha256": "4a5dbf98a2280d771a11a3ab64f78e943abf6e8c124acc7b29103324f00641c8",
+      "size": 1704,
       "source": "qml/shared/icons/offline-dark.svg"
     },
     {
       "destination": "qml/shared/icons/offline.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "53ddc3b122601f4df795c9506d723ee93615173cac2a31de22d45fded8bc694b",
-      "size": 285,
+      "sha256": "5371208a99cdf0eb4e69b59163d8f9f4c29143b2d3df55a7cc508f73d56a2241",
+      "size": 1704,
       "source": "qml/shared/icons/offline.svg"
+    },
+    {
+      "destination": "qml/shared/icons/pin-dark.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "38f596a9180a4cae4010703e54b8fe851448b00026cb509a3b73517f10d38736",
+      "size": 904,
+      "source": "qml/shared/icons/pin-dark.svg"
+    },
+    {
+      "destination": "qml/shared/icons/pin.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "e11a6a498437ccaf0c63c42b246da0d54ff4cdaab6e0d5677146edb706401f82",
+      "size": 904,
+      "source": "qml/shared/icons/pin.svg"
     },
     {
       "destination": "qml/shared/icons/power-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "f7aa06faf3a089ab5050c6ec26aa8cbd59e52fc1f57cd868999f4307d467fea8",
-      "size": 210,
+      "sha256": "afe6c3d53240d2035e511cc3ac61631bfbcac5c8b277766b1ec966b2163f5cd9",
+      "size": 1215,
       "source": "qml/shared/icons/power-dark.svg"
     },
     {
       "destination": "qml/shared/icons/power.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "095f472adbfc1e67a8efb449ec39fec50962cfcf95c625df6974ece019990a43",
-      "size": 210,
+      "sha256": "af0bb18d56d33d97be4af8f19fa16d1cdc8747770624f743025ca84c171cfe06",
+      "size": 1215,
       "source": "qml/shared/icons/power.svg"
     },
     {
       "destination": "qml/shared/icons/search-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "0e7fbf9c0a6583916807690ae2e786977c0620a79c64900a7be710b4f25b2b6f",
-      "size": 263,
+      "sha256": "06e53f2e4373fddd431fa72ef1d524eceed2e934bcdaee320b264a473c1cb0d8",
+      "size": 552,
       "source": "qml/shared/icons/search-dark.svg"
     },
     {
       "destination": "qml/shared/icons/search.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "59ebd62bc852ac7a5735a2cd91a8e5c1cc4457bafc34bc410cfab51b98c38cc0",
-      "size": 263,
+      "sha256": "eed725f990dde9423a746c76d96f09bd45874d820c387b573d97cb7ab6b342f0",
+      "size": 552,
       "source": "qml/shared/icons/search.svg"
     },
     {
       "destination": "qml/shared/icons/settings-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "5b37c0b650360fd4c88f596586cb5980408cfdfdbd3634873953bb3f6a86b45f",
-      "size": 791,
+      "sha256": "da30b6b32fb8b76998b690f73f39c42f03c78fafa194f84e44ac63c074f89c40",
+      "size": 3286,
       "source": "qml/shared/icons/settings-dark.svg"
     },
     {
       "destination": "qml/shared/icons/settings.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "c57422d4cc6569e6399093f94c67e763d48bafc10c82be603d68cbf0a5d4c2c3",
-      "size": 791,
+      "sha256": "bb9fe9209892721c2e867b548470161a7d035810d2e373820a18b4374641c6e7",
+      "size": 3286,
       "source": "qml/shared/icons/settings.svg"
+    },
+    {
+      "destination": "qml/shared/icons/taskview-dark.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "142ee84260810d431b2cf2f31e6bc2da67d4deea201448410dc00a8efa2f55f1",
+      "size": 573,
+      "source": "qml/shared/icons/taskview-dark.svg"
+    },
+    {
+      "destination": "qml/shared/icons/taskview.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "750cf7552901c5313916a3f9a725b5d47081a92298636334c30e7149546ea8a2",
+      "size": 573,
+      "source": "qml/shared/icons/taskview.svg"
     },
     {
       "destination": "qml/shared/icons/volume-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "467568908cfddcab7863edbc4df142c949ee4727d21f6bde7e086da14a718a4f",
-      "size": 275,
+      "sha256": "3b6f2a197ee7c59aa0b8328094d60e7a9a69d6261f09bfdfc0d881dd373b4c73",
+      "size": 2999,
       "source": "qml/shared/icons/volume-dark.svg"
+    },
+    {
+      "destination": "qml/shared/icons/volume-low-dark.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "d58e899d0ead7c2452ff838c0cba9d36e7c3fe5b69e66ec994f270818a910307",
+      "size": 1906,
+      "source": "qml/shared/icons/volume-low-dark.svg"
+    },
+    {
+      "destination": "qml/shared/icons/volume-low.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "215168ac96f7c8b28bf3a5becf6df79b1ad9e47fa7208a695cd9a1a6b1c3b916",
+      "size": 1906,
+      "source": "qml/shared/icons/volume-low.svg"
+    },
+    {
+      "destination": "qml/shared/icons/volume-zero-dark.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "654959ee796a244372738450e46977d19dc7d21af0acdd8dcd65789e5e945ed4",
+      "size": 715,
+      "source": "qml/shared/icons/volume-zero-dark.svg"
+    },
+    {
+      "destination": "qml/shared/icons/volume-zero.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "808a6cad354ee4eeada2f93fc827ec8a743d7e562a11c4afaf5b5ae60d851efb",
+      "size": 715,
+      "source": "qml/shared/icons/volume-zero.svg"
     },
     {
       "destination": "qml/shared/icons/volume.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "c0edafcf6bfd67c0f4116e945483f447fe82f03cd2d4778703fc0bcaf319f740",
-      "size": 275,
+      "sha256": "788f1f7507902dcae6a3f62334044bb2c71c85843d957784c31a499798b7b2d1",
+      "size": 2999,
       "source": "qml/shared/icons/volume.svg"
     },
     {
       "destination": "qml/shared/icons/wifi-0-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "4f2feeaf862d0b01af4f660e2c36e6b8d44497ddb22b600128043df6df94b877",
-      "size": 412,
+      "sha256": "7b4e4e3fac4ecdc1278944133e4d8a3e73924903f1a2f95cfb6dccc760cdd8b1",
+      "size": 1812,
       "source": "qml/shared/icons/wifi-0-dark.svg"
     },
     {
       "destination": "qml/shared/icons/wifi-0.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "1159410f1da79a482c810123cac67a220778311b9b42445ea4efee1db239aee5",
-      "size": 412,
+      "sha256": "9dd8c5a3e775d998cb07b06203252dabf8eb9e4701fbf5f7d07ba5894d7e1e0e",
+      "size": 1812,
       "source": "qml/shared/icons/wifi-0.svg"
     },
     {
       "destination": "qml/shared/icons/wifi-1-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "392775d9cbef61724f1b2a7df804cb53c42fc3c75f90acf6bba2a8371bcd3e23",
-      "size": 409,
+      "sha256": "ba2fdc9ad42741c99d227856695222116c574710bc885d90d7694c8cd717075e",
+      "size": 1313,
       "source": "qml/shared/icons/wifi-1-dark.svg"
     },
     {
       "destination": "qml/shared/icons/wifi-1.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "d6d455c38f986d66eedadf40b9a68a2ab69875aa43f8bf269885f66958aa4e12",
-      "size": 409,
+      "sha256": "52132805f44922dcf080e6df5accea2bbd2f63934f66752d7f48b771cef1664f",
+      "size": 1313,
       "source": "qml/shared/icons/wifi-1.svg"
     },
     {
       "destination": "qml/shared/icons/wifi-2-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "99c2e1e4ab89254b25c9de1c5fb8ebed526d733cec41be6c33418f4061ce1753",
-      "size": 406,
+      "sha256": "75cbf02dc8bb04bdddab8e9e004f1293d91ba8d1a4c641719815b50e14120d50",
+      "size": 828,
       "source": "qml/shared/icons/wifi-2-dark.svg"
     },
     {
       "destination": "qml/shared/icons/wifi-2.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "f7364e993d43fb5e8faec710c1b52b29348ce1cd7575c79489ff86e0ac1764aa",
-      "size": 406,
+      "sha256": "c459d61830a23abfc0ba5199e6ae7abebd9483b0c48a8e66191717c1f80bfc0f",
+      "size": 828,
       "source": "qml/shared/icons/wifi-2.svg"
     },
     {
       "destination": "qml/shared/icons/wifi-3-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "86db29b4dbfd5537609176ee04ed0144b4816166f6910976b0b0a9a3aa2d2d2c",
-      "size": 403,
+      "sha256": "ccc936347281b5275ffb2dda72e2e440cb27bae1401804c4274e6a04aa2f1a3e",
+      "size": 340,
       "source": "qml/shared/icons/wifi-3-dark.svg"
     },
     {
       "destination": "qml/shared/icons/wifi-3.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "24980295a7105251c148a26588a4173974dbb76683367e22205a4aeb25501d5d",
-      "size": 403,
+      "sha256": "18f1a1d51f874d43a5dd4469c7aa86ab6125035672b98363bea2413927e23d8f",
+      "size": 340,
       "source": "qml/shared/icons/wifi-3.svg"
     },
     {
@@ -635,27 +763,43 @@
       "source": "qml/shared/icons/wifi.svg"
     },
     {
+      "destination": "qml/shared/icons/window-dark.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "c1ecd645c7ea90530fb09633942d6d0f0c59986b5849cb92a7c4fadfbe67d1f1",
+      "size": 418,
+      "source": "qml/shared/icons/window-dark.svg"
+    },
+    {
+      "destination": "qml/shared/icons/window.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b73a7d651fa533368366fb928dfdf8bad0736641ddda84758f8c1878f57072ec",
+      "size": 418,
+      "source": "qml/shared/icons/window.svg"
+    },
+    {
       "destination": "qml/shared/icons/workspaces-dark.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "40021445e3a4aeee513d73473ee17acf2001135fa57aba47fe22ae9bb21c99cb",
-      "size": 283,
+      "sha256": "71569c2ab8674b952eb2023368cbcfc7e01985f8ff4e57a5d607d7eb192b8ece",
+      "size": 662,
       "source": "qml/shared/icons/workspaces-dark.svg"
     },
     {
       "destination": "qml/shared/icons/workspaces.svg",
       "install": true,
       "mode": "0644",
-      "sha256": "7eab3e98392f4d4d491ad24c73057af65485c8a6d66d52e86998868b3e431e78",
-      "size": 283,
+      "sha256": "61f1f73bd9c8c79fb27e521e7bb228a85e6223fdf918077c1b38ce7ac4ab7fb5",
+      "size": 662,
       "source": "qml/shared/icons/workspaces.svg"
     },
     {
       "destination": "tests/HANDOFF.md",
       "install": true,
       "mode": "0644",
-      "sha256": "40dc54a5dbf5e3ce2938dbf092561fbb544afd2f5be2131d263af11e59f800ad",
-      "size": 4255,
+      "sha256": "74bcb010308085da27a163673d2e84efe891ab189772ac01fa083921aa596c73",
+      "size": 5600,
       "source": "tests/HANDOFF.md"
     },
     {
@@ -675,18 +819,34 @@
       "source": "tests/learn.test.mjs"
     },
     {
+      "destination": "tests/taskbar.test.mjs",
+      "install": true,
+      "mode": "0644",
+      "sha256": "acd4d96de9147189ca73facb284800eb1d81995483398a7e53b6be5f127e04fd",
+      "size": 1383,
+      "source": "tests/taskbar.test.mjs"
+    },
+    {
       "destination": "tests/tst_slider.qml",
       "install": true,
       "mode": "0644",
       "sha256": "fab0afb2f5f004c9bcc2bce5b9969d28f052ce1e425656efdd69df2f59d0f724",
       "size": 1543,
       "source": "tests/tst_slider.qml"
+    },
+    {
+      "destination": "tests/tst_taskbar.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1ed94d93f454dc529f4f7e322ef3fc068044d5ba22bfcfbae2d6609eac00a3f4",
+      "size": 1176,
+      "source": "tests/tst_taskbar.qml"
     }
   ],
   "id": "glasspane",
   "parts": {
     "bar": {
-      "bytes": 176385,
+      "bytes": 240157,
       "files": [
         "qml/components/bar/glasspane/Main.qml",
         "qml/shared/AppModel.js",
@@ -699,6 +859,7 @@
         "qml/shared/LearningPage.qml",
         "qml/shared/PackagePage.qml",
         "qml/shared/Palette.qml",
+        "qml/shared/PinDragHandler.qml",
         "qml/shared/Preferences.qml",
         "qml/shared/QuickPanel.qml",
         "qml/shared/SearchPanel.qml",
@@ -707,16 +868,21 @@
         "qml/shared/StartMark.qml",
         "qml/shared/StartMenu.qml",
         "qml/shared/SystemIcon.qml",
+        "qml/shared/TaskButton.qml",
+        "qml/shared/TaskView.qml",
+        "qml/shared/TaskbarModel.js",
         "qml/shared/Tile.qml",
         "qml/shared/TrayPanel.qml"
       ]
     },
     "core": {
-      "bytes": 54545,
+      "bytes": 100436,
       "files": [
         "LICENSE",
         "README.md",
         "item.toml",
+        "qml/shared/icons/FLUENT-LICENSE.txt",
+        "qml/shared/icons/FLUENT-SOURCES.txt",
         "qml/shared/icons/application.svg",
         "qml/shared/icons/battery-0-dark.svg",
         "qml/shared/icons/battery-0.svg",
@@ -736,6 +902,8 @@
         "qml/shared/icons/charging.svg",
         "qml/shared/icons/chevron-dark.svg",
         "qml/shared/icons/chevron.svg",
+        "qml/shared/icons/close-dark.svg",
+        "qml/shared/icons/close.svg",
         "qml/shared/icons/ethernet-dark.svg",
         "qml/shared/icons/ethernet.svg",
         "qml/shared/icons/keyboard-dark.svg",
@@ -744,13 +912,21 @@
         "qml/shared/icons/muted.svg",
         "qml/shared/icons/offline-dark.svg",
         "qml/shared/icons/offline.svg",
+        "qml/shared/icons/pin-dark.svg",
+        "qml/shared/icons/pin.svg",
         "qml/shared/icons/power-dark.svg",
         "qml/shared/icons/power.svg",
         "qml/shared/icons/search-dark.svg",
         "qml/shared/icons/search.svg",
         "qml/shared/icons/settings-dark.svg",
         "qml/shared/icons/settings.svg",
+        "qml/shared/icons/taskview-dark.svg",
+        "qml/shared/icons/taskview.svg",
         "qml/shared/icons/volume-dark.svg",
+        "qml/shared/icons/volume-low-dark.svg",
+        "qml/shared/icons/volume-low.svg",
+        "qml/shared/icons/volume-zero-dark.svg",
+        "qml/shared/icons/volume-zero.svg",
         "qml/shared/icons/volume.svg",
         "qml/shared/icons/wifi-0-dark.svg",
         "qml/shared/icons/wifi-0.svg",
@@ -762,12 +938,14 @@
         "qml/shared/icons/wifi-3.svg",
         "qml/shared/icons/wifi-dark.svg",
         "qml/shared/icons/wifi.svg",
+        "qml/shared/icons/window-dark.svg",
+        "qml/shared/icons/window.svg",
         "qml/shared/icons/workspaces-dark.svg",
         "qml/shared/icons/workspaces.svg"
       ]
     },
     "desktop": {
-      "bytes": 300109,
+      "bytes": 367785,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -790,6 +968,7 @@
         "qml/shared/LearningPage.qml",
         "qml/shared/PackagePage.qml",
         "qml/shared/Palette.qml",
+        "qml/shared/PinDragHandler.qml",
         "qml/shared/Preferences.qml",
         "qml/shared/QuickPanel.qml",
         "qml/shared/SearchPanel.qml",
@@ -798,16 +977,21 @@
         "qml/shared/StartMark.qml",
         "qml/shared/StartMenu.qml",
         "qml/shared/SystemIcon.qml",
+        "qml/shared/TaskButton.qml",
+        "qml/shared/TaskView.qml",
+        "qml/shared/TaskbarModel.js",
         "qml/shared/Tile.qml",
         "qml/shared/TrayPanel.qml",
         "tests/HANDOFF.md",
         "tests/apps.test.mjs",
         "tests/learn.test.mjs",
-        "tests/tst_slider.qml"
+        "tests/taskbar.test.mjs",
+        "tests/tst_slider.qml",
+        "tests/tst_taskbar.qml"
       ]
     },
     "launcher/glasspane-start": {
-      "bytes": 136312,
+      "bytes": 183642,
       "files": [
         "qml/components/launcher/glasspane-start/Main.qml",
         "qml/components/launcher/glasspane-start/Preview.qml",
@@ -824,11 +1008,12 @@
         "qml/shared/ShortcutsPanel.qml",
         "qml/shared/StartMenu.qml",
         "qml/shared/SystemIcon.qml",
+        "qml/shared/TaskbarModel.js",
         "qml/shared/Tile.qml"
       ]
     },
     "notification/glasspane-toast": {
-      "bytes": 62931,
+      "bytes": 108822,
       "files": [
         "qml/components/notification/glasspane-toast/Main.qml",
         "qml/components/notification/glasspane-toast/Preview.qml",
@@ -839,7 +1024,7 @@
       ]
     },
     "settings/glasspane-settings": {
-      "bytes": 59386,
+      "bytes": 105277,
       "files": [
         "data/settings/glasspane-settings.json"
       ]
@@ -1091,5 +1276,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.3.1"
+  "version": "0.4.1"
 }

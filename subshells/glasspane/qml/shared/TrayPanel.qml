@@ -7,13 +7,22 @@ Rectangle {
     id: root
     required property var colors
     signal closeRequested()
+    signal pinRequested(var item)
+    property var items: R.Tray.items
+    property var pinnedItems: []
+    property int visibleCount: 0
+    property string initialService: ""
+    Component.onCompleted: if(initialService) {
+        const selected=R.Tray.items.find(t=>t.service===initialService)
+        if(selected) openMenu(selected)
+    }
     property string service: ""
     property var expanded: ({})
     readonly property var item: R.Tray.items.find(t=>t.service===service)
     readonly property var entries: flatten(item?.menu,0)
-    readonly property int columns: Math.min(5,Math.max(1,R.Tray.items.length))
+    readonly property int columns: Math.min(5,Math.max(1,items.length))
     implicitWidth: service ? 250 : columns*34+12
-    implicitHeight: service ? Math.min(340,menuList.count*32+42) : Math.ceil(R.Tray.items.length/columns)*34+12
+    implicitHeight: service ? Math.min(340,Math.max(112,menuList.count*32+78)) : Math.max(46,Math.ceil(items.length/columns)*34+12)
     radius: 7
     color: colors.panel
     border.color: colors.border
@@ -29,7 +38,7 @@ Rectangle {
         return rows
     }
     function openMenu(it) {
-        if(!it.menu) { R.Tray.contextMenu(it.service,0,0); return }
+
         service=it.service
         expanded=({})
         R.Tray.aboutToShow(service)
@@ -42,7 +51,7 @@ Rectangle {
         columns: root.columns
         spacing: 0
         Repeater {
-            model: R.Tray.items
+            model: root.items
             delegate: Tile {
                 id: cell
                 required property var modelData
@@ -63,11 +72,25 @@ Rectangle {
             }
         }
     }
-    Tile { visible: !!root.service; x: 6; y: 3; colors: root.colors; text: "Back"; glyph: "arrow_back"; onClicked: root.service="" }
+    Tile { visible: !!root.service; x: 6; y: 3; colors: root.colors; text: "Back"; glyph: "arrow_back"; onClicked: { if(root.initialService) root.closeRequested(); else root.service="" } }
+    Tile {
+        visible: !!root.service && !!root.item
+        anchors.right: parent.right; anchors.left: parent.left; anchors.margins: 6; y: 36
+        colors: root.colors; height: 32; glyph: "push_pin"
+        enabled: root.pinnedItems.includes(root.item?.id || root.item?.service) || root.visibleCount<6
+        text: root.pinnedItems.includes(root.item?.id || root.item?.service) ? "Hide from taskbar" : root.visibleCount>=6 ? "Taskbar icons full" : "Show on taskbar"
+        onClicked: { root.pinRequested(root.item); root.closeRequested() }
+    }
+    Tile {
+        visible: !!root.service && !!root.item && !root.item.menu
+        anchors.left: parent.left; anchors.right: parent.right; anchors.margins: 6; y: 72
+        colors: root.colors; text: "Application menu"
+        onClicked: { R.Tray.contextMenu(root.service,0,0); root.closeRequested() }
+    }
     ListView {
         id: menuList
-        visible: !!root.service
-        anchors.fill: parent; anchors.margins: 6; anchors.topMargin: 36
+        visible: !!root.service && !!root.item?.menu
+        anchors.fill: parent; anchors.margins: 6; anchors.topMargin: 72
         model: root.entries
         clip: true
         delegate: Tile {

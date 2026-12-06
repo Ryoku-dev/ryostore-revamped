@@ -73,3 +73,26 @@ Windows material reference: https://learn.microsoft.com/en-us/windows/apps/desig
 Full SettingsPanel QtTest could not import Quickshell in standalone
 qmltestrunner; the shared control tests use real Qt pointer events and
 the live shell is checked separately. User preferences are retained.
+
+## 0.4.1 dedicated taskbar rebuild
+
+No Settings or learning page rewrite. Dedicated TaskButton and TaskbarModel,
+near-opaque neutral BarMaterial, 188px Search, aligned side clusters, balanced
+pane mark, 27 Fluent system icons in two palettes with upstream MIT licence
+and source revision. New Task View, taskbar context entry, optional visible
+tray items, drag reorder, 180ms opening and 120ms closing fade, and restrained
+hover/press/indicator animations. Native QtTest exercised click and drag
+without accidental launch; model tests cover centring, overflow, pin reorder
+and workspace-ID matching.
+
+Compositor window capture was rejected on the live Niri session; thumbnails
+fall back to real app icons and Task View offers the native overview where
+supported. Desktop Peek and per-app attention are not simulated because the
+current native WM contract does not expose those actions/states. Real tray
+menu and full live drag gestures still need hands-on verification. No push.
+
+Final 0.4.1 live verification: both connected outputs centred their group
+exactly, 48px taskbar and 188px search; both appearance palettes captured
+on DP-1 and appearance propagation checked on HDMI-A-1. Original live
+preferences restored byte-for-byte. All primary flyouts loaded and the
+Task View close transition completed. Settings and learning QML unchanged.

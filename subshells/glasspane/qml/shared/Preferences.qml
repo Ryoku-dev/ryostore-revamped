@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import shell.services as R
 import "AppModel.js" as Apps
+import "TaskbarModel.js" as Taskbar
 
 Item {
     id: root
@@ -19,7 +20,7 @@ Item {
     ])
     readonly property var taskPins: data.taskConfigured ? R.Dock.normalizedPins(data.taskPins) : R.Dock.normalizedPins(starter.slice(0,5))
     readonly property var startPins: data.startConfigured ? R.Dock.normalizedPins(data.startPins) : R.Dock.normalizedPins(starter)
-    readonly property var defaults: ({appearance:"light",accentChoice:"blue",translucent:true,frosted:true,tintStrength:0.65,centered:true,taskbarHeight:48,showSearch:true,showWorkspaces:true,showRecommended:true,animations:true,showTray:true,showCounter:true,showKeyboard:true,showConnectivity:true,showClock:true,hoverPreviews:true,iconSize:26,taskConfigured:false,startConfigured:false,taskPins:[],startPins:[],recent:[]})
+    readonly property var defaults: ({appearance:"light",accentChoice:"blue",translucent:true,frosted:true,tintStrength:0.65,centered:true,taskbarHeight:48,showSearch:true,showWorkspaces:true,showRecommended:true,animations:true,showTray:true,showCounter:true,showKeyboard:true,showConnectivity:true,showClock:true,hoverPreviews:true,iconSize:26,taskConfigured:false,startConfigured:false,taskPins:[],startPins:[],recent:[],visibleTray:[]})
     function reset() {
         const snapshot={}
         for(const key of Object.keys(root.defaults)) snapshot[key]=data[key]
@@ -44,6 +45,13 @@ Item {
         const next = current.includes(R.Dock.canonicalId(id)) ? R.Dock.unpin(current,id) : R.Dock.pin(current,id)
         if (task) { data.taskConfigured = true; data.taskPins = next }
         else { data.startConfigured = true; data.startPins = next }
+        file.writeAdapter()
+    }
+    function reorderTaskPin(id,delta) {
+        const next=Taskbar.reorder(taskPins,id,delta)
+        if(JSON.stringify(next)===JSON.stringify(taskPins)) return
+        data.taskConfigured=true
+        data.taskPins=next
         file.writeAdapter()
     }
     function movePin(id, delta) {
@@ -94,6 +102,7 @@ Item {
             property var taskPins: []
             property var startPins: []
             property var recent: []
+            property var visibleTray: []
         }
     }
 }
