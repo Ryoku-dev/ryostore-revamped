@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "dc4017d00a62c2f6767479002d6b4adb040e3bd98bc41c64503cca5b1b1dbf19",
-      "size": 2542,
+      "sha256": "ff1a0947bfdb991425924bed5d8756923261d27ce1ce60e80d71f0c6a9ffe1f7",
+      "size": 2831,
       "source": "README.md"
     },
     {
@@ -54,7 +54,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "273313e8fdc00af92b3f091a8d0138c6c35689a3440f60992cf7f39ab14655f1",
+      "sha256": "1c745dc66e878d109eb7f45bdc20fcc70f316c4e05d65eddb70bfb5321836bc0",
       "size": 809,
       "source": "item.toml"
     },
@@ -94,8 +94,8 @@
       "destination": "qml/components/bar/arcane/Bar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "96c6ae743f3f3644b965376f6c3e14533e2e27358456447733c5fef382cbaf89",
-      "size": 4896,
+      "sha256": "088474a47c38eccbd0f2562915a1dbb0ced821e1a8c114709ced6f4194cde782",
+      "size": 7390,
       "source": "qml/components/bar/arcane/Bar.qml"
     },
     {
@@ -110,24 +110,24 @@
       "destination": "qml/components/bar/arcane/Cards.js",
       "install": true,
       "mode": "0644",
-      "sha256": "39a4d07e33e07c6da9fb9c1f00d8553c63cc3091fe0c9bf1202cececef13e0d7",
-      "size": 1901,
+      "sha256": "ddcdd370104effd301a1c3b589f060b14dee481ec0da6d08adb4f6d99d719659",
+      "size": 3254,
       "source": "qml/components/bar/arcane/Cards.js"
     },
     {
       "destination": "qml/components/bar/arcane/InkButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "b981e4590214d27e3d573c5fc7ba991ac3e4ee540862b8a526ea455821e89b0a",
-      "size": 2093,
+      "sha256": "0346008b472de79da7d312d8b81c8f301575b1996d888a8cdb074bba5b291387",
+      "size": 46,
       "source": "qml/components/bar/arcane/InkButton.qml"
     },
     {
       "destination": "qml/components/bar/arcane/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a94b67c6d0c2703e39f3b4cc29ac177806c96e6c259def1b1910bad5269fd3b1",
-      "size": 5501,
+      "sha256": "cad98c42f7b09fc6a8279c2a8cba978e4c73686a29016ee446bad8f008e774c8",
+      "size": 6069,
       "source": "qml/components/bar/arcane/Main.qml"
     },
     {
@@ -142,24 +142,24 @@
       "destination": "qml/components/bar/arcane/Paper.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "98682ee9821a95d8e0580eec68d278efc82f0449a94487dda05c2b6b2b0e7c10",
-      "size": 954,
+      "sha256": "41f89f4fc3d1fa664ea2ab587bb857c684023434e21aef17c301258410fecdb9",
+      "size": 42,
       "source": "qml/components/bar/arcane/Paper.qml"
     },
     {
       "destination": "qml/components/bar/arcane/Reading.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8b6547da84d56dbf6b4818ec007cf6de74b48b4e0ff7de1bc487f2486f2e4180",
-      "size": 11334,
+      "sha256": "973423b17078eec4564fc41a9250021aaee54e88b09aaa50f26741ef5b75e2a7",
+      "size": 11748,
       "source": "qml/components/bar/arcane/Reading.qml"
     },
     {
       "destination": "qml/components/bar/arcane/SettingsPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "a26a9aafc1f091e4d130078c9b96d73eace167e041224b8a60635faae2c1337b",
-      "size": 1786,
+      "sha256": "a10301807a5b9ddf3ee1d11bf9726424cdc959ce2ae0c2632375e0cacab75de3",
+      "size": 6032,
       "source": "qml/components/bar/arcane/SettingsPanel.qml"
     },
     {
@@ -174,8 +174,8 @@
       "destination": "qml/components/bar/arcane/WallpaperPanel.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "3037c0c1446845ad73ea0da4f4137393f2179f2cd43ab9a5a72d6a4e77b2813b",
-      "size": 4681,
+      "sha256": "8300fee6a78fdba55c89326498480ac83e400ee91bdfef9789154884ff13a8a4",
+      "size": 51,
       "source": "qml/components/bar/arcane/WallpaperPanel.qml"
     },
     {
@@ -379,6 +379,22 @@
       "source": "qml/components/launcher/arcane-grimoire/component.toml"
     },
     {
+      "destination": "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "2f585524e594e18a384b9a2f382211b0d8b008f28767725231a1472b12707038",
+      "size": 2229,
+      "source": "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml"
+    },
+    {
+      "destination": "qml/components/wallpaperPicker/arcane-wallpapers/component.toml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6b01d107ff87808f0a44fe5491075292bd719495745a78e6598dfe4bb6b219d0",
+      "size": 94,
+      "source": "qml/components/wallpaperPicker/arcane-wallpapers/component.toml"
+    },
+    {
       "destination": "qml/shared/ArcanePalette.qml",
       "install": true,
       "mode": "0644",
@@ -403,18 +419,58 @@
       "source": "qml/shared/GrimoireController.qml"
     },
     {
+      "destination": "qml/shared/InkButton.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "6815d554fafbc194772acbae0ffa945854edd4625c547e0bdfd270855df0beaa",
+      "size": 2196,
+      "source": "qml/shared/InkButton.qml"
+    },
+    {
+      "destination": "qml/shared/Paper.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "98682ee9821a95d8e0580eec68d278efc82f0449a94487dda05c2b6b2b0e7c10",
+      "size": 954,
+      "source": "qml/shared/Paper.qml"
+    },
+    {
+      "destination": "qml/shared/WallpaperPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b807a9299c5637e820bcc02be4970b7b0abb353832d0759442566981138d67c7",
+      "size": 4981,
+      "source": "qml/shared/WallpaperPanel.qml"
+    },
+    {
+      "destination": "qml/shared/art/corner.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "09a7bef37c29cb21faf824068015b576f9ae51ac05098a0d7334e5aa19fa3e1a",
+      "size": 498,
+      "source": "qml/shared/art/corner.svg"
+    },
+    {
+      "destination": "qml/shared/art/paper.svg",
+      "install": true,
+      "mode": "0644",
+      "sha256": "fdc68a668d2991391ad956e7731b4bd2f5fcf09e899381d2e836843ead64122c",
+      "size": 34483,
+      "source": "qml/shared/art/paper.svg"
+    },
+    {
       "destination": "tests/deck.test.mjs",
       "install": true,
       "mode": "0644",
-      "sha256": "9807c840c6c4e7d0d9164f52827527facfb5402e2e71c16a136977ac147c9e6d",
-      "size": 1758,
+      "sha256": "5a7c881c657d28868d0c19d1fbaa606d71ce3449c99ad04be7324919476995e8",
+      "size": 2469,
       "source": "tests/deck.test.mjs"
     }
   ],
   "id": "arcane",
   "parts": {
     "bar": {
-      "bytes": 6080220,
+      "bytes": 6125107,
       "files": [
         "qml/components/bar/arcane/Bar.qml",
         "qml/components/bar/arcane/CardControls.qml",
@@ -451,11 +507,16 @@
         "qml/components/bar/arcane/art/world.svg",
         "qml/shared/ArcanePalette.qml",
         "qml/shared/GrimoireBody.qml",
-        "qml/shared/GrimoireController.qml"
+        "qml/shared/GrimoireController.qml",
+        "qml/shared/InkButton.qml",
+        "qml/shared/Paper.qml",
+        "qml/shared/WallpaperPanel.qml",
+        "qml/shared/art/corner.svg",
+        "qml/shared/art/paper.svg"
       ]
     },
     "core": {
-      "bytes": 39943,
+      "bytes": 40232,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -464,7 +525,7 @@
       ]
     },
     "desktop": {
-      "bytes": 6263449,
+      "bytes": 6311370,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -509,14 +570,21 @@
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
         "qml/components/launcher/arcane-grimoire/component.toml",
+        "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
+        "qml/components/wallpaperPicker/arcane-wallpapers/component.toml",
         "qml/shared/ArcanePalette.qml",
         "qml/shared/GrimoireBody.qml",
         "qml/shared/GrimoireController.qml",
+        "qml/shared/InkButton.qml",
+        "qml/shared/Paper.qml",
+        "qml/shared/WallpaperPanel.qml",
+        "qml/shared/art/corner.svg",
+        "qml/shared/art/paper.svg",
         "tests/deck.test.mjs"
       ]
     },
     "launcher/arcane-grimoire": {
-      "bytes": 50611,
+      "bytes": 50900,
       "files": [
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
@@ -526,9 +594,21 @@
       ]
     },
     "settings/arcane-settings": {
-      "bytes": 41116,
+      "bytes": 41405,
       "files": [
         "data/settings/arcane-settings.json"
+      ]
+    },
+    "wallpaperPicker/arcane-wallpapers": {
+      "bytes": 86265,
+      "files": [
+        "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
+        "qml/shared/ArcanePalette.qml",
+        "qml/shared/InkButton.qml",
+        "qml/shared/Paper.qml",
+        "qml/shared/WallpaperPanel.qml",
+        "qml/shared/art/corner.svg",
+        "qml/shared/art/paper.svg"
       ]
     }
   },
@@ -614,6 +694,14 @@
           "id": "arcane-settings",
           "name": "Arcane"
         }
+      ],
+      "wallpaperPicker": [
+        {
+          "description": "An ornamental wallpaper gallery backed by Ryogami.",
+          "entry": "qml/components/wallpaperPicker/arcane-wallpapers/Main.qml",
+          "id": "arcane-wallpapers",
+          "name": "Arcane Wallpapers"
+        }
       ]
     },
     "runtime": {},
@@ -625,5 +713,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.3.0"
+  "version": "0.3.1"
 }

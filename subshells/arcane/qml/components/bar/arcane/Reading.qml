@@ -25,6 +25,7 @@ Item {
     readonly property real controlsContentHeight: selectedSlot ? selectedSlot.controlsContentHeight : 0
     signal closeRequested()
     signal grimoireRequested()
+    signal settingsRequested()
 
     function currentFaceReady() { const item = cardRepeater.itemAt(index); return item ? item.faceReady : false }
     function choose(id) {
@@ -220,6 +221,16 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
             }
             TapHandler { enabled: root.reversed; onTapped: root.back() }
+        }
+        InkButton {
+            colors: root.colors
+            ornamental: true
+            width: 36; height: 38
+            x: Math.min(root.width-width-4,(root.width+root.cardWidth)/2+16)
+            y: Math.max(4,(root.height-root.cardHeight)/2-56)
+            text: "⚙"
+            Accessible.name: "Arcane settings"
+            onClicked: root.settingsRequested()
         }
         Repeater {
             model: [-1,1]

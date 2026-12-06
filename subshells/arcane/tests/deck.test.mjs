@@ -41,3 +41,18 @@ test("deck navigation wraps in either direction", () => {
     assert.equal(ctx.relativeIndex(8,0,9),-1);
     assert.equal(ctx.relativeIndex(0,8,9),1);
 });
+
+test("module ordering preserves every module exactly once", () => {
+    const order = ctx.normalizeOrder(["clock","media","clock","unknown"]);
+    assert.equal(order.length,ctx.moduleIds.length);
+    assert.equal(new Set(order).size,order.length);
+    assert.equal(order[0],"clock");
+    assert.equal(ctx.moveModule(order,0,1)[0],"media");
+});
+
+test("spread layout centers music and clock together without changing order", () => {
+    const ids = ["arcane","workspaces","media","clock","audio","settings"];
+    const parts = ctx.splitModules(ids);
+    assert.equal(Array.from(parts.middle).join(","),"media,clock");
+    assert.equal([...parts.left,...parts.middle,...parts.right].join(","),ids.join(","));
+});

@@ -41,3 +41,29 @@ function relativeIndex(index, current, count) {
     var delta = wrapIndex(index-current,count);
     return delta > count/2 ? delta-count : delta;
 }
+
+var moduleIds = ["arcane","workspaces","media","clock","weather","network","audio","notifications","battery","wallpapers","settings"]
+var moduleNames = {arcane:"Arcane",workspaces:"Workspaces",media:"Music",clock:"Clock and date",weather:"Weather",network:"Network",audio:"Audio",notifications:"Notifications",battery:"Battery",wallpapers:"Wallpapers",settings:"Settings"}
+function normalizeOrder(order) {
+    var result = []
+    Array.from(order || []).forEach(id => { if (moduleIds.includes(id) && !result.includes(id)) result.push(id) })
+    moduleIds.forEach(id => { if (!result.includes(id)) result.push(id) })
+    return result
+}
+function moveModule(order,index,delta) {
+    var result = normalizeOrder(order)
+    var next = index+delta
+    if (index >= 0 && index < result.length && next >= 0 && next < result.length) {
+        var id = result[index]
+        result.splice(index,1)
+        result.splice(next,0,id)
+    }
+    return result
+}
+function splitModules(ids) {
+    var clock = ids.indexOf("clock"), music = ids.indexOf("media")
+    var first = clock < 0 ? music : music < 0 ? clock : Math.min(clock,music)
+    var last = clock < 0 ? music : music < 0 ? clock : Math.max(clock,music)
+    if (first < 0) first = last = Math.floor(ids.length/2)
+    return {left:ids.slice(0,first),middle:ids.slice(first,last+1),right:ids.slice(last+1)}
+}

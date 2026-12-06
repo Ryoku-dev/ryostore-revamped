@@ -6,6 +6,7 @@ import Quickshell.Wayland
 import shell.services as R
 import stage as Stage
 import "../../../shared" as S
+import "Cards.js" as C
 
 Item {
     id: root
@@ -48,6 +49,11 @@ Item {
             property bool darkPaper: false
             property bool showMedia: true
             property bool showWeather: true
+            property string barStyle: "framed"
+            property string barLayout: "spread"
+            property string fitAlignment: "center"
+            property var moduleOrder: C.moduleIds.slice()
+            property var hiddenModules: []
         }
     }
     PanelWindow {
@@ -69,6 +75,11 @@ Item {
             opened: root.opened
             showMedia: settings.showMedia
             showWeather: settings.showWeather
+            barStyle: settings.barStyle
+            barLayout: settings.barLayout
+            fitAlignment: settings.fitAlignment
+            moduleOrder: settings.moduleOrder
+            hiddenModules: settings.hiddenModules
             onDraw: card => root.draw(card)
             onSettingsRequested: root.openPanel("settings")
             onWallpapersRequested: root.openPanel("wallpapers")
@@ -100,8 +111,8 @@ Item {
                 active: root.opened
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: root.grimoireOpen ? Math.max(16,parent.height*0.19) : (parent.height-height)/2
-                width: Math.max(0,Math.min(root.panel === "settings" ? 430 : root.panel === "wallpapers" ? 680 : root.grimoireOpen ? 620 : 920,parent.width-24))
-                height: Math.max(0,Math.min(root.panel === "settings" ? 360 : root.panel === "wallpapers" ? 460 : root.grimoireOpen ? 430 : 720,parent.height-(root.grimoireOpen ? parent.height*0.19+24 : 24)))
+                width: Math.max(0,Math.min(root.panel === "settings" ? 480 : root.panel === "wallpapers" ? 680 : root.grimoireOpen ? 620 : 920,parent.width-24))
+                height: Math.max(0,Math.min(root.panel === "settings" ? 540 : root.panel === "wallpapers" ? 460 : root.grimoireOpen ? 430 : 720,parent.height-(root.grimoireOpen ? parent.height*0.19+24 : 24)))
                 sourceComponent: root.panel === "settings" ? settingsPanel : root.panel === "wallpapers" ? wallpaperPanel : root.grimoireOpen ? book : deck
                 Component {
                     id: deck
@@ -111,6 +122,7 @@ Item {
                         motion: root.motion
                         onCloseRequested: root.close()
                         onGrimoireRequested: root.grimoireOpen = true
+                        onSettingsRequested: root.openPanel("settings")
                         Component.onCompleted: if (root.selection !== "") { choose(root.selection); activate(); }
                     }
                 }
