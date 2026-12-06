@@ -2,6 +2,170 @@
   "schema": 1,
   "subshells": [
     {
+      "accent": "#783f43",
+      "author": "aethctl",
+      "description": "An antique instrument rail, a compact rotating tarot deck and the Grimoire application launcher. Reliquary and Nocturne palettes.",
+      "downloadPauseReason": "Awaiting current resource measurement and independent Hyperion release review.",
+      "downloadPaused": true,
+      "id": "arcane",
+      "manifest": "manifest.json",
+      "manifestSha256": "db996c9a7346df1a042ad8177d56f2707b344a4a0be43eb7c6dc1d268671993e",
+      "metadata": {
+        "componentsOnly": true,
+        "standaloneBar": true
+      },
+      "name": "Arcane",
+      "official": false,
+      "origin": "ryoku-original",
+      "parts": {
+        "bar": {
+          "bytes": 11748150,
+          "files": 69,
+          "name": "Arcane"
+        },
+        "desktop": {
+          "bytes": 13871988,
+          "files": 89,
+          "name": "Arcane"
+        },
+        "desktopWidgets/arcane-widgets": {
+          "bytes": 11689643,
+          "files": 59,
+          "name": "Arcane Instruments"
+        },
+        "launcher/arcane-grimoire": {
+          "bytes": 54600,
+          "files": 9,
+          "name": "The Grimoire"
+        },
+        "notification/arcane-letters": {
+          "bytes": 87665,
+          "files": 10,
+          "name": "Arcane Letters"
+        },
+        "settings/arcane-settings": {
+          "bytes": 45105,
+          "files": 5,
+          "name": "Arcane"
+        },
+        "wallpaperPicker/arcane-wallpapers": {
+          "bytes": 63073,
+          "files": 9,
+          "name": "Arcane Wallpapers"
+        }
+      },
+      "path": "subshells/arcane",
+      "preview": "preview.webp",
+      "provides": {
+        "desktopWidgets": [
+          "arcane-widgets"
+        ],
+        "launcher": [
+          "arcane-grimoire"
+        ],
+        "notification": [
+          "arcane-letters"
+        ],
+        "settings": [
+          "arcane-settings"
+        ],
+        "wallpaperPicker": [
+          "arcane-wallpapers"
+        ]
+      },
+      "screenshots": [],
+      "summary": "An antique tarot deck brought to life as a desktop bar.",
+      "surface": "#e3d4b4",
+      "tags": [
+        "tarot",
+        "antique",
+        "parchment",
+        "bar",
+        "animated"
+      ],
+      "upstream": "",
+      "version": "1.0.0",
+      "widgets": {
+        "arcane-widgets": [
+          {
+            "icon": "schedule",
+            "id": "astrarium",
+            "label": "Arcane Astrarium"
+          },
+          {
+            "icon": "music_note",
+            "id": "muse",
+            "label": "Arcane Muse"
+          },
+          {
+            "icon": "memory",
+            "id": "wheel",
+            "label": "Arcane Wheel"
+          },
+          {
+            "icon": "style",
+            "id": "quickdeck",
+            "label": "Arcane Deck Quick Access"
+          },
+          {
+            "icon": "graphic_eq",
+            "id": "visualiser",
+            "label": "Arcane Celestial Visualiser"
+          },
+          {
+            "icon": "cloud",
+            "id": "weather",
+            "label": "Arcane Weather Almanac"
+          },
+          {
+            "icon": "style",
+            "id": "decor-magician",
+            "label": "Arcane The Magician (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-priestess",
+            "label": "Arcane The High Priestess (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-hermit",
+            "label": "Arcane The Hermit (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-wheel",
+            "label": "Arcane Wheel of Fortune (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-temperance",
+            "label": "Arcane Temperance (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-star",
+            "label": "Arcane The Star (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-moon",
+            "label": "Arcane The Moon (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-sun",
+            "label": "Arcane The Sun (Decorative)"
+          },
+          {
+            "icon": "style",
+            "id": "decor-chariot",
+            "label": "Arcane The Chariot (Decorative)"
+          }
+        ]
+      }
+    },
+    {
       "accent": "#b4befe",
       "author": "lhen",
       "description": "The Caelestia shell's framed bar, dock, dashboard, session menu, sidebar and OSD, in plain QML, with its own settings panel.",
