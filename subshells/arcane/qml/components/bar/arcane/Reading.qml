@@ -17,7 +17,7 @@ Item {
     readonly property string mode: reversed ? "task" : "deck"
     readonly property string selection: C.cards[index].id
     readonly property var chosen: C.cards[index]
-    readonly property real cardHeight: Math.max(0, Math.min(480, height-52, (width-92)*1.18))
+    readonly property real cardHeight: Math.max(0, Math.min(480, height-116, (width-92)*1.18))
     readonly property real cardWidth: cardHeight/1.59
     readonly property real spread: Math.min(105, Math.max(0,(width-cardWidth-132)/5.3))
     readonly property var selectedSlot: cardRepeater.itemAt(index)
@@ -105,7 +105,7 @@ Item {
                     height: root.cardHeight
                     visible: Math.abs(offset) <= 2 && opacity > 0.001
                     x: (pile.width-width)/2 + offset*root.spread*root.reveal
-                    y: (pile.height-height)/2 + Math.abs(offset)*19 + (1-root.reveal)*70 - (selected && !turned && hover.hovered ? 10 : 0)
+                    y: (pile.height-height)/2-34 + Math.abs(offset)*19 + (1-root.reveal)*70 - (selected && !turned && hover.hovered ? 10 : 0)
                     rotation: offset*12*root.reveal
                     scale: (selected ? (!turned && hover.hovered ? 1.025 : 1) : 0.90-Math.abs(offset)*0.055)*(0.82+0.18*root.reveal)
                     opacity: selected ? 1 : root.reversed ? 0.16 : Math.abs(offset) === 1 ? 0.96 : 0.78
@@ -162,39 +162,8 @@ Item {
                                 MouseArea { anchors.fill: parent }
                                 ColumnLayout {
                                     anchors.fill: parent
-                                    anchors.margins: Math.min(20,parent.width*0.075)
+                                    anchors.margins: Math.min(19,parent.width*0.07)
                                     spacing: 10
-                                    Item {
-                                        Layout.fillWidth: true
-                                        Layout.preferredHeight: 54
-                                        Column {
-                                            width: parent.width
-                                            anchors.centerIn: parent
-                                            spacing: 3
-                                            Text {
-                                                width: parent.width
-                                                text: slot.modelData.number + "  ·  " + slot.modelData.role.toUpperCase()
-                                                horizontalAlignment: Text.AlignHCenter
-                                                color: root.colors.muted
-                                                font.family: root.colors.serif
-                                                font.pixelSize: 10
-                                            }
-                                            Text {
-                                                width: parent.width
-                                                text: slot.modelData.name
-                                                horizontalAlignment: Text.AlignHCenter
-                                                elide: Text.ElideRight
-                                                color: root.colors.ink
-                                                font.family: root.colors.serif
-                                                font.pixelSize: Math.min(19,slot.width*0.068)
-                                            }
-                                        }
-                                        TapHandler { onTapped: root.back() }
-                                        Accessible.role: Accessible.Button
-                                        Accessible.name: "Turn card back"
-                                        Accessible.onPressAction: root.back()
-                                    }
-                                    Rectangle { Layout.fillWidth: true; height: 1; color: root.colors.rule }
                                     Loader {
                                         id: details
                                         Layout.fillWidth: true
@@ -210,20 +179,7 @@ Item {
                                             onCloseRequested: root.closeRequested()
                                         }
                                     }
-                                    Item {
-                                        Layout.fillWidth: true
-                                        Layout.preferredHeight: 28
-                                        Text {
-                                            anchors.centerIn: parent
-                                            text: "✷"
-                                            font.pixelSize: 19
-                                            color: root.colors.rule
-                                        }
-                                        TapHandler { onTapped: root.back() }
-                                        Accessible.role: Accessible.Button
-                                        Accessible.name: "Turn card back"
-                                        Accessible.onPressAction: root.back()
-                                    }
+
                                 }
                             }
                         }
@@ -237,9 +193,38 @@ Item {
                 }
             }
         }
+        Column {
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: (root.height+root.cardHeight)/2-18
+            width: parent.width
+            spacing: 5
+            opacity: root.reveal
+            Text {
+                width: parent.width
+                text: root.chosen.name
+                font.family: root.colors.serif
+                font.pixelSize: 30
+                color: "#f3e5c5"
+                style: Text.Outline
+                styleColor: "#aa171310"
+                horizontalAlignment: Text.AlignHCenter
+            }
+            Text {
+                width: parent.width
+                text: root.chosen.number + "  ·  " + root.chosen.role.toUpperCase()
+                font.family: root.colors.serif
+                font.pixelSize: 12
+                color: "#dfcbaa"
+                style: Text.Outline
+                styleColor: "#aa171310"
+                horizontalAlignment: Text.AlignHCenter
+            }
+            TapHandler { enabled: root.reversed; onTapped: root.back() }
+        }
         Repeater {
             model: [-1,1]
             delegate: InkButton {
+                ornamental: true
                 required property int modelData
                 visible: !root.reversed
                 enabled: visible
@@ -251,6 +236,7 @@ Item {
                 height: 48
                 x: Math.max(2,Math.min(root.width-width-2,(root.width-width)/2+modelData*(root.cardWidth/2+root.spread*2+65)))
                 anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenterOffset: -34
                 onClicked: root.cycle(modelData)
             }
         }

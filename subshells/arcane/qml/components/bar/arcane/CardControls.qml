@@ -64,7 +64,7 @@ Item {
         Loader {
             id: body
             width: Math.max(0, scroll.width - 14)
-            y: 4
+            y: Math.max(4,(scroll.height-implicitHeight)/2)
             sourceComponent: ({
                 magician: magician, priestess: priestess, hermit: hermit,
                 wheel: wheel, temperance: temperance, star: star,
@@ -86,7 +86,7 @@ Item {
     Component {
         id: priestess
         ColumnLayout {
-            Line { text: R.Notifs.history.length + " letters in the archive" }
+            Line { text: R.Notifs.history.length + " notifications" }
             Flow {
                 Layout.fillWidth: true; spacing: 6
                 Seal { text: R.Notifs.hasUnread ? "Mark as read" : "All read"; onClicked: R.Notifs.markSeen(Date.now()) }
@@ -104,13 +104,10 @@ Item {
     Component {
         id: hermit
         ColumnLayout {
-            Line { text: R.Flags.dnd ? "The world is quiet." : "The world is listening." }
-            Flow {
-                Layout.fillWidth: true; spacing: 6
-                Seal { text: "Do not disturb"; marked: R.Flags.dnd; onClicked: R.Toggles.toggleDnd() }
-                Seal { text: "Keep awake"; marked: R.Flags.keepAwake; onClicked: R.Toggles.toggleCaffeine() }
-                Seal { text: "Night light"; marked: R.Toggles.nightOn; onClicked: R.Toggles.toggleNight() }
-            }
+            spacing: 15
+            Seal { Layout.fillWidth: true; implicitHeight: 44; text: "Do not disturb"; marked: R.Flags.dnd; onClicked: R.Toggles.toggleDnd() }
+            Seal { Layout.fillWidth: true; implicitHeight: 44; text: "Keep awake"; marked: R.Flags.keepAwake; onClicked: R.Toggles.toggleCaffeine() }
+            Seal { Layout.fillWidth: true; implicitHeight: 44; text: "Night light"; marked: R.Toggles.nightOn; onClicked: R.Toggles.toggleNight() }
         }
     }
     Component {
@@ -176,28 +173,24 @@ Item {
     Component {
         id: moon
         ColumnLayout {
+            spacing: 12
+            Image {
+                Layout.alignment: Qt.AlignHCenter
+                Layout.preferredWidth: Math.min(210,root.width-24,Math.max(64,root.height*0.44))
+                Layout.preferredHeight: Layout.preferredWidth
+                source: R.Music.coverFor(R.Media.player)
+                visible: R.Media.present && source.toString() !== ""
+                fillMode: Image.PreserveAspectFit
+                asynchronous: true
+            }
+            Line { text: R.Media.present ? R.Music.title : "No music playing"; font.pixelSize: 19; horizontalAlignment: Text.AlignHCenter }
+            Line { visible: R.Media.present; text: R.Music.artist; color: root.colors.muted; horizontalAlignment: Text.AlignHCenter }
+            Meter { visible: R.Media.present; Layout.fillWidth: true; colors: root.colors; value: R.Music.duration > 0 ? R.Music.position/R.Music.duration : 0 }
             RowLayout {
                 Layout.fillWidth: true
-                Image {
-                    visible: R.Media.present && source.toString() !== ""
-                    Layout.preferredWidth: visible ? 62 : 0
-                    Layout.preferredHeight: 62
-                    source: R.Music.coverFor(R.Media.player)
-                    fillMode: Image.PreserveAspectFit
-                    asynchronous: true
-                }
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    Line { text: R.Media.present ? R.Music.title : "No music is playing"; font.pixelSize: 16 }
-                    Line { text: R.Media.present ? R.Music.artist : "Start a player to reveal the music."; color: root.colors.muted }
-                    Meter { visible: R.Media.present; Layout.fillWidth: true; colors: root.colors; value: R.Music.duration > 0 ? R.Music.position/R.Music.duration : 0 }
-                }
-            }
-            Flow {
-                Layout.fillWidth: true; spacing: 6
-                Seal { text: "Previous"; enabled: !!R.Media.player && !root.preview; onClicked: if (R.Media.player) R.Media.player.previous() }
-                Seal { text: R.Media.playing ? "Pause" : "Play"; enabled: !!R.Media.player && !root.preview; onClicked: R.Media.toggle() }
-                Seal { text: "Next"; enabled: !!R.Media.player && !root.preview; onClicked: if (R.Media.player) R.Media.player.next() }
+                Seal { Layout.fillWidth: true; text: "◀"; enabled: !!R.Media.player && !root.preview; onClicked: R.Media.player.previous() }
+                Seal { Layout.fillWidth: true; text: R.Media.playing ? "Ⅱ" : "▶"; enabled: !!R.Media.player && !root.preview; onClicked: R.Media.toggle() }
+                Seal { Layout.fillWidth: true; text: "▶|"; enabled: !!R.Media.player && !root.preview; onClicked: R.Media.player.next() }
             }
         }
     }

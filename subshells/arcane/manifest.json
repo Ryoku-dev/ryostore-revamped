@@ -22,8 +22,8 @@
       "destination": "README.md",
       "install": true,
       "mode": "0644",
-      "sha256": "674cfbd828dd09815b1287c3576680642f86f7a6864309d150eaff3f5f814813",
-      "size": 2305,
+      "sha256": "dc4017d00a62c2f6767479002d6b4adb040e3bd98bc41c64503cca5b1b1dbf19",
+      "size": 2542,
       "source": "README.md"
     },
     {
@@ -54,7 +54,7 @@
       "destination": "item.toml",
       "install": true,
       "mode": "0644",
-      "sha256": "b5ec5e0dbf50176ad1b595df723975a4ca42416f7df7cb9c0d863396155b67c0",
+      "sha256": "273313e8fdc00af92b3f091a8d0138c6c35689a3440f60992cf7f39ab14655f1",
       "size": 809,
       "source": "item.toml"
     },
@@ -94,16 +94,16 @@
       "destination": "qml/components/bar/arcane/Bar.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "9add64c2eed7c6619f79a08f3d06fadb53c262c459ef6a580a0de474063452af",
-      "size": 4154,
+      "sha256": "96c6ae743f3f3644b965376f6c3e14533e2e27358456447733c5fef382cbaf89",
+      "size": 4896,
       "source": "qml/components/bar/arcane/Bar.qml"
     },
     {
       "destination": "qml/components/bar/arcane/CardControls.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "d39579ab7526591e91c3757aeb97ef47191811d038c29c7ff2ed26fd3ff693d4",
-      "size": 9939,
+      "sha256": "c5282321848cff8aeb9352ede397e30f7a04358187a8d560bc096717aa05e5ee",
+      "size": 9913,
       "source": "qml/components/bar/arcane/CardControls.qml"
     },
     {
@@ -118,16 +118,16 @@
       "destination": "qml/components/bar/arcane/InkButton.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "e3177907474c9e1c86ca1af4b997427e12caeec2797d741d2d3b8634625b6ff6",
-      "size": 1078,
+      "sha256": "b981e4590214d27e3d573c5fc7ba991ac3e4ee540862b8a526ea455821e89b0a",
+      "size": 2093,
       "source": "qml/components/bar/arcane/InkButton.qml"
     },
     {
       "destination": "qml/components/bar/arcane/Main.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "dca8b291d8b885f9d79e7b77d79c6ec0bc608f218e5de9a1348e432c60763081",
-      "size": 4354,
+      "sha256": "a94b67c6d0c2703e39f3b4cc29ac177806c96e6c259def1b1910bad5269fd3b1",
+      "size": 5501,
       "source": "qml/components/bar/arcane/Main.qml"
     },
     {
@@ -150,9 +150,17 @@
       "destination": "qml/components/bar/arcane/Reading.qml",
       "install": true,
       "mode": "0644",
-      "sha256": "8504c48a026fb8952226037cbdaf4f38fe6baf496998c616f5df7cc0411bf665",
-      "size": 13191,
+      "sha256": "8b6547da84d56dbf6b4818ec007cf6de74b48b4e0ff7de1bc487f2486f2e4180",
+      "size": 11334,
       "source": "qml/components/bar/arcane/Reading.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/SettingsPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "a26a9aafc1f091e4d130078c9b96d73eace167e041224b8a60635faae2c1337b",
+      "size": 1786,
+      "source": "qml/components/bar/arcane/SettingsPanel.qml"
     },
     {
       "destination": "qml/components/bar/arcane/TarotFace.qml",
@@ -161,6 +169,14 @@
       "sha256": "86bc767648c6e021304374067d69c9f0bb9619dc7f4eedf983194baa9485c227",
       "size": 1848,
       "source": "qml/components/bar/arcane/TarotFace.qml"
+    },
+    {
+      "destination": "qml/components/bar/arcane/WallpaperPanel.qml",
+      "install": true,
+      "mode": "0644",
+      "sha256": "3037c0c1446845ad73ea0da4f4137393f2179f2cd43ab9a5a72d6a4e77b2813b",
+      "size": 4681,
+      "source": "qml/components/bar/arcane/WallpaperPanel.qml"
     },
     {
       "destination": "qml/components/bar/arcane/art/back.svg",
@@ -398,7 +414,7 @@
   "id": "arcane",
   "parts": {
     "bar": {
-      "bytes": 6072495,
+      "bytes": 6080220,
       "files": [
         "qml/components/bar/arcane/Bar.qml",
         "qml/components/bar/arcane/CardControls.qml",
@@ -408,7 +424,9 @@
         "qml/components/bar/arcane/Meter.qml",
         "qml/components/bar/arcane/Paper.qml",
         "qml/components/bar/arcane/Reading.qml",
+        "qml/components/bar/arcane/SettingsPanel.qml",
         "qml/components/bar/arcane/TarotFace.qml",
+        "qml/components/bar/arcane/WallpaperPanel.qml",
         "qml/components/bar/arcane/art/back.svg",
         "qml/components/bar/arcane/art/chariot.png",
         "qml/components/bar/arcane/art/chariot.svg",
@@ -437,7 +455,7 @@
       ]
     },
     "core": {
-      "bytes": 39706,
+      "bytes": 39943,
       "files": [
         "LICENSE",
         "PROVENANCE.txt",
@@ -446,7 +464,7 @@
       ]
     },
     "desktop": {
-      "bytes": 6255724,
+      "bytes": 6263449,
       "files": [
         "data/KEYBINDINGS.md",
         "data/keybindings.json",
@@ -463,7 +481,9 @@
         "qml/components/bar/arcane/Meter.qml",
         "qml/components/bar/arcane/Paper.qml",
         "qml/components/bar/arcane/Reading.qml",
+        "qml/components/bar/arcane/SettingsPanel.qml",
         "qml/components/bar/arcane/TarotFace.qml",
+        "qml/components/bar/arcane/WallpaperPanel.qml",
         "qml/components/bar/arcane/art/back.svg",
         "qml/components/bar/arcane/art/chariot.png",
         "qml/components/bar/arcane/art/chariot.svg",
@@ -496,7 +516,7 @@
       ]
     },
     "launcher/arcane-grimoire": {
-      "bytes": 50374,
+      "bytes": 50611,
       "files": [
         "qml/components/launcher/arcane-grimoire/Main.qml",
         "qml/components/launcher/arcane-grimoire/Preview.qml",
@@ -506,7 +526,7 @@
       ]
     },
     "settings/arcane-settings": {
-      "bytes": 40879,
+      "bytes": 41116,
       "files": [
         "data/settings/arcane-settings.json"
       ]
@@ -605,5 +625,5 @@
     },
     "standaloneBar": true
   },
-  "version": "0.2.0"
+  "version": "0.3.0"
 }

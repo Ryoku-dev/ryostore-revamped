@@ -14,15 +14,21 @@ Paper {
     property bool showWeather: true
     property bool opened: false
     property bool preview: false
-    ornament: false
+    ornament: true
     signal draw(string card)
+    signal settingsRequested()
+    signal wallpapersRequested()
     readonly property var spaces: C.workspaces(Wm.workspaces || [], output)
     readonly property var audio: R.Audio.sink ? R.Audio.sink.audio : null
     SystemClock { id: clock; precision: SystemClock.Minutes }
     implicitHeight: 48
     RowLayout {
-        anchors.fill: parent
-        anchors.margins: 8
+        anchors.left: parent.left
+        anchors.right: centre.left
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.leftMargin: 16
+        anchors.rightMargin: 12
+        height: 34
         spacing: 9
         InkButton {
             colors: root.colors
@@ -61,22 +67,33 @@ Paper {
         }
         Item { Layout.fillWidth: true }
         InkButton {
-            visible: root.showMedia && root.width > 1000 && R.Media.present
-            Layout.preferredWidth: Math.min(root.width*0.17, 210)
+            visible: root.showMedia && root.width > 1300 && R.Media.present
+            Layout.maximumWidth: 170
             colors: root.colors
             animate: root.motion
             text: "☾  " + R.Media.line
             onClicked: root.draw("moon")
         }
-        InkButton {
-            colors: root.colors
-            animate: root.motion
-            text: "☉  " + Qt.formatTime(clock.date, "hh:mm") + (root.width > 820 ? "  ·  " + Qt.formatDate(clock.date, "ddd dd MMM") : "")
-            onClicked: root.draw("sun")
-        }
+    }
+    InkButton {
+        id: centre
+        anchors.centerIn: parent
+        colors: root.colors
+        animate: root.motion
+        text: "☉  " + Qt.formatTime(clock.date, "hh:mm") + (root.width > 1100 ? "  ·  " + Qt.formatDate(clock.date, "ddd dd MMM") : "")
+        onClicked: root.draw("sun")
+    }
+    RowLayout {
+        anchors.left: centre.right
+        anchors.right: parent.right
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.leftMargin: 12
+        anchors.rightMargin: 16
+        height: 34
+        spacing: 6
         Item { Layout.fillWidth: true }
         InkButton {
-            visible: root.showWeather && root.width > 1050 && R.Weather.available
+            visible: root.showWeather && root.width > 1500 && R.Weather.available
             colors: root.colors
             animate: root.motion
             text: R.Weather.temp
@@ -85,7 +102,7 @@ Paper {
         InkButton {
             colors: root.colors
             animate: root.motion
-            text: "☆  " + (R.Network.connection.online ? "Linked" : "Offline")
+            text: root.width > 1000 ? "☆  " + (R.Network.connection.online ? "Linked" : "Offline") : "☆"
             onClicked: root.draw("star")
         }
         InkButton {
@@ -95,7 +112,7 @@ Paper {
             onClicked: root.draw("temperance")
         }
         InkButton {
-            visible: root.width > 680
+            visible: root.width > 950
             colors: root.colors
             animate: root.motion
             text: R.Notifs.hasUnread ? "✉  New" : "✉"
@@ -103,11 +120,13 @@ Paper {
             onClicked: root.draw("priestess")
         }
         InkButton {
-            visible: R.Battery.present && root.width > 820
+            visible: R.Battery.present && root.width > 1450
             colors: root.colors
             animate: root.motion
             text: R.Battery.pct+"%"
             onClicked: root.draw("wheel")
         }
+        InkButton { colors: root.colors; text: "▧"; Accessible.name: "Wallpapers"; onClicked: root.wallpapersRequested() }
+        InkButton { colors: root.colors; text: "⚙"; Accessible.name: "Arcane settings"; onClicked: root.settingsRequested() }
     }
 }

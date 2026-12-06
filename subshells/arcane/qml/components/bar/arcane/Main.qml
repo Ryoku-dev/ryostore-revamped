@@ -16,24 +16,27 @@ Item {
     property bool opened: false
     property string selection: ""
     property bool grimoireOpen: false
+    property string panel: ""
     readonly property bool motion: settings.motion && !R.Perf.reduceMotion
 
     function draw(id) {
         if (opened && id === "") { close(); return; }
-        if (opened && !grimoireOpen && reading.item && id !== "") {
+        if (opened && !grimoireOpen && panel === "" && reading.item && id !== "") {
             reading.item.choose(id);
             reading.item.activate();
             return;
         }
+        panel = "";
         selection = id;
         grimoireOpen = false;
         opened = true;
     }
-    function close() { opened = false; selection = ""; grimoireOpen = false; }
+    function close() { opened = false; selection = ""; grimoireOpen = false; panel = ""; }
+    function openPanel(name) { selection = ""; grimoireOpen = false; panel = name; opened = true; }
 
     S.ArcanePalette { id: scheme; night: settings.darkPaper }
     FileView {
-        id: prefs
+        id: settingsFile
         blockLoading: true
         path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME")+"/.config")+"/ryoku/subshells/arcane/settings.json"
         watchChanges: true
@@ -67,6 +70,8 @@ Item {
             showMedia: settings.showMedia
             showWeather: settings.showWeather
             onDraw: card => root.draw(card)
+            onSettingsRequested: root.openPanel("settings")
+            onWallpapersRequested: root.openPanel("wallpapers")
         }
         Component.onCompleted: {
             R.Shells.activeBarEdge = "top";
@@ -95,9 +100,9 @@ Item {
                 active: root.opened
                 anchors.horizontalCenter: parent.horizontalCenter
                 y: root.grimoireOpen ? Math.max(16,parent.height*0.19) : (parent.height-height)/2
-                width: Math.max(0,Math.min(root.grimoireOpen ? 620 : 920,parent.width-24))
-                height: Math.max(0,Math.min(root.grimoireOpen ? 430 : 720,parent.height-(root.grimoireOpen ? parent.height*0.19+24 : 24)))
-                sourceComponent: root.grimoireOpen ? book : deck
+                width: Math.max(0,Math.min(root.panel === "settings" ? 430 : root.panel === "wallpapers" ? 680 : root.grimoireOpen ? 620 : 920,parent.width-24))
+                height: Math.max(0,Math.min(root.panel === "settings" ? 360 : root.panel === "wallpapers" ? 460 : root.grimoireOpen ? 430 : 720,parent.height-(root.grimoireOpen ? parent.height*0.19+24 : 24)))
+                sourceComponent: root.panel === "settings" ? settingsPanel : root.panel === "wallpapers" ? wallpaperPanel : root.grimoireOpen ? book : deck
                 Component {
                     id: deck
                     Reading {
@@ -108,6 +113,20 @@ Item {
                         onGrimoireRequested: root.grimoireOpen = true
                         Component.onCompleted: if (root.selection !== "") { choose(root.selection); activate(); }
                     }
+                }
+                Component {
+                    id: settingsPanel
+                    SettingsPanel {
+                        colors: scheme
+                        prefs: settings
+                        onChanged: settingsFile.writeAdapter()
+                        onCloseRequested: root.close()
+                        onWallpapersRequested: root.openPanel("wallpapers")
+                    }
+                }
+                Component {
+                    id: wallpaperPanel
+                    WallpaperPanel { colors: scheme; output: root.output; onCloseRequested: root.close() }
                 }
                 Component {
                     id: book

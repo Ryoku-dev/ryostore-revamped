@@ -8,7 +8,7 @@ charcoal, ivory and muted rose. Choose the theme in Hub settings.
 
 Click Arcane to open a floating stack of cards in the centre of the screen. Use the mouse wheel, arrow buttons or
 keyboard arrows to browse. Click the front card or press Enter to turn it over and reveal its controls.
-The Magician opens the Grimoire directly. Click the reverse-side title or seal,
+The Magician opens the Grimoire directly. Click the caption below the card,
 click outside, or press Escape to return to the deck. Escape or an outside
 click closes the deck when browsing.
 
@@ -38,7 +38,7 @@ surfaces. Existing Ryoku shortcuts and recovery routes are preserved.
 - `qml/Preview.qml`: non-destructive interactive preview.
 - `qml/LayoutCheck.qml`: native layout regression fixture.
 
-Version 0.2 is unlisted. Original tarot artwork and source attribution are in
+Version 0.3 is unlisted. Original tarot artwork and source attribution are in
 PROVENANCE.txt. The resized and recolored PNG faces have SVG fallbacks.
 Inspired by diinki's Linux Antiquity, with no code or assets copied from it.
 
@@ -52,3 +52,5 @@ From the catalogue root:
 python3 tools/test.py subshells/arcane
 python3 tools/build.py subshells/arcane
 ```
+
+The bar includes compact settings and a wallpaper gallery. The gallery reads Ryogami’s configured static wallpaper directory and applies selected images on the current output through Ryogami. Advanced wallpaper options remain in Ryogami.
