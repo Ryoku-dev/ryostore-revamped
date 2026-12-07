@@ -12445,6 +12445,192 @@
       "sha": "6f1671a0521509f920f430aa5b7f0871b174cd84",
       "subject": "Gather the security commands under omarchy security (#21459)",
       "url": "https://github.com/basecamp/omarchy/commit/6f1671a0521509f920f430aa5b7f0871b174cd84"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "5167e7b83fe1d89f1ec2f24e55a2d1e476fb7aaa",
+      "subject": "Update translations (#22097)",
+      "url": "https://github.com/basecamp/omarchy/commit/5167e7b83fe1d89f1ec2f24e55a2d1e476fb7aaa"
+    },
+    {
+      "author": "abdel_kareem",
+      "sha": "1e9aa00227c9d4d78e055fcd6f6cad64d6bc8034",
+      "subject": "Grant active desktop user access to Qualcomm Hexagon NPU (#21464)",
+      "url": "https://github.com/basecamp/omarchy/commit/1e9aa00227c9d4d78e055fcd6f6cad64d6bc8034"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "93954aa5e170041ab04f52c3d737892b1f59cae0",
+      "subject": "Update translations (#22133)",
+      "url": "https://github.com/basecamp/omarchy/commit/93954aa5e170041ab04f52c3d737892b1f59cae0"
+    },
+    {
+      "author": "Vineeth Pillai",
+      "sha": "e650c3c96f71e465b73f155aaa97d91f03d75ddb",
+      "subject": "Install the right audio package on the HP OmniBook 3 16-ct0 (#22130)",
+      "url": "https://github.com/basecamp/omarchy/commit/e650c3c96f71e465b73f155aaa97d91f03d75ddb"
+    },
+    {
+      "author": "Bryan Reymander",
+      "sha": "7830876238a1ae646bb78b4584bc01de869efb47",
+      "subject": "Detect N1x GPUs with PCI ID 10de:2e03 (#16354)",
+      "url": "https://github.com/basecamp/omarchy/commit/7830876238a1ae646bb78b4584bc01de869efb47"
+    },
+    {
+      "author": "CyberZenSec",
+      "sha": "8b80f1df796d9910519db8431268635602d7e657",
+      "subject": "Tune USB/PCIe sleep wakeup on HP OmniBook 5 14-he0 (#21582)",
+      "url": "https://github.com/basecamp/omarchy/commit/8b80f1df796d9910519db8431268635602d7e657"
+    },
+    {
+      "author": "Teo",
+      "sha": "e0ae52369b831cfa1522391112ae68fdb85bd8a9",
+      "subject": "Keep the NVIDIA stack off on the Surface Laptop Ultra without a carveout memmap (#15888)",
+      "url": "https://github.com/basecamp/omarchy/commit/e0ae52369b831cfa1522391112ae68fdb85bd8a9"
+    },
+    {
+      "author": "Bill Burton",
+      "sha": "257af3eb06dd0e379daa5e3354415105bd8b57e3",
+      "subject": "Add front camera tuning and support hook for ASUS Zenbook A14 (UX3407NA) (#21026)",
+      "url": "https://github.com/basecamp/omarchy/commit/257af3eb06dd0e379daa5e3354415105bd8b57e3"
+    },
+    {
+      "author": "Bill Burton",
+      "sha": "ffb94f5c8bd7ab6300a784c26f021d957ae0c86f",
+      "subject": "Include Adreno X2 AQE microcode in Snapdragon X2 initramfs (#21429)",
+      "url": "https://github.com/basecamp/omarchy/commit/ffb94f5c8bd7ab6300a784c26f021d957ae0c86f"
+    },
+    {
+      "author": "saria-lh",
+      "sha": "fa4795d3e0d51f4730f4c3705bb21dcf045a73a2",
+      "subject": "Boot the LCD ASUS Vivobook S 14 S3407QA on its own device tree (#21989)",
+      "url": "https://github.com/basecamp/omarchy/commit/fa4795d3e0d51f4730f4c3705bb21dcf045a73a2"
+    },
+    {
+      "author": "Adrian Rangel",
+      "sha": "15c3d588dd495264a5ffc55075c9d4ac08e7cfb3",
+      "subject": "Run the Windows VM on aarch64 hosts as Windows 11 on ARM (#20648)",
+      "url": "https://github.com/basecamp/omarchy/commit/15c3d588dd495264a5ffc55075c9d4ac08e7cfb3"
+    },
+    {
+      "author": "Brett Gray",
+      "sha": "df0fb8e757f505f90a722c48dcf5bcd91e5d5c1a",
+      "subject": "Count rollcall audio that PipeWire keeps behind a DSP filter (#22081)",
+      "url": "https://github.com/basecamp/omarchy/commit/df0fb8e757f505f90a722c48dcf5bcd91e5d5c1a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "769adaf17211ed3e614ed486c0a52d12b9367f76",
+      "subject": "Update translations (#22166)",
+      "url": "https://github.com/basecamp/omarchy/commit/769adaf17211ed3e614ed486c0a52d12b9367f76"
+    },
+    {
+      "author": "Clay Stan",
+      "sha": "781b6b7291ead4234097f9e282f16efa78704c9e",
+      "subject": "Add Radxa Orion O6 and O6N board, Mali Vulkan, and CIX Sky1 audio support (#20090)",
+      "url": "https://github.com/basecamp/omarchy/commit/781b6b7291ead4234097f9e282f16efa78704c9e"
+    },
+    {
+      "author": "Vineeth Pillai",
+      "sha": "dcd54b07bd90018b87a146921f821d218e2133a2",
+      "subject": "Show the disk unlock prompt on the HP OmniBook 3 16-ct0 (#22129)",
+      "url": "https://github.com/basecamp/omarchy/commit/dcd54b07bd90018b87a146921f821d218e2133a2"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "9a8c3d2f174c93f1e6854996edc3bbd3b1456159",
+      "subject": "Match MBR boot entries in boot-switch and factory reset (#22170)",
+      "url": "https://github.com/basecamp/omarchy/commit/9a8c3d2f174c93f1e6854996edc3bbd3b1456159"
+    },
+    {
+      "author": "Kara Snep",
+      "sha": "f15016ce58f7314f4e1a1af10b2f76ae3e2d8a3b",
+      "subject": "Wait for Snapdragon camera sensors to bind before WirePlumber starts (#21271)",
+      "url": "https://github.com/basecamp/omarchy/commit/f15016ce58f7314f4e1a1af10b2f76ae3e2d8a3b"
+    },
+    {
+      "author": "Yuri (IURII) Trukhin",
+      "sha": "6e6453765afdf0606873f5828df292d601134a66",
+      "subject": "Give the ASUS ProArt P16 (N1x) the ProArt P14's room for USB4 docks (#16667)",
+      "url": "https://github.com/basecamp/omarchy/commit/6e6453765afdf0606873f5828df292d601134a66"
+    },
+    {
+      "author": "Yuri (IURII) Trukhin",
+      "sha": "a902efbdb292797013be2081a2ef10de08d0b423",
+      "subject": "Install ASUS's speaker amplifier tuning on the ASUS ProArt P16 (N1x) (#16663)",
+      "url": "https://github.com/basecamp/omarchy/commit/a902efbdb292797013be2081a2ef10de08d0b423"
+    },
+    {
+      "author": "Alessio Attilio",
+      "sha": "a31cf3f3b3d9e8c7ce71ea84099c706e51277238",
+      "subject": "Load Surface Pro 12 keyboard modules before disk unlock (#20263)",
+      "url": "https://github.com/basecamp/omarchy/commit/a31cf3f3b3d9e8c7ce71ea84099c706e51277238"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "39d35ba4f451ed784453e6ce96ef1be256a07e3f",
+      "subject": "Hold the Zenbook A16's NVMe link at PCIe Gen3 (#22132)",
+      "url": "https://github.com/basecamp/omarchy/commit/39d35ba4f451ed784453e6ce96ef1be256a07e3f"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "196bf5d06e3062f5b7107e8dfba27ce4a4dba081",
+      "subject": "Restore themed boot splash background and migrate existing installs to omarchy-splashd (#22198)",
+      "url": "https://github.com/basecamp/omarchy/commit/196bf5d06e3062f5b7107e8dfba27ce4a4dba081"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "415a76c0ae0d54f834e1e900af4544579b8b3a1f",
+      "subject": "Add automatic hardware-bound TPM2+PIN LUKS2 unlock and recovery-key overlay (#21887)",
+      "url": "https://github.com/basecamp/omarchy/commit/415a76c0ae0d54f834e1e900af4544579b8b3a1f"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "48acf783dd4a13826cefbd115aec5f929a057131",
+      "subject": "Update translations (#22212)",
+      "url": "https://github.com/basecamp/omarchy/commit/48acf783dd4a13826cefbd115aec5f929a057131"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "0b21a490f180f85a3019af4acb02eac73be9f440",
+      "subject": "Show Deep sleep and Stand-by in battery history, fix usage flush, and add omarchy-battery-usage (#22209)",
+      "url": "https://github.com/basecamp/omarchy/commit/0b21a490f180f85a3019af4acb02eac73be9f440"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ca97fa8ef658bd8f7d5726f14c35379d27e9e5e0",
+      "subject": "Update translations (#22217)",
+      "url": "https://github.com/basecamp/omarchy/commit/ca97fa8ef658bd8f7d5726f14c35379d27e9e5e0"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "1cf7bf1dd43711f3429865a90800c3130ce9f786",
+      "subject": "Revert \"Match MBR boot entries in boot-switch and factory reset\" (#22223)",
+      "url": "https://github.com/basecamp/omarchy/commit/1cf7bf1dd43711f3429865a90800c3130ce9f786"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "8e493c910ab4a1d5d4fdcc10fd7439f268c252fd",
+      "subject": "Require GPT partition table in omarchy-boot-switch (#22225)",
+      "url": "https://github.com/basecamp/omarchy/commit/8e493c910ab4a1d5d4fdcc10fd7439f268c252fd"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "d100f54ef3d845f6cc4e4ae84b7faa1c2118cdb8",
+      "subject": "Drop dangling BootOrder entries before setting the boot order (#22162)",
+      "url": "https://github.com/basecamp/omarchy/commit/d100f54ef3d845f6cc4e4ae84b7faa1c2118cdb8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "a5874a35ffd4c5ce111ed113776f858789504d98",
+      "subject": "Update translations (#22229)",
+      "url": "https://github.com/basecamp/omarchy/commit/a5874a35ffd4c5ce111ed113776f858789504d98"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "b4036b753a7655748669bcbfd9e5485627edeb3c",
+      "subject": "Use linear 55-80 C T2 Mac fan curve (#22208)",
+      "url": "https://github.com/basecamp/omarchy/commit/b4036b753a7655748669bcbfd9e5485627edeb3c"
     }
   ]
 }

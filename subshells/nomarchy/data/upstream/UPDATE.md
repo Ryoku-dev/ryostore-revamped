@@ -1,6 +1,6 @@
 ## Upstream update: nomarchy
 
-- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → 6f1671a05215](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...6f1671a0521509f920f430aa5b7f0871b174cd84) (pin kept)
+- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → b4036b753a76](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...b4036b753a7655748669bcbfd9e5485627edeb3c) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -14,8 +14,10 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 - [ ] qml/plugins/panels/bluetooth/Panel.qml (shell/plugins/panels/bluetooth/Panel.qml): overlapping upstream and local edits
 - [ ] qml/plugins/panels/dropbox/Service.qml (shell/plugins/panels/dropbox/Service.qml): overlapping upstream and local edits
 - [ ] qml/plugins/panels/network/Panel.qml (shell/plugins/panels/network/Panel.qml): overlapping upstream and local edits
+- [ ] qml/plugins/panels/power/Panel.qml (shell/plugins/panels/power/Panel.qml): overlapping upstream and local edits
 - [ ] qml/plugins/panels/tailscale/Service.qml (shell/plugins/panels/tailscale/Service.qml): overlapping upstream and local edits
 - [ ] qml/plugins/panels/weather/Panel.qml (shell/plugins/panels/weather/Panel.qml): overlapping upstream and local edits
+- [ ] qml/plugins/services/battery/Service.qml (shell/plugins/services/battery/Service.qml): overlapping upstream and local edits
 
 ### Blockers
 
@@ -30,6 +32,7 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 - Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-use: bin/omarchy-agent-account-use (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-audio-output-volume: bin/omarchy-audio-output-volume (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-bar: bin/omarchy-bar (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter bin/omarchy-battery-status: bin/omarchy-battery-status (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-brightness-display: bin/omarchy-brightness-display (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-default-agent: bin/omarchy-default-agent (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-default-editor: bin/omarchy-default-editor (Ryoku adapter (protected in schema 1).)
@@ -58,6 +61,11 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 - Upstream changed the source of Ryoku adapter qml/Host.qml: shell/shell.qml (Ryoku adapter (protected in schema 1).)
 - Derive on upstream head failed: default/hypr/looknfeel.lua: unrecognised Lua
 - 227 keybinding ledger finding(s) still need a decision; see data/KEYBINDINGS.md
+
+### Adopted upstream files
+
+- qml/plugins/panels/recoverykey/Panel.qml
+- qml/plugins/panels/recoverykey/manifest.json
 
 ### Review and acceptance
 
@@ -120,6 +128,8 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-audio-output-volume | bin/omarchy-audio-output-volume | shared | Ryoku adapter |
 | bin/omarchy-audio-tuning | outside port | shared | outside port |
 | bin/omarchy-bar | bin/omarchy-bar | bar | Ryoku adapter |
+| bin/omarchy-battery-status | bin/omarchy-battery-status | shared | Ryoku adapter |
+| bin/omarchy-battery-usage | outside port | shared | outside port |
 | bin/omarchy-bluetooth | outside port | shared | outside port |
 | bin/omarchy-boot-backend | outside port | shared | outside port |
 | bin/omarchy-boot-notify | outside port | shared | outside port |
@@ -128,14 +138,12 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-boot-switch | outside port | shared | outside port |
 | bin/omarchy-boot-sync | outside port | shared | outside port |
 | bin/omarchy-brightness-display | bin/omarchy-brightness-display | shared | Ryoku adapter |
+| bin/omarchy-camera-relay | outside port | shared | outside port |
 | bin/omarchy-camera-tuning | outside port | shared | outside port |
 | bin/omarchy-capture-color | outside port | shared | outside port |
 | bin/omarchy-clipboard-send | outside port | shared | outside port |
-| bin/omarchy-cmd-browser-prewarm-stop | outside port | shared | outside port |
-| bin/omarchy-cmd-complete | outside port | shared | outside port |
-| bin/omarchy-cmd-run | outside port | shared | outside port |
 
-All 5552 file changes are retained in `data/upstream/report.json`.
+All 5618 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 

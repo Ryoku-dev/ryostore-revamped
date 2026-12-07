@@ -5,12 +5,15 @@
     "owner": "required"
   },
   "acceptedRevision": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-  "adopted": [],
+  "adopted": [
+    "qml/plugins/panels/recoverykey/Panel.qml",
+    "qml/plugins/panels/recoverykey/manifest.json"
+  ],
   "automaticMerge": false,
   "blockers": [
-    "Candidate static validation failed: subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/nomarchy/Commons/Util.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/nomarchy/Commons/Util.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/README.md: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/README.md)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/bar/widgets/KeyboardLayout.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/bar/widgets/KeyboardLayout.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/bluetooth/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/bluetooth/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/dropbox/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/dropbox/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/network/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/network/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/tailscale/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/tailscale/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/weather/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/weather/Panel.qml)"
+    "Candidate static validation failed: subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/nomarchy/Commons/Util.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/nomarchy/Commons/Util.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/README.md: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/README.md)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/bar/widgets/KeyboardLayout.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/bar/widgets/KeyboardLayout.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/bluetooth/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/bluetooth/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/dropbox/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/dropbox/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/network/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/network/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/power/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/power/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/tailscale/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/tailscale/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/weather/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/weather/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/services/battery/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/services/battery/Service.qml)"
   ],
-  "candidate": "6f1671a0521509f920f430aa5b7f0871b174cd84",
+  "candidate": "b4036b753a7655748669bcbfd9e5485627edeb3c",
   "changes": [
     {
       "components": [
@@ -428,6 +431,26 @@
       "components": [
         "shared"
       ],
+      "disposition": "Ryoku adapter",
+      "local": "bin/omarchy-battery-status",
+      "new": "bin/omarchy-battery-status",
+      "old": "bin/omarchy-battery-status",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-battery-usage",
+      "old": "bin/omarchy-battery-usage",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "outside port",
       "local": null,
       "new": "bin/omarchy-bluetooth",
@@ -502,6 +525,16 @@
       "local": "bin/omarchy-brightness-display",
       "new": "bin/omarchy-brightness-display",
       "old": "bin/omarchy-brightness-display",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-camera-relay",
+      "old": "bin/omarchy-camera-relay",
       "status": "M"
     },
     {
@@ -640,6 +673,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-drive-password",
+      "old": "bin/omarchy-drive-password",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-drive-unlock",
       "old": "bin/omarchy-drive-unlock",
       "status": "M"
@@ -682,6 +725,36 @@
       "local": null,
       "new": "bin/omarchy-hw-intel-sof",
       "old": "bin/omarchy-hw-intel-sof",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-hw-platform",
+      "old": "bin/omarchy-hw-platform",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-hw-tpm2",
+      "old": "bin/omarchy-hw-tpm2",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-hw-wait-camera-access",
+      "old": "bin/omarchy-hw-wait-camera-access",
       "status": "M"
     },
     {
@@ -850,6 +923,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-luks-tpm2",
+      "old": "bin/omarchy-luks-tpm2",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-migrate",
       "old": "bin/omarchy-migrate",
       "status": "M"
@@ -863,6 +946,16 @@
       "new": "bin/omarchy-models",
       "old": "bin/omarchy-models",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-n1x-gpu-modules",
+      "old": "bin/omarchy-n1x-gpu-modules",
+      "status": "A"
     },
     {
       "components": [
@@ -1020,6 +1113,26 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-provision-first-run",
+      "old": "bin/omarchy-provision-first-run",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-provision-owner",
+      "old": "bin/omarchy-provision-owner",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-refresh-limine",
       "old": "bin/omarchy-refresh-limine",
       "status": "M"
@@ -1132,6 +1245,16 @@
       "local": "bin/omarchy-restart-shell",
       "new": "bin/omarchy-restart-shell",
       "old": "bin/omarchy-restart-shell",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-rollcall",
+      "old": "bin/omarchy-rollcall",
       "status": "M"
     },
     {
@@ -1670,6 +1793,66 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "default/alsa/ucm2/CIX/cix-ipbloq-hda/HiFi-orion-o6.conf",
+      "old": "default/alsa/ucm2/CIX/cix-ipbloq-hda/HiFi-orion-o6.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/alsa/ucm2/CIX/cix-ipbloq-hda/cix-ipbloq-hda.conf",
+      "old": "default/alsa/ucm2/CIX/cix-ipbloq-hda/cix-ipbloq-hda.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/alsa/ucm2/CIX/cix_sky1/HiFi.conf",
+      "old": "default/alsa/ucm2/CIX/cix_sky1/HiFi.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/alsa/ucm2/CIX/cix_sky1/cix_sky1.conf",
+      "old": "default/alsa/ucm2/CIX/cix_sky1/cix_sky1.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/alsa/ucm2/conf.d/cix-ipbloq-hda/cix-ipbloq-hda.conf",
+      "old": "default/alsa/ucm2/conf.d/cix-ipbloq-hda/cix-ipbloq-hda.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/alsa/ucm2/conf.d/cix_sky1/cix_sky1.conf",
+      "old": "default/alsa/ucm2/conf.d/cix_sky1/cix_sky1.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "default/bash/aliases",
       "old": "default/bash/aliases",
       "status": "M"
@@ -1723,6 +1906,26 @@
       "new": "default/boot/pacman/90-mkinitcpio-install.hook",
       "old": "default/boot/pacman/90-mkinitcpio-install.hook",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/camera/tunings/asus-zenbook-a14-ux3407na/ipa/simple/ov02c10.yaml",
+      "old": "default/camera/tunings/asus-zenbook-a14-ux3407na/ipa/simple/ov02c10.yaml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/camera/tunings/asus-zenbook-a14-ux3407na/tuning.conf",
+      "old": "default/camera/tunings/asus-zenbook-a14-ux3407na/tuning.conf",
+      "status": "A"
     },
     {
       "components": [
@@ -3895,6 +4098,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "default/splash/answer",
+      "old": "default/splash/answer",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "default/splash/hold",
       "old": "default/splash/hold",
       "status": "M"
@@ -3985,6 +4198,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "default/systemd/system/omarchy-zenbook-a16-nvme-gen3.service",
+      "old": "default/systemd/system/omarchy-zenbook-a16-nvme-gen3.service",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "default/systemd/user/omarchy-browser-prewarm.service",
       "old": "default/systemd/user/omarchy-browser-prewarm.service",
       "status": "M"
@@ -3998,6 +4221,16 @@
       "new": "default/systemd/user/omarchy-sleep-lock.service",
       "old": "default/systemd/user/omarchy-sleep-lock.service",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/udev/qualcomm-hexagon-npu.rules",
+      "old": "default/udev/qualcomm-hexagon-npu.rules",
+      "status": "A"
     },
     {
       "components": [
@@ -4325,6 +4558,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "etc/wireplumber/wireplumber.conf.d/50-cix-sky1-audio.conf",
+      "old": "etc/wireplumber/wireplumber.conf.d/50-cix-sky1-audio.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "icons/arcade/co.anysphere.cursor.svg.tpl",
       "old": "icons/arcade/co.anysphere.cursor.svg.tpl",
       "status": "M"
@@ -4405,9 +4648,39 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "install/hardware/asus/fix-asus-proart-p16-speakers.sh",
+      "old": "install/hardware/asus/fix-asus-proart-p16-speakers.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "install/hardware/asus/fix-asus-zenbook-14-ux3480qa-power.sh",
       "old": "install/hardware/asus/fix-asus-zenbook-14-ux3480qa-power.sh",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/asus/fix-asus-zenbook-a14-ux3407na-camera.sh",
+      "old": "install/hardware/asus/fix-asus-zenbook-a14-ux3407na-camera.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/asus/fix-asus-zenbook-a16-nvme.sh",
+      "old": "install/hardware/asus/fix-asus-zenbook-a16-nvme.sh",
+      "status": "A"
     },
     {
       "components": [
@@ -4425,8 +4698,58 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "install/hardware/asus/vivobook-s14.sh",
+      "old": "install/hardware/asus/vivobook-s14.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "install/hardware/bluetooth-privacy.sh",
       "old": "install/hardware/bluetooth-privacy.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/hp/fix-hp-omnibook-3-16-ct0-boot.sh",
+      "old": "install/hardware/hp/fix-hp-omnibook-3-16-ct0-boot.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/hp/fix-hp-omnibook-3-16-ct0-speakers.sh",
+      "old": "install/hardware/hp/fix-hp-omnibook-3-16-ct0-speakers.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/hp/fix-hp-omnibook-3-speakers.sh",
+      "old": "install/hardware/hp/fix-hp-omnibook-3-speakers.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/hp/fix-hp-omnibook-5-sleep.sh",
+      "old": "install/hardware/hp/fix-hp-omnibook-5-sleep.sh",
       "status": "A"
     },
     {
@@ -4475,8 +4798,58 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "install/hardware/microsoft/surface-pro-12.sh",
+      "old": "install/hardware/microsoft/surface-pro-12.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "install/hardware/microsoft/surface-pro-12th-edition.sh",
       "old": "install/hardware/microsoft/surface-pro-12th-edition.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/n1x.sh",
+      "old": "install/hardware/n1x.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/qualcomm/glymur-display.sh",
+      "old": "install/hardware/qualcomm/glymur-display.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/qualcomm/npu.sh",
+      "old": "install/hardware/qualcomm/npu.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/radxa/orion.sh",
+      "old": "install/hardware/radxa/orion.sh",
       "status": "A"
     },
     {
@@ -4548,6 +4921,16 @@
       "new": "install/provisioning/kmscon.sh",
       "old": "install/provisioning/kmscon.sh",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/user/first-run/disk-recovery-key.sh",
+      "old": "install/user/first-run/disk-recovery-key.sh",
+      "status": "A"
     },
     {
       "components": [
@@ -54425,6 +54808,26 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "migrations/1792977340.sh",
+      "old": "migrations/1792977340.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1793143637.sh",
+      "old": "migrations/1793143637.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "migrations/1793685083.sh",
       "old": "migrations/1793685083.sh",
       "status": "M"
@@ -54487,6 +54890,16 @@
       "local": null,
       "new": "migrations/1795943077.sh",
       "old": "migrations/1795943077.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796092766.sh",
+      "old": "migrations/1796092766.sh",
       "status": "A"
     },
     {
@@ -54605,6 +55018,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "migrations/1796274360.sh",
+      "old": "migrations/1796274360.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "migrations/1796287624.sh",
       "old": "migrations/1796287624.sh",
       "status": "A"
@@ -54637,6 +55060,16 @@
       "local": null,
       "new": "migrations/1796292212.sh",
       "old": "migrations/1796292212.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796295003.sh",
+      "old": "migrations/1796295003.sh",
       "status": "A"
     },
     {
@@ -54697,6 +55130,16 @@
       "local": null,
       "new": "migrations/1796346000.sh",
       "old": "migrations/1796346000.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796347250.sh",
+      "old": "migrations/1796347250.sh",
       "status": "A"
     },
     {
@@ -54767,6 +55210,66 @@
       "local": null,
       "new": "migrations/1796559010.sh",
       "old": "migrations/1796559010.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796567651.sh",
+      "old": "migrations/1796567651.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796567652.sh",
+      "old": "migrations/1796567652.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796583325.sh",
+      "old": "migrations/1796583325.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796591343.sh",
+      "old": "migrations/1796591343.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796615272.sh",
+      "old": "migrations/1796615272.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796627673.sh",
+      "old": "migrations/1796627673.sh",
       "status": "A"
     },
     {
@@ -55284,10 +55787,40 @@
         "shared"
       ],
       "disposition": "merged; local changes preserved",
+      "local": "qml/plugins/panels/power/Model.js",
+      "new": "shell/plugins/panels/power/Model.js",
+      "old": "shell/plugins/panels/power/Model.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "conflict",
       "local": "qml/plugins/panels/power/Panel.qml",
       "new": "shell/plugins/panels/power/Panel.qml",
       "old": "shell/plugins/panels/power/Panel.qml",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/plugins/panels/recoverykey/Panel.qml",
+      "new": "shell/plugins/panels/recoverykey/Panel.qml",
+      "old": "shell/plugins/panels/recoverykey/Panel.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/plugins/panels/recoverykey/manifest.json",
+      "new": "shell/plugins/panels/recoverykey/manifest.json",
+      "old": "shell/plugins/panels/recoverykey/manifest.json",
+      "status": "A"
     },
     {
       "components": [
@@ -55317,6 +55850,26 @@
       "local": "qml/plugins/panels/weather/Panel.qml",
       "new": "shell/plugins/panels/weather/Panel.qml",
       "old": "shell/plugins/panels/weather/Panel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "excluded: Ryoku's battery service (UPower through Ryoku) replaces Omarchy's sampled battery model and its always-on 30 s history timer; the power panel's battery-history chart is hidden for it.",
+      "local": null,
+      "new": "shell/plugins/services/battery/BatteryModel.js",
+      "old": "shell/plugins/services/battery/BatteryModel.js",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "conflict",
+      "local": "qml/plugins/services/battery/Service.qml",
+      "new": "shell/plugins/services/battery/Service.qml",
+      "old": "shell/plugins/services/battery/Service.qml",
       "status": "M"
     },
     {
@@ -55636,6 +56189,26 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/battery-status-test.sh",
+      "old": "test/shell.d/battery-status-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/battery-test.sh",
+      "old": "test/shell.d/battery-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/bluetooth-test.sh",
       "old": "test/shell.d/bluetooth-test.sh",
       "status": "M"
@@ -55728,6 +56301,16 @@
       "local": null,
       "new": "test/shell.d/boot-sync-test.sh",
       "old": "test/shell.d/boot-sync-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/camera-tuning-test.sh",
+      "old": "test/shell.d/camera-tuning-test.sh",
       "status": "M"
     },
     {
@@ -55896,6 +56479,26 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/hp-omnibook-5-sleep-test.sh",
+      "old": "test/shell.d/hp-omnibook-5-sleep-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/hw-n1x-test.sh",
+      "old": "test/shell.d/hw-n1x-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/hw-platform-test.sh",
       "old": "test/shell.d/hw-platform-test.sh",
       "status": "M"
@@ -55989,6 +56592,16 @@
       "new": "test/shell.d/local-models-test.sh",
       "old": "test/shell.d/local-models-test.sh",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/luks-tpm2-test.sh",
+      "old": "test/shell.d/luks-tpm2-test.sh",
+      "status": "A"
     },
     {
       "components": [
@@ -56156,6 +56769,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/power-test.sh",
+      "old": "test/shell.d/power-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/powerprofiles-set-test.sh",
       "old": "test/shell.d/powerprofiles-set-test.sh",
       "status": "M"
@@ -56199,6 +56822,16 @@
       "new": "test/shell.d/resync-time-dispatcher-test.sh",
       "old": "test/shell.d/resync-time-dispatcher-test.sh",
       "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/rollcall-test.sh",
+      "old": "test/shell.d/rollcall-test.sh",
+      "status": "M"
     },
     {
       "components": [
@@ -56376,6 +57009,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/systemd-test.sh",
+      "old": "test/shell.d/systemd-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/tailscale-receive-test.sh",
       "old": "test/shell.d/tailscale-receive-test.sh",
       "status": "M"
@@ -56506,9 +57149,29 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/vulkan-mali-test.sh",
+      "old": "test/shell.d/vulkan-mali-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/weather-unit-test.sh",
       "old": "test/shell.d/weather-unit-test.sh",
       "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/windows-vm-compose-test.sh",
+      "old": "test/shell.d/windows-vm-compose-test.sh",
+      "status": "M"
     },
     {
       "components": [
@@ -56563,6 +57226,11 @@
       "target": "qml/plugins/panels/network/Panel.qml"
     },
     {
+      "path": "shell/plugins/panels/power/Panel.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/panels/power/Panel.qml"
+    },
+    {
       "path": "shell/plugins/panels/tailscale/Service.qml",
       "reason": "overlapping upstream and local edits",
       "target": "qml/plugins/panels/tailscale/Service.qml"
@@ -56571,6 +57239,11 @@
       "path": "shell/plugins/panels/weather/Panel.qml",
       "reason": "overlapping upstream and local edits",
       "target": "qml/plugins/panels/weather/Panel.qml"
+    },
+    {
+      "path": "shell/plugins/services/battery/Service.qml",
+      "reason": "overlapping upstream and local edits",
+      "target": "qml/plugins/services/battery/Service.qml"
     }
   ],
   "disabled": false,
@@ -58830,12 +59503,198 @@
       "sha": "6f1671a0521509f920f430aa5b7f0871b174cd84",
       "subject": "Gather the security commands under omarchy security (#21459)",
       "url": "https://github.com/basecamp/omarchy/commit/6f1671a0521509f920f430aa5b7f0871b174cd84"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "5167e7b83fe1d89f1ec2f24e55a2d1e476fb7aaa",
+      "subject": "Update translations (#22097)",
+      "url": "https://github.com/basecamp/omarchy/commit/5167e7b83fe1d89f1ec2f24e55a2d1e476fb7aaa"
+    },
+    {
+      "author": "abdel_kareem",
+      "sha": "1e9aa00227c9d4d78e055fcd6f6cad64d6bc8034",
+      "subject": "Grant active desktop user access to Qualcomm Hexagon NPU (#21464)",
+      "url": "https://github.com/basecamp/omarchy/commit/1e9aa00227c9d4d78e055fcd6f6cad64d6bc8034"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "93954aa5e170041ab04f52c3d737892b1f59cae0",
+      "subject": "Update translations (#22133)",
+      "url": "https://github.com/basecamp/omarchy/commit/93954aa5e170041ab04f52c3d737892b1f59cae0"
+    },
+    {
+      "author": "Vineeth Pillai",
+      "sha": "e650c3c96f71e465b73f155aaa97d91f03d75ddb",
+      "subject": "Install the right audio package on the HP OmniBook 3 16-ct0 (#22130)",
+      "url": "https://github.com/basecamp/omarchy/commit/e650c3c96f71e465b73f155aaa97d91f03d75ddb"
+    },
+    {
+      "author": "Bryan Reymander",
+      "sha": "7830876238a1ae646bb78b4584bc01de869efb47",
+      "subject": "Detect N1x GPUs with PCI ID 10de:2e03 (#16354)",
+      "url": "https://github.com/basecamp/omarchy/commit/7830876238a1ae646bb78b4584bc01de869efb47"
+    },
+    {
+      "author": "CyberZenSec",
+      "sha": "8b80f1df796d9910519db8431268635602d7e657",
+      "subject": "Tune USB/PCIe sleep wakeup on HP OmniBook 5 14-he0 (#21582)",
+      "url": "https://github.com/basecamp/omarchy/commit/8b80f1df796d9910519db8431268635602d7e657"
+    },
+    {
+      "author": "Teo",
+      "sha": "e0ae52369b831cfa1522391112ae68fdb85bd8a9",
+      "subject": "Keep the NVIDIA stack off on the Surface Laptop Ultra without a carveout memmap (#15888)",
+      "url": "https://github.com/basecamp/omarchy/commit/e0ae52369b831cfa1522391112ae68fdb85bd8a9"
+    },
+    {
+      "author": "Bill Burton",
+      "sha": "257af3eb06dd0e379daa5e3354415105bd8b57e3",
+      "subject": "Add front camera tuning and support hook for ASUS Zenbook A14 (UX3407NA) (#21026)",
+      "url": "https://github.com/basecamp/omarchy/commit/257af3eb06dd0e379daa5e3354415105bd8b57e3"
+    },
+    {
+      "author": "Bill Burton",
+      "sha": "ffb94f5c8bd7ab6300a784c26f021d957ae0c86f",
+      "subject": "Include Adreno X2 AQE microcode in Snapdragon X2 initramfs (#21429)",
+      "url": "https://github.com/basecamp/omarchy/commit/ffb94f5c8bd7ab6300a784c26f021d957ae0c86f"
+    },
+    {
+      "author": "saria-lh",
+      "sha": "fa4795d3e0d51f4730f4c3705bb21dcf045a73a2",
+      "subject": "Boot the LCD ASUS Vivobook S 14 S3407QA on its own device tree (#21989)",
+      "url": "https://github.com/basecamp/omarchy/commit/fa4795d3e0d51f4730f4c3705bb21dcf045a73a2"
+    },
+    {
+      "author": "Adrian Rangel",
+      "sha": "15c3d588dd495264a5ffc55075c9d4ac08e7cfb3",
+      "subject": "Run the Windows VM on aarch64 hosts as Windows 11 on ARM (#20648)",
+      "url": "https://github.com/basecamp/omarchy/commit/15c3d588dd495264a5ffc55075c9d4ac08e7cfb3"
+    },
+    {
+      "author": "Brett Gray",
+      "sha": "df0fb8e757f505f90a722c48dcf5bcd91e5d5c1a",
+      "subject": "Count rollcall audio that PipeWire keeps behind a DSP filter (#22081)",
+      "url": "https://github.com/basecamp/omarchy/commit/df0fb8e757f505f90a722c48dcf5bcd91e5d5c1a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "769adaf17211ed3e614ed486c0a52d12b9367f76",
+      "subject": "Update translations (#22166)",
+      "url": "https://github.com/basecamp/omarchy/commit/769adaf17211ed3e614ed486c0a52d12b9367f76"
+    },
+    {
+      "author": "Clay Stan",
+      "sha": "781b6b7291ead4234097f9e282f16efa78704c9e",
+      "subject": "Add Radxa Orion O6 and O6N board, Mali Vulkan, and CIX Sky1 audio support (#20090)",
+      "url": "https://github.com/basecamp/omarchy/commit/781b6b7291ead4234097f9e282f16efa78704c9e"
+    },
+    {
+      "author": "Vineeth Pillai",
+      "sha": "dcd54b07bd90018b87a146921f821d218e2133a2",
+      "subject": "Show the disk unlock prompt on the HP OmniBook 3 16-ct0 (#22129)",
+      "url": "https://github.com/basecamp/omarchy/commit/dcd54b07bd90018b87a146921f821d218e2133a2"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "9a8c3d2f174c93f1e6854996edc3bbd3b1456159",
+      "subject": "Match MBR boot entries in boot-switch and factory reset (#22170)",
+      "url": "https://github.com/basecamp/omarchy/commit/9a8c3d2f174c93f1e6854996edc3bbd3b1456159"
+    },
+    {
+      "author": "Kara Snep",
+      "sha": "f15016ce58f7314f4e1a1af10b2f76ae3e2d8a3b",
+      "subject": "Wait for Snapdragon camera sensors to bind before WirePlumber starts (#21271)",
+      "url": "https://github.com/basecamp/omarchy/commit/f15016ce58f7314f4e1a1af10b2f76ae3e2d8a3b"
+    },
+    {
+      "author": "Yuri (IURII) Trukhin",
+      "sha": "6e6453765afdf0606873f5828df292d601134a66",
+      "subject": "Give the ASUS ProArt P16 (N1x) the ProArt P14's room for USB4 docks (#16667)",
+      "url": "https://github.com/basecamp/omarchy/commit/6e6453765afdf0606873f5828df292d601134a66"
+    },
+    {
+      "author": "Yuri (IURII) Trukhin",
+      "sha": "a902efbdb292797013be2081a2ef10de08d0b423",
+      "subject": "Install ASUS's speaker amplifier tuning on the ASUS ProArt P16 (N1x) (#16663)",
+      "url": "https://github.com/basecamp/omarchy/commit/a902efbdb292797013be2081a2ef10de08d0b423"
+    },
+    {
+      "author": "Alessio Attilio",
+      "sha": "a31cf3f3b3d9e8c7ce71ea84099c706e51277238",
+      "subject": "Load Surface Pro 12 keyboard modules before disk unlock (#20263)",
+      "url": "https://github.com/basecamp/omarchy/commit/a31cf3f3b3d9e8c7ce71ea84099c706e51277238"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "39d35ba4f451ed784453e6ce96ef1be256a07e3f",
+      "subject": "Hold the Zenbook A16's NVMe link at PCIe Gen3 (#22132)",
+      "url": "https://github.com/basecamp/omarchy/commit/39d35ba4f451ed784453e6ce96ef1be256a07e3f"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "196bf5d06e3062f5b7107e8dfba27ce4a4dba081",
+      "subject": "Restore themed boot splash background and migrate existing installs to omarchy-splashd (#22198)",
+      "url": "https://github.com/basecamp/omarchy/commit/196bf5d06e3062f5b7107e8dfba27ce4a4dba081"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "415a76c0ae0d54f834e1e900af4544579b8b3a1f",
+      "subject": "Add automatic hardware-bound TPM2+PIN LUKS2 unlock and recovery-key overlay (#21887)",
+      "url": "https://github.com/basecamp/omarchy/commit/415a76c0ae0d54f834e1e900af4544579b8b3a1f"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "48acf783dd4a13826cefbd115aec5f929a057131",
+      "subject": "Update translations (#22212)",
+      "url": "https://github.com/basecamp/omarchy/commit/48acf783dd4a13826cefbd115aec5f929a057131"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "0b21a490f180f85a3019af4acb02eac73be9f440",
+      "subject": "Show Deep sleep and Stand-by in battery history, fix usage flush, and add omarchy-battery-usage (#22209)",
+      "url": "https://github.com/basecamp/omarchy/commit/0b21a490f180f85a3019af4acb02eac73be9f440"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ca97fa8ef658bd8f7d5726f14c35379d27e9e5e0",
+      "subject": "Update translations (#22217)",
+      "url": "https://github.com/basecamp/omarchy/commit/ca97fa8ef658bd8f7d5726f14c35379d27e9e5e0"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "1cf7bf1dd43711f3429865a90800c3130ce9f786",
+      "subject": "Revert \"Match MBR boot entries in boot-switch and factory reset\" (#22223)",
+      "url": "https://github.com/basecamp/omarchy/commit/1cf7bf1dd43711f3429865a90800c3130ce9f786"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "8e493c910ab4a1d5d4fdcc10fd7439f268c252fd",
+      "subject": "Require GPT partition table in omarchy-boot-switch (#22225)",
+      "url": "https://github.com/basecamp/omarchy/commit/8e493c910ab4a1d5d4fdcc10fd7439f268c252fd"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "d100f54ef3d845f6cc4e4ae84b7faa1c2118cdb8",
+      "subject": "Drop dangling BootOrder entries before setting the boot order (#22162)",
+      "url": "https://github.com/basecamp/omarchy/commit/d100f54ef3d845f6cc4e4ae84b7faa1c2118cdb8"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "a5874a35ffd4c5ce111ed113776f858789504d98",
+      "subject": "Update translations (#22229)",
+      "url": "https://github.com/basecamp/omarchy/commit/a5874a35ffd4c5ce111ed113776f858789504d98"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "b4036b753a7655748669bcbfd9e5485627edeb3c",
+      "subject": "Use linear 55-80 C T2 Mac fan curve (#22208)",
+      "url": "https://github.com/basecamp/omarchy/commit/b4036b753a7655748669bcbfd9e5485627edeb3c"
     }
   ],
   "upstreams": [
     {
       "accepted": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "candidate": "6f1671a0521509f920f430aa5b7f0871b174cd84",
+      "candidate": "b4036b753a7655748669bcbfd9e5485627edeb3c",
       "previous": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "repo": "basecamp/omarchy"
     }
@@ -58848,6 +59707,7 @@
     "Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-use: bin/omarchy-agent-account-use (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-audio-output-volume: bin/omarchy-audio-output-volume (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-bar: bin/omarchy-bar (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter bin/omarchy-battery-status: bin/omarchy-battery-status (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-brightness-display: bin/omarchy-brightness-display (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-default-agent: bin/omarchy-default-agent (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-default-editor: bin/omarchy-default-editor (Ryoku adapter (protected in schema 1).)",
