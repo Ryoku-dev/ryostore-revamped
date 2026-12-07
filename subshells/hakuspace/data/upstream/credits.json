@@ -48,6 +48,54 @@
       "sha": "f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba",
       "subject": "update README screenshot",
       "url": "https://github.com/hakuimaku/hakuspace/commit/f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "466bad528dcb901defc110985d9894e935d1065e",
+      "subject": "hikai(sound): add monoline sound effects with pulse-simple daemon (#39)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/466bad528dcb901defc110985d9894e935d1065e"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "1c2811d673ec2fd8c0c3326a9495339c02267c56",
+      "subject": "thunar: add document templates and default mime apps",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/1c2811d673ec2fd8c0c3326a9495339c02267c56"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "f477767e397f30ede851e98e4195224719dc8bad",
+      "subject": "niri: bind alt-tab switcher across all workspaces",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f477767e397f30ede851e98e4195224719dc8bad"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "5ac2f7735a7e59e0628b041d4848709e6be0fb27",
+      "subject": "mango: use native switcher across all workspaces for alt-tab",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/5ac2f7735a7e59e0628b041d4848709e6be0fb27"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "d23b582182d8ad6b8d97d02716a0e46990b98ff2",
+      "subject": "labwc: include all workspaces in alt-tab window switcher",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/d23b582182d8ad6b8d97d02716a0e46990b98ff2"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "d6e3ddea025560bf121ae00534f829d40bc1c281",
+      "subject": "core(theme): style mangowm switcher title bar with theme tokens",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/d6e3ddea025560bf121ae00534f829d40bc1c281"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "6833dace4f57b5110a18feeb0dbf9060ff7624b0",
+      "subject": "core(display): add wired screen sharing and remap record keybinds",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/6833dace4f57b5110a18feeb0dbf9060ff7624b0"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "edcff811cb540bec5ec8ee7545a0002f945a6194",
+      "subject": "hikai(workspaces): highlight and group extended display workspaces",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/edcff811cb540bec5ec8ee7545a0002f945a6194"
     }
   ]
 }

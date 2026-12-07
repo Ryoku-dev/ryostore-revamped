@@ -1,12 +1,62 @@
 ## Upstream update: hakuspace
 
-- [hakuimaku/hakuspace](https://github.com/hakuimaku/hakuspace): [1cc1afbb7ba2 → f8ed7f74fb79](https://github.com/hakuimaku/hakuspace/compare/1cc1afbb7ba2812cb84eac2f104396769de30f50...f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba) (pin kept)
+- [hakuimaku/hakuspace](https://github.com/hakuimaku/hakuspace): [1cc1afbb7ba2 → edcff811cb54](https://github.com/hakuimaku/hakuspace/compare/1cc1afbb7ba2812cb84eac2f104396769de30f50...edcff811cb540bec5ec8ee7545a0002f945a6194) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
 ### Blockers
 
 - Candidate static validation failed: subshells/hakuspace/data/presets/hakuspace-green-light.json: derived file is stale; regenerate it with tools/upstream.py subshells/hakuspace/data/presets/hakuspace-green.json: derived file is stale; regenerate it with tools/upstream.py subshells/hakuspace/data/presets/hakuspace-grey-light.json: derived file is stale; regenerate it with tools/upstream.py subshells/hakuspace/data/presets/hakuspace-grey.json: derived file is stale; regenerate it with tools/upstream.py sub...
+
+### Warnings
+
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/Audio.qml: src/home/.config/quickshell/hakuspace/services/Audio.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/Brightness.qml: src/home/.config/quickshell/hakuspace/services/Brightness.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/DeviceHubService.qml: src/home/.config/quickshell/hakuspace/services/DeviceHubService.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/LockState.qml: src/home/.config/quickshell/hakuspace/services/LockState.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/Notifications.qml: src/home/.config/quickshell/hakuspace/services/Notifications.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/PowerProfile.qml: src/home/.config/quickshell/hakuspace/services/PowerProfile.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/Recorder.qml: src/home/.config/quickshell/hakuspace/services/Recorder.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/ShellSettingsStore.qml: src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/qmldir: src/home/.config/quickshell/hakuspace/services/qmldir (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+
+### Adopted upstream files
+
+- qml/hakuspace/assets/sounds/obsidian/dashboard.close.wav
+- qml/hakuspace/assets/sounds/obsidian/dashboard.open.wav
+- qml/hakuspace/assets/sounds/obsidian/device.connect.wav
+- qml/hakuspace/assets/sounds/obsidian/device.disconnect.wav
+- qml/hakuspace/assets/sounds/obsidian/drawer.close.wav
+- qml/hakuspace/assets/sounds/obsidian/drawer.open.wav
+- qml/hakuspace/assets/sounds/obsidian/lock.engage.wav
+- qml/hakuspace/assets/sounds/obsidian/lock.error.wav
+- qml/hakuspace/assets/sounds/obsidian/lock.unlock.wav
+- qml/hakuspace/assets/sounds/obsidian/notify.critical.wav
+- qml/hakuspace/assets/sounds/obsidian/notify.dismiss.wav
+- qml/hakuspace/assets/sounds/obsidian/notify.normal.wav
+- qml/hakuspace/assets/sounds/obsidian/osd.brightness.wav
+- qml/hakuspace/assets/sounds/obsidian/osd.mute.wav
+- qml/hakuspace/assets/sounds/obsidian/osd.volume.wav
+- qml/hakuspace/assets/sounds/obsidian/power.profile.wav
+- qml/hakuspace/assets/sounds/obsidian/recorder.start.wav
+- qml/hakuspace/assets/sounds/obsidian/recorder.stop.wav
+- qml/hakuspace/assets/sounds/obsidian/sidebar.close.wav
+- qml/hakuspace/assets/sounds/obsidian/sidebar.open.wav
+- qml/hakuspace/assets/sounds/obsidian/tab.switch.wav
+- qml/hakuspace/assets/sounds/obsidian/timer.complete.wav
+- qml/hakuspace/assets/sounds/obsidian/timer.pause.wav
+- qml/hakuspace/assets/sounds/obsidian/timer.start.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.click.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.confirm.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.error.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.hover.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.slider.tick.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.toggle.off.wav
+- qml/hakuspace/assets/sounds/obsidian/ui.toggle.on.wav
+- qml/hakuspace/assets/sounds/obsidian/workspace.switch.wav
+- qml/hakuspace/components/actionmenu/pages/DisplaySharePage.qml
+- qml/hakuspace/services/SoundEffects.qml
+- qml/hakuspace/services/sound/hikai_sound_daemon.py
 
 ### Review and acceptance
 
@@ -40,12 +90,71 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | --- | --- | --- | --- |
 | README.md | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
 | assets/screenshot/hikai-3.webp | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| docs/core/util.md | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| docs/management.md | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| docs/vietnamese/VN_management.md | outside port | shared | excluded: Upstream documentation and screenshots; README.md credits the project and links them. |
+| scripts/desktop_defaults.sh | outside port | desktop | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| scripts/directories.sh | outside port | shared | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| scripts/registry.sh | outside port | shared | excluded: Installer, updater and packaging; the Ryoku store installs the item. |
+| src/core/README.md | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/classic/display_share_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/facade/display_share.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/hikai/hikai_settings_ctl.py | outside port | settings | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/shared/display_share_ctl.py | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/shared/gen_style.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/home/.config/hypr/config/keybinding.lua | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
+| src/home/.config/labwc/rc.xml | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
+| src/home/.config/mango/bind.conf | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
+| src/home/.config/mimeapps.list | outside port | shared | excluded: Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own. |
+| src/home/.config/niri/keybinds.kdl | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/dashboard.close.wav | qml/hakuspace/assets/sounds/obsidian/dashboard.close.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/dashboard.open.wav | qml/hakuspace/assets/sounds/obsidian/dashboard.open.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/device.connect.wav | qml/hakuspace/assets/sounds/obsidian/device.connect.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/device.disconnect.wav | qml/hakuspace/assets/sounds/obsidian/device.disconnect.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/drawer.close.wav | qml/hakuspace/assets/sounds/obsidian/drawer.close.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/drawer.open.wav | qml/hakuspace/assets/sounds/obsidian/drawer.open.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/lock.engage.wav | qml/hakuspace/assets/sounds/obsidian/lock.engage.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/lock.error.wav | qml/hakuspace/assets/sounds/obsidian/lock.error.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/lock.unlock.wav | qml/hakuspace/assets/sounds/obsidian/lock.unlock.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/notify.critical.wav | qml/hakuspace/assets/sounds/obsidian/notify.critical.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/notify.dismiss.wav | qml/hakuspace/assets/sounds/obsidian/notify.dismiss.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/notify.normal.wav | qml/hakuspace/assets/sounds/obsidian/notify.normal.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/osd.brightness.wav | qml/hakuspace/assets/sounds/obsidian/osd.brightness.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/osd.mute.wav | qml/hakuspace/assets/sounds/obsidian/osd.mute.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/osd.volume.wav | qml/hakuspace/assets/sounds/obsidian/osd.volume.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/power.profile.wav | qml/hakuspace/assets/sounds/obsidian/power.profile.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/recorder.start.wav | qml/hakuspace/assets/sounds/obsidian/recorder.start.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/recorder.stop.wav | qml/hakuspace/assets/sounds/obsidian/recorder.stop.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/sidebar.close.wav | qml/hakuspace/assets/sounds/obsidian/sidebar.close.wav | bar | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/sidebar.open.wav | qml/hakuspace/assets/sounds/obsidian/sidebar.open.wav | bar | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/tab.switch.wav | qml/hakuspace/assets/sounds/obsidian/tab.switch.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/timer.complete.wav | qml/hakuspace/assets/sounds/obsidian/timer.complete.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/timer.pause.wav | qml/hakuspace/assets/sounds/obsidian/timer.pause.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/timer.start.wav | qml/hakuspace/assets/sounds/obsidian/timer.start.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.click.wav | qml/hakuspace/assets/sounds/obsidian/ui.click.wav | shared | adopted |
+| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.confirm.wav | qml/hakuspace/assets/sounds/obsidian/ui.confirm.wav | shared | adopted |
+
+All 90 file changes are retained in `data/upstream/report.json`.
+
+### Changed shortcut definitions
+
+- src/home/.config/hypr/config/keybinding.lua: 72 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- src/home/.config/mango/bind.conf: 77 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- src/home/.config/niri/keybinds.kdl: 91 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 
 ### Contributor credit
 
 Upstream commits (original authors and links):
 
 - [f8ed7f74fb79](https://github.com/hakuimaku/hakuspace/commit/f8ed7f74fb79ef7b5d496b2422a6cc3f9da56aba) — hakuimaku: update README screenshot
+- [466bad528dcb](https://github.com/hakuimaku/hakuspace/commit/466bad528dcb901defc110985d9894e935d1065e) — hakuimaku: hikai(sound): add monoline sound effects with pulse-simple daemon (#39)
+- [1c2811d673ec](https://github.com/hakuimaku/hakuspace/commit/1c2811d673ec2fd8c0c3326a9495339c02267c56) — hakuimaku: thunar: add document templates and default mime apps
+- [f477767e397f](https://github.com/hakuimaku/hakuspace/commit/f477767e397f30ede851e98e4195224719dc8bad) — hakuimaku: niri: bind alt-tab switcher across all workspaces
+- [5ac2f7735a7e](https://github.com/hakuimaku/hakuspace/commit/5ac2f7735a7e59e0628b041d4848709e6be0fb27) — hakuimaku: mango: use native switcher across all workspaces for alt-tab
+- [d23b582182d8](https://github.com/hakuimaku/hakuspace/commit/d23b582182d8ad6b8d97d02716a0e46990b98ff2) — hakuimaku: labwc: include all workspaces in alt-tab window switcher
+- [d6e3ddea0255](https://github.com/hakuimaku/hakuspace/commit/d6e3ddea025560bf121ae00534f829d40bc1c281) — hakuimaku: core(theme): style mangowm switcher title bar with theme tokens
+- [6833dace4f57](https://github.com/hakuimaku/hakuspace/commit/6833dace4f57b5110a18feeb0dbf9060ff7624b0) — hakuimaku: core(display): add wired screen sharing and remap record keybinds
+- [edcff811cb54](https://github.com/hakuimaku/hakuspace/commit/edcff811cb540bec5ec8ee7545a0002f945a6194) — hakuimaku: hikai(workspaces): highlight and group extended display workspaces
 
 Local port contributors: carlos.
 Original licences and notices are retained. Credit is recorded without attribution trailers.
