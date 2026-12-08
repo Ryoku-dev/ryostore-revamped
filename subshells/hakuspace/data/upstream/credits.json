@@ -96,6 +96,36 @@
       "sha": "edcff811cb540bec5ec8ee7545a0002f945a6194",
       "subject": "hikai(workspaces): highlight and group extended display workspaces",
       "url": "https://github.com/hakuimaku/hakuspace/commit/edcff811cb540bec5ec8ee7545a0002f945a6194"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "f817d13e02cb069fc3036388c9fdb8cbf162cf07",
+      "subject": "core(theme): update color0 to match surface for better readability in dark mode",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f817d13e02cb069fc3036388c9fdb8cbf162cf07"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "cdfb6bda05cc20f7761fb9f15c1f95533b0127f1",
+      "subject": "core(fastfetch): update disk module key and format for improved display",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/cdfb6bda05cc20f7761fb9f15c1f95533b0127f1"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "1786654b584c8420f2ab7f7128225e9f32f9ecf7",
+      "subject": "hyprland: enable wobble, haze blur, motion blur and speed up animations",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/1786654b584c8420f2ab7f7128225e9f32f9ecf7"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "b6503975dc6973579e1d1b6e86613ea86cb0cc74",
+      "subject": "hyprland: refactor window and layer rules into data tables",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/b6503975dc6973579e1d1b6e86613ea86cb0cc74"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "4740d3e072a743773a93372fb0f2536eb10e2d8a",
+      "subject": "hikai(hakumenu): add expand open animation and setting",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/4740d3e072a743773a93372fb0f2536eb10e2d8a"
     }
   ]
 }

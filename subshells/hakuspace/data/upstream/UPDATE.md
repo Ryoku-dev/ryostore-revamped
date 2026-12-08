@@ -1,6 +1,6 @@
 ## Upstream update: hakuspace
 
-- [hakuimaku/hakuspace](https://github.com/hakuimaku/hakuspace): [1cc1afbb7ba2 → edcff811cb54](https://github.com/hakuimaku/hakuspace/compare/1cc1afbb7ba2812cb84eac2f104396769de30f50...edcff811cb540bec5ec8ee7545a0002f945a6194) (pin kept)
+- [hakuimaku/hakuspace](https://github.com/hakuimaku/hakuspace): [1cc1afbb7ba2 → 4740d3e072a7](https://github.com/hakuimaku/hakuspace/compare/1cc1afbb7ba2812cb84eac2f104396769de30f50...4740d3e072a743773a93372fb0f2536eb10e2d8a) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -100,9 +100,14 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | src/core/classic/display_share_rofi.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
 | src/core/facade/display_share.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
 | src/core/hikai/hikai_settings_ctl.py | outside port | settings | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/core/hikai/kitty_theme_ctl.py | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
 | src/core/shared/display_share_ctl.py | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
 | src/core/shared/gen_style.sh | outside port | shared | excluded: Headless backend scripts behind upstream&#x27;s QML. Ryoku&#x27;s daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts. |
+| src/home/.config/fastfetch/config.jsonc | outside port | shared | excluded: Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own. |
+| src/home/.config/hypr/config/animation.lua | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
+| src/home/.config/hypr/config/config.lua | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
 | src/home/.config/hypr/config/keybinding.lua | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
+| src/home/.config/hypr/config/rule.lua | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
 | src/home/.config/labwc/rc.xml | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
 | src/home/.config/mango/bind.conf | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
 | src/home/.config/mimeapps.list | outside port | shared | excluded: Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own. |
@@ -128,13 +133,8 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/sidebar.close.wav | qml/hakuspace/assets/sounds/obsidian/sidebar.close.wav | bar | adopted |
 | src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/sidebar.open.wav | qml/hakuspace/assets/sounds/obsidian/sidebar.open.wav | bar | adopted |
 | src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/tab.switch.wav | qml/hakuspace/assets/sounds/obsidian/tab.switch.wav | shared | adopted |
-| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/timer.complete.wav | qml/hakuspace/assets/sounds/obsidian/timer.complete.wav | shared | adopted |
-| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/timer.pause.wav | qml/hakuspace/assets/sounds/obsidian/timer.pause.wav | shared | adopted |
-| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/timer.start.wav | qml/hakuspace/assets/sounds/obsidian/timer.start.wav | shared | adopted |
-| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.click.wav | qml/hakuspace/assets/sounds/obsidian/ui.click.wav | shared | adopted |
-| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/ui.confirm.wav | qml/hakuspace/assets/sounds/obsidian/ui.confirm.wav | shared | adopted |
 
-All 90 file changes are retained in `data/upstream/report.json`.
+All 99 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 
@@ -155,6 +155,11 @@ Upstream commits (original authors and links):
 - [d6e3ddea0255](https://github.com/hakuimaku/hakuspace/commit/d6e3ddea025560bf121ae00534f829d40bc1c281) — hakuimaku: core(theme): style mangowm switcher title bar with theme tokens
 - [6833dace4f57](https://github.com/hakuimaku/hakuspace/commit/6833dace4f57b5110a18feeb0dbf9060ff7624b0) — hakuimaku: core(display): add wired screen sharing and remap record keybinds
 - [edcff811cb54](https://github.com/hakuimaku/hakuspace/commit/edcff811cb540bec5ec8ee7545a0002f945a6194) — hakuimaku: hikai(workspaces): highlight and group extended display workspaces
+- [f817d13e02cb](https://github.com/hakuimaku/hakuspace/commit/f817d13e02cb069fc3036388c9fdb8cbf162cf07) — hakuimaku: core(theme): update color0 to match surface for better readability in dark mode
+- [cdfb6bda05cc](https://github.com/hakuimaku/hakuspace/commit/cdfb6bda05cc20f7761fb9f15c1f95533b0127f1) — hakuimaku: core(fastfetch): update disk module key and format for improved display
+- [1786654b584c](https://github.com/hakuimaku/hakuspace/commit/1786654b584c8420f2ab7f7128225e9f32f9ecf7) — hakuimaku: hyprland: enable wobble, haze blur, motion blur and speed up animations
+- [b6503975dc69](https://github.com/hakuimaku/hakuspace/commit/b6503975dc6973579e1d1b6e86613ea86cb0cc74) — hakuimaku: hyprland: refactor window and layer rules into data tables
+- [4740d3e072a7](https://github.com/hakuimaku/hakuspace/commit/4740d3e072a743773a93372fb0f2536eb10e2d8a) — hakuimaku: hikai(hakumenu): add expand open animation and setting
 
 Local port contributors: carlos.
 Original licences and notices are retained. Credit is recorded without attribution trailers.

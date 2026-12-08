@@ -46,7 +46,7 @@
   "blockers": [
     "Candidate static validation failed: subshells/hakuspace/data/presets/hakuspace-green-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-green.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-grey-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-grey.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-peach-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-peach.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-pink-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-pink.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-slate-blue-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-slate-blue.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-white-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-white.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-yellow-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-yellow.json: derived file is stale; regenerate it with tools/upstream.py"
   ],
-  "candidate": "edcff811cb540bec5ec8ee7545a0002f945a6194",
+  "candidate": "4740d3e072a743773a93372fb0f2536eb10e2d8a",
   "changes": [
     {
       "components": [
@@ -174,6 +174,16 @@
       ],
       "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
       "local": null,
+      "new": "src/core/hikai/kitty_theme_ctl.py",
+      "old": "src/core/hikai/kitty_theme_ctl.py",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
       "new": "src/core/shared/display_share_ctl.py",
       "old": "src/core/shared/display_share_ctl.py",
       "status": "A"
@@ -186,6 +196,36 @@
       "local": null,
       "new": "src/core/shared/gen_style.sh",
       "old": "src/core/shared/gen_style.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own.",
+      "local": null,
+      "new": "src/home/.config/fastfetch/config.jsonc",
+      "old": "src/home/.config/fastfetch/config.jsonc",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+      "local": null,
+      "new": "src/home/.config/hypr/config/animation.lua",
+      "old": "src/home/.config/hypr/config/animation.lua",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+      "local": null,
+      "new": "src/home/.config/hypr/config/config.lua",
+      "old": "src/home/.config/hypr/config/config.lua",
       "status": "M"
     },
     {
@@ -703,6 +743,16 @@
       "new": "src/home/.config/hypr/config/keybinding.lua",
       "old": "src/home/.config/hypr/config/keybinding.lua",
       "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config.",
+      "local": null,
+      "new": "src/home/.config/hypr/config/rule.lua",
+      "old": "src/home/.config/hypr/config/rule.lua",
       "status": "M"
     },
     {
@@ -2302,6 +2352,26 @@
         "shared"
       ],
       "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/flare/FlareMorph.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/flare/FlareMorph.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/flare/FlareMorph.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/hakumenu/HakuMenuAttachedFlare.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
       "local": "qml/hakuspace/components/motion/MorphButton.qml",
       "new": "src/home/.config/quickshell/hakuspace/components/motion/MorphButton.qml",
       "old": "src/home/.config/quickshell/hakuspace/components/motion/MorphButton.qml",
@@ -2409,6 +2479,16 @@
     },
     {
       "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/config/Motion.qml",
+      "new": "src/home/.config/quickshell/hakuspace/config/Motion.qml",
+      "old": "src/home/.config/quickshell/hakuspace/config/Motion.qml",
+      "status": "M"
+    },
+    {
+      "components": [
         "settings"
       ],
       "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
@@ -2465,6 +2545,16 @@
       "local": "qml/hakuspace/services/FocusTimer.qml",
       "new": "src/home/.config/quickshell/hakuspace/services/FocusTimer.qml",
       "old": "src/home/.config/quickshell/hakuspace/services/FocusTimer.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/services/HAnimation.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/HAnimation.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/HAnimation.qml",
       "status": "M"
     },
     {
@@ -4462,12 +4552,42 @@
       "sha": "edcff811cb540bec5ec8ee7545a0002f945a6194",
       "subject": "hikai(workspaces): highlight and group extended display workspaces",
       "url": "https://github.com/hakuimaku/hakuspace/commit/edcff811cb540bec5ec8ee7545a0002f945a6194"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "f817d13e02cb069fc3036388c9fdb8cbf162cf07",
+      "subject": "core(theme): update color0 to match surface for better readability in dark mode",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/f817d13e02cb069fc3036388c9fdb8cbf162cf07"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "cdfb6bda05cc20f7761fb9f15c1f95533b0127f1",
+      "subject": "core(fastfetch): update disk module key and format for improved display",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/cdfb6bda05cc20f7761fb9f15c1f95533b0127f1"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "1786654b584c8420f2ab7f7128225e9f32f9ecf7",
+      "subject": "hyprland: enable wobble, haze blur, motion blur and speed up animations",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/1786654b584c8420f2ab7f7128225e9f32f9ecf7"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "b6503975dc6973579e1d1b6e86613ea86cb0cc74",
+      "subject": "hyprland: refactor window and layer rules into data tables",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/b6503975dc6973579e1d1b6e86613ea86cb0cc74"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "4740d3e072a743773a93372fb0f2536eb10e2d8a",
+      "subject": "hikai(hakumenu): add expand open animation and setting",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/4740d3e072a743773a93372fb0f2536eb10e2d8a"
     }
   ],
   "upstreams": [
     {
       "accepted": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "candidate": "edcff811cb540bec5ec8ee7545a0002f945a6194",
+      "candidate": "4740d3e072a743773a93372fb0f2536eb10e2d8a",
       "previous": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
       "repo": "hakuimaku/hakuspace"
     }
