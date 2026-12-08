@@ -1,6 +1,6 @@
 ## Upstream update: nomarchy
 
-- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → b4036b753a76](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...b4036b753a7655748669bcbfd9e5485627edeb3c) (pin kept)
+- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → d10a20835bf0](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...d10a20835bf00ea3b1ad68135ab534b06b1261a7) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -127,6 +127,7 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-apply-gpu-memory | outside port | shared | outside port |
 | bin/omarchy-audio-output-volume | bin/omarchy-audio-output-volume | shared | Ryoku adapter |
 | bin/omarchy-audio-tuning | outside port | shared | outside port |
+| bin/omarchy-authenticated-github | outside port | shared | outside port |
 | bin/omarchy-bar | bin/omarchy-bar | bar | Ryoku adapter |
 | bin/omarchy-battery-status | bin/omarchy-battery-status | shared | Ryoku adapter |
 | bin/omarchy-battery-usage | outside port | shared | outside port |
@@ -141,9 +142,8 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-camera-relay | outside port | shared | outside port |
 | bin/omarchy-camera-tuning | outside port | shared | outside port |
 | bin/omarchy-capture-color | outside port | shared | outside port |
-| bin/omarchy-clipboard-send | outside port | shared | outside port |
 
-All 5618 file changes are retained in `data/upstream/report.json`.
+All 5638 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 

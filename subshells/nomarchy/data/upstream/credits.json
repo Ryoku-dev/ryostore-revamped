@@ -12631,6 +12631,48 @@
       "sha": "b4036b753a7655748669bcbfd9e5485627edeb3c",
       "subject": "Use linear 55-80 C T2 Mac fan curve (#22208)",
       "url": "https://github.com/basecamp/omarchy/commit/b4036b753a7655748669bcbfd9e5485627edeb3c"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "7efcaf1359c8d35720708692a5b4d3c2297a2489",
+      "subject": "Reboot to UEFI settings when Secure Boot is off in User Mode (#22344)",
+      "url": "https://github.com/basecamp/omarchy/commit/7efcaf1359c8d35720708692a5b4d3c2297a2489"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "4ee57426895d47fe9d802aacf6d4c12605a9a7e2",
+      "subject": "Deduplicate disk recovery-key reminder across logins and dismissals (#22381)",
+      "url": "https://github.com/basecamp/omarchy/commit/4ee57426895d47fe9d802aacf6d4c12605a9a7e2"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "76469aa16dc74fbb043dc6de2fea3f6dfc7b3f32",
+      "subject": "Add Setup > Security > SSH with per-computer TPM SSH keys (#22435)",
+      "url": "https://github.com/basecamp/omarchy/commit/76469aa16dc74fbb043dc6de2fea3f6dfc7b3f32"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "ffa4cfa5cc5d30eb84179e8934f8c9f9e26f843a",
+      "subject": "Style gum with ANSI palette colors instead of per-theme hex (#22472)",
+      "url": "https://github.com/basecamp/omarchy/commit/ffa4cfa5cc5d30eb84179e8934f8c9f9e26f843a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c8702433f21d4ba6049d7b281c96ff6d21e4de2a",
+      "subject": "Update translations (#22476)",
+      "url": "https://github.com/basecamp/omarchy/commit/c8702433f21d4ba6049d7b281c96ff6d21e4de2a"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "9c067ea8d2ecc1e8de13ea82d8c509b20db9118d",
+      "subject": "Only offer Revoke SSH Key on GitHub when the computer has a TPM (#22479)",
+      "url": "https://github.com/basecamp/omarchy/commit/9c067ea8d2ecc1e8de13ea82d8c509b20db9118d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "d10a20835bf00ea3b1ad68135ab534b06b1261a7",
+      "subject": "Update translations (#22483)",
+      "url": "https://github.com/basecamp/omarchy/commit/d10a20835bf00ea3b1ad68135ab534b06b1261a7"
     }
   ]
 }

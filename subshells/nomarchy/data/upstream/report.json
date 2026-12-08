@@ -13,7 +13,7 @@
   "blockers": [
     "Candidate static validation failed: subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/nomarchy/Commons/Util.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/nomarchy/Commons/Util.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/README.md: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/README.md)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/bar/widgets/KeyboardLayout.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/bar/widgets/KeyboardLayout.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/bluetooth/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/bluetooth/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/dropbox/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/dropbox/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/network/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/network/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/power/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/power/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/tailscale/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/tailscale/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/weather/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/weather/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/services/battery/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/services/battery/Service.qml)"
   ],
-  "candidate": "b4036b753a7655748669bcbfd9e5485627edeb3c",
+  "candidate": "d10a20835bf00ea3b1ad68135ab534b06b1261a7",
   "changes": [
     {
       "components": [
@@ -314,6 +314,16 @@
       "new": "bin/omarchy-audio-tuning",
       "old": "bin/omarchy-audio-tuning",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-authenticated-github",
+      "old": "bin/omarchy-authenticated-github",
+      "status": "A"
     },
     {
       "components": [
@@ -1241,6 +1251,16 @@
       "components": [
         "shared"
       ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-restart-gum",
+      "old": "bin/omarchy-restart-gum",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "Ryoku adapter",
       "local": "bin/omarchy-restart-shell",
       "new": "bin/omarchy-restart-shell",
@@ -1325,6 +1345,56 @@
       "local": null,
       "new": "bin/omarchy-security-ssh-agent",
       "old": "bin/omarchy-security-ssh-agent",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-ssh-agent-auto",
+      "old": "bin/omarchy-security-ssh-agent-auto",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-ssh-key",
+      "old": "bin/omarchy-security-ssh-key",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-ssh-publish",
+      "old": "bin/omarchy-security-ssh-publish",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-ssh-revoke",
+      "old": "bin/omarchy-security-ssh-revoke",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-security-ssh-sync",
+      "old": "bin/omarchy-security-ssh-sync",
       "status": "A"
     },
     {
@@ -1663,6 +1733,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-theme-set-tmux",
+      "old": "bin/omarchy-theme-set-tmux",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-theme-set-vscode",
       "old": "bin/omarchy-theme-set-vscode",
       "status": "M"
@@ -1765,6 +1845,16 @@
       "local": "data/config/omarchy/shell.json",
       "new": "config/omarchy/shell.json",
       "old": "config/omarchy/shell.json",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/agents/skills/omarchy-make-theme/SKILL.md",
+      "old": "default/agents/skills/omarchy-make-theme/SKILL.md",
       "status": "M"
     },
     {
@@ -2488,9 +2578,29 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "default/hypr/envs.lua",
+      "old": "default/hypr/envs.lua",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "default/hypr/glass.lua",
       "old": "default/hypr/glass.lua",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/hypr/gum.lua",
+      "old": "default/hypr/gum.lua",
+      "status": "A"
     },
     {
       "components": [
@@ -4228,6 +4338,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "default/themed/gum_env.lua.tpl",
+      "old": "default/themed/gum_env.lua.tpl",
+      "status": "D"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "default/udev/qualcomm-hexagon-npu.rules",
       "old": "default/udev/qualcomm-hexagon-npu.rules",
       "status": "A"
@@ -4540,6 +4660,16 @@
       "local": null,
       "new": "etc/udev/rules.d/71-omarchy-accel-uaccess.rules",
       "old": "etc/udev/rules.d/71-omarchy-accel-uaccess.rules",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "etc/udev/rules.d/71-omarchy-tpm-uaccess.rules",
+      "old": "etc/udev/rules.d/71-omarchy-tpm-uaccess.rules",
       "status": "A"
     },
     {
@@ -4941,6 +5071,16 @@
       "new": "install/user/first-run/setup-fingerprint.hook",
       "old": "install/user/first-run/setup-fingerprint.hook",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/user/first-run/ssh-agent.sh",
+      "old": "install/user/first-run/ssh-agent.sh",
+      "status": "A"
     },
     {
       "components": [
@@ -55278,6 +55418,26 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "migrations/1796630073.sh",
+      "old": "migrations/1796630073.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796739295.sh",
+      "old": "migrations/1796739295.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "plans/backup.md",
       "old": "plans/backup.md",
       "status": "M"
@@ -56889,6 +57049,26 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/security-ssh-agent-test.sh",
+      "old": "test/shell.d/security-ssh-agent-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/security-ssh-sync-test.sh",
+      "old": "test/shell.d/security-ssh-sync-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/security-sshd-remove-test.sh",
       "old": "test/shell.d/security-sshd-remove-test.sh",
       "status": "A"
@@ -57051,6 +57231,26 @@
       "local": null,
       "new": "test/shell.d/theme-set-splash-test.sh",
       "old": "test/shell.d/theme-set-splash-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/theme-set-tmux-test.sh",
+      "old": "test/shell.d/theme-set-tmux-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/theme-staging-test.sh",
+      "old": "test/shell.d/theme-staging-test.sh",
       "status": "M"
     },
     {
@@ -59689,12 +59889,54 @@
       "sha": "b4036b753a7655748669bcbfd9e5485627edeb3c",
       "subject": "Use linear 55-80 C T2 Mac fan curve (#22208)",
       "url": "https://github.com/basecamp/omarchy/commit/b4036b753a7655748669bcbfd9e5485627edeb3c"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "7efcaf1359c8d35720708692a5b4d3c2297a2489",
+      "subject": "Reboot to UEFI settings when Secure Boot is off in User Mode (#22344)",
+      "url": "https://github.com/basecamp/omarchy/commit/7efcaf1359c8d35720708692a5b4d3c2297a2489"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "4ee57426895d47fe9d802aacf6d4c12605a9a7e2",
+      "subject": "Deduplicate disk recovery-key reminder across logins and dismissals (#22381)",
+      "url": "https://github.com/basecamp/omarchy/commit/4ee57426895d47fe9d802aacf6d4c12605a9a7e2"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "76469aa16dc74fbb043dc6de2fea3f6dfc7b3f32",
+      "subject": "Add Setup > Security > SSH with per-computer TPM SSH keys (#22435)",
+      "url": "https://github.com/basecamp/omarchy/commit/76469aa16dc74fbb043dc6de2fea3f6dfc7b3f32"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "ffa4cfa5cc5d30eb84179e8934f8c9f9e26f843a",
+      "subject": "Style gum with ANSI palette colors instead of per-theme hex (#22472)",
+      "url": "https://github.com/basecamp/omarchy/commit/ffa4cfa5cc5d30eb84179e8934f8c9f9e26f843a"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "c8702433f21d4ba6049d7b281c96ff6d21e4de2a",
+      "subject": "Update translations (#22476)",
+      "url": "https://github.com/basecamp/omarchy/commit/c8702433f21d4ba6049d7b281c96ff6d21e4de2a"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "9c067ea8d2ecc1e8de13ea82d8c509b20db9118d",
+      "subject": "Only offer Revoke SSH Key on GitHub when the computer has a TPM (#22479)",
+      "url": "https://github.com/basecamp/omarchy/commit/9c067ea8d2ecc1e8de13ea82d8c509b20db9118d"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "d10a20835bf00ea3b1ad68135ab534b06b1261a7",
+      "subject": "Update translations (#22483)",
+      "url": "https://github.com/basecamp/omarchy/commit/d10a20835bf00ea3b1ad68135ab534b06b1261a7"
     }
   ],
   "upstreams": [
     {
       "accepted": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "candidate": "b4036b753a7655748669bcbfd9e5485627edeb3c",
+      "candidate": "d10a20835bf00ea3b1ad68135ab534b06b1261a7",
       "previous": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "repo": "basecamp/omarchy"
     }
