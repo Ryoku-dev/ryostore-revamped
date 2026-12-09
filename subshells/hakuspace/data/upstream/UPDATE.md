@@ -1,6 +1,6 @@
 ## Upstream update: hakuspace
 
-- [hakuimaku/hakuspace](https://github.com/hakuimaku/hakuspace): [1cc1afbb7ba2 → 4740d3e072a7](https://github.com/hakuimaku/hakuspace/compare/1cc1afbb7ba2812cb84eac2f104396769de30f50...4740d3e072a743773a93372fb0f2536eb10e2d8a) (pin kept)
+- [hakuimaku/hakuspace](https://github.com/hakuimaku/hakuspace): [1cc1afbb7ba2 → 671c5f4e76f2](https://github.com/hakuimaku/hakuspace/compare/1cc1afbb7ba2812cb84eac2f104396769de30f50...671c5f4e76f24392425210af10a9f0b20ffed729) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -55,6 +55,7 @@ Upstream is merged per file after the item's import transforms. A conflicting fi
 - qml/hakuspace/assets/sounds/obsidian/ui.toggle.on.wav
 - qml/hakuspace/assets/sounds/obsidian/workspace.switch.wav
 - qml/hakuspace/components/actionmenu/pages/DisplaySharePage.qml
+- qml/hakuspace/components/settings/HakuMenuAnimationPreview.qml
 - qml/hakuspace/services/SoundEffects.qml
 - qml/hakuspace/services/sound/hikai_sound_daemon.py
 
@@ -134,7 +135,7 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/sidebar.open.wav | qml/hakuspace/assets/sounds/obsidian/sidebar.open.wav | bar | adopted |
 | src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/tab.switch.wav | qml/hakuspace/assets/sounds/obsidian/tab.switch.wav | shared | adopted |
 
-All 99 file changes are retained in `data/upstream/report.json`.
+All 101 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 
@@ -160,6 +161,7 @@ Upstream commits (original authors and links):
 - [1786654b584c](https://github.com/hakuimaku/hakuspace/commit/1786654b584c8420f2ab7f7128225e9f32f9ecf7) — hakuimaku: hyprland: enable wobble, haze blur, motion blur and speed up animations
 - [b6503975dc69](https://github.com/hakuimaku/hakuspace/commit/b6503975dc6973579e1d1b6e86613ea86cb0cc74) — hakuimaku: hyprland: refactor window and layer rules into data tables
 - [4740d3e072a7](https://github.com/hakuimaku/hakuspace/commit/4740d3e072a743773a93372fb0f2536eb10e2d8a) — hakuimaku: hikai(hakumenu): add expand open animation and setting
+- [671c5f4e76f2](https://github.com/hakuimaku/hakuspace/commit/671c5f4e76f24392425210af10a9f0b20ffed729) — hakuimaku: hikai(settings): add hakumenu animation preview
 
 Local port contributors: carlos.
 Original licences and notices are retained. Credit is recorded without attribution trailers.

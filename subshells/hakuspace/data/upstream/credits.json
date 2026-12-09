@@ -126,6 +126,12 @@
       "sha": "4740d3e072a743773a93372fb0f2536eb10e2d8a",
       "subject": "hikai(hakumenu): add expand open animation and setting",
       "url": "https://github.com/hakuimaku/hakuspace/commit/4740d3e072a743773a93372fb0f2536eb10e2d8a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "671c5f4e76f24392425210af10a9f0b20ffed729",
+      "subject": "hikai(settings): add hakumenu animation preview",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/671c5f4e76f24392425210af10a9f0b20ffed729"
     }
   ]
 }

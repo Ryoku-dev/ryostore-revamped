@@ -478,8 +478,8 @@
       "destination": "data/upstream/UPDATE.md",
       "install": true,
       "mode": "0644",
-      "sha256": "a49ea49760189935dbede8abdf2c06c399327a56822aa3e4cc18da730dfd0203",
-      "size": 17383,
+      "sha256": "c378b4396d697e0f7ff8deb10c03f4d54c4f1deeb8f079c515e1c8ccd6a27c6d",
+      "size": 17617,
       "source": "data/upstream/UPDATE.md"
     },
     {
@@ -494,8 +494,8 @@
       "destination": "data/upstream/credits.json",
       "install": true,
       "mode": "0644",
-      "sha256": "eca6a0f6cfd4de4d99a137d71a1fdc7e47a97c2ca482cc8d99e82091a97590d0",
-      "size": 5394,
+      "sha256": "2e5c5c07f92a2d1376a5328a8854f320467c1ac6396c7615db12eb8c46bcf2db",
+      "size": 5663,
       "source": "data/upstream/credits.json"
     },
     {
@@ -526,8 +526,8 @@
       "destination": "data/upstream/report.json",
       "install": true,
       "mode": "0644",
-      "sha256": "a53293c011c5f9fd32e69fca7674e0d0ea1db67b1ab08f9b1acc75d2488f917d",
-      "size": 176989,
+      "sha256": "594aa00ff5818d373f930c8b00598e1cc8980097de19e20dfd173f7a2c3b8dbd",
+      "size": 178230,
       "source": "data/upstream/report.json"
     },
     {
@@ -2897,7 +2897,7 @@
       ]
     },
     "desktop": {
-      "bytes": 2895318,
+      "bytes": 2897062,
       "files": [
         "adapters/qml/hakuspace/services/AgendaStore.qml",
         "adapters/qml/hakuspace/services/AppState.qml",

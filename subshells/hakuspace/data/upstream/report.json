@@ -39,6 +39,7 @@
     "qml/hakuspace/assets/sounds/obsidian/ui.toggle.on.wav",
     "qml/hakuspace/assets/sounds/obsidian/workspace.switch.wav",
     "qml/hakuspace/components/actionmenu/pages/DisplaySharePage.qml",
+    "qml/hakuspace/components/settings/HakuMenuAnimationPreview.qml",
     "qml/hakuspace/services/SoundEffects.qml",
     "qml/hakuspace/services/sound/hikai_sound_daemon.py"
   ],
@@ -46,7 +47,7 @@
   "blockers": [
     "Candidate static validation failed: subshells/hakuspace/data/presets/hakuspace-green-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-green.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-grey-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-grey.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-peach-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-peach.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-pink-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-pink.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-slate-blue-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-slate-blue.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-white-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-white.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-yellow-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-yellow.json: derived file is stale; regenerate it with tools/upstream.py"
   ],
-  "candidate": "4740d3e072a743773a93372fb0f2536eb10e2d8a",
+  "candidate": "671c5f4e76f24392425210af10a9f0b20ffed729",
   "changes": [
     {
       "components": [
@@ -2393,6 +2394,26 @@
       ],
       "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
       "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/settings/GeneralSettingsForm.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/settings/GeneralSettingsForm.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/settings/HakuMenuAnimationPreview.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/settings/HakuMenuAnimationPreview.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/settings/HakuMenuAnimationPreview.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+      "local": null,
       "new": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSlider.qml",
       "old": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSlider.qml",
       "status": "M"
@@ -4582,12 +4603,18 @@
       "sha": "4740d3e072a743773a93372fb0f2536eb10e2d8a",
       "subject": "hikai(hakumenu): add expand open animation and setting",
       "url": "https://github.com/hakuimaku/hakuspace/commit/4740d3e072a743773a93372fb0f2536eb10e2d8a"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "671c5f4e76f24392425210af10a9f0b20ffed729",
+      "subject": "hikai(settings): add hakumenu animation preview",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/671c5f4e76f24392425210af10a9f0b20ffed729"
     }
   ],
   "upstreams": [
     {
       "accepted": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "candidate": "4740d3e072a743773a93372fb0f2536eb10e2d8a",
+      "candidate": "671c5f4e76f24392425210af10a9f0b20ffed729",
       "previous": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
       "repo": "hakuimaku/hakuspace"
     }
