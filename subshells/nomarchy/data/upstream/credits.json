@@ -12673,6 +12673,66 @@
       "sha": "d10a20835bf00ea3b1ad68135ab534b06b1261a7",
       "subject": "Update translations (#22483)",
       "url": "https://github.com/basecamp/omarchy/commit/d10a20835bf00ea3b1ad68135ab534b06b1261a7"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "4470ca3ab4c35516b2395b5003b25d237e5ae606",
+      "subject": "Add Omarchy Voice full-duplex desktop assistant and V4 router support (#22028)",
+      "url": "https://github.com/basecamp/omarchy/commit/4470ca3ab4c35516b2395b5003b25d237e5ae606"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "e828d50c00739abde15ceeb8d783971447ce324f",
+      "subject": "Update translations (#22529)",
+      "url": "https://github.com/basecamp/omarchy/commit/e828d50c00739abde15ceeb8d783971447ce324f"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "a688bef4f55af2dd865d34ee76b531ceb31d531f",
+      "subject": "Guard Btrfs fstab migration against empty writes (#22158)",
+      "url": "https://github.com/basecamp/omarchy/commit/a688bef4f55af2dd865d34ee76b531ceb31d531f"
+    },
+    {
+      "author": "Omarchybot",
+      "sha": "ab176ba29a25af894b77b41da145a67385bb1847",
+      "subject": "Offer linear buffers on GFX6-8 AMD GPUs to stop Chromium crashing (#21834)",
+      "url": "https://github.com/basecamp/omarchy/commit/ab176ba29a25af894b77b41da145a67385bb1847"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "970fe2870a69ceef888723cc787b2b48fda0bf9e",
+      "subject": "Note Secure Boot requirement when installing Epic Games (#22392)",
+      "url": "https://github.com/basecamp/omarchy/commit/970fe2870a69ceef888723cc787b2b48fda0bf9e"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "9dcc09c3cf3aa26f4f94f6b351484709f5b534af",
+      "subject": "Clean leftover unowned NVIDIA DKMS modules in migration 1796247972 (#22145)",
+      "url": "https://github.com/basecamp/omarchy/commit/9dcc09c3cf3aa26f4f94f6b351484709f5b534af"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "014225f4b1e45b1d728dff39a538463f85db34f8",
+      "subject": "Refresh theme previews with Folio (#22171)",
+      "url": "https://github.com/basecamp/omarchy/commit/014225f4b1e45b1d728dff39a538463f85db34f8"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "29f4330ce9cfcabd2812e6d0dce875b4f0ebfda0",
+      "subject": "Close Secure Boot setup window when Done is chosen (#22393)",
+      "url": "https://github.com/basecamp/omarchy/commit/29f4330ce9cfcabd2812e6d0dce875b4f0ebfda0"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "47498830676cf8bf9d3ab117e89be55b63377ea3",
+      "subject": "Redraw Secure Boot header before setup prompts (#22394)",
+      "url": "https://github.com/basecamp/omarchy/commit/47498830676cf8bf9d3ab117e89be55b63377ea3"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "70a1063c4f0184e467b6dc121ae8bf58cebb4a40",
+      "subject": "Capture theme previews at desktop scale (#22648)",
+      "url": "https://github.com/basecamp/omarchy/commit/70a1063c4f0184e467b6dc121ae8bf58cebb4a40"
     }
   ]
 }

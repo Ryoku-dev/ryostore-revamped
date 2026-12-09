@@ -1,6 +1,6 @@
 ## Upstream update: nomarchy
 
-- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → d10a20835bf0](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...d10a20835bf00ea3b1ad68135ab534b06b1261a7) (pin kept)
+- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → 70a1063c4f01](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...70a1063c4f0184e467b6dc121ae8bf58cebb4a40) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -54,6 +54,7 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 - Upstream changed the source of Ryoku adapter data/config/omarchy/shell.json: config/omarchy/shell.json (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter data/default/hypr/looknfeel.lua: default/hypr/looknfeel.lua (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter data/default/omarchy/omarchy-menu.jsonc: default/omarchy/omarchy-menu.jsonc (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter qml/plugins/voice/effects/qmldir: shell/plugins/voice/effects/qmldir (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter qml/services/AppLibrary.qml: shell/services/AppLibrary.qml (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter qml/services/BarWidgetRegistry.qml: shell/services/BarWidgetRegistry.qml (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter qml/services/PluginRegistry.qml: shell/services/PluginRegistry.qml (Ryoku adapter (protected in schema 1).)
@@ -66,6 +67,12 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 
 - qml/plugins/panels/recoverykey/Panel.qml
 - qml/plugins/panels/recoverykey/manifest.json
+- qml/plugins/voice/Voice.qml
+- qml/plugins/voice/VoiceModel.js
+- qml/plugins/voice/effects/HaloEffect.qml
+- qml/plugins/voice/effects/Mist.qml
+- qml/plugins/voice/effects/RibbonsEffect.qml
+- qml/plugins/voice/manifest.json
 
 ### Review and acceptance
 
@@ -143,14 +150,14 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-camera-tuning | outside port | shared | outside port |
 | bin/omarchy-capture-color | outside port | shared | outside port |
 
-All 5638 file changes are retained in `data/upstream/report.json`.
+All 5732 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 
 - bin/omarchy-bar: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - bin/omarchy-plugin-enable: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - default/hypr/bindings/dictation.lua: 1 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
-- default/hypr/bindings/utilities.lua: 66 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- default/hypr/bindings/utilities.lua: 67 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/Commons/Util.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/agents/Panel.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/bar/widgets/Indicators.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
