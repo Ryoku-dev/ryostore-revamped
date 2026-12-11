@@ -132,6 +132,48 @@
       "sha": "671c5f4e76f24392425210af10a9f0b20ffed729",
       "subject": "hikai(settings): add hakumenu animation preview",
       "url": "https://github.com/hakuimaku/hakuspace/commit/671c5f4e76f24392425210af10a9f0b20ffed729"
+    },
+    {
+      "author": "Arucaden",
+      "sha": "9212dcdb39c5f0e7cd158fc8f8051f3d8154fd71",
+      "subject": "feat(hikai): add auto-hide visibility mode for status bars",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/9212dcdb39c5f0e7cd158fc8f8051f3d8154fd71"
+    },
+    {
+      "author": "Arucaden",
+      "sha": "b07a7c16d1b0a8c06cdfeda709e7d425cd387db7",
+      "subject": "feat(hikai): refine bar visibility transitions and HakuMenu sync",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/b07a7c16d1b0a8c06cdfeda709e7d425cd387db7"
+    },
+    {
+      "author": "Arucaden",
+      "sha": "c596f39cb94ae67a3488c149946ba6583b0d00a8",
+      "subject": "Merge remote-tracking branch 'upstream/main' into feat/topbar-autohide",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/c596f39cb94ae67a3488c149946ba6583b0d00a8"
+    },
+    {
+      "author": "Daffa Maulana Satria",
+      "sha": "a1664e0ea49847219fa0496bb70e56b75e0a90d0",
+      "subject": "feat(hikai): add auto-hide visibility mode for status bars (#41)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/a1664e0ea49847219fa0496bb70e56b75e0a90d0"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "7eb81871441744a89f6a370d4c9d5ce649a3c301",
+      "subject": "hikai(settings): preserve selected pill text contrast when disabled",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/7eb81871441744a89f6a370d4c9d5ce649a3c301"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "4f96425785379a2570b70f9e5cb4c480d49464a9",
+      "subject": "hikai(agent): add tensey agent panel, isolated repo lifecycle and settings",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/4f96425785379a2570b70f9e5cb4c480d49464a9"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "90660c1b4306c221917bf05d4e0900c0ec6c160d",
+      "subject": "docs(readme): add community contributors table",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/90660c1b4306c221917bf05d4e0900c0ec6c160d"
     }
   ]
 }

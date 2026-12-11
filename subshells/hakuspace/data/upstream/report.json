@@ -38,8 +38,14 @@
     "qml/hakuspace/assets/sounds/obsidian/ui.toggle.off.wav",
     "qml/hakuspace/assets/sounds/obsidian/ui.toggle.on.wav",
     "qml/hakuspace/assets/sounds/obsidian/workspace.switch.wav",
+    "qml/hakuspace/components/AgentPanel.qml",
     "qml/hakuspace/components/actionmenu/pages/DisplaySharePage.qml",
+    "qml/hakuspace/components/agent/AgentSurface.qml",
+    "qml/hakuspace/components/agent/AgentTrigger.qml",
+    "qml/hakuspace/components/settings/AgentSettingsPage.qml",
     "qml/hakuspace/components/settings/HakuMenuAnimationPreview.qml",
+    "qml/hakuspace/services/AgentService.qml",
+    "qml/hakuspace/services/AgentSettingsStore.qml",
     "qml/hakuspace/services/SoundEffects.qml",
     "qml/hakuspace/services/sound/hikai_sound_daemon.py"
   ],
@@ -47,7 +53,7 @@
   "blockers": [
     "Candidate static validation failed: subshells/hakuspace/data/presets/hakuspace-green-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-green.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-grey-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-grey.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-peach-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-peach.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-pink-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-pink.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-slate-blue-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-slate-blue.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-white-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-white.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-yellow-light.json: derived file is stale; regenerate it with tools/upstream.py\nsubshells/hakuspace/data/presets/hakuspace-yellow.json: derived file is stale; regenerate it with tools/upstream.py"
   ],
-  "candidate": "671c5f4e76f24392425210af10a9f0b20ffed729",
+  "candidate": "90660c1b4306c221917bf05d4e0900c0ec6c160d",
   "changes": [
     {
       "components": [
@@ -157,6 +163,16 @@
       "local": null,
       "new": "src/core/facade/display_share.sh",
       "old": "src/core/facade/display_share.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Headless backend scripts behind upstream's QML. Ryoku's daemon and shell services supply the data, and the adapters under adapters/ call them; the item ships no scripts.",
+      "local": null,
+      "new": "src/core/hikai/hikai_agent_ctl.py",
+      "old": "src/core/hikai/hikai_agent_ctl.py",
       "status": "A"
     },
     {
@@ -2302,6 +2318,137 @@
       "components": [
         "shared"
       ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/AgentPanel.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/AgentPanel.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/AgentPanel.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "excluded: The Cava underbar: a screen-edge spectrum drawn by a second Quickshell process (cava.qml) fed by its own cava. Ryoku's own visualizer draws the screen-edge spectrum from the shared AudioBars feed, which the item's bar wave and dashboard use too.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/CavaUnderbarWindow.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/CavaUnderbarWindow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar",
+        "dock"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/DockBar.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/DockBar.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/DockBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Ryoku hosts each part from its own entry (qml/components/bar/hakuspace and qml/components/<kind>/<id>, with the floating utilities in qml/components/shared/Utilities.qml), so the upstream ShellRoot and its per-screen surface list are not loaded.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/EphemeralSurfaces.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/EphemeralSurfaces.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/HakuMenuPanel.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/HakuMenuPanel.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/HakuMenuPanel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/LeftBar.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/LeftBar.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/LeftBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/LevelOsdOverlay.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/LevelOsdOverlay.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/LevelOsdOverlay.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream's own popup stack. Ryoku keeps the notification server and the popup column; the hakuspace-notification contribution draws each banner with upstream's NotificationCard.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/NotificationPopup.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/NotificationPopup.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream's own popup stack. Ryoku keeps the notification server and the popup column; the hakuspace-notification contribution draws each banner with upstream's NotificationCard.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/NotificationPopupFlare.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/NotificationPopupFlare.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/RoundedScreen.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/RoundedScreen.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/RoundedScreen.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/SettingsPanel.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/SettingsPanel.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/Taskbar.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/Taskbar.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/Taskbar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/TopBar.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/TopBar.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/TopBar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "merged; local changes preserved",
       "local": "qml/hakuspace/components/TopModule.qml",
       "new": "src/home/.config/quickshell/hakuspace/components/TopModule.qml",
@@ -2332,6 +2479,46 @@
       "components": [
         "shared"
       ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/AgentSurface.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/AgentSurface.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/AgentSurface.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/agent/AgentTrigger.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/agent/AgentTrigger.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/agent/AgentTrigger.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "bar"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/appbar/AppBarContent.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/appbar/AppBarContent.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/appbar/AppBarContent.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/base/FlarePanelWindow.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/base/FlarePanelWindow.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/base/FlarePanelWindow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "merged; local changes preserved",
       "local": "qml/hakuspace/components/base/HDrawer.qml",
       "new": "src/home/.config/quickshell/hakuspace/components/base/HDrawer.qml",
@@ -2342,10 +2529,30 @@
       "components": [
         "shared"
       ],
+      "disposition": "excluded: The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/cava/CavaRenderer.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/cava/CavaRenderer.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "merged; local changes preserved",
       "local": "qml/hakuspace/components/dashboard/DashboardWidgetHost.qml",
       "new": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardWidgetHost.qml",
       "old": "src/home/.config/quickshell/hakuspace/components/dashboard/DashboardWidgetHost.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "dock"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/components/dock/DockItem.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/dock/DockItem.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/dock/DockItem.qml",
       "status": "M"
     },
     {
@@ -2392,6 +2599,16 @@
       "components": [
         "settings"
       ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/components/settings/AgentSettingsPage.qml",
+      "new": "src/home/.config/quickshell/hakuspace/components/settings/AgentSettingsPage.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/settings/AgentSettingsPage.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings"
+      ],
       "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
       "local": null,
       "new": "src/home/.config/quickshell/hakuspace/components/settings/GeneralSettingsForm.qml",
@@ -2414,6 +2631,37 @@
       ],
       "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
       "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSegmentedControl.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSegmentedControl.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSegmentedToggle.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSegmentedToggle.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar",
+        "settings"
+      ],
+      "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSidebar.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSidebar.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings"
+      ],
+      "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+      "local": null,
       "new": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSlider.qml",
       "old": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSlider.qml",
       "status": "M"
@@ -2426,6 +2674,17 @@
       "local": null,
       "new": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSwitch.qml",
       "old": "src/home/.config/quickshell/hakuspace/components/settings/SettingsSwitch.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "bar",
+        "settings"
+      ],
+      "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/components/settings/ShellBarPreview.qml",
+      "old": "src/home/.config/quickshell/hakuspace/components/settings/ShellBarPreview.qml",
       "status": "M"
     },
     {
@@ -2503,6 +2762,16 @@
         "shared"
       ],
       "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/config/Design.qml",
+      "new": "src/home/.config/quickshell/hakuspace/config/Design.qml",
+      "old": "src/home/.config/quickshell/hakuspace/config/Design.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
       "local": "qml/hakuspace/config/Motion.qml",
       "new": "src/home/.config/quickshell/hakuspace/config/Motion.qml",
       "old": "src/home/.config/quickshell/hakuspace/config/Motion.qml",
@@ -2530,6 +2799,80 @@
     },
     {
       "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream's own `qs -c hakuspace ipc call ...` surface. Ryoku reaches each part through its component kind's route; the item's own verbs are the `hakuspace` target in qml/components/shared/Utilities.qml. data/KEYBINDINGS.md records the decision for every upstream target.",
+      "incomingInventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "a2ef7940a3ff01a5",
+          "line": 9,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "taskManager"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ebbda9bed9adbc85",
+          "line": 34,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "settings"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "95e53a60097301f5",
+          "line": 57,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "tempNote"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "050ed709c769ffad",
+          "line": 66,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "notif"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d1af9af1cac146c9",
+          "line": 82,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "agent"
+        }
+      ],
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+      "old": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/services/AgentService.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/AgentService.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/AgentService.qml",
+      "status": "A"
+    },
+    {
+      "components": [
+        "settings",
+        "services"
+      ],
+      "disposition": "adopted",
+      "local": "qml/hakuspace/services/AgentSettingsStore.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/AgentSettingsStore.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/AgentSettingsStore.qml",
+      "status": "A"
+    },
+    {
+      "components": [
         "services"
       ],
       "disposition": "Ryoku adapter",
@@ -2540,12 +2883,43 @@
     },
     {
       "components": [
+        "bar",
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/services/BarTransitionState.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/BarTransitionState.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/BarTransitionState.qml",
+      "status": "M"
+    },
+    {
+      "components": [
         "services"
       ],
       "disposition": "Ryoku adapter",
       "local": "qml/hakuspace/services/Brightness.qml",
       "new": "src/home/.config/quickshell/hakuspace/services/Brightness.qml",
       "old": "src/home/.config/quickshell/hakuspace/services/Brightness.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "excluded: The Cava renderer runs as a second Quickshell process; Ryoku's AudioBars service supplies the spectrum to the underbar instead.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/services/CavaRendererHost.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/CavaRendererHost.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/services/ChromeLayout.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/ChromeLayout.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/ChromeLayout.qml",
       "status": "M"
     },
     {
@@ -2620,6 +2994,27 @@
     },
     {
       "components": [
+        "services"
+      ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/hakuspace/services/ScreenGeometry.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/ScreenGeometry.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/ScreenGeometry.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "settings",
+        "services"
+      ],
+      "disposition": "excluded: Upstream's Settings panel and its script-backed stores. Ryoku Hub renders data/settings/hakuspace-settings.json, written from SettingsCatalog.js's shell preferences.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/services/SettingsCoordinator.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/SettingsCoordinator.qml",
+      "status": "M"
+    },
+    {
+      "components": [
         "settings",
         "services"
       ],
@@ -2643,10 +3038,30 @@
       "components": [
         "services"
       ],
+      "disposition": "Ryoku adapter",
+      "local": "qml/hakuspace/services/Theme.qml",
+      "new": "src/home/.config/quickshell/hakuspace/services/Theme.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/Theme.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
       "disposition": "merged; local changes preserved",
       "local": "qml/hakuspace/services/UiState.qml",
       "new": "src/home/.config/quickshell/hakuspace/services/UiState.qml",
       "old": "src/home/.config/quickshell/hakuspace/services/UiState.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "services"
+      ],
+      "disposition": "excluded: The Cava underbar: a screen-edge spectrum drawn by a second Quickshell process (cava.qml) fed by its own cava. Ryoku's own visualizer draws the screen-edge spectrum from the shared AudioBars feed, which the item's bar wave and dashboard use too.",
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/services/cava/CavaService.qml",
+      "old": "src/home/.config/quickshell/hakuspace/services/cava/CavaService.qml",
       "status": "M"
     },
     {
@@ -4471,6 +4886,59 @@
       "old": "src/home/.config/niri/keybinds.kdl",
       "previousInventory": [],
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "excluded: Upstream's own `qs -c hakuspace ipc call ...` surface. Ryoku reaches each part through its component kind's route; the item's own verbs are the `hakuspace` target in qml/components/shared/Utilities.qml. data/KEYBINDINGS.md records the decision for every upstream target.",
+      "incomingInventory": [
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "a2ef7940a3ff01a5",
+          "line": 9,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "taskManager"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "ebbda9bed9adbc85",
+          "line": 34,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "settings"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "95e53a60097301f5",
+          "line": 57,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "tempNote"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "050ed709c769ffad",
+          "line": 66,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "notif"
+        },
+        {
+          "chord": "",
+          "definition": "IpcHandler {",
+          "id": "d1af9af1cac146c9",
+          "line": 82,
+          "source": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+          "target": "agent"
+        }
+      ],
+      "local": null,
+      "new": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+      "old": "src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml",
+      "previousInventory": [],
+      "status": "M"
     }
   ],
   "localCommits": [
@@ -4575,6 +5043,12 @@
       "url": "https://github.com/hakuimaku/hakuspace/commit/edcff811cb540bec5ec8ee7545a0002f945a6194"
     },
     {
+      "author": "Arucaden",
+      "sha": "9212dcdb39c5f0e7cd158fc8f8051f3d8154fd71",
+      "subject": "feat(hikai): add auto-hide visibility mode for status bars",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/9212dcdb39c5f0e7cd158fc8f8051f3d8154fd71"
+    },
+    {
       "author": "hakuimaku",
       "sha": "f817d13e02cb069fc3036388c9fdb8cbf162cf07",
       "subject": "core(theme): update color0 to match surface for better readability in dark mode",
@@ -4609,12 +5083,48 @@
       "sha": "671c5f4e76f24392425210af10a9f0b20ffed729",
       "subject": "hikai(settings): add hakumenu animation preview",
       "url": "https://github.com/hakuimaku/hakuspace/commit/671c5f4e76f24392425210af10a9f0b20ffed729"
+    },
+    {
+      "author": "Arucaden",
+      "sha": "b07a7c16d1b0a8c06cdfeda709e7d425cd387db7",
+      "subject": "feat(hikai): refine bar visibility transitions and HakuMenu sync",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/b07a7c16d1b0a8c06cdfeda709e7d425cd387db7"
+    },
+    {
+      "author": "Arucaden",
+      "sha": "c596f39cb94ae67a3488c149946ba6583b0d00a8",
+      "subject": "Merge remote-tracking branch 'upstream/main' into feat/topbar-autohide",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/c596f39cb94ae67a3488c149946ba6583b0d00a8"
+    },
+    {
+      "author": "Daffa Maulana Satria",
+      "sha": "a1664e0ea49847219fa0496bb70e56b75e0a90d0",
+      "subject": "feat(hikai): add auto-hide visibility mode for status bars (#41)",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/a1664e0ea49847219fa0496bb70e56b75e0a90d0"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "7eb81871441744a89f6a370d4c9d5ce649a3c301",
+      "subject": "hikai(settings): preserve selected pill text contrast when disabled",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/7eb81871441744a89f6a370d4c9d5ce649a3c301"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "4f96425785379a2570b70f9e5cb4c480d49464a9",
+      "subject": "hikai(agent): add tensey agent panel, isolated repo lifecycle and settings",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/4f96425785379a2570b70f9e5cb4c480d49464a9"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "90660c1b4306c221917bf05d4e0900c0ec6c160d",
+      "subject": "docs(readme): add community contributors table",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/90660c1b4306c221917bf05d4e0900c0ec6c160d"
     }
   ],
   "upstreams": [
     {
       "accepted": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
-      "candidate": "671c5f4e76f24392425210af10a9f0b20ffed729",
+      "candidate": "90660c1b4306c221917bf05d4e0900c0ec6c160d",
       "previous": "1cc1afbb7ba2812cb84eac2f104396769de30f50",
       "repo": "hakuimaku/hakuspace"
     }
@@ -4628,6 +5138,7 @@
     "Upstream changed the source of Ryoku adapter qml/hakuspace/services/PowerProfile.qml: src/home/.config/quickshell/hakuspace/services/PowerProfile.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)",
     "Upstream changed the source of Ryoku adapter qml/hakuspace/services/Recorder.qml: src/home/.config/quickshell/hakuspace/services/Recorder.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)",
     "Upstream changed the source of Ryoku adapter qml/hakuspace/services/ShellSettingsStore.qml: src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)",
+    "Upstream changed the source of Ryoku adapter qml/hakuspace/services/Theme.qml: src/home/.config/quickshell/hakuspace/services/Theme.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)",
     "Upstream changed the source of Ryoku adapter qml/hakuspace/services/qmldir: src/home/.config/quickshell/hakuspace/services/qmldir (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)"
   ]
 }
