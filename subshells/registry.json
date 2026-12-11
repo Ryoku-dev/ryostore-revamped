@@ -6260,7 +6260,7 @@
       "description": "Nomarchy adapts Omarchy's plugin-driven bar, system panels, standalone menu, notifications and OSD to Ryoku's modular shell platform. Its menu, System power menu, notification card and OSD can each be chosen on their own.",
       "id": "nomarchy",
       "manifest": "manifest.json",
-      "manifestSha256": "b5702fb51151399b33abceba08619d2f107e58b5ae25a9d7c44866276bff4b07",
+      "manifestSha256": "54018a6032bcf773db1fc8998943cfe9b2ec418bf83991c09ade09e1531aa2b0",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.05,
@@ -6397,7 +6397,7 @@
           "name": "White"
         },
         "desktop": {
-          "bytes": 27157945,
+          "bytes": 27169473,
           "files": 657,
           "name": "Nomarchy"
         },

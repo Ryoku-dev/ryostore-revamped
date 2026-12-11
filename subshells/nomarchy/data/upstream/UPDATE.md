@@ -1,6 +1,6 @@
 ## Upstream update: nomarchy
 
-- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → 70a1063c4f01](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...70a1063c4f0184e467b6dc121ae8bf58cebb4a40) (pin kept)
+- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → b631a2b4f1e5](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...b631a2b4f1e5a3dda50f339ee52c74767344ce0d) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -26,6 +26,7 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 ### Warnings
 
 - Upstream changed the source of Ryoku adapter bin/omarchy: bin/omarchy (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter bin/omarchy-agent: bin/omarchy-agent (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-add: bin/omarchy-agent-account-add (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-exec: bin/omarchy-agent-account-exec (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-state: bin/omarchy-agent-account-state (Ryoku adapter (protected in schema 1).)
@@ -39,6 +40,7 @@ Resolve each file by hand, then run `tools/upstream.py resolve nomarchy <file>`.
 - Upstream changed the source of Ryoku adapter bin/omarchy-font-set: bin/omarchy-font-set (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-launch-floating-terminal-with-presentation: bin/omarchy-launch-floating-terminal-with-presentation (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-launch-terminal: bin/omarchy-launch-terminal (Ryoku adapter (protected in schema 1).)
+- Upstream changed the source of Ryoku adapter bin/omarchy-network-speedtest: bin/omarchy-network-speedtest (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-notification-send: bin/omarchy-notification-send (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-plugin-add: bin/omarchy-plugin-add (Ryoku adapter (protected in schema 1).)
 - Upstream changed the source of Ryoku adapter bin/omarchy-plugin-disable: bin/omarchy-plugin-disable (Ryoku adapter (protected in schema 1).)
@@ -120,11 +122,13 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | agents/skills/shell-dev.md | outside port | shared | outside port |
 | agents/skills/snapdragon-power-tuning.md | outside port | shared | outside port |
 | bin/omarchy | bin/omarchy | shared | Ryoku adapter |
+| bin/omarchy-agent | bin/omarchy-agent | shared | Ryoku adapter |
 | bin/omarchy-agent-account-add | bin/omarchy-agent-account-add | shared | Ryoku adapter |
 | bin/omarchy-agent-account-dispatch | outside port | shared | outside port |
 | bin/omarchy-agent-account-exec | bin/omarchy-agent-account-exec | shared | Ryoku adapter |
 | bin/omarchy-agent-account-state | bin/omarchy-agent-account-state | shared | Ryoku adapter |
 | bin/omarchy-agent-account-use | bin/omarchy-agent-account-use | shared | Ryoku adapter |
+| bin/omarchy-agent-cpu-supported | outside port | shared | outside port |
 | bin/omarchy-agent-make | outside port | shared | outside port |
 | bin/omarchy-agent-resume | outside port | shared | outside port |
 | bin/omarchy-agent-usage-agy | outside port | shared | outside port |
@@ -147,10 +151,8 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-boot-sync | outside port | shared | outside port |
 | bin/omarchy-brightness-display | bin/omarchy-brightness-display | shared | Ryoku adapter |
 | bin/omarchy-camera-relay | outside port | shared | outside port |
-| bin/omarchy-camera-tuning | outside port | shared | outside port |
-| bin/omarchy-capture-color | outside port | shared | outside port |
 
-All 5732 file changes are retained in `data/upstream/report.json`.
+All 5749 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 
@@ -165,6 +167,8 @@ All 5732 file changes are retained in `data/upstream/report.json`.
 - shell/plugins/menu/MenuModel.js: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/notifications/Service.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/panels/bluetooth/Panel.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- shell/plugins/panels/elsewhen/Model.js: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- shell/plugins/panels/elsewhen/Panel.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/panels/network/Panel.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/plugins/services/media/Service.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - shell/services/AppLibrary.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.

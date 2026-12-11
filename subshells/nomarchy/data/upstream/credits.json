@@ -12733,6 +12733,42 @@
       "sha": "70a1063c4f0184e467b6dc121ae8bf58cebb4a40",
       "subject": "Capture theme previews at desktop scale (#22648)",
       "url": "https://github.com/basecamp/omarchy/commit/70a1063c4f0184e467b6dc121ae8bf58cebb4a40"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "014774ab14cd943b3292dbbd651c92b9b4c11bcd",
+      "subject": "Reorder World Clock cities without visual jank (#22707)",
+      "url": "https://github.com/basecamp/omarchy/commit/014774ab14cd943b3292dbbd651c92b9b4c11bcd"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "050b988402458bc2e364c855e2bf6566c4ab7b30",
+      "subject": "Configure fwupd for Omarchy Secure Boot (#22702)",
+      "url": "https://github.com/basecamp/omarchy/commit/050b988402458bc2e364c855e2bf6566c4ab7b30"
+    },
+    {
+      "author": "AnPod",
+      "sha": "e802a4c8c335b7d68d6d9797f04c488c584c4a3c",
+      "subject": "Restart-shell over SSH: recover the session display and skip the cover with none (#21743)",
+      "url": "https://github.com/basecamp/omarchy/commit/e802a4c8c335b7d68d6d9797f04c488c584c4a3c"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "cc2cd9724c6f94ef49ae2ffc03b10c1b418e582b",
+      "subject": "Block packaged Bun agents on x86-64 CPUs lacking SSE4.2 (#22795)",
+      "url": "https://github.com/basecamp/omarchy/commit/cc2cd9724c6f94ef49ae2ffc03b10c1b418e582b"
+    },
+    {
+      "author": "atavacron",
+      "sha": "bffab22703fb6265fb432265c59abd5f5d6cdb42",
+      "subject": "Install Intel VAAPI by PCI generation on hybrid GPUs (#8514)",
+      "url": "https://github.com/basecamp/omarchy/commit/bffab22703fb6265fb432265c59abd5f5d6cdb42"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "b631a2b4f1e5a3dda50f339ee52c74767344ce0d",
+      "subject": "Abort in-flight Wi-Fi scans before running network speed tests (#22808)",
+      "url": "https://github.com/basecamp/omarchy/commit/b631a2b4f1e5a3dda50f339ee52c74767344ce0d"
     }
   ]
 }

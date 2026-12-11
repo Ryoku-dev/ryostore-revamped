@@ -19,7 +19,7 @@
   "blockers": [
     "Candidate static validation failed: subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/nomarchy/Commons/Util.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/nomarchy/Commons/Util.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/README.md: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/README.md)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/bar/widgets/KeyboardLayout.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/bar/widgets/KeyboardLayout.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/bluetooth/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/bluetooth/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/dropbox/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/dropbox/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/network/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/network/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/power/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/power/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/tailscale/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/tailscale/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/weather/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/weather/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/services/battery/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/services/battery/Service.qml)\nsubshells/nomarchy/qml/plugins/voice/effects/HaloEffect.qml:11: QML module 'nomarchy.plugins.voice.effects' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules\nsubshells/nomarchy/qml/plugins/voice/effects/RibbonsEffect.qml:11: QML module 'nomarchy.plugins.voice.effects' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules"
   ],
-  "candidate": "70a1063c4f0184e467b6dc121ae8bf58cebb4a40",
+  "candidate": "b631a2b4f1e5a3dda50f339ee52c74767344ce0d",
   "changes": [
     {
       "components": [
@@ -186,6 +186,16 @@
         "shared"
       ],
       "disposition": "Ryoku adapter",
+      "local": "bin/omarchy-agent",
+      "new": "bin/omarchy-agent",
+      "old": "bin/omarchy-agent",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "Ryoku adapter",
       "local": "bin/omarchy-agent-account-add",
       "new": "bin/omarchy-agent-account-add",
       "old": "bin/omarchy-agent-account-add",
@@ -230,6 +240,16 @@
       "new": "bin/omarchy-agent-account-use",
       "old": "bin/omarchy-agent-account-use",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-agent-cpu-supported",
+      "old": "bin/omarchy-agent-cpu-supported",
+      "status": "A"
     },
     {
       "components": [
@@ -759,6 +779,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "bin/omarchy-hw-intel-vaapi-driver",
+      "old": "bin/omarchy-hw-intel-vaapi-driver",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "bin/omarchy-hw-platform",
       "old": "bin/omarchy-hw-platform",
       "status": "M"
@@ -1001,6 +1031,16 @@
       "local": null,
       "new": "bin/omarchy-network-ethernet",
       "old": "bin/omarchy-network-ethernet",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "Ryoku adapter",
+      "local": "bin/omarchy-network-speedtest",
+      "new": "bin/omarchy-network-speedtest",
+      "old": "bin/omarchy-network-speedtest",
       "status": "M"
     },
     {
@@ -1792,6 +1832,16 @@
       "new": "bin/omarchy-update-apple-graphics",
       "old": "bin/omarchy-update-apple-graphics",
       "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-update-firmware",
+      "old": "bin/omarchy-update-firmware",
+      "status": "M"
     },
     {
       "components": [
@@ -5021,6 +5071,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "docs/elsewhen.md",
+      "old": "docs/elsewhen.md",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "docs/file-layout.md",
       "old": "docs/file-layout.md",
       "status": "M"
@@ -5223,6 +5283,16 @@
       "local": null,
       "new": "etc/sudoers.d/omarchy-bluetooth",
       "old": "etc/sudoers.d/omarchy-bluetooth",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "etc/sudoers.d/omarchy-network-speedtest",
+      "old": "etc/sudoers.d/omarchy-network-speedtest",
       "status": "A"
     },
     {
@@ -5533,6 +5603,16 @@
       "local": null,
       "new": "install/hardware/intel/lpmd.sh",
       "old": "install/hardware/intel/lpmd.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/intel/video-acceleration.sh",
+      "old": "install/hardware/intel/video-acceleration.sh",
       "status": "M"
     },
     {
@@ -55701,6 +55781,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "migrations/1796196139.sh",
+      "old": "migrations/1796196139.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "migrations/1796207640.sh",
       "old": "migrations/1796207640.sh",
       "status": "A"
@@ -56547,6 +56637,70 @@
       "components": [
         "shared"
       ],
+      "disposition": "merged; local changes preserved",
+      "local": "qml/plugins/panels/elsewhen/CityRow.qml",
+      "new": "shell/plugins/panels/elsewhen/CityRow.qml",
+      "old": "shell/plugins/panels/elsewhen/CityRow.qml",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "incomingInventory": [
+        {
+          "chord": "",
+          "definition": "+ \"&latitude=\" + points.map(function(p) { return p.lat }).join(\",\")",
+          "id": "6cf39c8047e3314e",
+          "line": 973,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"&longitude=\" + points.map(function(p) { return p.lon }).join(\",\")",
+          "id": "06065b26163a82b4",
+          "line": 974,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        }
+      ],
+      "local": "qml/plugins/panels/elsewhen/Model.js",
+      "new": "shell/plugins/panels/elsewhen/Model.js",
+      "old": "shell/plugins/panels/elsewhen/Model.js",
+      "previousInventory": [
+        {
+          "chord": "",
+          "definition": "+ \"&latitude=\" + points.map(function(p) { return p.lat }).join(\",\")",
+          "id": "6cf39c8047e3314e",
+          "line": 962,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"&longitude=\" + points.map(function(p) { return p.lon }).join(\",\")",
+          "id": "06065b26163a82b4",
+          "line": 963,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        }
+      ],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "incomingInventory": [],
+      "local": "qml/plugins/panels/elsewhen/Panel.qml",
+      "new": "shell/plugins/panels/elsewhen/Panel.qml",
+      "old": "shell/plugins/panels/elsewhen/Panel.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "excluded: Runs Omarchy's fingerprint setup scripts (omarchy-setup-security-fingerprint*), which Ryoku does not ship.",
       "local": null,
       "new": "shell/plugins/panels/fingerprint/Panel.qml",
@@ -57192,6 +57346,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/default-agent-test.sh",
+      "old": "test/shell.d/default-agent-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/default-apps-test.sh",
       "old": "test/shell.d/default-apps-test.sh",
       "status": "M"
@@ -57362,6 +57526,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "test/shell.d/hw-intel-vaapi-driver-test.sh",
+      "old": "test/shell.d/hw-intel-vaapi-driver-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "test/shell.d/hw-n1x-test.sh",
       "old": "test/shell.d/hw-n1x-test.sh",
       "status": "A"
@@ -57524,6 +57698,26 @@
       "local": null,
       "new": "test/shell.d/mkinitcpio-hooks-test.sh",
       "old": "test/shell.d/mkinitcpio-hooks-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/network-speedtest-test.sh",
+      "old": "test/shell.d/network-speedtest-test.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/network-test.sh",
+      "old": "test/shell.d/network-test.sh",
       "status": "M"
     },
     {
@@ -58005,6 +58199,16 @@
       "new": "test/shell.d/update-file-conflict-test.sh",
       "old": "test/shell.d/update-file-conflict-test.sh",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/update-firmware-test.sh",
+      "old": "test/shell.d/update-firmware-test.sh",
+      "status": "A"
     },
     {
       "components": [
@@ -59420,6 +59624,60 @@
       "local": "qml/plugins/panels/bluetooth/Panel.qml",
       "new": "shell/plugins/panels/bluetooth/Panel.qml",
       "old": "shell/plugins/panels/bluetooth/Panel.qml",
+      "previousInventory": [],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "incomingInventory": [
+        {
+          "chord": "",
+          "definition": "+ \"&latitude=\" + points.map(function(p) { return p.lat }).join(\",\")",
+          "id": "6cf39c8047e3314e",
+          "line": 973,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"&longitude=\" + points.map(function(p) { return p.lon }).join(\",\")",
+          "id": "06065b26163a82b4",
+          "line": 974,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        }
+      ],
+      "local": "qml/plugins/panels/elsewhen/Model.js",
+      "new": "shell/plugins/panels/elsewhen/Model.js",
+      "old": "shell/plugins/panels/elsewhen/Model.js",
+      "previousInventory": [
+        {
+          "chord": "",
+          "definition": "+ \"&latitude=\" + points.map(function(p) { return p.lat }).join(\",\")",
+          "id": "6cf39c8047e3314e",
+          "line": 962,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        },
+        {
+          "chord": "",
+          "definition": "+ \"&longitude=\" + points.map(function(p) { return p.lon }).join(\",\")",
+          "id": "06065b26163a82b4",
+          "line": 963,
+          "source": "shell/plugins/panels/elsewhen/Model.js"
+        }
+      ],
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "merged; local changes preserved",
+      "incomingInventory": [],
+      "local": "qml/plugins/panels/elsewhen/Panel.qml",
+      "new": "shell/plugins/panels/elsewhen/Panel.qml",
+      "old": "shell/plugins/panels/elsewhen/Panel.qml",
       "previousInventory": [],
       "status": "M"
     },
@@ -60951,18 +61209,55 @@
       "sha": "70a1063c4f0184e467b6dc121ae8bf58cebb4a40",
       "subject": "Capture theme previews at desktop scale (#22648)",
       "url": "https://github.com/basecamp/omarchy/commit/70a1063c4f0184e467b6dc121ae8bf58cebb4a40"
+    },
+    {
+      "author": "David Heinemeier Hansson",
+      "sha": "014774ab14cd943b3292dbbd651c92b9b4c11bcd",
+      "subject": "Reorder World Clock cities without visual jank (#22707)",
+      "url": "https://github.com/basecamp/omarchy/commit/014774ab14cd943b3292dbbd651c92b9b4c11bcd"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "050b988402458bc2e364c855e2bf6566c4ab7b30",
+      "subject": "Configure fwupd for Omarchy Secure Boot (#22702)",
+      "url": "https://github.com/basecamp/omarchy/commit/050b988402458bc2e364c855e2bf6566c4ab7b30"
+    },
+    {
+      "author": "AnPod",
+      "sha": "e802a4c8c335b7d68d6d9797f04c488c584c4a3c",
+      "subject": "Restart-shell over SSH: recover the session display and skip the cover with none (#21743)",
+      "url": "https://github.com/basecamp/omarchy/commit/e802a4c8c335b7d68d6d9797f04c488c584c4a3c"
+    },
+    {
+      "author": "Emir Beganović",
+      "sha": "cc2cd9724c6f94ef49ae2ffc03b10c1b418e582b",
+      "subject": "Block packaged Bun agents on x86-64 CPUs lacking SSE4.2 (#22795)",
+      "url": "https://github.com/basecamp/omarchy/commit/cc2cd9724c6f94ef49ae2ffc03b10c1b418e582b"
+    },
+    {
+      "author": "atavacron",
+      "sha": "bffab22703fb6265fb432265c59abd5f5d6cdb42",
+      "subject": "Install Intel VAAPI by PCI generation on hybrid GPUs (#8514)",
+      "url": "https://github.com/basecamp/omarchy/commit/bffab22703fb6265fb432265c59abd5f5d6cdb42"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "b631a2b4f1e5a3dda50f339ee52c74767344ce0d",
+      "subject": "Abort in-flight Wi-Fi scans before running network speed tests (#22808)",
+      "url": "https://github.com/basecamp/omarchy/commit/b631a2b4f1e5a3dda50f339ee52c74767344ce0d"
     }
   ],
   "upstreams": [
     {
       "accepted": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "candidate": "70a1063c4f0184e467b6dc121ae8bf58cebb4a40",
+      "candidate": "b631a2b4f1e5a3dda50f339ee52c74767344ce0d",
       "previous": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "repo": "basecamp/omarchy"
     }
   ],
   "warnings": [
     "Upstream changed the source of Ryoku adapter bin/omarchy: bin/omarchy (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter bin/omarchy-agent: bin/omarchy-agent (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-add: bin/omarchy-agent-account-add (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-exec: bin/omarchy-agent-account-exec (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-agent-account-state: bin/omarchy-agent-account-state (Ryoku adapter (protected in schema 1).)",
@@ -60976,6 +61271,7 @@
     "Upstream changed the source of Ryoku adapter bin/omarchy-font-set: bin/omarchy-font-set (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-launch-floating-terminal-with-presentation: bin/omarchy-launch-floating-terminal-with-presentation (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-launch-terminal: bin/omarchy-launch-terminal (Ryoku adapter (protected in schema 1).)",
+    "Upstream changed the source of Ryoku adapter bin/omarchy-network-speedtest: bin/omarchy-network-speedtest (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-notification-send: bin/omarchy-notification-send (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-plugin-add: bin/omarchy-plugin-add (Ryoku adapter (protected in schema 1).)",
     "Upstream changed the source of Ryoku adapter bin/omarchy-plugin-disable: bin/omarchy-plugin-disable (Ryoku adapter (protected in schema 1).)",
