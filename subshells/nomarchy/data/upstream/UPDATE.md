@@ -1,6 +1,6 @@
 ## Upstream update: nomarchy
 
-- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → b631a2b4f1e5](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...b631a2b4f1e5a3dda50f339ee52c74767344ce0d) (pin kept)
+- [basecamp/omarchy](https://github.com/basecamp/omarchy): [9bc01e7ce6f1 → a596c920856f](https://github.com/basecamp/omarchy/compare/9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b...a596c920856f2967d7b41daa30abcb70d8f12493) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -136,6 +136,7 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-agent-usage-grokbot | outside port | shared | outside port |
 | bin/omarchy-apply-bluetooth-privacy | outside port | shared | outside port |
 | bin/omarchy-apply-gpu-memory | outside port | shared | outside port |
+| bin/omarchy-apply-hp-omnibook-x14-kr1-sleep | outside port | shared | outside port |
 | bin/omarchy-audio-output-volume | bin/omarchy-audio-output-volume | shared | Ryoku adapter |
 | bin/omarchy-audio-tuning | outside port | shared | outside port |
 | bin/omarchy-authenticated-github | outside port | shared | outside port |
@@ -150,9 +151,8 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | bin/omarchy-boot-switch | outside port | shared | outside port |
 | bin/omarchy-boot-sync | outside port | shared | outside port |
 | bin/omarchy-brightness-display | bin/omarchy-brightness-display | shared | Ryoku adapter |
-| bin/omarchy-camera-relay | outside port | shared | outside port |
 
-All 5749 file changes are retained in `data/upstream/report.json`.
+All 5764 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 

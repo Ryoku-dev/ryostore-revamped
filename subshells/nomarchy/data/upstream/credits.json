@@ -12769,6 +12769,36 @@
       "sha": "b631a2b4f1e5a3dda50f339ee52c74767344ce0d",
       "subject": "Abort in-flight Wi-Fi scans before running network speed tests (#22808)",
       "url": "https://github.com/basecamp/omarchy/commit/b631a2b4f1e5a3dda50f339ee52c74767344ce0d"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "dfd243718edfdef9ed68b83b43bc81b75a2f04ec",
+      "subject": "Export XDG_RUNTIME_DIR before launching the restart cover (#22819)",
+      "url": "https://github.com/basecamp/omarchy/commit/dfd243718edfdef9ed68b83b43bc81b75a2f04ec"
+    },
+    {
+      "author": "Marco Ribeiro",
+      "sha": "ad00e9aa14723ed9b3aede0ccd7f93e18b17d8ee",
+      "subject": "Add Surface Laptop 8 front camera tuning (#22668)",
+      "url": "https://github.com/basecamp/omarchy/commit/ad00e9aa14723ed9b3aede0ccd7f93e18b17d8ee"
+    },
+    {
+      "author": "Brandon W",
+      "sha": "03142da94cb400ca9fb5f0bfa35dbe6f82b07a43",
+      "subject": "Show the Surface Pro 11's battery cycle count from the Surface EC (#20484)",
+      "url": "https://github.com/basecamp/omarchy/commit/03142da94cb400ca9fb5f0bfa35dbe6f82b07a43"
+    },
+    {
+      "author": "Bill Burton",
+      "sha": "0030d06a800452f8fe93a87a52e038fbb5882bbb",
+      "subject": "Configure s2idle sleep on HP OmniBook X 14-kr1xxx (#21276)",
+      "url": "https://github.com/basecamp/omarchy/commit/0030d06a800452f8fe93a87a52e038fbb5882bbb"
+    },
+    {
+      "author": "mich-de",
+      "sha": "a596c920856f2967d7b41daa30abcb70d8f12493",
+      "subject": "audio: tune the Lenovo Yoga Slim 7x 14Q8X9 speakers (#22309)",
+      "url": "https://github.com/basecamp/omarchy/commit/a596c920856f2967d7b41daa30abcb70d8f12493"
     }
   ]
 }

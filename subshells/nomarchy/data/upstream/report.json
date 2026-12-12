@@ -19,7 +19,7 @@
   "blockers": [
     "Candidate static validation failed: subshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/nomarchy/Commons/Util.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/nomarchy/Commons/Util.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/README.md: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/README.md)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/bar/widgets/KeyboardLayout.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/bar/widgets/KeyboardLayout.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/bluetooth/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/bluetooth/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/dropbox/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/dropbox/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/network/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/network/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/power/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/power/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/tailscale/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/tailscale/Service.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/panels/weather/Panel.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/panels/weather/Panel.qml)\nsubshells/nomarchy/data/upstream/conflicts.json: unresolved upstream conflict in qml/plugins/services/battery/Service.qml: overlapping upstream and local edits (resolve it, then run tools/upstream.py resolve nomarchy qml/plugins/services/battery/Service.qml)\nsubshells/nomarchy/qml/plugins/voice/effects/HaloEffect.qml:11: QML module 'nomarchy.plugins.voice.effects' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules\nsubshells/nomarchy/qml/plugins/voice/effects/RibbonsEffect.qml:11: QML module 'nomarchy.plugins.voice.effects' is not a platform module, a folder under one of [shell] modules, or listed in requires.qmlModules"
   ],
-  "candidate": "b631a2b4f1e5a3dda50f339ee52c74767344ce0d",
+  "candidate": "a596c920856f2967d7b41daa30abcb70d8f12493",
   "changes": [
     {
       "components": [
@@ -325,6 +325,16 @@
       "components": [
         "shared"
       ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-apply-hp-omnibook-x14-kr1-sleep",
+      "old": "bin/omarchy-apply-hp-omnibook-x14-kr1-sleep",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
       "disposition": "Ryoku adapter",
       "local": "bin/omarchy-audio-output-volume",
       "new": "bin/omarchy-audio-output-volume",
@@ -571,6 +581,16 @@
       "local": null,
       "new": "bin/omarchy-camera-relay",
       "old": "bin/omarchy-camera-relay",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "bin/omarchy-camera-relay-daemon",
+      "old": "bin/omarchy-camera-relay-daemon",
       "status": "M"
     },
     {
@@ -2029,6 +2049,26 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "default/audio/tunings/lenovo-yoga-slim7x-14q8x9/filter-chain.conf",
+      "old": "default/audio/tunings/lenovo-yoga-slim7x-14q8x9/filter-chain.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/audio/tunings/lenovo-yoga-slim7x-14q8x9/tuning.conf",
+      "old": "default/audio/tunings/lenovo-yoga-slim7x-14q8x9/tuning.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "default/bash/aliases",
       "old": "default/bash/aliases",
       "status": "M"
@@ -2101,6 +2141,16 @@
       "local": null,
       "new": "default/camera/tunings/asus-zenbook-a14-ux3407na/tuning.conf",
       "old": "default/camera/tunings/asus-zenbook-a14-ux3407na/tuning.conf",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/camera/tunings/microsoft-surface-laptop-8/tuning.conf",
+      "old": "default/camera/tunings/microsoft-surface-laptop-8/tuning.conf",
       "status": "A"
     },
     {
@@ -4881,6 +4931,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "default/systemd/system-sleep/hp-omnibook-x14-kr1-sleep",
+      "old": "default/systemd/system-sleep/hp-omnibook-x14-kr1-sleep",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "default/systemd/system-sleep/omarchy-intel-lpmd-wake-boost",
       "old": "default/systemd/system-sleep/omarchy-intel-lpmd-wake-boost",
       "status": "A"
@@ -4904,6 +4964,16 @@
       "new": "default/systemd/system/omarchy-high-memory.service",
       "old": "default/systemd/system/omarchy-high-memory.service",
       "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "default/systemd/system/omarchy-hp-omnibook-x14-kr1-sleep.service",
+      "old": "default/systemd/system/omarchy-hp-omnibook-x14-kr1-sleep.service",
+      "status": "A"
     },
     {
       "components": [
@@ -5034,6 +5104,16 @@
       "new": "default/voice/omarchy_voice/engine.py",
       "old": "default/voice/omarchy_voice/engine.py",
       "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "docs/audio-tuning.md",
+      "old": "docs/audio-tuning.md",
+      "status": "M"
     },
     {
       "components": [
@@ -5591,6 +5671,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "install/hardware/hp/fix-hp-omnibook-x14-kr1-sleep.sh",
+      "old": "install/hardware/hp/fix-hp-omnibook-x14-kr1-sleep.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "install/hardware/intel/fix-ax211-wifi-powersave.sh",
       "old": "install/hardware/intel/fix-ax211-wifi-powersave.sh",
       "status": "D"
@@ -5613,6 +5703,16 @@
       "local": null,
       "new": "install/hardware/intel/video-acceleration.sh",
       "old": "install/hardware/intel/video-acceleration.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/hardware/microsoft/surface-laptop8.sh",
+      "old": "install/hardware/microsoft/surface-laptop8.sh",
       "status": "M"
     },
     {
@@ -5743,6 +5843,16 @@
       "local": null,
       "new": "install/provisioning/kmscon.sh",
       "old": "install/provisioning/kmscon.sh",
+      "status": "M"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "install/user/first-run/audio-tuning.sh",
+      "old": "install/user/first-run/audio-tuning.sh",
       "status": "M"
     },
     {
@@ -55791,6 +55901,16 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "migrations/1796201588.sh",
+      "old": "migrations/1796201588.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "migrations/1796207640.sh",
       "old": "migrations/1796207640.sh",
       "status": "A"
@@ -56141,8 +56261,28 @@
       ],
       "disposition": "outside port",
       "local": null,
+      "new": "migrations/1796658668.sh",
+      "old": "migrations/1796658668.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
       "new": "migrations/1796739295.sh",
       "old": "migrations/1796739295.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "migrations/1796858936.sh",
+      "old": "migrations/1796858936.sh",
       "status": "A"
     },
     {
@@ -57508,6 +57648,16 @@
       "local": null,
       "new": "test/shell.d/hp-omnibook-5-sleep-test.sh",
       "old": "test/shell.d/hp-omnibook-5-sleep-test.sh",
+      "status": "A"
+    },
+    {
+      "components": [
+        "shared"
+      ],
+      "disposition": "outside port",
+      "local": null,
+      "new": "test/shell.d/hp-omnibook-x14-kr1-sleep-test.sh",
+      "old": "test/shell.d/hp-omnibook-x14-kr1-sleep-test.sh",
       "status": "A"
     },
     {
@@ -61245,12 +61395,42 @@
       "sha": "b631a2b4f1e5a3dda50f339ee52c74767344ce0d",
       "subject": "Abort in-flight Wi-Fi scans before running network speed tests (#22808)",
       "url": "https://github.com/basecamp/omarchy/commit/b631a2b4f1e5a3dda50f339ee52c74767344ce0d"
+    },
+    {
+      "author": "Birk Skyum",
+      "sha": "dfd243718edfdef9ed68b83b43bc81b75a2f04ec",
+      "subject": "Export XDG_RUNTIME_DIR before launching the restart cover (#22819)",
+      "url": "https://github.com/basecamp/omarchy/commit/dfd243718edfdef9ed68b83b43bc81b75a2f04ec"
+    },
+    {
+      "author": "Marco Ribeiro",
+      "sha": "ad00e9aa14723ed9b3aede0ccd7f93e18b17d8ee",
+      "subject": "Add Surface Laptop 8 front camera tuning (#22668)",
+      "url": "https://github.com/basecamp/omarchy/commit/ad00e9aa14723ed9b3aede0ccd7f93e18b17d8ee"
+    },
+    {
+      "author": "Brandon W",
+      "sha": "03142da94cb400ca9fb5f0bfa35dbe6f82b07a43",
+      "subject": "Show the Surface Pro 11's battery cycle count from the Surface EC (#20484)",
+      "url": "https://github.com/basecamp/omarchy/commit/03142da94cb400ca9fb5f0bfa35dbe6f82b07a43"
+    },
+    {
+      "author": "Bill Burton",
+      "sha": "0030d06a800452f8fe93a87a52e038fbb5882bbb",
+      "subject": "Configure s2idle sleep on HP OmniBook X 14-kr1xxx (#21276)",
+      "url": "https://github.com/basecamp/omarchy/commit/0030d06a800452f8fe93a87a52e038fbb5882bbb"
+    },
+    {
+      "author": "mich-de",
+      "sha": "a596c920856f2967d7b41daa30abcb70d8f12493",
+      "subject": "audio: tune the Lenovo Yoga Slim 7x 14Q8X9 speakers (#22309)",
+      "url": "https://github.com/basecamp/omarchy/commit/a596c920856f2967d7b41daa30abcb70d8f12493"
     }
   ],
   "upstreams": [
     {
       "accepted": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
-      "candidate": "b631a2b4f1e5a3dda50f339ee52c74767344ce0d",
+      "candidate": "a596c920856f2967d7b41daa30abcb70d8f12493",
       "previous": "9bc01e7ce6f1b1f30fde9605acc64a86fe11b08b",
       "repo": "basecamp/omarchy"
     }
