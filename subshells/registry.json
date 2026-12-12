@@ -1864,7 +1864,7 @@
       "description": "The Quickshell (Hikai) side of HakuSpace: a monochrome, accent-led bar with flared panels, HakuMenu, a dock, navigation dashboard and lock screen, wearing Ryoku's colours. Every part is offered on its own, and its accent presets come as colour schemes.",
       "id": "hakuspace",
       "manifest": "manifest.json",
-      "manifestSha256": "554f98a18f60d141c103d070010f62989bdb212bd5340c460b7aebe555423cbd",
+      "manifestSha256": "204532111b769f4e19aea85e8c04420c2b0b3c771ce848f158cdecc3e99fc0c2",
       "metadata": {
         "resourceDelta": {
           "cpuPct": 0.1,
@@ -1926,7 +1926,7 @@
           "name": "HakuSpace Yellow"
         },
         "desktop": {
-          "bytes": 2921862,
+          "bytes": 2930729,
           "files": 326,
           "name": "HakuSpace"
         },

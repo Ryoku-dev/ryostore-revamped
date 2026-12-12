@@ -174,6 +174,42 @@
       "sha": "90660c1b4306c221917bf05d4e0900c0ec6c160d",
       "subject": "docs(readme): add community contributors table",
       "url": "https://github.com/hakuimaku/hakuspace/commit/90660c1b4306c221917bf05d4e0900c0ec6c160d"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "58ff00242a48edccb8ce92242550cc2e9fe567b5",
+      "subject": "feat(agent): show live CPU temperature and LLM RAM",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/58ff00242a48edccb8ce92242550cc2e9fe567b5"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "fa141156ce18bc314219165be719360c933f1187",
+      "subject": "hikai(hakumenu): add reveal animation option",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/fa141156ce18bc314219165be719360c933f1187"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "0cdff7ba5806997470082f31bc1f4a76717ae5c0",
+      "subject": "hikai: keep autohide status bars aligned with hakumenu and navigation",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/0cdff7ba5806997470082f31bc1f4a76717ae5c0"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "e9cd08fffa896fa43de6bcc210cb8041783458ce",
+      "subject": "hikai(agent): refine chat rendering and text selection",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/e9cd08fffa896fa43de6bcc210cb8041783458ce"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "7b17db3e22f9e6de5129765d77c7edb947b69b08",
+      "subject": "kitty: update color8 to a lighter shade for better contrast",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/7b17db3e22f9e6de5129765d77c7edb947b69b08"
+    },
+    {
+      "author": "hakuimaku",
+      "sha": "9bbf7c6a837e285d381e7b09e1e6cbdf4f4a988b",
+      "subject": "feat(agent): add Chat and Agent tabs with live CPU usage",
+      "url": "https://github.com/hakuimaku/hakuspace/commit/9bbf7c6a837e285d381e7b09e1e6cbdf4f4a988b"
     }
   ]
 }

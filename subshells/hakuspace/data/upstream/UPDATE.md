@@ -1,6 +1,6 @@
 ## Upstream update: hakuspace
 
-- [hakuimaku/hakuspace](https://github.com/hakuimaku/hakuspace): [1cc1afbb7ba2 → 90660c1b4306](https://github.com/hakuimaku/hakuspace/compare/1cc1afbb7ba2812cb84eac2f104396769de30f50...90660c1b4306c221917bf05d4e0900c0ec6c160d) (pin kept)
+- [hakuimaku/hakuspace](https://github.com/hakuimaku/hakuspace): [1cc1afbb7ba2 → 9bbf7c6a837e](https://github.com/hakuimaku/hakuspace/compare/1cc1afbb7ba2812cb84eac2f104396769de30f50...9bbf7c6a837e285d381e7b09e1e6cbdf4f4a988b) (pin kept)
 
 Upstream is merged per file after the item's import transforms. A conflicting file keeps its previous local content and is listed below; the pin advances regardless. `build.py --check` fails until every conflict is resolved. No automatic merge or installation is enabled.
 
@@ -18,6 +18,7 @@ Upstream is merged per file after the item's import transforms. A conflicting fi
 - Upstream changed the source of Ryoku adapter qml/hakuspace/services/PowerProfile.qml: src/home/.config/quickshell/hakuspace/services/PowerProfile.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
 - Upstream changed the source of Ryoku adapter qml/hakuspace/services/Recorder.qml: src/home/.config/quickshell/hakuspace/services/Recorder.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
 - Upstream changed the source of Ryoku adapter qml/hakuspace/services/ShellSettingsStore.qml: src/home/.config/quickshell/hakuspace/services/ShellSettingsStore.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
+- Upstream changed the source of Ryoku adapter qml/hakuspace/services/SysStats.qml: src/home/.config/quickshell/hakuspace/services/SysStats.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
 - Upstream changed the source of Ryoku adapter qml/hakuspace/services/Theme.qml: src/home/.config/quickshell/hakuspace/services/Theme.qml (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
 - Upstream changed the source of Ryoku adapter qml/hakuspace/services/qmldir: src/home/.config/quickshell/hakuspace/services/qmldir (Ryoku seam: replaces the upstream file with Ryoku services (see its header comment).)
 
@@ -59,11 +60,11 @@ Upstream is merged per file after the item's import transforms. A conflicting fi
 - qml/hakuspace/components/actionmenu/pages/DisplaySharePage.qml
 - qml/hakuspace/components/agent/AgentSurface.qml
 - qml/hakuspace/components/agent/AgentTrigger.qml
+- qml/hakuspace/components/agent/ChatText.js
 - qml/hakuspace/components/settings/AgentSettingsPage.qml
 - qml/hakuspace/components/settings/HakuMenuAnimationPreview.qml
 - qml/hakuspace/services/AgentService.qml
-- qml/hakuspace/services/AgentSettingsStore.qml
-- All 42 adopted files are retained in `data/upstream/report.json`.
+- All 43 adopted files are retained in `data/upstream/report.json`.
 
 ### Review and acceptance
 
@@ -116,6 +117,7 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | src/home/.config/hypr/config/config.lua | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
 | src/home/.config/hypr/config/keybinding.lua | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
 | src/home/.config/hypr/config/rule.lua | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
+| src/home/.config/kitty/kitty.conf | outside port | shared | excluded: Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own. |
 | src/home/.config/labwc/rc.xml | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
 | src/home/.config/mango/bind.conf | outside port | shared | excluded: Compositor configuration and keymaps; Ryoku never installs an upstream keymap or compositor config. |
 | src/home/.config/mimeapps.list | outside port | shared | excluded: Desktop-wide dotfiles and app configs outside the shell; Ryoku ships its own. |
@@ -139,15 +141,15 @@ The item’s `data/KEYBINDINGS.md` records each port, remap, exclusion and outst
 | src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/recorder.start.wav | qml/hakuspace/assets/sounds/obsidian/recorder.start.wav | shared | adopted |
 | src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/recorder.stop.wav | qml/hakuspace/assets/sounds/obsidian/recorder.stop.wav | shared | adopted |
 | src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/sidebar.close.wav | qml/hakuspace/assets/sounds/obsidian/sidebar.close.wav | bar | adopted |
-| src/home/.config/quickshell/hakuspace/assets/sounds/obsidian/sidebar.open.wav | qml/hakuspace/assets/sounds/obsidian/sidebar.open.wav | bar | adopted |
 
-All 137 file changes are retained in `data/upstream/report.json`.
+All 141 file changes are retained in `data/upstream/report.json`.
 
 ### Changed shortcut definitions
 
 - src/home/.config/hypr/config/keybinding.lua: 72 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - src/home/.config/mango/bind.conf: 77 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - src/home/.config/niri/keybinds.kdl: 91 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
+- src/home/.config/quickshell/hakuspace/components/NavigationPanel.qml: 0 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 - src/home/.config/quickshell/hakuspace/ipc/UtilityIpc.qml: 1 added/changed, 0 removed/changed definitions. Full old/new inventories are in the report.
 
 ### Contributor credit
@@ -176,6 +178,12 @@ Upstream commits (original authors and links):
 - [7eb818714417](https://github.com/hakuimaku/hakuspace/commit/7eb81871441744a89f6a370d4c9d5ce649a3c301) — hakuimaku: hikai(settings): preserve selected pill text contrast when disabled
 - [4f9642578537](https://github.com/hakuimaku/hakuspace/commit/4f96425785379a2570b70f9e5cb4c480d49464a9) — hakuimaku: hikai(agent): add tensey agent panel, isolated repo lifecycle and settings
 - [90660c1b4306](https://github.com/hakuimaku/hakuspace/commit/90660c1b4306c221917bf05d4e0900c0ec6c160d) — hakuimaku: docs(readme): add community contributors table
+- [58ff00242a48](https://github.com/hakuimaku/hakuspace/commit/58ff00242a48edccb8ce92242550cc2e9fe567b5) — hakuimaku: feat(agent): show live CPU temperature and LLM RAM
+- [fa141156ce18](https://github.com/hakuimaku/hakuspace/commit/fa141156ce18bc314219165be719360c933f1187) — hakuimaku: hikai(hakumenu): add reveal animation option
+- [0cdff7ba5806](https://github.com/hakuimaku/hakuspace/commit/0cdff7ba5806997470082f31bc1f4a76717ae5c0) — hakuimaku: hikai: keep autohide status bars aligned with hakumenu and navigation
+- [e9cd08fffa89](https://github.com/hakuimaku/hakuspace/commit/e9cd08fffa896fa43de6bcc210cb8041783458ce) — hakuimaku: hikai(agent): refine chat rendering and text selection
+- [7b17db3e22f9](https://github.com/hakuimaku/hakuspace/commit/7b17db3e22f9e6de5129765d77c7edb947b69b08) — hakuimaku: kitty: update color8 to a lighter shade for better contrast
+- [9bbf7c6a837e](https://github.com/hakuimaku/hakuspace/commit/9bbf7c6a837e285d381e7b09e1e6cbdf4f4a988b) — hakuimaku: feat(agent): add Chat and Agent tabs with live CPU usage
 
 Local port contributors: carlos.
 Original licences and notices are retained. Credit is recorded without attribution trailers.
