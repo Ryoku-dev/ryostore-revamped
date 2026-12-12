@@ -2803,12 +2803,28 @@
       "source": "data/themes/white/preview.png"
     },
     {
+      "destination": "data/upstream/UPDATE.md",
+      "install": true,
+      "mode": "0644",
+      "sha256": "1ccd73572a984e0d89b2ca967fa34198cac1b39693388b9ddfa0cbfd78506454",
+      "size": 34165,
+      "source": "data/upstream/UPDATE.md"
+    },
+    {
       "destination": "data/upstream/contributions.json",
       "install": true,
       "mode": "0644",
       "sha256": "fa5802f61e058c9c80ae94c70ff0c90af8b49902b99d748eb49017db752c66e1",
       "size": 9244,
       "source": "data/upstream/contributions.json"
+    },
+    {
+      "destination": "data/upstream/credits.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "0053e40adcd08cace8d6595cb011da8545aaa95185273901accdd1739af2e079",
+      "size": 610791,
+      "source": "data/upstream/credits.json"
     },
     {
       "destination": "data/upstream/divergence.json",
@@ -2833,6 +2849,14 @@
       "sha256": "765f3218abb0d696dd2aa5471d615bcf1e0b4b8276af265155ab8f37a06285f2",
       "size": 205372,
       "source": "data/upstream/lock.json"
+    },
+    {
+      "destination": "data/upstream/report.json",
+      "install": true,
+      "mode": "0644",
+      "sha256": "b8ec466ff8bdf6d260a59e17215bd10ed36a86bf12454c516f538c7552875cdb",
+      "size": 1502598,
+      "source": "data/upstream/report.json"
     },
     {
       "destination": "item.toml",
@@ -5917,7 +5941,7 @@
       ]
     },
     "desktop": {
-      "bytes": 25028647,
+      "bytes": 27176201,
       "files": [
         "bin/omarchy",
         "bin/omarchy-agent",
@@ -6137,10 +6161,13 @@
         "data/themes/tokyo-night/shell.lock.toml",
         "data/themes/vantablack/preview.png",
         "data/themes/white/preview.png",
+        "data/upstream/UPDATE.md",
         "data/upstream/contributions.json",
+        "data/upstream/credits.json",
         "data/upstream/divergence.json",
         "data/upstream/integration.json",
         "data/upstream/lock.json",
+        "data/upstream/report.json",
         "preview.webp",
         "qml/Host.qml",
         "qml/Scene.qml",
